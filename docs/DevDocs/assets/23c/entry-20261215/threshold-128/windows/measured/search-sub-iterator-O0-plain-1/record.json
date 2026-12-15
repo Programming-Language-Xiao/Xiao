@@ -1,0 +1,273 @@
+{
+  "case": "search-sub-iterator-O0-plain-1",
+  "group": "search",
+  "source": "sub-iterator",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "level": 0,
+  "passes": [],
+  "trial": 1,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c4a-win-measure\\search-sub-iterator-O0-plain-1\\sub-iterator.xiao",
+    "-o",
+    "D:\\Temp\\23c4a-win-measure\\search-sub-iterator-O0-plain-1\\artifact.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c4a-win-measure\\search-sub-iterator-O0-plain-1\\artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 8.154480200028047,
+  "sampled_tree_peak_rss": 118517760,
+  "process_peaks": [
+    {
+      "pid": 19008,
+      "ppid": 62112,
+      "name": "bun.exe",
+      "rss": 23904256,
+      "peak_rss": 42766336
+    },
+    {
+      "pid": 51136,
+      "ppid": 19008,
+      "name": "cmd.exe",
+      "rss": 4489216,
+      "peak_rss": 8982528
+    },
+    {
+      "pid": 13028,
+      "ppid": 51136,
+      "name": "conhost.exe",
+      "rss": 8241152,
+      "peak_rss": 8699904
+    },
+    {
+      "pid": 18436,
+      "ppid": 51136,
+      "name": "clang.exe",
+      "rss": 18255872,
+      "peak_rss": 22425600
+    },
+    {
+      "pid": 38824,
+      "ppid": 19008,
+      "name": "cmd.exe",
+      "rss": 8921088,
+      "peak_rss": 8921088
+    },
+    {
+      "pid": 31152,
+      "ppid": 38824,
+      "name": "conhost.exe",
+      "rss": 8241152,
+      "peak_rss": 8241152
+    },
+    {
+      "pid": 65684,
+      "ppid": 19008,
+      "name": "cmd.exe",
+      "rss": 8646656,
+      "peak_rss": 8646656
+    },
+    {
+      "pid": 27676,
+      "ppid": 65684,
+      "name": "conhost.exe",
+      "rss": 8237056,
+      "peak_rss": 8237056
+    },
+    {
+      "pid": 62216,
+      "ppid": 19008,
+      "name": "cmd.exe",
+      "rss": 8851456,
+      "peak_rss": 8990720
+    },
+    {
+      "pid": 34416,
+      "ppid": 62216,
+      "name": "conhost.exe",
+      "rss": 8232960,
+      "peak_rss": 8232960
+    },
+    {
+      "pid": 50656,
+      "ppid": 19008,
+      "name": "cmd.exe",
+      "rss": 8638464,
+      "peak_rss": 8765440
+    },
+    {
+      "pid": 12956,
+      "ppid": 50656,
+      "name": "conhost.exe",
+      "rss": 8245248,
+      "peak_rss": 8245248
+    },
+    {
+      "pid": 40340,
+      "ppid": 50656,
+      "name": "clang.exe",
+      "rss": 18350080,
+      "peak_rss": 32116736
+    },
+    {
+      "pid": 49640,
+      "ppid": 19008,
+      "name": "cmd.exe",
+      "rss": 8642560,
+      "peak_rss": 8765440
+    },
+    {
+      "pid": 3892,
+      "ppid": 49640,
+      "name": "conhost.exe",
+      "rss": 8241152,
+      "peak_rss": 8241152
+    },
+    {
+      "pid": 39600,
+      "ppid": 49640,
+      "name": "clang.exe",
+      "rss": 18313216,
+      "peak_rss": 23891968
+    },
+    {
+      "pid": 68804,
+      "ppid": 39600,
+      "name": "lld-link.exe",
+      "rss": 17932288,
+      "peak_rss": 17936384
+    },
+    {
+      "pid": 668,
+      "ppid": 19008,
+      "name": "23c4a-core.exe",
+      "rss": 1961984,
+      "peak_rss": 55078912
+    },
+    {
+      "pid": 80576,
+      "ppid": 668,
+      "name": "conhost.exe",
+      "rss": 8060928,
+      "peak_rss": 8060928
+    },
+    {
+      "pid": 47980,
+      "ppid": 668,
+      "name": "rustup.exe",
+      "rss": 11718656,
+      "peak_rss": 11849728
+    },
+    {
+      "pid": 63652,
+      "ppid": 668,
+      "name": "rustup.exe",
+      "rss": 5619712,
+      "peak_rss": 5619712
+    },
+    {
+      "pid": 67376,
+      "ppid": 668,
+      "name": "clang.exe",
+      "rss": 18391040,
+      "peak_rss": 24903680
+    },
+    {
+      "pid": 24196,
+      "ppid": 67376,
+      "name": "lld-link.exe",
+      "rss": 17932288,
+      "peak_rss": 35020800
+    }
+  ],
+  "sample_count": 100,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.14011340000433847,
+    "mean": 0.08161784040405312
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxo2g1xk-03v8uk1m",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c4a-win-measure\\search-sub-iterator-O0-plain-1\\artifact.exe",
+      "llvm_ir_output": "D:\\Temp\\23c4a-win-measure\\search-sub-iterator-O0-plain-1\\artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+      "uses_runtime": true,
+      "runtime_components": [
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "9ed3fe7b69c60574cb5a9bb78e8f4f21ca696c525b0cfe3c0fe90391be86b9e4",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_array_new",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_release_weak"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 1288192,
+  "exe_sha256": "9ed3fe7b69c60574cb5a9bb78e8f4f21ca696c525b0cfe3c0fe90391be86b9e4",
+  "runtime_seconds": 3.7450812999741174,
+  "runtime_exit": 0,
+  "stdout_hex": "310a",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}

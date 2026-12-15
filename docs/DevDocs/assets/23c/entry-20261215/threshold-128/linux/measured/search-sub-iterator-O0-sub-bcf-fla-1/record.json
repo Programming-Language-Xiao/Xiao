@@ -1,0 +1,303 @@
+{
+  "case": "search-sub-iterator-O0-sub-bcf-fla-1",
+  "group": "search",
+  "source": "sub-iterator",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "level": 0,
+  "passes": [
+    "sub",
+    "bcf",
+    "fla"
+  ],
+  "trial": 1,
+  "argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23c4a-linux-measure/search-sub-iterator-O0-sub-bcf-fla-1/sub-iterator.xiao",
+    "-o",
+    "/root/23c4a-linux-measure/search-sub-iterator-O0-sub-bcf-fla-1/artifact.exe",
+    "-O0",
+    "--json",
+    "-sub",
+    "-bcf",
+    "-fla",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 34.34779958200001,
+  "sampled_tree_peak_rss": 367099904,
+  "process_peaks": [
+    {
+      "pid": 985,
+      "ppid": 705,
+      "name": "bun",
+      "rss": 6307840,
+      "peak_rss": 52674560
+    },
+    {
+      "pid": 1005,
+      "ppid": 985,
+      "name": "clang-23",
+      "rss": 20824064,
+      "peak_rss": 20824064
+    },
+    {
+      "pid": 1008,
+      "ppid": 985,
+      "name": "llc",
+      "rss": 26279936,
+      "peak_rss": 26279936
+    },
+    {
+      "pid": 1009,
+      "ppid": 985,
+      "name": "rustc",
+      "rss": 22659072,
+      "peak_rss": 22659072
+    },
+    {
+      "pid": 1019,
+      "ppid": 985,
+      "name": "clang-23",
+      "rss": 24977408,
+      "peak_rss": 24977408
+    },
+    {
+      "pid": 1020,
+      "ppid": 985,
+      "name": "clang-23",
+      "rss": 18677760,
+      "peak_rss": 25755648
+    },
+    {
+      "pid": 1022,
+      "ppid": 1020,
+      "name": "ld",
+      "rss": 3723264,
+      "peak_rss": 9785344
+    },
+    {
+      "pid": 1023,
+      "ppid": 985,
+      "name": "rustc",
+      "rss": 569344,
+      "peak_rss": 85393408
+    },
+    {
+      "pid": 1038,
+      "ppid": 985,
+      "name": "23c4a-core",
+      "rss": 25300992,
+      "peak_rss": 315830272
+    },
+    {
+      "pid": 1054,
+      "ppid": 1038,
+      "name": "opt",
+      "rss": 37187584,
+      "peak_rss": 41119744
+    },
+    {
+      "pid": 1057,
+      "ppid": 1038,
+      "name": "opt",
+      "rss": 27721728,
+      "peak_rss": 31916032
+    },
+    {
+      "pid": 1060,
+      "ppid": 1038,
+      "name": "opt",
+      "rss": 31346688,
+      "peak_rss": 33857536
+    },
+    {
+      "pid": 1063,
+      "ppid": 1038,
+      "name": "clang-23",
+      "rss": 36560896,
+      "peak_rss": 66146304
+    },
+    {
+      "pid": 1066,
+      "ppid": 1038,
+      "name": "clang-23",
+      "rss": 25513984,
+      "peak_rss": 25513984
+    },
+    {
+      "pid": 1069,
+      "ppid": 1038,
+      "name": "ld.lld",
+      "rss": 14508032,
+      "peak_rss": 92770304
+    }
+  ],
+  "sample_count": 1540,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.026918262999998888,
+    "mean": 0.022305438600389867
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxo3ad1r-3j3lbjj2",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": {
+      "kind": "obfuscation",
+      "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"20404e7085d6631c63cfc9d2729b6887c6cdfc102e9c1464fa967205d13acd72\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+    },
+    "artifact": null
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 8136960,
+  "exe_sha256": "4ec1dac8d74fcdfcd3a07e0146273eb247f9496bf15a5e90a7c43d60dca22c09",
+  "runtime_seconds": 0.002530043000007254,
+  "runtime_exit": 0,
+  "stdout_hex": "310a",
+  "stderr_hex": "",
+  "semantic_equal": true,
+  "counts": {
+    "sub": 1,
+    "bcf": 31,
+    "fla": 1
+  },
+  "cache_hit": false,
+  "identity": {
+    "source_ir_sha256": "7f7b2c3997ce2ca6367eb8a5b824e493fe950a5ff4517d44eb21e75b0adc4103",
+    "startup_sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b",
+    "final_ir_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a"
+  },
+  "snapshots": {
+    "input.ll": {
+      "bytes": 12828,
+      "sha256": "7f7b2c3997ce2ca6367eb8a5b824e493fe950a5ff4517d44eb21e75b0adc4103",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "optimized.ll": {
+      "bytes": 15408,
+      "sha256": "3b33199d7a59c1d0a97924ed1197c8cf7ca85bd32011052234c38381ae26a7a7",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "report.json": {
+      "bytes": 2573,
+      "sha256": "0705fb8824b6cda1ed8c92c52a9b5c1c04c8dd248b391620672bb6dda4e1cd16",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "obfuscated.ll": {
+      "bytes": 1275827,
+      "sha256": "7f2844419984c529e0c0cd4fbcc6ff7a1ad1a0a128f27b112f8a1b3f5124bee6",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "embedded.ll": {
+      "bytes": 2151182,
+      "sha256": "dda84799b734b96f3cf57ed0adbae7a5a92e0b8b90298fddda9eaf7425a18a70",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "backend.o": {
+      "bytes": 459472,
+      "sha256": "3afea4d438bcf9f3917c6268fa3adc957a70377916f29437646d70303c77b482",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    }
+  },
+  "per_function": [
+    {
+      "name": "xiao_entry",
+      "insts": {
+        "after": 14309,
+        "before": 134
+      },
+      "passes": [
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.008395522388059701,
+          "changed": true,
+          "delta_insts": 10,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "substitution",
+          "insts_after": 144,
+          "insts_before": 134,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.345615671641791,
+          "changed": true,
+          "delta_insts": 5784,
+          "eligible": true,
+          "eligible_sites": 31,
+          "id": "bcf",
+          "insts_after": 5928,
+          "insts_before": 144,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 31
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.8342467350746269,
+          "changed": true,
+          "delta_insts": 8381,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 14309,
+          "insts_before": 5928,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "budget": {
+        "enabled": true,
+        "limit": 17152,
+        "remaining": 2843,
+        "utilization": 0.8342467350746269
+      }
+    }
+  ],
+  "ir": {
+    "input_bytes": 12828,
+    "optimized_bytes": 15408,
+    "obfuscated_bytes": 1275827,
+    "startup_bytes": 143,
+    "reconstructed_final_bytes": 1275950,
+    "growth_with_startup": 99.46601184908013,
+    "growth_without_startup": 99.45642344870596,
+    "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+    "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+    "matches_identity": true
+  },
+  "object_bytes": 459472,
+  "machine_code": {
+    "argv": [
+      "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-objdump",
+      "--disassemble-symbols=xiao_entry",
+      "/root/23c4a-linux-measure/search-sub-iterator-O0-sub-bcf-fla-1/captured-backend.o"
+    ],
+    "exit": 0,
+    "bytes": 1747078,
+    "sha256": "256883c66e746a2912e49b2c9f7c9ce15f891d8563fb7cc0da2be1b1105005bb",
+    "scope": "user entry of captured backend object"
+  },
+  "finished": true
+}

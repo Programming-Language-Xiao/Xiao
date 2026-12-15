@@ -1,0 +1,1015 @@
+
+running 26 tests
+test tests::archive_index_entry_validation_is_symmetric ... ok
+test tests::archive_index_extended_metadata_round_trips_without_changing_old_fields ... ok
+test tests::archive_index_generator_follows_its_schema_version ... ok
+test tests::archive_index_rejects_unknown_required_features ... ok
+test tests::archive_rejects_unknown_capabilities_and_overflowing_interface_version ... ok
+test tests::archive_requirements_round_trip_is_canonical ... ok
+test tests::archive_requires_new_feature_and_version_fields ... ok
+test tests::cleanup_archive_reference_protects_its_object ... ok
+test tests::cleanup_plan_defers_invalid_object_isolation_until_apply ... ok
+test tests::cleanup_plan_protects_project_lock_references_and_apply_is_explicit ... ok
+test tests::cleanup_rechecks_references_added_after_plan_creation ... ok
+test tests::cleanup_reference_source_failure_is_conservative ... ok
+test tests::cleanup_revalidates_and_quarantines_object_changed_after_plan ... ok
+test tests::conservative_reference_set_protects_objects_when_sources_are_unavailable ... ok
+test tests::corrupt_object_is_quarantined ... ok
+test tests::digest_and_sharded_xiaoc_object_are_deterministic ... ok
+test tests::global_index_can_rebuild_from_verified_objects_and_query_both_directions ... ok
+test tests::index_store_commits_global_snapshot_atomically ... ok
+test tests::indexes_remain_readable_while_their_write_locks_are_held ... ok
+test tests::indexes_round_trip_deterministically_and_reject_unknown_major ... ok
+test tests::interrupted_object_write_cleans_temporary_input ... ok
+test tests::new_archive_feature_rejects_legacy_reader_without_changing_global_index ... ok
+test tests::objects_are_read_only_and_hash_collisions_quarantine_both_inputs ... ok
+test tests::scan_quarantines_objects_with_invalid_names_or_shards ... ok
+test tests::xiaoc_validation_comes_from_authoritative_codec ... ok
+test tests::seeded_index_mutations_never_panic_and_are_rejected_without_io_errors ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 33 tests
+test encode::tests::bad_references_and_fixed_width_overflow_are_rejected ... ok
+test encode::tests::all_opcodes_and_abi_fields_round_trip_in_both_widths ... ok
+test encode::tests::check_expected_type_round_trips_in_both_widths ... ok
+test encode::tests::damaged_inputs_are_rejected_structurally ... ok
+test encode::tests::decoded_intrinsic_ids_are_checked_in_both_operand_widths ... ok
+test encode::tests::fixed_width_reports_the_overflowing_handler_binding ... ok
+test encode::tests::module_dependency_direction_is_acyclic ... ok
+test encode::tests::resource_constant_is_rejected_with_fatal_identity_at_encode_boundary ... ok
+test encode::tests::scalar_and_release_tags_have_one_bidirectional_mapping ... ok
+test encode::tests::set_tags_have_explicit_bidirectional_mapping ... ok
+test encode::tests::unsigned_and_signed_leb128_cover_integer_boundaries ... ok
+test liveness::tests::does_not_invent_fallthrough_and_tracks_explicit_branch ... ok
+test liveness::tests::protected_blocks_keep_handler_inputs_live ... ok
+test liveness::tests::release_plan_is_an_indirect_register_use ... ok
+test lower::expr::tests::unresolved_type_variables_keep_set_only_operators_and_membership_lowerable ... ok
+test optimize::tests::o0_skips_semantic_passes_without_claiming_optimization ... ok
+test optimize::tests::optimization_pipeline_preserves_observable_operation_families ... ok
+test optimize::tests::standard_passes_report_snapshots_and_skip_reasons ... ok
+test optimize::tests::unreachable_block_pass_remaps_targets_and_keeps_execution_blocks ... ok
+test optimize::tests::unreachable_protected_region_is_kept_for_handler_remapping ... ok
+test sig::tests::intrinsic_id_round_trips_full_u32_through_two_u16_slots ... ok
+test sig::tests::zero_intrinsic_id_is_preserved_for_validator_rejection ... ok
+test verify::tests::finally_subroutine_cannot_fall_through_into_continuation ... ok
+test verify::tests::production_entry_distinguishes_known_unsupported ... ok
+test verify::tests::production_entry_rejects_resource_constant_boundary ... ok
+test verify::tests::production_entry_rejects_unsupported_as_internal_error ... ok
+test verify::tests::program_level_categories_are_not_used_for_function_validation ... ok
+test xiaoc::tests::inferred_concurrency_types_require_abi_features_before_vm_load ... ok
+test xiaoc::tests::malformed_random_bytes_never_panic ... ok
+test xiaoc::tests::rejects_truncation_overlap_unknown_required_and_compression ... ok
+test xiaoc::tests::round_trip_is_deterministic_and_variable_length_header_is_supported ... ok
+test xiaoc::tests::runtime_requirements_reject_unknown_features_and_old_abi ... ok
+test encode::tests::concurrency_plans_round_trip_in_both_widths ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+
+running 105 tests
+test artifact::link_tests::runtime_components_match_release_archive_exports ... ignored, Linux 原生维护需要 release Runtime、clang 和 LLVM 工具
+test artifact::tests::bound_coff_map_rejects_unclassified_runtime_symbol ... ok
+test artifact::tests::composition_keeps_declared_and_observed_components_separate ... ok
+test artifact::tests::debug_symbol_is_required_only_for_debug_artifacts ... ok
+test artifact::tests::declared_runtime_component_is_observable_for_each_format ... ok
+test artifact::tests::declares_link_dependencies_of_reachable_runtime_symbols ... ok
+test artifact::tests::derives_reachable_runtime_components_from_llvm_control_flow ... ok
+test artifact::tests::dynamic_artifact_reports_runtime_dependency_fact ... ok
+test artifact::tests::keeps_unclassified_runtime_symbols_visible ... ok
+test artifact::tests::maps_runtime_symbols_to_declared_component_names ... ok
+test artifact::tests::normalizes_macho_leading_underscore_without_touching_other_symbols ... ok
+test artifact::tests::parses_arm64_slice_from_fat_macho ... ok
+test artifact::tests::parses_controlled_elf_symbols ... ok
+test artifact::tests::parses_controlled_macho_symbols_and_normalizes_prefix ... ok
+test artifact::tests::parses_controlled_pe_coff_symbols ... ok
+test artifact::tests::parses_fat_macho_slice_with_independent_endianness ... ok
+test artifact::tests::pe_symbol_table_status_reflects_actual_coff_table ... ok
+test artifact::tests::readable_coff_rejects_unclassified_runtime_symbol ... ok
+test artifact::tests::rejects_byte_offset_that_cannot_fit_usize ... ok
+test artifact::tests::skips_elf_file_records_without_hiding_runtime_functions ... ok
+test artifact::tests::static_artifact_with_runtime_dependency_is_rejected ... ok
+test artifact::tests::static_artifact_with_runtime_symbol_is_rejected ... ok
+test artifact::tests::stripped_symbol_tables_are_not_accepted_as_trimming_evidence ... ok
+test artifact::tests::symbol_table_comparison_never_equates_unavailable_reports ... ok
+test artifact::tests::verifies_release_debug_and_stripped_modes_independently ... ok
+test baseline::tests::median_and_noise_are_stable ... ok
+test baseline::tests::rejects_non_finite_samples_and_exposes_noise_gate ... ok
+test baseline::tests::rejects_uncontrolled_sample_shapes ... ok
+test dynamic::imports::tests::namespace_selection_does_not_expand_unselected_siblings ... ok
+test dynamic::release::storage_tests::only_literal_alloca_counts_can_move_to_entry ... ok
+test native_concurrency::tests::duplicate_spans_are_rejected ... ok
+test native_concurrency::tests::metadata_must_match_one_typed_call_and_cannot_intercept_another_module ... ok
+test native_concurrency::tests::module_concurrency_is_rejected_structurally ... ok
+test native_concurrency::tests::orphan_concurrency_facts_are_rejected ... ok
+test native_concurrency::tests::plan_indexes_ir_calls_without_name_resolution ... ok
+test native_concurrency::tests::unknown_operation_is_fail_closed ... ok
+test native_metadata::tests::b8_3b_native_metadata_network ... ok
+test native_metadata::tests::native_metadata_codec_is_bounded_and_exact ... ok
+test native_metadata::tests::native_metadata_does_not_scan_for_magic ... ok
+test dynamic::architecture_tests::module_dependency_direction_is_acyclic ... ok
+test native_metadata::tests::native_metadata_emission_uses_the_declared_target ... ok
+test native_metadata::tests::native_metadata_requirements_reject_incompatible_inputs ... ok
+test obfuscation::identity_budget::tests::small_limits_and_expired_deadline_fail_closed ... ok
+test obfuscation::inputs::tests::inventory_enumeration_preserves_budget_diagnostic ... ok
+test obfuscation::inputs::tests::inventory_small_limits_depth_timeout_and_symlink_directory_skip ... ok
+test obfuscation::inputs::tests::msvc_directives_and_unix_names_normalize_without_accepting_unknown_flags ... ok
+test obfuscation::inputs::tests::named_library_requires_one_content_path_and_changes_digest ... ok
+test obfuscation::inputs::tests::per_directory_archive_shadows_later_shared_and_same_tier_conflict_rejects ... ok
+test obfuscation::inputs::tests::pinned_lld_trace_matches_first_directory_archive_selection ... ignored, requires fixed LLVM 23.1.7 toolchain
+test obfuscation::inputs::tests::shared_library_precedes_archive_and_equal_priority_duplicates_reject ... ok
+test obfuscation::inputs::tests::trusted_local_assumption_accepts_proof_limitations_but_not_missing_paths ... ok
+test obfuscation::link_plan::tests::darwin_lto_hint_is_stripped_only_with_absolute_lib_lto_path ... ok
+test obfuscation::link_plan::tests::quote_parser_and_search_filter_keep_only_explicit_order ... ok
+test obfuscation::link_plan::tests::search_inputs_and_multiple_or_compiler_commands_fail_closed ... ok
+test obfuscation::link_text::tests::identity_memory_fixture ... ignored, isolated RSS fixture; run explicitly and measure process peak
+test obfuscation::link_text::tests::recursive_identity_obeys_global_node_byte_and_deadline_budgets ... ok
+test obfuscation::link_text::tests::strict_scripts_and_tapi_bind_actual_reference_contents ... ok
+test obfuscation::link_text::tests::relative_names_library_tokens_cycles_and_depth_are_bound_or_rejected ... ok
+test obfuscation::link_text::tests::tapi_dotted_arch_suffixes_preserve_host_match_and_token_rejection ... ok
+test obfuscation::link_text::tests::tapi_multi_document_subset_checks_every_document ... ok
+test obfuscation::link_text::tests::tapi_nested_keys_are_not_top_level_duplicates ... ok
+test obfuscation::link_text::tests::tapi_rejections_report_specific_stages_without_changing_admission ... ok
+test obfuscation::link_text::tests::tapi_requires_manifest_root_and_host_system_structure ... ok
+test obfuscation::link_text::tests::tapi_schema_is_bounded_and_rejects_prefix_only_or_binary_stubs ... ok
+test obfuscation::link_text::tests::text_cap_tokens_and_native_single_read_accounting ... ok
+test obfuscation::process::ir_size_tests::approved_growth_preserves_hard_cap_and_failure_boundary ... ok
+test obfuscation::process::monitor_tests::group_measurement_sums_children_and_rejects_bad_output ... ok
+test obfuscation::tests::atomic_publish_replaces_whole_file_and_failures_preserve_old_bytes ... ok
+test obfuscation::tests::auxiliary_ir_is_rejected_without_touching_existing_or_unwritable_targets ... ok
+test obfuscation::tests::budget_fixture ... ignored, only launched as an isolated process by budget tests
+test obfuscation::tests::config_is_lossless_normalized_and_redacted ... ok
+test obfuscation::tests::crash_fixture ... ignored, only launched by the isolated crash mapping test
+test obfuscation::tests::each_requested_pass_must_report_changed ... ok
+test obfuscation::tests::embedded_identity_is_framed_and_integrity_checked ... ok
+test obfuscation::tests::missing_duplicate_and_unsupported_records_fail_closed ... ok
+test obfuscation::tests::staging_failure_preserves_existing_executable ... ok
+test obfuscation::tests::startup_is_not_sent_to_obfuscation_and_definition_ids_are_stable ... ok
+test obfuscation::tools::tests::http_inputs_are_conditional_ordered_content_bound_and_fail_closed ... ok
+test obfuscation::tools::tests::isolated_crashing_process_maps_to_pass_crash ... ok
+test obfuscation::tools::tests::linker_scripts_and_thin_archives_cannot_hide_unbound_inputs ... ok
+test obfuscation::tools::tests::linux_startup_manifest_orders_before_and_after_inputs ... ok
+test obfuscation::tools::tests::real_opt_invalid_ir_and_missing_registration_fail_closed ... ok
+test obfuscation::tools::tests::trusted_local_policy_still_rejects_observed_file_replacement_before_execution ... ok
+test optimization::tests::extension_switches_are_explicitly_rejected_until_frozen ... ok
+test optimization::tests::plan_keeps_extensions_off_and_fingerprint_stable ... ok
+test optimization::tests::runtime_report_explains_retained_and_removed_components ... ok
+test reproducible::tests::binary_layout_whitelist_is_explicit ... ok
+test reproducible::tests::normalizes_debug_paths_in_place_and_records_offsets ... ok
+test reproducible::tests::normalizes_elf_gnu_build_id ... ok
+test reproducible::tests::normalizes_paths_times_and_symbol_order ... ok
+test reproducible::tests::normalizes_pe_debug_directory_timestamp ... ok
+test reproducible::tests::normalizes_pe_timestamp_and_records_the_field ... ok
+test reproducible::tests::records_unix_and_windows_path_fields_separately ... ok
+test target::tests::controlled_targets_validate_equally ... ok
+test target::tests::host_target_architecture_matches_compile_time_target ... ok
+test target::tests::invalid_fixed_width_and_format_are_rejected ... ok
+test toolchain::tests::native_library_list_is_fingerprinted ... ok
+test toolchain::tests::normalizes_case_insensitive_windows_tokens ... ok
+test toolchain::tests::parses_windows_native_static_libraries ... ok
+test toolchain::tests::posix_startup_shim_waits_for_readiness ... ok
+test toolchain::tests::preserves_unix_native_static_libraries ... ok
+test toolchain::tests::rejects_missing_native_static_library_marker ... ok
+test toolchain::tests::startup_shim_embeds_only_diagnostics_basename ... ok
+test toolchain::tests::windows_startup_shim_opens_console_and_waits_for_readiness ... ok
+test obfuscation::tests::process_budget_terminates_and_reaps_timeout_and_memory ... ok
+
+test result: ok. 100 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 1.73s
+
+
+running 8 tests
+test parser::tests::parses_static_project_config ... ok
+test parser::tests::rejects_colon_dictionary_separator ... ok
+test parser::tests::rejects_executable_values ... ok
+test validation::tests::accepts_optimization_configuration_fields ... ok
+test validation::tests::rejects_invalid_optimization_level ... ok
+test validation::tests::rejects_unknown_project_field ... ok
+test validation::tests::rejects_unsafe_export_path ... ok
+test validation::tests::requires_project_identity_for_project_entry ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 18 tests
+test tests::accumulator_uses_first_error_as_primary ... ok
+test tests::builds_error_with_span ... ok
+test tests::container_errors_keep_stable_identity ... ok
+test tests::builtin_localized_facade_preserves_report_identity ... ok
+test tests::distinguishes_fatal_report ... ok
+test tests::division_by_zero_keeps_operator_identity ... ok
+test tests::error_type_registry_is_finite_and_shared ... ok
+test tests::keeps_error_context_and_stack ... ok
+test tests::localized_report_keeps_runtime_reason_parameter ... ok
+test tests::localized_report_uses_catalog_and_preserves_default_text ... ok
+test tests::preserves_backend_location ... ok
+test tests::numeric_foundation_errors_have_distinct_identity_and_catalog_entries ... ok
+test tests::preserves_language_independent_params ... ok
+test tests::reports_suppressed_without_replacing_primary ... ok
+test window::tests::activation_is_persistent_and_absent_for_release_shape ... ok
+test window::tests::diagnostic_frame_round_trips ... ok
+test window::tests::fatal_events_use_fatal_level ... ok
+test window::tests::oversized_frame_is_rejected_before_allocation ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 7 tests
+test tests::declaration_head_covers_common_shapes ... ok
+test tests::declaration_end_line_uses_full_item_span ... ok
+test tests::outline_defaults_to_false ... ok
+test tests::outline_lines_match_line_and_end_line ... ok
+test tests::parses_public_and_private_items ... ok
+test tests::rejects_unsupported_protocol_version ... ok
+test tests::reports_parse_errors ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 76 tests
+test compatibility::tests::matrix_contains_no_unfrozen_migration_claim ... ok
+test compatibility::tests::matrix_is_generated_from_current_versions_and_has_every_axis ... ok
+test compatibility::tests::standard_library_identity_is_parallel_to_existing_compatibility_versions ... ok
+test diagnostics::tests::disconnected_window_does_not_change_event_handling ... ok
+test diagnostics::tests::focus_rules_match_module_and_source ... ok
+test diagnostics::tests::missing_terminal_renderer_is_an_explicit_startup_failure ... ok
+test diagnostics::tests::persistent_diagnostic_logs_redact_sensitive_payloads ... ok
+test diagnostics::tests::real_terminal_session_is_environment_gated ... ignored, 需要真实终端模拟器；准备方式见 10D §4.2
+test diagnostics::tests::runtime_events_keep_required_structured_identity ... ok
+test diagnostics::tests::runtime_error_events_keep_localized_message_fields ... ok
+test diagnostics::tests::terminal_candidates_forward_locale ... ok
+test diagnostics::tests::terminal_candidates_have_stable_platform_order ... ok
+test diagnostics::tests::unwritable_log_target_is_reported_without_startup_failure ... ok
+test module_loader::tests::executable_standard_module_registration_is_explicit ... ok
+test module_loader::tests::removed_standard_library_module_is_not_loadable ... ok
+test protocol::architecture_tests::module_dependency_direction_is_acyclic ... ok
+test protocol::package_view::tests::active_and_global_views_do_not_leak ... ok
+test protocol::package_view::tests::duplicate_roots_are_rejected ... ok
+test protocol::package_view::tests::interface_query_does_not_execute_module ... ok
+test protocol::tests::artifact_runtime_facts_round_trip ... ok
+test protocol::tests::build_rejects_unknown_target_before_toolchain ... ok
+test protocol::tests::build_request_round_trips_toolchain_and_config_fields ... ok
+test protocol::tests::cache_clean_protocol_deletes_unreferenced_objects ... ok
+test protocol::tests::cache_clean_protocol_reads_archive_references ... ok
+test protocol::tests::cache_clean_protocol_reads_project_lock_from_directory ... ok
+test protocol::tests::cache_clean_protocol_rejects_broken_archive_before_deleting ... ok
+test protocol::tests::cache_list_returns_structured_result ... ok
+test protocol::tests::debug_build_requires_diagnostics_path ... ok
+test protocol::tests::diagnostics_component_is_staged_next_to_executable ... ok
+test protocol::tests::diagnostics_component_staging_distinguishes_existing_source ... ok
+test protocol::tests::environment_request_generates_stable_metadata ... ok
+test protocol::tests::frame_and_request_errors_keep_distinct_codes ... ok
+test protocol::tests::frame_uses_eight_byte_big_endian_payload_length ... ok
+test protocol::tests::hello_advertises_test_capability ... ok
+test protocol::tests::obfuscation_auxiliary_ir_rejected_before_tools_preserves_old_output ... ok
+test protocol::tests::obfuscation_core_rejects_invalid_configuration_before_source_or_tools ... ok
+test protocol::tests::obfuscation_wire_rejects_every_non_native_entry_before_deserialization ... ok
+test protocol::tests::obfuscation_wire_rejects_lto_before_tools ... ok
+test protocol::tests::package_request_missing_lock_does_not_create_environment ... ok
+test protocol::tests::protocol_run_accepts_nonzero_optimization_level ... ok
+test protocol::tests::read_frame_accepts_clean_eof_and_rejects_truncation ... ok
+test protocol::tests::read_frame_rejects_oversized_payload_before_allocating ... ok
+test protocol::tests::real_source_run_maps_cancel_to_artifact_rejected ... ok
+test protocol::tests::real_source_run_returns_structured_result_without_text_parsing ... ok
+test protocol::tests::repl_packages_request_validates_environment_without_renaming_package_operation ... ok
+test protocol::tests::run_archive_honors_zero_timeout_before_reading_archive ... ok
+test protocol::tests::run_archive_missing_file_has_stable_error ... ok
+test protocol::tests::run_environment_admission_has_stable_diagnostics ... ok
+test protocol::tests::run_environment_omission_and_explicit_empty_are_distinct ... ok
+test protocol::tests::run_environment_rejects_malformed_wire_pairs ... ok
+test protocol::tests::run_environment_round_trips_and_admits_explicit_pairs ... ok
+test protocol::tests::run_locale_is_optional_and_does_not_change_machine_error_fields ... ok
+test protocol::tests::run_locale_renders_known_message_and_preserves_missing_id_with_params ... ok
+test protocol::tests::runtime_config_can_be_replaced ... ok
+test protocol::tests::runtime_config_freeze_is_deterministic_and_validated ... ok
+test protocol::tests::service_requires_hello_as_first_frame ... ok
+test protocol::tests::service_round_trips_hello_run_and_shutdown_frames ... ok
+test protocol::tests::test_locale_renders_diagnostics_inside_each_case ... ok
+test protocol::tests::test_request_preserves_case_order_and_aggregates_results ... ok
+test protocol::tests::test_request_rejects_empty_case_list ... ok
+test protocol::tests::verify_missing_artifact_has_stable_error ... ok
+test protocol::tests::version_mismatch_is_machine_readable ... ok
+test run::tests::cancellation_and_zero_timeout_are_structured_control_errors ... ok
+test run::tests::concurrency_pool_submit_wait_shutdown_reaches_vm ... ok
+test run::tests::concurrency_runtime_create_spawn_join_reaches_vm ... ok
+test run::tests::concurrency_shared_and_lock_reaches_vm ... ok
+test run::tests::corrupted_tac_is_rejected_before_execution ... ok
+test run::tests::frontend_failure_keeps_structured_diagnostics ... ok
+test run::tests::fs_cleanup_report_is_suppressed_under_the_driver_control_identity ... ok
+test run::tests::migrated_intrinsics_keep_existing_vm_semantics ... ok
+test run::tests::nonzero_optimization_levels_run_through_bytecode_pipeline ... ok
+test run::tests::print_intrinsic_reaches_vm_output_event ... ok
+test run::tests::removal_verification_print_contract_and_vm_binding ... ok
+test run::tests::runs_frontend_to_vm_without_an_entry_override ... ok
+test run::tests::structurally_invalid_tac_uses_internal_diagnostic ... ok
+test module_loader::tests::cmath_source_removal_is_observed_by_the_actual_vm_loader ... ok
+
+test result: ok. 75 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 51.76s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test tests::array_push_contract_is_active_and_bound_on_both_paths ... ok
+test tests::capability_bits_cover_standard_streams_and_reject_unknown_bits ... ok
+test tests::cmath_fifteen_declarations_keep_the_frozen_identity_and_parameters ... ok
+test tests::env_parameters_and_symbols_match_the_active_contract ... ok
+test tests::error_code_has_a_unique_owned_string_contract ... ok
+test tests::explicit_division_binding_preserves_source_order_and_rejects_ambiguous_shapes ... ok
+test tests::fs_parameters_and_symbols_match_the_active_contract ... ok
+test tests::generated_table_is_valid_and_zero_is_rejected ... ok
+test tests::log_declaration_rejects_incorrect_shape ... ok
+test tests::log_id_has_an_active_vm_only_contract ... ok
+test tests::print_is_variadic_and_returns_none ... ok
+test tests::removed_ids_remain_tombstones ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 1 test
+test lower::tests::runtime_check_kind_bridge_is_exhaustive ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test model::tests::boundary_facts_reject_reserved_zero_runtime_ids ... ok
+test model::tests::boundary_type_classification_uses_type_identity ... ok
+test model::tests::direct_fact_registration_is_deterministically_deduplicated ... ok
+test model::tests::explicit_spawn_and_submit_produce_both_boundary_facts ... ok
+test model::tests::ordinary_handle_and_lock_guard_are_rejected_without_name_inspection ... ok
+test model::tests::runtime_id_facts_are_deterministic_and_idempotent ... ok
+test model::tests::shared_mut_cross_runtime_and_runtime_id_conflict_are_rejected ... ok
+test model::tests::task_suspend_only_produces_task_boundary ... ok
+test model::tests::typed_values_are_accepted_by_spawn_shorthand ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 4 tests
+test tests::child_process_holds_lock_until_parent_kills_it ... ok
+test tests::owner_lock_is_removed_on_drop ... ok
+test tests::owner_payload_contains_only_lock_identity_fields ... ok
+test tests::lock_is_recovered_after_holding_process_is_terminated ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test differential::tests::compares_output_error_exit_code_and_drop_order ... ok
+test differential::tests::equal_observations_have_no_difference ... ok
+test differential::tests::four_way_suite_keeps_six_language_fields_and_ignores_cost_fields ... ok
+test differential::tests::input_suite_executes_each_input_for_both_o0_sides ... ok
+test differential::tests::named_comparison_reuses_the_same_field_order_and_names_sides ... ok
+test differential::tests::process_termination_keeps_exit_and_signal_distinct ... ok
+test differential::tests::suite_sorts_cases_and_reports_o0_honestly ... ok
+test differential::tests::three_way_suite_compares_random_sequence_and_all_sides ... ok
+test pipeline::tests::explicit_pass_failure_is_blocked_with_last_valid_snapshot ... ok
+test pipeline::tests::normalizes_config_and_fingerprint_independently_of_input_order ... ok
+test pipeline::tests::o0_runs_normalization_and_validation_without_semantic_pass ... ok
+test pipeline::tests::pass_can_read_facts_without_mutating_them ... ok
+test pipeline::tests::pass_output_is_validated_and_failure_keeps_last_valid_snapshot ... ok
+test pipeline::tests::placeholder_level_reports_skip_instead_of_claiming_optimization ... ok
+test pipeline::tests::skipped_pass_keeps_its_input_snapshot ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 8 tests
+test credentials::tests::aliases_without_environment_names_remain_valid ... ok
+test credentials::tests::debug_never_contains_token ... ok
+test credentials::tests::fallback_requires_exact_permissions ... ok
+test federation_cache::tests::failed_commit_retains_previous_index ... ok
+test fetch::tests::links_and_duplicate_paths_are_rejected ... ok
+test fetch::tests::unsafe_names_are_rejected_before_any_write ... ok
+test lockfile::tests::interrupted_temporary_write_preserves_existing_target ... ok
+test remote::tests::locked_tag_is_checked_even_when_source_object_is_cached ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 420 tests
+test abi::abi_args::tests::abi_validates_before_replacing_owned_output ... ok
+test abi::abi_cmath::tests::all_entries_reject_missing_or_mismatched_handles_without_pending_changes ... ok
+test abi::abi_cmath::tests::all_entries_reject_nonfinite_inputs_and_keep_owned_output_on_error ... ok
+test abi::abi_cmath::tests::all_entries_reject_required_null_pointers_without_mutating_state ... ok
+test abi::abi_cmath::tests::all_entries_reject_unknown_tags_aliases_and_malformed_boolean ... ok
+test abi::abi_cmath::tests::all_entries_replace_owned_output_and_keep_pending_on_success ... ok
+test abi::abi_cmath::tests::all_entries_report_known_wrong_types_before_parsing_numeric_payloads ... ok
+test abi::abi_cmath::tests::binary_type_errors_precede_nonfinite_math_checks ... ok
+test abi::abi_cmath::tests::float_math_does_not_require_payload_allocation ... ok
+test abi::abi_cmath::tests::malformed_output_structure_preserves_pending_before_math ... ok
+test abi::abi_concurrency::tests::completed_child_cancellation_uses_vm_error_normalization_and_keeps_cleanup_error ... ok
+test abi::abi_concurrency::tests::current_runtime_is_stable_and_child_uses_bound_runtime_context ... ok
+test abi::abi_concurrency::tests::detached_trampoline_failure_keeps_error_identity_and_runtime_id ... ok
+test abi::abi_concurrency::tests::entry_close_drain_failure_preserves_primary_and_suppressed ... ok
+test abi::abi_concurrency::tests::join_rejects_shared_mut_result_owned_by_child_runtime ... ok
+test abi::abi_concurrency::tests::lock_guard_rejects_cross_thread_use ... ok
+test abi::abi_cmath::tests::all_abi_results_match_formal_reference_errors_signs_and_ulp ... ok
+test abi::abi_concurrency::tests::native_blocked_lock_wait_is_cancelled_by_host_token ... ok
+test abi::abi_concurrency::tests::native_cleanup_checkpoint_defers_repeated_cancellation ... ok
+test abi::abi_concurrency::tests::native_error_checkpoint_preserves_primary_and_suppressed ... ok
+test abi::abi_concurrency::tests::native_error_frames_are_appended_during_unwind ... ok
+test abi::abi_concurrency::tests::native_external_cancellation_checks_safe_point_wait_and_lock_wait ... ok
+test abi::abi_concurrency::tests::native_finish_close_error_is_suppressed_under_primary ... ok
+test abi::abi_concurrency::tests::native_first_cancellation_inside_finally_is_delivered ... ok
+test abi::abi_concurrency::tests::native_shared_boundary_releases_every_transfer_alias ... ok
+test abi::abi_concurrency::tests::native_shared_mut_lock_round_trips_and_writes_value ... ok
+test abi::abi_concurrency::tests::native_trampoline_resets_worker_checkpoint_and_inherits_locale ... ok
+test abi::abi_concurrency::tests::native_trampoline_spawn_join_round_trips_scalar_result ... ok
+test abi::abi_concurrency::tests::native_xcon_maximum_depth_round_trips_through_trampoline ... ok
+test abi::abi_concurrency::tests::public_release_reclaims_shared_box_and_boundaries_reject_thread_local_handles ... ok
+test abi::abi_concurrency::tests::retain_release_race_is_serialized_until_box_reclamation ... ok
+test abi::abi_concurrency::tests::runtime_and_pool_values_use_opaque_concurrency_tag ... ok
+test abi::abi_concurrency::tests::shared_creation_rejects_a_closed_current_runtime ... ok
+test abi::abi_concurrency::tests::trampoline_error_identity_returns_to_joining_thread ... ok
+test abi::abi_concurrency::tests::unsupported_operation_is_explicitly_rejected ... ok
+test abi::abi_concurrency::tests::vm_release_trace_includes_concurrency_external_objects ... ok
+test abi::abi_concurrency::tests::wait_rejects_shared_mut_result_owned_by_pool_runtime ... ok
+test abi::abi_crypto::tests::b7b_abi_output_allocation_can_retry ... ok
+test abi::abi_crypto::tests::b7b_abi_owned_borrowed_and_boundaries ... ok
+test abi::abi_crypto::tests::b7b_abi_tls_queue_and_deadline ... ok
+test abi::abi_data::tests::data_abi_borrows_and_preserves_output ... ok
+test abi::abi_data::tests::native_tools_abi_owns_results_and_preserves_slots ... ok
+test abi::abi_data::tests::numeric_abi_borrows_and_preserves_output ... ok
+test abi::abi_env::log_tests::native_log_checks_both_capabilities_before_admission ... ok
+test abi::abi_env::log_tests::native_log_faults_preserve_bytes_and_attempts ... ok
+test abi::abi_env::log_tests::native_log_operation_timeout_keeps_written_bytes ... ignored, 原生 ABI 专项使用真实十秒期限
+test abi::abi_env::log_tests::native_log_run_cancellation_precedes_deadline ... ok
+test abi::abi_env::log_tests::native_log_task_cancellation_keeps_run_quota ... ok
+test abi::abi_env::tests::env_abi_cancelled_writes_and_removals_preserve_the_shared_view ... ok
+test abi::abi_env::tests::env_abi_fatal_does_not_unwind_or_replace_the_output ... ok
+test abi::abi_env::tests::env_abi_runtime_deadline_preserves_value_entries_and_bytes ... ok
+test abi::abi_env::tests::env_abi_status_output_and_ownership ... ok
+test abi::abi_concurrency::tests::malformed_xcon_never_enters_native_trampoline ... ok
+test abi::abi_env::tests::env_native_injection_distinguishes_omission_empty_and_explicit_bytes ... ok
+test abi::abi_fs::tests::fs_abi_shapes_types_capabilities_and_output_slot ... ok
+test abi::abi_io::tests::capability_context_rejects_stdin_before_input ... ok
+test abi::abi_io::tests::capability_context_rejects_stdout_before_output ... ok
+test abi::abi_io::tests::removal_verification_input_wrapper_rejects_invalid_prompt_flag ... ok
+test abi::abi_io::tests::removal_verification_print_wrapper_rejects_null_nonempty_input ... ok
+none
+test abi::abi_io::tests::removal_verification_print_wrapper_writes_stdout_behavior ... ok
+test abi::abi_lfloat_divide::tests::external_raw_text_keeps_error_order_and_ownership ... ok
+test abi::abi_lfloat_divide::tests::parameter_errors_precede_zero_and_all_failures_preserve_output ... ok
+test abi::abi_lfloat_divide::tests::replaces_owned_output_and_preserves_pending_on_success ... ok
+test abi::abi_lfloat_divide::tests::structural_failures_do_not_touch_pending_or_output ... ok
+test abi::abi_resource::tests::capability_is_checked_before_open_and_io_errors_keep_reason ... ok
+test abi::abi_resource::tests::directory_open_validates_directory_and_non_utf8_is_rejected ... ok
+test abi::abi_resource::tests::every_entry_checks_capabilities_before_decoding_arguments ... ok
+test abi::abi_resource::tests::open_read_close_and_closed_alias_are_stable ... ok
+test abi::abi_resource::tests::process_abi_checks_capabilities_before_arguments ... ok
+test abi::abi_resource::tests::process_abi_roundtrip_and_close_preserve_capability_and_alias_state ... ok
+test abi::abi_tables::tests::native_constructor_rejects_an_occupied_output_slot ... ok
+test abi::abi_tables::tests::native_descriptor_rejects_invalid_metadata_before_allocation ... ok
+test abi::abi_tables::tests::native_drop_failure_is_suppressed_by_existing_primary ... ok
+test abi::abi_tables::tests::native_drop_view_is_readonly_and_expires ... ok
+test abi::abi_tables::tests::native_fatal_skips_drop_and_ordinary_drop_error_is_reported ... ok
+test abi::abi_tables::tests::native_init_failure_preserves_cause_and_cleanup_error ... ok
+test abi::abi_tables::tests::native_method_rejects_wrong_signature_arguments_and_result ... ok
+test abi::abi_tables::tests::native_methods_copy_metadata_and_balance_borrowed_receiver ... ok
+test abi::abi_env::tests::env_injection_bounds_raw_bytes_before_decoding ... ok
+test abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure ... ok
+test abi::error_code_tests::borrowed_view_survives_releasing_a_different_alias ... ok
+test abi::error_code_tests::copied_result_survives_source_release_and_copy_failure_keeps_alias ... ok
+test abi::error_code_tests::failure_statuses_preserve_both_output_fields_and_pending ... ok
+test abi::error_code_tests::success_borrows_exact_bytes_without_allocating_or_touching_pending ... ok
+test abi::numeric_identity_tests::borrowed_value_restore_preserves_output_on_numeric_failure ... ok
+test abi::numeric_identity_tests::constructors_reject_semantic_payloads_through_existing_pending_errors ... ok
+test abi::numeric_identity_tests::frozen_numeric_errors_reuse_existing_runtime_status ... ok
+test abi::numeric_identity_tests::numeric_handles_restore_shared_identity_without_mutating_inputs ... ok
+test abi::tests::abi_compatibility_accepts_old_minor_and_rejects_unsupported_versions ... ok
+test abi::tests::array_round_trip_copies_values ... ok
+test abi::tests::diagnostic_ready_failure_cleans_session_and_environment ... ok
+test abi::tests::diagnostic_ready_waits_for_delayed_hello ... ok
+test abi::tests::diagnostic_session_forwards_events_and_closes ... ok
+test abi::tests::dictionary_rejects_duplicate_keys ... ok
+test abi::tests::dynamic_member_type_error_releases_input_value ... ok
+test abi::tests::dynamic_operator_and_check_round_trip ... ok
+test abi::tests::error_take_rejects_weak_output_slot ... ok
+test abi::tests::error_value_constructor_preserves_identity ... ok
+test abi::tests::external_resource_round_trips_through_abi_tag ... ok
+test abi::tests::fatal_error_constructor_never_returns_recoverable_value ... ok
+test abi::tests::handle_outputs_replace_previous_owner ... ok
+test abi::tests::legacy_output_slots_replace_owned_values_and_preserve_on_failure ... ok
+test abi::tests::legacy_value_wrapper_rejects_wrong_handle_kind_with_none_sentinel ... ok
+test abi::tests::length_outputs_are_zeroed_on_invalid_handle ... ok
+test abi::tests::native_error_checkpoint_reset_discards_stale_entry_state ... ok
+test abi::tests::native_error_checkpoint_survives_successful_helper_return ... ok
+test abi::tests::native_random_seed_controls_a_persistent_sequence ... ok
+test abi::tests::numeric_error_abi_preserves_identity_and_span ... ok
+test abi::tests::ordinary_error_report_does_not_activate_diagnostic_sink ... ok
+test abi::tests::pending_fatal_error_is_not_replaced_by_runtime_error ... ok
+test abi::tests::pending_runtime_error_preserves_primary_and_suppresses_secondary ... ok
+test abi::tests::rejects_invalid_boolean_payload_on_copy ... ok
+test abi::tests::rejects_unknown_value_tag ... ok
+test abi::tests::resource_dynamic_checks_preserve_nominal_kinds_and_closed_values ... ok
+test abi::tests::retain_keeps_same_box_and_balances_count ... ok
+test abi::tests::scalar_value_copy_preserves_payload ... ok
+test abi::tests::strong_release_leaves_weak_value_for_weak_entry ... ok
+test abi::tests::strong_value_copy_uses_runtime_counts ... ok
+test abi::tests::table_descriptor_rejects_empty_names ... ok
+test abi::tests::table_descriptor_rejects_unknown_metadata ... ok
+test abi::tests::table_descriptor_round_trip ... ok
+test abi::tests::value_copy_replaces_existing_owned_output ... ok
+test abi::tests::weak_release_rejects_strong_value ... ok
+test abi::tests::weak_upgrade_fails_after_last_strong_release ... ok
+test abi::tests::weak_value_rejects_non_table_target ... ok
+test abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel ... ok
+test aead::tests::b7_aead_corpus ... ok
+test arguments::tests::admission_checks_count_then_each_item_in_order ... ok
+test arguments::tests::allocation_failure_does_not_publish_a_partial_result ... ok
+test arguments::tests::host_encoding_is_strict_and_checks_items_in_order ... ok
+test arguments::tests::owned_results_keep_the_snapshot_private_and_independent ... ok
+test cmath_facade_tests::rust_facades_leave_abi_pending_error_untouched ... ok
+test aead::tests::frozen_contract ... ok
+test cmath_facade_tests::rust_facades_reject_each_non_finite_operand ... ok
+test cmath_facade_tests::rust_facades_match_all_shared_kernel_reference_inputs ... ok
+test compression::tests::checkpoints_precede_validation_and_cover_byte_scans ... ok
+test compression::tests::byte_type_level_and_array_length_precede_frames ... ok
+test compression::tests::deterministic_levels_match_frozen_goldens ... ok
+test compression::tests::empty_and_binary_arrays_have_independent_ownership ... ok
+test compression::tests::expansion_limit_precedes_trailer_validation ... ok
+test compression::tests::failed_validation_allocation_and_publication_are_atomic ... ok
+test compression::tests::frozen_decode_vectors ... ok
+test compression::tests::frozen_error_identities_and_limits ... ok
+test compression::tests::gzip_optional_fields_and_frame_error_priority ... ok
+test compression::tests::invalid_backreferences_are_rejected_across_chunks ... ok
+test compression::tests::output_trailer_headroom_and_private_capacity_are_charged_before_reserve ... ok
+test compression::tests::zlib_window_method_and_dictionary_precedence ... ok
+test concurrency::tests::cancellation_hook_registration_is_removed_when_task_finishes ... ok
+test concurrency::tests::lock_cancellation_wakes_waiting_thread ... ok
+test concurrency::tests::runtime_registry_maps_and_closes_static_labels ... ok
+test concurrency::tests::shared_counts_weak_upgrade_and_exact_drop ... ok
+test concurrency::tests::shared_header_layout_is_frozen ... ok
+test concurrency::tests::shared_lock_blocks_and_wakes_waiting_thread ... ok
+test concurrency::tests::shared_lock_supports_mutation_and_cancellation ... ok
+test concurrency::tests::shared_read_access_is_tag_restricted ... ok
+test containers::tests::hashability_allowlist_rejects_external_resources ... ok
+test crash::unix_tests::hardware_signals_use_frozen_exit_codes ... ok
+test crash::unix_tests::process_status_preserves_exit_codes_and_signal_numbers ... ok
+test crypto::tests::b7_hash_hmac_corpus ... ok
+test crypto::tests::message_scratch_zeroized ... ok
+test crypto_intrinsics::platform::tests::b7_capability_precedes_checkpoint ... ok
+test crypto_intrinsics::platform::tests::b7_output_allocation_can_retry ... ok
+test crypto_intrinsics::platform::tests::b7_request_limits_and_cancellation ... ok
+test crypto_intrinsics::platform::tests::b7_request_owner_and_generation ... ok
+test csprng::tests::frozen_contract ... ok
+test environment::tests::byte_limits_include_exact_name_and_value_boundaries ... ok
+test environment::tests::gates_host_source_and_keeps_distinct_snapshots ... ok
+test environment::tests::get_set_unset_return_owned_values ... ok
+test environment::tests::interruptions_preserve_entries_and_budget ... ok
+test environment::tests::output_allocation_failure_preserves_the_snapshot ... ok
+test environment::tests::pair_budget_counts_only_committed_names ... ok
+test environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal ... ok
+test environment::tests::rejects_invalid_names_and_values ... ok
+test environment::tests::rejects_invalid_native_unicode ... ok
+test environment::tests::shares_committed_mutations_only_within_one_run ... ok
+test environment::tests::total_budget_accounts_for_replacement_and_failure ... ok
+test environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint ... ok
+test filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files ... ok
+test filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing ... ok
+test filesystem::tests::fs_error_order_and_budgets_precede_host_calls ... ok
+test filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target ... ok
+test filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories ... ok
+test filesystem::tests::fs_rename_refuses_cross_volume_copy ... ok
+test filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up ... ok
+test fmt::tests::checkpoints_and_allocation_preserve_atomic_result ... ok
+test fmt::tests::frozen_formats_and_binary64_rounding ... ok
+test fmt::tests::validation_order_and_inclusive_limits ... ok
+test hash::tests::frozen_contract ... ok
+test hmac::tests::frozen_contract ... ok
+test json_value::tests::allocation_failure_and_atomicity ... ok
+test json_value::tests::control_checkpoints_and_atomicity ... ok
+test compression::tests::codec_byte_limits_include_exact_input_and_output ... ok
+test json_value::tests::error_precedence ... ok
+test json_value::tests::frozen_error_and_limit_matrix ... ok
+test json_value::tests::immutable_updates_and_alias_lifetimes ... ok
+test json_value::tests::expanded_update_and_output_limits ... ok
+test json_value::tests::json_exact_numbers_and_deterministic_output ... ok
+test json_value::tests::json_syntax_unicode_and_positions ... ok
+test json_value::tests::toml_tests::toml_datetime_errors_and_positions ... ok
+test json_value::tests::input_depth_node_and_token_limits ... ok
+test json_value::tests::toml_tests::toml_failure_atomicity_and_retry ... ok
+test json_value::tests::toml_tests::toml_error_precedence ... ok
+test json_value::tests::toml_tests::toml_number_tokens_and_ranges ... ok
+test json_value::tests::toml_tests::toml_stringify_escaping_and_output_limits ... ok
+test json_value::tests::toml_tests::toml_syntax_conflicts_and_spans ... ok
+test json_value::tests::toml_tests::toml_unrepresentable_json_values ... ok
+test json_value::tests::toml_tests::toml_value_shapes_and_json_mapping ... ok
+test json_value::tests::toml_tests::toml_values_reuse_json_access_and_updates ... ok
+test json_value::tests::toml_tests::toml_input_tree_and_item_limits ... ok
+test log::tests::attempts_include_1023_and_1024_and_reject_1025 ... ok
+test log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order ... ok
+test log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts ... ok
+test log::tests::cumulative_bytes_include_separators_and_reject_one_over ... ok
+test log::tests::exact_and_legacy_capability_masks_are_accepted ... ok
+test log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush ... ok
+test log::tests::message_and_encoded_byte_limits_include_the_boundary ... ok
+test log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes ... ok
+test log::tests::signature_capabilities_parameters_and_budget_precede_host_access ... ok
+test log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock ... ok
+test log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate ... ok
+test memory::tests::native_release_trace_collects_child_thread_events ... ok
+test memory::tests::native_release_trace_keeps_recording_after_root_flush ... ok
+test memory::tests::peak_live_bytes_counts_container_contents_per_run ... ok
+test memory::tests::peak_live_bytes_includes_objects_allocated_during_drop ... ok
+test memory::tests::release_trace_records_shared_runtime_events ... ok
+test memory::tests::releases_payload_on_last_strong_and_keeps_weak_header ... ok
+test numeric_values::random::tests::frozen_random_vectors_and_manifest ... ok
+test numeric_values::random::tests::random_allocation_and_interruption_reclaim_results_and_retry ... ok
+test numeric_values::random::tests::random_seed_range_collisions_and_wraparound ... ok
+test numeric_values::random::tests::random_state_aliases_replay_across_threads ... ok
+test numeric_values::random::tests::random_wrong_handle_precedes_run_control ... ok
+test numeric_values::statistics::tests::frozen_statistics_vectors_and_permutations ... ok
+test numeric_values::statistics::tests::statistics_allocation_failure_reclaims_and_retries ... ok
+test numeric_values::statistics::tests::statistics_checkpoints_cover_scan_reduction_and_merge ... ok
+test numeric_values::statistics::tests::statistics_error_identities_and_validation_order ... ok
+test numeric_values::statistics::tests::statistics_half_spacing_error_bound ... ok
+test numeric_values::statistics::tests::statistics_limits_and_scratch_budget ... ok
+test numeric_values::statistics::tests::statistics_maximum_input_checkpoint_pause ... ok
+test numeric_values::statistics::tests::statistics_midpoint_ties_and_overflow_threshold ... ok
+test numeric_values::tests::allocation_and_interruption_reclaim_results_and_retry ... ok
+test numeric_values::tests::checkpoints_bound_scans_and_bigint_results ... ok
+test numeric_values::tests::decimal_all_rounding_modes_and_single_rounding ... ok
+test numeric_values::tests::decimal_b2_bridges_ignore_display_zeros ... ok
+test numeric_values::tests::decimal_exact_arithmetic_compare_and_hash ... ok
+test numeric_values::tests::decimal_input_limits_and_error_order ... ok
+test numeric_values::tests::decimal_parse_normalizes_and_formats ... ok
+test numeric_values::tests::decimal_rounding_budget_priority_and_scale_carry ... ok
+test numeric_values::tests::fraction_decimal_context_and_boundaries ... ok
+test numeric_values::tests::fraction_float_rounds_exact_binary64_boundaries ... ok
+test numeric_values::tests::fractions_exact_arithmetic_reduces_before_limits ... ok
+test numeric_values::tests::fractions_make_and_component_limits ... ok
+test numeric_values::tests::frozen_errors_and_limits_match_manifest ... ok
+test numeric_values::tests::max_legal_host_pause ... ok
+test numeric_values::tests::work_integer_limit_inclusive ... ok
+test regex::tests::bounded_patterns_preserve_capture_order_and_utf8 ... ok
+test regex::tests::dialect_rejects_in_parse_and_ast_order ... ok
+test regex::tests::frozen_manifest_and_error_identities ... ok
+test regex::tests::global_and_scoped_flags_and_absolute_full_match ... ok
+test regex::tests::large_empty_alternation_host_pause ... ok
+test regex::tests::leftmost_first_capture_slots_and_scalar_boundaries ... ok
+test regex::tests::max_legal_host_pause_and_cache ... ok
+test regex::tests::nfa_byte_and_state_limits ... ok
+test regex::tests::pattern_depth_groups_and_counted_repetition_limits ... ok
+test regex::tests::replacement_charges_the_terminal_miss_to_cumulative_work ... ok
+test regex::tests::replacement_template_and_empty_progress_preserve_context ... ok
+test regex::tests::replacement_template_match_and_output_limits ... ok
+test regex::tests::root_control_and_failed_publication_release_results ... ok
+test regex::tests::text_byte_and_per_search_work_limits ... ok
+test regex::tests::unicode_properties_case_folding_and_no_normalization ... ok
+test scheduler::runtime_helpers::tests::current_runtime_reuses_root_and_registered_context ... ok
+test scheduler::tests::active_close_drains_queued_activity_with_single_worker ... ok
+test scheduler::tests::active_close_follower_leaves_owner_to_drain_other_activity ... ok
+test scheduler::tests::active_close_waits_for_queued_pool_activity ... ok
+test scheduler::tests::active_thread_close_drains_other_threads_before_returning ... ok
+test scheduler::tests::cancellation_at_completed_unreclaimed_position_returns_027 ... ok
+test scheduler::tests::cancellation_at_queued_position_skips_task_body ... ok
+test scheduler::tests::cancellation_at_running_position_waits_for_task_exit ... ok
+test scheduler::tests::cancellation_at_waiting_position_waits_for_task_exit ... ok
+test scheduler::tests::completed_task_cancellation_is_observed_by_public_wait_apis ... ok
+test scheduler::tests::cross_pool_shutdowns_do_not_deadlock ... ok
+test scheduler::tests::cross_runtime_pool_shutdown_is_rejected ... ok
+test scheduler::tests::cross_runtime_runtime_close_and_spawn_are_rejected ... ok
+test scheduler::tests::default_submit_from_external_thread_stops_on_runtime_close ... ok
+test scheduler::tests::default_submit_inherits_worker_cancellation_context ... ok
+test scheduler::tests::detached_errors_are_classified_and_reaped_concurrently ... ok
+test scheduler::tests::detached_reaper_queue_does_not_block_when_workers_are_busy ... ok
+test scheduler::tests::detached_thread_panic_is_reported_to_process_channel ... ok
+test scheduler::tests::external_pool_shutdown_and_worker_runtime_close_drain_queue ... ok
+test scheduler::tests::full_queue_submission_has_cancellable_backpressure ... ok
+test scheduler::tests::large_pool_close_drains_many_queued_tasks ... ok
+test scheduler::tests::pool_shutdown_after_runtime_close_returns_runtime_closed ... ok
+test scheduler::tests::pool_shutdown_and_runtime_close_do_not_deadlock ... ok
+test scheduler::tests::queued_task_cancel_releases_slot_before_worker_is_free ... ok
+test scheduler::tests::runtime_close_and_independent_pool_shutdown_converge ... ok
+test scheduler::tests::runtime_close_is_reentrant_from_pool_worker ... ok
+test scheduler::tests::runtime_close_shuts_down_and_drains_owned_pools ... ok
+test scheduler::tests::runtime_close_stops_admission_and_drains_threads ... ok
+test scheduler::tests::runtime_spawn_cancel_and_join_are_wired ... ok
+test scheduler::tests::shutdown_drain_helper_handles_queued_runtime_close ... ok
+test scheduler::tests::task_owned_runtime_can_create_pool_and_spawn ... ok
+test scheduler::tests::task_panic_is_reported_without_killing_pool_worker ... ok
+test scheduler::tests::task_pool_validates_capacity_and_waits_tasks ... ok
+test scheduler::tests::two_active_runtime_closers_do_not_deadlock ... ok
+test scheduler::tests::two_pool_workers_can_close_same_pool_concurrently ... ok
+test scheduler::tests::wait_interruptible_checks_host_interrupt_after_receiving_result ... ok
+test scheduler::tests::wait_interruptible_checks_host_interrupt_on_disconnect ... ok
+test serialization::tests::xcon_decoder_rejects_noncanonical_set_and_dict_order ... ok
+test serialization::tests::xcon_rejects_reserved_tags_and_bad_headers ... ok
+test serialization::tests::xcon_round_trips_scalars_and_nested_values ... ok
+test serialization::tests::xcon_set_and_dict_encoding_is_deterministic ... ok
+test tables::tests::follows_construct_state_machine_and_checks_fields ... ok
+test tables::tests::init_failure_is_reported_and_object_is_released ... ok
+test tables::tests::scalar_fields_accept_widening_assignments ... ok
+test testing::tests::dispatches_recoverable_catch_by_type ... ok
+test testing::tests::executes_static_plan_in_order ... ok
+test testing::tests::keeps_fatal_outside_recoverable_catch ... ok
+test testing::tests::unwind_keeps_primary_and_suppresses_cleanup_errors ... ok
+test time::tests::controlled_sleep_checks_control_before_completion ... ok
+test time::tests::formats_frozen_bounds_and_negative_fractions ... ok
+test tls::tests::frozen_contract ... ok
+test value::arithmetic::cmath::tests::mpfr_min_max_match_exact_bits_and_zero_signs ... ok
+test value::arithmetic::cmath::tests::mpfr_pow_vectors_and_public_float_share_kernel ... ok
+test value::arithmetic::cmath::tests::mpfr_rounding_and_abs_match_exact_bits ... ok
+test value::arithmetic::cmath::tests::mpfr_sqrt_is_correctly_rounded ... ok
+test value::arithmetic::cmath::tests::mpfr_transcendentals_preserve_domains_signs_and_subnormals ... ok
+test value::arithmetic::decimal_tests::arithmetic_decimal_display_scales_and_identities_are_preserved ... ok
+test value::arithmetic::decimal_tests::arithmetic_decimal_finite_division_matches_independent_small_reference ... ok
+test value::arithmetic::decimal_tests::arithmetic_decimal_mixed_binary_inputs_are_lifted_exactly ... ok
+test value::arithmetic::decimal_tests::arithmetic_decimal_order_is_numeric_and_exact ... ok
+test value::arithmetic::decimal_tests::arithmetic_decimal_power_preserves_frozen_scales_and_domains ... ok
+test value::arithmetic::decimal_tests::arithmetic_decimal_small_rational_reference_covers_signs_and_scales ... ok
+test value::arithmetic::decimal_tests::arithmetic_text_comparison_matches_integer_reference ... ok
+test value::arithmetic::exact_division::gcd_tests::binary_gcd_matches_every_small_pair ... ok
+test value::arithmetic::exact_division::gcd_tests::binary_gcd_matches_wide_reference_and_common_shifts ... ok
+test value::arithmetic::explicit_division::tests::accepts_exact_precision_bounds_and_all_rounding_modes ... ok
+test value::arithmetic::explicit_division::tests::division_by_zero_and_work_limits_are_stable ... ok
+test value::arithmetic::explicit_division::tests::keeps_exact_short_results_and_rounds_carries ... ok
+test value::arithmetic::explicit_division::tests::rejects_precision_and_rounding_before_any_division_work ... ok
+test value::arithmetic::explicit_division::tests::rounds_the_final_quotient_once_for_all_modes ... ok
+test value::arithmetic::integer_tests::arithmetic_integer_division_errors_keep_the_frozen_order ... ok
+test value::arithmetic::integer_tests::arithmetic_integer_floor_pairs_cover_all_signs ... ok
+test value::arithmetic::integer_tests::arithmetic_integer_input_order_and_bool_parity_are_stable ... ok
+test value::arithmetic::integer_tests::arithmetic_integer_limits_and_cancellation_are_atomic ... ok
+test value::arithmetic::integer_tests::arithmetic_integer_power_bounds_preserve_fast_paths ... ok
+test value::arithmetic::integer_tests::arithmetic_integer_values_do_not_narrow_to_host_widths ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_dense_modulus_reaches_the_work_boundary ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_exact_division_keeps_failure_identities_and_order ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_finite_division_and_power_exact_limits ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_non_finite_precedes_operator_domain_after_inputs ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_remainder_d_plus_one_boundary_is_checked_exactly ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_remainder_does_not_materialize_the_quotient ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_scale_limits_precede_expensive_construction ... ok
+test value::arithmetic::resource_tests::arithmetic_decimal_work_limits_and_cancellation_keep_inputs_unchanged ... ok
+test value::arithmetic::resource_tests::arithmetic_high_precision_negation_checks_admission_before_zero ... ok
+test value::arithmetic::resource_tests::arithmetic_known_alignment_lengths_match_independent_texts ... ok
+test value::arithmetic::text_add::tests::text_add_subtract_keeps_exact_result_and_work_limits ... ok
+test value::arithmetic::text_add::tests::text_add_subtract_matches_bigint_path_and_input_state ... ok
+test value::arithmetic::text_add::tests::text_add_subtract_matches_independent_rational_reference ... ok
+test value::conversions::binary_tests::a4_binary32_does_not_round_through_binary64 ... ok
+test value::conversions::binary_tests::a4_binary_inputs_keep_actual_values_and_normalize_zero ... ok
+test value::conversions::binary_tests::a4_binary_overflow_uses_the_rounded_result ... ok
+test value::conversions::binary_tests::a4_binary_round_trips_match_independent_ieee_bit_patterns ... ok
+test value::conversions::binary_tests::a4_binary_rounding_uses_nearest_even_at_halfway_points ... ok
+test value::conversions::binary_tests::a4_binary_subnormal_and_signed_zero_boundaries_are_exact ... ok
+test value::conversions::resource_tests::a4_binary_limits_clip_only_unambiguous_extremes ... ok
+test value::conversions::resource_tests::a4_input_admission_precedes_range_checks_and_zero_shortcuts ... ok
+test value::conversions::resource_tests::a4_integer_decimal_text_cast_preserves_scale_and_input_kind ... ok
+test value::conversions::resource_tests::a4_integer_result_limits_are_checked_before_materialization ... ok
+test value::conversions::resource_tests::a4_large_fractional_coefficients_can_truncate_to_bounded_integers ... ok
+test value::conversions::resource_tests::a4_non_finite_and_failed_conversions_preserve_the_frozen_errors ... ok
+test value::conversions::resource_tests::a4_text_truncation_matches_exact_integer_reference ... ok
+test value::conversions::tests::a4_all_numeric_scalar_directions_use_the_frozen_matrix ... ok
+test value::conversions::tests::a4_fractional_integer_conversions_truncate_toward_zero ... ok
+test value::conversions::tests::a4_integer_widths_are_exact_and_range_checked ... ok
+test value::conversions::tests::a4_strings_preserve_codepoints_and_decimal_syntax ... ok
+test value::conversions::tests::a4_text_round_trips_preserve_display_precision ... ok
+test value::conversions::tests::a4_truncation_matches_independent_small_integer_reference ... ok
+test value::language::tests::language_dynamic_arithmetic_uses_frozen_promotions ... ok
+test value::language::tests::language_input_budget_precedes_non_finite_promotion ... ok
+test value::language::tests::language_promotion_does_not_change_structural_equality ... ok
+test value::numeric::tests::balanced_coefficients_match_independent_upstream_parser ... ok
+test value::numeric::tests::deterministic_spelling_cases_have_one_runtime_identity ... ok
+test value::numeric::tests::frozen_decimal_display_vectors_round_trip ... ok
+test value::numeric::tests::numeric_identity_drives_sets_and_rust_hash_maps ... ok
+test value::numeric::tests::recoverable_errors_preserve_the_frozen_order ... ok
+test value::numeric::tests::temporary_upstream_values_are_exact_and_bounded ... ok
+test value::ops::tests::compares_numbers_and_strings ... ok
+test value::ops::tests::constructs_and_rejects_unicode_scalar_values ... ok
+test value::ops::tests::converts_between_bool_and_str ... ok
+test value::ops::tests::converts_numeric_widths_with_range_check ... ok
+test value::ops::tests::converts_single_codepoint_to_integer ... ok
+test value::ops::tests::division_by_zero_has_stable_identity ... ok
+test value::ops::tests::division_requires_float_operands ... ok
+test value::ops::tests::floor_division_pairs_with_remainder ... ok
+test value::ops::tests::high_precision_public_conversions_use_the_a4_kernel ... ok
+test value::ops::tests::integer_power_rejects_negative_exponent ... ok
+test value::ops::tests::negates_high_precision_text_without_narrowing ... ok
+test value::ops::tests::overflow_uses_stable_identity ... ok
+test value::ops::tests::rejects_cross_width_operands ... ok
+test value::ops::tests::string_equality_compares_content ... ok
+test value::ops::tests::supports_arithmetic_operators ... ok
+test value::string_index_tests::ascii_and_empty_strings_use_direct_byte_positions ... ok
+test value::string_index_tests::cached_indices_preserve_every_scalar_and_out_of_bounds ... ok
+test value::string_index_tests::shared_unicode_indices_stay_alive_and_are_accounted ... ok
+test value::tests::error_type_name_is_explicit ... ok
+test value::tests::error_values_keep_identity_semantics ... ok
+test value::tests::external_resource_aliases_share_identity_and_close_idempotently ... ok
+test value::tests::stores_and_reads_utf8_string ... ok
+test value::tests::supports_bool_parity_adjustment ... ok
+test vm_concurrency::numeric_identity_tests::xcon_numeric_identity_round_trips_through_the_existing_frame ... ok
+test vm_concurrency::numeric_identity_tests::xcon_numeric_payloads_are_checked_before_becoming_runtime_values ... ok
+test vm_concurrency::tests::cancelled_task_disconnect_is_classified_as_027 ... ok
+test vm_concurrency::tests::completed_child_cancellation_keeps_noncatchable_variant ... ok
+test vm_concurrency::tests::excessive_recursive_values_fail_before_unbounded_copy ... ok
+test vm_concurrency::tests::owned_guard_keeps_allocation_alive_and_unlocks_after_alias_drop ... ok
+test vm_concurrency::tests::task_disconnect_without_cancellation_remains_028 ... ok
+test vm_concurrency::tests::thread_consumption_is_shared_but_handles_are_not_hashable ... ok
+test vm_concurrency::tests::transfer_bytes_are_validated_and_copy_values ... ok
+test vm_concurrency::tests::vm_detached_report_channel_is_bounded_and_counts_drops ... ok
+test json_value::toml_parser::memory_tests::toml_temporary_memory_budget ... ok
+
+test result: ok. 419 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 20.35s
+
+
+running 12 tests
+test tests::concurrency_required_features_are_exact_subset ... ok
+test tests::concurrency_runtime_requires_runtime_1_17 ... ok
+test tests::concurrency_tag_and_kinds_are_append_only ... ok
+test tests::error_code_requires_runtime_1_18 ... ok
+test tests::process_api_requires_runtime_1_15 ... ok
+test tests::resource_api_requires_runtime_1_14 ... ok
+test tests::resource_type_checks_require_runtime_1_16 ... ok
+test tests::table_callback_c_layout_matches_three_targets ... ignored, 需要 XIAO_CLANG；准备方式见 10D §4，交叉验证 MSVC/Linux/macOS C ABI 布局
+test tests::table_callback_layout_is_independent ... ok
+test tests::table_signature_distinguishes_argument_and_result_types ... ok
+test tests::value_layout_is_two_machine_words ... ok
+test tests::version_encoding_is_stable ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 3 tests
+test abi_http::tests::b8_3b_http_abi ... ok
+test http::client::tests::b8_1_http_client ... ok
+test http::server::tests::b8_2_http_server ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.12s
+
+
+running 5 tests
+test tests::preserves_trailing_empty_line_after_newline ... ok
+test tests::rejects_invalid_utf8_and_bad_boundaries ... ok
+test tests::tracks_utf8_bytes_and_scalar_columns ... ok
+test tests::treats_crlf_as_one_logical_line_break ... ok
+test tests::validates_spans_and_cursor_progress ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 27 tests
+test ast::tests::scalar_names_round_trip ... ok
+test lexer::tests::accepts_ascii_identifier_and_leading_zero_integer ... ok
+test lexer::tests::applies_longest_operator_matching ... ok
+test lexer::tests::classifies_keywords_without_rewriting_names ... ok
+test lexer::tests::diagnoses_backtick_errors ... ok
+test lexer::tests::diagnoses_delimiter_errors ... ok
+test lexer::tests::diagnoses_incomplete_number_exponent ... ok
+test lexer::tests::diagnoses_invalid_string_escape ... ok
+test lexer::tests::diagnoses_unterminated_doc_comment ... ok
+test lexer::tests::diagnoses_unterminated_string ... ok
+test lexer::tests::does_not_create_implicit_indent_for_invalid_width ... ok
+test lexer::tests::does_not_indent_inside_delimiters ... ok
+test lexer::tests::does_not_synthesize_newline_at_eof ... ok
+test lexer::tests::emits_indent_and_dedent_tokens ... ok
+test lexer::tests::emits_one_newline_for_lf_and_crlf ... ok
+test lexer::tests::expands_horizontal_tabs_as_ignored_whitespace ... ok
+test lexer::tests::handles_line_and_doc_comments ... ok
+test lexer::tests::ignores_non_code_lines_for_indentation ... ok
+test lexer::tests::lone_carriage_return_is_invalid ... ok
+test lexer::tests::recovers_from_inconsistent_indentation ... ok
+test lexer::tests::recovers_from_unicode_escape_target ... ok
+test lexer::tests::reports_invalid_character_and_keeps_scanning ... ok
+test lexer::tests::tokenizes_backtick_identifiers ... ok
+test lexer::tests::tokenizes_delimiters_and_path_punctuation ... ok
+test lexer::tests::tokenizes_l1_literals ... ok
+test lexer::tests::tokenizes_minimal_assignment ... ok
+test lexer::tests::tokenizes_multiline_doc_comment ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 38 tests
+test concurrency::tests::candidate_a_accepts_scalars_and_safe_tuples ... ok
+test concurrency::tests::signatures_and_consumption_are_frozen ... ok
+test containers::tests::models_shapes_and_materialization ... ok
+test checker::architecture_tests::module_dependency_direction_is_acyclic ... ok
+test containers::tests::resolves_most_specific_constraint ... ok
+test conversion::tests::classifies_scalar_conversions ... ok
+test environment::tests::manages_scopes_and_mutability ... ok
+test materialization::tests::merges_constraints_by_path ... ok
+test numeric::tests::checks_boolean_arithmetic_and_ranges ... ok
+test numeric::tests::normalizes_decimal_zero_by_mantissa ... ok
+test numeric::tests::zero_lowering_preserves_runtime_budget_failures ... ok
+test numeric_text::tests::coefficient_boundaries_preserve_display_precision ... ok
+test numeric_text::tests::deterministic_numeric_identity_cases ... ok
+test numeric_text::tests::equal_decimal_spellings_share_identity ... ok
+test numeric_text::tests::syntax_is_complete_before_numeric_budgets ... ok
+test numeric_text::tests::zero_and_scales_have_independent_budget_checks ... ok
+test path_constraints::tests::rejects_set_member_paths ... ok
+test path_constraints::tests::reports_static_bounds ... ok
+test path_constraints::tests::resolves_nested_paths ... ok
+test selection_random::tests::reports_sampling_boundaries ... ok
+test selection_random::tests::samples_follow_modes ... ok
+test selection_random::tests::seeded_source_is_reproducible ... ok
+test selection_shape::tests::projects_heterogeneous_array ... ok
+test selection_shape::tests::repeats_dictionary_key_as_tuple ... ok
+test set_types::tests::classifies_hashability ... ok
+test set_types::tests::computes_static_set_operation_results ... ok
+test set_types::tests::distinguishes_empty_from_unknown_for_assignment ... ok
+test set_types::tests::formats_set_types ... ok
+test set_types::tests::keeps_set_member_types_invariant ... ok
+test set_types::tests::normalizes_heterogeneous_members ... ok
+test tables::tests::models_table_value_kinds_and_visibility ... ok
+test types::tests::displays_and_collects_type_variables ... ok
+test unify::tests::generalizes_and_instantiates ... ok
+test unify::tests::preserves_array_length_during_unification ... ok
+test unify::tests::preserves_empty_set_during_unification ... ok
+test unify::tests::rigid_variables_reject_concrete_bindings ... ok
+test unify::tests::unifies_set_member_unions ... ok
+test unify::tests::unifies_variables_and_rejects_recursive_types ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 39 tests
+test machine::hybrid::tests::spills_named_values_after_window_is_full ... ok
+test machine::hybrid::tests::separates_named_window_and_anonymous_eval_stack ... ok
+test machine::register::tests::gives_poly_and_none_dedicated_paths ... ok
+test machine::register::tests::pins_release_plan_values_in_frame_slots ... ok
+test machine::register::tests::reuses_non_overlapping_registers_deterministically ... ok
+test ops::tests::array_index_out_of_bounds_is_stable ... ok
+test ops::tests::array_index_supports_negative_positions ... ok
+test ops::tests::broadcast_is_transactional_and_supports_nested_paths ... ok
+test ops::tests::dict_column_supports_key_and_position ... ok
+test ops::tests::dict_key_lookup_is_stable ... ok
+test ops::tests::dynamic_nested_range_preserves_boundary_shape ... ok
+test ops::tests::dynamic_random_boundaries_are_stable ... ok
+test ops::tests::dynamic_range_applies_static_step ... ok
+test ops::tests::dynamic_step_boundaries_are_stable ... ok
+test ops::tests::len_and_dynamic_index_cover_iterables ... ok
+test ops::tests::nested_path_rejects_non_container_leaf ... ok
+test ops::tests::selector_keeps_dictionary_duplicate_order ... ok
+test ops::tests::selector_projects_dictionary_key_path ... ok
+test ops::tests::selector_projects_nested_arrays ... ok
+test ops::tests::set_hashability_error_identity ... ok
+test ops::tests::set_membership_uses_left_member_and_right_set_direction ... ok
+test ops::tests::set_operation_and_comparison_error_identities_are_stable ... ok
+test ops::tests::static_random_is_reproducible ... ok
+test ops::tests::string_index_returns_single_character ... ok
+test ops::tests::tuple_and_set_index_and_unsupported_source ... ok
+test semantics::constants::numeric_identity_tests::numeric_constants_reject_invalid_payloads_with_frozen_codes ... ok
+test semantics::constants::numeric_identity_tests::numeric_constants_restore_checked_runtime_values ... ok
+test semantics::exec::concurrent::tests::bounded_sink_does_not_replace_boundary_cleanup_with_detached_failure ... ok
+test semantics::exec::concurrent::tests::child_event_buffer_counts_drop_when_all_slots_are_priority ... ok
+test semantics::exec::concurrent::tests::child_event_drops_are_reported_by_parent_sink ... ok
+test semantics::exec::concurrent::tests::detached_child_event_is_preserved_when_buffer_is_full ... ok
+test semantics::exec::concurrent::tests::detached_child_event_overflow_returns_report_to_runtime_channel ... ok
+test semantics::exec::concurrent::tests::dropped_queued_boundary_copies_follow_cleanup_order ... ok
+test semantics::exec::concurrent::tests::vm_close_reports_non_owner_and_direct_ownership_is_not_transitive ... ok
+test semantics::exec::concurrent::tests::vm_exit_closes_owned_runtime_after_restoring_owner_context ... ok
+test semantics::exec::log_intrinsics::tests::vm_reports_a_closed_pipe_as_output_failure ... ok
+test semantics::exec::log_intrinsics::tests::vm_reports_admission_write_and_flush_failures_at_the_call_site ... ok
+test semantics::exec::log_intrinsics::tests::vm_task_cancellation_from_output_is_delivered_by_join ... ok
+test semantics::exec::log_intrinsics::tests::vm_run_controls_leave_written_bytes_and_finish_cleanup ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+
+running 23 tests
+test tests::archive_language_resolution_obeys_default_override_and_fallback ... ok
+test tests::archive_requirements_fail_before_entry_resolution_or_vm_events ... ok
+test tests::archive_runner_checks_runtime_before_entry_execution ... ok
+test tests::archive_runner_rejects_missing_runtime_features_before_entry_execution ... ok
+test tests::config_resource_bridge_preserves_source_span ... ok
+test tests::debug_and_source_objects_are_independent_and_standard_xiaoc_is_trimmed ... ok
+test tests::deterministic_round_trip_and_index_store ... ok
+test tests::explicit_resources_are_content_addressed_and_never_scanned ... ok
+test tests::identical_resources_share_one_physical_object_and_keep_two_mappings ... ok
+test tests::rejects_all_index_logical_path_boundary_forms ... ok
+test tests::rejects_encryption_and_multi_volume_flags ... ok
+test tests::rejects_missing_and_duplicate_index_headers ... ok
+test tests::rejects_out_of_bounds_member_lengths_and_unknown_required_versions ... ok
+test tests::rejects_path_traversal_and_truncation ... ok
+test tests::resource_collection_side_effect_probe_excludes_credentials_and_environment_marker ... ok
+test tests::resource_diagnostics_cover_duplicate_digest_and_undeclared_access ... ok
+test tests::review_index_entry_contract_is_symmetric ... ok
+test tests::review_payload_debug_contract_is_symmetric ... ok
+test tests::review_payload_language_matches_archive_index ... ok
+test tests::review_requirements_precede_payload_decoding ... ok
+test tests::standard_and_debug_packages_have_identical_runtime_observations ... ok
+test tests::zip64_round_trip_and_equal_compression_uses_store ... ok
+test tests::rejects_duplicate_objects_absolute_paths_and_zip_bombs ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+

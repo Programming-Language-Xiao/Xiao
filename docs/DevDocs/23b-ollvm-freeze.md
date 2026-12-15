@@ -175,3 +175,5 @@ Windows LLVM 主包 SHA256 `ad51260e12e064c8e503d6dcf71932ee087d57ad293c1a0f5aec
 23B-2链接计划追加修复：固定SDK复现测试显式ignored，WSL单独--ignored执行；严格拒绝裸库名/-l、框架、响应文件等未绑定搜索输入，多命令/非固定工具计划失败关闭。Windows/WSL原始证据及最终quick见[整改追加回执](assets/23b/entry-20261213/r6-r9-fixes.md)。macOS须本修订重新dispatch，不由历史run代签；R1/R3/限额不变。
 
 23C-0入口：[23C硬化执行计划](23c-ollvm-hardening-plan.md)。23B最终仅restricted_handoff_to_23c，full_23b_acceptance=false、release_authorized=false；本批R7/R8前置硬化不改变候选限额或既有冻结边界，macOS历史run49233884665不覆盖本修订。
+
+23C-4A（2026-12-15）书面增量：星崽“接受128膨胀”，固定候选本地受信编译测试的 IR 增长现为128×；50×为历史临时候选。64MiB/300s/单编译器RSS1GiB不变，无pass/O自动例外。批准见 docs/DevDocs/assets/23c/entry-20261215/perf/threshold-approval.json（仓库相对路径）；原提案SHA与历史数据不改，macOS/对抗语料/独立复审pending仍阻止发布与最终签收。

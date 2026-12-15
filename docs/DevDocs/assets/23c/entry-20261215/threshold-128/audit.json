@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "approval_verified": true,
+  "proposal_original_bytes_preserved": true,
+  "checks": [
+    {
+      "platform": "windows",
+      "triple_successes": 3,
+      "cache_cycle": true,
+      "quick_records": 17,
+      "rust_library_tests_passed": true,
+      "clippy_passed": true,
+      "growth_boundary_unit_passed": true,
+      "max_ir_bytes": 2912788,
+      "max_wall_seconds": 30.399831100017764,
+      "max_sampled_process_rss": 172437504,
+      "rss_note": "polling lower bound; not exact hard peak proof"
+    },
+    {
+      "platform": "linux",
+      "triple_successes": 3,
+      "cache_cycle": true,
+      "quick_records": 17,
+      "rust_library_tests_passed": true,
+      "clippy_passed": true,
+      "growth_boundary_unit_passed": true,
+      "max_ir_bytes": 2909310,
+      "max_wall_seconds": 37.269391219,
+      "max_sampled_process_rss": 322740224,
+      "rss_note": "polling lower bound; not exact hard peak proof"
+    }
+  ],
+  "release_authorized": false,
+  "real_cli_over_128_or_64MiB": "not constructed; length-boundary unit tested",
+  "pending": [
+    "macOS",
+    "adversarial/deep-CFG",
+    "independent review",
+    "release signoff"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "approver": "星崽（发布责任人，经本会话转达）",
+  "date": "2026-12-15",
+  "quote": "接受128膨胀",
+  "proposal_sha256": "19bdcb1bc65c6d7aa26db8d147059c08af7467a60ae2952bfc9887952f0cecca",
+  "status": "approved_for_candidate_compilation_tests",
+  "effective": true,
+  "limits": {
+    "ir_growth_max": 128,
+    "ir_bytes_max": 67108864,
+    "build_seconds_max": 300,
+    "compiler_process_rss_bytes_max": 1073741824
+  },
+  "exceptions": [],
+  "scope": "固定23B/23C候选，本地受信构建；无按pass/O自动例外",
+  "pending": [
+    "macOS实际验证",
+    "adversarial/deep-CFG",
+    "独立复审",
+    "最终签收"
+  ],
+  "pending_blocks": "发布/最终签收，不阻止按128x编译测试",
+  "proposal_relationship": "原始草案字节与SHA保留；本批准文件覆盖增长策略，不修改草案历史状态",
+  "release_authorized": false
+}

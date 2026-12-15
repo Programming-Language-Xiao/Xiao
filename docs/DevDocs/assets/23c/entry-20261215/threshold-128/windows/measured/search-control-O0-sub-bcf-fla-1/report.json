@@ -1,0 +1,180 @@
+{
+  "functions": [
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 13056,
+        "remaining": 3054,
+        "utilization": 0.7660845588235294
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 112,
+        "cyclomatic_before": 10,
+        "cyclomatic_delta": 102,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 2.8494301139772045,
+        "opaque_predicates": 285,
+        "score": 38.904469106178766
+      },
+      "insts": {
+        "after": 10002,
+        "before": 102
+      },
+      "name": "xiao.fn.54270e5fc7c10a07",
+      "passes": [
+        {
+          "actual_changed": false,
+          "budget_limited": false,
+          "budget_util_after": 0.008042279411764705,
+          "changed": false,
+          "delta_insts": 3,
+          "eligible": false,
+          "eligible_sites": 0,
+          "id": "substitution",
+          "insts_after": 105,
+          "insts_before": 102,
+          "observation_reason": "no_eligible_sites",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 0
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.30514705882352944,
+          "changed": true,
+          "delta_insts": 3879,
+          "eligible": true,
+          "eligible_sites": 22,
+          "id": "bcf",
+          "insts_after": 3984,
+          "insts_before": 105,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 22
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.7660845588235294,
+          "changed": true,
+          "delta_insts": 6018,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 10002,
+          "insts_before": 3984,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "seed": {
+        "base": 1,
+        "function": -485850408250256371,
+        "module": 1
+      },
+      "skipped": false
+    },
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 28032,
+        "remaining": 12769,
+        "utilization": 0.5444848744292238
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 169,
+        "cyclomatic_before": 13,
+        "cyclomatic_delta": 156,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 2.8565812749787067,
+        "opaque_predicates": 436,
+        "score": 38.92681648430846
+      },
+      "insts": {
+        "after": 15263,
+        "before": 219
+      },
+      "name": "xiao_entry",
+      "passes": [
+        {
+          "actual_changed": false,
+          "budget_limited": false,
+          "budget_util_after": 0.007919520547945206,
+          "changed": false,
+          "delta_insts": 3,
+          "eligible": false,
+          "eligible_sites": 0,
+          "id": "substitution",
+          "insts_after": 222,
+          "insts_before": 219,
+          "observation_reason": "no_eligible_sites",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 0
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.2216038812785388,
+          "changed": true,
+          "delta_insts": 5990,
+          "eligible": true,
+          "eligible_sites": 40,
+          "id": "bcf",
+          "insts_after": 6212,
+          "insts_before": 222,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 32
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.5444848744292238,
+          "changed": true,
+          "delta_insts": 9051,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 15263,
+          "insts_before": 6212,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "seed": {
+        "base": 1,
+        "function": -9031726695357104367,
+        "module": 1
+      },
+      "skipped": false
+    }
+  ],
+  "module": {
+    "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+    "identifier": "optimized.ll",
+    "source_file": "input.ll",
+    "target_triple": "x86_64-pc-windows-msvc"
+  },
+  "schema": "llvm_obfuscator.obf_map",
+  "schema_version": 1
+}

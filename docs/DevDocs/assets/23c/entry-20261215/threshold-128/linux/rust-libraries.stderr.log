@@ -1,0 +1,67 @@
+   Compiling xiao-i18n v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-i18n)
+   Compiling proc-macro2 v1.0.107
+   Compiling xiao-diagnostics v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-syntax)
+   Compiling quote v1.0.47
+   Compiling syn v2.0.119
+   Compiling xiao-types v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-types)
+   Compiling xiao-modules v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-modules)
+   Compiling xiao-lifetime v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-ir)
+   Compiling xiao-runtime v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-runtime)
+   Compiling xiao-optimizer v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+   Compiling xiao-bytecode v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-bytecode)
+   Compiling xiao-codegen-llvm v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+   Compiling xiao-config v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-config)
+   Compiling xiao-runtime-http v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-runtime-http)
+   Compiling xiao-vm v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-vm)
+   Compiling xiao-artifacts v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-artifacts)
+   Compiling xiao-package v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-package)
+   Compiling xiao-xar v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-xar)
+   Compiling xiao-driver v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-driver)
+   Compiling xiao-doc-coverage-rust v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust)
+   Compiling xiao-intrinsics v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-intrinsics)
+   Compiling xiao-standard-library v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-standard-library)
+   Compiling xiao-lock v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-lock)
+   Compiling xiao-runtime-abi v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-runtime-abi)
+   Compiling xiao-platform v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-platform)
+   Compiling xiao-source v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-source)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 56s
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_artifacts-aea2fd63bd84a953)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_bytecode-c5462e9161c3d8c0)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_codegen_llvm-6b3ccae75def4ab4)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_config-c95b1004b059a9e6)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_diagnostics-a0fa0d458ff921b8)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_doc_coverage_rust-1d6aec1efe26018b)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_driver-98b81941884c9f87)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_i18n-109d3e89dbd48594)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_intrinsics-88841203927a987e)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_ir-c4de6766a3760ae3)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_lifetime-b5f2f26eea258f51)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_lock-bafdc4bf89333aa3)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_modules-57405b1cde830aa1)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_optimizer-d8409c52852bc1ca)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_package-45f4abc3156c5b6e)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_platform-14af9ea754646b0c)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_runtime-4d72dfd8c2801540)
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境名称为空或含等号或 NUL
+X06-RUNTIME-012: 能力掩码含未知位（收到 0x0000000000000280，已知掩码 0x00000000000001ff）
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-007: 环境快照超过接纳上限
+xiao-error class=recoverable code=X06-RUNTIME-009 message_id=runtime.user_error params={"message": Text("overflow")} span=4..9 exit_code=3
+error [X06-RUNTIME-009]: overflow
+at bytes 4..9
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_runtime_abi-98e94a9eccb506f2)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_runtime_http-242a07c210460359)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_source-87ddc826157fbfcb)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_standard_library-ac36f667a5b0fb46)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_syntax-73485a3c6464e9af)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_types-bfe1703dfb9d3c5b)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_vm-4d758789a1749485)
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_xar-13ac134ac1a18659)

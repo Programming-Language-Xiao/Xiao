@@ -220,7 +220,7 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
         link_directories: manifest.link_directories.clone(),
         identity: json!({"environment_assumption":"23b-trusted-local-r3-accepted-v1","path_protection":"best-effort-not-immutable-execution-proof","manifest_variant":manifest.manifest_variant,"parameters_version":manifest.parameters_version,"llvm":manifest.llvm,"host":manifest.host,
         "source_commit":manifest.source_commit,"source_tree":manifest.source_tree,
-        "source_manifest_sha256":manifest.source_manifest_sha256,"patches":manifest.patches,"applied_content_tree_sha256":manifest.applied_content_tree_sha256,"abi":manifest.abi,"files":files,"budget":"23b-candidate-50x-64MiB-300s-1GiB-v1"}),
+        "source_manifest_sha256":manifest.source_manifest_sha256,"patches":manifest.patches,"applied_content_tree_sha256":manifest.applied_content_tree_sha256,"abi":manifest.abi,"files":files,"budget":super::process::BUDGET_POLICY}),
     })
 }
 /// Ordered link inputs; unreadable file identities never become cache sentinels.

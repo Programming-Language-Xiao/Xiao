@@ -1,0 +1,30 @@
+{
+  "python_compile": true,
+  "macos_contracts": true,
+  "actionlint": true,
+  "fmt": true,
+  "docs": true,
+  "rust_library_counts": {
+    "windows": {
+      "passed": 879,
+      "ignored": 6
+    },
+    "linux": {
+      "passed": 881,
+      "ignored": 8
+    }
+  },
+  "ts_status": "311pass 5skip 1fail; existing Git cold-start timeout remains",
+  "approval_sha256": "70a8f13919d9484ab08e93ee091b97d31f5bda0ed3809bb65d97a043a3785f1a",
+  "proposal_sha256": "19bdcb1bc65c6d7aa26db8d147059c08af7467a60ae2952bfc9887952f0cecca",
+  "cleanup_bytes_removed": 344549248,
+  "head": "afd8e1552a00f78008977c906facdb49300ea07b",
+  "release_authorized": false,
+  "macos_executed": false,
+  "pending": [
+    "macOS",
+    "adversarial/deep-CFG",
+    "independent review",
+    "exact above128/64MiB CLI specimen (length unit tested)"
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "records": [
+    {
+      "case": "plain",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+        "-o",
+        "D:\\Temp\\23c4a-win-cache\\plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxo2jgb7-jpvodg5t",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "D:\\Temp\\23c4a-win-cache\\plain.exe",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "c07e558b6712e3e1a2f0a1d43261ad884dfe25302a3af301ac1644700a5760a3",
+          "artifact_runtime": {
+            "object_format": "coff",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_release_weak"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "ntdll.dll"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "unverified-coff-exports"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "c07e558b6712e3e1a2f0a1d43261ad884dfe25302a3af301ac1644700a5760a3"
+    },
+    {
+      "case": "base",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+        "-o",
+        "D:\\Temp\\23c4a-win-cache\\base.exe",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxo2jsne-3tgbxkh0",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ed47b243fe3dce4d8653ac25a5cda6d2713fa7d1eb2b024813dec12ea038dd41\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "408c39bb0a80dfbcea9eac92381fd89a6b5b1b2dfde9471f140028381ee88acc",
+      "counts": {
+        "sub": 1,
+        "bcf": 17,
+        "fla": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "repeat",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+        "-o",
+        "D:\\Temp\\23c4a-win-cache\\repeat.exe",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxo2khlb-lvwua7s2",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ed47b243fe3dce4d8653ac25a5cda6d2713fa7d1eb2b024813dec12ea038dd41\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "408c39bb0a80dfbcea9eac92381fd89a6b5b1b2dfde9471f140028381ee88acc",
+      "counts": {
+        "sub": 1,
+        "bcf": 17,
+        "fla": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "variant",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+        "-o",
+        "D:\\Temp\\23c4a-win-cache\\variant.exe",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxo2l3x6-0ujfxx6o",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"cf1c5bb82de29c602cc59fd835b8a8aeba43da2befad792f949b4d9fc9c26030\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "7e667899d19291c7d81f183826bf89d1a51d2afed354f000f702f6ab23fbfcb5",
+      "counts": {
+        "sub": 1,
+        "bcf": 17,
+        "fla": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "restore",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+        "-o",
+        "D:\\Temp\\23c4a-win-cache\\restore.exe",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxo2lt04-sq6uflie",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ed47b243fe3dce4d8653ac25a5cda6d2713fa7d1eb2b024813dec12ea038dd41\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "408c39bb0a80dfbcea9eac92381fd89a6b5b1b2dfde9471f140028381ee88acc",
+      "counts": {
+        "sub": 1,
+        "bcf": 17,
+        "fla": 1
+      },
+      "cache_hit": true
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}

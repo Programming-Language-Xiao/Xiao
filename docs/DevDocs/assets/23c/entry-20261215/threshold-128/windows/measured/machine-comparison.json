@@ -1,0 +1,86 @@
+[
+  {
+    "source": "condition-no-else",
+    "counts": {
+      "sub": 1,
+      "bcf": 17,
+      "fla": 1
+    },
+    "scope": "plain object independently compiled from actual plain CLI IR; triple object captured in actual CLI; user xiao_entry instructions only",
+    "records": [
+      {
+        "case": "plain",
+        "object_bytes": 2604,
+        "object_sha256": "17d860f9162580876b053bc08a69ab9cfd19163299874ad05705201c905b1ad8",
+        "instruction_lines": 134,
+        "normalized_sha256": "b97079e7a26464777f3c1e417774c676a64d22a01d25e383999d494b63d3814d",
+        "disassembly_sha256": "e451b189c93a1d20b364b7ed5007a7615406d11f3fcd082dabf0e70765fbd527"
+      },
+      {
+        "case": "triple",
+        "object_bytes": 151844,
+        "object_sha256": "a469e09c4858767aa6249aeace260d4aeb9f559ba23dfd2564feabdc641319fd",
+        "instruction_lines": 10393,
+        "normalized_sha256": "4d2c4a75eb03064931e7d704edbc2a7ef2f7bc7dcbabe3f940b1904dd3157d3a",
+        "disassembly_sha256": "f54d3086b6fc23092439487e040e5b57e190e4387ced8cb9c3db9e4ddec3d310"
+      }
+    ],
+    "user_instructions_differ": true
+  },
+  {
+    "source": "sub-iterator",
+    "counts": {
+      "sub": 1,
+      "bcf": 31,
+      "fla": 1
+    },
+    "scope": "plain object independently compiled from actual plain CLI IR; triple object captured in actual CLI; user xiao_entry instructions only",
+    "records": [
+      {
+        "case": "plain",
+        "object_bytes": 3574,
+        "object_sha256": "3538c263dddb50ddb323715411a2d9216daf9eda813470af59ad46b3dfe378a5",
+        "instruction_lines": 227,
+        "normalized_sha256": "ad39d9ba416196777cdaa0efc19a57ea22a69d4934ee6103d36ed36e85c658fb",
+        "disassembly_sha256": "bce32a863fac41ec5ce15181dd13992bb937a9cddc752a77532c5e0fd601c297"
+      },
+      {
+        "case": "triple",
+        "object_bytes": 261707,
+        "object_sha256": "f40fa78b1955e4abf4cb5bfb0fbf612ee741f7201eb16b2676df44be2a10f8ea",
+        "instruction_lines": 27474,
+        "normalized_sha256": "b4a0775d77505f4b0362cfdca6542000835339e0c70ef417d12da90156dba1d9",
+        "disassembly_sha256": "34cde60a52d1fb2c59ca530693038982fccef1012fecf9926804505503eb06ee"
+      }
+    ],
+    "user_instructions_differ": true
+  },
+  {
+    "source": "arithmetic-iterator",
+    "counts": {
+      "sub": 1,
+      "bcf": 63,
+      "fla": 2
+    },
+    "scope": "plain object independently compiled from actual plain CLI IR; triple object captured in actual CLI; user xiao_entry instructions only",
+    "records": [
+      {
+        "case": "plain",
+        "object_bytes": 10559,
+        "object_sha256": "44bcb480d8fe4b4cd9562f322aff04bc6b17526c14c57bece16be78aeacf11da",
+        "instruction_lines": 585,
+        "normalized_sha256": "a496eac4ce8b9ee19b83808ba7629f90b1986a384dd7725ebcdf41dd23248c2b",
+        "disassembly_sha256": "485e32349217d40cf45294f18579d0f98117b0cd1e13c4e5fc04a96a20bcfb35"
+      },
+      {
+        "case": "triple",
+        "object_bytes": 503206,
+        "object_sha256": "bfd4cf6b92918e508308a13171069319982aea3dac625235ae43d5d4bfac7a1a",
+        "instruction_lines": 33463,
+        "normalized_sha256": "9caa66f0874d4780a0e0b9dbad0db65bde5ec9643db03cd608939c1a6ad57199",
+        "disassembly_sha256": "9239ebc0d87bfac3c62eec072037b63f557bc6eb598cf80ad984211e7db5300e"
+      }
+    ],
+    "user_instructions_differ": true
+  }
+]

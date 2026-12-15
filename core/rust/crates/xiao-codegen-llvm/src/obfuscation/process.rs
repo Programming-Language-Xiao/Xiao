@@ -1,4 +1,4 @@
-//! Temporary 23B candidate limits; not 23C release performance thresholds.
+//! Approved 23C trusted-local candidate limits; not a release authorization.
 use super::{Result, failure};
 use std::io::Read;
 use std::process::{Command, Output, Stdio};
@@ -6,6 +6,34 @@ use std::time::{Duration, Instant};
 
 pub(crate) const RSS_BYTES: u64 = 1024 * 1024 * 1024;
 pub(crate) const IR_BYTES: u64 = 64 * 1024 * 1024;
+pub(crate) const IR_GROWTH_MAX: usize = 128;
+pub(super) const BUDGET_POLICY: &str = "23c-128x-64MiB-300s-1GiB-v1";
+
+pub(super) fn check_ir_size(input_bytes: usize, final_bytes: usize) -> Result<()> {
+    if final_bytes as u64 > IR_BYTES || final_bytes > input_bytes.saturating_mul(IR_GROWTH_MAX) {
+        return Err(failure(7, "ir-growth-or-size"));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod ir_size_tests {
+    use super::*;
+    #[test]
+    fn approved_growth_preserves_hard_cap_and_failure_boundary() {
+        assert!(check_ir_size(1024, 128 * 1024).is_ok());
+        assert!(matches!(
+            check_ir_size(1024, 128 * 1024 + 1),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "ir-growth-or-size"
+            })
+        ));
+        assert!(check_ir_size(IR_BYTES as usize, IR_BYTES as usize).is_ok());
+        assert!(check_ir_size(IR_BYTES as usize, IR_BYTES as usize + 1).is_err());
+        assert!(check_ir_size(usize::MAX, IR_BYTES as usize + 1).is_err());
+    }
+}
 
 fn capture(mut reader: impl Read) -> Vec<u8> {
     let mut saved = Vec::new();

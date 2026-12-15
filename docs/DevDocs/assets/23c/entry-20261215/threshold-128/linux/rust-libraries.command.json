@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "--workspace",
+    "--lib",
+    "-j",
+    "2"
+  ],
+  "cwd": "/mnt/d/project/Xiao/Xiao",
+  "status": "success",
+  "started": 1797302730.994655,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/root/23fix2-target",
+    "RUST_TEST_THREADS": "2"
+  },
+  "exit": 0,
+  "seconds": 206.2397677898407
+}

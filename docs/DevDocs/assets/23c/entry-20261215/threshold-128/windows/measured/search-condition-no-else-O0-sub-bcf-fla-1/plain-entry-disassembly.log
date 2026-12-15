@@ -1,0 +1,140 @@
+
+D:\Temp\23c4a-machine\condition-no-else-plain.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <xiao_entry>:
+       0:      	subq	$0xf8, %rsp
+       7:      	callq	0xc <xiao_entry+0xc>
+       c:      	callq	0x11 <xiao_entry+0x11>
+      11:      	callq	0x16 <xiao_entry+0x16>
+      16:      	movq	$0x0, 0xf0(%rsp)
+      22:      	movl	$0x0, 0xe8(%rsp)
+      2d:      	leaq	(%rip), %rax            # 0x34 <xiao_entry+0x34>
+      34:      	movq	%rax, 0xd8(%rsp)
+      3c:      	movq	$0x5, 0xe0(%rsp)
+      48:      	leaq	0xd8(%rsp), %rcx
+      50:      	callq	0x55 <xiao_entry+0x55>
+      55:      	cmpl	$0x0, %eax
+      58:      	je	0x6d <xiao_entry+0x6d>
+      5a:      	xorl	%eax, %eax
+      5c:      	movl	%eax, %ecx
+      5e:      	movl	$0x26, %edx
+      63:      	callq	0x68 <xiao_entry+0x68>
+      68:      	jmp	0x28c <xiao_entry+0x28c>
+      6d:      	movl	$0x1, %ecx
+      72:      	movl	$0x19, %edx
+      77:      	callq	0x7c <xiao_entry+0x7c>
+      7c:      	cmpl	$0x1, %eax
+      7f:      	jne	0x2b0 <xiao_entry+0x2b0>
+      85:      	movq	$0x0, 0xd0(%rsp)
+      91:      	movl	$0x0, 0xc8(%rsp)
+      9c:      	xorl	%eax, %eax
+      9e:      	movb	%al, %dl
+      a0:      	leaq	0xc8(%rsp), %rcx
+      a8:      	callq	0xad <xiao_entry+0xad>
+      ad:      	movl	0xc8(%rsp), %eax
+      b4:      	movl	%eax, 0x54(%rsp)
+      b8:      	movq	0xd0(%rsp), %rax
+      c0:      	movq	%rax, 0x48(%rsp)
+      c5:      	leaq	0xe8(%rsp), %rcx
+      cd:      	callq	0xd2 <xiao_entry+0xd2>
+      d2:      	movq	0x48(%rsp), %rcx
+      d7:      	movl	0x54(%rsp), %eax
+      db:      	movq	%rcx, 0xf0(%rsp)
+      e3:      	movl	%eax, 0xe8(%rsp)
+      ea:      	movq	$0x0, 0xc0(%rsp)
+      f6:      	movl	$0x0, 0xb8(%rsp)
+     101:      	leaq	0xe8(%rsp), %rcx
+     109:      	leaq	0xb8(%rsp), %rdx
+     111:      	callq	0x116 <xiao_entry+0x116>
+     116:      	cmpl	$0x0, %eax
+     119:      	je	0x12e <xiao_entry+0x12e>
+     11b:      	xorl	%eax, %eax
+     11d:      	movl	%eax, %ecx
+     11f:      	movl	$0x26, %edx
+     124:      	callq	0x129 <xiao_entry+0x129>
+     129:      	jmp	0x28c <xiao_entry+0x28c>
+     12e:      	movq	0xc0(%rsp), %rax
+     136:      	movq	%rax, 0x38(%rsp)
+     13b:      	movl	0xb8(%rsp), %eax
+     142:      	movl	%eax, 0x44(%rsp)
+     146:      	cmpl	$0x1, %eax
+     149:      	jne	0x28c <xiao_entry+0x28c>
+     14f:      	movq	0x38(%rsp), %rax
+     154:      	movl	0x44(%rsp), %ecx
+     158:      	movb	%al, %dl
+     15a:      	movb	%dl, 0x37(%rsp)
+     15e:      	movl	%ecx, 0xa8(%rsp)
+     165:      	movq	%rax, 0xb0(%rsp)
+     16d:      	leaq	0xa8(%rsp), %rcx
+     175:      	callq	0x17a <xiao_entry+0x17a>
+     17a:      	movb	0x37(%rsp), %al
+     17e:      	xorb	$-0x1, %al
+     180:      	testb	$0x1, %al
+     182:      	jne	0x189 <xiao_entry+0x189>
+     184:      	jmp	0x262 <xiao_entry+0x262>
+     189:      	movq	$0x0, 0xa0(%rsp)
+     195:      	movl	$0x0, 0x98(%rsp)
+     1a0:      	leaq	0x98(%rsp), %rcx
+     1a8:      	movl	$0x1, %edx
+     1ad:      	callq	0x1b2 <xiao_entry+0x1b2>
+     1b2:      	movq	0xa0(%rsp), %rcx
+     1ba:      	movq	%rcx, 0x28(%rsp)
+     1bf:      	movl	0x98(%rsp), %eax
+     1c6:      	movl	%eax, 0x30(%rsp)
+     1ca:      	movq	%rcx, 0x90(%rsp)
+     1d2:      	movl	%eax, 0x88(%rsp)
+     1d9:      	leaq	0x88(%rsp), %rcx
+     1e1:      	movl	$0x1, %edx
+     1e6:      	movl	$0x7f, %r8d
+     1ec:      	callq	0x1f1 <xiao_entry+0x1f1>
+     1f1:      	cmpl	$0x0, %eax
+     1f4:      	je	0x20a <xiao_entry+0x20a>
+     1f6:      	movl	$0x1d, %ecx
+     1fb:      	movl	$0x25, %edx
+     200:      	callq	0x205 <xiao_entry+0x205>
+     205:      	jmp	0x28c <xiao_entry+0x28c>
+     20a:      	movq	0x28(%rsp), %rax
+     20f:      	movl	0x30(%rsp), %ecx
+     213:      	movl	%ecx, 0x78(%rsp)
+     217:      	movq	%rax, 0x80(%rsp)
+     21f:      	leaq	0x78(%rsp), %rcx
+     224:      	callq	0x229 <xiao_entry+0x229>
+     229:      	movq	$0x0, 0x70(%rsp)
+     232:      	movl	$0x0, 0x68(%rsp)
+     23a:      	leaq	0x68(%rsp), %rcx
+     23f:      	callq	0x244 <xiao_entry+0x244>
+     244:      	movl	0x68(%rsp), %eax
+     248:      	movq	0x70(%rsp), %rcx
+     24d:      	movq	%rcx, 0x60(%rsp)
+     252:      	movl	%eax, 0x58(%rsp)
+     256:      	leaq	0x58(%rsp), %rcx
+     25b:      	callq	0x260 <xiao_entry+0x260>
+     260:      	jmp	0x264 <xiao_entry+0x264>
+     262:      	jmp	0x264 <xiao_entry+0x264>
+     264:      	callq	0x269 <xiao_entry+0x269>
+     269:      	cmpl	$0x0, %eax
+     26c:      	je	0x27e <xiao_entry+0x27e>
+     26e:      	xorl	%eax, %eax
+     270:      	movl	%eax, %ecx
+     272:      	movl	$0x26, %edx
+     277:      	callq	0x27c <xiao_entry+0x27c>
+     27c:      	jmp	0x28c <xiao_entry+0x28c>
+     27e:      	callq	0x283 <xiao_entry+0x283>
+     283:      	nop
+     284:      	addq	$0xf8, %rsp
+     28b:      	retq
+     28c:      	callq	0x291 <xiao_entry+0x291>
+     291:      	cmpl	$0x2, %eax
+     294:      	je	0x298 <xiao_entry+0x298>
+     296:      	jmp	0x298 <xiao_entry+0x298>
+     298:      	callq	0x29d <xiao_entry+0x29d>
+     29d:      	callq	0x2a2 <xiao_entry+0x2a2>
+     2a2:      	callq	0x2a7 <xiao_entry+0x2a7>
+     2a7:      	nop
+     2a8:      	addq	$0xf8, %rsp
+     2af:      	retq
+     2b0:      	callq	0x2b5 <xiao_entry+0x2b5>
+     2b5:      	int3
+     2b6:      	nopw	%cs:(%rax,%rax)

@@ -1,0 +1,996 @@
+{
+  "windows": {
+    "measurement_complete": true,
+    "records": [
+      {
+        "case": "search-condition-no-else-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 19.062411300023086,
+        "tree_peak_rss": 117665792,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": {
+          "sub": 1,
+          "bcf": 17,
+          "fla": 1
+        },
+        "wall_seconds": 29.820019499980845,
+        "tree_peak_rss": 218984448,
+        "ir": {
+          "input_bytes": 10684,
+          "optimized_bytes": 12493,
+          "obfuscated_bytes": 606519,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 598015,
+          "growth_with_startup": 55.97295020591539,
+          "growth_without_startup": 56.76890677648821,
+          "final_sha256": "cad67ebf637f6f58fb24b725974a1c791261e9192f2d6f7f0cca313c6755ce47",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+          "matches_identity": true
+        },
+        "machine_code": {
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "D:\\Temp\\23c4a-win-measure\\search-condition-no-else-O0-sub-bcf-fla-1\\captured-backend.o"
+          ],
+          "exit": 0,
+          "bytes": 666504,
+          "sha256": "a45aa4e42d04cb5385272e26cdfa9488b240c3bc4c1fe00da8e6e97288548479",
+          "scope": "user entry of captured backend object"
+        }
+      },
+      {
+        "case": "search-sub-iterator-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 8.154480200028047,
+        "tree_peak_rss": 118517760,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-sub-iterator-O0-sub-bcf-fla-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": {
+          "sub": 1,
+          "bcf": 31,
+          "fla": 1
+        },
+        "wall_seconds": 30.399831100017764,
+        "tree_peak_rss": 219742208,
+        "ir": {
+          "input_bytes": 13837,
+          "optimized_bytes": 16963,
+          "obfuscated_bytes": 1291977,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 1277078,
+          "growth_with_startup": 92.29442798294428,
+          "growth_without_startup": 93.3711787237118,
+          "final_sha256": "2ecdbe0ec29a9746d5b1f7af0c7454e8e50a32ce7a90880dd3987981aacab808",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+          "matches_identity": true
+        },
+        "machine_code": {
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "D:\\Temp\\23c4a-win-measure\\search-sub-iterator-O0-sub-bcf-fla-1\\captured-backend.o"
+          ],
+          "exit": 0,
+          "bytes": 1752076,
+          "sha256": "34a6a1f99227db3b625575eb4ebaeddf6bce39d986fc1a528b449d42fdaf27b0",
+          "scope": "user entry of captured backend object"
+        }
+      },
+      {
+        "case": "search-arithmetic-iterator-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 8.350380000018049,
+        "tree_peak_rss": 139771904,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-arithmetic-iterator-O0-sub-bcf-fla-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": {
+          "sub": 1,
+          "bcf": 63,
+          "fla": 2
+        },
+        "wall_seconds": 30.362169099971652,
+        "tree_peak_rss": 224227328,
+        "ir": {
+          "input_bytes": 37698,
+          "optimized_bytes": 48769,
+          "obfuscated_bytes": 2945728,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 2912788,
+          "growth_with_startup": 77.26638017931985,
+          "growth_without_startup": 78.14016658708685,
+          "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+          "matches_identity": true
+        },
+        "machine_code": {
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "D:\\Temp\\23c4a-win-measure\\search-arithmetic-iterator-O0-sub-bcf-fla-1\\captured-backend.o"
+          ],
+          "exit": 0,
+          "bytes": 2135038,
+          "sha256": "53b33ece4a8d96332c9116fae03551a86b81e984ce439193f208b28059fa717e",
+          "scope": "user entry of captured backend object"
+        }
+      },
+      {
+        "case": "search-control-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 8.230069799988996,
+        "tree_peak_rss": 126775296,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-control-O0-sub-bcf-fla-1",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "stage": "zero-changed",
+        "counts": null,
+        "wall_seconds": 19.247775099996943,
+        "tree_peak_rss": 216084480,
+        "ir": {
+          "input_bytes": 22692,
+          "optimized_bytes": 28694,
+          "obfuscated_bytes": 2213075,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 2186839,
+          "growth_with_startup": 96.37048298959986,
+          "growth_without_startup": 97.52666137845937,
+          "final_sha256": "e0c18137ae7a61459e7a20892d086a103fdc4573dde12c011a3a57ebebb1e76e",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+        },
+        "machine_code": null
+      },
+      {
+        "case": "search-condition-no-else-O1-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 8.149168600037228,
+        "tree_peak_rss": 142749696,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "stage": "zero-changed",
+        "counts": null,
+        "wall_seconds": 19.22597059997497,
+        "tree_peak_rss": 215769088,
+        "ir": {
+          "input_bytes": 10684,
+          "optimized_bytes": 7802,
+          "obfuscated_bytes": 523687,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 516217,
+          "growth_with_startup": 48.31682890303257,
+          "growth_without_startup": 49.01600524148259,
+          "final_sha256": "55faa045aa63d94fc2f0cc29bd462706fba36c6cfc5a0fae71ebdd5ee911f4df",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+        },
+        "machine_code": null
+      }
+    ],
+    "cache": {
+      "records": [
+        {
+          "case": "plain",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+            "-o",
+            "D:\\Temp\\23c4a-win-cache\\plain.exe",
+            "-O0",
+            "--json"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo2jgb7-jpvodg5t",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": null,
+            "artifact": {
+              "executable": "D:\\Temp\\23c4a-win-cache\\plain.exe",
+              "llvm_ir_output": null,
+              "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+              "uses_runtime": true,
+              "runtime_components": [
+                "rc",
+                "value",
+                "weak"
+              ],
+              "optimization_level": 0,
+              "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+              "optimization_backend": "clang",
+              "xiao_passes_registered": false,
+              "object_digest": "c07e558b6712e3e1a2f0a1d43261ad884dfe25302a3af301ac1644700a5760a3",
+              "artifact_runtime": {
+                "object_format": "coff",
+                "declared_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "observed_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "runtime_symbols": [
+                  "xiao_runtime_value_none",
+                  "xiao_runtime_value_release_strong",
+                  "xiao_runtime_value_release_weak"
+                ],
+                "unclassified_runtime_symbols": [],
+                "dependencies": [
+                  "KERNEL32.dll",
+                  "VCRUNTIME140.dll",
+                  "api-ms-win-core-synch-l1-2-0.dll",
+                  "api-ms-win-crt-heap-l1-1-0.dll",
+                  "api-ms-win-crt-locale-l1-1-0.dll",
+                  "api-ms-win-crt-math-l1-1-0.dll",
+                  "api-ms-win-crt-runtime-l1-1-0.dll",
+                  "api-ms-win-crt-stdio-l1-1-0.dll",
+                  "bcryptprimitives.dll",
+                  "ntdll.dll"
+                ],
+                "diagnostic_symbols": [],
+                "verification": "unverified-coff-exports"
+              },
+              "diagnostic_activation": null,
+              "diagnostics_component": null,
+              "runtime_config": null
+            }
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "c07e558b6712e3e1a2f0a1d43261ad884dfe25302a3af301ac1644700a5760a3"
+        },
+        {
+          "case": "base",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+            "-o",
+            "D:\\Temp\\23c4a-win-cache\\base.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo2jsne-3tgbxkh0",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ed47b243fe3dce4d8653ac25a5cda6d2713fa7d1eb2b024813dec12ea038dd41\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "408c39bb0a80dfbcea9eac92381fd89a6b5b1b2dfde9471f140028381ee88acc",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": false
+        },
+        {
+          "case": "repeat",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+            "-o",
+            "D:\\Temp\\23c4a-win-cache\\repeat.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo2khlb-lvwua7s2",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ed47b243fe3dce4d8653ac25a5cda6d2713fa7d1eb2b024813dec12ea038dd41\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "408c39bb0a80dfbcea9eac92381fd89a6b5b1b2dfde9471f140028381ee88acc",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": true
+        },
+        {
+          "case": "variant",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+            "-o",
+            "D:\\Temp\\23c4a-win-cache\\variant.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo2l3x6-0ujfxx6o",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"cf1c5bb82de29c602cc59fd835b8a8aeba43da2befad792f949b4d9fc9c26030\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "7e667899d19291c7d81f183826bf89d1a51d2afed354f000f702f6ab23fbfcb5",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": false
+        },
+        {
+          "case": "restore",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c4a-win-cache\\sample.xiao",
+            "-o",
+            "D:\\Temp\\23c4a-win-cache\\restore.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo2lt04-sq6uflie",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ed47b243fe3dce4d8653ac25a5cda6d2713fa7d1eb2b024813dec12ea038dd41\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "408c39bb0a80dfbcea9eac92381fd89a6b5b1b2dfde9471f140028381ee88acc",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": true
+        }
+      ],
+      "complete": true,
+      "release_authorized": false
+    },
+    "quick": {
+      "complete": true,
+      "records": 17
+    },
+    "checks": {
+      "cache-check.command.json": "success",
+      "clippy.command.json": "success",
+      "core-build.command.json": "success",
+      "fmt.command.json": "success",
+      "quick.command.json": "success",
+      "rust-libraries.command.json": "success",
+      "ts-tests-environment-retry.command.json": "failed",
+      "ts-tests.command.json": "failed",
+      "ts-typecheck.command.json": "success"
+    }
+  },
+  "linux": {
+    "measurement_complete": true,
+    "records": [
+      {
+        "case": "search-condition-no-else-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 2.826970330000009,
+        "tree_peak_rss": 172879872,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": {
+          "sub": 1,
+          "bcf": 17,
+          "fla": 1
+        },
+        "wall_seconds": 37.269391219,
+        "tree_peak_rss": 365457408,
+        "ir": {
+          "input_bytes": 9730,
+          "optimized_bytes": 11104,
+          "obfuscated_bytes": 596837,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 596960,
+          "growth_with_startup": 61.35251798561151,
+          "growth_without_startup": 61.3398766700925,
+          "final_sha256": "089d49c22d82b874770405153d9ddb52bd7da53963914308d54da5a261ff1ca8",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+          "matches_identity": true
+        },
+        "machine_code": {
+          "argv": [
+            "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-objdump",
+            "--disassemble-symbols=xiao_entry",
+            "/root/23c4a-linux-measure/search-condition-no-else-O0-sub-bcf-fla-1/captured-backend.o"
+          ],
+          "exit": 0,
+          "bytes": 663197,
+          "sha256": "cdeb0985fb7f5f6d89be6417ec097c0d078e0e61f9be06de45156437c2d0d9e3",
+          "scope": "user entry of captured backend object"
+        }
+      },
+      {
+        "case": "search-sub-iterator-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 1.8722608500000035,
+        "tree_peak_rss": 174215168,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-sub-iterator-O0-sub-bcf-fla-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": {
+          "sub": 1,
+          "bcf": 31,
+          "fla": 1
+        },
+        "wall_seconds": 34.34779958200001,
+        "tree_peak_rss": 367099904,
+        "ir": {
+          "input_bytes": 12828,
+          "optimized_bytes": 15408,
+          "obfuscated_bytes": 1275827,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 1275950,
+          "growth_with_startup": 99.46601184908013,
+          "growth_without_startup": 99.45642344870596,
+          "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+          "matches_identity": true
+        },
+        "machine_code": {
+          "argv": [
+            "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-objdump",
+            "--disassemble-symbols=xiao_entry",
+            "/root/23c4a-linux-measure/search-sub-iterator-O0-sub-bcf-fla-1/captured-backend.o"
+          ],
+          "exit": 0,
+          "bytes": 1747078,
+          "sha256": "256883c66e746a2912e49b2c9f7c9ce15f891d8563fb7cc0da2be1b1105005bb",
+          "scope": "user entry of captured backend object"
+        }
+      },
+      {
+        "case": "search-arithmetic-iterator-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 1.7726276999999868,
+        "tree_peak_rss": 174305280,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-arithmetic-iterator-O0-sub-bcf-fla-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": {
+          "sub": 1,
+          "bcf": 63,
+          "fla": 2
+        },
+        "wall_seconds": 32.986864295000004,
+        "tree_peak_rss": 373243904,
+        "ir": {
+          "input_bytes": 34819,
+          "optimized_bytes": 44235,
+          "obfuscated_bytes": 2909187,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 2909310,
+          "growth_with_startup": 83.55524282719205,
+          "growth_without_startup": 83.55171027312674,
+          "final_sha256": "3f4b68b9f2f052d555c09fe0311820e0f2fab06082805c1cbd9bb41738634885",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+          "matches_identity": true
+        },
+        "machine_code": {
+          "argv": [
+            "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-objdump",
+            "--disassemble-symbols=xiao_entry",
+            "/root/23c4a-linux-measure/search-arithmetic-iterator-O0-sub-bcf-fla-1/captured-backend.o"
+          ],
+          "exit": 0,
+          "bytes": 2126396,
+          "sha256": "0827ff6dd963a3723bfca3a8f04d052ef8257316287500406c1718e0fc2cc2e5",
+          "scope": "user entry of captured backend object"
+        }
+      },
+      {
+        "case": "search-control-O0-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 1.7721519600000022,
+        "tree_peak_rss": 173944832,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-control-O0-sub-bcf-fla-1",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "stage": "zero-changed",
+        "counts": null,
+        "wall_seconds": 18.184231974,
+        "tree_peak_rss": 355581952,
+        "ir": {
+          "input_bytes": 20967,
+          "optimized_bytes": 25999,
+          "obfuscated_bytes": 2184692,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 2184815,
+          "growth_with_startup": 104.20255639814947,
+          "growth_without_startup": 104.19669003672438,
+          "final_sha256": "56ba75b34675a2b1f9af105c37bdfe7af0d110f90bb96d27f13860d8ee531891",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+        },
+        "machine_code": null
+      },
+      {
+        "case": "search-condition-no-else-O1-plain-1",
+        "status": "success",
+        "code": null,
+        "stage": null,
+        "counts": null,
+        "wall_seconds": 1.721638224000003,
+        "tree_peak_rss": 173154304,
+        "ir": null,
+        "machine_code": null
+      },
+      {
+        "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "stage": "zero-changed",
+        "counts": null,
+        "wall_seconds": 34.115837768000006,
+        "tree_peak_rss": 354631680,
+        "ir": {
+          "input_bytes": 9730,
+          "optimized_bytes": 6882,
+          "obfuscated_bytes": 515389,
+          "startup_bytes": 143,
+          "reconstructed_final_bytes": 515512,
+          "growth_with_startup": 52.98170606372045,
+          "growth_without_startup": 52.96906474820144,
+          "final_sha256": "dc98cb99ca4a20273af8ba15ba52ef59f49fd17c440d49832d1f5e4ab44c92f5",
+          "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+        },
+        "machine_code": null
+      }
+    ],
+    "cache": {
+      "records": [
+        {
+          "case": "plain",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c4a-linux-cache/sample.xiao",
+            "-o",
+            "/root/23c4a-linux-cache/plain.exe",
+            "-O0",
+            "--json"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo3d684-soqo97d4",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": null,
+            "artifact": {
+              "executable": "/root/23c4a-linux-cache/plain.exe",
+              "llvm_ir_output": null,
+              "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+              "uses_runtime": true,
+              "runtime_components": [
+                "rc",
+                "value",
+                "weak"
+              ],
+              "optimization_level": 0,
+              "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+              "optimization_backend": "clang",
+              "xiao_passes_registered": false,
+              "object_digest": "8c9df5462bc910652e5ccf92d8250dbe3b0c1a6cd6e87741bed3e862f7792653",
+              "artifact_runtime": {
+                "object_format": "elf",
+                "declared_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "observed_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "runtime_symbols": [
+                  "xiao_runtime_abi_is_compatible",
+                  "xiao_runtime_error_attach_span",
+                  "xiao_runtime_error_checkpoint_reset",
+                  "xiao_runtime_error_class",
+                  "xiao_runtime_error_clear",
+                  "xiao_runtime_error_exit_code",
+                  "xiao_runtime_error_report",
+                  "xiao_runtime_fatal_abi",
+                  "xiao_runtime_language_context_set",
+                  "xiao_runtime_print_values_with_capabilities",
+                  "xiao_runtime_release",
+                  "xiao_runtime_release_trace_begin",
+                  "xiao_runtime_release_trace_flush",
+                  "xiao_runtime_retain",
+                  "xiao_runtime_value_bool",
+                  "xiao_runtime_value_copy",
+                  "xiao_runtime_value_int",
+                  "xiao_runtime_value_none",
+                  "xiao_runtime_value_release_strong",
+                  "xiao_runtime_weak_release",
+                  "xiao_runtime_weak_retain"
+                ],
+                "unclassified_runtime_symbols": [],
+                "dependencies": [
+                  "ld-linux-x86-64.so.2",
+                  "libc.so.6",
+                  "libgcc_s.so.1",
+                  "libm.so.6"
+                ],
+                "diagnostic_symbols": [],
+                "verification": "complete"
+              },
+              "diagnostic_activation": null,
+              "diagnostics_component": null,
+              "runtime_config": null
+            }
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "8c9df5462bc910652e5ccf92d8250dbe3b0c1a6cd6e87741bed3e862f7792653"
+        },
+        {
+          "case": "base",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c4a-linux-cache/sample.xiao",
+            "-o",
+            "/root/23c4a-linux-cache/base.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo3d94x-lzfb8jqq",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"0c85c9a021342a11a19470fe6f74fc4f40b1e99fe8a62170ee58978cae280e3d\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "e8dd233f33bd9cf1eb005f802e051917e66bfbcff107f2e085ab0789cde23a28",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": false
+        },
+        {
+          "case": "repeat",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c4a-linux-cache/sample.xiao",
+            "-o",
+            "/root/23c4a-linux-cache/repeat.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo3e8hb-4ew6vwqd",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"0c85c9a021342a11a19470fe6f74fc4f40b1e99fe8a62170ee58978cae280e3d\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "e8dd233f33bd9cf1eb005f802e051917e66bfbcff107f2e085ab0789cde23a28",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": true
+        },
+        {
+          "case": "variant",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c4a-linux-cache/sample.xiao",
+            "-o",
+            "/root/23c4a-linux-cache/variant.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo3ev8u-ij5802ud",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"9fd0966033988674b74ed1c24f36f9467cf48caeaac61d0f16bd8c421348f314\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "ae9cdc4cf30df0dc5ec21ccb38b3cd726ed36c489c4804a943e1bd8829bfa995",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": false
+        },
+        {
+          "case": "restore",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c4a-linux-cache/sample.xiao",
+            "-o",
+            "/root/23c4a-linux-cache/restore.exe",
+            "-O0",
+            "--json",
+            "-sub",
+            "-bcf",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxo3fk9v-b4vto092",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"0c85c9a021342a11a19470fe6f74fc4f40b1e99fe8a62170ee58978cae280e3d\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "runtime_exit": 0,
+          "stdout_hex": "310a",
+          "stderr_hex": "",
+          "exe_sha256": "e8dd233f33bd9cf1eb005f802e051917e66bfbcff107f2e085ab0789cde23a28",
+          "counts": {
+            "sub": 1,
+            "bcf": 17,
+            "fla": 1
+          },
+          "cache_hit": true
+        }
+      ],
+      "complete": true,
+      "release_authorized": false
+    },
+    "quick": {
+      "complete": true,
+      "records": 17
+    },
+    "checks": {
+      "cache-check.command.json": "success",
+      "clippy.command.json": "success",
+      "core-build.command.json": "success",
+      "quick.command.json": "success",
+      "rust-libraries.command.json": "success"
+    }
+  }
+}

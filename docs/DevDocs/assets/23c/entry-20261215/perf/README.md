@@ -52,3 +52,5 @@ RSS 原始序列在每 case/rss-samples.jsonl.gz：Windows psutil 工作集、Li
 [threshold-proposal.json](threshold-proposal.json)：draft_not_approved，approved=false、effective=false。保守正式候选先保留50×/64MiB/300s/单编译器1GiB，不设三pass或O2/O3自动例外。128×只列研究备选、非默认建议：本批没有在放宽策略下执行后端/链接/运行，拒绝时RSS低不能推断放宽后安全。放宽会扩大CFG/IR/身份扫描/后端/IO及DoS面。
 
 星崽书面批准记录格式已在JSON内列出：具名、签署时间、精确proposal SHA、适用平台、四项数值限额、明确例外与有效期、风险接受、证据链接和独立复审。批准前不写回产品。macOS仍待CI设计审批/dispatch，23C-2B TLS/取消/drain等仍未覆盖。
+
+23C-4A（2026-12-15）书面增量：星崽“接受128膨胀”，固定候选本地受信编译测试的 IR 增长现为128×；50×为历史临时候选。64MiB/300s/单编译器RSS1GiB不变，无pass/O自动例外。批准见 docs/DevDocs/assets/23c/entry-20261215/perf/threshold-approval.json（仓库相对路径）；原提案SHA与历史数据不改，macOS/对抗语料/独立复审pending仍阻止发布与最终签收。
