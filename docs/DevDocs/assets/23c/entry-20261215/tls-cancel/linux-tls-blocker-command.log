@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/probe.py", line 123, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/probe.py", line 114, in main
+    if result.returncode:row.update(status='failed',old_preserved=out.read_bytes()==old,no_new_ir=not ir.exists(),no_success_cache=before==(sorted(p.name for p in cache.iterdir()) if cache.exists() else []));save();raise AssertionError(row)
+                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'case': 'https-plain', 'argv': ['/root/23b2-tools/bun-linux-x64/bun', '/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts', 'build', '/root/23c2b-linux-tls-blocker/https.xiao', '-o', '/root/23c2b-linux-tls-blocker/https-plain.exe', '-O0', '--json'], 'exit': 2, 'response': {'type': 'error', 'request_id': 'build-mxog4ny8-4309nw9l', 'error': {'code': 'X06-RUNTIME-026', 'message_id': 'x11.driver.native_build', 'message': 'X06-RUNTIME-026: 原生产物缺少能力 crypto', 'text': 'X06-RUNTIME-026: 原生产物缺少能力 crypto', 'phase': 'build', 'next_step': '检查目标描述、输出路径和外部 LLVM 工具链', 'details': {}}, 'report': None, 'exit_code': 2}, 'status': 'failed', 'old_preserved': True, 'no_new_ir': True, 'no_success_cache': True}

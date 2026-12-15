@@ -1,0 +1,242 @@
+{
+  "windows": {
+    "scope": "actual CLI plain/FLA/FLA-repeat and actual executable loopback runs",
+    "complete": false,
+    "build_statuses": {
+      "success": 3,
+      "failed": 1
+    },
+    "builds": 4,
+    "runs": 12,
+    "run_statuses": {
+      "success": 12
+    },
+    "expected_runtime_errors": {},
+    "materials": {
+      "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    },
+    "release_authorized": false
+  },
+  "windows-http": {
+    "scope": "actual CLI plain/FLA/FLA-repeat and actual executable loopback runs",
+    "complete": false,
+    "build_statuses": {
+      "success": 7
+    },
+    "builds": 7,
+    "runs": 16,
+    "run_statuses": {
+      "success": 15,
+      "failed": 1
+    },
+    "expected_runtime_errors": {
+      "HTTP_TIMEOUT": 3,
+      "HTTP_PROTOCOL": 3,
+      "X09-DRIVER-001": 3
+    },
+    "materials": {
+      "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    },
+    "release_authorized": false
+  },
+  "windows-server": {
+    "scope": "actual CLI plain/FLA/FLA-repeat and actual executable loopback runs",
+    "complete": true,
+    "build_statuses": {
+      "success": 9
+    },
+    "builds": 9,
+    "runs": 9,
+    "run_statuses": {
+      "success": 9
+    },
+    "expected_runtime_errors": {},
+    "materials": {
+      "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    },
+    "release_authorized": false
+  },
+  "linux-http": {
+    "scope": "actual CLI plain/FLA/FLA-repeat and actual executable loopback runs",
+    "complete": true,
+    "build_statuses": {
+      "success": 15
+    },
+    "builds": 15,
+    "runs": 24,
+    "run_statuses": {
+      "success": 24
+    },
+    "expected_runtime_errors": {
+      "HTTP_TIMEOUT": 3,
+      "HTTP_PROTOCOL": 3,
+      "X09-DRIVER-001": 3
+    },
+    "materials": {
+      "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "http_sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    },
+    "release_authorized": false
+  },
+  "linux-tls-blocker": {
+    "scope": "actual CLI plain/FLA/FLA-repeat and actual executable loopback runs",
+    "complete": false,
+    "build_statuses": {
+      "failed": 1
+    },
+    "builds": 1,
+    "runs": 0,
+    "run_statuses": {},
+    "expected_runtime_errors": {},
+    "materials": {
+      "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "http_sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    },
+    "release_authorized": false
+  },
+  "windows-internal": {
+    "b8_1_http_client.command.json": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime-http",
+        "--lib",
+        "-j",
+        "2",
+        "http::client::tests::b8_1_http_client",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "D:\\project\\Xiao\\Xiao",
+      "status": "success",
+      "started": 1797322967.2994576,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "RUST_TEST_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 35.601579427719116
+    },
+    "b8_2_http_server.command.json": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime-http",
+        "--lib",
+        "-j",
+        "2",
+        "http::server::tests::b8_2_http_server",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "D:\\project\\Xiao\\Xiao",
+      "status": "success",
+      "started": 1797323002.993404,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "RUST_TEST_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 7.547888278961182
+    }
+  },
+  "linux-internal": {
+    "b8_1_http_client.command.json": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime-http",
+        "--lib",
+        "-j",
+        "2",
+        "http::client::tests::b8_1_http_client",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/mnt/d/project/Xiao/Xiao",
+      "status": "success",
+      "started": 1797323612.3553798,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_TARGET_DIR": "/root/23fix2-target",
+        "RUST_TEST_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 39.63314080238342
+    },
+    "b8_2_http_server.command.json": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime-http",
+        "--lib",
+        "-j",
+        "2",
+        "http::server::tests::b8_2_http_server",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/mnt/d/project/Xiao/Xiao",
+      "status": "success",
+      "started": 1797323652.5989497,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_TARGET_DIR": "/root/23fix2-target",
+        "RUST_TEST_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 10.57019329071045
+    }
+  }
+}

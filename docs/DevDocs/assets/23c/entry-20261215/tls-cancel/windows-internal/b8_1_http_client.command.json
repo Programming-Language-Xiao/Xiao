@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-runtime-http",
+    "--lib",
+    "-j",
+    "2",
+    "http::client::tests::b8_1_http_client",
+    "--",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "status": "success",
+  "started": 1797322967.2994576,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "RUST_TEST_THREADS": "1"
+  },
+  "exit": 0,
+  "seconds": 35.601579427719116
+}

@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "actual_cli_results": [
+    {
+      "folder": "windows-http",
+      "selected_cli_builds": 6,
+      "selected_actual_runs": 15,
+      "builds_success": true,
+      "semantic_mismatches": 0,
+      "expected_error_runs": 9
+    },
+    {
+      "folder": "windows-server",
+      "selected_cli_builds": 9,
+      "selected_actual_runs": 9,
+      "builds_success": true,
+      "semantic_mismatches": 0,
+      "expected_error_runs": 0
+    },
+    {
+      "folder": "linux-http",
+      "selected_cli_builds": 15,
+      "selected_actual_runs": 24,
+      "builds_success": true,
+      "semantic_mismatches": 0,
+      "expected_error_runs": 9
+    }
+  ],
+  "internal_supplement": [
+    {
+      "platform": "windows",
+      "test": "b8_1_http_client",
+      "exact_one_passed": true,
+      "obfuscated": false
+    },
+    {
+      "platform": "windows",
+      "test": "b8_2_http_server",
+      "exact_one_passed": true,
+      "obfuscated": false
+    },
+    {
+      "platform": "linux",
+      "test": "b8_1_http_client",
+      "exact_one_passed": true,
+      "obfuscated": false
+    },
+    {
+      "platform": "linux",
+      "test": "b8_2_http_server",
+      "exact_one_passed": true,
+      "obfuscated": false
+    }
+  ],
+  "TLS_actual_CLI": {
+    "status": "not_run",
+    "platforms": [
+      "Windows",
+      "WSL"
+    ],
+    "blocking_build": "https-plain X06-RUNTIME-026/build missing crypto; protected old output",
+    "certificate_or_name_errors_observed": false
+  },
+  "scope": "public CLI compiled obfuscation HTTP/host cancel/closure and supplemental non-obfuscated internal tests only",
+  "release_authorized": false
+}

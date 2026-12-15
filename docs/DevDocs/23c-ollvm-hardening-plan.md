@@ -36,6 +36,8 @@ Windows测量独立测试进程峰值WorkingSet/PeakWorkingSet，构造接近上
 
 ## 语义/有效性矩阵
 
+23C-2B-2受控HTTP/TLS路径调查、公开CLI crypto能力阻塞与取消/close/drain本地实际差分见[网络语义回执](assets/23c/entry-20261215/tls-cancel/README.md)，内部资源计数测试与混淆可观察结果分开，not_run不升级为通过。
+
 23C-2A 本地 Windows/WSL 完整矩阵、SUB/三 pass 调查与未覆盖范围见[语义回执](assets/23c/entry-20261214/semantics/README.md)。执行 complete 与成功覆盖分别统计，不把预算/零生效拒绝算成成功。
 
 23C-2B-1 macOS新语料实际CLI入口与预期拒绝合同见[macOS语义入口](assets/23c/entry-20261215/macos-semantics/README.md)，本机仅合同检查，待中枢push后dispatch，不声明macOS通过。

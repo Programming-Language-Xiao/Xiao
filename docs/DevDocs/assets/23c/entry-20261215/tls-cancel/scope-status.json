@@ -1,0 +1,23 @@
+{
+  "statuses": {
+    "http200": "success",
+    "http-timeout": "success_expected_runtime_error",
+    "peer-close": "success_expected_runtime_error",
+    "host-cancel": "success_expected_runtime_error",
+    "client-close-idempotent-40": "success_bounded_observation",
+    "server-reply-discard-close": "success",
+    "entry-exit-drain-peer-EOF": "success_bounded_observation",
+    "TLS13-match": "not_run_missing_crypto_capability",
+    "TLS-name-failure": "not_run_missing_crypto_capability",
+    "TLS-certificate-failure": "not_run_missing_crypto_capability",
+    "exact-concurrent-close-drain": "not_run_private_control_and_handle_transfer_boundary",
+    "obfuscated-internal-zero-counters": "not_run_no_public_observer",
+    "nonobfuscated-internal-client-server-tests": "success_supplemental_only",
+    "macOS-new-scenes": "not_run_design_only"
+  },
+  "validated_actual_cli_builds": 30,
+  "validated_actual_runs": 48,
+  "expected_runtime_error_runs": 18,
+  "semantic_mismatches": 0,
+  "release_authorized": false
+}

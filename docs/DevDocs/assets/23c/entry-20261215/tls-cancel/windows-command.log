@@ -1,0 +1,14 @@
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\probe.py", line 118, in <module>
+    save(True)
+               
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\probe.py", line 109, in main
+    result=subprocess.run(cmd,cwd=work,env=env,capture_output=True,timeout=380);(rec/(label+'.stdout.log')).write_bytes(result.stdout);(rec/(label+'.stderr.log')).write_bytes(result.stderr);row=dict(case=label,argv=cmd,exit=result.returncode,response=json.loads(result.stdout));builds.append(row)
+                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'case': 'https-plain', 'argv': ['C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE', 'D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts', 'build', 'D:\\Temp\\23c2b-windows-cli\\https.xiao', '-o', 'D:\\Temp\\23c2b-windows-cli\\https-plain.exe', '-O0', '--json'], 'exit': 2, 'response': {'type': 'error', 'request_id': 'build-mxof7i1n-bh92e3dr', 'error': {'code': 'X06-RUNTIME-026', 'message_id': 'x11.driver.native_build', 'message': 'X06-RUNTIME-026: ԭ������ȱ������ crypto', 'text': 'X06-RUNTIME-026: ԭ������ȱ������ crypto', 'phase': 'build', 'next_step': '���Ŀ�����������·�����ⲿ LLVM ������', 'details': {}}, 'report': None, 'exit_code': 2}, 'status': 'failed', 'old_preserved': True, 'no_new_ir': True, 'no_success_cache': True}

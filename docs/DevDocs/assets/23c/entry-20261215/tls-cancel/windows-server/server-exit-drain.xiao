@@ -1,0 +1,13 @@
+import std.http as http
+
+def choose(bool flag) -> int
+    if flag
+        return 1
+    return 0
+
+for marker in [0, 0, 1, 1]
+    print(choose(marker > 0))
+
+server = http.server_listen("127.0.0.1", 0)
+request = http.server_next(server, 4000)
+print(http.request_path(request))

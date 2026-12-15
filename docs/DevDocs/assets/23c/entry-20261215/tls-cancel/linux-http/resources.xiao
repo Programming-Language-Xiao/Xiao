@@ -1,0 +1,17 @@
+import std.http as http
+
+def choose(bool flag) -> int
+    if flag
+        return 1
+    return 0
+
+for marker in [0, 0, 1, 1]
+    print(choose(marker > 0))
+
+index = 0
+while index < 40
+    client = http.client_open()
+    http.client_close(client)
+    http.client_close(client)
+    index = index + 1
+print(index)

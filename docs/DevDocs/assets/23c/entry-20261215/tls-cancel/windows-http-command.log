@@ -1,0 +1,17 @@
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\probe.py", line 121, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\probe.py", line 119, in main
+    for scenario in scenarios:run_case(out,scenario,label if variant=='plain' else name+'-'+variant)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\probe.py", line 87, in run_case
+    assert not info['errors'] and info['peer_thread_finished'],info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'scenario': 'server', 'case': 'server-plain', 'peer_events': [], 'errors': ["AssertionError(b'')"], 'exit': 3, 'stdout_hex': '300a300a310a310a', 'stderr_hex': '7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f50524f544f434f4c206d6573736167655f69643d72756e74696d652e687474705f70726f746f636f6c20706172616d733d7b7d207370616e3d313134332e2e3131373920657869745f636f64653d330a6572726f72205b485454505f50524f544f434f4c5d3a204854545020e6b688e681afe8afade6b395e68896e8beb9e7958ce697a0e695880a617420627974657320313134332e2e313137390a6174207374646c69622e687474703a3a7365727665725f6e657874202855736572290a', 'seconds': 0.11000000004423782, 'peer': {'eof': True, 'response_hex': '', 'port': 62502}, 'process_reaped': True, 'peer_thread_finished': True, 'status': 'failed', 'error': 'AssertionError({\'scenario\': \'server\', \'case\': \'server-plain\', \'peer_events\': [], \'errors\': ["AssertionError(b\'\')"], \'exit\': 3, \'stdout_hex\': \'300a300a310a310a\', \'stderr_hex\': \'7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f50524f544f434f4c206d6573736167655f69643d72756e74696d652e687474705f70726f746f636f6c20706172616d733d7b7d207370616e3d313134332e2e3131373920657869745f636f64653d330a6572726f72205b485454505f50524f544f434f4c5d3a204854545020e6b688e681afe8afade6b395e68896e8beb9e7958ce697a0e695880a617420627974657320313134332e2e313137390a6174207374646c69622e687474703a3a7365727665725f6e657874202855736572290a\', \'seconds\': 0.11000000004423782, \'peer\': {\'eof\': True, \'response_hex\': \'\', \'port\': 62502}, \'process_reaped\': True, \'peer_thread_finished\': True})'}

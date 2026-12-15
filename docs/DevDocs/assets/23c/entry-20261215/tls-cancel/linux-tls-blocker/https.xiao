@@ -1,0 +1,21 @@
+import std.http as http
+from std.args import argv
+
+def choose(bool flag) -> int
+    if flag
+        return 1
+    return 0
+
+for marker in [0, 0, 1, 1]
+    print(choose(marker > 0))
+
+client = http.client_open()
+try
+    response = http.request_tls(client, "GET", argv()[0], [], [], 1000)
+    try
+        print(http.response_status(response))
+        print(len(http.response_body(response)))
+    finally
+        http.response_close(response)
+finally
+    http.client_close(client)

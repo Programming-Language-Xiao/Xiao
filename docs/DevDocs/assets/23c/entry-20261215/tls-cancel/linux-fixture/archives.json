@@ -1,0 +1,55 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "features": [
+    "b8-evidence"
+  ],
+  "core_features": [
+    "tls-test-support"
+  ],
+  "core": {
+    "path": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+    "bytes": 52644464,
+    "sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9"
+  },
+  "http": {
+    "path": "/root/23c2b-fixture-linux/http/libxiao_runtime_http.a",
+    "bytes": 3116262,
+    "sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e"
+  },
+  "cargo": {
+    "path": "/root/23c2b-fixture-linux/cargo.stdout.log",
+    "bytes": 80992,
+    "sha256": "402e73d6faf82ff945e76673a0b7be63c99593cb3a8de8b10edfd3d802f71254"
+  },
+  "cargo_http": {
+    "path": "/root/b84d/target-fixture/release/libxiao_runtime_http.a",
+    "bytes": 55760596,
+    "sha256": "2a86a9c78f2bc9e6a70eb1a369c0a6489ca5f904b6c7110114426ad094c24e31"
+  },
+  "core_members": 651,
+  "http_members": 129,
+  "core_abi_count": 279,
+  "http_abi": [
+    "xiao_runtime_http_client_close",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_http_request",
+    "xiao_runtime_http_request_body",
+    "xiao_runtime_http_request_headers",
+    "xiao_runtime_http_request_method",
+    "xiao_runtime_http_request_path",
+    "xiao_runtime_http_request_target",
+    "xiao_runtime_http_request_tls",
+    "xiao_runtime_http_response_body",
+    "xiao_runtime_http_response_close",
+    "xiao_runtime_http_response_headers",
+    "xiao_runtime_http_response_status",
+    "xiao_runtime_http_server_close",
+    "xiao_runtime_http_server_discard",
+    "xiao_runtime_http_server_listen",
+    "xiao_runtime_http_server_next",
+    "xiao_runtime_http_server_port",
+    "xiao_runtime_http_server_reply"
+  ],
+  "core_http_symbols": 0,
+  "duplicate_abi_symbols": 0
+}
