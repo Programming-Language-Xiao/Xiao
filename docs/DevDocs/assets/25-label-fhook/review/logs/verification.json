@@ -1,0 +1,96 @@
+{
+  "head": "2bdfeedf59fb6e18d2c5615be359e09d46072fcc",
+  "branch": "codex/25-label-fhook",
+  "preexisting_untracked": ".codex-tmp/",
+  "local_tests": {
+    "frontend": {
+      "passed": 22,
+      "ignored": 0,
+      "failed": 0
+    },
+    "driver": {
+      "passed": 16,
+      "ignored": 5,
+      "failed": 0
+    },
+    "atomic": {
+      "passed": 3,
+      "ignored": 0,
+      "failed": 0
+    }
+  },
+  "archived_test_totals": {
+    "25-2-crate-tests.log": {
+      "blocks": 160,
+      "passed": 1311,
+      "failed": 0,
+      "ignored": 92
+    },
+    "25-2-windows-native-final.log": {
+      "blocks": 1,
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "25-2-wsl-regression-final.log": {
+      "blocks": 2,
+      "passed": 19,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "baseline_manifest_hashes_match": true,
+  "ci": {
+    "workspace": {
+      "conclusion": "success",
+      "headSha": "2bdfeedf59fb6e18d2c5615be359e09d46072fcc",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "databaseId": 152659007221,
+          "name": "Linux workspace gates"
+        }
+      ]
+    },
+    "maintenance": {
+      "conclusion": "success",
+      "headSha": "2bdfeedf59fb6e18d2c5615be359e09d46072fcc",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "databaseId": 152676440032,
+          "name": "Native differential regression (macOS)"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 152676443145,
+          "name": "Deterministic artifact size regression (Windows baseline)"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 152676443735,
+          "name": "Rust workspace default tests (Linux)"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 152676444886,
+          "name": "Native differential regression (Linux)"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 152676514985,
+          "name": "Deterministic parser and artifact security regression"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 152676515033,
+          "name": "Native differential regression (Windows)"
+        }
+      ]
+    }
+  },
+  "native_test_rerun_this_review": false,
+  "macos_label_specific_native_execution_verified": false,
+  "baseline_scope": "two programs; POSIX paths fixed; native historical baseline IR rebuilt under current identical toolchain conditions, not equality with historical random-path executable",
+  "evidence_inventory_files": 141
+}
