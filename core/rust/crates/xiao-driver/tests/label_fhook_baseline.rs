@@ -8,7 +8,7 @@ use xiao_driver::{
 fn default_off_bytes_match_baseline() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../../../docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline");
-    fs::create_dir_all(&root).unwrap();
+    let platform_root = root.join(if cfg!(windows) { "windows" } else { "posix" });
 
     for (name, source) in [
         (
@@ -37,7 +37,12 @@ fn default_off_bytes_match_baseline() {
             let path = root.join(format!("{name}.{extension}"));
             assert_eq!(fs::read(&path).unwrap(), data, "{name}.{extension}");
         }
-        let project = root.join(format!("{name}-project"));
+        // Cache keys include source paths; all POSIX hosts use this fixed fixture path.
+        let project = if cfg!(unix) {
+            PathBuf::from("/tmp/xiao-25-default-off-baseline").join(format!("{name}-project"))
+        } else {
+            root.join(format!("{name}-project"))
+        };
         let fresh_cache = std::env::temp_dir().join(format!(
             "xiao-25-baseline-cache-{}-{name}",
             std::process::id()
@@ -50,11 +55,11 @@ fn default_off_bytes_match_baseline() {
         let archive = build_archive(&request, &CancellationToken::new()).unwrap();
         let data = fs::read(archive.output).unwrap();
         assert_eq!(
-            fs::read(root.join(format!("{name}.cache-index.pb"))).unwrap(),
+            fs::read(platform_root.join(format!("{name}.cache-index.pb"))).unwrap(),
             fs::read(fresh_cache.join("global.index.pb")).unwrap(),
             "{name} cache index"
         );
-        let path = root.join(format!("{name}.xar"));
+        let path = platform_root.join(format!("{name}.xar"));
         let original = fs::read(path).unwrap();
         assert_eq!(original, data, "{name}.xar");
         assert!(

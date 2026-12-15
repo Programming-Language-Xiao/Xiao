@@ -1,0 +1,50 @@
+{
+  "baseline_commit": "91fb71a4",
+  "maintenance": {
+    "subsequent_workspace_tests": "not reached",
+    "run": 49563152810,
+    "only_reported_failure": "Linux workspace default_off_bytes_match_baseline plain cache index",
+    "native_windows_linux_macos": "success"
+  },
+  "macos": "pending CI strict POSIX baseline",
+  "commit_push": false,
+  "sha256": {
+    "windows/plain.cache-index.pb": "518DDD3E79E315A08627C516ADCE9D197396565E527ADBA1FCFC6DDC76047560",
+    "posix/table.cache-index.pb": "633B6B99081E42BFDF26AD3169981FB8D2365B82B7AAEBB76CF4BBFA244265BB",
+    "posix/plain.xar": "E282DC9A68B17ECA19B3AD253F9C7819F0E93D92C2B035F7435D9192D9D52DD7",
+    "windows/plain.xar": "E282DC9A68B17ECA19B3AD253F9C7819F0E93D92C2B035F7435D9192D9D52DD7",
+    "windows/table.cache-index.pb": "31AD95A0679240C4795A2136AE139798D7BF745B88BCDB994B7C42FD6763E339",
+    "posix/plain.cache-index.pb": "702D55C5DE03F2151C2DE1BED157B962BBFAD0746F12C401E5D6B6CA863FDA0B",
+    "posix/table.xar": "9E611B226B688CBF3239863C83FCC5E22C10BF1944D1D99340C85B0EBF03A6F6",
+    "windows/table.xar": "9E611B226B688CBF3239863C83FCC5E22C10BF1944D1D99340C85B0EBF03A6F6"
+  },
+  "posix_input": "/tmp/xiao-25-default-off-baseline/{plain,table}-project/main.xiao",
+  "windows": {
+    "passed": 27,
+    "exit": 0,
+    "ignored": 1,
+    "log": "25-2-baseline-fix-windows-final.log"
+  },
+  "linux": {
+    "passed": 15,
+    "exit": 0,
+    "log": "25-2-baseline-fix-posix-final.log",
+    "repeat_exit": 0
+  },
+  "capture": "clean git archive with test-only capture harness",
+  "product_changes": false,
+  "gates": {
+    "clippy": 0,
+    "fmt": 0,
+    "usedocs": 0,
+    "layout": 0,
+    "docs": 0
+  },
+  "commands": [
+    "git archive --format=tar -o .codex-tmp/25-before.tar 91fb71a4",
+    "WSL: extract archive into /root/xiao25-baseline-91; copy public baseline files and 25-2-linux-baseline-capture.rs as driver/tests/label_fhook_baseline.rs; CARGO_TARGET_DIR=/root/xiao25-native-target cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test label_fhook_baseline -j 2",
+    "Current WSL /root/xiao25-native-current: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test label_fhook_baseline --test label_fhook_vm -j 2",
+    "Windows: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test label_fhook_baseline --test label_fhook_vm --test type_directives -j 2",
+    "cargo clippy --manifest-path core/rust/Cargo.toml -p xiao-driver --test label_fhook_baseline -j 2 -- -D warnings"
+  ]
+}

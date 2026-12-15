@@ -135,3 +135,13 @@ Windows 原生首轮 4 项通过、1 项因环境缺 `XIAO_OPT` 在启动工具�
 macOS 本地不可用，没有编译或执行；三平台文档门禁尚未全跑，本轮文档门禁在 Windows 运行。UseDocs 新页保留 `draft`，后续 25-3 建议在受控 macOS 执行原生 O0–O3、原子/内联、溢出、模块与默认关闭基线，并补三平台文档门禁，再评估是否提升文档状态；不自动注册模块。
 
 现有动态原生默认/关键字/varargs/kwargs 与普通函数值槽仍有接受边界；带标/无标保持同样拒绝，不宣称本轮支持。跨模块表方法未暴露声明接口时 003；没有嵌套表、用户重置或可写监视变量；relaxed 不承诺跨线程立即可见。大规模压力和所有异步形态未穷举。新的双实例示例证明 VM 行为，不代替同形态原生验证。
+
+### 25-2 Linux CI 无标基线修正
+
+CI `49563308373` 与 maintenance `49563152810` 的 Linux workspace 均在 `plain cache index` 断言失败。旧基线在 Windows 捕获；缓存 request key 含完整 IR 的源码路径，除路径分隔符外，checkout 的绝对路径也影响键。直接在 Linux 不同 checkout 下重新捕获仍不能作为稳定基线，已通过实际失败验证，日志保留。
+
+公共 IR/TAC/bytecode/.xiaoc 比较不变；原 Windows cache-index/.xar 原字节移动到 `b1-baseline/windows/`。用 `git archive 91fb71a4` 提取干净产品源码，仅注入 [捕获测试](25-2-linux-baseline-capture.rs) 和公共基线数据，在 WSL 捕获 `b1-baseline/posix/` 四个文件。输入固定为 `/tmp/xiao-25-default-off-baseline/{plain,table}-project/main.xiao`，每次使用新 cache_root。固定输入路径使键不依赖 `CARGO_MANIFEST_DIR`，该宏仅定位仓库里的只读基线文件。Windows 保留原历史输入路径以比较原基线，不冒称 Windows checkout 路径可任意变更。POSIX 基线也用于 macOS 的同路径严格比较，但 macOS 尚未实际复验，待 CI；没有跳过或忽略字段。
+
+旧提交捕获后再次只读比较通过；当前代码在另一 checkout 下比较及重复运行通过。Windows baseline+VM+24 指令回归通过；WSL baseline+VM 回归通过，均 `-j 2`。命令、摘要和原始日志见 [修正 checks](25-2-baseline-fix-checks.json)、[旧提交固定路径捕获](25-2-linux-baseline-fixed-capture.log)、[Linux 重复运行](25-2-baseline-fix-linux-fixed-final.log)、[最终 POSIX 测试](25-2-baseline-fix-posix-final.log)、[Windows 回归](25-2-baseline-fix-windows-final.log)。未改产品代码、缓存键算法、归档格式或运行语义，未 commit/push。
+
+maintenance [任务状态](25-2-maintenance-jobs.json)显示仅 Linux workspace 失败；Windows/Linux/macOS 原生差分、安全与 Windows 产物大小任务成功。[maintenance 失败日志](25-2-maintenance-failed.log)与 [workspace gates 失败日志](25-2-ci-failed.log)均只报告该测试。Linux workspace 在失败处停止，后续测试不算已通过；本轮另跑 VM 补证，但没有声称全部 CI 已恢复。仍需推送后重新运行这两类 CI。
