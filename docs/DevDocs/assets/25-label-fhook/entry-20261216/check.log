@@ -1,0 +1,65 @@
+    Checking xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+    Checking xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+    Checking xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+    Checking xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+   --> crates\xiao-codegen-llvm\src\dynamic.rs:908:123
+    |
+908 | ...some_and(|entry|entry.update==xiao_syntax::HookUpdate::FetchAddOne) {
+    |                                  ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+    |
+    = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+    --> crates\xiao-codegen-llvm\src\ir.rs:1118:123
+     |
+1118 | ...ome_and(|entry|entry.update==xiao_syntax::HookUpdate::FetchAddOne) {
+     |                                 ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+     |
+     = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+  --> crates\xiao-codegen-llvm\src\hooks.rs:15:9
+   |
+15 |         xiao_syntax::HookUpdate::SetTrue => vec![format!("  store atomic i64 1, ptr {symbol} monotonic, align 8")],
+   |         ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+   |
+   = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+  --> crates\xiao-codegen-llvm\src\hooks.rs:16:9
+   |
+16 |         xiao_syntax::HookUpdate::FetchAddOne => vec![
+   |         ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+   |
+   = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+   --> crates\xiao-codegen-llvm\src\dynamic.rs:908:16
+    |
+908 | ...   if xiao_syntax::LABEL_REGISTRY.iter().find(|entry|entry.variable==hook.kind).is_some_and(|entry|entry.update==xiao_syntax::Ho...
+    |          ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+    |
+    = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+    --> crates\xiao-codegen-llvm\src\ir.rs:1118:16
+     |
+1118 | ...   if xiao_syntax::LABEL_REGISTRY.iter().find(|entry|entry.variable==hook.kind).is_some_and(|entry|entry.update==xiao_syntax::H...
+     |          ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+     |
+     = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `xiao_syntax` in this scope
+  --> crates\xiao-codegen-llvm\src\hooks.rs:13:20
+   |
+13 |     let descriptor=xiao_syntax::LABEL_REGISTRY.iter().find(|entry|entry.variable==kind).expect("validated hook");
+   |                    ^^^^^^^^^^^ use of unresolved module or unlinked crate `xiao_syntax`
+   |
+   = help: if you wanted to use a crate named `xiao_syntax`, use `cargo add xiao_syntax` to add it to your `Cargo.toml`
+
+    Checking xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+    Checking xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `xiao-codegen-llvm` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...

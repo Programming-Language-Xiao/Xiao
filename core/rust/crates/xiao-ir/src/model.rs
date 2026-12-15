@@ -168,6 +168,12 @@ pub enum IrEntryMode {
 /// 一个文件模块或目录命名空间的 IR 摘要。
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct IrModule {
+    /// 模块函数标声明；无标模块不改变旧格式。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hooks: Vec<IrHookDeclaration>,
+    /// 模块内已绑定的函数状态读取。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hook_reads: Vec<IrHookRead>,
     /// 逻辑模块名称。
     pub name: String,
     /// `file` 或 `namespace`。

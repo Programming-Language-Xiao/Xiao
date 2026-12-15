@@ -1,0 +1,30 @@
+$ cargo check --manifest-path core/rust/Cargo.toml --workspace && cargo check --manifest-path tests/benchmarks/Cargo.toml && git diff --exit-code -- core/rust/Cargo.lock tests/benchmarks/Cargo.lock
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+warning: in the working copy of 'core/rust/Cargo.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/benchmarks/Cargo.lock', LF will be replaced by CRLF the next time Git touches it
+diff --git a/core/rust/Cargo.lock b/core/rust/Cargo.lock
+index f52dedc6..24283796 100644
+--- a/core/rust/Cargo.lock
++++ b/core/rust/Cargo.lock
+@@ -799,6 +799,7 @@ dependencies = [
+  "xiao-optimizer",
+  "xiao-runtime-abi",
+  "xiao-standard-library",
++ "xiao-syntax",
+  "xiao-types",
+ ]
+ 
+diff --git a/tests/benchmarks/Cargo.lock b/tests/benchmarks/Cargo.lock
+index a1ed56ea..e33a84f4 100644
+--- a/tests/benchmarks/Cargo.lock
++++ b/tests/benchmarks/Cargo.lock
+@@ -798,6 +798,7 @@ dependencies = [
+  "xiao-optimizer",
+  "xiao-runtime-abi",
+  "xiao-standard-library",
++ "xiao-syntax",
+  "xiao-types",
+ ]
+ 
+error: script "check:lock" exited with code 1

@@ -1,0 +1,198 @@
+{
+  "baseline": "b3d064fe",
+  "tools": {
+    "Windows": "LLVM23.1.7",
+    "WSL/Linux": "LLVM21.1.8",
+    "rustc": "1.96.0",
+    "cargo": "1.96.0"
+  },
+  "locks": {
+    "core_and_benchmark_locked_checks": 0,
+    "check_lock_after_temporary_staging": 0,
+    "changes": {
+      "core/rust/Cargo.lock": 1,
+      "tests/benchmarks/Cargo.lock": 1
+    },
+    "staged_at_finish": false
+  },
+  "elf": {
+    "root_cause": "random temp LLVM basename in local STT_FILE symbol",
+    "fix": "stable basename in unique temp directory",
+    "whole_file_comparison": "identical bytes under same IR basename, path, target, toolchain and flags; no ignore normalization"
+  },
+  "module_gate": {
+    "b3d064fe": "same project function-import fixture rejected at lowering (dynamic slot unavailable), before artifact gate; baseline unmarked namespace data O1 NativeBuild passed",
+    "current": "marked project module NativeBuild O0-O3 succeeds",
+    "gate_relaxed": false,
+    "baseline_b3d064fe": "function module fixture rejected during lowering because unmarked project module functions lack dynamic slots; unmarked namespace data O1 NativeBuild succeeds"
+  },
+  "macos": "not locally available; pending CI",
+  "commit_push": false,
+  "windows-native-final": {
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0,
+    "blocks": 1,
+    "exit": 0
+  },
+  "linux-native-final": {
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0,
+    "blocks": 1,
+    "exit": 0
+  },
+  "crate-tests-final": {
+    "passed": 141,
+    "failed": 0,
+    "ignored": 15,
+    "blocks": 13,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 15,
+    "failed": 0,
+    "ignored": 5,
+    "blocks": 3,
+    "exit": 0
+  },
+  "windows-baseline-final": {
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "blocks": 1,
+    "exit": 0
+  },
+  "linux-baseline-final": {
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "blocks": 1,
+    "exit": 0
+  },
+  "check-lock-final": {
+    "passed": 0,
+    "failed": 0,
+    "ignored": 0,
+    "blocks": 0,
+    "exit": 0
+  },
+  "clippy-final": {
+    "exit": 0
+  },
+  "fmt": {
+    "exit": 0
+  },
+  "docs": {
+    "exit": 0
+  },
+  "usedocs": {
+    "exit": 0
+  },
+  "layout": {
+    "exit": 0
+  },
+  "coverage": {
+    "exit": 0
+  },
+  "windows-baseline": {
+    "object-input.ll": {
+      "size": 20586,
+      "sha256": "994a0d6143bfe65656b1d66df8ef620348f09943075c5e15bf71d6d31f6492d6"
+    },
+    "scalar.baseline": {
+      "size": 1423872,
+      "sha256": "dfd4327a5556e16c0d3cf2fbc0242f61ae0222cff53fc41454894d13e4653c5e"
+    },
+    "scalar.current.ll": {
+      "size": 15899,
+      "sha256": "7e76eea5fcb814a6089d5d7998aed779c04441f84e6aebac41a5e0cf6cc5f6ad"
+    },
+    "scalar.exe-compare.txt": {
+      "size": 785,
+      "sha256": "072c759af4f3e9cbe526c59ac66858ee7758b51db85db8f4bfb82eb7be7ecc4b"
+    },
+    "scalar.identity": {
+      "size": 91,
+      "sha256": "97a9752ca7925574bd91f2dc6b23b353178067706a93f749146d228651db23ff"
+    },
+    "scalar.ll": {
+      "size": 15899,
+      "sha256": "7e76eea5fcb814a6089d5d7998aed779c04441f84e6aebac41a5e0cf6cc5f6ad"
+    },
+    "table.baseline": {
+      "size": 1134592,
+      "sha256": "105fae1b37d1dc80121022f60d43c75120f5fea002ef7ef6675309d9d6236780"
+    },
+    "table.current.ll": {
+      "size": 20586,
+      "sha256": "994a0d6143bfe65656b1d66df8ef620348f09943075c5e15bf71d6d31f6492d6"
+    },
+    "table.exe-compare.txt": {
+      "size": 309,
+      "sha256": "1d04a015869306ac0f7bc185fc65a5982c63a1b9d058a516d86ea4b9e892bc36"
+    },
+    "table.identity": {
+      "size": 91,
+      "sha256": "97a9752ca7925574bd91f2dc6b23b353178067706a93f749146d228651db23ff"
+    },
+    "table.ll": {
+      "size": 20586,
+      "sha256": "994a0d6143bfe65656b1d66df8ef620348f09943075c5e15bf71d6d31f6492d6"
+    }
+  },
+  "linux-baseline": {
+    "object-input.ll": {
+      "size": 19239,
+      "sha256": "ca1c65c78b03806f957a7b38c0c43a2fe62823b5ee4b853ce211fe889d7a3e41"
+    },
+    "scalar.baseline": {
+      "size": 7398728,
+      "sha256": "ad9db9150fc16df4617661d2c26759fb78178bf0fc667e21c6097d8c7f00dbbb"
+    },
+    "scalar.current.ll": {
+      "size": 14780,
+      "sha256": "3b00499981cbae4932a9d80b5e84a6f5cee4a0ad8c45520cedd7673906e54647"
+    },
+    "scalar.exe-compare.original.txt": {
+      "size": 319,
+      "sha256": "89a888b8bc8ff4aed09a46c9de008bfce690b23779c6258e6451d47b57933bfe"
+    },
+    "scalar.exe-compare.txt": {
+      "size": 266,
+      "sha256": "383d02fb33b2575ac3a3dc58cf2464a42f7578c8cb7ce98a04a6561ab33faa5b"
+    },
+    "scalar.identity": {
+      "size": 91,
+      "sha256": "5abb098b5b611632ab5e2943732eff06b6831f3a5bb2c6ef1f448907d5c3ad6d"
+    },
+    "scalar.ll": {
+      "size": 14780,
+      "sha256": "3b00499981cbae4932a9d80b5e84a6f5cee4a0ad8c45520cedd7673906e54647"
+    },
+    "table.baseline": {
+      "size": 7126488,
+      "sha256": "eb01d880bfdd546f28ea510f443d1f816caf8872466afc25393221cf09bf6a2b"
+    },
+    "table.current.ll": {
+      "size": 19239,
+      "sha256": "ca1c65c78b03806f957a7b38c0c43a2fe62823b5ee4b853ce211fe889d7a3e41"
+    },
+    "table.exe-compare.txt": {
+      "size": 266,
+      "sha256": "cf229846996f05526c3c12c2616b7b5b0cbafb881925d493048bec68ddd9e429"
+    },
+    "table.identity": {
+      "size": 91,
+      "sha256": "5abb098b5b611632ab5e2943732eff06b6831f3a5bb2c6ef1f448907d5c3ad6d"
+    },
+    "table.ll": {
+      "size": 19239,
+      "sha256": "ca1c65c78b03806f957a7b38c0c43a2fe62823b5ee4b853ce211fe889d7a3e41"
+    }
+  },
+  "unresolved": [
+    "macOS host unavailable; pending CI",
+    "Existing dynamic native varargs/kwargs and function-value assignment remain unsupported as before"
+  ]
+}

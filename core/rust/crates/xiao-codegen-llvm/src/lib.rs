@@ -260,6 +260,20 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
     } else {
         ir::lower_static_program(&optimized.program, options)?
     };
+    if !program.hooks.is_empty()
+        || !program.hook_reads.is_empty()
+        || program
+            .modules
+            .iter()
+            .any(|module| !module.hooks.is_empty())
+    {
+        use sha2::{Digest, Sha256};
+        let mut hash = Sha256::new();
+        hash.update(module.codegen_fingerprint.as_bytes());
+        hash.update(module.text.as_bytes());
+        module.codegen_fingerprint =
+            format!("xiao-codegen-{CODEGEN_VERSION}-{:x}", hash.finalize());
+    }
     module.optimization_report = optimized.report;
     let plan = LlvmOptimizationPlan::from_config(&native_config, &options.target, "unknown")
         .map_err(|message| CodegenError::InvalidIr { message })?;
@@ -335,6 +349,22 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
             })?,
         );
     }
+    if !program.hooks.is_empty()
+        || program
+            .modules
+            .iter()
+            .any(|module| !module.hooks.is_empty())
+    {
+        const WEAK: &str = "ptr @xiao_runtime_value_release_weak";
+        let used = "@llvm.used = appending global [1 x ptr] [ptr @xiao_native_metadata], section \"llvm.metadata\"";
+        if module.text.contains(used) {
+            module.text = module.text.replace(used, "@llvm.used = appending global [2 x ptr] [ptr @xiao_native_metadata, ptr @xiao_runtime_value_release_weak], section \"llvm.metadata\"");
+        } else {
+            module.text.push_str(&format!(
+                "\n@llvm.used = appending global [1 x ptr] [{WEAK}], section \"llvm.metadata\"\n"
+            ));
+        }
+    }
     if !program.import_fingerprints.is_empty() {
         use sha2::{Digest, Sha256};
         let mut hash = Sha256::new();
@@ -348,3 +378,6 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
     }
     Ok(module)
 }
+
+/// Native function label atomic lowering.
+mod hooks;

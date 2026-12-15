@@ -555,7 +555,7 @@ impl Toolchain {
             })?;
         }
         self.validate_llvm_ir(text, target)?;
-        let temp = TempFile::new("xiao-build", "ll")?;
+        let temp = TempFile::new_stable_source("xiao-build", "ll")?;
         fs::write(&temp.path, text).map_err(|error| CodegenError::Io {
             path: temp.path.clone(),
             message: error.to_string(),
@@ -596,6 +596,15 @@ impl Toolchain {
                     "-Wl,-segprot,__XIAO,r,r".to_owned(),
                 ]),
             }
+        }
+        if target.object_format == ObjectFormat::Elf
+            && text.lines().any(|line| {
+                line.starts_with("@llvm.used =")
+                    && line.contains("ptr @xiao_runtime_value_release_weak")
+            })
+        {
+            // llvm.used keeps the IR definition, while --gc-sections also needs a linker root.
+            args.push("-Wl,--undefined=xiao_runtime_value_release_weak".to_owned());
         }
         let mut startup_object = None;
         if let Some(startup) = startup {
@@ -1434,6 +1443,7 @@ fn path_text(path: &Path) -> String {
 /// 自动清理的临时 LLVM 文本文件路径。
 struct TempFile {
     path: PathBuf,
+    parent: Option<PathBuf>,
 }
 
 impl TempFile {
@@ -1450,6 +1460,25 @@ impl TempFile {
         );
         Ok(Self {
             path: std::env::temp_dir().join(file),
+            parent: None,
+        })
+    }
+    /// LLVM embeds the input basename as a local ELF/COFF FILE symbol. Use a stable basename inside a unique directory.
+    fn new_stable_source(prefix: &str, extension: &str) -> Result<Self> {
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let sequence = TEMP_FILE_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+        let parent =
+            std::env::temp_dir().join(format!("{prefix}-{}-{now}-{sequence}", std::process::id()));
+        fs::create_dir(&parent).map_err(|error| CodegenError::Io {
+            path: parent.clone(),
+            message: error.to_string(),
+        })?;
+        Ok(Self {
+            path: parent.join(format!("xiao-native-input.{extension}")),
+            parent: Some(parent),
         })
     }
 }
@@ -1458,6 +1487,9 @@ impl Drop for TempFile {
     /// 删除验证或构建结束后留下的临时文件。
     fn drop(&mut self) {
         let _ = fs::remove_file(&self.path);
+        if let Some(parent) = &self.parent {
+            let _ = fs::remove_dir(parent);
+        }
     }
 }
 
@@ -1474,9 +1506,19 @@ fn runtime_fingerprint(path: &Path) -> String {
 mod tests {
     use std::path::Path;
 
-    use super::{Toolchain, diagnostics_file_name, parse_native_static_libraries, startup_source};
+    use super::{
+        TempFile, Toolchain, diagnostics_file_name, parse_native_static_libraries, startup_source,
+    };
     use crate::target::TargetDescription;
 
+    /// 验证 LLVM 文本、固定输入 basename 并保证并行构建目录隔离。
+    #[test]
+    fn stable_llvm_temp_source_name_is_unique_by_parent() {
+        let first = TempFile::new_stable_source("xiao-build", "ll").unwrap();
+        let second = TempFile::new_stable_source("xiao-build", "ll").unwrap();
+        assert_eq!(first.path.file_name(), second.path.file_name());
+        assert_ne!(first.path.parent(), second.path.parent());
+    }
     #[test]
     /// Windows 调试产物必须创建独立控制台，并等待诊断进程显式确认就绪。
     fn windows_startup_shim_opens_console_and_waits_for_readiness() {

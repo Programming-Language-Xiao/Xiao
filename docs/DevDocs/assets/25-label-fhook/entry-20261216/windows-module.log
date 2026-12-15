@@ -1,0 +1,31 @@
+   Compiling xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+   Compiling xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+   Compiling xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+error[E0425]: cannot find function `name_key` in this scope
+   --> crates\xiao-codegen-llvm\src\dynamic\control.rs:256:65
+    |
+256 | ...                   self.static_module_bindings.insert((name_key(&item.binding),None),module_identity.clone());
+    |                                                           ^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  3 + use crate::dynamic::predicate::name_key;
+    |
+
+error[E0425]: cannot find function `name_key` in this scope
+   --> crates\xiao-codegen-llvm\src\dynamic\control.rs:266:61
+    |
+266 |                         self.static_module_bindings.insert((name_key(&item.binding),None),module_identity.clone());
+    |                                                             ^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  3 + use crate::dynamic::predicate::name_key;
+    |
+
+   Compiling xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+   Compiling xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `xiao-codegen-llvm` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

@@ -219,3 +219,13 @@ VM 每个运行实例建立独立原子槽表，以（规范模块、函数声�
 ### 25-1B 修正 1
 
 标不得改变参数绑定或调用语义。移除 VM 为标函数额外增加的参数预校验，恢复原有绑定器；只在既有绑定/检查完成后执行入口更新。跨模块读取统一走现有模块初始化路径，不另设只加载声明而绕过初始化的语义；初始化中的调用应计入 moni/freq。TAC 入口位置约束与来源 IR 声明对账、优化/liveness/编码及透明性回归详见[修正回执](assets/25-label-fhook/entry-20261215/README.md)。
+
+
+## 25-1B-2 LLVM 实施记录（2026-12-16）
+
+已接入静态/动态 LLVM 全局槽、入口原子更新与引用读取，模块 IR 镜像保留声明身份；moni store/load monotonic，freq checked-CAS monotonic 并复用现有溢出通道。Windows 和 WSL/Linux 有真实 O0–O3、线程、内联/溢出执行证据。状态为**实现与本地验证，尚有收口缺口**：macOS 待 CI、Linux 项目模块优化产物 weak 组件门禁未解、ELF 全文件无标字节一致性未证明。不得标记三平台完整完成；25-2 文档/教程/最终回归仍未完成。详见 [entry-20261216 回执](assets/25-label-fhook/entry-20261216/README.md)。
+
+
+### 25-1B-2 修正（2026-12-16）
+
+Linux 无标 EXE 差异根因是随机临时 LLVM 输入 basename 被 Clang 写为本地 FILE 符号，而非标改变机器代码；Toolchain 使用唯一临时目录内固定 `xiao-native-input.ll`，同路径、target、flags、Runtime 重建后 Linux 整份 ELF 逐字节一致，无差异归一化/白名单。标启用项目模块 weak 组件通过 IR `llvm.used` 与 ELF linker undefined root 保留现有 weak-release ABI 符号，未放松产物门禁；Linux NativeBuild O0–O3 真实通过。基线 b3d064fe 的无标 namespace 数据访问 O1 NativeBuild 已复现通过。两份锁文件各只增加 codegen→syntax 的必要依赖，core/benchmark `--locked` 检查与 check:lock 组合逻辑通过。macOS 仍待 CI，25-2 用户文档/教程/最终回归尚未实施。

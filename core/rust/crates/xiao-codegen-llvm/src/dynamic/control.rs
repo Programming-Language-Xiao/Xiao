@@ -246,12 +246,42 @@ impl<'a> DynamicGenerator<'a> {
                                 span: Some(statement.span),
                             });
                         };
+                        let previous =
+                            std::mem::replace(&mut self.hook_module, module.name.clone());
+                        let saved = self.function_definitions.clone();
+                        if !module.hooks.is_empty() {
+                            for ((origin, name), function) in &self.module_function_definitions {
+                                if origin == &module.name {
+                                    self.function_definitions.insert(name.clone(), function);
+                                }
+                            }
+                        }
                         self.emit_statements(&module.body)?;
+                        self.function_definitions = saved;
+                        self.hook_module = previous;
+                        if item.selected.is_none() && !module.hooks.is_empty() {
+                            self.static_module_bindings.insert(
+                                (super::predicate::name_key(&item.binding), None),
+                                module_identity.clone(),
+                            );
+                            continue;
+                        }
                         if item.selected.is_none() {
                             let namespace = self.emit_module_namespace(module)?;
                             self.store_slot(&item.binding, namespace)?;
                             continue;
                         }
+                    }
+                    if item.selected.is_none()
+                        && self.program.modules.iter().any(|module| {
+                            module.name == module_identity && !module.hooks.is_empty()
+                        })
+                    {
+                        self.static_module_bindings.insert(
+                            (super::predicate::name_key(&item.binding), None),
+                            module_identity.clone(),
+                        );
+                        continue;
                     }
                     if let Some(selected) = &item.selected {
                         let module_function = self

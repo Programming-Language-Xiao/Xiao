@@ -1282,6 +1282,8 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
     let mut modules = Vec::new();
     for (name, record) in &project.modules {
         let has_concurrency = concurrency_modules.contains(name);
+        let mut hooks = Vec::new();
+        let mut hook_reads = Vec::new();
         let body = record
             .program
             .as_ref()
@@ -1310,11 +1312,41 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
                 // ordinary project modules retain the historical summary-only
                 // lowering boundary.
                 let identity = name.to_string();
-                let checked_types = identity.starts_with("stdlib.").then(|| {
+                let checked_types = (identity.starts_with("stdlib.")
+                    || program
+                        .type_directives
+                        .iter()
+                        .any(|label| matches!(label.kind, xiao_syntax::LabelKind::Hook(..))))
+                .then(|| {
                     xiao_types::TypeChecker::new(module_source)
                         .with_official_module(&identity)
                         .check_program(program)
                 });
+                hooks = program
+                    .type_directives
+                    .iter()
+                    .filter_map(|label| match label.kind {
+                        xiao_syntax::LabelKind::Hook(kind, _) => {
+                            label.target.map(|target| crate::IrHookDeclaration {
+                                function: ir_span(target),
+                                kind: kind.descriptor().variable.to_owned(),
+                            })
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                if let Some(types) = &checked_types {
+                    hook_reads = types
+                        .monitor_references
+                        .iter()
+                        .map(|(span, (module, function, kind))| crate::IrHookRead {
+                            span: ir_span(*span),
+                            module: module.clone(),
+                            function: ir_span(*function),
+                            kind: kind.descriptor().variable.to_owned(),
+                        })
+                        .collect();
+                }
                 let mut lowerer = Lowerer {
                     source: module_source,
                     type_result: checked_types.as_ref().unwrap_or(&empty_types),
@@ -1334,6 +1366,8 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
             })
             .collect();
         modules.push(IrModule {
+            hooks,
+            hook_reads,
             name: name.to_string(),
             kind: module_kind_name(record.kind).to_owned(),
             path: record.path.display().to_string(),
