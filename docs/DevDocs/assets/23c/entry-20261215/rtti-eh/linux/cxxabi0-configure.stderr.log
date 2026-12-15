@@ -1,0 +1,9 @@
+CMake Warning (dev) at /root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/AddLLVM.cmake:59 (message):
+  Exception handling requires RTTI.  Enabling RTTI for Obfuscator
+Call Stack (most recent call first):
+  /root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/AddLLVM.cmake:785 (llvm_update_compile_flags)
+  /root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/AddLLVM.cmake:1031 (llvm_add_library)
+  /root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/AddLLVM.cmake:1341 (add_llvm_library)
+  /root/23c1e-linux/source/CMakeLists.txt:194 (add_llvm_pass_plugin)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+

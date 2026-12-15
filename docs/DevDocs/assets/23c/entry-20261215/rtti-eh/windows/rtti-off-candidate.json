@@ -1,0 +1,233 @@
+{
+  "case": "rtti-off",
+  "plugin": "D:\\Temp\\23c1e-windows\\rtti-off.dll",
+  "plugin_sha256": "cd8fd162698bd43b1ab4dbc2474cfdfdd2c618ab9d23141f57b4ee8f0e7f4c99",
+  "manifest_original_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "status": "success",
+  "release_authorized": false,
+  "manifest_sha256": "5caf18e6ec55309eb8910a08e2f3d60fd6de45daa1f088c51677beeca5ded182",
+  "core_build_argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "D:\\Temp\\23c1e-snapshot\\core\\rust\\Cargo.toml",
+    "-p",
+    "xiao-driver",
+    "--bin",
+    "xiao-core",
+    "-j",
+    "2"
+  ],
+  "core_build_exit": 0,
+  "core_build_seconds": 682.0780000000377,
+  "core_sha256": "4ba669172da9a3348cf47743b56ed6b5c66344a069bf93fab5f3c9d020397056",
+  "records": [
+    {
+      "case": "rtti-off-plain",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c1e-windows-cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c1e-windows-cli\\rtti-off-plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxoh5w26-kcfvnwzn",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 147,
+              "end": 156
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "D:\\Temp\\23c1e-windows-cli\\rtti-off-plain.exe",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "edb87672c4ae6770f265b4e04a8e3289ea51192f36149236f2e4241cb8974eab",
+          "artifact_runtime": {
+            "object_format": "coff",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_release_weak"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "ntdll.dll"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "unverified-coff-exports"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "code": null,
+      "stage": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "edb87672c4ae6770f265b4e04a8e3289ea51192f36149236f2e4241cb8974eab"
+    },
+    {
+      "case": "rtti-off-initial",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c1e-windows-cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c1e-windows-cli\\rtti-off-initial.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxoh6ccg-d24of4eh",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2c58bf27fd2642b43f62bd9ef06f59cd824e0df72d020ad0321feba2d563b8fb\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "d5f60fbc1d884c8af38ffa1a5fb56ffc0c0980327627fca6174b895d18cc4b10",
+      "counts": {
+        "fla": 2
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "rtti-off-repeat",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c1e-windows-cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c1e-windows-cli\\rtti-off-repeat.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxoh7gy5-nig9yyal",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2c58bf27fd2642b43f62bd9ef06f59cd824e0df72d020ad0321feba2d563b8fb\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "d5f60fbc1d884c8af38ffa1a5fb56ffc0c0980327627fca6174b895d18cc4b10",
+      "counts": {
+        "fla": 2
+      },
+      "cache_hit": true
+    }
+  ],
+  "note": "genuine alternate configuration admitted and loaded successfully; not a loader negative",
+  "independent_opt": {
+    "argv": [
+      "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "-load-pass-plugin=D:\\Temp\\23c1e-windows\\rtti-off.dll",
+      "-passes=verify",
+      "-disable-output",
+      "D:\\Temp\\23c1e-windows-cli\\load-test.ll"
+    ],
+    "exit": 0,
+    "scope": "loader diagnostic only, not obfuscation effectiveness"
+  },
+  "complete": true
+}

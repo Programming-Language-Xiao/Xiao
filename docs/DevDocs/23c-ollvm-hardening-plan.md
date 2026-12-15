@@ -28,6 +28,8 @@ Windows测量独立测试进程峰值WorkingSet/PeakWorkingSet，构造接近上
 
 ## R4 全物料缓存与产品故障
 
+23C-1E真实RTTI/EH/stdlib ABI隔离构建、接纳manifest核心与实际CLI结果见[配置载入回执](assets/23c/entry-20261215/rtti-eh/README.md)；编译失败、摘要预检拒绝和实际加载拒绝分别统计，macOS1B仅设计。
+
 每平台从受控候选副本生成受审批的新manifest，逐项更改并恢复opt/clang/llc/linker、插件、SDK库、CRT/startup对象、Runtime/HTTP归档、xollvm源码/补丁身份；每行有效新身份必须先真实构建成功，再证明miss、重复hit、恢复旧身份hit和实际EXE/身份一致。纯digest拒绝不替代成功miss，无法构造有效物料则not_run。
 
 接纳匹配ABI/摘要后的真实故障插件分别注入注册缺失、pass崩溃、非法IR；缺插件/错ABI/架构/CRT/RTTI/EH按可真实构造类别记录预检或加载阶段，不能模拟成实际工具故障。断言未调用后端或未发布、旧EXE不变、无成功缓存/回执。Windows入口actual CLI+COFF/map，Linux actual CLI+固定lld trace，macOS product-arm64手动workflow；各保存cache-materials.json、product-faults.json、tool-call-log、旧新摘要与插件重建来源。

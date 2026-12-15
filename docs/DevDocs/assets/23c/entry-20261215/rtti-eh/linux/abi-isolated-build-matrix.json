@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "label": "cxxabi0-nortti-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/root/23c1e-linux/cxxabi0-nortti-wrapper",
+        "-B",
+        "/root/23c1e-linux/cxxabi0-nortti-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++",
+        "-D_AES_CLANG_EXE=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "limit_seconds": 120,
+      "status": "success",
+      "exit": 0,
+      "seconds": 35.12615522600004
+    },
+    {
+      "label": "cxxabi0-nortti-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/root/23c1e-linux/cxxabi0-nortti-build",
+        "-j",
+        "2"
+      ],
+      "limit_seconds": 900,
+      "status": "success",
+      "exit": 0,
+      "seconds": 70.03058503700004,
+      "plugin": "/root/23c1e-linux/cxxabi0-nortti.so",
+      "plugin_sha256": "3ca9031cf27e96357c9128eab0b08f22ddb3370b82aa7c2a7b88ba4f99b0a8eb"
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}

@@ -1,0 +1,775 @@
+{
+  "records": [
+    {
+      "platform": "windows",
+      "case": "eh-off",
+      "status": "not_run",
+      "build_status": "failed",
+      "build_exit": 1,
+      "seconds": 4.4689999999827705,
+      "reason": "real -fno-exceptions ObfuscationConfig.cpp compilation rejects throw/catch; no complete plugin to admit/load",
+      "evidence": "eh-off-build.stdout.log"
+    },
+    {
+      "platform": "windows",
+      "case": "rtti-off",
+      "status": "success",
+      "plugin_sha256": "cd8fd162698bd43b1ab4dbc2474cfdfdd2c618ab9d23141f57b4ee8f0e7f4c99",
+      "manifest_sha256": "5caf18e6ec55309eb8910a08e2f3d60fd6de45daa1f088c51677beeca5ded182",
+      "core_sha256": "4ba669172da9a3348cf47743b56ed6b5c66344a069bf93fab5f3c9d020397056",
+      "core_build_seconds": 682.0780000000377,
+      "evidence": "windows/rtti-off-candidate.json",
+      "records": [
+        {
+          "case": "rtti-off-plain",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c1e-windows-cli\\control.xiao",
+            "-o",
+            "D:\\Temp\\23c1e-windows-cli\\rtti-off-plain.exe",
+            "-O0",
+            "--json"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxoh5w26-kcfvnwzn",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [
+              {
+                "code": "X06-LIFETIME-005",
+                "message_id": "x06.lifetime.dynamic_check",
+                "severity": "warning",
+                "span": {
+                  "start": 147,
+                  "end": 156
+                },
+                "params": {
+                  "reason": {
+                    "type": "text",
+                    "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+                  },
+                  "value": {
+                    "type": "text",
+                    "value": "2"
+                  }
+                },
+                "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+                "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              }
+            ],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": null,
+            "artifact": {
+              "executable": "D:\\Temp\\23c1e-windows-cli\\rtti-off-plain.exe",
+              "llvm_ir_output": null,
+              "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+              "uses_runtime": true,
+              "runtime_components": [
+                "rc",
+                "value",
+                "weak"
+              ],
+              "optimization_level": 0,
+              "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+              "optimization_backend": "clang",
+              "xiao_passes_registered": false,
+              "object_digest": "edb87672c4ae6770f265b4e04a8e3289ea51192f36149236f2e4241cb8974eab",
+              "artifact_runtime": {
+                "object_format": "coff",
+                "declared_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "observed_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "runtime_symbols": [
+                  "xiao_runtime_value_none",
+                  "xiao_runtime_value_release_strong",
+                  "xiao_runtime_value_release_weak"
+                ],
+                "unclassified_runtime_symbols": [],
+                "dependencies": [
+                  "KERNEL32.dll",
+                  "VCRUNTIME140.dll",
+                  "api-ms-win-core-synch-l1-2-0.dll",
+                  "api-ms-win-crt-heap-l1-1-0.dll",
+                  "api-ms-win-crt-locale-l1-1-0.dll",
+                  "api-ms-win-crt-math-l1-1-0.dll",
+                  "api-ms-win-crt-runtime-l1-1-0.dll",
+                  "api-ms-win-crt-stdio-l1-1-0.dll",
+                  "bcryptprimitives.dll",
+                  "ntdll.dll"
+                ],
+                "diagnostic_symbols": [],
+                "verification": "unverified-coff-exports"
+              },
+              "diagnostic_activation": null,
+              "diagnostics_component": null,
+              "runtime_config": null
+            }
+          },
+          "code": null,
+          "stage": null,
+          "runtime_exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "exe_sha256": "edb87672c4ae6770f265b4e04a8e3289ea51192f36149236f2e4241cb8974eab"
+        },
+        {
+          "case": "rtti-off-initial",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c1e-windows-cli\\control.xiao",
+            "-o",
+            "D:\\Temp\\23c1e-windows-cli\\rtti-off-initial.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxoh6ccg-d24of4eh",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2c58bf27fd2642b43f62bd9ef06f59cd824e0df72d020ad0321feba2d563b8fb\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "code": null,
+          "stage": null,
+          "runtime_exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "exe_sha256": "d5f60fbc1d884c8af38ffa1a5fb56ffc0c0980327627fca6174b895d18cc4b10",
+          "counts": {
+            "fla": 2
+          },
+          "cache_hit": false
+        },
+        {
+          "case": "rtti-off-repeat",
+          "argv": [
+            "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+            "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+            "build",
+            "D:\\Temp\\23c1e-windows-cli\\control.xiao",
+            "-o",
+            "D:\\Temp\\23c1e-windows-cli\\rtti-off-repeat.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxoh7gy5-nig9yyal",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2c58bf27fd2642b43f62bd9ef06f59cd824e0df72d020ad0321feba2d563b8fb\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          },
+          "code": null,
+          "stage": null,
+          "runtime_exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "exe_sha256": "d5f60fbc1d884c8af38ffa1a5fb56ffc0c0980327627fca6174b895d18cc4b10",
+          "counts": {
+            "fla": 2
+          },
+          "cache_hit": true
+        }
+      ],
+      "independent_opt": {
+        "argv": [
+          "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+          "-load-pass-plugin=D:\\Temp\\23c1e-windows\\rtti-off.dll",
+          "-passes=verify",
+          "-disable-output",
+          "D:\\Temp\\23c1e-windows-cli\\load-test.ll"
+        ],
+        "exit": 0,
+        "scope": "loader diagnostic only, not obfuscation effectiveness"
+      },
+      "note": "genuine alternate configuration admitted and loaded successfully; not a loader negative"
+    },
+    {
+      "platform": "linux",
+      "case": "cxxabi0",
+      "status": "rejected",
+      "plugin_sha256": "47612b3de0e6b8ebdeba870ae5739d701720a8d1eab790c0a949500e944ae326",
+      "manifest_sha256": "84db89eeab72fe7a02ae587955b08d5fae810dcd1801da60cd2a18880b5f7a6e",
+      "core_sha256": "3f11fa980493cded27b1832d866dd3f36cbc14fae9fdf9794eb8d5750a2626b3",
+      "core_build_seconds": 66.21780311000003,
+      "evidence": "linux/cxxabi0-candidate.json",
+      "records": [
+        {
+          "case": "cxxabi0-plain",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c1e-cxxabi0-cli/control.xiao",
+            "-o",
+            "/root/23c1e-cxxabi0-cli/cxxabi0-plain.exe",
+            "-O0",
+            "--json"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxohjw6i-b0ua63po",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [
+              {
+                "code": "X06-LIFETIME-005",
+                "message_id": "x06.lifetime.dynamic_check",
+                "severity": "warning",
+                "span": {
+                  "start": 139,
+                  "end": 148
+                },
+                "params": {
+                  "reason": {
+                    "type": "text",
+                    "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+                  },
+                  "value": {
+                    "type": "text",
+                    "value": "2"
+                  }
+                },
+                "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+                "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              }
+            ],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": null,
+            "artifact": {
+              "executable": "/root/23c1e-cxxabi0-cli/cxxabi0-plain.exe",
+              "llvm_ir_output": null,
+              "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+              "uses_runtime": true,
+              "runtime_components": [
+                "rc",
+                "value",
+                "weak"
+              ],
+              "optimization_level": 0,
+              "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+              "optimization_backend": "clang",
+              "xiao_passes_registered": false,
+              "object_digest": "4b86be03255e910e3643cbc649d680433f857d9a418a6980f33e1e280208517a",
+              "artifact_runtime": {
+                "object_format": "elf",
+                "declared_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "observed_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "runtime_symbols": [
+                  "xiao_runtime_abi_is_compatible",
+                  "xiao_runtime_error_attach_span",
+                  "xiao_runtime_error_checkpoint_reset",
+                  "xiao_runtime_error_class",
+                  "xiao_runtime_error_clear",
+                  "xiao_runtime_error_exit_code",
+                  "xiao_runtime_error_push_native_frame",
+                  "xiao_runtime_error_report",
+                  "xiao_runtime_fatal_abi",
+                  "xiao_runtime_language_context_set",
+                  "xiao_runtime_print_values_with_capabilities",
+                  "xiao_runtime_release",
+                  "xiao_runtime_release_trace_begin",
+                  "xiao_runtime_release_trace_flush",
+                  "xiao_runtime_retain",
+                  "xiao_runtime_value_binary",
+                  "xiao_runtime_value_copy",
+                  "xiao_runtime_value_int",
+                  "xiao_runtime_value_none",
+                  "xiao_runtime_value_release_strong",
+                  "xiao_runtime_weak_release",
+                  "xiao_runtime_weak_retain"
+                ],
+                "unclassified_runtime_symbols": [],
+                "dependencies": [
+                  "ld-linux-x86-64.so.2",
+                  "libc.so.6",
+                  "libgcc_s.so.1",
+                  "libm.so.6"
+                ],
+                "diagnostic_symbols": [],
+                "verification": "complete"
+              },
+              "diagnostic_activation": null,
+              "diagnostics_component": null,
+              "runtime_config": null
+            }
+          },
+          "code": null,
+          "stage": null,
+          "runtime_exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "exe_sha256": "4b86be03255e910e3643cbc649d680433f857d9a418a6980f33e1e280208517a"
+        },
+        {
+          "case": "cxxabi0-initial",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c1e-cxxabi0-cli/control.xiao",
+            "-o",
+            "/root/23c1e-cxxabi0-cli/cxxabi0-initial.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 2,
+          "response": {
+            "type": "error",
+            "request_id": "build-mxohjxq0-ddk51r51",
+            "error": {
+              "code": "X11-CLI-OBF-004",
+              "message_id": "x11.driver.native_build",
+              "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+              "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+              "phase": "obfuscation",
+              "next_step": null,
+              "details": {}
+            },
+            "report": null,
+            "exit_code": 2
+          },
+          "code": "X11-CLI-OBF-004",
+          "stage": "obfuscation",
+          "old_preserved": true,
+          "no_new_ir": true,
+          "no_success_cache": true
+        }
+      ],
+      "independent_opt": {
+        "argv": [
+          "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+          "-load-pass-plugin=/root/23c1e-linux/cxxabi0.so",
+          "-passes=verify",
+          "-disable-output",
+          "/root/23c1e-cxxabi0-cli/load-test.ll"
+        ],
+        "exit": 1,
+        "scope": "loader diagnostic only, not obfuscation effectiveness"
+      },
+      "note": "actual CLI result; only004/005 after matched digest can support opt stage admission, digest003 never treated as load proof",
+      "confounding": "RTTI also enabled; missing LLVM typeinfo; not isolated dual-ABI proof"
+    },
+    {
+      "platform": "linux",
+      "case": "cxxabi0-nortti",
+      "status": "rejected",
+      "plugin_sha256": "3ca9031cf27e96357c9128eab0b08f22ddb3370b82aa7c2a7b88ba4f99b0a8eb",
+      "manifest_sha256": "806f48d8edf454e53a8bc63dead8fadae46640ed2596b40405ce96783849e6f5",
+      "core_sha256": "82e9f7e7ef61e32a9992ce15f0dd4a673f1b378e0fb76567c2d8e86391e66310",
+      "core_build_seconds": 69.32900139499998,
+      "evidence": "linux/cxxabi0-nortti-candidate.json",
+      "records": [
+        {
+          "case": "cxxabi0-nortti-plain",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c1e-cxxabi0-nortti-cli/control.xiao",
+            "-o",
+            "/root/23c1e-cxxabi0-nortti-cli/cxxabi0-nortti-plain.exe",
+            "-O0",
+            "--json"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxohpshu-y6qzd490",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [
+              {
+                "code": "X06-LIFETIME-005",
+                "message_id": "x06.lifetime.dynamic_check",
+                "severity": "warning",
+                "span": {
+                  "start": 139,
+                  "end": 148
+                },
+                "params": {
+                  "reason": {
+                    "type": "text",
+                    "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+                  },
+                  "value": {
+                    "type": "text",
+                    "value": "2"
+                  }
+                },
+                "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+                "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              }
+            ],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": null,
+            "artifact": {
+              "executable": "/root/23c1e-cxxabi0-nortti-cli/cxxabi0-nortti-plain.exe",
+              "llvm_ir_output": null,
+              "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+              "uses_runtime": true,
+              "runtime_components": [
+                "rc",
+                "value",
+                "weak"
+              ],
+              "optimization_level": 0,
+              "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+              "optimization_backend": "clang",
+              "xiao_passes_registered": false,
+              "object_digest": "5f3a33d9259e3e6d978fea5ce83d6b2c421f0358634fe3b3f1811c96cc3c1f17",
+              "artifact_runtime": {
+                "object_format": "elf",
+                "declared_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "observed_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "runtime_symbols": [
+                  "xiao_runtime_abi_is_compatible",
+                  "xiao_runtime_error_attach_span",
+                  "xiao_runtime_error_checkpoint_reset",
+                  "xiao_runtime_error_class",
+                  "xiao_runtime_error_clear",
+                  "xiao_runtime_error_exit_code",
+                  "xiao_runtime_error_push_native_frame",
+                  "xiao_runtime_error_report",
+                  "xiao_runtime_fatal_abi",
+                  "xiao_runtime_language_context_set",
+                  "xiao_runtime_print_values_with_capabilities",
+                  "xiao_runtime_release",
+                  "xiao_runtime_release_trace_begin",
+                  "xiao_runtime_release_trace_flush",
+                  "xiao_runtime_retain",
+                  "xiao_runtime_value_binary",
+                  "xiao_runtime_value_copy",
+                  "xiao_runtime_value_int",
+                  "xiao_runtime_value_none",
+                  "xiao_runtime_value_release_strong",
+                  "xiao_runtime_weak_release",
+                  "xiao_runtime_weak_retain"
+                ],
+                "unclassified_runtime_symbols": [],
+                "dependencies": [
+                  "ld-linux-x86-64.so.2",
+                  "libc.so.6",
+                  "libgcc_s.so.1",
+                  "libm.so.6"
+                ],
+                "diagnostic_symbols": [],
+                "verification": "complete"
+              },
+              "diagnostic_activation": null,
+              "diagnostics_component": null,
+              "runtime_config": null
+            }
+          },
+          "code": null,
+          "stage": null,
+          "runtime_exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "exe_sha256": "5f3a33d9259e3e6d978fea5ce83d6b2c421f0358634fe3b3f1811c96cc3c1f17"
+        },
+        {
+          "case": "cxxabi0-nortti-initial",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c1e-cxxabi0-nortti-cli/control.xiao",
+            "-o",
+            "/root/23c1e-cxxabi0-nortti-cli/cxxabi0-nortti-initial.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 2,
+          "response": {
+            "type": "error",
+            "request_id": "build-mxohpu71-8ccod7uh",
+            "error": {
+              "code": "X11-CLI-OBF-004",
+              "message_id": "x11.driver.native_build",
+              "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+              "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+              "phase": "obfuscation",
+              "next_step": null,
+              "details": {}
+            },
+            "report": null,
+            "exit_code": 2
+          },
+          "code": "X11-CLI-OBF-004",
+          "stage": "obfuscation",
+          "old_preserved": true,
+          "no_new_ir": true,
+          "no_success_cache": true
+        }
+      ],
+      "independent_opt": {
+        "argv": [
+          "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+          "-load-pass-plugin=/root/23c1e-linux/cxxabi0-nortti.so",
+          "-passes=verify",
+          "-disable-output",
+          "/root/23c1e-cxxabi0-nortti-cli/load-test.ll"
+        ],
+        "exit": 1,
+        "scope": "loader diagnostic only, not obfuscation effectiveness"
+      },
+      "note": "actual CLI result; only004/005 after matched digest can support opt stage admission, digest003 never treated as load proof",
+      "isolation": "explicit -fno-rtti plus ABI0; missing old std::string LLVM option vtable"
+    },
+    {
+      "platform": "linux",
+      "case": "rtti-on",
+      "status": "rejected",
+      "plugin_sha256": "d90b65245e9db95579b7dfb39cca29ad8479e322564775c096e87901dab33657",
+      "manifest_sha256": "dd95c13a1eb66b11952aa96ee21a6c18c05ec4f435eb81b3a29d77fadfb1aec7",
+      "core_sha256": "16a2087c18544d6731d79699e2e5a4945e3dad2896affad163e9fbc27d6d37c0",
+      "core_build_seconds": 211.703075234,
+      "evidence": "linux/rtti-on-candidate.json",
+      "records": [
+        {
+          "case": "rtti-on-plain",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c1e-rtti-on-cli/control.xiao",
+            "-o",
+            "/root/23c1e-rtti-on-cli/rtti-on-plain.exe",
+            "-O0",
+            "--json"
+          ],
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxohi2ty-dlhljpjq",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [
+              {
+                "code": "X06-LIFETIME-005",
+                "message_id": "x06.lifetime.dynamic_check",
+                "severity": "warning",
+                "span": {
+                  "start": 139,
+                  "end": 148
+                },
+                "params": {
+                  "reason": {
+                    "type": "text",
+                    "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+                  },
+                  "value": {
+                    "type": "text",
+                    "value": "2"
+                  }
+                },
+                "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+                "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              }
+            ],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": null,
+            "artifact": {
+              "executable": "/root/23c1e-rtti-on-cli/rtti-on-plain.exe",
+              "llvm_ir_output": null,
+              "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+              "uses_runtime": true,
+              "runtime_components": [
+                "rc",
+                "value",
+                "weak"
+              ],
+              "optimization_level": 0,
+              "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+              "optimization_backend": "clang",
+              "xiao_passes_registered": false,
+              "object_digest": "191055647f1bc562114733771ab38c9e88a78c70f757cf8a8f17e0ecf04c5ccb",
+              "artifact_runtime": {
+                "object_format": "elf",
+                "declared_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "observed_components": [
+                  "rc",
+                  "value",
+                  "weak"
+                ],
+                "runtime_symbols": [
+                  "xiao_runtime_abi_is_compatible",
+                  "xiao_runtime_error_attach_span",
+                  "xiao_runtime_error_checkpoint_reset",
+                  "xiao_runtime_error_class",
+                  "xiao_runtime_error_clear",
+                  "xiao_runtime_error_exit_code",
+                  "xiao_runtime_error_push_native_frame",
+                  "xiao_runtime_error_report",
+                  "xiao_runtime_fatal_abi",
+                  "xiao_runtime_language_context_set",
+                  "xiao_runtime_print_values_with_capabilities",
+                  "xiao_runtime_release",
+                  "xiao_runtime_release_trace_begin",
+                  "xiao_runtime_release_trace_flush",
+                  "xiao_runtime_retain",
+                  "xiao_runtime_value_binary",
+                  "xiao_runtime_value_copy",
+                  "xiao_runtime_value_int",
+                  "xiao_runtime_value_none",
+                  "xiao_runtime_value_release_strong",
+                  "xiao_runtime_weak_release",
+                  "xiao_runtime_weak_retain"
+                ],
+                "unclassified_runtime_symbols": [],
+                "dependencies": [
+                  "ld-linux-x86-64.so.2",
+                  "libc.so.6",
+                  "libgcc_s.so.1",
+                  "libm.so.6"
+                ],
+                "diagnostic_symbols": [],
+                "verification": "complete"
+              },
+              "diagnostic_activation": null,
+              "diagnostics_component": null,
+              "runtime_config": null
+            }
+          },
+          "code": null,
+          "stage": null,
+          "runtime_exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "exe_sha256": "191055647f1bc562114733771ab38c9e88a78c70f757cf8a8f17e0ecf04c5ccb"
+        },
+        {
+          "case": "rtti-on-initial",
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c1e-rtti-on-cli/control.xiao",
+            "-o",
+            "/root/23c1e-rtti-on-cli/rtti-on-initial.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 2,
+          "response": {
+            "type": "error",
+            "request_id": "build-mxohi4dn-3lc9xztx",
+            "error": {
+              "code": "X11-CLI-OBF-004",
+              "message_id": "x11.driver.native_build",
+              "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+              "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+              "phase": "obfuscation",
+              "next_step": null,
+              "details": {}
+            },
+            "report": null,
+            "exit_code": 2
+          },
+          "code": "X11-CLI-OBF-004",
+          "stage": "obfuscation",
+          "old_preserved": true,
+          "no_new_ir": true,
+          "no_success_cache": true
+        }
+      ],
+      "independent_opt": {
+        "argv": [
+          "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+          "-load-pass-plugin=/root/23c1e-linux/rtti-on.so",
+          "-passes=verify",
+          "-disable-output",
+          "/root/23c1e-rtti-on-cli/load-test.ll"
+        ],
+        "exit": 1,
+        "scope": "loader diagnostic only, not obfuscation effectiveness"
+      },
+      "note": "actual CLI result; only004/005 after matched digest can support opt stage admission, digest003 never treated as load proof"
+    }
+  ],
+  "release_authorized": false,
+  "r4_closed": false,
+  "meaning": "success means real alternate binary loaded and ran, not a negative; rejected requires actual opt-stage CLI code, digest preflight not accepted; build-failed variants have load not_run"
+}

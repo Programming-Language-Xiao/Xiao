@@ -1,0 +1,85 @@
+{
+  "records": [
+    {
+      "label": "rtti-off-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\Temp\\23c1e-windows\\source",
+        "-B",
+        "D:\\Temp\\23c1e-windows\\rtti-off",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm",
+        "-DCMAKE_C_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\g++.exe",
+        "-D_AES_CLANG_EXE=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_FLAGS=-fno-rtti"
+      ],
+      "timeout_seconds": 120,
+      "status": "success",
+      "exit": 0,
+      "seconds": 40.21799999999348
+    },
+    {
+      "label": "rtti-off-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c1e-windows\\rtti-off",
+        "-j",
+        "2"
+      ],
+      "timeout_seconds": 900,
+      "status": "success",
+      "exit": 0,
+      "seconds": 190.0470000000205,
+      "plugin": "D:\\Temp\\23c1e-windows\\rtti-off.dll",
+      "plugin_sha256": "cd8fd162698bd43b1ab4dbc2474cfdfdd2c618ab9d23141f57b4ee8f0e7f4c99"
+    },
+    {
+      "label": "eh-off-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\Temp\\23c1e-windows\\source",
+        "-B",
+        "D:\\Temp\\23c1e-windows\\eh-off",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm",
+        "-DCMAKE_C_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\g++.exe",
+        "-D_AES_CLANG_EXE=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_FLAGS=-fno-exceptions"
+      ],
+      "timeout_seconds": 120,
+      "status": "success",
+      "exit": 0,
+      "seconds": 14.01500000001397
+    },
+    {
+      "label": "eh-off-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c1e-windows\\eh-off",
+        "--target",
+        "CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj",
+        "-j",
+        "2"
+      ],
+      "timeout_seconds": 180,
+      "status": "failed",
+      "exit": 1,
+      "seconds": 4.4689999999827705
+    }
+  ],
+  "complete": true,
+  "original_source_unchanged": true,
+  "release_authorized": false
+}

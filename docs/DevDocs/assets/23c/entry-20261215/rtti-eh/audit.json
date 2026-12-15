@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "actual_candidates": [
+    {
+      "platform": "windows",
+      "case": "rtti-off",
+      "status": "success",
+      "matched_manifest": true,
+      "plugin_sha256": "cd8fd162698bd43b1ab4dbc2474cfdfdd2c618ab9d23141f57b4ee8f0e7f4c99",
+      "core_sha256": "4ba669172da9a3348cf47743b56ed6b5c66344a069bf93fab5f3c9d020397056",
+      "actual_cli": true
+    },
+    {
+      "platform": "linux",
+      "case": "cxxabi0",
+      "status": "rejected",
+      "matched_manifest": true,
+      "plugin_sha256": "47612b3de0e6b8ebdeba870ae5739d701720a8d1eab790c0a949500e944ae326",
+      "core_sha256": "3f11fa980493cded27b1832d866dd3f36cbc14fae9fdf9794eb8d5750a2626b3",
+      "actual_cli": true
+    },
+    {
+      "platform": "linux",
+      "case": "cxxabi0-nortti",
+      "status": "rejected",
+      "matched_manifest": true,
+      "plugin_sha256": "3ca9031cf27e96357c9128eab0b08f22ddb3370b82aa7c2a7b88ba4f99b0a8eb",
+      "core_sha256": "82e9f7e7ef61e32a9992ce15f0dd4a673f1b378e0fb76567c2d8e86391e66310",
+      "actual_cli": true
+    },
+    {
+      "platform": "linux",
+      "case": "rtti-on",
+      "status": "rejected",
+      "matched_manifest": true,
+      "plugin_sha256": "d90b65245e9db95579b7dfb39cca29ad8479e322564775c096e87901dab33657",
+      "core_sha256": "16a2087c18544d6731d79699e2e5a4945e3dad2896affad163e9fbc27d6d37c0",
+      "actual_cli": true
+    }
+  ],
+  "eh_off_build_failed_load_not_run": true,
+  "source_worktree_manifest_unchanged": true,
+  "r4_closed": false,
+  "release_authorized": false
+}

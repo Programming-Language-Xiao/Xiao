@@ -1,0 +1,23 @@
+{
+  "head": "79a34c3c8f41d4379c46e44c7455b92f5432ba11",
+  "python_compile": true,
+  "audit": true,
+  "docs_check": true,
+  "product_runtime_abi_registry_manifest_limit_changes": false,
+  "workflow_changed": false,
+  "macos_executed": false,
+  "cleanup_bytes": 67734883,
+  "release_authorized": false,
+  "pending": [
+    "EH actual load negative",
+    "macOS1B",
+    "full CRT/ABI configuration categories",
+    "precise kill/power-loss",
+    "independent review"
+  ],
+  "entry_head": "3e7c94090e9ed27e1d371a859b9f844b2e036bf2",
+  "observed_final_head": "79a34c3c8f41d4379c46e44c7455b92f5432ba11",
+  "shared_branch_moved_during_execution": true,
+  "agent_committed_or_pushed": false,
+  "head_movement_note": "external shared-workspace commit79a34c3c imports macOS performance evidence; not this task action; candidate snapshots record actual HEAD"
+}

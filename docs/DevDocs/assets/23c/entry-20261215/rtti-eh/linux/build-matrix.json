@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "label": "rtti-on-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/root/23c1e-linux/rtti-on-wrapper",
+        "-B",
+        "/root/23c1e-linux/rtti-on-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++",
+        "-D_AES_CLANG_EXE=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "limit_seconds": 120,
+      "status": "success",
+      "exit": 0,
+      "seconds": 34.971817864
+    },
+    {
+      "label": "rtti-on-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/root/23c1e-linux/rtti-on-build",
+        "-j",
+        "2"
+      ],
+      "limit_seconds": 900,
+      "status": "success",
+      "exit": 0,
+      "seconds": 70.181476363,
+      "plugin": "/root/23c1e-linux/rtti-on.so",
+      "plugin_sha256": "d90b65245e9db95579b7dfb39cca29ad8479e322564775c096e87901dab33657"
+    },
+    {
+      "label": "cxxabi0-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/root/23c1e-linux/cxxabi0-wrapper",
+        "-B",
+        "/root/23c1e-linux/cxxabi0-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++",
+        "-D_AES_CLANG_EXE=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "limit_seconds": 120,
+      "status": "success",
+      "exit": 0,
+      "seconds": 33.614108298000005
+    },
+    {
+      "label": "cxxabi0-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/root/23c1e-linux/cxxabi0-build",
+        "-j",
+        "2"
+      ],
+      "limit_seconds": 900,
+      "status": "success",
+      "exit": 0,
+      "seconds": 69.27418627600002,
+      "plugin": "/root/23c1e-linux/cxxabi0.so",
+      "plugin_sha256": "47612b3de0e6b8ebdeba870ae5739d701720a8d1eab790c0a949500e944ae326"
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}

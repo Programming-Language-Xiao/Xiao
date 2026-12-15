@@ -1,0 +1,197 @@
+{
+  "case": "cxxabi0",
+  "plugin": "/root/23c1e-linux/cxxabi0.so",
+  "plugin_sha256": "47612b3de0e6b8ebdeba870ae5739d701720a8d1eab790c0a949500e944ae326",
+  "manifest_original_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "status": "rejected",
+  "release_authorized": false,
+  "manifest_sha256": "84db89eeab72fe7a02ae587955b08d5fae810dcd1801da60cd2a18880b5f7a6e",
+  "core_build_argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/root/23c1e-snapshot/core/rust/Cargo.toml",
+    "-p",
+    "xiao-driver",
+    "--bin",
+    "xiao-core",
+    "-j",
+    "2"
+  ],
+  "core_build_exit": 0,
+  "core_build_seconds": 66.21780311000003,
+  "core_sha256": "3f11fa980493cded27b1832d866dd3f36cbc14fae9fdf9794eb8d5750a2626b3",
+  "records": [
+    {
+      "case": "cxxabi0-plain",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1e-cxxabi0-cli/control.xiao",
+        "-o",
+        "/root/23c1e-cxxabi0-cli/cxxabi0-plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxohjw6i-b0ua63po",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 139,
+              "end": 148
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/root/23c1e-cxxabi0-cli/cxxabi0-plain.exe",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "4b86be03255e910e3643cbc649d680433f857d9a418a6980f33e1e280208517a",
+          "artifact_runtime": {
+            "object_format": "elf",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1",
+              "libm.so.6"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "code": null,
+      "stage": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "4b86be03255e910e3643cbc649d680433f857d9a418a6980f33e1e280208517a"
+    },
+    {
+      "case": "cxxabi0-initial",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1e-cxxabi0-cli/control.xiao",
+        "-o",
+        "/root/23c1e-cxxabi0-cli/cxxabi0-initial.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxohjxq0-ddk51r51",
+        "error": {
+          "code": "X11-CLI-OBF-004",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "obfuscation",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-004",
+      "stage": "obfuscation",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    }
+  ],
+  "note": "actual CLI result; only004/005 after matched digest can support opt stage admission, digest003 never treated as load proof",
+  "independent_opt": {
+    "argv": [
+      "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+      "-load-pass-plugin=/root/23c1e-linux/cxxabi0.so",
+      "-passes=verify",
+      "-disable-output",
+      "/root/23c1e-cxxabi0-cli/load-test.ll"
+    ],
+    "exit": 1,
+    "scope": "loader diagnostic only, not obfuscation effectiveness"
+  },
+  "complete": true
+}

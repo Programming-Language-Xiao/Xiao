@@ -1,0 +1,164 @@
+[1/3] aes: compiling AES-CTR stub → LLVM bitcode
+[2/3] aes: embedding bitcode as C array
+[3/3] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj
+FAILED: [code=1] CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj 
+"D:\Program Dev\msys64\ucrt64\bin\g++.exe" -DOBF_ENABLE_RDTSC_STRETCH=0 -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -ID:/Temp/23c1e-windows/source/include -ID:/Temp/23c1e-windows/eh-off/aes_stub -fno-exceptions -Wa,-mbig-obj -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -ffunction-sections -fdata-sections -O3 -DNDEBUG -MD -MT CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj -MF CMakeFiles\Obfuscator.dir\ObfuscationConfig.cpp.obj.d -o CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj -c D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::ObfuscationConfig llvm::AnnotationParser::parseAnnotationString(const std::string&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:201:46: error: exception handling disabled, use '-fexceptions' to enable
+  201 |                 catch (const std::exception& e) {
+      |                                              ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:202:74: error: 'e' was not declared in this scope
+  202 |                         errs() << "Error parsing budget parameters: " << e.what() << "\n";
+      |                                                                          ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:202:74: note: suggested alternatives:
+In file included from D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/bits/max_size_type.h:40,
+                 from D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/bits/ranges_base.h:41,
+                 from D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/string_view:62,
+                 from D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/bits/basic_string.h:51,
+                 from D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/string:58,
+                 from D:/Temp/23c1e-windows/source/include/llvm/Transforms/Obfuscator/ObfuscationConfig.h:3,
+                 from D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLExtras.h:21,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/ADT/ArrayRef.h:13,
+                 from D:/Temp/23c1e-windows/source/include/llvm/Transforms/Obfuscator/Rng.h:3,
+                 from D:/Temp/23c1e-windows/source/include/llvm/Transforms/Obfuscator/Utils.h:2,
+                 from D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:2:
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::BCFConfig llvm::BCFConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:336:63: error: 'e' was not declared in this scope
+  336 |                 errs() << "Error parsing BCF parameters: " << e.what() << "\n";
+      |                                                               ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:336:63: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::FlatteningConfig llvm::FlatteningConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:434:70: error: 'e' was not declared in this scope
+  434 |                 errs() << "Error parsing Flattening parameters: " << e.what() << "\n";
+      |                                                                      ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:434:70: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::SplitConfig llvm::SplitConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:485:65: error: 'e' was not declared in this scope
+  485 |                 errs() << "Error parsing Split parameters: " << e.what() << "\n";
+      |                                                                 ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:485:65: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::SubstitutionConfig llvm::SubstitutionConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:523:72: error: 'e' was not declared in this scope
+  523 |                 errs() << "Error parsing Substitution parameters: " << e.what() << "\n";
+      |                                                                        ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:523:72: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::ConstEncConfig llvm::ConstEncConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:576:68: error: 'e' was not declared in this scope
+  576 |                 errs() << "Error parsing ConstEnc parameters: " << e.what() << "\n";
+      |                                                                    ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:576:68: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::MBAConfig llvm::MBAConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:709:63: error: 'e' was not declared in this scope
+  709 |                 errs() << "Error parsing MBA parameters: " << e.what() << "\n";
+      |                                                               ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:709:63: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::SemanticDiffusionConfig llvm::SemanticDiffusionConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:795:77: error: 'e' was not declared in this scope
+  795 |                 errs() << "Error parsing SemanticDiffusion parameters: " << e.what() << "\n";
+      |                                                                             ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:795:77: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::StringEncryptionConfig llvm::StringEncryptionConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:852:64: error: 'e' was not declared in this scope
+  852 |                 errs() << "[strenc] error parsing params: " << e.what() << "\n";
+      |                                                                ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:852:64: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::FunctionMergingConfig llvm::FunctionMergingConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:938:75: error: 'e' was not declared in this scope
+  938 |                 errs() << "Error parsing FunctionMerging parameters: " << e.what() << "\n";
+      |                                                                           ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:938:75: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::AntiDecompilerConfig llvm::AntiDecompilerConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1077:74: error: 'e' was not declared in this scope
+ 1077 |                 errs() << "Error parsing AntiDecompiler parameters: " << e.what() << "\n";
+      |                                                                          ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1077:74: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::VirtualCallConfig llvm::VirtualCallConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1164:71: error: 'e' was not declared in this scope
+ 1164 |                 errs() << "Error parsing VirtualCall parameters: " << e.what() << "\n";
+      |                                                                       ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1164:71: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp: In static member function 'static llvm::ShieldConfig llvm::ShieldConfig::fromPassConfig(const llvm::PassConfig&)':
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1215:66: error: 'e' was not declared in this scope
+ 1215 |                 errs() << "Error parsing Shield parameters: " << e.what() << "\n";
+      |                                                                  ^
+D:/Temp/23c1e-windows/source/ObfuscationConfig.cpp:1215:66: note: suggested alternatives:
+D:/Program Dev/msys64/ucrt64/include/c++/16.2.0/numbers:129:27: note:   'std::numbers::e'
+  129 |   inline constexpr double e = e_v<double>;
+      |                           ^
+D:/Program Dev/msys64/ucrt64/include/llvm/ADT/STLForwardCompat.h:64:25: note:   'llvm::numbers::e'
+   64 | inline constexpr double e          = e_v<double>;
+      |                         ^
+ninja: build stopped: subcommand failed.
