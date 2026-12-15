@@ -1,5 +1,7 @@
 # 25. 标与函数监视变量 `@fhook.moni()` 冻结计划
 
+25-3：已准备 macOS 独立旧提交基线捕获与仅手动 workflow，尚未 dispatch/实测，不改变独立复审 `restricted` 结论。平台选择及本地合同证据见 [25-3 回执](assets/25-label-fhook/entry-20261216/README.md#25-3-macos-专项验证入口)。macOS 不得复用 Linux 基线。
+
 状态：**25-0 已裁定；25-1A 前端、25-1B-1 VM/归档、25-1B-2 LLVM 原生已实施并有 Windows 与 WSL/Linux 本地验证；25-2 用户文档和最终本地回归已完成，UseDocs 专项页保持 draft，macOS 待 CI**。实施记录与证据以本计划后续批次条目及各 entry 回执为准；不修改 24 冻结，不 commit/push。23（OLLVM）属于另一条工作，不在本批范围。
 
 ## 本批范围与源码核对

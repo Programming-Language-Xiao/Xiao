@@ -21,11 +21,18 @@ fn toolchain() -> Toolchain {
 #[ignore = "requires native toolchain"]
 /// Capture only before implementation, then compare exact LLVM/identity and normalized executable bytes.
 fn native_default_off_baseline() {
-    let root = evidence().join(if cfg!(windows) {
-        "windows-baseline"
+    let root = if cfg!(target_os = "macos") {
+        PathBuf::from(
+            std::env::var_os("XIAO_25_MACOS_NATIVE_BASELINE_DIR")
+                .expect("macOS native baseline must be captured from 91fb71a4"),
+        )
     } else {
-        "linux-baseline"
-    });
+        evidence().join(if cfg!(windows) {
+            "windows-baseline"
+        } else {
+            "linux-baseline"
+        })
+    };
     fs::create_dir_all(&root).unwrap();
     for (name, source) in [
         (

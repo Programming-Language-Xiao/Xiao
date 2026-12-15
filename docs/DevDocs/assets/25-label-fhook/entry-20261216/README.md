@@ -1,5 +1,19 @@
 # 25-1B-2 LLVM 原生实施与本地证据
 
+## 25-3 macOS 专项验证入口
+
+基线 HEAD `e526c31d`；本批只改测试/脚本/workflow/文档，没有产品语义、Runtime ABI、错误码、registry 或根 README 变动，未 commit/push/dispatch/发布。独立复审 `restricted` 结论不变，macOS 真机证据仍缺。
+
+`label_fhook_baseline` 明确 Windows→windows、Linux→posix、macOS→macos 或 `XIAO_25_MACOS_BASELINE_DIR`。缺少 macOS 基线明确失败，不读 Linux 字节。公共 IR/TAC/bytecode/xiaoc 比较保留，macOS 额外比较旧提交本机捕获的四类公共产物；cache-index/xar 全字节比较。macOS 原生默认关闭测试同样必须设置 `XIAO_25_MACOS_NATIVE_BASELINE_DIR`，不再默认 linux-baseline。
+
+新增 `25-3-capture.rs`（本目录） 测试 harness，仅注入 `git archive 91fb71a4` 的独立目录。使用同一 Rust 1.96.0、固定 `/tmp/xiao-25-default-off-baseline/{plain,table}-project/main.xiao` 和新 cache，捕获全部六类产物；当前 HEAD 不允许捕获模式。旧/当前 target 分离。旧提交原生无标 scalar/table 另捕获 LLVM 与 identity，再由当前原生基线测试逐字节比较，不用当前代码重建旧身份。若旧后端与当前工具不兼容，报告 failed，不忽略差异。
+
+手动入口 `.github/workflows/label-fhook-macos.yml` 仅 workflow_dispatch、contents: read、macos-15、90 分钟；checkout 全历史且不保留凭据。Homebrew LLVM 21 提供 clang/llvm-as/llc/opt，记录版本；Xcode clang 没有完整 opt/llvm-as，故不伪装等价工具。Rust 1.96.0 构建当前 Runtime release staticlib，使用原 NativeBuild。依次跑旧基线捕获、当前 syntax/types/i18n/bytecode/VM、driver 24+25 VM/归档、默认关闭两次比较，再跑原生 O0–O3/并发/模块/强制内联/溢出/调用透明与原生无标基线。工具缺失时 VM/归档仍跑，原生记 not_run 并最终非零；安装失败不绕过产品门禁。
+
+运行器 `tools/gates/label_fhook_macos.py` 无论成功失败写 summary.json；workflow always 上传 evidence（每日志最多 1 MiB，保留尾部；不上传 target、EXE 或生成 IR）。baseline_sha256 记录捕获文件摘要，详细旧/当前原生失败保留日志。macOS 不可在本机实测，必须中枢 commit/push 后 dispatch，再检查 summary 所有要求项 passed；not_run/失败都不能算完整收口。
+
+本地验证：Python/PyYAML 合同 3 项通过；旧提交 capture harness 在 WSL 编译并运行通过，捕获出的 cache-index/xar 与已有 Linux 固定路径基线比较通过（仅为 harness 可运行证据，不冒充 macOS）。Windows 当前 baseline/VM/native IR 契约 16 通过、5 ignored；WSL baseline/VM 15 通过。原始日志 `25-3-contract.log`、`25-3-windows.log`、`25-3-linux.log`、`25-3-old-harness.log`；fmt/clippy/文档门禁与 actionlint 结果见 `25-3-checks.json`。仍待 macOS workflow 实际运行，不能提升 UseDocs draft 或 restricted 复审状态。
+
 本目录同时保存 [25-2 用户文档与回归回执](#25-2-用户文档与最终本地回归)；下方 25-1B-2 早期缺口文字为历史过程，最终结论见“修正 2”与 25-2 记录。
 
 基线 `b3d064fe`；分支 codex/25-label-fhook。未 commit/push/发布，未改 Runtime ABI、错误码、intrinsic registry、限额和根 README。实现和本地验证仍有下列明确缺口，不能将本批宣告为全平台完整收口；25-2 用户文档/教程/最终回归未做。

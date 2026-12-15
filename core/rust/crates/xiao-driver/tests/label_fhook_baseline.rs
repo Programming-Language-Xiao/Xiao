@@ -8,7 +8,19 @@ use xiao_driver::{
 fn default_off_bytes_match_baseline() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../../../docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline");
-    let platform_root = root.join(if cfg!(windows) { "windows" } else { "posix" });
+    let platform_root = match std::env::consts::OS {
+        "windows" => root.join("windows"),
+        "linux" => root.join("posix"),
+        "macos" => std::env::var_os("XIAO_25_MACOS_BASELINE_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| root.join("macos")),
+        other => panic!("25 baseline unsupported platform: {other}"),
+    };
+    assert!(
+        platform_root.is_dir(),
+        "missing platform baseline: {}; macOS requires XIAO_25_MACOS_BASELINE_DIR captured from 91fb71a4",
+        platform_root.display()
+    );
 
     for (name, source) in [
         (
@@ -36,6 +48,13 @@ fn default_off_bytes_match_baseline() {
         ] {
             let path = root.join(format!("{name}.{extension}"));
             assert_eq!(fs::read(&path).unwrap(), data, "{name}.{extension}");
+            if cfg!(target_os = "macos") {
+                assert_eq!(
+                    fs::read(platform_root.join(format!("{name}.{extension}"))).unwrap(),
+                    data,
+                    "macOS old/current {name}.{extension}"
+                );
+            }
         }
         // Cache keys include source paths; all POSIX hosts use this fixed fixture path.
         let project = if cfg!(unix) {
