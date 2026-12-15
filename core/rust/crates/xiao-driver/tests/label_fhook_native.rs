@@ -177,7 +177,7 @@ fn native_default_off_baseline() {
 #[ignore = "requires native toolchain"]
 /// 实际执行比较，保留生成 IR 和每次运行的 stdout/stderr/退出码。
 fn native_hooks_execution() {
-    let root = evidence().join(if cfg!(windows) { "windows" } else { "linux" });
+    let root = evidence().join(std::env::consts::OS);
     fs::create_dir_all(&root).unwrap();
     let cases = [
         (
@@ -257,11 +257,7 @@ fn native_hooks_execution() {
 #[ignore = "requires native toolchain"]
 /// 项目模块初始化中的调用与导入别名共享声明状态，模块同名函数不与入口冲突。
 fn native_module_hooks() {
-    let root = evidence().join(if cfg!(windows) {
-        "windows-module"
-    } else {
-        "linux-module"
-    });
+    let root = evidence().join(format!("{}-module", std::env::consts::OS));
     fs::create_dir_all(&root).unwrap();
     fs::write(
         root.join("dep.xiao"),
@@ -299,11 +295,7 @@ fn native_module_hooks() {
 #[ignore = "requires native toolchain"]
 /// 原始 LLVM 经 always-inline/O3 后真实运行；上界 CAS 不写回绕值。
 fn native_inline_and_overflow() {
-    let root = evidence().join(if cfg!(windows) {
-        "windows-inline"
-    } else {
-        "linux-inline"
-    });
+    let root = evidence().join(format!("{}-inline", std::env::consts::OS));
     fs::create_dir_all(&root).unwrap();
     let source = "# @fhook.moni()\n# @fhook.freq()\ndef f(int n) -> int\n    return n + 1\nprint(f(1))\nprint(f(2))\nprint(\\#freq(f()))\n";
     let ir = FrontendCompiler::new()
@@ -420,11 +412,7 @@ fn native_inline_and_overflow() {
 #[ignore = "requires native toolchain"]
 /// 不加标/加标使用相同调用参数处理；已有不支持形式应一致拒绝。
 fn native_call_transparency() {
-    let root = evidence().join(if cfg!(windows) {
-        "windows-transparency"
-    } else {
-        "linux-transparency"
-    });
+    let root = evidence().join(format!("{}-transparency", std::env::consts::OS));
     fs::create_dir_all(&root).unwrap();
     for (index,source) in [
         "def f(int n = 7) -> int\n    return n\nprint(f())\nprint(f(n = 9))\n",

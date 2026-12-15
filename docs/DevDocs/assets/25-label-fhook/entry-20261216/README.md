@@ -1,5 +1,15 @@
 # 25-1B-2 LLVM 原生实施与本地证据
 
+## 25-3 修正：Mach-O module hooks weak 保留
+
+run `49625298760`（`39644cef`）的 macOS arm64 证据已下载复核：[原始模块失败](25-3-weak-macos-original.log)、[原始摘要](25-3-weak-macos-original-summary.json)。除 native_module_hooks 外各要求项通过；模块 O0 stdout 为 `1/true/1/2/2`，O1 被 NativeBuild 的 weak 组件检查拒绝。这不是放宽产物门禁的理由。
+
+根因：hooks 动态路径已经把现有 weak-release ABI 符号列入 llvm.used，但工具链仅在 ELF 发出 linker undefined root；Mach-O 的 `-dead_strip`/静态库提取仍需要 ld64 保留根。工具链现在对显式 `llvm.used` weak 标记按对象格式选择参数：ELF 原样 `-Wl,--undefined=xiao_runtime_value_release_weak`，Mach-O 为 `-Wl,-u,_xiao_runtime_value_release_weak`（Mach-O C 符号前导下划线），COFF 不变。标记仍仅由启用 hooks 的原有降低路径生成；无标程序/仅普通 ABI 声明/只保留 native metadata 时不加参数。没有修改 Runtime ABI、错误码、组件分类或验证门禁。
+
+新增跨对象格式链接参数测试，包含无标路径不添加参数断言。macOS 真实链接仍待重跑，当前为代码与静态因果定位，不能宣称已在本机修复验证。原生样本、module、inline、transparency 证据目录统一按 windows/linux/macos 区分，macOS 不再写 linux-module 等 Linux 证据目录；原生默认关闭基线继续使用 macOS 专属环境变量目录。
+
+本机验证见 `25-3-weak-checks.json` 及 `25-3-weak-*.log`：Windows/WSL 专用原生完整五项（含模块 O0–O3、并发、内联/溢出、无标基线）复跑；LLVM 单元测试 65 通过，fmt/Clippy 与文档门禁验证。无标 Mach-O 不产生新链接参数的合同测试通过；旧/新 Mach-O 真实字节比较仍需 workflow 用旧 91fb71a4 捕获再比较，不能用 Windows/WSL 代替。未 commit/push/dispatch，复审 restricted 结论不因本地修改自动提升。
+
 ## 25-3 macOS 专项验证入口
 
 基线 HEAD `e526c31d`；本批只改测试/脚本/workflow/文档，没有产品语义、Runtime ABI、错误码、registry 或根 README 变动，未 commit/push/dispatch/发布。独立复审 `restricted` 结论不变，macOS 真机证据仍缺。

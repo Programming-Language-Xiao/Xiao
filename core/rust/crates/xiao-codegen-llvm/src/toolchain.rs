@@ -597,14 +597,8 @@ impl Toolchain {
                 ]),
             }
         }
-        if target.object_format == ObjectFormat::Elf
-            && text.lines().any(|line| {
-                line.starts_with("@llvm.used =")
-                    && line.contains("ptr @xiao_runtime_value_release_weak")
-            })
-        {
-            // llvm.used keeps the IR definition, while --gc-sections also needs a linker root.
-            args.push("-Wl,--undefined=xiao_runtime_value_release_weak".to_owned());
+        if let Some(root) = hook_weak_linker_root(text, target.object_format) {
+            args.push(root.to_owned());
         }
         let mut startup_object = None;
         if let Some(startup) = startup {
@@ -1501,6 +1495,20 @@ fn runtime_fingerprint(path: &Path) -> String {
     }
 }
 
+/// Keep hook-retained weak release reachable through platform linker dead stripping.
+fn hook_weak_linker_root(text: &str, format: ObjectFormat) -> Option<&'static str> {
+    if !text.lines().any(|line| {
+        line.starts_with("@llvm.used =") && line.contains("ptr @xiao_runtime_value_release_weak")
+    }) {
+        return None;
+    }
+    match format {
+        ObjectFormat::Elf => Some("-Wl,--undefined=xiao_runtime_value_release_weak"),
+        ObjectFormat::MachO => Some("-Wl,-u,_xiao_runtime_value_release_weak"),
+        ObjectFormat::Coff => None,
+    }
+}
+
 #[cfg(test)]
 /// 覆盖 Rust 原生库清单的跨平台解析、过滤和构建指纹隔离。
 mod tests {
@@ -1510,6 +1518,34 @@ mod tests {
         TempFile, Toolchain, diagnostics_file_name, parse_native_static_libraries, startup_source,
     };
     use crate::target::TargetDescription;
+
+    #[test]
+    /// Only explicit hook retention adds a linker root; Mach-O uses the ABI underscore.
+    fn hook_roots_follow_object_format_and_preserve_unmarked_arguments() {
+        use crate::target::ObjectFormat;
+        let marked = "@llvm.used = appending global [1 x ptr] [ptr @xiao_runtime_value_release_weak], section \"llvm.metadata\"";
+        assert_eq!(
+            super::hook_weak_linker_root(marked, ObjectFormat::MachO),
+            Some("-Wl,-u,_xiao_runtime_value_release_weak")
+        );
+        assert_eq!(
+            super::hook_weak_linker_root(marked, ObjectFormat::Elf),
+            Some("-Wl,--undefined=xiao_runtime_value_release_weak")
+        );
+        assert_eq!(
+            super::hook_weak_linker_root(marked, ObjectFormat::Coff),
+            None
+        );
+        for format in [ObjectFormat::MachO, ObjectFormat::Elf, ObjectFormat::Coff] {
+            for plain in [
+                "",
+                "declare i32 @xiao_runtime_value_release_weak(ptr)",
+                "@llvm.used = appending global [1 x ptr] [ptr @xiao_native_metadata]",
+            ] {
+                assert_eq!(super::hook_weak_linker_root(plain, format), None);
+            }
+        }
+    }
 
     /// 验证 LLVM 文本、固定输入 basename 并保证并行构建目录隔离。
     #[test]
