@@ -1,0 +1,20 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.11s
+     Running tests\label_fhook_vm.rs (core\rust\target\debug\deps\label_fhook_vm-aea5a080ae4c3ecb.exe)
+
+running 1 test
+example moni-freq.xiao: exit=0 stdout="false\n0\n17\n17\ntrue\n5\n" stderr=""
+
+thread 'documentation_examples_run' (9988) panicked at crates\xiao-driver\tests\label_fhook_vm.rs:7:62:
+called `Result::unwrap()` on an `Err` value: FrontendError { diagnostics: [Diagnostic { code: "X05-TYPE-004", message_id: "x05.type.singleton_not_constructible", params: {}, severity: Error, span: Some(SourceSpan { start: 123, end: 136 }), message: "单例表 Counter 不能使用 new" }, Diagnostic { code: "X05-TYPE-004", message_id: "x05.type.singleton_not_constructible", params: {}, severity: Error, span: Some(SourceSpan { start: 146, end: 159 }), message: "单例表 Counter 不能使用 new" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 95, end: 113 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("函数返回值跨越生命周期边界"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 95, end: 113 }), message: "值 expression 的生命周期需要运行时检查：函数返回值跨越生命周期边界" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("4")}, severity: Warning, span: Some(SourceSpan { start: 123, end: 136 }), message: "值 4 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("6")}, severity: Warning, span: Some(SourceSpan { start: 146, end: 159 }), message: "值 6 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 166, end: 192 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 200, end: 226 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("4")}, severity: Warning, span: Some(SourceSpan { start: 234, end: 239 }), message: "值 4 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("6")}, severity: Warning, span: Some(SourceSpan { start: 258, end: 264 }), message: "值 6 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 283, end: 309 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 317, end: 343 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test documentation_examples_run ... FAILED
+
+failures:
+
+failures:
+    documentation_examples_run
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p xiao-driver --test label_fhook_vm`

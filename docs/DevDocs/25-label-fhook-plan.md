@@ -1,6 +1,6 @@
 # 25. 标与函数监视变量 `@fhook.moni()` 冻结计划
 
-状态：**25-0 已裁定；25-1A 前端与 25-1B-1 VM/归档已完成 Windows 验证，25-1B-2 LLVM 原生待实施**。2026-12-15 用户已恢复前端实现授权，覆盖此前增量节的暂缓实现说明；本轮不修改 24 冻结，不 commit/push。23（OLLVM）属于另一条工作，不在本批范围。
+状态：**25-0 已裁定；25-1A 前端、25-1B-1 VM/归档、25-1B-2 LLVM 原生已实施并有 Windows 与 WSL/Linux 本地验证；25-2 用户文档和最终本地回归已完成，UseDocs 专项页保持 draft，macOS 待 CI**。实施记录与证据以本计划后续批次条目及各 entry 回执为准；不修改 24 冻结，不 commit/push。23（OLLVM）属于另一条工作，不在本批范围。
 
 ## 本批范围与源码核对
 
@@ -229,3 +229,10 @@ VM 每个运行实例建立独立原子槽表，以（规范模块、函数声�
 ### 25-1B-2 修正（2026-12-16）
 
 Linux 无标 EXE 差异根因是随机临时 LLVM 输入 basename 被 Clang 写为本地 FILE 符号，而非标改变机器代码；Toolchain 使用唯一临时目录内固定 `xiao-native-input.ll`，同路径、target、flags、Runtime 重建后 Linux 整份 ELF 逐字节一致，无差异归一化/白名单。标启用项目模块 weak 组件通过 IR `llvm.used` 与 ELF linker undefined root 保留现有 weak-release ABI 符号，未放松产物门禁；Linux NativeBuild O0–O3 真实通过。基线 b3d064fe 的无标 namespace 数据访问 O1 NativeBuild 已复现通过。两份锁文件各只增加 codegen→syntax 的必要依赖，core/benchmark `--locked` 检查与 check:lock 组合逻辑通过。macOS 仍待 CI，25-2 用户文档/教程/最终回归尚未实施。
+
+
+## 25-2 用户文档、示例与回归（2026-12-15）
+
+新增 [函数标与监视变量](../UseDocs/language/functions/labels.md) 用户页，标为 `draft`，没有加入 `docs/module-registry.json`；函数错误页改为链接专项说明，词法、表可见性和并发页增加导览。新增两个可执行 `.xiao` 示例，分别展示顶层递归 moni+freq（邻接与命名形混用）和两个表实例共享表方法计数。Windows 上通过真实前端与 VM 执行，stdout/exit 记录见 [最终示例日志](assets/25-label-fhook/entry-20261216/documentation-examples-final.log)；第一次试跑的单例表构造错误及修订通过记录在 `documentation-examples.log` 与最终日志中。
+
+文档门禁、覆盖率、受影响 crate 测试、fmt、clippy 的 25-2 命令和结果分别记录在 `assets/25-label-fhook/entry-20261216/25-2-*.log`。已有 25-1B-2 回执提供 Windows 与 WSL/Linux O0–O3 原生执行证据；macOS 未实测。UseDocs 新页因未完成 macOS 与所有调用形式平台覆盖而保留 `draft`。已知限制包括现有原生后端对若干动态默认/关键字/变参/函数值路径的拒绝、导入接口未提供跨模块表方法身份时按 003 拒绝、relaxed 原子不提供其他数据同步保证。该批仅文档、示例和测试入口；未改产品实现、Runtime ABI、错误码、registry、限额或根 README。

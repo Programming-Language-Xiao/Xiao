@@ -1,5 +1,7 @@
 # 25-1B-2 LLVM 原生实施与本地证据
 
+本目录同时保存 [25-2 用户文档与回归回执](#25-2-用户文档与最终本地回归)；下方 25-1B-2 早期缺口文字为历史过程，最终结论见“修正 2”与 25-2 记录。
+
 基线 `b3d064fe`；分支 codex/25-label-fhook。未 commit/push/发布，未改 Runtime ABI、错误码、intrinsic registry、限额和根 README。实现和本地验证仍有下列明确缺口，不能将本批宣告为全平台完整收口；25-2 用户文档/教程/最终回归未做。
 
 ## 实现
@@ -82,3 +84,54 @@ macOS 实测仍待 CI，25-2 用户文档/教程/最终回归未完成；两项 
 ## Archive note
 
 Large regenerable binaries/objects/generated IR (>1 MiB each) from this batch were moved to `G:/XiaoArchive/25-label-fhook/entry-20261216/` preserving relative paths; logs, JSON summaries, checks and comparison reports remain in this directory.
+
+
+## 25-2 用户文档与最终本地回归
+
+基线 HEAD `703ebc30`，分支 `codex/25-label-fhook`。本轮只修改文档、示例文件和 driver 中的示例测试入口；未修改产品实现、Runtime ABI、错误码、自动 registry、限额或根 README，未 commit/push/发布。既有 `.codex-tmp/` 未清理或纳入交付。
+
+### 用户文档
+
+- 新增 [函数标与监视变量](../../../../UseDocs/language/functions/labels.md)，frontmatter 为 `draft`，未加入 `docs/module-registry.json`。涵盖两种标形态、命名域/前向绑定、连续标链、精确 `# @` 拼写、未知/畸形标、nochak、两种引用与路径、bool/int/只读、诊断 message_id/阶段、可见性、状态寿命、模块初始化、relaxed 原子和溢出。
+- [函数主题索引](../../../../UseDocs/language/functions/README.md)新增阅读入口；[函数错误](../../../../UseDocs/language/functions/errors.md)删除旧“原生待实施”专项说明，链接新页。
+- [词法注释](../../../../UseDocs/language/lexical/comments-and-indentation.md)、[表成员与可见性](../../../../UseDocs/language/tables/members-and-visibility.md)、[并发](../../../../UseDocs/language/concurrency/README.md)同步导览与边界。现有 verified 状态没有被用来给新专项页背书。
+- 更新 [25 计划](../../../25-label-fhook-plan.md)顶层状态与 25-2 实施记录；历史各批“未完成”语句保留其时间上下文。
+
+### 示例真实执行
+
+新增 [顶层递归示例](examples/moni-freq.xiao)和[表实例共享计数示例](examples/table-shared-state.xiao)。真实前端 → 生产 VM driver 执行；文档中的完整代码块与执行文件做逐字校验（统一 CRLF/LF），避免页面与测试漂移。执行入口为 `core/rust/crates/xiao-driver/tests/label_fhook_vm.rs::documentation_examples_run`。
+
+| 示例 | stdout（每项一行） | exit | 平台 |
+| --- | --- | --- | --- |
+| moni-freq | false / 0 / 17 / 17 / true / 5 | 0 | Windows、WSL/Linux VM |
+| table-shared-state | false / 0 / 1 / 2 / true / 2 | 0 | Windows、WSL/Linux VM |
+
+[Windows 最终示例原始日志](documentation-examples-final.log)、[WSL 最终回归/示例日志](25-2-wsl-regression-final.log)。首次试跑误用 `[Counter]` 单例表再 `new`，前端正确报 X05-TYPE-004；示例改为 `[[Counter]]` 后通过。[失败原始记录](documentation-examples.log)保留，没有修改产品实现来迁就示例。
+
+### 工程命令与证据
+
+构建统一 `-j 2`，没有全 workspace 或 LLVM 重构建。完整命令、退出码与汇总见 [25-2 checks](25-2-checks.json)；原始日志不替代统计。七个核心 crate（syntax/types/i18n/ir/bytecode/vm/codegen-llvm）独立完整测试 695 通过、0 失败、15 既有环境 ignored；driver 24/25 专项 28 通过、6 常规 ignored，其中 5 原生项已显式另轮运行并通过，不把 ignored 当作执行证据。
+
+八个受影响 crate 的完整本地测试最终退出码 0：**1311 通过、0 失败、92 ignored**（160 个测试/文档测试块）。包含 driver 全部非 ignored 集成测试、24 指令、25 前端/VM/归档/默认关闭基线与原生 IR 契约。Windows/WSL 专用真实原生分别 5/5 通过，WSL VM 14/14 通过。docs/usedocs/layout、fmt、Clippy `-D warnings` 均通过；覆盖率 90.53%，公共 API 100%，既有覆盖率警告保留在日志中。
+
+| 命令/范围 | 日志 |
+| --- | --- |
+| `bun run check:docs`（含 DevDocs 链接） | [docs](25-2-docs.log) |
+| `bun run check:usedocs`（含 UseDocs 链接/frontmatter） | [usedocs](25-2-usedocs.log) |
+| `bun run check:layout` | [layout](25-2-layout.log) |
+| `bun run check:coverage` | [coverage](25-2-coverage.log) |
+| 八个受影响 crate 全测试（非 ignored） | [crate tests](25-2-crate-tests.log) |
+| 七个核心 crate 独立全测试（含 doctest） | [core regression](25-2-core-regression.log) |
+| driver 24 指令/25 VM/归档/无标基线/IR 契约 | [focused regression](25-2-focused-regression.log) |
+| `cargo fmt --all -- --check` | [fmt](25-2-fmt.log) |
+| 八 crate `clippy --all-targets -j 2 -- -D warnings` | [clippy](25-2-clippy.log) |
+| Windows 专用原生五项（显式 `--ignored`） | [native final](25-2-windows-native-final.log) |
+| WSL 专用原生五项与 VM 十四项 | [WSL final](25-2-wsl-regression-final.log)、[复现脚本](25-2-wsl.sh) |
+
+Windows 原生首轮 4 项通过、1 项因环境缺 `XIAO_OPT` 在启动工具前 unwrap 失败；补上现有 LLVM 的 `opt.exe` 后完整 5 项通过，[首轮日志](25-2-windows-native.log)保留。WSL 初次命令行转义失败记录于 [首轮启动日志](25-2-wsl-regression.log)，最终通过文件脚本执行。原生两平台仍使用既有 NativeBuild 门禁，项目模块 O0–O3 均通过，不使用直接工具链替代构建门禁。强制内联与溢出夹具沿既有专用测试使用 Toolchain。
+
+### 未覆盖与 25-3 收口建议
+
+macOS 本地不可用，没有编译或执行；三平台文档门禁尚未全跑，本轮文档门禁在 Windows 运行。UseDocs 新页保留 `draft`，后续 25-3 建议在受控 macOS 执行原生 O0–O3、原子/内联、溢出、模块与默认关闭基线，并补三平台文档门禁，再评估是否提升文档状态；不自动注册模块。
+
+现有动态原生默认/关键字/varargs/kwargs 与普通函数值槽仍有接受边界；带标/无标保持同样拒绝，不宣称本轮支持。跨模块表方法未暴露声明接口时 003；没有嵌套表、用户重置或可写监视变量；relaxed 不承诺跨线程立即可见。大规模压力和所有异步形态未穷举。新的双实例示例证明 VM 行为，不代替同形态原生验证。

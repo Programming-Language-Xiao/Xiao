@@ -1,0 +1,96 @@
+{
+  "batch": "25-2",
+  "baseline": "703ebc30",
+  "branch": "codex/25-label-fhook",
+  "product_code_changed": false,
+  "registry_changed": false,
+  "commit_push": false,
+  "documentation_status": "draft",
+  "commands": {
+    "docs": {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "log": "25-2-docs.log"
+    },
+    "usedocs": {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "log": "25-2-usedocs.log"
+    },
+    "layout": {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "log": "25-2-layout.log"
+    },
+    "coverage": {
+      "public_api": "100%",
+      "command": "bun run check:coverage",
+      "log": "25-2-coverage.log",
+      "exit": 0,
+      "overall": "90.53%"
+    },
+    "fmt": {
+      "command": "cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check",
+      "exit": 0,
+      "log": "25-2-fmt.log"
+    },
+    "clippy": {
+      "command": "cargo clippy --manifest-path core/rust/Cargo.toml -p xiao-syntax -p xiao-types -p xiao-i18n -p xiao-ir -p xiao-bytecode -p xiao-vm -p xiao-codegen-llvm -p xiao-driver --all-targets -j 2 -- -D warnings",
+      "exit": 0,
+      "log": "25-2-clippy.log"
+    },
+    "crate_tests": {
+      "status": "passed",
+      "command": "cargo test --manifest-path core/rust/Cargo.toml -p xiao-syntax -p xiao-types -p xiao-i18n -p xiao-ir -p xiao-bytecode -p xiao-vm -p xiao-codegen-llvm -p xiao-driver -j 2",
+      "log": "25-2-crate-tests.log",
+      "exit": 0,
+      "blocks": 160,
+      "ignored": 92,
+      "passed": 1311,
+      "failed": 0
+    },
+    "windows_native": {
+      "command": "cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test label_fhook_native -j 2 -- --ignored --nocapture --test-threads=1",
+      "log": "25-2-windows-native-final.log",
+      "exit": 0,
+      "passed": 5,
+      "environment": "XIAO_CLANG/LLVM_AS/LLC/OPT=D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin; XIAO_RUNTIME_LIBRARY=core/rust/target/release/xiao_runtime.lib"
+    },
+    "wsl": {
+      "vm_passed": 14,
+      "command": "wsl -d Ubuntu-26.04 -- bash /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/25-label-fhook/entry-20261216/25-2-wsl.sh",
+      "native_passed": 5,
+      "exit": 0,
+      "log": "25-2-wsl-regression-final.log"
+    },
+    "examples": {
+      "command": "cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test label_fhook_vm documentation_examples_run -j 2 -- --nocapture",
+      "examples": 2,
+      "exit": 0,
+      "log": "documentation-examples-final.log"
+    },
+    "focused_regression": {
+      "ignored": 6,
+      "log": "25-2-focused-regression.log",
+      "exit": 0,
+      "passed": 28,
+      "command": "cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test type_directives --test label_fhook_vm --test label_fhook_native --test label_fhook_baseline -j 2"
+    },
+    "core_regression": {
+      "blocks": 72,
+      "command": "cargo test --manifest-path core/rust/Cargo.toml -p xiao-syntax -p xiao-types -p xiao-i18n -p xiao-ir -p xiao-bytecode -p xiao-vm -p xiao-codegen-llvm -j 2",
+      "ignored": 15,
+      "exit": 0,
+      "failed": 0,
+      "log": "25-2-core-regression.log",
+      "passed": 695
+    }
+  },
+  "limits": [
+    "macOS not locally available; pending CI",
+    "Documentation gates run on Windows only; three-platform documentation gates pending",
+    "New UseDocs page remains draft and is not registered",
+    "Existing unsupported dynamic native call shapes remain rejected",
+    "Cross-module table methods without exposed declaration interface rejected with 003"
+  ]
+}

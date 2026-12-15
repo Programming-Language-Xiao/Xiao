@@ -18,6 +18,34 @@ fn run(source: &str) -> String {
         })
         .collect()
 }
+
+#[test]
+/// UseDocs 示例真实经前端与 VM 执行；输出同时作为文档证据。
+fn documentation_examples_run() {
+    use std::path::PathBuf;
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../../docs/DevDocs/assets/25-label-fhook/entry-20261216/examples");
+    let page =
+        std::fs::read_to_string(root.join("../../../../../UseDocs/language/functions/labels.md"))
+            .unwrap()
+            .replace("\r\n", "\n");
+    for (name, expected) in [
+        ("moni-freq.xiao", "false\n0\n17\n17\ntrue\n5\n"),
+        ("table-shared-state.xiao", "false\n0\n1\n2\ntrue\n2\n"),
+    ] {
+        let source = std::fs::read_to_string(root.join(name)).unwrap();
+        assert!(
+            page.contains(&format!(
+                "```xiao\n{}\n```",
+                source.replace("\r\n", "\n").trim_end()
+            )),
+            "UseDocs 示例与执行文件不一致：{name}"
+        );
+        let output = run(&source);
+        assert_eq!(output, expected, "{name}");
+        println!("example {name}: exit=0 stdout={output:?} stderr=\"\"");
+    }
+}
 #[test]
 /// 初值、函数体入口、重复调用、递归、函数值和新 VM 独立。
 fn entry_and_calls() {

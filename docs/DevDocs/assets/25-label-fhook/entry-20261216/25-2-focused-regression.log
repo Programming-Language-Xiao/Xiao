@@ -1,0 +1,59 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running tests\label_fhook_baseline.rs (core\rust\target\debug\deps\label_fhook_baseline-0e73adbfa65b3ab4.exe)
+
+running 1 test
+test default_off_bytes_match_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\label_fhook_native.rs (core\rust\target\debug\deps\label_fhook_native-4140fedbacd2663f.exe)
+
+running 6 tests
+test native_call_transparency ... ignored, requires native toolchain
+test native_default_off_baseline ... ignored, requires native toolchain
+test native_hooks_execution ... ignored, requires native toolchain
+test native_inline_and_overflow ... ignored, requires native toolchain
+test native_module_hooks ... ignored, requires native toolchain
+test native_hook_ir_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\label_fhook_vm.rs (core\rust\target\debug\deps\label_fhook_vm-aea5a080ae4c3ecb.exe)
+
+running 14 tests
+test encoded_contract_and_corruption ... ok
+test documentation_examples_run ... ok
+test entry_and_calls ... ok
+test errors_and_rejected_arguments ... ok
+test hook_effects_survive_tac_optimization ... ok
+test hook_read_obeys_module_initialization ... ok
+test archive_replay ... ok
+test parameter_checks_precede_hooks ... ok
+test labels_preserve_call_semantics ... ok
+test table_and_backtick ... ok
+test table_instances_share_declaration ... ok
+test project_import ... ok
+test optimization_and_archive_identity ... ok
+test concurrent_calls ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests\type_directives.rs (core\rust\target\debug\deps\type_directives-5f3fc41822640662.exe)
+
+running 13 tests
+test accepted_expectation_runs_natively ... ignored, requires XIAO_CLANG, XIAO_LLVM_AS, XIAO_LLC and XIAO_RUNTIME_LIBRARY
+test accepted_expectation_reaches_vm ... ok
+test json_reports_directive_span_and_filters_matched_errors ... ok
+test lexical_and_parse_errors_are_never_suppressed ... ok
+test native_and_vm_reject_the_same_source ... ok
+test concurrency_argument_limit_is_not_a_type_error ... ok
+test archive_replay_keeps_acceptance_identity ... ok
+test concurrency_capability_errors_sharing_call_code_are_protected ... ok
+test nochak_preserves_lifetime_rejection ... ok
+test runtime_errors_are_unchanged ... ok
+test nochak_archive_replays_without_source_and_keeps_capability_checks ... ok
+test nochak_vm_and_json_keep_execution_and_line_precedence ... ok
+test nochak_preserves_syntax_runtime_and_capability_errors ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.15s
+

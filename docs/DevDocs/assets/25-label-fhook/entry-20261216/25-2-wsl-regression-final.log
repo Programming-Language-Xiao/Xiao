@@ -1,0 +1,74 @@
+   Compiling xiao-codegen-llvm v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-codegen-llvm)
+   Compiling xiao-xar v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-xar)
+   Compiling xiao-package v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-package)
+   Compiling xiao-driver v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.41s
+     Running tests/label_fhook_native.rs (/root/xiao25-native-target/debug/deps/label_fhook_native-e037eb7a6216a983)
+
+running 5 tests
+test native_call_transparency ... transparent 0: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 1: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 2: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 3: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 4: [Err("名称 f 没有动态值槽"), Err("名称 f 没有动态值槽")]
+ok
+test native_default_off_baseline ... baseline scalar: NativeRunResult { status: Some(0), stdout: "3\n", stderr: "" }
+baseline table: NativeRunResult { status: Some(0), stdout: "7\n", stderr: "" }
+ok
+test native_hooks_execution ... scalar O0: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O1: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O2: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O3: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+table O0: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O1: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O2: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O3: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+error O0: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O1: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O2: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O3: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+concurrent O0: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O1: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O2: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O3: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+ok
+test native_inline_and_overflow ... forced-inline: Some(0) 2
+3
+2
+
+overflow: Some(0) X06-RUNTIME-009
+9223372036854775807
+ 
+ok
+test native_module_hooks ... module O0: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+module O1: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+module O2: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+module O3: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 39.61s
+
+   Compiling xiao-driver v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.15s
+     Running tests/label_fhook_vm.rs (/root/xiao25-native-target/debug/deps/label_fhook_vm-47295e7c3fbbff83)
+
+running 14 tests
+test encoded_contract_and_corruption ... ok
+test parameter_checks_precede_hooks ... ok
+test hook_effects_survive_tac_optimization ... ok
+example moni-freq.xiao: exit=0 stdout="false\n0\n17\n17\ntrue\n5\n" stderr=""
+test errors_and_rejected_arguments ... ok
+test hook_read_obeys_module_initialization ... ok
+test table_instances_share_declaration ... ok
+test table_and_backtick ... ok
+test archive_replay ... ok
+example table-shared-state.xiao: exit=0 stdout="false\n0\n1\n2\ntrue\n2\n" stderr=""
+test documentation_examples_run ... ok
+test entry_and_calls ... ok
+test project_import ... ok
+test optimization_and_archive_identity ... ok
+test labels_preserve_call_semantics ... ok
+test concurrent_calls ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
