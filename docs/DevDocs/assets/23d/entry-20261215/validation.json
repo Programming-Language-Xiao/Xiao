@@ -1,0 +1,34 @@
+{
+  "batch": "23D-0",
+  "head": "827424315fa075aaf1bd857272ee24fa068ff4c3",
+  "modified_files": [
+    "docs/DevDocs/23-ollvm-obfuscation-plan.md",
+    "docs/UseDocs/README.md",
+    "docs/UseDocs/tooling/cli/README.md",
+    "docs/UseDocs/tooling/cli/build.md"
+  ],
+  "new_user_files": [
+    "docs/UseDocs/tooling/cli/obfuscation-example.md",
+    "docs/UseDocs/tooling/cli/obfuscation-example.xiao"
+  ],
+  "checks": {
+    "bun run check:docs": "pass including Markdown links/anchors",
+    "bun run check:usedocs": "pass",
+    "bun run check:layout": "pass",
+    "python check-doc-evidence.py": "pass",
+    "py_compile": "pass",
+    "git diff --check": "pass"
+  },
+  "example_verification": "existing actual Windows/WSL/macOS CLI evidence; no new compiler execution this batch",
+  "new_page_status": "draft",
+  "root_disclosure_product_registry_historical_evidence_unchanged": true,
+  "review_scope": "restricted_23c_continuation_23d_documentation_only",
+  "full_23d_acceptance": false,
+  "release_authorized": false,
+  "commit_or_push": false,
+  "pending": [
+    "23D-1 formal tutorial VM/native gates",
+    "23C outstanding evidence and independent review",
+    "23E provenance/signature/legal/technical signoff"
+  ]
+}

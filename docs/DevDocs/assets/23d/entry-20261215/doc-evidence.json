@@ -1,0 +1,285 @@
+{
+  "scope": "documentation evidence consistency only; no new compiler run",
+  "example_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "source_bytes_match": true,
+  "platform_evidence": [
+    {
+      "platform": "windows",
+      "path": "docs\\DevDocs\\assets\\23c\\entry-20261215\\threshold-128\\windows\\measured\\summary.json",
+      "sha256": "79e62666798be6b78a463bef152552f4e72500b507ee9d91d938336c647dcb2c",
+      "case": "search-sub-iterator-O0-sub-bcf-fla-1",
+      "counts": {
+        "sub": 1,
+        "bcf": 31,
+        "fla": 1
+      }
+    },
+    {
+      "platform": "linux",
+      "path": "docs\\DevDocs\\assets\\23c\\entry-20261215\\threshold-128\\linux\\measured\\summary.json",
+      "sha256": "8ecbd133cdc7683c3f6e6d95477e20004ba7e80e795b4a92182e68199d16e569",
+      "case": "search-sub-iterator-O0-sub-bcf-fla-1",
+      "counts": {
+        "sub": 1,
+        "bcf": 31,
+        "fla": 1
+      }
+    },
+    {
+      "platform": "macos-arm64",
+      "run": "49457157655",
+      "head": "59a7699e",
+      "path": "docs\\DevDocs\\assets\\23c\\entry-20261215\\macos-128-49457157655\\macos-semantics.json",
+      "sha256": "941e13929bc75cc9ba6fead024b24c0d06416de2a544dd0af76527c4e8bb0e5f",
+      "cases": [
+        "sub-iterator-O0-sub-bcf-fla",
+        "sub-iterator-O0-sub-bcf-fla-repeat"
+      ]
+    }
+  ],
+  "local_links_exist": [
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "obfuscation-example.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../troubleshooting/diagnostics-structure.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/perf-128-revalidation/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/macos-perf-49492151195/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/threshold-128/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/tls-cancel/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../../DevDocs/assets/23b/entry-20261213/review/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../../../README.md#\u7b2c\u4e09\u65b9\u4e0e\u6765\u6e90\u62ab\u9732"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "../../language/concurrency/README.md#\u539f\u751f\u4ea7\u7269\u6821\u9a8c"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\build.md",
+      "target": "test.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "build.md#\u6df7\u6dc6\u6784\u5efa\u9650\u57df\u5019\u9009\u672a-verified"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "obfuscation-example.xiao"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/threshold-128/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/perf-128-revalidation/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/macos-128-49457157655/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "../../../DevDocs/assets/23c/entry-20261215/macos-perf-49492151195/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "build.md#\u6210\u672c\u9002\u7528\u8303\u56f4\u4e0e\u98ce\u9669"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\obfuscation-example.md",
+      "target": "../../../../README.md#\u7b2c\u4e09\u65b9\u4e0e\u6765\u6e90\u62ab\u9732"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "../repl/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "test.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "build.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "environments.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "sync.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "shell.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "packaging.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "repo-check.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "doc-coverage.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "doc-coverage-rust.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "protocol.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "build.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "debug.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "file-association.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "test.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "platform-reproduction.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "environments.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "package-cache.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "package-lockfile.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "sync.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "package-sources.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "build.md#\u6df7\u6dc6\u6784\u5efa\u9650\u57df\u5019\u9009\u672a-verified"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "obfuscation-example.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "../repl/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\tooling\\cli\\README.md",
+      "target": "localization.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "../DevDocs/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "getting-started/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "getting-started/installation/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "language/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "tooling/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "troubleshooting/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "reference/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "getting-started/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "language/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "tooling/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "guides/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "library/http.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "tooling/cli/obfuscation-example.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "reference/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "troubleshooting/README.md"
+    },
+    {
+      "page": "docs\\UseDocs\\README.md",
+      "target": "_templates/README.md"
+    }
+  ],
+  "anchors_checked_by": "bun run check:docs",
+  "root_disclosure_unchanged": true,
+  "new_page_status": "draft",
+  "build_page_existing_verified_scope": "ordinary build only; obfuscation explicitly unverified",
+  "review_sha256": "db02b221f637d3d07d11652f36716ae8e676ced07685d568f22f62cc2ccf9662",
+  "registry_changed": false,
+  "release_authorized": false
+}

@@ -44,5 +44,7 @@ JCS 校验与本地目录适配器；远程传输和 CLI 接线不在本批。
 
 ## 下一步
 
+固定候选、默认关闭的原生混淆用法见[build混淆章节](build.md#混淆构建限域候选未-verified)；[最小示例](obfuscation-example.md)保持draft，只引用已实测范围，不表示混淆verified或发布就绪。
+
 需要逐行试验代码时阅读[交互式解释器](../repl/README.md)。
 11C 进行中的语言选项与现阶段限制见[系统文案语言配置](localization.md)。
