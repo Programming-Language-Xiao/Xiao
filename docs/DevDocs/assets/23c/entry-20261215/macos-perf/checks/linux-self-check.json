@@ -1,0 +1,22 @@
+{
+  "self_check": true,
+  "parse_ps": true,
+  "start_identity_pid_reuse": true,
+  "time_parser": true,
+  "unit_inference": true,
+  "ambiguous_calibration_rejected": true,
+  "live_sampling": {
+    "status": "pass",
+    "processes": [
+      {
+        "pid": 490,
+        "ppid": 359,
+        "rss_bytes": 9953280,
+        "start_time": "Tue Dec 15 15:51:35 2026",
+        "command": "python3"
+      }
+    ]
+  },
+  "host": "linux",
+  "macos_execution": false
+}

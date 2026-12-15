@@ -1,0 +1,231 @@
+{
+  "scope": "synthetic YAML/verdict fixtures, no macOS performance execution",
+  "yaml": true,
+  "fixtures": [
+    {
+      "flags": [],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": false,
+        "semantics_complete": false,
+        "semantics_required": false,
+        "perf_complete": false,
+        "perf_required": false,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 0
+    },
+    {
+      "flags": [
+        "--require-http"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": false,
+        "semantics_required": false,
+        "perf_complete": false,
+        "perf_required": false,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 0
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 0
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 1
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 1
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 0
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": false,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 1
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": false,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 1
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 1
+    },
+    {
+      "flags": [
+        "--require-http",
+        "--require-semantics",
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": false,
+        "semantics_required": true,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 1
+    },
+    {
+      "flags": [
+        "--require-perf"
+      ],
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": false,
+        "semantics_complete": false,
+        "semantics_required": false,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "exit": 0
+    }
+  ],
+  "legacy_initialize": true,
+  "passed": true,
+  "macos_executed": false
+}

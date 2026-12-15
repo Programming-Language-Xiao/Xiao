@@ -46,6 +46,8 @@ Windows测量独立测试进程峰值WorkingSet/PeakWorkingSet，构造接近上
 
 ## 性能与阈值审批
 
+23C-3C macOS五次冷构建与time/RSS入口见[macOS性能探针](assets/23c/entry-20261215/macos-perf/README.md)，本地仅self-check与合同检查，需中枢push后dispatch取得真机数据。
+
 23C-3B批准128×后的五次冷构建、有限深CFG/对抗语料与真实超128×拒绝见[128×复验回执](assets/23c/entry-20261215/perf-128-revalidation/README.md)；原批准字节保留，pending增量另列，不授权发布。
 
 23C-3A 本地三 pass 搜索、每格五次独立冷构建和未批准阈值草案见[性能回执](assets/23c/entry-20261215/perf/README.md)。数据仅为代表配置，正式阈值须星崽书面批准，探针/草案不改变任何产品限额。

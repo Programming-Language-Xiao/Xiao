@@ -115,6 +115,13 @@ jobs:
           set -euo pipefail
           mkdir -p "$OBF_RECEIPT/macos-semantics"
           python3 docs/DevDocs/assets/23c/entry-20261215/macos-semantics/probe-macos-semantics.py --repo "$GITHUB_WORKSPACE" --core "$CARGO_TARGET_DIR/debug/xiao-core" --runtime "$CARGO_TARGET_DIR/release/libxiao_runtime.a" --sdk "$OBF_SDK" --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" --work "$OBF_WORK/macos-semantics" --receipt "$OBF_RECEIPT/macos-semantics" --summary "$OBF_RECEIPT/macos-semantics.json" > "$OBF_RECEIPT/macos-semantics.stdout.log" 2> "$OBF_RECEIPT/macos-semantics.stderr.log"
+      - name: Actual macOS 128x five cold builds and RSS
+        timeout-minutes: 55
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OBF_RECEIPT/macos-perf"
+          python3 docs/DevDocs/assets/23c/entry-20261215/macos-perf/probe-macos-perf.py --repo "$GITHUB_WORKSPACE" --core "$CARGO_TARGET_DIR/debug/xiao-core" --runtime "$CARGO_TARGET_DIR/release/libxiao_runtime.a" --sdk "$OBF_SDK" --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" --work "$OBF_WORK/macos-perf" --receipt "$OBF_RECEIPT/macos-perf" --summary "$OBF_RECEIPT/perf-128.json" > "$OBF_RECEIPT/macos-perf.stdout.log" 2> "$OBF_RECEIPT/macos-perf.stderr.log"
       - name: Real opt fault processes, separate from product admission
         shell: bash
         run: |
@@ -123,7 +130,7 @@ jobs:
       - name: Freeze evidence even after a failed stage
         if: always()
         shell: bash
-        run: python3 docs/DevDocs/assets/23b/entry-20261213/finalize-probe.py --finalize "$OBF_RECEIPT" --require-http --require-semantics
+        run: python3 docs/DevDocs/assets/23b/entry-20261213/finalize-probe.py --finalize "$OBF_RECEIPT" --require-http --require-semantics --require-perf
       - uses: actions/upload-artifact@v6
         if: always()
         with:
