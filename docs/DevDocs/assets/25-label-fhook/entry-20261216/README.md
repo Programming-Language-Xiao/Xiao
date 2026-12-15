@@ -81,4 +81,4 @@ macOS 实测仍待 CI，25-2 用户文档/教程/最终回归未完成；两项 
 
 ## Archive note
 
-Large regenerable binaries/objects/generated IR (>1 MiB each) from this batch were moved to  preserving relative paths; logs, JSON summaries, checks and comparison reports remain in this directory.
+Large regenerable binaries/objects/generated IR (>1 MiB each) from this batch were moved to `G:/XiaoArchive/25-label-fhook/entry-20261216/` preserving relative paths; logs, JSON summaries, checks and comparison reports remain in this directory.
