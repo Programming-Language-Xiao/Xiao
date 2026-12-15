@@ -1,5 +1,7 @@
 # 23B-REVIEW 独立复审
 
+> **最新C1增量：HEADf3453eea（2026-12-15）**。C1已closed：独立重跑96预算拒绝变异、9 verdict合同，并模拟main预算失败保存partial，均符合严格期望。其余R状态与阻断不变；verdict仍restricted_23c_continuation_23d_documentation_only，full_23b_acceptance=false、full_23c_acceptance=false、release_authorized=false。没有新macOS运行主张，详见文末。
+
 > **最新23C复核（2026-12-15）：HEAD3545b359**。128×批准与实施一致，仅限受信本地固定候选编译测试，不构成发布授权。R1/R6/R9/R10 closed；R2/R3/R4/R7/R8 partially_closed；R5 remains。新增C1 medium：语义探针允许部分成功格退为预算拒绝仍complete。结论restricted_23c_continuation_23d_documentation_only；可准备限域23D文档，23C继续补证，不能完整签收23B/23C或进入23E签收发布。详见文末，本页旧轮结论保留历史含义。
 
 > **最终证据增量：仓库/证据提交9186704d，产品代码9dfe8a67**。macOS run49233884665已核验为success及107条有限产品记录；不再是pending。R1/R6/R9/R10 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。仍restricted_handoff_to_23c，可进入23C整改补证，full_23b_acceptance=false、release_authorized=false。以下各轮历史不覆盖文末最终增量。
@@ -273,3 +275,19 @@ R1/R6/R9/R10保持closed。R2部分关闭，HTTP及三平台成功/库存/材料
 本轮无新确认的高危产品绕过；新C1中危是探针回归识别边界。未完成：实际CLI TLS成功/证书/SAN/不受信链及TLS取消，>64MiB真实拒绝，macOS对抗/深CFG，EH真实加载/unwind、macOS1B、精确publish kill/断电、完整材料cache/fault及生命周期，来源/许可/签名/信任根与具名最终责任人签收。此次独立复审不再是“完全未执行”，但只能签本报告限域观察，不代法律/发布签收，也不自动移除证据原件中的历史pending。
 
 **verdict=restricted_23c_continuation_23d_documentation_only**：可并行准备23D限域文档/示例并继续23C补证，不能宣称23C完整退出；23E最终验收/发布仍阻断。full_23b_acceptance=false、full_23c_acceptance=false、release_authorized=false。建议优先修C1成功必选格、明确TLS可授权验证路径并补macOS1B/精确事务与硬边界，再谈23E；128×数值合规不等于性能/安全/来源全面合格。
+
+## C1关闭复核：f3453eea
+
+当前实际HEAD `f3453eeaed88d6aca10961c72aefd630d57280d1`，开始工作区干净。实际提交diff仅涉及macos-semantics的探针期望、合同输出与README，产品/工作流/原始运行证据未改。本轮仅修改review目录，保留先前review快照、不commit/push。
+
+**C1 closed**。expected_code仅control含sub的4格返回OBF-008；其余28首次格必须成功，含4个plain及24个混淆格。validate_rejection已删除platform_budget宽限，只允许精确预期code=008及stage=zero-changed；保旧/无新IR/无成功缓存、拒绝不能repeat的条件仍在。任何格007都不能正常返回rejected后继续循环。成功路径实际diff未变，仍运行EXE逐字比较plain、核对所选pass/config/seed/128×身份、正计数和两个迭代器SUB=1、首次miss/repeat hit及EXE SHA相等；预期拒绝意外成功亦失败。
+
+调用路径中每行call异常被捕获后设status=failed并save(complete=false)，再重新抛出；唯一save(True)位于全部首次及repeat完成之后，007异常不能到达。新工作区/缓存前置检查阻止旧摘要冒充新完整运行。进程被强杀或早期环境错误可能没有新的完整摘要，现有finalize要求语义complete而失败，不会将此当成功。此结论针对正常Python运行（现有workflow不传-O）；未新增生产容错/能力语义。
+
+本轮独立执行原check-contracts.py逻辑，仅将其最终生成contracts.json路径重定向到review/logs，原repo/workflow/finalize调用路径保持，**没有运行会覆盖原checks/contracts.json的命令**。结果与提交中的contracts.json解码后完全相同；[重跑合同](logs/c1-contracts-rerun.json)、[核验脚本](logs/c1-audit.py)、[核验结果](logs/c1-verification.json)。覆盖32格×3种007 stage共96个mutations：其中84个是28成功必选格→007的实际回归，12个是4个预期008格改007；不是“96个不同成功格”。另7个非法拒绝条件与9个finalize verdict临时fixture均通过，旧initialize/不要求semantics的旧调用兼容仍成立。9个fixture的perf_required=false，测试的是语义/HTTP/旧门槛兼容，不新增声称perf门槛已被这9例完整覆盖。
+
+除helper合同外，本轮还模拟实际main收到CLI OBF-007/ir-growth-or-size（不启动真实编译器），确认抛出AssertionError、记录failed并complete=false。该fixture仅测试失败控制流，不冒充macOS实测或所有工具故障注入。合同不绕过产品，也没有把失败保旧变成预算格成功。
+
+历史run49457157655语义原摘要SHA重算为`941e13929bc75cc9ba6fead024b24c0d06416de2a544dd0af76527c4e8bb0e5f`，与c1-validation一致；56行逐项重新比对新expected_code，52success/4control含SUB的008 zero-changed，满足32首次（28成功/4拒绝）+24repeat。README的新数量/期望与代码一致。旧合同结果保留历史含义；新contracts是本地合成回归，macos_executed=false，不是重新dispatch。历史证据支持收紧的已知基线，不能称f3453eea已在Apple runner运行。
+
+R1/R6/R9/R10 closed；R2/R3/R4/R7/R8 partially_closed；R5 remains；本轮只把C1由remains改closed，其余状态不变。剩余阻断仍为实际CLI TLS/证书/SAN与TLS取消、真实>64MiB、macOS对抗深CFG/1B、EH实际加载与完整ABI/CRT、精确publish kill/断电、全物料cache/fault/生命周期、来源许可签名及具名发布签收。可继续23C补证并准备限域23D文档，不能完整签收23B/23C、不能23E发布；verdict和false授权字段不变。
