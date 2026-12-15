@@ -74,3 +74,6 @@ pub use xiaoc::{
 
 /// 09R 冻结产物的兼容重导出层；沿革见 09R2D，冻结依据见 09R3。
 pub mod research;
+
+/// 函数标的编码契约与只读状态验证。
+pub mod hooks;

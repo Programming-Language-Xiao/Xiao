@@ -15,6 +15,8 @@ use xiao_syntax::ScalarType;
 /// 中间会立刻失败。
 pub(super) fn opcode(op: &TacOp) -> u8 {
     match op {
+        TacOp::HookEnter { .. } => 51,
+        TacOp::HookRead { .. } => 52,
         TacOp::LoadConst(_) => 0,
         TacOp::LoadNone => 1,
         TacOp::LoadFunc(_) => 2,

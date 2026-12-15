@@ -56,3 +56,78 @@
 | 文档覆盖率 | 通过，总体约 90.56%，公共 API 100%；日志保留仓库既有缺代码文档警告 |
 
 补充原始日志：[新增边界用例](additional-tests.log)、[格式检查](fmt.log)、[文档覆盖率](coverage.log)。原始全文和最终测试统计保存在 [checks.json](checks.json)。所有产出仅本地工作区；未 commit/push，未切换/修改其他分支。
+
+
+## 25-1B-1：VM、字节码与归档
+
+基线 `91fb71a4`。本轮状态和测试统计见 [b1-checks.json](b1-checks.json)；验证仍仅 Windows，命令限制 `-j 2`。本节覆盖旧文中“25-1B 全部未实施”的历史状态：**VM/字节码/归档已接入，LLVM 原生 25-1B-2 尚未实施**。
+
+### 表示、版本与身份
+
+- IR 保存可省略的 `hooks` / `hook_reads`，按声明 span、模块及族绑定；不扫描引用字符串。
+- TAC 追加 opcode 51 HookEnter、52 HookRead，族载荷固定 0 moni/1 freq；不增加旧程序布局字段。51 同时是声明/入口更新标记，VM 在模块用户代码前扫描并初始化零值；执行到参数检查之后的入口前缀时更新。
+- 验证器检查族/结果类型/声明目标/重复及入口位置，禁止回跳入口。编码和解码共用校验；无可写监视指令。
+- 不变更 Runtime ABI、限额、错误码、intrinsic registry、`.xiaoc`/`.xar` 格式。保留旧编号和格式，旧 decoder 未知 opcode 分支拒绝 51/52；新 decoder 可读旧产物。没有用可忽略的可选段承载必须执行的语义。
+- 归档缓存键本来包含 IR 和 source_digest；非空标元数据及新指令改变有标 request key/对象摘要/归档身份。无标路径不增加字段或指令。
+
+### VM 与并发
+
+原子槽按（模块身份、函数声明 span、族）映射，每 VM 根运行独立；线程/任务子 VM 共享 Arc 原子槽，不按表实例分配。直接/方法/递归/函数值/模块调用均进入被调函数入口。普通值参数绑定失败时不更新；进入后 return/错误不回滚。模块切换复用现有 import_identity，读取不需要源码重解析。
+
+moni 为 relaxed store/load，freq 为 relaxed checked-CAS（fetch_update）。现有 int 为 i64 checked_add，溢出沿用 numeric_overflow 且不写回绕值；直接 atomic fetch_add 会回绕，故不能使用其裸宿主语义。8 线程各 10,000 次更新测试精确得到 80,000；真实 spawn/submit 也检查共享计数。该标不建立其他数据的内存顺序保证。
+
+### 默认关闭证据
+
+修改执行代码之前，已在 `91fb71a4` 保存普通函数和表方法两组 IR JSON、TAC Debug、编码字节、`.xiaoc`、`.xar` 和缓存索引字节：[捕获日志](b1-baseline-capture.log)、[SHA256 清单](b1-baseline-manifest.json)、[基线说明](b1-baseline/README.md)，[最终基线比较](b1-baseline-final.log)。测试没有重新捕获开关，必须逐字节匹配；归档使用新临时缓存，避免旧缓存命中。普通 token/AST/类型代码本批未改；24/25-1A 回归继续验证其行为。旧基线归档在新执行器继续重放。
+
+### 证据与边界
+
+- [VM/归档与 24 driver](b1-vm-tests.log)：直接/递归/函数值、表方法/反引号、两个表实例、模块导入及无源码重放、提前返回与错误、参数拒绝、线程/任务、O0–O3、双编码宽度、损坏/未知族拒绝、默认关闭基线。
+- [受影响 crate 全测试](b1-crate-tests-final.log)：IR/bytecode/VM/XAR；[初轮日志](b1-crate-tests.log)保留曾发生的 rustdoc E0460 依赖版本不一致，最终稳定源码顺序重跑另记。
+- [Clippy](b1-clippy.log)、[前端回归](b1-frontend-tests.log)、[fmt](b1-fmt.log)、[文档](b1-docs.log)、[UseDocs](b1-usedocs.log)、[布局](b1-layout.log)、[覆盖率](b1-coverage.log)。
+
+未覆盖/待办：LLVM 不消费新标 IR，原生路径不得宣称支持；原子 LLVM IR、内联/优化与三平台真实执行留 25-1B-2。跨模块表方法仍受现有前端接口限制；不扩展该语义。旧 decoder 的拒绝依据为基线源码的 UnknownOpcode 白名单（未另启动旧执行器进程）；基线旧归档的新端读取有实际测试。更大规模/更多平台的并发压力未执行。
+
+自动审批审查拒绝了本批测试临时项目/缓存目录清理（返回 blocked by policy），因此本批早期生成的 b1-run-project、b1-module-project 与 b1-baseline 下两个 *-project 目录保留；它们不是运行时持久化语义。没有 commit/push 或发布。
+
+缓存比较说明：缓存 request key 的历史输入包含项目路径；测试固定与捕获时相同的源码路径，只将 cache_root 换为空目录。不同路径的索引差异不能用来判定默认关闭回归。
+
+
+### 25-1B-1 最终结果（Windows）
+
+| 检查 | 结果 |
+| --- | --- |
+| IR/bytecode/VM/XAR 全测试 | 257 通过，0 失败，含 80,000 次原子更新/溢出及归档损坏回归；最终 doctest 通过 |
+| 25-1A 前端全测试 | 346 通过，0 失败 |
+| VM/归档/24 driver | 23 通过，1 ignored；ignored 是既有真实原生执行测试（需 LLVM/Runtime 环境） |
+| 最终无标基线 | 1 测试通过，两组 IR/TAC/编码/xiaoc/xar/缓存索引逐字节一致；旧归档继续实际重放 |
+| Clippy / fmt | 受影响 crate，`-j 2` / `-D warnings` 通过 |
+| docs / usedocs / layout | 通过 |
+| 代码文档覆盖率 | 总体 90.57%，公共 API 100%，通过；既有警告保留原日志 |
+
+所有执行层证据仅 Windows VM，本轮未提供 Linux/macOS 或 LLVM 原生运行证据。版本策略无新增待裁定项；原生原子/优化/内联及平台证据继续由 25-1B-2 完成。
+
+
+## 25-1B 修正 1：标的调用透明性与模块初始化
+
+删除 `call_arguments.rs` 中仅在检测到 HookEnter 时执行的 `marked` 参数预校验整块。该分支重复了原绑定循环，并可能把既有默认参数、变长参数、关键字与动态数值调用变成“标函数更严格”；修正后此文件与 `91fb71a4` 的原绑定实现完全一致。只保留既有绑定/检查路径，不为标新增调用拒绝规则。
+
+入口时机：`Vm::execute` 先调用原 `bind_arguments`，成功后才运行函数 entry block；lowerer 先发作用域元指令及原有形参 RuntimeCheck，再发连续 HookEnter，随后才降低用户函数体。已有请求句柄绑定错误、调用深度拒绝发生于更新之前；return/函数体错误之后不撤销计数。频率溢出仍为 checked i64 CAS，不提交回绕值。
+
+验证与优化审计：HookEnter 必须位于 entry block 的入口前缀，只允许前置作用域元指令及针对形参的原有 Check；HookEnter 之后插入 Check/作用域指令再出现另一 HookEnter 不合法。拒绝普通指令前移更新、重复更新、控制流（含 Check 失败边）回跳入口；生产验证另把 TAC 更新集合与来源 IR 标声明对账，防止整组更新被错误删除。当前标准 TAC Pass 只有常量池合并、冗余 Move 删除、跳转简化、不可达块删除、槽重排，没有指令移动/内联或通用值 DCE；冗余 Move 删除只匹配 Move，HookEnter/HookRead 不匹配。不可达块可按既有规则删除，已注册函数入口不可删除；checked pipeline 对声明缺失再次拒绝。O0–O3 测试比较实际保留的两种 Hook 指令。liveness 中 HookRead 的 dst 进入 defs，HookEnter 无寄存器；双宽度编码往返及损坏拒绝继续回归。
+
+跨模块 `read_hook` 删除了“只调用 loader.load 而不执行模块代码”的独立通道，改为现有 `initialize_module` 并读取 session 中的程序。未初始化模块先执行既有初始化，初始化中调用函数后的状态可见；初始化一次后重复读取不重复加载；初始化失败原样传播。当前模块内读取仍直接访问在模块执行前建立的零值槽，不再次初始化本模块。本次没有新增模块加载语义。
+
+透明性测试对默认参数、关键字参数、varargs、kwargs、数值提升/动态错误比较加标与不加标：输出和生产接受/拒绝一致。已有生产 TAC 验证器对部分变长/隐式数值调用的拒绝不在本次修复范围，测试显式比较其接受状态，并通过直接 VM 单独验证原绑定器行为；没有将这种既有拒绝宣称为新支持。递归/函数值/方法/跨模块/多实例/线程/归档测试继续保留。新模块测试直接构造已验证族读取，检查读取前未初始化的模块会执行初始化、计入初始化函数调用且只执行一次；失败模块则不返回假初值。
+
+最终命令与统计见 [修正检查摘要](b1-fix1-checks.json)，原始日志：[VM/driver](b1-fix1-vm.log)、[受影响 crate](b1-fix1-crates-final.log)、[Clippy](b1-fix1-clippy.log)、[fmt](b1-fix1-fmt.log)、[文档](b1-fix1-docs.log)。未 commit/push；LLVM 25-1B-2 仍未实施。
+
+
+### 修正 1 最终验证（Windows，`-j 2`）
+
+- bytecode/VM/XAR 全测试（含 doctest）通过，精确总数见 b1-fix1-checks.json。
+- driver 修正测试 13 项通过；24 driver 12 项通过、1 项既有原生环境 ignored；无标字节基线 1 项通过。
+- 受影响四 crate 的 Clippy `--all-targets -D warnings`、fmt、docs/usedocs/layout 均通过。
+- 代码文档覆盖率总体 90.54%，公共 API 100%，通过。
+- 最终 `git diff HEAD -- call_arguments.rs` 为空，确认参数绑定器恢复基线；没有 commit/push。
+- 补充验证要求：来源 IR 的形参 span 对账禁止把原有参数 Check 移到整组 HookEnter 后；函数体内用户 Check 不受影响。

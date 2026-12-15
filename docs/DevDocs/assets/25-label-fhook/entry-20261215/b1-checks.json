@@ -1,0 +1,66 @@
+{
+  "baseline": "91fb71a4",
+  "platform": "Windows",
+  "jobs": 2,
+  "runtime_abi_changed": false,
+  "llvm_native_implemented": false,
+  "commit_push": false,
+  "b1-crate-tests-final": {
+    "passed": 257,
+    "failed": 0,
+    "ignored": 0,
+    "result_blocks": 26,
+    "log": "b1-crate-tests-final.log"
+  },
+  "b1-vm-tests": {
+    "passed": 23,
+    "failed": 0,
+    "ignored": 1,
+    "result_blocks": 3,
+    "log": "b1-vm-tests.log"
+  },
+  "b1-frontend-tests": {
+    "passed": 346,
+    "failed": 0,
+    "ignored": 0,
+    "result_blocks": 42,
+    "log": "b1-frontend-tests.log"
+  },
+  "b1-baseline-final": {
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "result_blocks": 1,
+    "log": "b1-baseline-final.log"
+  },
+  "b1-clippy": {
+    "exit": 0,
+    "log": "b1-clippy.log"
+  },
+  "b1-fmt": {
+    "exit": 0,
+    "log": "b1-fmt.log"
+  },
+  "b1-docs": {
+    "exit": 0,
+    "log": "b1-docs.log"
+  },
+  "b1-usedocs": {
+    "exit": 0,
+    "log": "b1-usedocs.log"
+  },
+  "b1-layout": {
+    "exit": 0,
+    "log": "b1-layout.log"
+  },
+  "b1-coverage": {
+    "exit": 0,
+    "log": "b1-coverage.log"
+  },
+  "notes": [
+    "初轮 rustdoc E0460 后稳定源码顺序重跑成功",
+    "旧 decoder 对新 opcode 的拒绝为基线源码审计；新 decoder 读取旧归档为实际执行",
+    "测试临时目录清理被自动审批拒绝，保留早期测试目录",
+    "缓存索引比较固定源码路径并使用空缓存"
+  ]
+}

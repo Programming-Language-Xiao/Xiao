@@ -44,6 +44,30 @@ pub fn lower_program(
         },
     };
     let mut result = IrProgram::new(entry_mode, body, ir_span(program.span));
+    result.hooks = program
+        .type_directives
+        .iter()
+        .filter_map(|label| {
+            if let xiao_syntax::LabelKind::Hook(kind, _) = label.kind {
+                label.target.map(|target| crate::IrHookDeclaration {
+                    function: ir_span(target),
+                    kind: kind.descriptor().variable.to_owned(),
+                })
+            } else {
+                None
+            }
+        })
+        .collect();
+    result.hook_reads = type_result
+        .monitor_references
+        .iter()
+        .map(|(span, (module, function, kind))| crate::IrHookRead {
+            span: ir_span(*span),
+            function: ir_span(*function),
+            module: module.clone(),
+            kind: kind.descriptor().variable.to_owned(),
+        })
+        .collect();
     result.table_signatures = type_result
         .table_signatures
         .values()

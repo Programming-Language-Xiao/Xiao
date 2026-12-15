@@ -450,6 +450,20 @@ impl TacArgument {
 /// 一条三地址指令的操作。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum TacOp {
+    /// 函数体入口标记；声明/更新共用注册描述，验证器限制其位置。
+    HookEnter {
+        /// 稳定注册族编码。
+        kind: u8,
+    },
+    /// 读取声明身份对应的只读状态；跨模块保留目标声明区间。
+    HookRead {
+        /// 模块内函数声明身份。
+        function: IrSpan,
+        /// 导入模块规范身份；本模块为空。
+        module: Option<String>,
+        /// 稳定注册族编码。
+        kind: u8,
+    },
     /// 从常量池加载。
     LoadConst(ConstId),
     /// 加载零宽的 `none`。

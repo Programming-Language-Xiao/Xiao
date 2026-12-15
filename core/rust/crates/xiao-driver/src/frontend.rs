@@ -1399,9 +1399,36 @@ impl FrontendCompiler {
         } else {
             link_standard_sources(&request.source, &standard_link)
         };
-        let standard_signatures = standard_library
+        let mut standard_signatures = standard_library
             .as_ref()
             .map(standard_module_function_signatures);
+        // Project hook interfaces use the same resolved import bindings as ordinary module calls.
+        if let Some(project) = &project {
+            for (module, record) in &project.modules {
+                if let (Some(source), Some(program)) = (&record.source, &record.program)
+                    && program
+                        .type_directives
+                        .iter()
+                        .any(|label| matches!(label.kind, xiao_syntax::LabelKind::Hook(..)))
+                {
+                    let checked = TypeChecker::new(source).check_program(program);
+                    let signatures = checked
+                        .function_signatures
+                        .into_iter()
+                        .filter(|(key, _)| {
+                            let name = key
+                                .strip_prefix("ascii:")
+                                .or_else(|| key.strip_prefix("backtick:"))
+                                .unwrap_or(key);
+                            record.symbols.contains_key(name)
+                        })
+                        .collect();
+                    standard_signatures
+                        .get_or_insert_with(BTreeMap::new)
+                        .insert(module.to_string(), signatures);
+                }
+            }
+        }
         let check_standard_member = |path: &str, symbol: &str, span: SourceSpan| {
             let standard = standard_library.as_ref()?;
             let canonical = xiao_standard_library::canonical_module_identity(path)?;

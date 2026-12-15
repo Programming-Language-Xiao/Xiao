@@ -432,6 +432,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 let arguments_snapshot = self.arguments_snapshot.clone();
                 let environment_snapshot = Arc::clone(&self.environment_snapshot);
                 let log = self.log.clone();
+                let hooks = Arc::clone(&self.hooks);
                 let events = Arc::clone(&self.concurrency.events);
                 let events_for_child = Arc::clone(&events);
                 let return_runtime_id = current.id();
@@ -461,6 +462,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         environment_snapshot,
                         log,
                         events_for_child,
+                        hooks,
                         task_runtime,
                         return_runtime_id,
                         token,
@@ -852,6 +854,7 @@ fn execute_child(
     environment_snapshot: Arc<xiao_runtime::environment::EnvironmentSnapshot>,
     log: Option<Arc<log_intrinsics::RunLog>>,
     events: Arc<Mutex<ChildEvents>>,
+    hooks: Arc<super::hooks::HookState>,
     runtime: RuntimeHandle,
     return_runtime_id: u64,
     cancellation: RuntimeCancellation,
@@ -873,6 +876,8 @@ fn execute_child(
         detached: detached_tracker.clone(),
         ..Default::default()
     });
+    vm.hooks = hooks;
+    vm.hooks.initialize(&module, &program);
     vm.current_module = module;
     vm.clock = clock;
     vm.arguments_snapshot = arguments_snapshot;

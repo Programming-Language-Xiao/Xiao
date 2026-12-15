@@ -128,6 +128,46 @@ impl IrValidator {
             ));
         }
         validate_statements(&program.body, "body", &mut result);
+        fn function_spans(body: &[IrStatement], spans: &mut BTreeSet<IrSpan>) {
+            for statement in body {
+                match &statement.kind {
+                    IrStatementKind::Function { .. } => {
+                        spans.insert(statement.span);
+                    }
+                    IrStatementKind::Table { body, .. } => function_spans(body, spans),
+                    _ => {}
+                }
+            }
+        }
+        let mut functions = BTreeSet::new();
+        function_spans(&program.body, &mut functions);
+        let mut declarations = BTreeSet::new();
+        for hook in &program.hooks {
+            if !functions.contains(&hook.function)
+                || !xiao_syntax::LABEL_REGISTRY
+                    .iter()
+                    .any(|entry| entry.variable == hook.kind)
+                || !declarations.insert((hook.function, hook.kind.as_str()))
+            {
+                result
+                    .errors
+                    .push(error("hooks", "无效或重复函数标声明", Some(hook.function)));
+            }
+        }
+        for read in &program.hook_reads {
+            if !xiao_syntax::LABEL_REGISTRY
+                .iter()
+                .any(|entry| entry.variable == read.kind)
+                || read.module.is_none()
+                    && !declarations.contains(&(read.function, read.kind.as_str()))
+            {
+                result.errors.push(error(
+                    "hook_reads",
+                    "监视读取没有合法声明身份",
+                    Some(read.span),
+                ));
+            }
+        }
         let mut table_names = BTreeSet::new();
         for (index, table) in program.table_signatures.iter().enumerate() {
             if !table_names.insert(&table.name) || table.runtime_signature().is_none() {

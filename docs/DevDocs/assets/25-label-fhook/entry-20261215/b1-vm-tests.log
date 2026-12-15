@@ -1,0 +1,43 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running tests\label_fhook_baseline.rs (core\rust\target\debug\deps\label_fhook_baseline-c1e8c570ef6e0910.exe)
+
+running 1 test
+test default_off_bytes_match_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\label_fhook_vm.rs (core\rust\target\debug\deps\label_fhook_vm-4e282258d33e0552.exe)
+
+running 10 tests
+test encoded_contract_and_corruption ... ok
+test argument_rejection_does_not_enter ... ok
+test errors_and_rejected_arguments ... ok
+test entry_and_calls ... ok
+test archive_replay ... ok
+test table_and_backtick ... ok
+test table_instances_share_declaration ... ok
+test project_import ... ok
+test optimization_and_archive_identity ... ok
+test concurrent_calls ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+
+     Running tests\type_directives.rs (core\rust\target\debug\deps\type_directives-e0b23196710cb488.exe)
+
+running 13 tests
+test accepted_expectation_runs_natively ... ignored, requires XIAO_CLANG, XIAO_LLVM_AS, XIAO_LLC and XIAO_RUNTIME_LIBRARY
+test accepted_expectation_reaches_vm ... ok
+test json_reports_directive_span_and_filters_matched_errors ... ok
+test lexical_and_parse_errors_are_never_suppressed ... ok
+test native_and_vm_reject_the_same_source ... ok
+test concurrency_argument_limit_is_not_a_type_error ... ok
+test concurrency_capability_errors_sharing_call_code_are_protected ... ok
+test nochak_preserves_lifetime_rejection ... ok
+test archive_replay_keeps_acceptance_identity ... ok
+test runtime_errors_are_unchanged ... ok
+test nochak_archive_replays_without_source_and_keeps_capability_checks ... ok
+test nochak_vm_and_json_keep_execution_and_line_precedence ... ok
+test nochak_preserves_syntax_runtime_and_capability_errors ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.17s
+

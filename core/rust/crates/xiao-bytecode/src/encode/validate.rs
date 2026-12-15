@@ -48,6 +48,7 @@ pub(super) fn validate_input(program: &TacProgram, width: OperandWidth) -> Resul
     for signature in program.signatures.iter() {
         validate_signature(signature)?;
     }
+    crate::hooks::validate(program).map_err(EncodeError::InvalidFormat)?;
     crate::concurrency::validate(program).map_err(EncodeError::InvalidFormat)?;
     validate_references(program, width)
 }
@@ -236,6 +237,7 @@ fn validate_op(
     let check_block_ref =
         |block: BlockId| check_block(function, block, "instruction.block".to_owned());
     match &instruction.op {
+        TacOp::HookEnter { .. } | TacOp::HookRead { .. } => Ok(()),
         TacOp::LoadConst(id) => check_const(program, *id),
         TacOp::LoadFunc(id) => check_func(program, *id),
         TacOp::ExportValue { value, .. } => check_vreg(*value),

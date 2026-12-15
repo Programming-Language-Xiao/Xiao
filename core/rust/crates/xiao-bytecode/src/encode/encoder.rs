@@ -359,6 +359,19 @@ fn encode_op(
     op: &TacOp,
 ) -> Result<(), EncodeError> {
     match op {
+        TacOp::HookEnter { kind } => {
+            writer.byte(*kind);
+            Ok(())
+        }
+        TacOp::HookRead {
+            function,
+            module,
+            kind,
+        } => {
+            writer.byte(*kind);
+            encode_span(writer, *function)?;
+            write_optional_string(writer, module.as_deref())
+        }
         TacOp::LoadConst(id) => writer.index(id.get(), "ConstId"),
         TacOp::LoadNone | TacOp::RetFromSub => Ok(()),
         TacOp::LoadFunc(id) => writer.index(id.get(), "FuncId"),
