@@ -2,6 +2,9 @@ name: Xiao 25 label fhook macOS
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/25-label-fhook
 
 permissions:
   contents: read
