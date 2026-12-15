@@ -1,0 +1,1352 @@
+['cargo', 'test', '-p', 'xiao-syntax', '-p', 'xiao-types', '-p', 'xiao-i18n', '-p', 'xiao-bytecode', '-p', 'xiao-vm', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2']
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.230
+   Compiling itoa v1.0.18
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.5
+   Compiling version_check v0.9.5
+   Compiling serde v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling serde_derive v1.0.230
+   Compiling memchr v2.8.3
+   Compiling typenum v1.20.1
+   Compiling serde_json v1.0.157
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling xiao-runtime-abi v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi)
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling xiao-source v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-source)
+   Compiling xiao-i18n v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-intrinsics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics)
+   Compiling xiao-syntax v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling cc v1.5.1
+   Compiling xiao-types v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+   Compiling autocfg v1.5.1
+   Compiling ring v0.17.14
+   Compiling xiao-lifetime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+   Compiling getrandom v0.2.17
+   Compiling zeroize v1.9.2
+   Compiling num-traits v0.2.19
+   Compiling xiao-modules v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules)
+   Compiling untrusted v0.9.0
+   Compiling xiao-ir v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir)
+   Compiling subtle v2.6.1
+   Compiling libm v0.2.16
+   Compiling crc32fast v1.5.2
+   Compiling num-integer v0.1.47
+   Compiling bigdecimal v0.4.11
+   Compiling simd-adler32 v0.3.10
+   Compiling hashbrown v0.17.2
+   Compiling xiao-optimizer v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+   Compiling adler2 v2.0.1
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling miniz_oxide v0.9.1
+   Compiling num-bigint v0.4.8
+   Compiling rustls-pki-types v1.15.1
+   Compiling winnow v0.7.15
+   Compiling httparse v1.10.1
+   Compiling toml_datetime v0.6.11
+   Compiling regex-syntax v0.8.12
+   Compiling toml_edit v0.22.27
+   Compiling regex-automata v0.4.19
+   Compiling flate2 v1.1.10
+   Compiling xiao-bytecode v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode)
+   Compiling xiao-standard-library v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library)
+   Compiling zlib-rs v0.6.9
+   Compiling log v0.4.34
+   Compiling rustls v0.23.48
+   Compiling bytes v1.12.1
+   Compiling xiao-runtime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+   Compiling http v1.5.0
+   Compiling rustls-webpki v0.103.17
+   Compiling xiao-lock v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock)
+   Compiling once_cell v1.21.4
+   Compiling base64 v0.23.1
+   Compiling ureq-proto v0.6.4
+warning: constant `MAX_INPUT_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:16:18
+   |
+16 | pub(crate) const MAX_INPUT_BYTES: usize = 65_536;
+   |                  ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MAX_OPERATION_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:18:18
+   |
+18 | pub(crate) const MAX_OPERATION_BYTES: usize = 8 * 1024 * 1024;
+   |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_PROTECTED_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:20:18
+   |
+20 | pub(crate) const MAX_PROTECTED_BYTES: usize = 128 * 1024 * 1024;
+   |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: static `PROTECTED_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:22:8
+   |
+22 | static PROTECTED_BYTES: AtomicUsize = AtomicUsize::new(0);
+   |        ^^^^^^^^^^^^^^^
+
+warning: struct `Reservation` is never constructed
+  --> crates/xiao-runtime/src/crypto.rs:46:19
+   |
+46 | pub(crate) struct Reservation(usize);
+   |                   ^^^^^^^^^^^
+
+warning: associated function `acquire` is never used
+  --> crates/xiao-runtime/src/crypto.rs:50:19
+   |
+48 | impl Reservation {
+   | ---------------- associated function in this implementation
+49 |     /// 先核对单次上限，再原子预约进程内额度。
+50 |     pub(crate) fn acquire(bytes: usize) -> Option<Self> {
+   |                   ^^^^^^^
+
+warning: struct `SensitiveBytes` is never constructed
+  --> crates/xiao-runtime/src/crypto.rs:72:19
+   |
+72 | pub(crate) struct SensitiveBytes(Vec<u8>);
+   |                   ^^^^^^^^^^^^^^
+
+warning: associated items `reserve`, `as_slice`, `as_mut_slice`, `extend_from_slice`, `resize_zeroed`, and `extend_from_values` are never used
+   --> crates/xiao-runtime/src/crypto.rs:76:19
+    |
+ 74 | impl SensitiveBytes {
+    | ------------------- associated items in this implementation
+ 75 |     /// 一次预留所需空间，从分配成功起负责擦除。
+ 76 |     pub(crate) fn reserve(capacity: usize, message: &'static str) -> RuntimeResult<Self> {
+    |                   ^^^^^^^
+...
+ 81 |     pub(crate) fn as_slice(&self) -> &[u8] {
+    |                   ^^^^^^^^
+...
+ 86 |     pub(crate) fn as_mut_slice(&mut self) -> &mut [u8] {
+    |                   ^^^^^^^^^^^^
+...
+ 91 |     pub(crate) fn extend_from_slice(&mut self, bytes: &[u8]) {
+    |                   ^^^^^^^^^^^^^^^^^
+...
+ 97 |     pub(crate) fn resize_zeroed(&mut self, len: usize) {
+    |                   ^^^^^^^^^^^^^
+...
+103 |     pub(crate) fn extend_from_values<C>(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: struct `ValidatedBytes` is never constructed
+   --> crates/xiao-runtime/src/crypto.rs:122:19
+    |
+122 | pub(crate) struct ValidatedBytes<'a>(&'a [RuntimeValue]);
+    |                   ^^^^^^^^^^^^^^
+
+warning: methods `len` and `copy_to` are never used
+   --> crates/xiao-runtime/src/crypto.rs:126:19
+    |
+124 | impl ValidatedBytes<'_> {
+    | ----------------------- methods in this implementation
+125 |     /// 返回原始输入的字节数。
+126 |     pub(crate) fn len(&self) -> usize {
+    |                   ^^^
+...
+131 |     pub(crate) fn copy_to<C>(
+    |                   ^^^^^^^
+
+warning: function `validate_bytes` is never used
+   --> crates/xiao-runtime/src/crypto.rs:150:15
+    |
+150 | pub(crate) fn validate_bytes<'a, C>(
+    |               ^^^^^^^^^^^^^^
+
+warning: function `digest` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:16:15
+   |
+16 | pub(crate) fn digest<C>(
+   |               ^^^^^^
+
+warning: function `hex_digest` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:32:15
+   |
+32 | pub(crate) fn hex_digest<C>(
+   |               ^^^^^^^^^^
+
+warning: function `execute` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:49:4
+   |
+49 | fn execute<T, R, C>(
+   |    ^^^^^^^
+
+warning: function `algorithm_spec` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:89:4
+   |
+89 | fn algorithm_spec(name: &str) -> RuntimeResult<(&'static Algorithm, usize)> {
+   |    ^^^^^^^^^^^^^^
+
+warning: function `checked_backend` is never used
+   --> crates/xiao-runtime/src/hash/mod.rs:104:4
+    |
+104 | fn checked_backend<C>(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `limit_error` is never used
+   --> crates/xiao-runtime/src/hash/mod.rs:120:4
+    |
+120 | fn limit_error() -> RuntimeError {
+    |    ^^^^^^^^^^^
+
+warning: function `internal_error` is never used
+   --> crates/xiao-runtime/src/hash/mod.rs:130:4
+    |
+130 | fn internal_error() -> RuntimeError {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `sign` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:16:15
+   |
+16 | pub(crate) fn sign<C>(
+   |               ^^^^
+
+warning: function `verify` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:40:15
+   |
+40 | pub(crate) fn verify<C>(
+   |               ^^^^^^
+
+warning: function `verify_with_backend` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:51:4
+   |
+51 | fn verify_with_backend<C>(
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_lengths` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:87:4
+   |
+87 | fn validate_lengths(
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `buffers` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:120:4
+    |
+120 | fn buffers<T, C>(
+    |    ^^^^^^^
+
+warning: function `compute_tag` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:142:4
+    |
+142 | fn compute_tag(algorithm: Algorithm, key: &[u8], data: &[u8]) -> Tag {
+    |    ^^^^^^^^^^^
+
+warning: function `call_backend` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:149:4
+    |
+149 | fn call_backend<C>(
+    |    ^^^^^^^^^^^^
+
+warning: function `limit_error` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:159:4
+    |
+159 | fn limit_error() -> RuntimeError {
+    |    ^^^^^^^^^^^
+
+warning: function `internal_error` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:169:4
+    |
+169 | fn internal_error() -> RuntimeError {
+    |    ^^^^^^^^^^^^^^
+
+warning: method `node_chunks` is never used
+   --> crates/xiao-runtime/src/operation_control.rs:120:19
+    |
+ 67 | impl<'a, C> Control<'a, C> {
+    | -------------------------- method in this implementation
+...
+120 |     pub(crate) fn node_chunks<T>(
+    |                   ^^^^^^^^^^^
+
+warning: associated items `try_ascii_slot` and `write_ascii` are never used
+   --> crates/xiao-runtime/src/value/mod.rs:196:19
+    |
+114 | impl StringHandle {
+    | ----------------- associated items in this implementation
+...
+196 |     pub(crate) fn try_ascii_slot(capacity: usize) -> RuntimeResult<Self> {
+    |                   ^^^^^^^^^^^^^^
+...
+207 |     pub(crate) fn write_ascii(&self, text: &str) -> RuntimeResult<()> {
+    |                   ^^^^^^^^^^^
+
+   Compiling xiao-codegen-llvm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+warning: `xiao-runtime` (lib) generated 29 warnings
+   Compiling xiao-runtime-http v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http)
+warning: type alias `Headers` is never used
+  --> crates/xiao-runtime-http/src/http/mod.rs:13:6
+   |
+13 | type Headers = Vec<(String, String)>;
+   |      ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `deadline`, `wake`, `prepare`, and `handlers` are never read
+  --> crates/xiao-runtime-http/src/http/mod.rs:44:16
+   |
+42 | pub(crate) struct Run<'a, C> {
+   |                   --- fields in this struct
+43 |     pub(crate) checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>,
+44 |     pub(crate) deadline: Option<Instant>,
+   |                ^^^^^^^^
+45 |     pub(crate) wake: Option<&'a RuntimeCancellation>,
+   |                ^^^^
+46 |     pub(super) prepare: Option<&'a dyn Fn() -> RuntimeResult<()>>,
+   |                ^^^^^^^
+47 |     pub(super) handlers: Option<&'a dyn Fn() -> RuntimeResult<()>>,
+   |                ^^^^^^^^
+
+warning: fields `method`, `url`, `headers`, `body`, and `timeout_ms` are never read
+  --> crates/xiao-runtime-http/src/http/mod.rs:52:16
+   |
+51 | pub(crate) struct Request<'a> {
+   |                   ------- fields in this struct
+52 |     pub(crate) method: &'a str,
+   |                ^^^^^^
+53 |     pub(crate) url: &'a str,
+   |                ^^^
+54 |     pub(crate) headers: HeaderInput<'a>,
+   |                ^^^^^^^
+55 |     pub(crate) body: BodyInput<'a>,
+   |                ^^^^
+56 |     pub(crate) timeout_ms: i64,
+   |                ^^^^^^^^^^
+
+warning: multiple variants are never constructed
+  --> crates/xiao-runtime-http/src/http/mod.rs:62:5
+   |
+61 | enum Error {
+   |      ----- variants in this enum
+62 |     InvalidInput,
+   |     ^^^^^^^^^^^^
+63 |     State,
+   |     ^^^^^
+64 |     Protocol,
+   |     ^^^^^^^^
+65 |     Unsupported,
+   |     ^^^^^^^^^^^
+66 |     TargetDenied,
+   |     ^^^^^^^^^^^^
+67 |     AddressInUse,
+   |     ^^^^^^^^^^^^
+68 |     Dns,
+   |     ^^^
+69 |     Connect,
+   |     ^^^^^^^
+70 |     Io,
+   |     ^^
+71 |     Tls,
+   |     ^^^
+72 |     Timeout,
+   |     ^^^^^^^
+73 |     Limit,
+   |     ^^^^^
+74 |     Rate,
+   |     ^^^^
+...
+81 |     Internal,
+   |     ^^^^^^^^
+   |
+   = note: `Error` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `prepare` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:211:8
+    |
+209 | impl<C> Run<'_, C> {
+    | ------------------ method in this implementation
+210 |     /// 在宿主效果或句柄登记前完成结果槽的可恢复分配。
+211 |     fn prepare(&self) -> RuntimeResult<()> {
+    |        ^^^^^^^
+
+warning: function `allocation_error` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:222:4
+    |
+222 | fn allocation_error() -> RuntimeError {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `allocate` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:232:4
+    |
+232 | fn allocate<T>(count: usize) -> RuntimeResult<Vec<T>> {
+    |    ^^^^^^^^
+
+warning: function `copy_string` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:237:4
+    |
+237 | fn copy_string<C>(source: &str, mut check: impl FnMut() -> Result<(), C>) -> Result<String, C> {
+    |    ^^^^^^^^^^^
+
+warning: function `copy_body` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:242:4
+    |
+242 | fn copy_body<C>(source: &[u8], mut check: impl FnMut() -> Result<(), C>) -> Result<Vec<u8>, C> {
+    |    ^^^^^^^^^
+
+warning: field `0` is never read
+ --> crates/xiao-runtime-http/src/http/input.rs:8:12
+  |
+8 |     Values(&'a [RuntimeValue]),
+  |     ------ ^^^^^^^^^^^^^^^^^^
+  |     |
+  |     field in this variant
+  |
+  = note: `HeaderInput` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+  |
+8 -     Values(&'a [RuntimeValue]),
+8 +     Values(()),
+  |
+
+warning: field `0` is never read
+  --> crates/xiao-runtime-http/src/http/input.rs:16:12
+   |
+16 |     Values(&'a [RuntimeValue]),
+   |     ------ ^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `BodyInput` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Values(&'a [RuntimeValue]),
+16 +     Values(()),
+   |
+
+warning: `xiao-runtime-http` (lib) generated 11 warnings
+   Compiling webpki-roots v1.0.12
+   Compiling xiao-config v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-config)
+   Compiling filetime v0.2.29
+   Compiling utf8-zero v0.8.1
+   Compiling percent-encoding v2.3.2
+   Compiling ureq v3.4.2
+   Compiling tar v0.4.46
+   Compiling xiao-vm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm)
+   Compiling xiao-artifacts v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts)
+   Compiling xiao-package v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-package)
+   Compiling xiao-xar v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+   Compiling xiao-driver v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5m 53s
+     Running unittests src/lib.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/xiao_bytecode-bb84d081d65be50e)
+
+running 33 tests
+test encode::tests::bad_references_and_fixed_width_overflow_are_rejected ... ok
+test encode::tests::damaged_inputs_are_rejected_structurally ... ok
+test encode::tests::check_expected_type_round_trips_in_both_widths ... ok
+test encode::tests::all_opcodes_and_abi_fields_round_trip_in_both_widths ... ok
+test encode::tests::fixed_width_reports_the_overflowing_handler_binding ... ok
+test encode::tests::resource_constant_is_rejected_with_fatal_identity_at_encode_boundary ... ok
+test encode::tests::scalar_and_release_tags_have_one_bidirectional_mapping ... ok
+test encode::tests::set_tags_have_explicit_bidirectional_mapping ... ok
+test encode::tests::unsigned_and_signed_leb128_cover_integer_boundaries ... ok
+test liveness::tests::does_not_invent_fallthrough_and_tracks_explicit_branch ... ok
+test liveness::tests::protected_blocks_keep_handler_inputs_live ... ok
+test liveness::tests::release_plan_is_an_indirect_register_use ... ok
+test lower::expr::tests::unresolved_type_variables_keep_set_only_operators_and_membership_lowerable ... ok
+test encode::tests::decoded_intrinsic_ids_are_checked_in_both_operand_widths ... ok
+test optimize::tests::o0_skips_semantic_passes_without_claiming_optimization ... ok
+test optimize::tests::optimization_pipeline_preserves_observable_operation_families ... ok
+test optimize::tests::standard_passes_report_snapshots_and_skip_reasons ... ok
+test optimize::tests::unreachable_block_pass_remaps_targets_and_keeps_execution_blocks ... ok
+test optimize::tests::unreachable_protected_region_is_kept_for_handler_remapping ... ok
+test sig::tests::intrinsic_id_round_trips_full_u32_through_two_u16_slots ... ok
+test sig::tests::zero_intrinsic_id_is_preserved_for_validator_rejection ... ok
+test verify::tests::finally_subroutine_cannot_fall_through_into_continuation ... ok
+test verify::tests::production_entry_distinguishes_known_unsupported ... ok
+test verify::tests::production_entry_rejects_resource_constant_boundary ... ok
+test verify::tests::production_entry_rejects_unsupported_as_internal_error ... ok
+test verify::tests::program_level_categories_are_not_used_for_function_validation ... ok
+test xiaoc::tests::inferred_concurrency_types_require_abi_features_before_vm_load ... ok
+test xiaoc::tests::rejects_truncation_overlap_unknown_required_and_compression ... ok
+test xiaoc::tests::round_trip_is_deterministic_and_variable_length_header_is_supported ... ok
+test xiaoc::tests::runtime_requirements_reject_unknown_features_and_old_abi ... ok
+test xiaoc::tests::malformed_random_bytes_never_panic ... ok
+test encode::tests::module_dependency_direction_is_acyclic ... ok
+test encode::tests::concurrency_plans_round_trip_in_both_widths ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.93s
+
+     Running unittests src/bin/xiaoc-check.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/xiaoc_check-8d2c0d9b2cf752ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/b0_a_api.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/b0_a_api-bfd46f7e994ad6c0)
+
+running 1 test
+test root_and_research_paths_share_the_production_verifier ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/b4_cmath_tac.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/b4_cmath_tac-d43939a33d2fcda7)
+
+running 2 tests
+test cmath_intrinsics_round_trip_tac_and_bytecode_without_version_changes ... ok
+test cmath_unknown_intrinsic_ids_are_rejected_before_encoding ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/fuzz_xiaoc.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/fuzz_xiaoc-49a55467d338e9b2)
+
+running 2 tests
+test base_xiaoc_decodes ... ok
+test seeded_xiaoc_mutations_never_panic_and_are_rejected_with_stable_codes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/r2_tac.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_tac-d73cb0f8b6b0fd93)
+
+running 27 tests
+test encodes_program_using_set_operation ... ok
+test consumes_runtime_checks_for_set_compound_assignment ... ok
+test decodes_string_literals_like_the_type_layer ... ok
+test assigns_register_classes ... ok
+test keeps_quote_characters_inside_string_literals ... ok
+test encodes_try_finally_handler ... ok
+test lowers_advanced_selector_plan ... ok
+test keeps_register_classes_local_to_each_function ... ok
+test lowers_container_literals ... ok
+test lowers_exact_index_with_signed_step ... ok
+test lowers_exception_handlers_and_finally_subroutine ... ok
+test lowers_functions_separately ... ok
+test lowers_scalar_arithmetic ... ok
+test lowers_for_iteration_cfg ... ok
+test promotes_cross_width_operands ... ok
+test lowers_string_boolean_runtime_check ... ok
+test lowers_set_checks_for_both_operands ... ok
+test nested_set_operation_does_not_bind_check_to_selector_source ... ok
+test references_existing_release_plans ... ok
+test set_instructions_have_no_jump_targets ... ok
+test rebuilds_control_flow_blocks ... ok
+test separates_backticked_from_plain_bindings ... ok
+test shares_the_escape_table_with_the_type_layer ... ok
+test releases_temporary_heap_values ... ok
+test unary_minus_keeps_float_width ... ok
+test unary_not_compares_against_false ... ok
+test synthesizes_call_signatures ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/xiao_i18n-0159aebfbe66c3a3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/catalog.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/catalog-8b1b0b2057589f90)
+
+running 6 tests
+test interpolation_does_not_reprocess_inserted_user_text ... ok
+test exact_base_english_and_identity_fallbacks_are_deterministic ... ok
+test invalid_types_and_templates_never_hide_original_identity ... ok
+test builtin_catalog_preserves_default_text_and_normalizes_aliases ... ok
+test monitor_label_messages_are_registered ... ok
+test missing_message_parameter_retries_with_original_text ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/language_pack.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/language_pack-c554edaa1fd10853)
+
+running 7 tests
+test cache_key_rejects_non_semver_versions_that_could_escape_the_cache_root ... ok
+test digest_and_compatibility_errors_are_rejected ... ok
+test only_declared_json_resources_are_allowed_and_manifest_is_strict ... ok
+test duplicate_core_and_mismatched_signature_are_rejected_atomically ... ok
+test registering_the_same_plugin_replaces_its_previous_resources_atomically ... ok
+test valid_pack_registers_new_locale_and_keeps_fallback_chain ... ok
+test runtime_retains_verified_directory_but_new_runtime_starts_unavailable ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/xiao_syntax-01ff857fbfd5cc51)
+
+running 27 tests
+test ast::tests::scalar_names_round_trip ... ok
+test lexer::tests::accepts_ascii_identifier_and_leading_zero_integer ... ok
+test lexer::tests::classifies_keywords_without_rewriting_names ... ok
+test lexer::tests::applies_longest_operator_matching ... ok
+test lexer::tests::diagnoses_backtick_errors ... ok
+test lexer::tests::diagnoses_delimiter_errors ... ok
+test lexer::tests::diagnoses_incomplete_number_exponent ... ok
+test lexer::tests::diagnoses_invalid_string_escape ... ok
+test lexer::tests::diagnoses_unterminated_doc_comment ... ok
+test lexer::tests::diagnoses_unterminated_string ... ok
+test lexer::tests::does_not_create_implicit_indent_for_invalid_width ... ok
+test lexer::tests::does_not_indent_inside_delimiters ... ok
+test lexer::tests::does_not_synthesize_newline_at_eof ... ok
+test lexer::tests::emits_indent_and_dedent_tokens ... ok
+test lexer::tests::emits_one_newline_for_lf_and_crlf ... ok
+test lexer::tests::expands_horizontal_tabs_as_ignored_whitespace ... ok
+test lexer::tests::handles_line_and_doc_comments ... ok
+test lexer::tests::ignores_non_code_lines_for_indentation ... ok
+test lexer::tests::lone_carriage_return_is_invalid ... ok
+test lexer::tests::recovers_from_inconsistent_indentation ... ok
+test lexer::tests::recovers_from_unicode_escape_target ... ok
+test lexer::tests::reports_invalid_character_and_keeps_scanning ... ok
+test lexer::tests::tokenizes_backtick_identifiers ... ok
+test lexer::tests::tokenizes_delimiters_and_path_punctuation ... ok
+test lexer::tests::tokenizes_l1_literals ... ok
+test lexer::tests::tokenizes_minimal_assignment ... ok
+test lexer::tests::tokenizes_multiline_doc_comment ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c05_tables.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c05_tables-beeb32fe1964a22b)
+
+running 3 tests
+test diagnoses_invalid_table_shapes ... ok
+test diagnoses_missing_table_body ... ok
+test parses_singleton_and_instance_tables ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c0_containers.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c0_containers-2a2aa7faba2357cd)
+
+running 6 tests
+test parses_dictionary_shapes_and_keys ... ok
+test parses_array_and_python_tuples ... ok
+test parses_nested_dictionary_column ... ok
+test diagnoses_invalid_dictionary_entry ... ok
+test preserves_declaration_constraint_path ... ok
+test rejects_const_path_constraints ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c0_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c0_snapshots-b1a69ad577bb6891)
+
+running 2 tests
+test container_parse_diagnostic_namespace_is_stable ... ok
+test nested_container_node_index_is_preorder ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c2a_sets.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2a_sets-831278aea21f5314)
+
+running 6 tests
+test parses_multiline_and_nested_set_values ... ok
+test distinguishes_empty_dict_from_set_constructor ... ok
+test diagnoses_mixed_set_and_dictionary_entries ... ok
+test indexes_set_elements_in_preorder ... ok
+test parses_non_empty_set_literal ... ok
+test preserves_step_selector_after_expression ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c2b_sets.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2b_sets-02873f5cddda2e1a)
+
+running 6 tests
+test does_not_misclassify_set_comparison ... ok
+test accepts_multiline_annotation_and_keeps_constructor_call ... ok
+test diagnoses_unsupported_set_annotation_forms ... ok
+test accepts_none_and_duplicate_terms ... ok
+test parses_heterogeneous_set_annotation ... ok
+test recovers_incomplete_set_annotation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c2c_set_operations.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2c_set_operations-bbd479249deae283)
+
+running 3 tests
+test tokenizes_set_operation_operators ... ok
+test parses_all_set_compound_assignments ... ok
+test preserves_set_operator_precedence ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/concurrency_annotations.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/concurrency_annotations-be338558c3e3bb6c)
+
+running 3 tests
+test rejects_unknown_generic_concurrency_spelling ... ok
+test parses_concurrency_declarations ... ok
+test parses_concurrency_function_annotations_and_stable_text ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/d0_imports.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/d0_imports-85164e8ca6380933)
+
+running 6 tests
+test parses_selected_imports_and_backticked_names ... ok
+test diagnoses_unsupported_import_forms ... ok
+test parses_multiple_module_imports_and_aliases ... ok
+test attaches_docs_and_indexes_import_statement ... ok
+test rejects_non_ascii_module_path_segments ... ok
+test preserves_imports_inside_nested_blocks ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/f04_functions.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/f04_functions-45deed92fa8dde73)
+
+running 14 tests
+test diagnoses_duplicate_parameters ... ok
+test diagnoses_invalid_error_control_flow ... ok
+test diagnoses_missing_block_and_control_tail ... ok
+test attaches_docs_to_error_control_flow ... ok
+test parses_backticked_function_name_and_keyword_only_marker ... ok
+test parses_complete_function_signature ... ok
+test parses_control_flow_blocks ... ok
+test parses_error_control_flow ... ok
+test parses_nested_try_and_loop_dedents ... ok
+test parses_named_and_expanded_call_arguments ... ok
+test preserves_function_dedent_before_following_statement ... ok
+test preserves_nested_if_dedents ... ok
+test records_entry_mode ... ok
+test rejects_unseparated_positional_marker ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/label_fhook.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/label_fhook-e7c16fe09fa349e3)
+
+running 7 tests
+test monitor_paths ... ok
+test both_families_invalid_references ... ok
+test binding_positions_are_read_only ... ok
+test label_chains_and_breaks ... ok
+test ordinary_tokens_unchanged ... ok
+test named_scope_and_table_tail ... ok
+test registered_forms_and_transparent_named_labels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lexical_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/lexical_snapshots-ad520d40f0eee250)
+
+running 17 tests
+test eof_kind_is_stable ... ok
+test crlf_snapshot ... ok
+test l1_invalid_number_snapshot ... ok
+test invalid_character_snapshot ... ok
+test l1_invalid_string_snapshot ... ok
+test l1_literals_snapshot ... ok
+test l2_backtick_snapshot ... ok
+test l1_operators_and_delimiters_snapshot ... ok
+test l2_comments_snapshot ... ok
+test l2_delimiters_snapshot ... ok
+test l2_invalid_backtick_snapshot ... ok
+test l2_indentation_snapshot ... ok
+test l2_invalid_doc_snapshot ... ok
+test l2_invalid_indent_snapshot ... ok
+test l2_multiline_doc_snapshot ... ok
+test l2_unclosed_delimiter_snapshot ... ok
+test minimal_assignment_snapshot ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/p1_expression.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/p1_expression-c6202f9c2f5410d8)
+
+running 16 tests
+test avoids_duplicate_prefix_diagnostics ... ok
+test matches_valid_spec_snapshot ... ok
+test matches_error_spec_snapshot ... ok
+test parses_all_assignment_operators ... ok
+test parses_calls_members_and_casts ... ok
+test parses_all_scalar_cast_targets ... ok
+test parses_expression_operands_inside_selector ... ok
+test parses_expression_precedence ... ok
+test parses_extended_assignments ... ok
+test parses_new_and_keyword_comparisons ... ok
+test parses_selector_items_and_paths ... ok
+test preserves_expression_and_selector_spans ... ok
+test recovers_selector_at_statement_boundary ... ok
+test recovers_from_malformed_delimiter_corpus ... ok
+test reports_selector_and_cast_errors ... ok
+test fuzzes_parser_progress_on_small_inputs ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/p2_declarations.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/p2_declarations-35b72d1e1f4c5ffc)
+
+running 4 tests
+test keeps_scalar_constructor_calls_as_expressions ... ok
+test parses_typed_declarations ... ok
+test diagnoses_incomplete_declarations ... ok
+test parses_const_declarations ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/p2_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/p2_snapshots-9cc0ccc045583b84)
+
+running 1 test
+test declaration_snapshot_is_stable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/p2_type_parameters.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/p2_type_parameters-c2bfeaa3a9175273)
+
+running 4 tests
+test rejects_type_parameter_in_variable_declaration ... ok
+test parses_generic_set_parameter_and_return ... ok
+test rejects_non_top_level_type_parameters ... ok
+test rejects_invalid_type_parameter_lists ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parser_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/parser_snapshots-aed0ede8ea5d60d6)
+
+running 14 tests
+test accepts_empty_and_repeated_newlines ... ok
+test accepts_calls_and_indexes ... ok
+test accepts_statement_terminated_by_eof ... ok
+test attaches_docs_to_expression_statement ... ok
+test p0_literals_snapshot ... ok
+test p0_assignments_snapshot ... ok
+test p0_errors_snapshot ... ok
+test p0_doc_comments_snapshot ... ok
+test p0_names_snapshot ... ok
+test preserves_crlf_statement_boundaries ... ok
+test preserves_lexical_diagnostic_and_recovers ... ok
+test rejects_indented_block_and_keeps_following_statement ... ok
+test reports_each_p0_boundary_error ... ok
+test parser_statement_split_keeps_dependency_boundary ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/type_directives.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/type_directives-7badd9814221d4e2)
+
+running 7 tests
+test lexer_preserves_directives_without_changing_tokens ... ok
+test gaps_and_eof_do_not_find_a_later_target ... ok
+test duplicates_and_indentation_have_minimal_scope ... ok
+test nochak_does_not_enable_bom_or_parser_recovery ... ok
+test only_exact_standalone_comments_are_directives ... ok
+test parse_failure_disables_directive_settlement ... ok
+test nochak_requires_the_first_nonempty_line ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/xiao_types-8577ac4a02088ae6)
+
+running 38 tests
+test concurrency::tests::candidate_a_accepts_scalars_and_safe_tuples ... ok
+test containers::tests::models_shapes_and_materialization ... ok
+test concurrency::tests::signatures_and_consumption_are_frozen ... ok
+test containers::tests::resolves_most_specific_constraint ... ok
+test conversion::tests::classifies_scalar_conversions ... ok
+test materialization::tests::merges_constraints_by_path ... ok
+test environment::tests::manages_scopes_and_mutability ... ok
+test numeric::tests::checks_boolean_arithmetic_and_ranges ... ok
+test numeric::tests::normalizes_decimal_zero_by_mantissa ... ok
+test numeric::tests::zero_lowering_preserves_runtime_budget_failures ... ok
+test numeric_text::tests::equal_decimal_spellings_share_identity ... ok
+test numeric_text::tests::coefficient_boundaries_preserve_display_precision ... ok
+test numeric_text::tests::syntax_is_complete_before_numeric_budgets ... ok
+test path_constraints::tests::rejects_set_member_paths ... ok
+test path_constraints::tests::reports_static_bounds ... ok
+test numeric_text::tests::deterministic_numeric_identity_cases ... ok
+test path_constraints::tests::resolves_nested_paths ... ok
+test selection_random::tests::reports_sampling_boundaries ... ok
+test selection_random::tests::samples_follow_modes ... ok
+test selection_random::tests::seeded_source_is_reproducible ... ok
+test selection_shape::tests::projects_heterogeneous_array ... ok
+test selection_shape::tests::repeats_dictionary_key_as_tuple ... ok
+test set_types::tests::classifies_hashability ... ok
+test set_types::tests::computes_static_set_operation_results ... ok
+test set_types::tests::distinguishes_empty_from_unknown_for_assignment ... ok
+test numeric_text::tests::zero_and_scales_have_independent_budget_checks ... ok
+test set_types::tests::formats_set_types ... ok
+test set_types::tests::keeps_set_member_types_invariant ... ok
+test set_types::tests::normalizes_heterogeneous_members ... ok
+test tables::tests::models_table_value_kinds_and_visibility ... ok
+test types::tests::displays_and_collects_type_variables ... ok
+test unify::tests::generalizes_and_instantiates ... ok
+test unify::tests::preserves_array_length_during_unification ... ok
+test unify::tests::preserves_empty_set_during_unification ... ok
+test unify::tests::rigid_variables_reject_concrete_bindings ... ok
+test unify::tests::unifies_set_member_unions ... ok
+test unify::tests::unifies_variables_and_rejects_recursive_types ... ok
+test checker::architecture_tests::module_dependency_direction_is_acyclic ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c05_tables.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c05_tables-bb9b0a79bb07ab80)
+
+running 8 tests
+test diagnoses_dynamic_field_initializer ... ok
+test diagnoses_constructor_contracts ... ok
+test constructs_instance_table ... ok
+test diagnoses_invalid_member_writes ... ok
+test diagnoses_private_member_access ... ok
+test diagnoses_lifecycle_contracts ... ok
+test registers_table_signature ... ok
+test checks_method_defaults_keywords_and_forward_calls ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c0_containers.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c0_containers-c101936fc0cff7cd)
+
+running 15 tests
+test enforces_homogeneous_array_prefix ... ok
+test builds_path_constraint_materialization_plan ... ok
+test checks_dictionary_selectors ... ok
+test checks_exact_selectors ... ok
+test enforces_typed_dictionary_column_values ... ok
+test infers_structured_container_types ... ok
+test merges_later_path_constraints ... ok
+test preserves_dictionary_column_order_for_assignment ... ok
+test public_path_api_is_stable ... ok
+test parent_path_constrains_nested_array_elements ... ok
+test rejects_duplicate_dictionary_keys ... ok
+test rejects_incompatible_initialized_container_redeclaration ... ok
+test specific_path_overrides_parent_for_initialized_value ... ok
+test validates_constraints_on_container_assignment ... ok
+test validates_late_constraints_against_initialized_container ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c0c1_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c0c1_snapshots-622cef9eaf06ddf5)
+
+running 4 tests
+test c0_error_snapshot_is_stable ... ok
+test c0_valid_snapshot_is_stable ... ok
+test c1_valid_snapshot_is_stable ... ok
+test c1_error_snapshot_is_stable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c1_selectors.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c1_selectors-bc1985862192a690)
+
+running 18 tests
+test defers_dynamic_selector_operands ... ok
+test checks_scalar_broadcast_assignment ... ok
+test checks_ordered_ranges_and_multiple_selection ... ok
+test checks_open_ranges_and_steps ... ok
+test dictionary_column_repetition_becomes_tuple ... ok
+test dictionary_column_nonrandom_repetition_becomes_tuple ... ok
+test excludes_descendants_of_exclusive_lower_boundary ... ok
+test expands_nested_ranges_and_projects_shape ... ok
+test exposes_normalized_selection_paths ... ok
+test invalid_broadcast_target_is_transactional ... ok
+test random_without_replacement_keeps_source_shape ... ok
+test rejects_advanced_dictionary_table_selection ... ok
+test rejects_invalid_random_seed ... ok
+test records_random_modes_and_seed ... ok
+test rejects_invalid_step_and_random_counts ... ok
+test rejects_range_through_dictionary_table ... ok
+test saturates_extremely_large_step ... ok
+test supports_negative_and_string_indices ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c2a_sets.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2a_sets-dfc5543e67137817)
+
+running 9 tests
+test checks_set_constructor_arity ... ok
+test constrains_nested_set_members_without_indexing ... ok
+test checks_explicit_set_type ... ok
+test checks_membership ... ok
+test infers_scalar_set_types ... ok
+test records_dynamic_set_checks ... ok
+test rejects_invalid_set_elements ... ok
+test rejects_nested_set_indexing_without_plan ... ok
+test rejects_set_indexing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c2a_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2a_snapshots-6a4f086a86f38bfd)
+
+running 2 tests
+test valid_snapshot_is_stable ... ok
+test error_snapshot_is_stable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c2b_heterogeneous_sets.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2b_heterogeneous_sets-a1d7fb43f0fcd5b1)
+
+running 7 tests
+test infers_heterogeneous_member_union ... ok
+test isolates_static_equality_by_type ... ok
+test keeps_dynamic_tail_and_runtime_marks ... ok
+test keeps_legacy_homogeneous_prefix_strict ... ok
+test checks_set_assignment_compatibility ... ok
+test preserves_explicit_union_on_binding ... ok
+test rejects_static_member_outside_union ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c2b_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2b_snapshots-59fd106ce30f534a)
+
+running 2 tests
+test error_snapshot_is_stable ... ok
+test valid_snapshot_is_stable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c2c_set_operations.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2c_set_operations-8fb1876956ee9578)
+
+running 7 tests
+test infers_set_operation_result_types ... ok
+test checks_set_comparisons ... ok
+test propagates_dynamic_set_boundary ... ok
+test checks_set_compound_assignments ... ok
+test rejects_dynamic_set_operation_with_known_scalar ... ok
+test rejects_mixed_set_operations ... ok
+test represents_static_empty_intersection ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/c2c_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/c2c_snapshots-5737f8f843abad43)
+
+running 2 tests
+test error_snapshot_is_stable ... ok
+test valid_snapshot_is_stable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/control_flow_snapshots.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/control_flow_snapshots-9dcf5a1b5f4195b0)
+
+running 1 test
+test error_control_flow_snapshots_are_executed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/d19a_fixed_random.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/d19a_fixed_random-502505c37f1f6d22)
+
+running 12 tests
+test reseed_restarts_the_sequence ... ok
+test high_seed_bits_participate_in_the_fold ... ok
+test error_boundaries_are_distinguished_and_consume_no_randomness ... ok
+test error_display_text_is_stable ... ok
+test same_seed_reproduces_and_different_seeds_diverge ... ok
+test seed_sequence_matches_independent_xorshift64_star ... ok
+test the_two_modes_consume_the_same_stream_differently ... ok
+test with_replacement_allows_counts_above_the_source_length ... ok
+test with_replacement_follows_the_expected_draw_order_and_may_repeat ... ok
+test without_replacement_follows_the_expected_draw_order ... ok
+test zero_and_folded_zero_seeds_use_the_fallback_state ... ok
+test zero_count_is_empty_even_for_an_empty_source ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/f04_functions.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/f04_functions-1c716b1fdb7a7f1a)
+
+running 18 tests
+test accepts_heterogeneous_iterables ... ok
+test checks_boolean_conditions ... ok
+test checks_backticked_function_call ... ok
+test checks_annotated_function_call ... ok
+test checks_loops_and_control_statements ... ok
+test checks_direct_varargs_arguments ... ok
+test diagnoses_function_call_and_return_errors ... ok
+test enforces_catch_recovery_boundaries ... ok
+test keeps_dynamic_raise_at_error_boundary ... ok
+test infers_recursive_and_forward_function_types ... ok
+test infers_function_types_from_later_calls ... ok
+test preserves_function_binding_when_parameter_has_same_name ... ok
+test ordinary_dynamic_scalar_casts_skip_error_boundary_check ... ok
+test rejects_control_statements_outside_owner ... ok
+test rejects_fatal_error_constructor ... ok
+test rejects_non_error_raise_value ... ok
+test rejects_unknown_error_type_name ... ok
+test rejects_unresolved_function_inference ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/i4a2_external_namespaces.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/i4a2_external_namespaces-4fffdf9f7ee3282b)
+
+running 2 tests
+test resolves_nested_package_members_without_running_code ... ok
+test rejects_unknown_package_member_using_existing_diagnostic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/label_fhook.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/label_fhook-721efaebf2af8251)
+
+running 15 tests
+test backtick_identity ... ok
+test ambiguous_declarations ... ok
+test boolean_and_forward_references ... ok
+test broken_mixed_chains ... ok
+test both_families_module_paths ... ok
+test imported_interfaces ... ok
+test module_anchor_and_shadowing ... ok
+test mixed_form_duplicates_and_scope_failures ... ok
+test nondefault_table_indentation ... ok
+test protected_from_type_labels ... ok
+test named_forms_and_freq_types ... ok
+test targets_and_duplicates ... ok
+test tables_and_resolution ... ok
+test freq_readonly_private_and_protected ... ok
+test read_only_targets ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/s0_types.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/s0_types-7acb82c6a5b7a0f5)
+
+running 15 tests
+test checks_boolean_and_numeric_operations ... ok
+test checks_compile_time_constants ... ok
+test checks_literal_widths ... ok
+test accepts_unbounded_integer_literal ... ok
+test preserves_explicit_const_type ... ok
+test folds_constants_and_reports_result_width_overflow ... ok
+test distinguishes_backtick_name_from_boolean_constructor ... ok
+test infers_and_locks_scalar_bindings ... ok
+test rejects_implicit_narrowing_without_runtime_marker ... ok
+test rejects_invalid_boolean_and_arithmetic ... ok
+test rejects_invalid_static_boolean_conversion ... ok
+test rejects_invalid_conversion_and_narrowing ... ok
+test reports_binding_errors ... ok
+test shares_conversion_matrix ... ok
+test supports_explicit_float_to_integer_truncation ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/type_directives.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/type_directives-b0861af41dad1187)
+
+running 12 tests
+test control_structure_errors_are_protected ... ok
+test earlier_type_namespaces_are_protected ... ok
+test does_not_cover_following_statements ... ok
+test delayed_function_inference_has_declaration_ownership ... ok
+test multiline_target_and_crlf_spans ... ok
+test nested_registration_owns_its_diagnostics ... ok
+test nochak_disables_line_directive_settlement ... ok
+test nochak_scope_does_not_extend_to_linked_sources ... ok
+test nesting_is_owned_by_the_smallest_statement ... ok
+test unused_expectation_and_orphan_directives_are_errors ... ok
+test nochak_filters_static_types_in_the_whole_file ... ok
+test suppresses_one_or_multiple_errors ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/xiao_vm-93cec992c5c1e164)
+
+running 42 tests
+test machine::register::tests::pins_release_plan_values_in_frame_slots ... ok
+test machine::hybrid::tests::spills_named_values_after_window_is_full ... ok
+test machine::hybrid::tests::separates_named_window_and_anonymous_eval_stack ... ok
+test machine::register::tests::gives_poly_and_none_dedicated_paths ... ok
+test machine::register::tests::reuses_non_overlapping_registers_deterministically ... ok
+test ops::tests::array_index_supports_negative_positions ... ok
+test ops::tests::array_index_out_of_bounds_is_stable ... ok
+test ops::tests::broadcast_is_transactional_and_supports_nested_paths ... ok
+test ops::tests::dict_key_lookup_is_stable ... ok
+test ops::tests::dict_column_supports_key_and_position ... ok
+test ops::tests::dynamic_random_boundaries_are_stable ... ok
+test ops::tests::dynamic_step_boundaries_are_stable ... ok
+test ops::tests::dynamic_range_applies_static_step ... ok
+test ops::tests::dynamic_nested_range_preserves_boundary_shape ... ok
+test ops::tests::nested_path_rejects_non_container_leaf ... ok
+test ops::tests::len_and_dynamic_index_cover_iterables ... ok
+test ops::tests::selector_keeps_dictionary_duplicate_order ... ok
+test ops::tests::selector_projects_dictionary_key_path ... ok
+test ops::tests::selector_projects_nested_arrays ... ok
+test ops::tests::set_hashability_error_identity ... ok
+test ops::tests::set_membership_uses_left_member_and_right_set_direction ... ok
+test ops::tests::set_operation_and_comparison_error_identities_are_stable ... ok
+test ops::tests::string_index_returns_single_character ... ok
+test ops::tests::static_random_is_reproducible ... ok
+test ops::tests::tuple_and_set_index_and_unsupported_source ... ok
+test semantics::exec::concurrent::tests::bounded_sink_does_not_replace_boundary_cleanup_with_detached_failure ... ok
+test semantics::constants::numeric_identity_tests::numeric_constants_restore_checked_runtime_values ... ok
+test semantics::constants::numeric_identity_tests::numeric_constants_reject_invalid_payloads_with_frozen_codes ... ok
+test semantics::exec::concurrent::tests::child_event_drops_are_reported_by_parent_sink ... ok
+test semantics::exec::concurrent::tests::dropped_queued_boundary_copies_follow_cleanup_order ... ok
+test semantics::exec::concurrent::tests::detached_child_event_is_preserved_when_buffer_is_full ... ok
+test semantics::exec::concurrent::tests::child_event_buffer_counts_drop_when_all_slots_are_priority ... ok
+test semantics::exec::hooks::tests::counter_overflow_is_checked ... ok
+test semantics::exec::concurrent::tests::vm_close_reports_non_owner_and_direct_ownership_is_not_transitive ... ok
+test semantics::exec::concurrent::tests::vm_exit_closes_owned_runtime_after_restoring_owner_context ... ok
+test semantics::exec::hooks::tests::rejected_entry_does_not_update ... ok
+test semantics::exec::log_intrinsics::tests::vm_reports_a_closed_pipe_as_output_failure ... ok
+test semantics::exec::concurrent::tests::detached_child_event_overflow_returns_report_to_runtime_channel ... ok
+test semantics::exec::log_intrinsics::tests::vm_reports_admission_write_and_flush_failures_at_the_call_site ... ok
+test semantics::exec::hooks::tests::relaxed_atomic_updates ... ok
+test semantics::exec::log_intrinsics::tests::vm_run_controls_leave_written_bytes_and_finish_cleanup ... ok
+test semantics::exec::log_intrinsics::tests::vm_task_cancellation_from_output_is_delivered_by_join ... ok
+
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+
+     Running tests/b0_b_production.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/b0_b_production-50ac4e8e666ede9f)
+
+running 9 tests
+test cancellation_interrupts_finally_subroutine ... ok
+test production_checkpoint_can_cancel_and_can_be_disabled ... ok
+test cancellation_bypasses_catch_and_runs_cleanup_once ... ok
+test bounded_events_do_not_change_result_or_release_sequence ... ok
+test production_rejects_invalid_options_with_structured_fatal ... ok
+test production_rejects_invalid_ir_before_vm ... ok
+test production_rejects_unverified_tac_before_entering_vm ... ok
+test production_fault_report_contains_source_span_and_identity ... ok
+test script_and_project_share_entry_zero ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/b0_e_checkpoint_performance.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/b0_e_checkpoint_performance-4b96ec3ffd727b8c)
+
+running 1 test
+test checkpoint_toggle_release_comparison has been running for over 60 seconds
+test checkpoint_toggle_release_comparison ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.33s
+
+     Running tests/r2_iteration_values.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_iteration_values-ea3bf8e269c7b211)
+
+running 2 tests
+test len_executes_on_all_carriers ... ok
+test dynamic_index_executes_on_all_carriers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/r2_selector_values.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_selector_values-2b0a51cf83e1af3c)
+
+running 7 tests
+test random_selection_returns_observable_values ... ok
+test selector_preserves_source_and_nested_shapes ... ok
+test empty_selection_preserves_root_shape ... ok
+test dictionary_repetition_returns_ordered_tuple ... ok
+test selector_ranges_and_all_return_expected_values ... ok
+test selector_step_is_applied_per_item ... ok
+test selector_returns_exact_and_ordered_multi_values ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/r2_set_values.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_set_values-62f44dcd9b10e4ff)
+
+running 6 tests
+test dynamic_set_values_pass_checks_and_execute ... ok
+test executes_set_comparisons_and_membership_direction ... ok
+test repeated_runtime_set_elements_are_deduplicated ... ok
+test dynamic_set_checks_reject_non_set_and_unhashable_values ... ok
+test set_operation_reports_stable_error_for_non_set_operand ... ok
+test executes_all_set_algebras_on_all_carriers ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/r2_stack.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_stack-e8719544c9e4b67f)
+
+running 55 tests
+test catch_binding_rethrow_preserves_error_identity ... ok
+test catch_rethrow_does_not_repeat_own_finally ... ok
+test catch_exit_runs_outer_finally_after_inner_finally ... ok
+test copying_between_bindings_keeps_the_source ... ok
+test catches_constructed_error_and_runs_finally ... ok
+test dynamic_conversion_check_has_stable_failure_code ... ok
+test dictionary_column_key_selector_is_executed ... ok
+test dynamic_boolean_condition_is_verified_and_recoverable ... ok
+test catch_control_exit_runs_own_finally ... ok
+test dynamic_selector_inputs_are_executed ... ok
+test dynamic_zero_step_is_recoverable ... ok
+test dynamic_random_count_is_recoverable ... ok
+test errors_retain_vm_stack_and_bytecode_offset ... ok
+test errors_use_encoded_pc_mapping ... ok
+test executes_containers_and_exact_index ... ok
+test executes_calls_and_loops ... ok
+test executes_scalar_arithmetic ... ok
+test executes_advanced_selector ... ok
+test dynamic_random_seed_is_recoverable ... ok
+test executes_random_seed_plan ... ok
+test executes_selector_broadcast_assignment ... ok
+test fatal_event_is_emitted_once_at_run_boundary ... ok
+test fatal_bypasses_handlers_and_cleanup ... ok
+test fatal_with_heap_values_has_no_releases ... ok
+test finally_break_cleanup_with_heap_values ... ok
+test finally_failure_is_suppressed_on_primary_error ... ok
+test executes_selector_ranges_steps_and_random ... ok
+test finally_failure_on_normal_and_catch_paths_is_routed_once ... ok
+test finally_raise_releases_active_scopes ... ok
+test finally_failure_reaches_outer_catch ... ok
+test finally_control_exit_is_dispatched_after_subroutine ... ok
+test finally_return_releases_try_scope_value ... ok
+test finally_return_overrides_error_without_leaking_try_values ... ok
+test finally_runs_once_on_normal_and_return ... ok
+test loop_exit_does_not_reenter_finally_on_later_error ... ok
+test moving_temporaries_into_bindings_still_works ... ok
+test machine_metrics_keep_independent_cost_axes ... ok
+test loop_exits_run_finally_before_jump ... ok
+test nested_finally_failure_does_not_repeat_outer_finally ... ok
+test nested_finally_return_releases_each_scope_once ... ok
+test nested_try_finally_runs_once_per_loop_iteration ... ok
+test nested_return_runs_finally_from_inner_to_outer ... ok
+test nested_try_inside_finally_is_routed_locally ... ok
+test nested_unmatched_reaches_outer_catch_once ... ok
+test overflow_is_recoverable ... ok
+test releases_heap_values_on_scope_exit ... ok
+test propagates_error_to_caller_handler ... ok
+test research_module_stays_a_leaf ... ok
+test records_all_event_categories ... ok
+test returning_heap_string_survives_finally_cleanup ... ok
+test replacement_random_and_empty_selection_are_executed ... ok
+test selects_first_matching_catch ... ok
+test stack_overflow_is_fatal ... ok
+test stack_map_points_follow_the_frozen_machine_division ... ok
+test string_boolean_check_has_stable_failure_code ... ok
+
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/r2_table_values.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_table_values-4ca25bce358df911)
+
+running 13 tests
+test drop_cannot_write_receiver ... ok
+test fatal_does_not_execute_drop ... ok
+test defaults_are_fresh_and_constants_are_visible ... ok
+test initialization_failure_rolls_back_and_preserves_errors ... ok
+test normal_drop_error_is_catchable ... ok
+test recursive_drop_obeys_call_depth ... ok
+test returned_instance_and_overwrite_release_exactly_once ... ok
+test singleton_and_drop_read_only_receiver ... ok
+test stable_function_ids_and_table_encoding_guards ... ok
+test uninitialized_field_read_is_rejected ... ok
+test singleton_defaults_and_declaration_order ... ok
+test unwind_keeps_primary_and_nested_drop_errors ... ok
+test constructs_instances_and_calls_methods ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.98s
+
+     Running tests/r2_vectors.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/r2_vectors-f0aad5188546d2c6)
+
+running 8 tests
+test control_vectors_are_stable ... ok
+test container_vectors_are_stable ... ok
+test scalar_vectors_are_stable ... ok
+test selector_vectors_are_stable ... ok
+test iteration_vectors_are_stable ... ok
+test error_vectors_are_stable ... ok
+test sets_vectors_are_stable ... ok
+test table_vectors_are_stable ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.77s
+
+   Doc-tests xiao_bytecode
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xiao_i18n
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xiao_syntax
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xiao_types
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xiao_vm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
