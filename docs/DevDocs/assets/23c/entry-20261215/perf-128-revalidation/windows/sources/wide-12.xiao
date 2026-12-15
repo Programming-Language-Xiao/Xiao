@@ -1,0 +1,30 @@
+def branch_probe(bool flag) -> int
+    result = 0
+    if flag
+        result = result + 1
+    if flag
+        result = result + 2
+    if flag
+        result = result + 3
+    if flag
+        result = result + 4
+    if flag
+        result = result + 5
+    if flag
+        result = result + 6
+    if flag
+        result = result + 7
+    if flag
+        result = result + 8
+    if flag
+        result = result + 9
+    if flag
+        result = result + 10
+    if flag
+        result = result + 11
+    if flag
+        result = result + 12
+    return result
+
+print(branch_probe(false))
+print(branch_probe(true))

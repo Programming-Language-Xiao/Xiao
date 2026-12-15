@@ -1,0 +1,122 @@
+{
+  "complete": true,
+  "records": 2,
+  "cells": [
+    {
+      "source": "condition-empty",
+      "passes": [],
+      "cases": [
+        "stress-condition-empty-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 3.1777335489998677,
+        "median": 3.1777335489998677,
+        "max": 3.1777335489998677,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 144683008,
+        "median": 144683008,
+        "max": 144683008,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 84393984,
+        "median": 84393984,
+        "max": 84393984,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 15640,
+        "median": 15640,
+        "max": 15640,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "condition-empty",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-condition-empty-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "rejected": 1
+      },
+      "codes": {
+        "X11-CLI-OBF-007": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 18.784148706999986,
+        "median": 18.784148706999986,
+        "max": 18.784148706999986,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 354430976,
+        "median": 354430976,
+        "max": 354430976,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 302678016,
+        "median": 302678016,
+        "max": 302678016,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 176.27888446215138,
+        "median": 176.27888446215138,
+        "max": 176.27888446215138,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 88492,
+        "median": 88492,
+        "max": 88492,
+        "stdev": 0
+      },
+      "exe_bytes": null,
+      "object_bytes": null
+    }
+  ],
+  "measurement": {
+    "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+    "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+    "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "host": {
+      "system": "Linux",
+      "node": "xiaoCZX",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "python": "3.14.4",
+    "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+    "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+    "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+  },
+  "release_authorized": false
+}

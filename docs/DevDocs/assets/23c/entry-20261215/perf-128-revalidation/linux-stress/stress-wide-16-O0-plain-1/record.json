@@ -1,0 +1,544 @@
+{
+  "case": "stress-wide-16-O0-plain-1",
+  "group": "stress",
+  "source": "wide-16",
+  "source_sha256": "7bcdb4236ba4603b1742b9ba7997dfbb28998d4ad54f6ff3305adc1a2e5baf02",
+  "level": 0,
+  "passes": [],
+  "trial": 1,
+  "argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23c3b-stress-linux/stress-wide-16-O0-plain-1/wide-16.xiao",
+    "-o",
+    "/root/23c3b-stress-linux/stress-wide-16-O0-plain-1/artifact.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "/root/23c3b-stress-linux/stress-wide-16-O0-plain-1/artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 1.6707591970000522,
+  "sampled_tree_peak_rss": 173596672,
+  "process_peaks": [
+    {
+      "pid": 5721,
+      "ppid": 5517,
+      "name": "bun",
+      "rss": 6316032,
+      "peak_rss": 50741248
+    },
+    {
+      "pid": 5746,
+      "ppid": 5721,
+      "name": "rustc",
+      "rss": 569344,
+      "peak_rss": 569344
+    },
+    {
+      "pid": 5756,
+      "ppid": 5721,
+      "name": "clang-23",
+      "rss": 6955008,
+      "peak_rss": 6955008
+    },
+    {
+      "pid": 5757,
+      "ppid": 5721,
+      "name": "clang-23",
+      "rss": 13611008,
+      "peak_rss": 25792512
+    },
+    {
+      "pid": 5759,
+      "ppid": 5757,
+      "name": "ld",
+      "rss": 4984832,
+      "peak_rss": 4984832
+    },
+    {
+      "pid": 5760,
+      "ppid": 5721,
+      "name": "23c4a-core",
+      "rss": 8945664,
+      "peak_rss": 73891840
+    },
+    {
+      "pid": 5763,
+      "ppid": 5760,
+      "name": "rustc",
+      "rss": 6402048,
+      "peak_rss": 81809408
+    },
+    {
+      "pid": 5778,
+      "ppid": 5760,
+      "name": "rustc",
+      "rss": 3248128,
+      "peak_rss": 3248128
+    },
+    {
+      "pid": 5789,
+      "ppid": 5760,
+      "name": "clang-23",
+      "rss": 19677184,
+      "peak_rss": 26230784
+    },
+    {
+      "pid": 5797,
+      "ppid": 5789,
+      "name": "clang-23",
+      "rss": 44666880,
+      "peak_rss": 44666880
+    },
+    {
+      "pid": 5798,
+      "ppid": 5789,
+      "name": "ld",
+      "rss": 11329536,
+      "peak_rss": 82960384
+    }
+  ],
+  "sample_count": 77,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.022563425000043935,
+    "mean": 0.021927208868422247
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxoag18p-5av3pzy1",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 82,
+          "end": 92
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 124,
+          "end": 134
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 166,
+          "end": 176
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 208,
+          "end": 218
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 250,
+          "end": 260
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 292,
+          "end": 302
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 334,
+          "end": 344
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 376,
+          "end": 386
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 418,
+          "end": 428
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 460,
+          "end": 471
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 503,
+          "end": 514
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 546,
+          "end": 557
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 589,
+          "end": 600
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 632,
+          "end": 643
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 675,
+          "end": 686
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 718,
+          "end": 729
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      }
+    ],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "/root/23c3b-stress-linux/stress-wide-16-O0-plain-1/artifact.exe",
+      "llvm_ir_output": "/root/23c3b-stress-linux/stress-wide-16-O0-plain-1/artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+      "uses_runtime": true,
+      "runtime_components": [
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "c88043a6ad0961dfb4854633a009a5cf8a54951ae4a24fa4437a220a1c45bf2f",
+      "artifact_runtime": {
+        "object_format": "elf",
+        "declared_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_abi_is_compatible",
+          "xiao_runtime_array_new",
+          "xiao_runtime_dynamic_check",
+          "xiao_runtime_error_attach_span",
+          "xiao_runtime_error_checkpoint_reset",
+          "xiao_runtime_error_class",
+          "xiao_runtime_error_clear",
+          "xiao_runtime_error_exit_code",
+          "xiao_runtime_error_push_native_frame",
+          "xiao_runtime_error_report",
+          "xiao_runtime_fatal_abi",
+          "xiao_runtime_language_context_set",
+          "xiao_runtime_print_values_with_capabilities",
+          "xiao_runtime_release",
+          "xiao_runtime_release_trace_begin",
+          "xiao_runtime_release_trace_flush",
+          "xiao_runtime_retain",
+          "xiao_runtime_value_array_owned",
+          "xiao_runtime_value_binary",
+          "xiao_runtime_value_bool",
+          "xiao_runtime_value_copy",
+          "xiao_runtime_value_int",
+          "xiao_runtime_value_iter_get",
+          "xiao_runtime_value_iter_len",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_weak_release",
+          "xiao_runtime_weak_retain"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 7430056,
+  "exe_sha256": "c88043a6ad0961dfb4854633a009a5cf8a54951ae4a24fa4437a220a1c45bf2f",
+  "runtime_seconds": 0.002547653999954491,
+  "runtime_exit": 0,
+  "stdout_hex": "310a300a3133360a",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}

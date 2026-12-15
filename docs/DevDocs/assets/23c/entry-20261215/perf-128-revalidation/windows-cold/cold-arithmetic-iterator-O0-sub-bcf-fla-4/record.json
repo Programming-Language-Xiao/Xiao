@@ -1,0 +1,422 @@
+{
+  "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-4",
+  "group": "cold",
+  "source": "arithmetic-iterator",
+  "source_sha256": "36a8ac9407ae649784df17cfd4bde57b294fa3ffd13c7196cac1c10e3efaf4da",
+  "level": 0,
+  "passes": [
+    "sub",
+    "bcf",
+    "fla"
+  ],
+  "trial": 4,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c3b-cold-win\\cold-arithmetic-iterator-O0-sub-bcf-fla-4\\arithmetic-iterator.xiao",
+    "-o",
+    "D:\\Temp\\23c3b-cold-win\\cold-arithmetic-iterator-O0-sub-bcf-fla-4\\artifact.exe",
+    "-O0",
+    "--json",
+    "-sub",
+    "-bcf",
+    "-fla",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 44.93174550001277,
+  "sampled_tree_peak_rss": 227590144,
+  "process_peaks": [
+    {
+      "pid": 69996,
+      "ppid": 66220,
+      "name": "bun.exe",
+      "rss": 27869184,
+      "peak_rss": 46120960
+    },
+    {
+      "pid": 75168,
+      "ppid": 69996,
+      "name": "cmd.exe",
+      "rss": 9564160,
+      "peak_rss": 9564160
+    },
+    {
+      "pid": 81452,
+      "ppid": 75168,
+      "name": "conhost.exe",
+      "rss": 9166848,
+      "peak_rss": 9166848
+    },
+    {
+      "pid": 59236,
+      "ppid": 69996,
+      "name": "cmd.exe",
+      "rss": 9564160,
+      "peak_rss": 9564160
+    },
+    {
+      "pid": 65848,
+      "ppid": 59236,
+      "name": "conhost.exe",
+      "rss": 9162752,
+      "peak_rss": 9162752
+    },
+    {
+      "pid": 58476,
+      "ppid": 69996,
+      "name": "cmd.exe",
+      "rss": 9179136,
+      "peak_rss": 9179136
+    },
+    {
+      "pid": 56556,
+      "ppid": 69996,
+      "name": "cmd.exe",
+      "rss": 9572352,
+      "peak_rss": 9572352
+    },
+    {
+      "pid": 33996,
+      "ppid": 56556,
+      "name": "conhost.exe",
+      "rss": 9162752,
+      "peak_rss": 9162752
+    },
+    {
+      "pid": 2084,
+      "ppid": 56556,
+      "name": "rustup.exe",
+      "rss": 6139904,
+      "peak_rss": 6139904
+    },
+    {
+      "pid": 81600,
+      "ppid": 69996,
+      "name": "cmd.exe",
+      "rss": 9449472,
+      "peak_rss": 9449472
+    },
+    {
+      "pid": 77516,
+      "ppid": 81600,
+      "name": "conhost.exe",
+      "rss": 9166848,
+      "peak_rss": 9166848
+    },
+    {
+      "pid": 50720,
+      "ppid": 81600,
+      "name": "clang.exe",
+      "rss": 16441344,
+      "peak_rss": 16441344
+    },
+    {
+      "pid": 38960,
+      "ppid": 50720,
+      "name": "lld-link.exe",
+      "rss": 32714752,
+      "peak_rss": 32714752
+    },
+    {
+      "pid": 80400,
+      "ppid": 69996,
+      "name": "rustup.exe",
+      "rss": 2576384,
+      "peak_rss": 12599296
+    },
+    {
+      "pid": 53536,
+      "ppid": 80400,
+      "name": "conhost.exe",
+      "rss": 8966144,
+      "peak_rss": 8966144
+    },
+    {
+      "pid": 46940,
+      "ppid": 69996,
+      "name": "23c4a-core.exe",
+      "rss": 2576384,
+      "peak_rss": 173379584
+    },
+    {
+      "pid": 33084,
+      "ppid": 46940,
+      "name": "conhost.exe",
+      "rss": 8978432,
+      "peak_rss": 8978432
+    },
+    {
+      "pid": 68308,
+      "ppid": 46940,
+      "name": "opt.exe",
+      "rss": 31449088,
+      "peak_rss": 31449088
+    },
+    {
+      "pid": 32580,
+      "ppid": 46940,
+      "name": "opt.exe",
+      "rss": 28164096,
+      "peak_rss": 28164096
+    },
+    {
+      "pid": 42900,
+      "ppid": 46940,
+      "name": "opt.exe",
+      "rss": 16732160,
+      "peak_rss": 16732160
+    },
+    {
+      "pid": 38060,
+      "ppid": 46940,
+      "name": "clang.exe",
+      "rss": 18874368,
+      "peak_rss": 73015296
+    },
+    {
+      "pid": 62428,
+      "ppid": 46940,
+      "name": "clang.exe",
+      "rss": 20135936,
+      "peak_rss": 23711744
+    },
+    {
+      "pid": 62240,
+      "ppid": 46940,
+      "name": "lld-link.exe",
+      "rss": 18436096,
+      "peak_rss": 72286208
+    }
+  ],
+  "sample_count": 468,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.17260270001133904,
+    "mean": 0.09608015546034743
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxo9f87l-dvlnubbw",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": {
+      "kind": "obfuscation",
+      "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"d56b8b17c1180a3b06b17cb52602789fcb71801d67247f8eb0d563bc4eba16c9\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+    },
+    "artifact": null
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 1960448,
+  "exe_sha256": "5fb506f2534a3f463b85722d3b72fb01f8b300fbc7d2d9e0813e051e456fd6d1",
+  "runtime_seconds": 0.1719936999725178,
+  "runtime_exit": 0,
+  "stdout_hex": "31330a",
+  "stderr_hex": "",
+  "semantic_equal": true,
+  "counts": {
+    "sub": 1,
+    "bcf": 63,
+    "fla": 2
+  },
+  "cache_hit": false,
+  "identity": {
+    "source_ir_sha256": "47495cf7e1af42a8a5804412c997df87f0b12568d51f7bbe154ee8daca975da6",
+    "startup_sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b",
+    "final_ir_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9"
+  },
+  "snapshots": {
+    "input.ll": {
+      "bytes": 37698,
+      "sha256": "47495cf7e1af42a8a5804412c997df87f0b12568d51f7bbe154ee8daca975da6",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "optimized.ll": {
+      "bytes": 48769,
+      "sha256": "0da1d81b0fecc79553eaecbe559bd1d8f528f449ef92b187ffb7c2c9ac861700",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "obfuscated.ll": {
+      "bytes": 2945728,
+      "sha256": "6f3d15c7c7f765290a65f9b4bd43e88227b261e0d97d52e0f11311819ffdd545",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "report.json": {
+      "bytes": 4858,
+      "sha256": "1e37207651d8a3429c1f3b77fbcaba3f1ed2a05cd116e1ba62ccff291b421346",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "embedded.ll": {
+      "bytes": 3179981,
+      "sha256": "c031f2c2ded06f1b42fb212750f45fc3fa3553f7746adc07c848f01b4dc8b9df",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "backend.o": {
+      "bytes": 503206,
+      "sha256": "060d18fe7cc684879aa06c09eebee2c9c08a5794c5df524e61b101cc3d1b2dd8",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    }
+  },
+  "per_function": [
+    {
+      "name": "xiao.fn.53aa84e8b4de2aff",
+      "insts": {
+        "after": 15476,
+        "before": 282
+      },
+      "passes": [
+        {
+          "actual_changed": false,
+          "budget_limited": false,
+          "budget_util_after": 0.00789561170212766,
+          "changed": false,
+          "delta_insts": 3,
+          "eligible": false,
+          "eligible_sites": 0,
+          "id": "substitution",
+          "insts_after": 285,
+          "insts_before": 282,
+          "observation_reason": "no_eligible_sites",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 0
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.16270500886524822,
+          "changed": true,
+          "delta_insts": 5588,
+          "eligible": true,
+          "eligible_sites": 54,
+          "id": "bcf",
+          "insts_after": 5873,
+          "insts_before": 285,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 31
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.42874556737588654,
+          "changed": true,
+          "delta_insts": 9603,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 15476,
+          "insts_before": 5873,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "budget": {
+        "enabled": true,
+        "limit": 36096,
+        "remaining": 20620,
+        "utilization": 0.42874556737588654
+      }
+    },
+    {
+      "name": "xiao_entry",
+      "insts": {
+        "after": 16235,
+        "before": 352
+      },
+      "passes": [
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.008034446022727272,
+          "changed": true,
+          "delta_insts": 10,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "substitution",
+          "insts_after": 362,
+          "insts_before": 352,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.14098011363636365,
+          "changed": true,
+          "delta_insts": 5990,
+          "eligible": true,
+          "eligible_sites": 56,
+          "id": "bcf",
+          "insts_after": 6352,
+          "insts_before": 362,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 32
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.3603293678977273,
+          "changed": true,
+          "delta_insts": 9883,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 16235,
+          "insts_before": 6352,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "budget": {
+        "enabled": true,
+        "limit": 45056,
+        "remaining": 28821,
+        "utilization": 0.3603293678977273
+      }
+    }
+  ],
+  "ir": {
+    "input_bytes": 37698,
+    "optimized_bytes": 48769,
+    "obfuscated_bytes": 2945728,
+    "startup_bytes": 143,
+    "reconstructed_final_bytes": 2912788,
+    "growth_with_startup": 77.26638017931985,
+    "growth_without_startup": 78.14016658708685,
+    "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+    "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR",
+    "matches_identity": true
+  },
+  "object_bytes": 503206,
+  "machine_code": {
+    "argv": [
+      "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+      "--disassemble-symbols=xiao_entry",
+      "D:\\Temp\\23c3b-cold-win\\cold-arithmetic-iterator-O0-sub-bcf-fla-4\\captured-backend.o"
+    ],
+    "exit": 0,
+    "bytes": 2135033,
+    "sha256": "aea50940df742865939540bbb80bd2969fddbdf8eff68df42d8fa4247757dd04",
+    "scope": "user entry of captured backend object"
+  },
+  "finished": true
+}

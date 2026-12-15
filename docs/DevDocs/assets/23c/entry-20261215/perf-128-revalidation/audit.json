@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "approval_original_bytes_preserved": true,
+  "checks": [
+    {
+      "platform": "windows",
+      "group": "cold",
+      "records": 50,
+      "status": {
+        "success": 50
+      },
+      "semantic_mismatches": 0,
+      "max_observed_process_rss": 173711360,
+      "max_wall_seconds": 46.33731129998341
+    },
+    {
+      "platform": "windows",
+      "group": "stress",
+      "records": 14,
+      "status": {
+        "success": 9,
+        "rejected": 5
+      },
+      "semantic_mismatches": 0,
+      "max_observed_process_rss": 172834816,
+      "max_wall_seconds": 46.1236077999929
+    },
+    {
+      "platform": "linux",
+      "group": "cold",
+      "records": 50,
+      "status": {
+        "success": 50
+      },
+      "semantic_mismatches": 0,
+      "max_observed_process_rss": 321937408,
+      "max_wall_seconds": 35.345694910000006
+    },
+    {
+      "platform": "linux",
+      "group": "stress",
+      "records": 12,
+      "status": {
+        "success": 8,
+        "rejected": 4
+      },
+      "semantic_mismatches": 0,
+      "max_observed_process_rss": 322330624,
+      "max_wall_seconds": 32.63396489499996
+    },
+    {
+      "platform": "linux",
+      "group": "over",
+      "records": 2,
+      "status": {
+        "success": 1,
+        "rejected": 1
+      },
+      "semantic_mismatches": 0,
+      "max_observed_process_rss": 302678016,
+      "max_wall_seconds": 18.784148706999986
+    }
+  ],
+  "real_over_growth_refusals": [
+    {
+      "platform": "windows",
+      "case": "stress-condition-empty-O0-sub-bcf-fla-1",
+      "ir": {
+        "input_bytes": 498,
+        "optimized_bytes": 743,
+        "obfuscated_bytes": 90046,
+        "startup_bytes": 68,
+        "reconstructed_final_bytes": 88490,
+        "growth_with_startup": 177.69076305220884,
+        "growth_without_startup": 180.8152610441767,
+        "final_sha256": "5df2b8a162bfde63bd8db8bf84be7c41a2670060f7311017fbeca4908e03d177",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "platform": "linux",
+      "case": "stress-condition-empty-O0-sub-bcf-fla-1",
+      "ir": {
+        "input_bytes": 502,
+        "optimized_bytes": 722,
+        "obfuscated_bytes": 88444,
+        "startup_bytes": 68,
+        "reconstructed_final_bytes": 88492,
+        "growth_with_startup": 176.27888446215138,
+        "growth_without_startup": 176.18326693227093,
+        "final_sha256": "eb70e9ec51e321057ecf42d8b51566a069745a269ad931700d4b5fe0cb8ad7fc",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size"
+    }
+  ],
+  "real_over_64MiB": "not constructed; historical product length unit remains boundary evidence",
+  "rss_scope": "sampling lower bound; product enforcement unchanged",
+  "release_authorized": false
+}

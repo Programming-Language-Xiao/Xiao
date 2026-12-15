@@ -1,0 +1,636 @@
+{
+  "complete": true,
+  "records": 12,
+  "cells": [
+    {
+      "source": "wide-4",
+      "passes": [],
+      "cases": [
+        "stress-wide-4-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 1.6710634670000672,
+        "median": 1.6710634670000672,
+        "max": 1.6710634670000672,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 173654016,
+        "median": 173654016,
+        "max": 173654016,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 85942272,
+        "median": 85942272,
+        "max": 85942272,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 7421864,
+        "median": 7421864,
+        "max": 7421864,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "wide-4",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-wide-4-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 32.180595593000135,
+        "median": 32.180595593000135,
+        "max": 32.180595593000135,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 373501952,
+        "median": 373501952,
+        "max": 373501952,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 321384448,
+        "median": 321384448,
+        "max": 321384448,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 91.04036182158453,
+        "median": 91.04036182158453,
+        "max": 91.04036182158453,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 2918754,
+        "median": 2918754,
+        "max": 2918754,
+        "stdev": 0
+      },
+      "exe_bytes": {
+        "n": 1,
+        "min": 8528992,
+        "median": 8528992,
+        "max": 8528992,
+        "stdev": 0
+      },
+      "object_bytes": {
+        "n": 1,
+        "min": 696936,
+        "median": 696936,
+        "max": 696936,
+        "stdev": 0
+      }
+    },
+    {
+      "source": "wide-16",
+      "passes": [],
+      "cases": [
+        "stress-wide-16-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 1.6707591970000522,
+        "median": 1.6707591970000522,
+        "max": 1.6707591970000522,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 173596672,
+        "median": 173596672,
+        "max": 173596672,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 82960384,
+        "median": 82960384,
+        "max": 82960384,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 7430056,
+        "median": 7430056,
+        "max": 7430056,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "wide-16",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-wide-16-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "rejected": 1
+      },
+      "codes": {
+        "X11-CLI-OBF-008": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 17.77973410499999,
+        "median": 17.77973410499999,
+        "max": 17.77973410499999,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 356491264,
+        "median": 356491264,
+        "max": 356491264,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 304005120,
+        "median": 304005120,
+        "max": 304005120,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 26.063179397388197,
+        "median": 26.063179397388197,
+        "max": 26.063179397388197,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 1786240,
+        "median": 1786240,
+        "max": 1786240,
+        "stdev": 0
+      },
+      "exe_bytes": null,
+      "object_bytes": null
+    },
+    {
+      "source": "wide-64",
+      "passes": [],
+      "cases": [
+        "stress-wide-64-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 1.7207685519999814,
+        "median": 1.7207685519999814,
+        "max": 1.7207685519999814,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 175742976,
+        "median": 175742976,
+        "max": 175742976,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 82821120,
+        "median": 82821120,
+        "max": 82821120,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 7462824,
+        "median": 7462824,
+        "max": 7462824,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "wide-64",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-wide-64-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "rejected": 1
+      },
+      "codes": {
+        "X11-CLI-OBF-008": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 18.332427898999867,
+        "median": 18.332427898999867,
+        "max": 18.332427898999867,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 357363712,
+        "median": 357363712,
+        "max": 357363712,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 304873472,
+        "median": 304873472,
+        "max": 304873472,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 9.153838717696125,
+        "median": 9.153838717696125,
+        "max": 9.153838717696125,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 1988525,
+        "median": 1988525,
+        "max": 1988525,
+        "stdev": 0
+      },
+      "exe_bytes": null,
+      "object_bytes": null
+    },
+    {
+      "source": "deep-8",
+      "passes": [],
+      "cases": [
+        "stress-deep-8-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 1.6715066330000354,
+        "median": 1.6715066330000354,
+        "max": 1.6715066330000354,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 173395968,
+        "median": 173395968,
+        "max": 173395968,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 82808832,
+        "median": 82808832,
+        "max": 82808832,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 7268304,
+        "median": 7268304,
+        "max": 7268304,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "deep-8",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-deep-8-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 32.63396489499996,
+        "median": 32.63396489499996,
+        "max": 32.63396489499996,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 373866496,
+        "median": 373866496,
+        "max": 373866496,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 322330624,
+        "median": 322330624,
+        "max": 322330624,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 88.91064710308503,
+        "median": 88.91064710308503,
+        "max": 88.91064710308503,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 2835894,
+        "median": 2835894,
+        "max": 2835894,
+        "stdev": 0
+      },
+      "exe_bytes": {
+        "n": 1,
+        "min": 8371880,
+        "median": 8371880,
+        "max": 8371880,
+        "stdev": 0
+      },
+      "object_bytes": {
+        "n": 1,
+        "min": 689664,
+        "median": 689664,
+        "max": 689664,
+        "stdev": 0
+      }
+    },
+    {
+      "source": "deep-24",
+      "passes": [],
+      "cases": [
+        "stress-deep-24-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 1.6713481750000483,
+        "median": 1.6713481750000483,
+        "max": 1.6713481750000483,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 173658112,
+        "median": 173658112,
+        "max": 173658112,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 86155264,
+        "median": 86155264,
+        "max": 86155264,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 7272400,
+        "median": 7272400,
+        "max": 7272400,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "deep-24",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-deep-24-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "rejected": 1
+      },
+      "codes": {
+        "X11-CLI-OBF-008": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 17.57924722300004,
+        "median": 17.57924722300004,
+        "max": 17.57924722300004,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 356417536,
+        "median": 356417536,
+        "max": 356417536,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 303370240,
+        "median": 303370240,
+        "max": 303370240,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 30.714979998596394,
+        "median": 30.714979998596394,
+        "max": 30.714979998596394,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 1750631,
+        "median": 1750631,
+        "max": 1750631,
+        "stdev": 0
+      },
+      "exe_bytes": null,
+      "object_bytes": null
+    },
+    {
+      "source": "nested-loops",
+      "passes": [],
+      "cases": [
+        "stress-nested-loops-O0-plain-1"
+      ],
+      "statuses": {
+        "success": 1
+      },
+      "codes": {
+        "None": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 1.6713978290001705,
+        "median": 1.6713978290001705,
+        "max": 1.6713978290001705,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 173907968,
+        "median": 173907968,
+        "max": 173907968,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 83124224,
+        "median": 83124224,
+        "max": 83124224,
+        "stdev": 0
+      },
+      "ir_growth": null,
+      "ir_bytes": null,
+      "exe_bytes": {
+        "n": 1,
+        "min": 7415792,
+        "median": 7415792,
+        "max": 7415792,
+        "stdev": 0
+      },
+      "object_bytes": null
+    },
+    {
+      "source": "nested-loops",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "cases": [
+        "stress-nested-loops-O0-sub-bcf-fla-1"
+      ],
+      "statuses": {
+        "rejected": 1
+      },
+      "codes": {
+        "X11-CLI-OBF-008": 1
+      },
+      "wall": {
+        "n": 1,
+        "min": 17.578848233999906,
+        "median": 17.578848233999906,
+        "max": 17.578848233999906,
+        "stdev": 0
+      },
+      "tree_rss": {
+        "n": 1,
+        "min": 355434496,
+        "median": 355434496,
+        "max": 355434496,
+        "stdev": 0
+      },
+      "process_rss": {
+        "n": 1,
+        "min": 302993408,
+        "median": 302993408,
+        "max": 302993408,
+        "stdev": 0
+      },
+      "ir_growth": {
+        "n": 1,
+        "min": 14.376373843599273,
+        "median": 14.376373843599273,
+        "max": 14.376373843599273,
+        "stdev": 0
+      },
+      "ir_bytes": {
+        "n": 1,
+        "min": 363636,
+        "median": 363636,
+        "max": 363636,
+        "stdev": 0
+      },
+      "exe_bytes": null,
+      "object_bytes": null
+    }
+  ],
+  "measurement": {
+    "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+    "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+    "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "host": {
+      "system": "Linux",
+      "node": "xiaoCZX",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "python": "3.14.4",
+    "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+    "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+    "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+  },
+  "release_authorized": false
+}

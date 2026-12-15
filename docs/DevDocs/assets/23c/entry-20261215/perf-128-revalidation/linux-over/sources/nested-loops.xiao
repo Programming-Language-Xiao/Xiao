@@ -1,0 +1,8 @@
+total = 0
+for left in [1, 2]
+    for right in [1, 2]
+        if left == right
+            total = total + left
+        else
+            total = total + right
+print(total)

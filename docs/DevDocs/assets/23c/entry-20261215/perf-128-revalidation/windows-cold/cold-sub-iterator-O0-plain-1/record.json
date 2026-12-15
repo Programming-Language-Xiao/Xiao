@@ -1,0 +1,252 @@
+{
+  "case": "cold-sub-iterator-O0-plain-1",
+  "group": "cold",
+  "source": "sub-iterator",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "level": 0,
+  "passes": [],
+  "trial": 1,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-1\\sub-iterator.xiao",
+    "-o",
+    "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-1\\artifact.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-1\\artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 12.536744399985764,
+  "sampled_tree_peak_rss": 109801472,
+  "process_peaks": [
+    {
+      "pid": 56576,
+      "ppid": 66220,
+      "name": "bun.exe",
+      "rss": 29794304,
+      "peak_rss": 45072384
+    },
+    {
+      "pid": 8064,
+      "ppid": 56576,
+      "name": "cmd.exe",
+      "rss": 9658368,
+      "peak_rss": 9658368
+    },
+    {
+      "pid": 79712,
+      "ppid": 8064,
+      "name": "conhost.exe",
+      "rss": 9158656,
+      "peak_rss": 9158656
+    },
+    {
+      "pid": 33960,
+      "ppid": 56576,
+      "name": "cmd.exe",
+      "rss": 9560064,
+      "peak_rss": 9560064
+    },
+    {
+      "pid": 73808,
+      "ppid": 33960,
+      "name": "conhost.exe",
+      "rss": 9154560,
+      "peak_rss": 9154560
+    },
+    {
+      "pid": 50944,
+      "ppid": 56576,
+      "name": "cmd.exe",
+      "rss": 9289728,
+      "peak_rss": 9289728
+    },
+    {
+      "pid": 62312,
+      "ppid": 50944,
+      "name": "conhost.exe",
+      "rss": 9162752,
+      "peak_rss": 9162752
+    },
+    {
+      "pid": 69280,
+      "ppid": 56576,
+      "name": "cmd.exe",
+      "rss": 9183232,
+      "peak_rss": 9728000
+    },
+    {
+      "pid": 32544,
+      "ppid": 69280,
+      "name": "conhost.exe",
+      "rss": 9162752,
+      "peak_rss": 9162752
+    },
+    {
+      "pid": 54148,
+      "ppid": 69280,
+      "name": "rustup.exe",
+      "rss": 12611584,
+      "peak_rss": 12611584
+    },
+    {
+      "pid": 24496,
+      "ppid": 56576,
+      "name": "cmd.exe",
+      "rss": 9441280,
+      "peak_rss": 9441280
+    },
+    {
+      "pid": 37028,
+      "ppid": 24496,
+      "name": "conhost.exe",
+      "rss": 9166848,
+      "peak_rss": 9166848
+    },
+    {
+      "pid": 68120,
+      "ppid": 56576,
+      "name": "cmd.exe",
+      "rss": 9445376,
+      "peak_rss": 9445376
+    },
+    {
+      "pid": 68632,
+      "ppid": 68120,
+      "name": "conhost.exe",
+      "rss": 9166848,
+      "peak_rss": 9166848
+    },
+    {
+      "pid": 52448,
+      "ppid": 68120,
+      "name": "clang.exe",
+      "rss": 16314368,
+      "peak_rss": 16433152
+    },
+    {
+      "pid": 81860,
+      "ppid": 56576,
+      "name": "23c4a-core.exe",
+      "rss": 2576384,
+      "peak_rss": 55652352
+    },
+    {
+      "pid": 50528,
+      "ppid": 81860,
+      "name": "conhost.exe",
+      "rss": 8974336,
+      "peak_rss": 9441280
+    },
+    {
+      "pid": 79244,
+      "ppid": 81860,
+      "name": "rustup.exe",
+      "rss": 8916992,
+      "peak_rss": 13611008
+    },
+    {
+      "pid": 70172,
+      "ppid": 81860,
+      "name": "rustup.exe",
+      "rss": 13475840,
+      "peak_rss": 13475840
+    },
+    {
+      "pid": 72424,
+      "ppid": 81860,
+      "name": "clang.exe",
+      "rss": 16248832,
+      "peak_rss": 16248832
+    }
+  ],
+  "sample_count": 144,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.17477840004721656,
+    "mean": 0.08670215454551723
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxo92quf-7igr63ws",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-1\\artifact.exe",
+      "llvm_ir_output": "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-1\\artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+      "uses_runtime": true,
+      "runtime_components": [
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "5c239f6ca88ed4466943c441ce902eeed099197206ffa01e2c5f2ab787c32727",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_array_new",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_release_weak"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 1288192,
+  "exe_sha256": "5c239f6ca88ed4466943c441ce902eeed099197206ffa01e2c5f2ab787c32727",
+  "runtime_seconds": 24.626612699998077,
+  "runtime_exit": 0,
+  "stdout_hex": "310a",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}

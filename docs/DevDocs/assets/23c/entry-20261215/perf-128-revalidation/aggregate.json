@@ -1,0 +1,2796 @@
+{
+  "windows-cold": {
+    "complete": true,
+    "records": 50,
+    "cells": [
+      {
+        "source": "condition-no-else",
+        "passes": [],
+        "cases": [
+          "cold-condition-no-else-O0-plain-1",
+          "cold-condition-no-else-O0-plain-2",
+          "cold-condition-no-else-O0-plain-3",
+          "cold-condition-no-else-O0-plain-4",
+          "cold-condition-no-else-O0-plain-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 7.623780499969143,
+          "median": 12.69619160000002,
+          "max": 12.741168999986257,
+          "stdev": 2.274733503265092
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 108900352,
+          "median": 127979520,
+          "max": 133996544,
+          "stdev": 11924703.800596273
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 49463296,
+          "median": 55541760,
+          "max": 55619584,
+          "stdev": 2725051.5921897697
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 5,
+          "min": 1057280,
+          "median": 1057280,
+          "max": 1057280,
+          "stdev": 0.0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "fla"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-fla-1",
+          "cold-condition-no-else-O0-fla-2",
+          "cold-condition-no-else-O0-fla-3",
+          "cold-condition-no-else-O0-fla-4",
+          "cold-condition-no-else-O0-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 44.46216649998678,
+          "median": 44.70826980000129,
+          "max": 46.33731129998341,
+          "stdev": 0.785720546281534
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 218591232,
+          "median": 219705344,
+          "max": 221405184,
+          "stdev": 1024012.2879262728
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 166432768,
+          "median": 166518784,
+          "max": 167661568,
+          "stdev": 513206.0802632798
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 6.2623549232497195,
+          "median": 6.2623549232497195,
+          "max": 6.2623549232497195,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 66907,
+          "median": 66907,
+          "max": 66907,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1149952,
+          "median": 1149952,
+          "max": 1149952,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 95157,
+          "median": 95157,
+          "max": 95157,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "bcf"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-bcf-1",
+          "cold-condition-no-else-O0-bcf-2",
+          "cold-condition-no-else-O0-bcf-3",
+          "cold-condition-no-else-O0-bcf-4",
+          "cold-condition-no-else-O0-bcf-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 29.363486899994314,
+          "median": 44.49471470003482,
+          "max": 44.99069210002199,
+          "stdev": 6.842232594094644
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 219877376,
+          "median": 220930048,
+          "max": 221106176,
+          "stdev": 503063.17626000015
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 166514688,
+          "median": 167014400,
+          "max": 167665664,
+          "stdev": 447865.33839001204
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 18.433264694870836,
+          "median": 18.433264694870836,
+          "max": 18.433264694870836,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 196941,
+          "median": 196941,
+          "max": 196941,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1148928,
+          "median": 1148928,
+          "max": 1148928,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 94422,
+          "median": 94422,
+          "max": 94422,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "sub"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-sub-1",
+          "cold-condition-no-else-O0-sub-2",
+          "cold-condition-no-else-O0-sub-3",
+          "cold-condition-no-else-O0-sub-4",
+          "cold-condition-no-else-O0-sub-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 29.542289699951652,
+          "median": 44.24415659997612,
+          "max": 44.854271900025196,
+          "stdev": 6.669527092794008
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 219643904,
+          "median": 220315648,
+          "max": 220876800,
+          "stdev": 456061.596625719
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 166391808,
+          "median": 167088128,
+          "max": 167329792,
+          "stdev": 382920.1413809412
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 1.1988019468363909,
+          "median": 1.1988019468363909,
+          "max": 1.1988019468363909,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 12808,
+          "median": 12808,
+          "max": 12808,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1145856,
+          "median": 1145856,
+          "max": 1145856,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 91061,
+          "median": 91061,
+          "max": 91061,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-bcf-fla-1",
+          "cold-condition-no-else-O0-bcf-fla-2",
+          "cold-condition-no-else-O0-bcf-fla-3",
+          "cold-condition-no-else-O0-bcf-fla-4",
+          "cold-condition-no-else-O0-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 44.44734379998408,
+          "median": 44.58650159998797,
+          "max": 44.90576269995654,
+          "stdev": 0.18034926761313544
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 220594176,
+          "median": 221827072,
+          "max": 222502912,
+          "stdev": 796181.6979679952
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 167657472,
+          "median": 168013824,
+          "max": 169074688,
+          "stdev": 650542.2919380415
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 55.91735305129165,
+          "median": 55.91735305129165,
+          "max": 55.91735305129165,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 597421,
+          "median": 597421,
+          "max": 597421,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1206272,
+          "median": 1206272,
+          "max": 1206272,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 151909,
+          "median": 151909,
+          "max": 151909,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-sub-bcf-fla-1",
+          "cold-condition-no-else-O0-sub-bcf-fla-2",
+          "cold-condition-no-else-O0-sub-bcf-fla-3",
+          "cold-condition-no-else-O0-sub-bcf-fla-4",
+          "cold-condition-no-else-O0-sub-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 44.559367200010456,
+          "median": 44.64585830003489,
+          "max": 45.10674469999503,
+          "stdev": 0.22487898590208277
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 220459008,
+          "median": 221827072,
+          "max": 222752768,
+          "stdev": 837987.9458875288
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 167104512,
+          "median": 168321024,
+          "max": 168828928,
+          "stdev": 657289.9582497819
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 55.97295020591539,
+          "median": 55.97295020591539,
+          "max": 55.97295020591539,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 598015,
+          "median": 598015,
+          "max": 598015,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1206784,
+          "median": 1206784,
+          "max": 1206784,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 151844,
+          "median": 151844,
+          "max": 151844,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "sub-iterator",
+        "passes": [],
+        "cases": [
+          "cold-sub-iterator-O0-plain-1",
+          "cold-sub-iterator-O0-plain-2",
+          "cold-sub-iterator-O0-plain-3",
+          "cold-sub-iterator-O0-plain-4",
+          "cold-sub-iterator-O0-plain-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 12.536744399985764,
+          "median": 12.584530099993572,
+          "max": 12.611062399984803,
+          "stdev": 0.03091499716598416
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 79572992,
+          "median": 109801472,
+          "max": 134983680,
+          "stdev": 22691877.226251055
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 44064768,
+          "median": 55660544,
+          "max": 55697408,
+          "stdev": 5191313.932340751
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 5,
+          "min": 1288192,
+          "median": 1288192,
+          "max": 1288192,
+          "stdev": 0.0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "sub-iterator",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-sub-iterator-O0-sub-bcf-fla-1",
+          "cold-sub-iterator-O0-sub-bcf-fla-2",
+          "cold-sub-iterator-O0-sub-bcf-fla-3",
+          "cold-sub-iterator-O0-sub-bcf-fla-4",
+          "cold-sub-iterator-O0-sub-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 44.57716119999532,
+          "median": 44.77979310002411,
+          "max": 45.268180200015195,
+          "stdev": 0.27236970139987193
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 221323264,
+          "median": 222392320,
+          "max": 223297536,
+          "stdev": 729369.8331683317
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 168927232,
+          "median": 169336832,
+          "max": 170024960,
+          "stdev": 418249.537703032
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 92.29442798294428,
+          "median": 92.29442798294428,
+          "max": 92.29442798294428,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 1277078,
+          "median": 1277078,
+          "max": 1277078,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1546240,
+          "median": 1546240,
+          "max": 1546240,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 261707,
+          "median": 261707,
+          "max": 261707,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "arithmetic-iterator",
+        "passes": [],
+        "cases": [
+          "cold-arithmetic-iterator-O0-plain-1",
+          "cold-arithmetic-iterator-O0-plain-2",
+          "cold-arithmetic-iterator-O0-plain-3",
+          "cold-arithmetic-iterator-O0-plain-4",
+          "cold-arithmetic-iterator-O0-plain-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 7.532352199952584,
+          "median": 12.574798799993005,
+          "max": 12.623511000012513,
+          "stdev": 2.2651867527126166
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 82341888,
+          "median": 114249728,
+          "max": 131997696,
+          "stdev": 18461895.35205475
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 44183552,
+          "median": 45043712,
+          "max": 56348672,
+          "stdev": 5111173.21186782
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 5,
+          "min": 1467904,
+          "median": 1467904,
+          "max": 1467904,
+          "stdev": 0.0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "arithmetic-iterator",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-1",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-2",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-3",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-4",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 39.959256700007245,
+          "median": 44.93174550001277,
+          "max": 45.96377669996582,
+          "stdev": 2.389040691198008
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 225878016,
+          "median": 226770944,
+          "max": 227590144,
+          "stdev": 624452.6302585329
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 172683264,
+          "median": 173379584,
+          "max": 173711360,
+          "stdev": 394530.07094922435
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 77.26638017931985,
+          "median": 77.26638017931985,
+          "max": 77.26638017931985,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 2912788,
+          "median": 2912788,
+          "max": 2912788,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 1960448,
+          "median": 1960448,
+          "max": 1960448,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 503206,
+          "median": 503206,
+          "max": 503206,
+          "stdev": 0.0
+        }
+      }
+    ],
+    "measurement": {
+      "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "host": {
+        "system": "Windows",
+        "node": "xiaoCZX",
+        "release": "11",
+        "version": "10.0.26300",
+        "machine": "AMD64",
+        "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+      },
+      "python": "3.12.10",
+      "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+      "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+      "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+    },
+    "release_authorized": false
+  },
+  "windows-stress": {
+    "complete": true,
+    "records": 14,
+    "cells": [
+      {
+        "source": "wide-4",
+        "passes": [],
+        "cases": [
+          "stress-wide-4-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.607656800013501,
+          "median": 12.607656800013501,
+          "max": 12.607656800013501,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 82542592,
+          "median": 82542592,
+          "max": 82542592,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 46145536,
+          "median": 46145536,
+          "max": 46145536,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 1457664,
+          "median": 1457664,
+          "max": 1457664,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "wide-4",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-wide-4-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 45.91682690003654,
+          "median": 45.91682690003654,
+          "max": 45.91682690003654,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 226615296,
+          "median": 226615296,
+          "max": 226615296,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 172834816,
+          "median": 172834816,
+          "max": 172834816,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 84.58231769099383,
+          "median": 84.58231769099383,
+          "max": 84.58231769099383,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 2921727,
+          "median": 2921727,
+          "max": 2921727,
+          "stdev": 0
+        },
+        "exe_bytes": {
+          "n": 1,
+          "min": 1952768,
+          "median": 1952768,
+          "max": 1952768,
+          "stdev": 0
+        },
+        "object_bytes": {
+          "n": 1,
+          "min": 504235,
+          "median": 504235,
+          "max": 504235,
+          "stdev": 0
+        }
+      },
+      {
+        "source": "wide-16",
+        "passes": [],
+        "cases": [
+          "stress-wide-16-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.577240300015546,
+          "median": 12.577240300015546,
+          "max": 12.577240300015546,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 147705856,
+          "median": 147705856,
+          "max": 147705856,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 66072576,
+          "median": 66072576,
+          "max": 66072576,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 1466880,
+          "median": 1466880,
+          "max": 1466880,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "wide-16",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-wide-16-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 34.401808900001924,
+          "median": 34.401808900001924,
+          "max": 34.401808900001924,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 218992640,
+          "median": 218992640,
+          "max": 218992640,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 165855232,
+          "median": 165855232,
+          "max": 165855232,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 24.463686006825938,
+          "median": 24.463686006825938,
+          "max": 24.463686006825938,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 1791965,
+          "median": 1791965,
+          "max": 1791965,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "wide-64",
+        "passes": [],
+        "cases": [
+          "stress-wide-64-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.632093799998984,
+          "median": 12.632093799998984,
+          "max": 12.632093799998984,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 111026176,
+          "median": 111026176,
+          "max": 111026176,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 57458688,
+          "median": 57458688,
+          "max": 57458688,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 1503232,
+          "median": 1503232,
+          "max": 1503232,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "wide-64",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-wide-64-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 34.45744840003317,
+          "median": 34.45744840003317,
+          "max": 34.45744840003317,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 219308032,
+          "median": 219308032,
+          "max": 219308032,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 167739392,
+          "median": 167739392,
+          "max": 167739392,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 8.672349533033552,
+          "median": 8.672349533033552,
+          "max": 8.672349533033552,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 2005741,
+          "median": 2005741,
+          "max": 2005741,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "deep-8",
+        "passes": [],
+        "cases": [
+          "stress-deep-8-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.602646599989384,
+          "median": 12.602646599989384,
+          "max": 12.602646599989384,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 136212480,
+          "median": 136212480,
+          "max": 136212480,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 56340480,
+          "median": 56340480,
+          "max": 56340480,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 1294848,
+          "median": 1294848,
+          "max": 1294848,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "deep-8",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-deep-8-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 46.1236077999929,
+          "median": 46.1236077999929,
+          "max": 46.1236077999929,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 225021952,
+          "median": 225021952,
+          "max": 225021952,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 172720128,
+          "median": 172720128,
+          "max": 172720128,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 81.65718558568922,
+          "median": 81.65718558568922,
+          "max": 81.65718558568922,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 2839302,
+          "median": 2839302,
+          "max": 2839302,
+          "stdev": 0
+        },
+        "exe_bytes": {
+          "n": 1,
+          "min": 1780224,
+          "median": 1780224,
+          "max": 1780224,
+          "stdev": 0
+        },
+        "object_bytes": {
+          "n": 1,
+          "min": 494756,
+          "median": 494756,
+          "max": 494756,
+          "stdev": 0
+        }
+      },
+      {
+        "source": "deep-24",
+        "passes": [],
+        "cases": [
+          "stress-deep-24-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.602734299958684,
+          "median": 12.602734299958684,
+          "max": 12.602734299958684,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 81469440,
+          "median": 81469440,
+          "max": 81469440,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 45461504,
+          "median": 45461504,
+          "max": 45461504,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 1300992,
+          "median": 1300992,
+          "max": 1300992,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "deep-24",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-deep-24-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 29.354586700035725,
+          "median": 29.354586700035725,
+          "max": 29.354586700035725,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 219840512,
+          "median": 219840512,
+          "max": 219840512,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 166223872,
+          "median": 166223872,
+          "max": 166223872,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 28.359175963447907,
+          "median": 28.359175963447907,
+          "max": 28.359175963447907,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 1756539,
+          "median": 1756539,
+          "max": 1756539,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "nested-loops",
+        "passes": [],
+        "cases": [
+          "stress-nested-loops-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.614019100030418,
+          "median": 12.614019100030418,
+          "max": 12.614019100030418,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 108478464,
+          "median": 108478464,
+          "max": 108478464,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 55988224,
+          "median": 55988224,
+          "max": 55988224,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 1454080,
+          "median": 1454080,
+          "max": 1454080,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "nested-loops",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-nested-loops-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 34.1630945999641,
+          "median": 34.1630945999641,
+          "max": 34.1630945999641,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 218365952,
+          "median": 218365952,
+          "max": 218365952,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 164937728,
+          "median": 164937728,
+          "max": 164937728,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 13.458816171872126,
+          "median": 13.458816171872126,
+          "max": 13.458816171872126,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 365851,
+          "median": 365851,
+          "max": 365851,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "condition-empty",
+        "passes": [],
+        "cases": [
+          "stress-condition-empty-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 12.453346200054511,
+          "median": 12.453346200054511,
+          "max": 12.453346200054511,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 80060416,
+          "median": 80060416,
+          "max": 80060416,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 45039616,
+          "median": 45039616,
+          "max": 45039616,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 118784,
+          "median": 118784,
+          "max": 118784,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "condition-empty",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-condition-empty-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-007": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 34.189118699985556,
+          "median": 34.189118699985556,
+          "max": 34.189118699985556,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 218226688,
+          "median": 218226688,
+          "max": 218226688,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 165044224,
+          "median": 165044224,
+          "max": 165044224,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 177.69076305220884,
+          "median": 177.69076305220884,
+          "max": 177.69076305220884,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 88490,
+          "median": 88490,
+          "max": 88490,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      }
+    ],
+    "measurement": {
+      "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "host": {
+        "system": "Windows",
+        "node": "xiaoCZX",
+        "release": "11",
+        "version": "10.0.26300",
+        "machine": "AMD64",
+        "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+      },
+      "python": "3.12.10",
+      "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+      "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+      "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+    },
+    "release_authorized": false
+  },
+  "linux-cold": {
+    "complete": true,
+    "records": 50,
+    "cells": [
+      {
+        "source": "condition-no-else",
+        "passes": [],
+        "cases": [
+          "cold-condition-no-else-O0-plain-1",
+          "cold-condition-no-else-O0-plain-2",
+          "cold-condition-no-else-O0-plain-3",
+          "cold-condition-no-else-O0-plain-4",
+          "cold-condition-no-else-O0-plain-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 1.6708027669999996,
+          "median": 1.7208226059999987,
+          "max": 3.4794576359999994,
+          "stdev": 0.7930817574197253
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 171700224,
+          "median": 172756992,
+          "max": 173084672,
+          "stdev": 571479.3452953483
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 82477056,
+          "median": 85504000,
+          "max": 86077440,
+          "stdev": 1810882.318655522
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 5,
+          "min": 7036960,
+          "median": 7036960,
+          "max": 7036960,
+          "stdev": 0.0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "fla"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-fla-1",
+          "cold-condition-no-else-O0-fla-2",
+          "cold-condition-no-else-O0-fla-3",
+          "cold-condition-no-else-O0-fla-4",
+          "cold-condition-no-else-O0-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 32.535331868000014,
+          "median": 33.53729230699999,
+          "max": 35.345694910000006,
+          "stdev": 1.1307407996773235
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 361537536,
+          "median": 362135552,
+          "max": 362676224,
+          "stdev": 479193.48905092606
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 310702080,
+          "median": 311115776,
+          "max": 311562240,
+          "stdev": 334299.8522572213
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 6.767934224049332,
+          "median": 6.767934224049332,
+          "max": 6.767934224049332,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 65852,
+          "median": 65852,
+          "max": 65852,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 7770936,
+          "median": 7770936,
+          "max": 7770936,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 298560,
+          "median": 298560,
+          "max": 298560,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "bcf"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-bcf-1",
+          "cold-condition-no-else-O0-bcf-2",
+          "cold-condition-no-else-O0-bcf-3",
+          "cold-condition-no-else-O0-bcf-4",
+          "cold-condition-no-else-O0-bcf-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 32.28115272399998,
+          "median": 32.382921461000024,
+          "max": 33.03634192699997,
+          "stdev": 0.3033178126911632
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 361394176,
+          "median": 362262528,
+          "max": 362565632,
+          "stdev": 446666.8750073146
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 311083008,
+          "median": 311128064,
+          "max": 311517184,
+          "stdev": 182154.60489155908
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 20.132168550873587,
+          "median": 20.132168550873587,
+          "max": 20.132168550873587,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 195886,
+          "median": 195886,
+          "max": 195886,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 7770488,
+          "median": 7770488,
+          "max": 7770488,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 298112,
+          "median": 298112,
+          "max": 298112,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "sub"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-sub-1",
+          "cold-condition-no-else-O0-sub-2",
+          "cold-condition-no-else-O0-sub-3",
+          "cold-condition-no-else-O0-sub-4",
+          "cold-condition-no-else-O0-sub-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 32.128880865999975,
+          "median": 32.53216473600003,
+          "max": 32.78248104900007,
+          "stdev": 0.2910629955857156
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 361607168,
+          "median": 361873408,
+          "max": 362348544,
+          "stdev": 300957.0667374335
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 310853632,
+          "median": 311222272,
+          "max": 311308288,
+          "stdev": 217986.48783078275
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 1.2079136690647483,
+          "median": 1.2079136690647483,
+          "max": 1.2079136690647483,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 11753,
+          "median": 11753,
+          "max": 11753,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 7767160,
+          "median": 7767160,
+          "max": 7767160,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 294784,
+          "median": 294784,
+          "max": 294784,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-bcf-fla-1",
+          "cold-condition-no-else-O0-bcf-fla-2",
+          "cold-condition-no-else-O0-bcf-fla-3",
+          "cold-condition-no-else-O0-bcf-fla-4",
+          "cold-condition-no-else-O0-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 32.480865967,
+          "median": 32.73231490399996,
+          "max": 33.08312131100001,
+          "stdev": 0.2534741445995871
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 362708992,
+          "median": 363417600,
+          "max": 364183552,
+          "stdev": 580914.7577646828
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 312393728,
+          "median": 312479744,
+          "max": 313094144,
+          "stdev": 301986.6106488829
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 61.291469681397736,
+          "median": 61.291469681397736,
+          "max": 61.291469681397736,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 596366,
+          "median": 596366,
+          "max": 596366,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 7824600,
+          "median": 7824600,
+          "max": 7824600,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 352232,
+          "median": 352232,
+          "max": 352232,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "condition-no-else",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-condition-no-else-O0-sub-bcf-fla-1",
+          "cold-condition-no-else-O0-sub-bcf-fla-2",
+          "cold-condition-no-else-O0-sub-bcf-fla-3",
+          "cold-condition-no-else-O0-sub-bcf-fla-4",
+          "cold-condition-no-else-O0-sub-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 31.980741482999974,
+          "median": 32.18002147000004,
+          "max": 32.779661543999964,
+          "stdev": 0.33604095614877993
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 362295296,
+          "median": 363319296,
+          "max": 363970560,
+          "stdev": 661136.779806418
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 312176640,
+          "median": 312823808,
+          "max": 312987648,
+          "stdev": 363052.12030891655
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 61.35251798561151,
+          "median": 61.35251798561151,
+          "max": 61.35251798561151,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 596960,
+          "median": 596960,
+          "max": 596960,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 7824536,
+          "median": 7824536,
+          "max": 7824536,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 352168,
+          "median": 352168,
+          "max": 352168,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "sub-iterator",
+        "passes": [],
+        "cases": [
+          "cold-sub-iterator-O0-plain-1",
+          "cold-sub-iterator-O0-plain-2",
+          "cold-sub-iterator-O0-plain-3",
+          "cold-sub-iterator-O0-plain-4",
+          "cold-sub-iterator-O0-plain-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 1.6705927369999927,
+          "median": 1.720889871000054,
+          "max": 1.7709999019999714,
+          "stdev": 0.04189725652572448
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 172269568,
+          "median": 173490176,
+          "max": 174223360,
+          "stdev": 826557.1709126962
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 82624512,
+          "median": 82812928,
+          "max": 85663744,
+          "stdev": 1285034.731832568
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 5,
+          "min": 7254016,
+          "median": 7254016,
+          "max": 7254016,
+          "stdev": 0.0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "sub-iterator",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-sub-iterator-O0-sub-bcf-fla-1",
+          "cold-sub-iterator-O0-sub-bcf-fla-2",
+          "cold-sub-iterator-O0-sub-bcf-fla-3",
+          "cold-sub-iterator-O0-sub-bcf-fla-4",
+          "cold-sub-iterator-O0-sub-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 32.23190440799999,
+          "median": 32.382541138999954,
+          "max": 33.485867654,
+          "stdev": 0.5108031885878336
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 365723648,
+          "median": 365912064,
+          "max": 366870528,
+          "stdev": 478227.9533310448
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 315068416,
+          "median": 315392000,
+          "max": 315621376,
+          "stdev": 207028.38866976675
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 99.46601184908013,
+          "median": 99.46601184908013,
+          "max": 99.46601184908013,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 1275950,
+          "median": 1275950,
+          "max": 1275950,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 8136960,
+          "median": 8136960,
+          "max": 8136960,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 459472,
+          "median": 459472,
+          "max": 459472,
+          "stdev": 0.0
+        }
+      },
+      {
+        "source": "arithmetic-iterator",
+        "passes": [],
+        "cases": [
+          "cold-arithmetic-iterator-O0-plain-1",
+          "cold-arithmetic-iterator-O0-plain-2",
+          "cold-arithmetic-iterator-O0-plain-3",
+          "cold-arithmetic-iterator-O0-plain-4",
+          "cold-arithmetic-iterator-O0-plain-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 1.670786119000013,
+          "median": 1.7208446140000433,
+          "max": 1.77082403899999,
+          "stdev": 0.04187521480700204
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 172580864,
+          "median": 173858816,
+          "max": 174120960,
+          "stdev": 678132.3547508996
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 82866176,
+          "median": 83075072,
+          "max": 85848064,
+          "stdev": 1266904.1225488218
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 5,
+          "min": 7430984,
+          "median": 7430984,
+          "max": 7430984,
+          "stdev": 0.0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "arithmetic-iterator",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-1",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-2",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-3",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-4",
+          "cold-arithmetic-iterator-O0-sub-bcf-fla-5"
+        ],
+        "statuses": {
+          "success": 5
+        },
+        "codes": {
+          "None": 5
+        },
+        "wall": {
+          "n": 5,
+          "min": 32.183134466999945,
+          "median": 32.32936306600004,
+          "max": 33.33680136499993,
+          "stdev": 0.46716260621822586
+        },
+        "tree_rss": {
+          "n": 5,
+          "min": 371761152,
+          "median": 372408320,
+          "max": 373600256,
+          "stdev": 825389.2275449202
+        },
+        "process_rss": {
+          "n": 5,
+          "min": 321363968,
+          "median": 321753088,
+          "max": 321937408,
+          "stdev": 217524.2108014646
+        },
+        "ir_growth": {
+          "n": 5,
+          "min": 83.55524282719205,
+          "median": 83.55524282719205,
+          "max": 83.55524282719205,
+          "stdev": 0.0
+        },
+        "ir_bytes": {
+          "n": 5,
+          "min": 2909310,
+          "median": 2909310,
+          "max": 2909310,
+          "stdev": 0.0
+        },
+        "exe_bytes": {
+          "n": 5,
+          "min": 8532584,
+          "median": 8532584,
+          "max": 8532584,
+          "stdev": 0.0
+        },
+        "object_bytes": {
+          "n": 5,
+          "min": 693928,
+          "median": 693928,
+          "max": 693928,
+          "stdev": 0.0
+        }
+      }
+    ],
+    "measurement": {
+      "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "host": {
+        "system": "Linux",
+        "node": "xiaoCZX",
+        "release": "6.18.58.1-microsoft-standard-WSL2",
+        "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+        "machine": "x86_64",
+        "processor": ""
+      },
+      "python": "3.14.4",
+      "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+      "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+      "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+    },
+    "release_authorized": false
+  },
+  "linux-stress": {
+    "complete": true,
+    "records": 12,
+    "cells": [
+      {
+        "source": "wide-4",
+        "passes": [],
+        "cases": [
+          "stress-wide-4-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 1.6710634670000672,
+          "median": 1.6710634670000672,
+          "max": 1.6710634670000672,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 173654016,
+          "median": 173654016,
+          "max": 173654016,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 85942272,
+          "median": 85942272,
+          "max": 85942272,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 7421864,
+          "median": 7421864,
+          "max": 7421864,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "wide-4",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-wide-4-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 32.180595593000135,
+          "median": 32.180595593000135,
+          "max": 32.180595593000135,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 373501952,
+          "median": 373501952,
+          "max": 373501952,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 321384448,
+          "median": 321384448,
+          "max": 321384448,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 91.04036182158453,
+          "median": 91.04036182158453,
+          "max": 91.04036182158453,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 2918754,
+          "median": 2918754,
+          "max": 2918754,
+          "stdev": 0
+        },
+        "exe_bytes": {
+          "n": 1,
+          "min": 8528992,
+          "median": 8528992,
+          "max": 8528992,
+          "stdev": 0
+        },
+        "object_bytes": {
+          "n": 1,
+          "min": 696936,
+          "median": 696936,
+          "max": 696936,
+          "stdev": 0
+        }
+      },
+      {
+        "source": "wide-16",
+        "passes": [],
+        "cases": [
+          "stress-wide-16-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 1.6707591970000522,
+          "median": 1.6707591970000522,
+          "max": 1.6707591970000522,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 173596672,
+          "median": 173596672,
+          "max": 173596672,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 82960384,
+          "median": 82960384,
+          "max": 82960384,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 7430056,
+          "median": 7430056,
+          "max": 7430056,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "wide-16",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-wide-16-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 17.77973410499999,
+          "median": 17.77973410499999,
+          "max": 17.77973410499999,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 356491264,
+          "median": 356491264,
+          "max": 356491264,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 304005120,
+          "median": 304005120,
+          "max": 304005120,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 26.063179397388197,
+          "median": 26.063179397388197,
+          "max": 26.063179397388197,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 1786240,
+          "median": 1786240,
+          "max": 1786240,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "wide-64",
+        "passes": [],
+        "cases": [
+          "stress-wide-64-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 1.7207685519999814,
+          "median": 1.7207685519999814,
+          "max": 1.7207685519999814,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 175742976,
+          "median": 175742976,
+          "max": 175742976,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 82821120,
+          "median": 82821120,
+          "max": 82821120,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 7462824,
+          "median": 7462824,
+          "max": 7462824,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "wide-64",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-wide-64-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 18.332427898999867,
+          "median": 18.332427898999867,
+          "max": 18.332427898999867,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 357363712,
+          "median": 357363712,
+          "max": 357363712,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 304873472,
+          "median": 304873472,
+          "max": 304873472,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 9.153838717696125,
+          "median": 9.153838717696125,
+          "max": 9.153838717696125,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 1988525,
+          "median": 1988525,
+          "max": 1988525,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "deep-8",
+        "passes": [],
+        "cases": [
+          "stress-deep-8-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 1.6715066330000354,
+          "median": 1.6715066330000354,
+          "max": 1.6715066330000354,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 173395968,
+          "median": 173395968,
+          "max": 173395968,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 82808832,
+          "median": 82808832,
+          "max": 82808832,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 7268304,
+          "median": 7268304,
+          "max": 7268304,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "deep-8",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-deep-8-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 32.63396489499996,
+          "median": 32.63396489499996,
+          "max": 32.63396489499996,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 373866496,
+          "median": 373866496,
+          "max": 373866496,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 322330624,
+          "median": 322330624,
+          "max": 322330624,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 88.91064710308503,
+          "median": 88.91064710308503,
+          "max": 88.91064710308503,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 2835894,
+          "median": 2835894,
+          "max": 2835894,
+          "stdev": 0
+        },
+        "exe_bytes": {
+          "n": 1,
+          "min": 8371880,
+          "median": 8371880,
+          "max": 8371880,
+          "stdev": 0
+        },
+        "object_bytes": {
+          "n": 1,
+          "min": 689664,
+          "median": 689664,
+          "max": 689664,
+          "stdev": 0
+        }
+      },
+      {
+        "source": "deep-24",
+        "passes": [],
+        "cases": [
+          "stress-deep-24-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 1.6713481750000483,
+          "median": 1.6713481750000483,
+          "max": 1.6713481750000483,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 173658112,
+          "median": 173658112,
+          "max": 173658112,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 86155264,
+          "median": 86155264,
+          "max": 86155264,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 7272400,
+          "median": 7272400,
+          "max": 7272400,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "deep-24",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-deep-24-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 17.57924722300004,
+          "median": 17.57924722300004,
+          "max": 17.57924722300004,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 356417536,
+          "median": 356417536,
+          "max": 356417536,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 303370240,
+          "median": 303370240,
+          "max": 303370240,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 30.714979998596394,
+          "median": 30.714979998596394,
+          "max": 30.714979998596394,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 1750631,
+          "median": 1750631,
+          "max": 1750631,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      },
+      {
+        "source": "nested-loops",
+        "passes": [],
+        "cases": [
+          "stress-nested-loops-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 1.6713978290001705,
+          "median": 1.6713978290001705,
+          "max": 1.6713978290001705,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 173907968,
+          "median": 173907968,
+          "max": 173907968,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 83124224,
+          "median": 83124224,
+          "max": 83124224,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 7415792,
+          "median": 7415792,
+          "max": 7415792,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "nested-loops",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-nested-loops-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-008": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 17.578848233999906,
+          "median": 17.578848233999906,
+          "max": 17.578848233999906,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 355434496,
+          "median": 355434496,
+          "max": 355434496,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 302993408,
+          "median": 302993408,
+          "max": 302993408,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 14.376373843599273,
+          "median": 14.376373843599273,
+          "max": 14.376373843599273,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 363636,
+          "median": 363636,
+          "max": 363636,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      }
+    ],
+    "measurement": {
+      "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "host": {
+        "system": "Linux",
+        "node": "xiaoCZX",
+        "release": "6.18.58.1-microsoft-standard-WSL2",
+        "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+        "machine": "x86_64",
+        "processor": ""
+      },
+      "python": "3.14.4",
+      "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+      "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+      "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+    },
+    "release_authorized": false
+  },
+  "linux-over": {
+    "complete": true,
+    "records": 2,
+    "cells": [
+      {
+        "source": "condition-empty",
+        "passes": [],
+        "cases": [
+          "stress-condition-empty-O0-plain-1"
+        ],
+        "statuses": {
+          "success": 1
+        },
+        "codes": {
+          "None": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 3.1777335489998677,
+          "median": 3.1777335489998677,
+          "max": 3.1777335489998677,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 144683008,
+          "median": 144683008,
+          "max": 144683008,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 84393984,
+          "median": 84393984,
+          "max": 84393984,
+          "stdev": 0
+        },
+        "ir_growth": null,
+        "ir_bytes": null,
+        "exe_bytes": {
+          "n": 1,
+          "min": 15640,
+          "median": 15640,
+          "max": 15640,
+          "stdev": 0
+        },
+        "object_bytes": null
+      },
+      {
+        "source": "condition-empty",
+        "passes": [
+          "sub",
+          "bcf",
+          "fla"
+        ],
+        "cases": [
+          "stress-condition-empty-O0-sub-bcf-fla-1"
+        ],
+        "statuses": {
+          "rejected": 1
+        },
+        "codes": {
+          "X11-CLI-OBF-007": 1
+        },
+        "wall": {
+          "n": 1,
+          "min": 18.784148706999986,
+          "median": 18.784148706999986,
+          "max": 18.784148706999986,
+          "stdev": 0
+        },
+        "tree_rss": {
+          "n": 1,
+          "min": 354430976,
+          "median": 354430976,
+          "max": 354430976,
+          "stdev": 0
+        },
+        "process_rss": {
+          "n": 1,
+          "min": 302678016,
+          "median": 302678016,
+          "max": 302678016,
+          "stdev": 0
+        },
+        "ir_growth": {
+          "n": 1,
+          "min": 176.27888446215138,
+          "median": 176.27888446215138,
+          "max": 176.27888446215138,
+          "stdev": 0
+        },
+        "ir_bytes": {
+          "n": 1,
+          "min": 88492,
+          "median": 88492,
+          "max": 88492,
+          "stdev": 0
+        },
+        "exe_bytes": null,
+        "object_bytes": null
+      }
+    ],
+    "measurement": {
+      "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "host": {
+        "system": "Linux",
+        "node": "xiaoCZX",
+        "release": "6.18.58.1-microsoft-standard-WSL2",
+        "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+        "machine": "x86_64",
+        "processor": ""
+      },
+      "python": "3.14.4",
+      "budgets": "approved 128x / 64MiB / 300s / 1GiB",
+      "measurement": "20ms requested polling, actual timestamps recorded; Windows psutil working set, Linux /proc stat resident pages; tree sum sampled simultaneously; plugin shares opt address space; runner/snapshot/compression excluded",
+      "head": "4a0f2f8fb396e9347e54dceca981f08764dee47e"
+    },
+    "release_authorized": false
+  }
+}

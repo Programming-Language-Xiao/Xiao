@@ -1,0 +1,41 @@
+def deep_probe(bool flag) -> int
+    if flag
+        if flag
+            if flag
+                if flag
+                    if flag
+                        if flag
+                            if flag
+                                if flag
+                                    if flag
+                                        if flag
+                                            if flag
+                                                if flag
+                                                    return 1
+                                                else
+                                                    return 0
+                                            else
+                                                return 0
+                                        else
+                                            return 0
+                                    else
+                                        return 0
+                                else
+                                    return 0
+                            else
+                                return 0
+                        else
+                            return 0
+                    else
+                        return 0
+                else
+                    return 0
+            else
+                return 0
+        else
+            return 0
+    else
+        return 0
+
+print(deep_probe(false))
+print(deep_probe(true))

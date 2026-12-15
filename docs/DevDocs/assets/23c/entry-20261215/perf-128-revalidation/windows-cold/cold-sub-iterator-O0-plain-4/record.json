@@ -1,0 +1,245 @@
+{
+  "case": "cold-sub-iterator-O0-plain-4",
+  "group": "cold",
+  "source": "sub-iterator",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "level": 0,
+  "passes": [],
+  "trial": 4,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-4\\sub-iterator.xiao",
+    "-o",
+    "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-4\\artifact.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-4\\artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 12.549105299985968,
+  "sampled_tree_peak_rss": 134983680,
+  "process_peaks": [
+    {
+      "pid": 44312,
+      "ppid": 66220,
+      "name": "bun.exe",
+      "rss": 30986240,
+      "peak_rss": 44613632
+    },
+    {
+      "pid": 70040,
+      "ppid": 44312,
+      "name": "cmd.exe",
+      "rss": 9564160,
+      "peak_rss": 9564160
+    },
+    {
+      "pid": 8136,
+      "ppid": 70040,
+      "name": "conhost.exe",
+      "rss": 9170944,
+      "peak_rss": 9170944
+    },
+    {
+      "pid": 8320,
+      "ppid": 44312,
+      "name": "cmd.exe",
+      "rss": 9564160,
+      "peak_rss": 9564160
+    },
+    {
+      "pid": 66120,
+      "ppid": 8320,
+      "name": "conhost.exe",
+      "rss": 9166848,
+      "peak_rss": 9166848
+    },
+    {
+      "pid": 59068,
+      "ppid": 44312,
+      "name": "cmd.exe",
+      "rss": 9289728,
+      "peak_rss": 9289728
+    },
+    {
+      "pid": 77500,
+      "ppid": 59068,
+      "name": "conhost.exe",
+      "rss": 9154560,
+      "peak_rss": 9154560
+    },
+    {
+      "pid": 46112,
+      "ppid": 44312,
+      "name": "cmd.exe",
+      "rss": 9560064,
+      "peak_rss": 9560064
+    },
+    {
+      "pid": 61676,
+      "ppid": 46112,
+      "name": "conhost.exe",
+      "rss": 9175040,
+      "peak_rss": 9175040
+    },
+    {
+      "pid": 66644,
+      "ppid": 46112,
+      "name": "rustup.exe",
+      "rss": 2961408,
+      "peak_rss": 2961408
+    },
+    {
+      "pid": 46676,
+      "ppid": 44312,
+      "name": "cmd.exe",
+      "rss": 9445376,
+      "peak_rss": 9445376
+    },
+    {
+      "pid": 69556,
+      "ppid": 44312,
+      "name": "cmd.exe",
+      "rss": 9445376,
+      "peak_rss": 9445376
+    },
+    {
+      "pid": 39924,
+      "ppid": 69556,
+      "name": "conhost.exe",
+      "rss": 9162752,
+      "peak_rss": 9162752
+    },
+    {
+      "pid": 18196,
+      "ppid": 69556,
+      "name": "clang.exe",
+      "rss": 16363520,
+      "peak_rss": 16363520
+    },
+    {
+      "pid": 59056,
+      "ppid": 44312,
+      "name": "23c4a-core.exe",
+      "rss": 2576384,
+      "peak_rss": 55697408
+    },
+    {
+      "pid": 55720,
+      "ppid": 59056,
+      "name": "conhost.exe",
+      "rss": 8978432,
+      "peak_rss": 8978432
+    },
+    {
+      "pid": 2192,
+      "ppid": 59056,
+      "name": "rustup.exe",
+      "rss": 12652544,
+      "peak_rss": 12652544
+    },
+    {
+      "pid": 45752,
+      "ppid": 59056,
+      "name": "clang.exe",
+      "rss": 16306176,
+      "peak_rss": 16310272
+    },
+    {
+      "pid": 50436,
+      "ppid": 45752,
+      "name": "lld-link.exe",
+      "rss": 54431744,
+      "peak_rss": 54431744
+    }
+  ],
+  "sample_count": 145,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.1875075999996625,
+    "mean": 0.08656230000027183
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxo948wm-nkhmrd6q",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-4\\artifact.exe",
+      "llvm_ir_output": "D:\\Temp\\23c3b-cold-win\\cold-sub-iterator-O0-plain-4\\artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+      "uses_runtime": true,
+      "runtime_components": [
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "0a014b74d97405f0c2ba25a0ee19ac26343e6bdf2d3f6f5fcd532c464eec68af",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_array_new",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_release_weak"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 1288192,
+  "exe_sha256": "0a014b74d97405f0c2ba25a0ee19ac26343e6bdf2d3f6f5fcd532c464eec68af",
+  "runtime_seconds": 2.537062200019136,
+  "runtime_exit": 0,
+  "stdout_hex": "310a",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}
