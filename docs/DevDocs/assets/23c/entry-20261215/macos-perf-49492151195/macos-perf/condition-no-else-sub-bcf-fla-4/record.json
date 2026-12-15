@@ -1,0 +1,231 @@
+{
+  "case": "condition-no-else-sub-bcf-fla-4",
+  "source": "condition-no-else",
+  "source_sha256": "6fdd9ca51e80455e2771d6fb5cc360dd2101a252bdc409157725b829b6750c15",
+  "passes": [
+    "sub",
+    "bcf",
+    "fla"
+  ],
+  "trial": 4,
+  "argv": [
+    "/Users/runner/.bun/bin/bun",
+    "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-sub-bcf-fla-4/condition-no-else.xiao",
+    "-o",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-sub-bcf-fla-4/artifact",
+    "-O0",
+    "--json",
+    "-fla",
+    "-bcf",
+    "-sub",
+    "--obf-seed",
+    "1"
+  ],
+  "timed_argv": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/runner/work/_temp/23b-receipt/macos-perf/condition-no-else-sub-bcf-fla-4/time-l.txt",
+    "/Users/runner/.bun/bin/bun",
+    "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-sub-bcf-fla-4/condition-no-else.xiao",
+    "-o",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-sub-bcf-fla-4/artifact",
+    "-O0",
+    "--json",
+    "-fla",
+    "-bcf",
+    "-sub",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 15.76918729199997,
+  "time_l": {
+    "real_seconds": 15.76,
+    "user_seconds": 13.82,
+    "sys_seconds": 1.91,
+    "maximum resident set size": 363200512,
+    "average shared memory size": 0,
+    "average unshared data size": 0,
+    "average unshared stack size": 0,
+    "page reclaims": 211325,
+    "page faults": 1039,
+    "swaps": 0,
+    "block input operations": 0,
+    "block output operations": 0,
+    "messages sent": 12,
+    "messages received": 12,
+    "signals received": 1,
+    "voluntary context switches": 45,
+    "involuntary context switches": 1749,
+    "peak memory footprint": 14911104
+  },
+  "time_maxresident_bytes": 363200512,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxogm0wn-dhe0gvbm",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": {
+      "kind": "obfuscation",
+      "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"974fe02a971648d397370ef31419894f55244a5316a845f92b5f05633c829c9e\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+    },
+    "artifact": null
+  },
+  "code": null,
+  "stage": null,
+  "runtime_exit": 0,
+  "stdout_hex": "310a",
+  "stderr_hex": "",
+  "exe_bytes": 1315040,
+  "exe_sha256": "9f545c67663fb1de9afe52043b36a21f662dead3a07fbefcb45744e384781b43",
+  "counts": {
+    "sub": 1,
+    "bcf": 17,
+    "fla": 1
+  },
+  "cache_hit": false,
+  "ir": {
+    "input_bytes": 9722,
+    "final_bytes": 596948,
+    "growth": 61.40176918329562,
+    "final_sha256": "e0c81556ec64b639d4f6d0bdeb0707e531f09ea1c91c4c765abfe078e101e4c5",
+    "matches_identity": true
+  },
+  "process_peaks": [
+    {
+      "pid": 1111,
+      "ppid": 98810,
+      "rss_bytes": 1163264,
+      "start_time": "Tue Dec 15 08:48:36 2026",
+      "command": "/usr/bin/time",
+      "peak_rss": 1163264
+    },
+    {
+      "pid": 1113,
+      "ppid": 1111,
+      "rss_bytes": 212992,
+      "start_time": "Tue Dec 15 08:48:36 2026",
+      "command": "/Users/runner/.bun/bin/bun",
+      "peak_rss": 39616512
+    },
+    {
+      "pid": 1122,
+      "ppid": 1113,
+      "rss_bytes": 32768,
+      "start_time": "Tue Dec 15 08:48:36 2026",
+      "command": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+      "peak_rss": 32768
+    },
+    {
+      "pid": 1127,
+      "ppid": 1113,
+      "rss_bytes": 185221120,
+      "start_time": "Tue Dec 15 08:48:36 2026",
+      "command": "/Users/runner/work/_temp/23b-target/debug/xiao-core",
+      "peak_rss": 363200512
+    },
+    {
+      "pid": 1142,
+      "ppid": 1127,
+      "rss_bytes": 31522816,
+      "start_time": "Tue Dec 15 08:48:39 2026",
+      "command": "(opt)",
+      "peak_rss": 31522816
+    },
+    {
+      "pid": 1423,
+      "ppid": 1127,
+      "rss_bytes": 0,
+      "start_time": "Tue Dec 15 08:48:45 2026",
+      "command": "<defunct>",
+      "peak_rss": 0
+    },
+    {
+      "pid": 1466,
+      "ppid": 1127,
+      "rss_bytes": 34406400,
+      "start_time": "Tue Dec 15 08:48:49 2026",
+      "command": "(clang-23)",
+      "peak_rss": 34406400
+    },
+    {
+      "pid": 1468,
+      "ppid": 1127,
+      "rss_bytes": 1015808,
+      "start_time": "Tue Dec 15 08:48:49 2026",
+      "command": "(ps)",
+      "peak_rss": 1015808
+    },
+    {
+      "pid": 1470,
+      "ppid": 1127,
+      "rss_bytes": 85917696,
+      "start_time": "Tue Dec 15 08:48:49 2026",
+      "command": "(lld)",
+      "peak_rss": 85917696
+    },
+    {
+      "pid": 1472,
+      "ppid": 1127,
+      "rss_bytes": 1916928,
+      "start_time": "Tue Dec 15 08:48:50 2026",
+      "command": "(ps)",
+      "peak_rss": 1916928
+    }
+  ],
+  "sampled_tree_peak_rss": 403980288,
+  "sampling_errors": [],
+  "sample_count": 97,
+  "actual_max_interval_seconds": 0.25767733300017426,
+  "finished": true,
+  "bun_processes": [
+    {
+      "pid": 1113,
+      "ppid": 1111,
+      "rss_bytes": 212992,
+      "start_time": "Tue Dec 15 08:48:36 2026",
+      "command": "/Users/runner/.bun/bin/bun",
+      "peak_rss": 39616512
+    }
+  ],
+  "rss_sampled_within_1GiB": true,
+  "snapshots": {
+    "input.ll": {
+      "bytes": 9722,
+      "sha256": "4cd2bd7d5e332de50e5cd32ed5307927cf3657b1f0f33541e50d7b7fb935067e",
+      "scope": "last observed, only identity matching proves complete IR"
+    },
+    "report.json": {
+      "bytes": 2537,
+      "sha256": "bb0b9f35a5846f5fff8ce85f2780da932d7290b6819db155f8b6eb25d5f70868",
+      "scope": "last observed, only identity matching proves complete IR"
+    },
+    "obfuscated.ll": {
+      "bytes": 596825,
+      "sha256": "79de4ce6cbeca23f066057037402a52ae750a1b95870132c93d7e46741611117",
+      "scope": "last observed, only identity matching proves complete IR"
+    },
+    "embedded.ll": {
+      "bytes": 1009660,
+      "sha256": "f6189bfa38e19f48673a45a39766cfff0ceab3398f513a729d4f268dd6dcc757",
+      "scope": "last observed, only identity matching proves complete IR"
+    },
+    "backend.o": {
+      "bytes": 184600,
+      "sha256": "957f61d02fb09f7c464c75397efb8b24466fc598df8ce2857d5115736c257133",
+      "scope": "last observed, only identity matching proves complete IR"
+    }
+  },
+  "object_bytes": 184600
+}

@@ -1,0 +1,227 @@
+{
+  "case": "condition-no-else-plain-4",
+  "source": "condition-no-else",
+  "source_sha256": "6fdd9ca51e80455e2771d6fb5cc360dd2101a252bdc409157725b829b6750c15",
+  "passes": [],
+  "trial": 4,
+  "argv": [
+    "/Users/runner/.bun/bin/bun",
+    "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/condition-no-else.xiao",
+    "-o",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/artifact",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/plain.ll"
+  ],
+  "timed_argv": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/runner/work/_temp/23b-receipt/macos-perf/condition-no-else-plain-4/time-l.txt",
+    "/Users/runner/.bun/bin/bun",
+    "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/condition-no-else.xiao",
+    "-o",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/artifact",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/plain.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 0.9035445839999738,
+  "time_l": {
+    "real_seconds": 0.89,
+    "user_seconds": 0.76,
+    "sys_seconds": 0.22,
+    "maximum resident set size": 102072320,
+    "average shared memory size": 0,
+    "average unshared data size": 0,
+    "average unshared stack size": 0,
+    "page reclaims": 55913,
+    "page faults": 746,
+    "swaps": 0,
+    "block input operations": 0,
+    "block output operations": 0,
+    "messages sent": 10,
+    "messages received": 10,
+    "signals received": 1,
+    "voluntary context switches": 12,
+    "involuntary context switches": 954,
+    "peak memory footprint": 14747200
+  },
+  "time_maxresident_bytes": 102072320,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxogky6n-1r15hg03",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/artifact",
+      "llvm_ir_output": "/Users/runner/work/_temp/23b-work/macos-perf/condition-no-else-plain-4/plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-34fe04d59a597e72",
+      "uses_runtime": true,
+      "runtime_components": [
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0fedc9235f430780",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "5e2e2c09d727e6b67259f4d9e384300dcafd90aa341a178330bf69e90cc80561",
+      "artifact_runtime": {
+        "object_format": "macho",
+        "declared_components": [
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_abi_is_compatible",
+          "xiao_runtime_error_attach_span",
+          "xiao_runtime_error_checkpoint_reset",
+          "xiao_runtime_error_class",
+          "xiao_runtime_error_clear",
+          "xiao_runtime_error_exit_code",
+          "xiao_runtime_error_report",
+          "xiao_runtime_fatal_abi",
+          "xiao_runtime_language_context_set",
+          "xiao_runtime_print_values_with_capabilities",
+          "xiao_runtime_release",
+          "xiao_runtime_release_trace_begin",
+          "xiao_runtime_release_trace_flush",
+          "xiao_runtime_retain",
+          "xiao_runtime_value_bool",
+          "xiao_runtime_value_copy",
+          "xiao_runtime_value_int",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_weak_release",
+          "xiao_runtime_weak_retain"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "runtime_exit": 0,
+  "stdout_hex": "310a",
+  "stderr_hex": "",
+  "exe_bytes": 1212424,
+  "exe_sha256": "5e2e2c09d727e6b67259f4d9e384300dcafd90aa341a178330bf69e90cc80561",
+  "plain_ir": {
+    "bytes": 9865,
+    "sha256": "b863948aed09fc1fc3a7c01a47d00f42d8445bf7fd3ba3780b0797975fdacb93"
+  },
+  "process_peaks": [
+    {
+      "pid": 98908,
+      "ppid": 98810,
+      "rss_bytes": 1163264,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/usr/bin/time",
+      "peak_rss": 1163264
+    },
+    {
+      "pid": 98910,
+      "ppid": 98908,
+      "rss_bytes": 36012032,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/Users/runner/.bun/bin/bun",
+      "peak_rss": 37650432
+    },
+    {
+      "pid": 98915,
+      "ppid": 98910,
+      "rss_bytes": 4030464,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+      "peak_rss": 4030464
+    },
+    {
+      "pid": 98921,
+      "ppid": 98910,
+      "rss_bytes": 7618560,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/Users/runner/work/_temp/23b-target/debug/xiao-core",
+      "peak_rss": 50806784
+    },
+    {
+      "pid": 98923,
+      "ppid": 98921,
+      "rss_bytes": 1441792,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/Users/runner/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+      "peak_rss": 1441792
+    },
+    {
+      "pid": 98925,
+      "ppid": 98921,
+      "rss_bytes": 2392064,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "(llvm-as)",
+      "peak_rss": 2392064
+    },
+    {
+      "pid": 98927,
+      "ppid": 98921,
+      "rss_bytes": 39321600,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+      "peak_rss": 39321600
+    },
+    {
+      "pid": 98929,
+      "ppid": 98927,
+      "rss_bytes": 6569984,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld",
+      "peak_rss": 6569984
+    }
+  ],
+  "sampled_tree_peak_rss": 97878016,
+  "sampling_errors": [],
+  "sample_count": 7,
+  "actual_max_interval_seconds": 0.20837745900007576,
+  "finished": true,
+  "bun_processes": [
+    {
+      "pid": 98910,
+      "ppid": 98908,
+      "rss_bytes": 36012032,
+      "start_time": "Tue Dec 15 08:47:46 2026",
+      "command": "/Users/runner/.bun/bin/bun",
+      "peak_rss": 37650432
+    }
+  ],
+  "rss_sampled_within_1GiB": true,
+  "snapshots": {},
+  "object_bytes": null
+}

@@ -1,0 +1,80 @@
+{
+  "values": [
+    {
+      "allocated_bytes": 0,
+      "fields": {
+        "real_seconds": 0.4,
+        "user_seconds": 0.01,
+        "sys_seconds": 0.0,
+        "maximum resident set size": 11141120,
+        "average shared memory size": 0,
+        "average unshared data size": 0,
+        "average unshared stack size": 0,
+        "page reclaims": 1242,
+        "page faults": 45,
+        "swaps": 0,
+        "block input operations": 0,
+        "block output operations": 0,
+        "messages sent": 0,
+        "messages received": 0,
+        "signals received": 0,
+        "voluntary context switches": 2,
+        "involuntary context switches": 58,
+        "peak memory footprint": 6177792
+      },
+      "raw": "calibration-0-time-l.txt"
+    },
+    {
+      "allocated_bytes": 67108864,
+      "fields": {
+        "real_seconds": 0.35,
+        "user_seconds": 0.02,
+        "sys_seconds": 0.02,
+        "maximum resident set size": 77938688,
+        "average shared memory size": 0,
+        "average unshared data size": 0,
+        "average unshared stack size": 0,
+        "page reclaims": 5316,
+        "page faults": 45,
+        "swaps": 0,
+        "block input operations": 0,
+        "block output operations": 0,
+        "messages sent": 0,
+        "messages received": 0,
+        "signals received": 0,
+        "voluntary context switches": 0,
+        "involuntary context switches": 9,
+        "peak memory footprint": 72942592
+      },
+      "raw": "calibration-64-time-l.txt"
+    },
+    {
+      "allocated_bytes": 134217728,
+      "fields": {
+        "real_seconds": 0.33,
+        "user_seconds": 0.02,
+        "sys_seconds": 0.04,
+        "maximum resident set size": 145195008,
+        "average shared memory size": 0,
+        "average unshared data size": 0,
+        "average unshared stack size": 0,
+        "page reclaims": 9421,
+        "page faults": 45,
+        "swaps": 0,
+        "block input operations": 0,
+        "block output operations": 0,
+        "messages sent": 0,
+        "messages received": 0,
+        "signals received": 0,
+        "voluntary context switches": 0,
+        "involuntary context switches": 18,
+        "peak memory footprint": 140346816
+      },
+      "raw": "calibration-128-time-l.txt"
+    }
+  ],
+  "time_maxresident_scale_to_bytes": 1,
+  "time_binary_sha256": "42f1c66af3b34979ee54591134b122d2a002fa0db5756df4c88c13a0a2a3d563",
+  "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241\n",
+  "ps_rss_unit": "documented KiB; multiplied1024 independently of time calibration"
+}

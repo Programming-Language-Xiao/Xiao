@@ -1,0 +1,228 @@
+--- a/BogusControlFlow.cpp
++++ b/BogusControlFlow.cpp
+@@ -25,6 +25,8 @@
+ 
+ 
+ 
++
++#include "llvm/Transforms/Obfuscator/ObfReport.h"
+ 
+ using namespace llvm;
+ 
+@@ -317,6 +319,7 @@
+ 
+ 
+ 		++NumAddedBasicBlocks;
++        ++llvm::obf::XiaoCurrentObservation.Transformations;
+ 	}
+ 
+ 	// ============================================================================
+@@ -358,6 +361,13 @@
+ 	bool BcfImpl::applyBogusControlFlow(Function& F, BcfCtx &Ctx) {
+ 
+ 
++        for (BasicBlock& BB : F) {
++            if (&BB == &F.getEntryBlock() || !canObfuscateBlock(&BB)) continue;
++            auto It = BB.getFirstNonPHIOrDbgOrLifetime();
++            while (It != BB.end() && isa<AllocaInst>(&*It)) ++It;
++            if (It != BB.end()) ++llvm::obf::XiaoCurrentObservation.EligibleSites;
++        }
++        if (llvm::obf::XiaoCurrentObservation.EligibleSites) llvm::obf::XiaoCurrentObservation.Reason = "";
+ 		int probability = Ctx.Cfg.prob;
+ 		int iterations = Ctx.Cfg.loop;
+ 
+@@ -370,6 +380,7 @@
+ 			unsigned totalBlocks = std::max(1u, Ctx.FOC.NumBlocks);
+ 			unsigned totalWork = (unsigned)iterations * totalBlocks;
+ 			if (totalWork > maxTransforms) {
++				llvm::obf::XiaoCurrentObservation.BudgetLimited = true;
+ 				iterations = std::max(1, (int)(maxTransforms / totalBlocks));
+ 			}
+ 			if (ObfVerbose)
+@@ -420,6 +431,7 @@
+ 					if (ObfVerbose)
+ 						errs() << "[bcf] budget exhausted mid-loop at iter "
+ 						<< iter << "\n";
++					llvm::obf::XiaoCurrentObservation.BudgetLimited = true;
+ 					break;
+ 				}
+ 			}
+@@ -444,6 +456,7 @@
+ 							errs() << "[bcf] live budget reached (cur=" << cur
+ 							<< " +next~" << bcfMaxObservedDelta
+ 							<< " >= " << bcfBudgetCap << ")\n";
++						llvm::obf::XiaoCurrentObservation.BudgetLimited = true;
+ 						return modified;
+ 					}
+ 					bcfLastInsts = cur;
+@@ -491,6 +504,7 @@
+ 		if (!BcfImpl::isBcfEligible(Ctx.FOC, &OS)) {
+ 			if (ObfVerbose)
+ 				errs() << "[BCF] Skipping: " << F.getName() << " (" << OS.str() << ")\n";
++			llvm::obf::XiaoCurrentObservation.Reason = R;
+ 			llvm::obf::recordObfPassSkip(Ctx.FOC, "bcf",
+ 				R.empty() ? "ineligible" : R);
+ 			return PreservedAnalyses::all();
+--- a/Flattening.cpp
++++ b/Flattening.cpp
+@@ -21,6 +21,8 @@
+ 
+ 
+ #include <set>
++
++#include "llvm/Transforms/Obfuscator/ObfReport.h"
+ 
+ using namespace llvm;
+ 
+@@ -1567,12 +1569,15 @@
+ 	raw_string_ostream RejectReason(Str);
+ 	if (!FlaImpl::isFlattenEligible(F, Ctx.FOC, Ctx.Cfg, &RejectReason)) {
+ 		LLVM_DEBUG(dbgs() << "Flattening skipped: " << RejectReason.str() << "\n");
++		llvm::obf::XiaoCurrentObservation.Reason = Str;
+ 		llvm::obf::recordObfPassSkip(Ctx.FOC, "flattening",
+ 			Str.empty() ? "ineligible" : Str);
+ 		return PreservedAnalyses::all();
+ 	}
+ 
+ 
++    llvm::obf::XiaoCurrentObservation.EligibleSites = 1;
++    llvm::obf::XiaoCurrentObservation.Reason = "";
+ 	PreservedAnalyses LowerPA = PreservedAnalyses::all();
+ 	bool NeedLower = llvm::any_of(F, [](BasicBlock& BB) {
+ 		return isa<SwitchInst>(BB.getTerminator());
+@@ -1589,9 +1594,11 @@
+ 		if (ObfVerbose)
+ 			errs() << "Flattening Success on: " << F.getName() << "\n";
+ 		++Flattened;
++        ++llvm::obf::XiaoCurrentObservation.Transformations;
+ 		return PreservedAnalyses::none();
+ 	}
+ 
++    llvm::obf::XiaoCurrentObservation.Reason = "flatten_failed";
+ 	llvm::obf::recordObfPassSkip(Ctx.FOC, "flattening", "flatten_failed");
+ 	// flattenFunction() always runs demoteForCFGChange (promoting back on
+ 	// failure), replacing Value identities even when flattening bails — so we
+--- a/ObfReport.cpp
++++ b/ObfReport.cpp
+@@ -24,6 +24,7 @@
+ using namespace llvm;
+ 
+ namespace llvm::obf {
++    thread_local XiaoObservation XiaoCurrentObservation;
+ 
+ 	void ObfReportSink::add(FunctionReport&& R) { Functions.push_back(std::move(R)); }
+ 
+@@ -337,6 +338,12 @@
+ 	static json::Object toJson(const PassReport& P) {
+ 		json::Object O;
+ 		O["id"] = P.Id;
++        O["eligible"] = P.Xiao.EligibleSites > 0;
++        O["eligible_sites"] = (int64_t)P.Xiao.EligibleSites;
++        O["transformations"] = (int64_t)P.Xiao.Transformations;
++        O["actual_changed"] = P.Xiao.Transformations > 0;
++        O["observation_reason"] = P.Xiao.Reason;
++        O["budget_limited"] = P.Xiao.BudgetLimited;
+ 		O["seed"] = (int64_t)P.Seed;
+ 		O["status"] = P.Skipped ? "skipped" : "ran";
+ 		if (P.Skipped) {
+--- a/Substitution.cpp
++++ b/Substitution.cpp
+@@ -13,6 +13,8 @@
+ #include "llvm/IR/Function.h"
+ #include "llvm/IR/IRBuilder.h"
+ #include "llvm/IR/Instructions.h"
++
++#include "llvm/Transforms/Obfuscator/ObfReport.h"
+ 
+ using namespace llvm;
+ 
+@@ -630,6 +632,10 @@
+ 	{
+ 		Function& F = Ctx.F;
+ 		bool modified = false;
++        SmallVector<BinaryOperator*, 64> XiaoCandidates;
++        for (BasicBlock& BB : F) collectFromBlock(BB, XiaoCandidates);
++        llvm::obf::XiaoCurrentObservation.EligibleSites = XiaoCandidates.size();
++        if (!XiaoCandidates.empty()) llvm::obf::XiaoCurrentObservation.Reason = "";
+ 
+ 		// Budget-aware throttle. Observed worst-case cost-per-site after MBA
+ 		// has inflated the input IR is ~10 insts (noise loads + add/xor zsub
+@@ -639,6 +645,7 @@
+ 		if (Ctx.FOC.BudgetRemaining != UINT_MAX) {
+ 			unsigned budgetSites = std::max(1u, Ctx.FOC.BudgetRemaining / kInstsPerSite);
+ 			if (budgetSites < MaxSites) {
++				llvm::obf::XiaoCurrentObservation.BudgetLimited = true;
+ 				MaxSites = budgetSites;
+ 				if (ObfVerbose)
+ 					errs() << "[sub] budget-throttled MaxSites to " << MaxSites << "\n";
+@@ -687,6 +694,7 @@
+ 							errs() << "[sub] live budget reached at " << SitesDone
+ 							<< " sites (cur=" << cur << " +next~" << MaxObservedDelta
+ 							<< " >= " << BudgetCap << ")\n";
++						llvm::obf::XiaoCurrentObservation.BudgetLimited = true;
+ 						return modified;
+ 					}
+ 					LastInsts = cur;
+@@ -713,6 +721,7 @@
+ 				BO->eraseFromParent();
+ 				modified = true;
+ 				++SitesDone;
++                ++llvm::obf::XiaoCurrentObservation.Transformations;
+ 
+ 				// Track observed per-site cost so the predictive cap above
+ 				// can tighten on subsequent iterations.
+--- a/include/llvm/Transforms/Obfuscator.h
++++ b/include/llvm/Transforms/Obfuscator.h
+@@ -239,6 +239,7 @@
+ 			// ------------------------------------------------------------
+ 			// Reporting setup (LLVM 21: use cached module analysis via proxy)
+ 			// ------------------------------------------------------------
++            std::unordered_map<std::string, llvm::obf::XiaoObservation> XiaoObservations;
+ 			bool Reporting = llvm::obf::isReportEnabled();
+ 			llvm::obf::ObfReportSink* Sink = nullptr;
+ 
+@@ -387,7 +388,9 @@
+ 					Snap = snapshotFunction(F);
+ 
+ 				// --- Run the pass ---
++                llvm::obf::XiaoCurrentObservation = {};
+ 				PreservedAnalyses PA = Entry.Run(F, FAM);
++                XiaoObservations[Entry.Name] = llvm::obf::XiaoCurrentObservation;
+ 				bool Changed = !PA.areAllPreserved();
+ 
+ 				if (Changed) {
+@@ -527,6 +530,7 @@
+ 				for (const auto& R : Budget.records()) {
+ 					llvm::obf::PassReport PR;
+ 					PR.Id = R.PassName;
++                    PR.Xiao = XiaoObservations[R.PassName];
+ 					PR.Seed = R.PassSeed;
+ 					PR.Skipped = R.Skipped;
+ 					PR.SkipReason = R.SkipReason;
+--- a/include/llvm/Transforms/Obfuscator/ObfReport.h
++++ b/include/llvm/Transforms/Obfuscator/ObfReport.h
+@@ -11,6 +11,16 @@
+ 
+ 
+ namespace llvm::obf {
++
++    // Xiao 23B observation only: never consulted by transformations or RNG.
++    struct XiaoObservation {
++        uint64_t EligibleSites = 0;
++        uint64_t Transformations = 0;
++        bool BudgetLimited = false;
++        std::string Reason = "no_eligible_sites";
++    };
++    extern thread_local XiaoObservation XiaoCurrentObservation;
++
+ 
+ 	// Stable schema version for the JSON obfuscation map.
+ 	constexpr unsigned kObfReportSchemaVersion = 1;
+@@ -48,6 +58,7 @@
+ 
+ 	struct PassReport {
+ 		std::string Id;
++        XiaoObservation Xiao;
+ 		uint64_t Seed = 0;
+ 		bool Skipped = false;
+ 		std::string SkipReason;
