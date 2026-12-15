@@ -51,6 +51,8 @@ jobs:
           retention-days: 30
 
   product-arm64:
+    needs: macos-arm64
+    if: always()
     runs-on: macos-15
     timeout-minutes: 120
     env:
