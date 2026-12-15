@@ -1,0 +1,843 @@
+[33mWarning:[0m cmake 4.5.1 is already installed and up-to-date.
+To reinstall 4.5.1, run:
+  brew reinstall cmake
+[33mWarning:[0m ninja 1.13.2 is already installed and up-to-date.
+To reinstall 1.13.2, run:
+  brew reinstall ninja
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest llvm (23.1.7_1)
+✔︎ Bottle Manifest lld (23.1.7)
+[34m==>[0m [1mWould install 2 formulae:[0m
+llvm  23.1.7_1  (456.2MB)
+lld   23.1.7    (1.9MB)
+[34m==>[0m [1mWould install 1 dependency for llvm:[0m
+z3 5.5.0
+[34m==>[0m [1mWould install 2 dependencies for lld:[0m
+z3    5.5.0
+llvm  23.1.7_1
+[32m==>[0m [1mFetching downloads for: [32mllvm[39m and [32mlld[39m[0m
+✔︎ Bottle Manifest z3 (5.5.0)
+✔︎ Bottle lld (23.1.7)
+✔︎ Bottle z3 (5.5.0)
+✔︎ Bottle llvm (23.1.7_1)
+[32m==>[0m [1mInstalling llvm dependency: [32mz3[39m (5.5.0)[0m
+[34m==>[0m [1mPouring z3--5.5.0.arm64_sequoia.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.9MB
+[32m==>[0m [1mInstalling [32mllvm[39m[0m
+[34m==>[0m [1mPouring llvm--23.1.7_1.arm64_sequoia.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+[34m==>[0m [1mPouring lld--23.1.7.arm64_sequoia.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/lld/23.1.7: 44 files, 6MB
+[32m==>[0m [1mCaveats[0m
+[34m==>[0m [1mllvm[0m
+CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+
+LLD and LLDB are now provided in separate formulae:
+  brew install lld
+  brew install lldb
+
+Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+see https://github.com/llvm/llvm-project/pull/205370
+
+Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+SDK at ~/.config/clang.
+
+To use the bundled libunwind please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+
+To use the bundled libc++ please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Features newer than system libc++ will require the following define to enable
+(support for this may be removed in a future major LLVM release):
+  CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+
+NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+
+llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS already provides this software and installing another version in
+parallel can cause all kinds of trouble.
+
+If you need to have llvm first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+
+For compilers to find llvm you may need to set:
+  export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+  export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+
+For cmake to find llvm you may need to set:
+  export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+SDK startup object probe: {"sdk": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk", "probes": [{"path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o", "exists": true, "placement": "link_inputs_before", "sha256": "261e8308524f97f857a7047e676867f83d0469ed8a703613dd42c71fd51cb479"}, {"path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crti.o", "exists": false, "placement": "link_inputs_before", "sha256": null}, {"path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crtn.o", "exists": false, "placement": "link_inputs_after", "sha256": null}], "link_inputs_before": ["/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o"], "link_inputs_after": []}
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /Users/runner/work/_temp/23b-work/fixed-source/.git/
+From https://github.com/und3ath/xollvm
+ * branch            fd20aaf2f8a14097b16552c0f8d7422cbe6105f1 -> FETCH_HEAD
+HEAD is now at fd20aaf Merge pull request #41 from und3ath/fix/strenc-escaping-pointers
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /Users/runner/work/_temp/23b-work/observed-source/.git/
+From /Users/runner/work/_temp/23b-work/fixed-source
+ * branch            fd20aaf2f8a14097b16552c0f8d7422cbe6105f1 -> FETCH_HEAD
+HEAD is now at fd20aaf Merge pull request #41 from und3ath/fix/strenc-escaping-pointers
+{"commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1", "checkout": "git init; core.autocrlf=false; core.eol=lf; fetch fixed commit; checkout --detach FETCH_HEAD", "patches": [{"path": "xollvm-cmake.patch", "archived_sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b", "lf_application_sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b"}, {"path": "xollvm-observation.patch", "archived_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329", "lf_application_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"}], "strict_apply": true, "ignore_whitespace": false, "lf_tree_sha256": "33ee3d779686e2b990aa184ae548b53a61de541bc01e4f84777bfb0e627babeb", "final_materialization": "explicit CRLF for unchanged files including CMake, LF for six observation files; after strict LF patch application", "final_identity": {"commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1", "baseline_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed", "files": 282, "patch_order": ["23A xollvm-cmake.patch", "23B xollvm-observation.patch"], "observation_patch_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329", "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc", "manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e", "independent_review": "pending", "source_risk_acceptance": "23A entry-20261213-fix2/source-risk-acceptance.json; 236 unproven; not extended provenance proof"}}
+-- The C compiler identification is Clang 23.1.7
+-- The CXX compiler identification is Clang 23.1.7
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test HAVE_FFI_CALL
+-- Performing Test HAVE_FFI_CALL - Success
+-- Found FFI: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libffi.tbd
+-- Looking for histedit.h
+-- Looking for histedit.h - found
+-- Found LibEdit: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include (found version "2.11")
+-- Found ZLIB: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found zstd: /opt/homebrew/lib/libzstd.dylib
+-- Found LibXml2: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libxml2.tbd (found version "2.9.13")
+-- Linker detection: Apple
+-- Performing Test LLVM_LINKER_SUPPORTS_NO_EXPORTED_SYMBOLS
+-- Performing Test LLVM_LINKER_SUPPORTS_NO_EXPORTED_SYMBOLS - Success
+-- Performing Test LLVM_LINKER_SUPPORTS_NO_WARN_DUPLICATE_LIBRARIES
+-- Performing Test LLVM_LINKER_SUPPORTS_NO_WARN_DUPLICATE_LIBRARIES - Success
+-- Performing Test LLVM_LIBSTDCXX_MIN
+-- Performing Test LLVM_LIBSTDCXX_MIN - Success
+-- Performing Test LLVM_LIBSTDCXX_SOFT_ERROR
+-- Performing Test LLVM_LIBSTDCXX_SOFT_ERROR - Success
+-- Performing Test LLVM_USES_LIBSTDCXX
+-- Performing Test LLVM_USES_LIBSTDCXX - Failed
+-- Performing Test LLVM_DEFAULT_TO_GLIBCXX_USE_CXX11_ABI
+-- Performing Test LLVM_DEFAULT_TO_GLIBCXX_USE_CXX11_ABI - Failed
+-- Performing Test C_SUPPORTS_FPIC
+-- Performing Test C_SUPPORTS_FPIC - Success
+-- Performing Test CXX_SUPPORTS_FPIC
+-- Performing Test CXX_SUPPORTS_FPIC - Success
+-- Building with -fPIC
+-- Performing Test C_SUPPORTS_FNO_SEMANTIC_INTERPOSITION
+-- Performing Test C_SUPPORTS_FNO_SEMANTIC_INTERPOSITION - Failed
+-- Performing Test CXX_SUPPORTS_FNO_SEMANTIC_INTERPOSITION
+-- Performing Test CXX_SUPPORTS_FNO_SEMANTIC_INTERPOSITION - Failed
+-- Performing Test SUPPORTS_FVISIBILITY_INLINES_HIDDEN_FLAG
+-- Performing Test SUPPORTS_FVISIBILITY_INLINES_HIDDEN_FLAG - Success
+-- Performing Test CXX_SUPPORTS_SUGGEST_OVERRIDE_FLAG
+-- Performing Test CXX_SUPPORTS_SUGGEST_OVERRIDE_FLAG - Success
+-- Performing Test CXX_WSUGGEST_OVERRIDE_ALLOWS_ONLY_FINAL
+-- Performing Test CXX_WSUGGEST_OVERRIDE_ALLOWS_ONLY_FINAL - Success
+CMake Warning (policy) at /opt/homebrew/Cellar/llvm/23.1.7_1/lib/cmake/llvm/HandleLLVMOptions.cmake:945 (CHECK_C_SOURCE_COMPILES):
+  Policy CMP0219 is not set: Macro invocations preserve backslashes in
+  arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Command "CHECK_C_SOURCE_COMPILES" called with arguments containing
+  backslashes.
+
+  Since the policy is not set, backslashes in the arguments:
+
+   "// \\\n//\nint main(void) {return 0;}"
+
+  will be interpreted as escape sequences for compatibility.
+
+  Set the policy to NEW to instead pass
+
+   "// \\\\\\n//\\nint main(void) {return 0;}"
+
+  so that argument parsing will preserve the original values.
+Call Stack (most recent call first):
+  CMakeLists.txt:36 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Performing Test C_WCOMMENT_ALLOWS_LINE_WRAP
+-- Performing Test C_WCOMMENT_ALLOWS_LINE_WRAP - Success
+-- Performing Test C_SUPPORTS_MISLEADING_INDENTATION_FLAG
+-- Performing Test C_SUPPORTS_MISLEADING_INDENTATION_FLAG - Success
+-- Performing Test CXX_SUPPORTS_MISLEADING_INDENTATION_FLAG
+-- Performing Test CXX_SUPPORTS_MISLEADING_INDENTATION_FLAG - Success
+-- Performing Test C_SUPPORTS_CTAD_MAYBE_UNSUPPORTED_FLAG
+-- Performing Test C_SUPPORTS_CTAD_MAYBE_UNSUPPORTED_FLAG - Success
+-- Performing Test CXX_SUPPORTS_CTAD_MAYBE_UNSUPPORTED_FLAG
+-- Performing Test CXX_SUPPORTS_CTAD_MAYBE_UNSUPPORTED_FLAG - Success
+-- Performing Test LINKER_SUPPORTS_COLOR_DIAGNOSTICS
+-- Performing Test LINKER_SUPPORTS_COLOR_DIAGNOSTICS - Failed
+-- Precompiled headers enabled.
+-- Looking for os_signpost_interval_begin
+-- Looking for os_signpost_interval_begin - found
+-- Performing Test macos_signposts_usable
+-- Performing Test macos_signposts_usable - Success
+-- Looking for flock
+-- Looking for flock - found
+-- Found Python3: /opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15 (found version "3.15.2") found components: Interpreter
+-- Performing Test LLVM_LINKER_SUPPORTS_B_SYMBOLIC_FUNCTIONS
+-- Performing Test LLVM_LINKER_SUPPORTS_B_SYMBOLIC_FUNCTIONS - Failed
+-- Registering Obfuscator as a pass plugin (static build: OFF)
+-- Configuring done (12.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/_temp/23b-work/plugin-build
+[1/54] aes: compiling AES-CTR stub → LLVM bitcode
+[2/54] aes: embedding bitcode as C array
+[3/54] Building CXX object CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o
+[4/54] Building CXX object CMakeFiles/Obfuscator.dir/Utils.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/Utils.cpp:120:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  120 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:277:12: note: 'moveBefore' has been explicitly marked deprecated here
+  277 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[5/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfDebug.cpp.o
+[6/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/ObfMetrics.cpp:98:17: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   98 |                         else if (isa<BranchInst>(T))
+      |                                      ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[7/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfReport.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/ObfReport.cpp:95:34: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   95 |                         if (const auto* Br = dyn_cast<BranchInst>(BB.getTerminator()))
+      |                                                       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ObfReport.cpp:96:13: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+   96 |                                 if (Br->isConditional())
+      |                                         ^~~~~~~~~~~~~
+      |                                         isa<CondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/ObfReport.cpp:16:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+3 warnings generated.
+[8/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.o
+[9/54] Building CXX object CMakeFiles/Obfuscator.dir/Substitution.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/Substitution.cpp:153:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  153 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:277:12: note: 'moveBefore' has been explicitly marked deprecated here
+  277 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/Substitution.cpp:8:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+2 warnings generated.
+[10/54] Building CXX object CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/BogusControlFlow.cpp:169:34: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  169 |                 Instruction* firstNonPHI = BB->getFirstNonPHI();
+      |                                                ^~~~~~~~~~~~~~
+      |                                                getFirstNonPHIIt
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/BasicBlock.h:295:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  295 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/BogusControlFlow.cpp:15:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+2 warnings generated.
+[11/54] Building CXX object CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/SplitBasicBlock.cpp:192:37: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  192 |                         Instruction* FirstNonPHI = curr->getFirstNonPHI();
+      |                                                          ^~~~~~~~~~~~~~
+      |                                                          getFirstNonPHIIt
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/BasicBlock.h:295:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  295 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[12/54] Building CXX object CMakeFiles/Obfuscator.dir/Flattening.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:174:4: warning: field 'FakeRng' will be initialized after field 'IdRng' [-Wreorder-ctor]
+  173 |                         OpaqueRng(R.fork("opaque")),
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         IdRng(R.fork("ids"))
+  174 |                         FakeRng(R.fork("fake")),
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                         OpaqueRng(R.fork("opaque"))
+  175 |                         IdRng(R.fork("ids")),
+      |                         ~~~~~~~~~~~~~~~~~~~~
+      |                         FakeRng(R.fork("fake"))
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1129:24: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1129 |                         auto* Br = dyn_cast<BranchInst>(BB.getTerminator());
+      |                                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1363:23: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1363 |                 auto* Br = dyn_cast<BranchInst>(TI);
+      |                                     ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1367:11: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+ 1367 |                 if (Br->isUnconditional()) {
+      |                         ^~~~~~~~~~~~~~~
+      |                         isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1378:22: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+ 1378 |                         Value* Cond = Br->getCondition();
+      |                                           ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1442:24: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1442 |                         auto* Br = dyn_cast<BranchInst>(TI);
+      |                                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1450:12: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+ 1450 |                         if (Br->isUnconditional()) {
+      |                                 ^~~~~~~~~~~~~~~
+      |                                 isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/Flattening.cpp:1462:23: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+ 1462 |                                 Value* Cond = Br->getCondition();
+      |                                                   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+8 warnings generated.
+[13/54] Building CXX object CMakeFiles/Obfuscator.dir/MBAUtils.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/MBAUtils.cpp:289:11: warning: unused variable 'BW' [-Wunused-variable]
+  289 |         unsigned BW = T->getScalarSizeInBits();
+      |                  ^~
+In file included from /Users/runner/work/_temp/23b-work/observed-source/MBAUtils.cpp:10:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/MBAUtils.h:264:11: warning: private field 'M' is not used [-Wunused-private-field]
+  264 |                 Module& M;
+      |                         ^
+2 warnings generated.
+[14/54] Building CXX object CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/MBAObfuscation.cpp:13:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[15/54] Building CXX object CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/ConstantEncryption.cpp:14:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[16/54] Building CXX object CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.o
+[17/54] Building CXX object CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.o
+[18/54] Building CXX object CMakeFiles/Obfuscator.dir/VirtualCall.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VirtualCall.cpp:478:21: warning: unused variable 'kMergedMDKey' [-Wunused-variable]
+  478 |         static const char* kMergedMDKey = "obf.vcall.merged.info";
+      |                            ^~~~~~~~~~~~
+1 warning generated.
+[19/54] Building CXX object CMakeFiles/Obfuscator.dir/StringEncryption.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/StringEncryption.cpp:1040:25: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1040 |                     NI->insertBefore(Pred->getTerminator());
+      |                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/StringEncryption.cpp:1046:21: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1046 |                 NI->insertBefore(I);
+      |                     ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/StringEncryption.cpp:1844:29: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1844 |                         NI->insertBefore(Pred->getTerminator());
+      |                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/StringEncryption.cpp:1850:25: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1850 |                     NI->insertBefore(I);
+      |                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+4 warnings generated.
+[20/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.o
+[21/54] Building CXX object CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.o
+[22/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.o
+[23/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.o
+[24/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.o
+[25/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.o
+[26/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_AsmGadgets.cpp:71:22: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+   71 |                         for (auto It = BB.getFirstNonPHI()->getIterator(),
+      |                                           ^~~~~~~~~~~~~~
+      |                                           getFirstNonPHIIt
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/BasicBlock.h:295:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  295 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_AsmGadgets.cpp:107:39: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  107 |                         llvm::CallInst::Create(IA, {}, "", IP);
+      |                                                            ^~
+      |                                                            BasicBlock::iterator
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:57:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   57 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+2 warnings generated.
+[27/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:19:36: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   19 | static bool canConvertBranch(llvm::BranchInst* BI) {
+      |                                    ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:20:18: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+   20 |         if (!BI || !BI->isUnconditional())
+      |                         ^~~~~~~~~~~~~~~
+      |                         isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:47:27: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   47 |                 llvm::SmallVector<llvm::BranchInst*, 32> Cands;
+      |                                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:49:36: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   49 |                         auto* BI = llvm::dyn_cast<llvm::BranchInst>(BB.getTerminator());
+      |                                                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:57:54: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   57 |                 Ctx.ShuffleRng.shuffle(llvm::MutableArrayRef<llvm::BranchInst*>(
+      |                                                                    ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:83:14: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   83 |                 for (llvm::BranchInst* BI : Cands) {
+      |                            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_IndirectBr.cpp:152:52: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  152 |                         auto* IBr = llvm::IndirectBrInst::Create(Ld, 2, BI);
+      |                                                                         ^~
+      |                                                                         BasicBlock::iterator
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:57:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   57 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+7 warnings generated.
+[28/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.o
+[29/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.o
+[30/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.o
+[31/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.o
+[32/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.o
+[33/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_ConstLaunder.cpp:47:38: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   47 |         if (auto* BR = llvm::dyn_cast<llvm::BranchInst>(User)) {
+      |                                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/ADec/Tech_ConstLaunder.cpp:48:11: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+   48 |                 if (BR->isConditional() && OpIdx == 0)
+      |                         ^~~~~~~~~~~~~
+      |                         isa<CondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+2 warnings generated.
+[34/54] Building CXX object CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/AntiOptimizationShield.cpp:170:15: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  170 |                                                 if (isa<BranchInst>(U) || isa<SwitchInst>(U) || isa<SelectInst>(U))
+      |                                                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/AntiOptimizationShield.cpp:382:15: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  382 |                 SmallVector<BranchInst*, 32> UncondBranches;
+      |                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/AntiOptimizationShield.cpp:384:24: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  384 |                         auto* BI = dyn_cast<BranchInst>(BB.getTerminator());
+      |                                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/AntiOptimizationShield.cpp:385:19: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+  385 |                         if (!BI || BI->isConditional())
+      |                                        ^~~~~~~~~~~~~
+      |                                        isa<CondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/AntiOptimizationShield.cpp:404:8: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  404 |                 for (BranchInst* BI : UncondBranches) {
+      |                      ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+5 warnings generated.
+[35/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass.cpp.o
+[36/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Emitter.cpp:264:15: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  264 |                 return cast<BranchInst>(I)->isUnconditional() ? 5 : 10;
+      |                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Emitter.cpp:264:31: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  264 |                 return cast<BranchInst>(I)->isUnconditional() ? 5 : 10;
+      |                                             ^~~~~~~~~~~~~~~
+      |                                             isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Emitter.cpp:991:19: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  991 |                 auto* BI = cast<BranchInst>(I);
+      |                                 ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Emitter.cpp:992:11: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  992 |                 if (BI->isUnconditional()) {
+      |                         ^~~~~~~~~~~~~~~
+      |                         isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Emitter.cpp:996:36: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+  996 |                         bop(OP_JMPC); b8(xorSalt(vr(BI->getCondition())));
+      |                                                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+5 warnings generated.
+[37/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.o
+[38/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Impl.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[39/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_AntiDebug.cpp:269:28: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  269 |         auto* DispTerm = dyn_cast<BranchInst>(SS->Dispatch->getTerminator());
+      |                                   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_AntiDebug.cpp:270:30: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+  270 |         if (!DispTerm || !DispTerm->isConditional()) return;
+      |                                     ^~~~~~~~~~~~~
+      |                                     isa<CondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_AntiDebug.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+3 warnings generated.
+[40/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Crypto.cpp:26:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[41/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Dispatch.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Dispatch.cpp:399:28: warning: unused variable 'kParamNames' [-Wunused-const-variable]
+  399 |                 static const char* const kParamNames[kNumParams] = {
+      |                                          ^~~~~~~~~~~
+2 warnings generated.
+[42/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Harden.cpp:244:29: warning: comparison of integers of different signs: 'uint32_t' (aka 'unsigned int') and 'int' [-Wsign-compare]
+  244 |                         if (HardenRng.range(100) >= (int)Cfg.adHandlerProb) continue;
+      |                             ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Harden.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[43/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Handlers.cpp:911:4: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  911 |                         &*HFn->getEntryBlock().getFirstInsertionPt());
+      |                         ^
+      |                         BasicBlock::iterator
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:57:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   57 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Handlers.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[44/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Nested.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[45/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:777:19: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  777 |                 auto* BI = cast<BranchInst>(Term);
+      |                                 ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:776:21: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  776 |                 if (!Term || !isa<BranchInst>(Term)) return;
+      |                                   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:778:12: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  778 |                 if (!BI->isUnconditional()) return;
+      |                          ^~~~~~~~~~~~~~~
+      |                          isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:846:26: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  846 |         if (auto* BI = dyn_cast<BranchInst>(EntryBB->getTerminator())) {
+      |                                 ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:880:27: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  880 |                 if (auto* BI = dyn_cast<BranchInst>(Term)) {
+      |                                         ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:884:12: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  884 |                         if (BI->isUnconditional()) {
+      |                                 ^~~~~~~~~~~~~~~
+      |                                 isa<UncondBrInst>
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:902:23: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+  902 |                                 Value* Cond = BI->getCondition();
+      |                                                   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:957:11: warning: variable 'Sites' set but not used [-Wunused-but-set-variable]
+  957 |         unsigned Sites = 0;
+      |                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Wrapper.cpp:23:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+9 warnings generated.
+[46/54] Building CXX object CMakeFiles/Obfuscator.dir/EHUtils.cpp.o
+[47/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.o
+/Users/runner/work/_temp/23b-work/observed-source/VMPass_Decoys.cpp:221:31: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  221 |                 auto* Br = dyn_cast_or_null<BranchInst>(Term);
+      |                                             ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /Users/runner/work/_temp/23b-work/observed-source/VMPass_Decoys.cpp:14:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[48/54] Building CXX object CMakeFiles/Obfuscator.dir/TargetCompat.cpp.o
+[49/54] Building CXX object CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.o
+[50/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.o
+[51/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.o
+[52/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o
+[53/54] Building CXX object CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.o
+In file included from /Users/runner/work/_temp/23b-work/observed-source/registration/PluginEntry.cpp:35:
+In file included from /Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator.h:16:
+/Users/runner/work/_temp/23b-work/observed-source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[54/54] Linking CXX shared module Obfuscator.dylib

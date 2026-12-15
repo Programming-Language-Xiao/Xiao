@@ -1,0 +1,856 @@
+{
+  "lld": {
+    "info": {
+      "formulae": [
+        {
+          "name": "lld",
+          "full_name": "lld",
+          "tap": "homebrew/core",
+          "oldnames": [],
+          "aliases": [
+            "lld@23"
+          ],
+          "versioned_formulae": [
+            "lld@22",
+            "lld@21",
+            "lld@20",
+            "lld@19"
+          ],
+          "desc": "LLVM Project Linker",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "homepage": "https://lld.llvm.org/",
+          "versions": {
+            "stable": "23.1.7",
+            "head": "HEAD",
+            "bottle": true
+          },
+          "urls": {
+            "stable": {
+              "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz",
+              "tag": null,
+              "revision": null,
+              "using": null,
+              "checksum": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+            },
+            "head": {
+              "url": "https://github.com/llvm/llvm-project.git",
+              "branch": "main",
+              "using": null
+            }
+          },
+          "patches": [],
+          "local_patch_checksums": {},
+          "revision": 0,
+          "version_scheme": 0,
+          "compatibility_version": 2,
+          "autobump": true,
+          "no_autobump_message": null,
+          "skip_livecheck": false,
+          "bottle": {
+            "stable": {
+              "rebuild": 0,
+              "root_url": "https://ghcr.io/v2/homebrew/core",
+              "files": {
+                "arm64_sequoia": {
+                  "cellar": ":any",
+                  "url": "https://ghcr.io/v2/homebrew/core/lld/blobs/sha256:e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91",
+                  "sha256": "e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91"
+                }
+              }
+            }
+          },
+          "pour_bottle_only_if": null,
+          "keg_only": false,
+          "keg_only_reason": null,
+          "options": [],
+          "build_dependencies": [
+            "cmake"
+          ],
+          "dependencies": [
+            "llvm",
+            "zstd"
+          ],
+          "test_dependencies": [],
+          "recommended_dependencies": [],
+          "optional_dependencies": [],
+          "no_linkage_dependencies": [],
+          "uses_from_macos": [],
+          "uses_from_macos_bounds": [],
+          "requirements": [],
+          "conflicts_with": [],
+          "conflicts_with_reasons": [],
+          "link_overwrite": [
+            "bin/lld",
+            "bin/ld64.lld",
+            "bin/ld.lld",
+            "bin/lld-link",
+            "bin/wasm-ld",
+            "include/lld/*",
+            "lib/cmake/lld/*"
+          ],
+          "caveats": null,
+          "installed": [
+            {
+              "sbom": "/opt/homebrew/Cellar/lld/23.1.7/sbom.spdx.json",
+              "version": "23.1.7",
+              "used_options": [],
+              "built_as_bottle": true,
+              "poured_from_bottle": true,
+              "time": 1797306809,
+              "runtime_dependencies": [
+                {
+                  "full_name": "lz4",
+                  "version": "1.11.1",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "1.11.1",
+                  "declared_directly": false,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "xz",
+                  "version": "5.8.5",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "5.8.5",
+                  "declared_directly": false,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "zstd",
+                  "version": "1.6.0",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "1.6.0",
+                  "declared_directly": true,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "z3",
+                  "version": "5.5.0",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "5.5.0",
+                  "declared_directly": false,
+                  "compatibility_version": 7
+                },
+                {
+                  "full_name": "llvm",
+                  "version": "23.1.7",
+                  "revision": 1,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "23.1.7_1",
+                  "declared_directly": true,
+                  "compatibility_version": 2
+                }
+              ],
+              "installed_on_request": true
+            }
+          ],
+          "linked_keg": "23.1.7",
+          "pinned": false,
+          "outdated": false,
+          "deprecated": false,
+          "deprecation_date": null,
+          "deprecation_reason": null,
+          "deprecation_replacement_formula": null,
+          "deprecation_replacement_cask": null,
+          "deprecate_args": null,
+          "disabled": false,
+          "disable_date": null,
+          "disable_reason": null,
+          "disable_replacement_formula": null,
+          "disable_replacement_cask": null,
+          "disable_args": null,
+          "post_install_steps": [],
+          "post_install_defined": false,
+          "service": null,
+          "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+          "ruby_source_path": "Formula/l/lld.rb",
+          "ruby_source_checksum": {
+            "sha256": "bc038994bfd0a6fe68287312ee0ca3806a8c53f2c96ab2db39da358b1c00f036"
+          }
+        }
+      ],
+      "casks": []
+    },
+    "brew_deps": [
+      "llvm",
+      "lz4",
+      "xz",
+      "z3",
+      "zstd"
+    ]
+  },
+  "zstd": {
+    "info": {
+      "formulae": [
+        {
+          "name": "zstd",
+          "full_name": "zstd",
+          "tap": "homebrew/core",
+          "oldnames": [],
+          "aliases": [
+            "pzstd"
+          ],
+          "versioned_formulae": [],
+          "desc": "Zstandard is a real-time compression algorithm",
+          "license": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+          "homepage": "https://meta.github.io/zstd/",
+          "versions": {
+            "stable": "1.6.0",
+            "head": "HEAD",
+            "bottle": true
+          },
+          "urls": {
+            "stable": {
+              "url": "https://github.com/meta/zstd/archive/refs/tags/v1.6.0.tar.gz",
+              "tag": null,
+              "revision": null,
+              "using": null,
+              "checksum": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e"
+            },
+            "head": {
+              "url": "https://github.com/meta/zstd.git",
+              "branch": "dev",
+              "using": null
+            }
+          },
+          "patches": [],
+          "local_patch_checksums": {},
+          "revision": 0,
+          "version_scheme": 0,
+          "compatibility_version": 1,
+          "autobump": true,
+          "no_autobump_message": null,
+          "skip_livecheck": false,
+          "bottle": {
+            "stable": {
+              "rebuild": 0,
+              "root_url": "https://ghcr.io/v2/homebrew/core",
+              "files": {
+                "arm64_sequoia": {
+                  "cellar": ":any",
+                  "url": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+                  "sha256": "7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730"
+                }
+              }
+            }
+          },
+          "pour_bottle_only_if": null,
+          "keg_only": false,
+          "keg_only_reason": null,
+          "options": [],
+          "build_dependencies": [
+            "cmake"
+          ],
+          "dependencies": [
+            "lz4",
+            "xz"
+          ],
+          "test_dependencies": [],
+          "recommended_dependencies": [],
+          "optional_dependencies": [],
+          "no_linkage_dependencies": [],
+          "uses_from_macos": [],
+          "uses_from_macos_bounds": [],
+          "requirements": [],
+          "conflicts_with": [],
+          "conflicts_with_reasons": [],
+          "link_overwrite": [],
+          "caveats": null,
+          "installed": [
+            {
+              "sbom": "/opt/homebrew/Cellar/zstd/1.6.0/sbom.spdx.json",
+              "version": "1.6.0",
+              "used_options": [],
+              "built_as_bottle": true,
+              "poured_from_bottle": true,
+              "time": 1796615192,
+              "runtime_dependencies": [
+                {
+                  "full_name": "lz4",
+                  "version": "1.11.1",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "1.11.1",
+                  "declared_directly": true,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "xz",
+                  "version": "5.8.5",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "5.8.5",
+                  "declared_directly": true,
+                  "compatibility_version": 1
+                }
+              ],
+              "installed_on_request": true
+            }
+          ],
+          "linked_keg": "1.6.0",
+          "pinned": false,
+          "outdated": false,
+          "deprecated": false,
+          "deprecation_date": null,
+          "deprecation_reason": null,
+          "deprecation_replacement_formula": null,
+          "deprecation_replacement_cask": null,
+          "deprecate_args": null,
+          "disabled": false,
+          "disable_date": null,
+          "disable_reason": null,
+          "disable_replacement_formula": null,
+          "disable_replacement_cask": null,
+          "disable_args": null,
+          "post_install_steps": [],
+          "post_install_defined": false,
+          "service": null,
+          "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+          "ruby_source_path": "Formula/z/zstd.rb",
+          "ruby_source_checksum": {
+            "sha256": "428ad5db144f1ab51b39eca7e2d79180957644af5ddbfd8f882b2b8e47367c60"
+          }
+        }
+      ],
+      "casks": []
+    },
+    "brew_deps": [
+      "lz4",
+      "xz"
+    ]
+  },
+  "xz": {
+    "info": {
+      "formulae": [
+        {
+          "name": "xz",
+          "full_name": "xz",
+          "tap": "homebrew/core",
+          "oldnames": [],
+          "aliases": [],
+          "versioned_formulae": [],
+          "desc": "General-purpose data compression with high compression ratio",
+          "license": "0BSD AND GPL-2.0-or-later",
+          "homepage": "https://tukaani.org/xz/",
+          "versions": {
+            "stable": "5.8.5",
+            "head": null,
+            "bottle": true
+          },
+          "urls": {
+            "stable": {
+              "url": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz",
+              "tag": null,
+              "revision": null,
+              "using": null,
+              "checksum": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"
+            }
+          },
+          "patches": [],
+          "local_patch_checksums": {},
+          "revision": 0,
+          "version_scheme": 1,
+          "compatibility_version": 1,
+          "autobump": true,
+          "no_autobump_message": null,
+          "skip_livecheck": false,
+          "bottle": {
+            "stable": {
+              "rebuild": 0,
+              "root_url": "https://ghcr.io/v2/homebrew/core",
+              "files": {
+                "arm64_sequoia": {
+                  "cellar": ":any",
+                  "url": "https://ghcr.io/v2/homebrew/core/xz/blobs/sha256:b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+                  "sha256": "b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd"
+                }
+              }
+            }
+          },
+          "pour_bottle_only_if": null,
+          "keg_only": false,
+          "keg_only_reason": null,
+          "options": [],
+          "build_dependencies": [],
+          "dependencies": [],
+          "test_dependencies": [],
+          "recommended_dependencies": [],
+          "optional_dependencies": [],
+          "no_linkage_dependencies": [],
+          "uses_from_macos": [],
+          "uses_from_macos_bounds": [],
+          "requirements": [],
+          "conflicts_with": [],
+          "conflicts_with_reasons": [],
+          "link_overwrite": [],
+          "caveats": null,
+          "installed": [
+            {
+              "sbom": "/opt/homebrew/Cellar/xz/5.8.5/sbom.spdx.json",
+              "version": "5.8.5",
+              "used_options": [],
+              "built_as_bottle": true,
+              "poured_from_bottle": true,
+              "time": 1796615191,
+              "runtime_dependencies": [],
+              "installed_on_request": false
+            }
+          ],
+          "linked_keg": "5.8.5",
+          "pinned": false,
+          "outdated": false,
+          "deprecated": false,
+          "deprecation_date": null,
+          "deprecation_reason": null,
+          "deprecation_replacement_formula": null,
+          "deprecation_replacement_cask": null,
+          "deprecate_args": null,
+          "disabled": false,
+          "disable_date": null,
+          "disable_reason": null,
+          "disable_replacement_formula": null,
+          "disable_replacement_cask": null,
+          "disable_args": null,
+          "post_install_steps": [],
+          "post_install_defined": false,
+          "service": null,
+          "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+          "ruby_source_path": "Formula/x/xz.rb",
+          "ruby_source_checksum": {
+            "sha256": "76ba4537e17a0cbbe1384b9dda877e59c60cbfaf0a50fc1951bccac9097040ae"
+          }
+        }
+      ],
+      "casks": []
+    },
+    "brew_deps": []
+  },
+  "lz4": {
+    "info": {
+      "formulae": [
+        {
+          "name": "lz4",
+          "full_name": "lz4",
+          "tap": "homebrew/core",
+          "oldnames": [],
+          "aliases": [],
+          "versioned_formulae": [],
+          "desc": "Extremely Fast Compression algorithm",
+          "license": "BSD-2-Clause",
+          "homepage": "https://lz4.github.io/lz4/",
+          "versions": {
+            "stable": "1.11.1",
+            "head": "HEAD",
+            "bottle": true
+          },
+          "urls": {
+            "stable": {
+              "url": "https://github.com/lz4/lz4/archive/refs/tags/v1.11.1.tar.gz",
+              "tag": null,
+              "revision": null,
+              "using": null,
+              "checksum": "683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7"
+            },
+            "head": {
+              "url": "https://github.com/lz4/lz4.git",
+              "branch": "dev",
+              "using": null
+            }
+          },
+          "patches": [],
+          "local_patch_checksums": {},
+          "revision": 0,
+          "version_scheme": 0,
+          "compatibility_version": 1,
+          "autobump": true,
+          "no_autobump_message": null,
+          "skip_livecheck": false,
+          "bottle": {
+            "stable": {
+              "rebuild": 0,
+              "root_url": "https://ghcr.io/v2/homebrew/core",
+              "files": {
+                "arm64_sequoia": {
+                  "cellar": ":any",
+                  "url": "https://ghcr.io/v2/homebrew/core/lz4/blobs/sha256:69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+                  "sha256": "69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520"
+                }
+              }
+            }
+          },
+          "pour_bottle_only_if": null,
+          "keg_only": false,
+          "keg_only_reason": null,
+          "options": [],
+          "build_dependencies": [
+            "cmake"
+          ],
+          "dependencies": [],
+          "test_dependencies": [],
+          "recommended_dependencies": [],
+          "optional_dependencies": [],
+          "no_linkage_dependencies": [],
+          "uses_from_macos": [],
+          "uses_from_macos_bounds": [],
+          "requirements": [],
+          "conflicts_with": [],
+          "conflicts_with_reasons": [],
+          "link_overwrite": [],
+          "caveats": null,
+          "installed": [
+            {
+              "sbom": "/opt/homebrew/Cellar/lz4/1.11.1/sbom.spdx.json",
+              "version": "1.11.1",
+              "used_options": [],
+              "built_as_bottle": true,
+              "poured_from_bottle": true,
+              "time": 1796615191,
+              "runtime_dependencies": [],
+              "installed_on_request": false
+            }
+          ],
+          "linked_keg": "1.11.1",
+          "pinned": false,
+          "outdated": false,
+          "deprecated": false,
+          "deprecation_date": null,
+          "deprecation_reason": null,
+          "deprecation_replacement_formula": null,
+          "deprecation_replacement_cask": null,
+          "deprecate_args": null,
+          "disabled": false,
+          "disable_date": null,
+          "disable_reason": null,
+          "disable_replacement_formula": null,
+          "disable_replacement_cask": null,
+          "disable_args": null,
+          "post_install_steps": [],
+          "post_install_defined": false,
+          "service": null,
+          "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+          "ruby_source_path": "Formula/l/lz4.rb",
+          "ruby_source_checksum": {
+            "sha256": "75292ba5186536dd958c784412a10c8591149e8c541879669159684385721a3b"
+          }
+        }
+      ],
+      "casks": []
+    },
+    "brew_deps": []
+  },
+  "llvm": {
+    "info": {
+      "formulae": [
+        {
+          "name": "llvm",
+          "full_name": "llvm",
+          "tap": "homebrew/core",
+          "oldnames": [],
+          "aliases": [
+            "llvm@23"
+          ],
+          "versioned_formulae": [
+            "llvm@22",
+            "llvm@21",
+            "llvm@20",
+            "llvm@19",
+            "llvm@18",
+            "llvm@17",
+            "llvm@16",
+            "llvm@15",
+            "llvm@14"
+          ],
+          "desc": "Next-gen compiler infrastructure",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "homepage": "https://llvm.org/",
+          "versions": {
+            "stable": "23.1.7",
+            "head": "HEAD",
+            "bottle": true
+          },
+          "urls": {
+            "stable": {
+              "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz",
+              "tag": null,
+              "revision": null,
+              "using": null,
+              "checksum": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+            },
+            "head": {
+              "url": "https://github.com/llvm/llvm-project.git",
+              "branch": "main",
+              "using": null
+            }
+          },
+          "patches": [
+            {
+              "strip": "p1",
+              "file": "Patches/llvm/pull-111397.diff",
+              "resolves": [
+                {
+                  "type": "defect",
+                  "id": "https://github.com/llvm/llvm-project/pull/111397"
+                }
+              ]
+            }
+          ],
+          "local_patch_checksums": {
+            "Patches/llvm/pull-111397.diff": "88357e2d2e355ad1a58f406f046bf3c5985e77bbf4253ba5181adee36869b77a"
+          },
+          "revision": 1,
+          "version_scheme": 0,
+          "compatibility_version": 2,
+          "autobump": true,
+          "no_autobump_message": null,
+          "skip_livecheck": false,
+          "bottle": {
+            "stable": {
+              "rebuild": 0,
+              "root_url": "https://ghcr.io/v2/homebrew/core",
+              "files": {
+                "arm64_sequoia": {
+                  "cellar": "/opt/homebrew/Cellar",
+                  "url": "https://ghcr.io/v2/homebrew/core/llvm/blobs/sha256:c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8",
+                  "sha256": "c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8"
+                }
+              }
+            }
+          },
+          "pour_bottle_only_if": null,
+          "keg_only": true,
+          "keg_only_reason": {
+            "reason": ":provided_by_macos",
+            "explanation": ""
+          },
+          "options": [],
+          "build_dependencies": [
+            "cmake",
+            "ninja",
+            "python@3.15"
+          ],
+          "dependencies": [
+            "zstd",
+            "z3"
+          ],
+          "test_dependencies": [
+            "python@3.15"
+          ],
+          "recommended_dependencies": [],
+          "optional_dependencies": [],
+          "no_linkage_dependencies": [],
+          "uses_from_macos": [
+            "libedit",
+            "libffi"
+          ],
+          "uses_from_macos_bounds": [
+            {},
+            {}
+          ],
+          "requirements": [],
+          "conflicts_with": [],
+          "conflicts_with_reasons": [],
+          "link_overwrite": [],
+          "caveats": "CLANG_CONFIG_FILE_SYSTEM_DIR: $HOMEBREW_PREFIX/etc/clang\nCLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang\n\nLLD and LLDB are now provided in separate formulae:\n  brew install lld\n  brew install lldb\n\nZ3 solver support will be removed in LLVM 24 as it is unsupported upstream,\nsee https://github.com/llvm/llvm-project/pull/205370\n\nUsing `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.\nIf you don't want to install the CLT, you can write appropriate configuration files pointing to your\nSDK at ~/.config/clang.\n\nTo use the bundled libunwind please use the following LDFLAGS:\n  LDFLAGS=\"-L$HOMEBREW_PREFIX/opt/llvm/lib/unwind -lunwind\"\n\nTo use the bundled libc++ please use the following LDFLAGS:\n  LDFLAGS=\"-L$HOMEBREW_PREFIX/opt/llvm/lib/c++ -L$HOMEBREW_PREFIX/opt/llvm/lib/unwind -lunwind\"\nFeatures newer than system libc++ will require the following define to enable\n(support for this may be removed in a future major LLVM release):\n  CPPFLAGS=\"-D_LIBCPP_DISABLE_AVAILABILITY\"\n\nNOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.\n",
+          "installed": [
+            {
+              "sbom": "/opt/homebrew/Cellar/llvm/23.1.7_1/sbom.spdx.json",
+              "version": "23.1.7_1",
+              "used_options": [],
+              "built_as_bottle": true,
+              "poured_from_bottle": true,
+              "time": 1797306796,
+              "runtime_dependencies": [
+                {
+                  "full_name": "lz4",
+                  "version": "1.11.1",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "1.11.1",
+                  "declared_directly": false,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "xz",
+                  "version": "5.8.5",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "5.8.5",
+                  "declared_directly": false,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "zstd",
+                  "version": "1.6.0",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "1.6.0",
+                  "declared_directly": true,
+                  "compatibility_version": 1
+                },
+                {
+                  "full_name": "z3",
+                  "version": "5.5.0",
+                  "revision": 0,
+                  "bottle_rebuild": 0,
+                  "pkg_version": "5.5.0",
+                  "declared_directly": true,
+                  "compatibility_version": 7
+                }
+              ],
+              "installed_on_request": true
+            }
+          ],
+          "linked_keg": null,
+          "pinned": false,
+          "outdated": false,
+          "deprecated": false,
+          "deprecation_date": null,
+          "deprecation_reason": null,
+          "deprecation_replacement_formula": null,
+          "deprecation_replacement_cask": null,
+          "deprecate_args": null,
+          "disabled": false,
+          "disable_date": null,
+          "disable_reason": null,
+          "disable_replacement_formula": null,
+          "disable_replacement_cask": null,
+          "disable_args": null,
+          "post_install_steps": [],
+          "post_install_defined": false,
+          "service": null,
+          "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+          "ruby_source_path": "Formula/l/llvm.rb",
+          "ruby_source_checksum": {
+            "sha256": "7ed039724643469769b2e24e8c5168f72ab81b28764df7810c89747d1d076799"
+          }
+        }
+      ],
+      "casks": []
+    },
+    "brew_deps": [
+      "lz4",
+      "xz",
+      "z3",
+      "zstd"
+    ]
+  },
+  "z3": {
+    "info": {
+      "formulae": [
+        {
+          "name": "z3",
+          "full_name": "z3",
+          "tap": "homebrew/core",
+          "oldnames": [],
+          "aliases": [],
+          "versioned_formulae": [],
+          "desc": "High-performance theorem prover",
+          "license": "MIT",
+          "homepage": "https://github.com/Z3Prover/z3",
+          "versions": {
+            "stable": "5.5.0",
+            "head": "HEAD",
+            "bottle": true
+          },
+          "urls": {
+            "stable": {
+              "url": "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.5.0.tar.gz",
+              "tag": null,
+              "revision": null,
+              "using": null,
+              "checksum": "9de78863789c12a2ff50e6498634aee51590b022593cddbf03c5b645c53c9ff2"
+            },
+            "head": {
+              "url": "https://github.com/Z3Prover/z3.git",
+              "branch": "master",
+              "using": null
+            }
+          },
+          "patches": [],
+          "local_patch_checksums": {},
+          "revision": 0,
+          "version_scheme": 0,
+          "compatibility_version": 7,
+          "autobump": true,
+          "no_autobump_message": null,
+          "skip_livecheck": false,
+          "bottle": {
+            "stable": {
+              "rebuild": 0,
+              "root_url": "https://ghcr.io/v2/homebrew/core",
+              "files": {
+                "arm64_sequoia": {
+                  "cellar": ":any",
+                  "url": "https://ghcr.io/v2/homebrew/core/z3/blobs/sha256:9d81b4530fdd9a5c98cd0874f992f960fecc1408c2f367784b6ac513706d2326",
+                  "sha256": "9d81b4530fdd9a5c98cd0874f992f960fecc1408c2f367784b6ac513706d2326"
+                }
+              }
+            }
+          },
+          "pour_bottle_only_if": null,
+          "keg_only": false,
+          "keg_only_reason": null,
+          "options": [],
+          "build_dependencies": [
+            "cmake",
+            "python@3.15"
+          ],
+          "dependencies": [],
+          "test_dependencies": [
+            "python@3.15"
+          ],
+          "recommended_dependencies": [],
+          "optional_dependencies": [],
+          "no_linkage_dependencies": [],
+          "uses_from_macos": [],
+          "uses_from_macos_bounds": [],
+          "requirements": [],
+          "conflicts_with": [],
+          "conflicts_with_reasons": [],
+          "link_overwrite": [],
+          "caveats": null,
+          "installed": [
+            {
+              "sbom": "/opt/homebrew/Cellar/z3/5.5.0/sbom.spdx.json",
+              "version": "5.5.0",
+              "used_options": [],
+              "built_as_bottle": true,
+              "poured_from_bottle": true,
+              "time": 1797306794,
+              "runtime_dependencies": [],
+              "installed_on_request": false
+            }
+          ],
+          "linked_keg": "5.5.0",
+          "pinned": false,
+          "outdated": false,
+          "deprecated": false,
+          "deprecation_date": null,
+          "deprecation_reason": null,
+          "deprecation_replacement_formula": null,
+          "deprecation_replacement_cask": null,
+          "deprecate_args": null,
+          "disabled": false,
+          "disable_date": null,
+          "disable_reason": null,
+          "disable_replacement_formula": null,
+          "disable_replacement_cask": null,
+          "disable_args": null,
+          "post_install_steps": [],
+          "post_install_defined": false,
+          "service": null,
+          "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+          "ruby_source_path": "Formula/z/z3.rb",
+          "ruby_source_checksum": {
+            "sha256": "f28857ec8f9c48f1e0ca418d4a4d3f18a2186307e9cebf42f3beff6bd5e93dc4"
+          }
+        }
+      ],
+      "casks": []
+    },
+    "brew_deps": []
+  }
+}
