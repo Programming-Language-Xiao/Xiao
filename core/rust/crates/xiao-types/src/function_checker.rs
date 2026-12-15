@@ -137,7 +137,8 @@ impl<'source> TypeChecker<'source> {
                     .map(|name| name.unquoted_text(self.source).to_owned())
                     .collect::<Vec<_>>(),
             )
-            .with_type_parameter_ids(generic_ids.clone());
+            .with_type_parameter_ids(generic_ids.clone())
+            .with_hooks(self.hooks_for(span));
         if let Err(error) = self.environment.declare_constant(
             key.clone(),
             if generic_ids.is_empty() {
@@ -353,7 +354,8 @@ impl<'source> TypeChecker<'source> {
         )
         .with_type_parameters(signature.type_parameters.clone())
         .with_consumed_parameters(signature.consumed_parameters.clone())
-        .with_type_parameter_ids(signature.type_parameter_ids.clone());
+        .with_type_parameter_ids(signature.type_parameter_ids.clone())
+        .with_hooks(signature.hooks.clone());
         self.function_signatures.insert(key.clone(), updated);
         let function_type = Type::Function {
             parameters: signature
@@ -447,7 +449,8 @@ impl<'source> TypeChecker<'source> {
                 signature.span,
             )
             .with_type_parameters(signature.type_parameters.clone())
-            .with_type_parameter_ids(signature.type_parameter_ids.clone());
+            .with_type_parameter_ids(signature.type_parameter_ids.clone())
+            .with_hooks(signature.hooks.clone());
             self.function_signatures
                 .insert(signature.name.clone(), updated);
             let function_type = Type::Function {
@@ -528,6 +531,7 @@ impl<'source> TypeChecker<'source> {
         )
         .with_type_parameters(signature.type_parameters.clone())
         .with_consumed_parameters(signature.consumed_parameters.clone())
+        .with_hooks(signature.hooks.clone())
     }
 
     /// 单态类型可以承载数据值，量化变量会在 lowering 中擦除。

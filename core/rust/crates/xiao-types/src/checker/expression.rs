@@ -194,6 +194,9 @@ impl<'source> TypeChecker<'source> {
 
     /// 查找名称、检查初始化状态并实例化其类型方案。
     fn check_name(&mut self, name: xiao_syntax::Name) -> Type {
+        if let Some(reference) = name.monitor_reference(self.source) {
+            return self.check_monitor_reference(&reference);
+        }
         let key = self.name_key(name);
         if !self.is_checking_unreachable() {
             self.check_consumed_concurrency_binding(&key, name.span);

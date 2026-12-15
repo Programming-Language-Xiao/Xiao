@@ -1334,6 +1334,12 @@ impl Name {
         self.span
     }
 
+    /// 专用监视 token 在 AST 中使用 Name 叶节点，路径可结构化读取。
+    #[must_use]
+    pub fn monitor_reference(self, source: &SourceFile) -> Option<crate::MonitorReference> {
+        crate::MonitorReference::parse(source, self.span)
+    }
+
     /// 从源码中读取名称原始文本。
     ///
     /// 返回值保留反引号和其中的转义，不在 P0 阶段执行名称解码。

@@ -253,7 +253,7 @@ impl<'source> TypeChecker<'source> {
         if !return_type.is_data_value() && !matches!(return_type, Type::Variable(_)) {
             self.check_data_storage(&return_type, span);
         }
-        FunctionSignature::new(name, signatures, return_type, span)
+        FunctionSignature::new(name, signatures, return_type, span).with_hooks(self.hooks_for(span))
     }
 
     /// 检查一个表的字段、方法和静态生命周期契约。
@@ -622,7 +622,8 @@ impl<'source> TypeChecker<'source> {
             resolved_parameters,
             resolved_return.clone(),
             method_signature.span,
-        );
+        )
+        .with_hooks(method_signature.hooks.clone());
         self.loop_concurrency_handles = previous_loop_concurrency_handles;
         self.loop_depth = previous_loop_depth;
         self.current_function = previous_frame;

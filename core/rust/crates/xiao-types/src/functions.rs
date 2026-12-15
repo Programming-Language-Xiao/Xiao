@@ -42,6 +42,8 @@ pub struct FunctionSignature {
     pub consumed_parameters: Vec<usize>,
     /// 函数定义源码区间。
     pub span: SourceSpan,
+    /// 声明是否带有函数监视标。
+    pub hooks: std::collections::BTreeSet<xiao_syntax::HookKind>,
 }
 
 impl FunctionSignature {
@@ -60,8 +62,16 @@ impl FunctionSignature {
             type_parameters: Vec::new(),
             type_parameter_ids: Vec::new(),
             consumed_parameters: Vec::new(),
+            hooks: Default::default(),
             span,
         }
+    }
+
+    /// 保留声明生成的监视符号身份。
+    #[must_use]
+    pub fn with_hooks(mut self, hooks: std::collections::BTreeSet<xiao_syntax::HookKind>) -> Self {
+        self.hooks = hooks;
+        self
     }
 
     /// 附加函数头声明的显式类型参数名称。

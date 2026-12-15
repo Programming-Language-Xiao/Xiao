@@ -1264,6 +1264,7 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
             .zip(record.source.as_ref())
             .map(|(program, module_source)| {
                 let empty_types = TypeCheckResult {
+                    monitor_references: Default::default(),
                     nodes: Vec::new(),
                     diagnostics: Vec::new(),
                     runtime_checks: Vec::new(),

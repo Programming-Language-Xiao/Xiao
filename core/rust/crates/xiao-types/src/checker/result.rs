@@ -172,6 +172,9 @@ pub struct ConcurrencyCall {
 /// 一次完整 P2 类型检查的结果。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TypeCheckResult {
+    /// 监视引用到模块身份与函数声明区间的绑定；不是字符串猜测。
+    pub monitor_references:
+        BTreeMap<SourceSpan, (Option<String>, SourceSpan, xiao_syntax::HookKind)>,
     /// 按访问顺序保存的类型化节点，不改写原始 AST。
     pub nodes: Vec<TypedNode>,
     /// 累积的类型诊断。

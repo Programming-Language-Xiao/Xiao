@@ -1,0 +1,37 @@
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.95s
+     Running tests\label_fhook.rs (core\rust\target\debug\deps\label_fhook-ebdaf57a84c35b3e.exe)
+
+running 7 tests
+test both_families_invalid_references ... ok
+test monitor_paths ... ok
+test binding_positions_are_read_only ... ok
+test label_chains_and_breaks ... ok
+test ordinary_tokens_unchanged ... ok
+test named_scope_and_table_tail ... ok
+test registered_forms_and_transparent_named_labels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\label_fhook.rs (core\rust\target\debug\deps\label_fhook-9301c4f0d2fa01c8.exe)
+
+running 15 tests
+test ambiguous_declarations ... ok
+test backtick_identity ... ok
+test boolean_and_forward_references ... ok
+test broken_mixed_chains ... ok
+test both_families_module_paths ... ok
+test imported_interfaces ... ok
+test module_anchor_and_shadowing ... ok
+test named_forms_and_freq_types ... ok
+test mixed_form_duplicates_and_scope_failures ... ok
+test nondefault_table_indentation ... ok
+test protected_from_type_labels ... ok
+test targets_and_duplicates ... ok
+test freq_readonly_private_and_protected ... ok
+test tables_and_resolution ... ok
+test read_only_targets ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

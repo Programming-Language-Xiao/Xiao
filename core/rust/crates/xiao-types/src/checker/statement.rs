@@ -221,6 +221,11 @@ impl<'source> TypeChecker<'source> {
 
     /// 检查普通名称赋值，首次出现时建立单态绑定。
     fn check_simple_assignment(&mut self, target: xiao_syntax::Name, value: &Expression) {
+        if target.monitor_reference(self.source).is_some() {
+            self.reject_monitor_write(&Expression::Name(target));
+            self.check_expression(value);
+            return;
+        }
         let imported_function = self.imported_function_signature(value);
         let imported_module = self.imported_namespace_path(value);
         let value_type = self.check_expression(value);
@@ -315,6 +320,10 @@ impl<'source> TypeChecker<'source> {
         operator: AssignmentOperator,
         value: &Expression,
     ) {
+        if self.reject_monitor_write(target) {
+            self.check_expression(value);
+            return;
+        }
         if matches!(target, Expression::Member { .. }) {
             self.check_table_member_assignment(target, operator, value);
             return;

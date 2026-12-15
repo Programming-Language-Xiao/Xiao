@@ -118,7 +118,11 @@ impl TypeChecker<'_> {
             .collect::<Vec<_>>();
         let mut unused = Vec::new();
         for directive in &program.type_directives {
-            if directive.kind == TypeDirectiveKind::Nochak || in_file_scope(directive.span) {
+            if matches!(
+                directive.kind,
+                TypeDirectiveKind::Nochak | TypeDirectiveKind::Hook(..)
+            ) || in_file_scope(directive.span)
+            {
                 continue;
             }
             let mut hit = false;

@@ -144,7 +144,8 @@ impl<'source> Parser<'source> {
                 self.synchronize_to_boundary();
                 return None;
             }
-            if !is_assignable_syntax(&expression) {
+            if !is_assignable_syntax(&expression) && !monitor_write_syntax(&expression, self.source)
+            {
                 self.push_error(
                     INVALID_ASSIGNMENT_TARGET_CODE,
                     "x01.parse.invalid_assignment_target",
@@ -1077,7 +1078,16 @@ impl<'source> Parser<'source> {
     /// 解析一个函数参数名称。
     fn parse_parameter_name(&mut self) -> Option<Name> {
         if is_declaration_name_token(self.current().kind()) {
-            Some(self.parse_name())
+            let name = self.parse_name();
+            if name.monitor_reference(self.source).is_some() {
+                self.push_error(
+                    FHOOK_READ_ONLY_CODE,
+                    "x25.label.fhook.read_only",
+                    name.span,
+                    "标生成变量不能用作可写绑定".to_owned(),
+                );
+            }
+            Some(name)
         } else {
             self.parameter_error(self.current().span(), "参数必须是普通或反引号名称");
             None
@@ -1553,4 +1563,13 @@ fn is_reserved_type_parameter_name(name: &str) -> bool {
     ScalarType::from_name(name).is_some()
         || ResourceKind::from_name(name).is_some()
         || matches!(name, "none" | "set")
+}
+
+/// 分组的监视左值保留到类型层生成专属只读诊断。
+fn monitor_write_syntax(expression: &Expression, source: &xiao_source::SourceFile) -> bool {
+    match expression {
+        Expression::Name(name) => name.monitor_reference(source).is_some(),
+        Expression::Group { expression, .. } => monitor_write_syntax(expression, source),
+        _ => false,
+    }
 }

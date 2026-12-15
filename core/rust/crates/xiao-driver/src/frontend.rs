@@ -835,7 +835,21 @@ fn standard_module_function_signatures(
                         .map(|name| name.unquoted_text(source).to_owned())
                         .collect::<Vec<_>>(),
                 )
-                .with_type_parameter_ids(generic_ids),
+                .with_type_parameter_ids(generic_ids)
+                .with_hooks(
+                    program
+                        .type_directives
+                        .iter()
+                        .filter_map(|label| match label.kind {
+                            xiao_syntax::LabelKind::Hook(kind, _)
+                                if label.target == Some(*span) =>
+                            {
+                                Some(kind)
+                            }
+                            _ => None,
+                        })
+                        .collect(),
+                ),
             );
         }
         if module.segments() == ["cli"] {

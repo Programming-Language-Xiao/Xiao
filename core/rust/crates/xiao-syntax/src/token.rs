@@ -195,6 +195,8 @@ pub enum TokenKind {
     Keyword(KeywordKind),
     /// 反引号包裹的 UTF-8 名称。
     BacktickIdentifier,
+    /// 完整的专用监视变量引用。
+    MonitorReference,
     /// 一个完整的 `### ... ###` 文档注释块。
     DocComment,
     /// 赋值符号 `=`。
@@ -303,6 +305,7 @@ impl TokenKind {
             Self::Boolean => "Boolean",
             Self::None => "None",
             Self::Keyword(keyword) => keyword.as_str(),
+            Self::MonitorReference => "MonitorReference",
             Self::BacktickIdentifier => "BacktickIdentifier",
             Self::DocComment => "DocComment",
             Self::Equal => "Equal",

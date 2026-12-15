@@ -1,0 +1,601 @@
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.34s
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_i18n-b1cac5e2a438eb12.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\catalog.rs (core\rust\target\debug\deps\catalog-8682af24973b2a64.exe)
+
+running 6 tests
+test interpolation_does_not_reprocess_inserted_user_text ... ok
+test exact_base_english_and_identity_fallbacks_are_deterministic ... ok
+test invalid_types_and_templates_never_hide_original_identity ... ok
+test missing_message_parameter_retries_with_original_text ... ok
+test builtin_catalog_preserves_default_text_and_normalizes_aliases ... ok
+test monitor_label_messages_are_registered ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\language_pack.rs (core\rust\target\debug\deps\language_pack-f0d9fce79b91c898.exe)
+
+running 7 tests
+test cache_key_rejects_non_semver_versions_that_could_escape_the_cache_root ... ok
+test digest_and_compatibility_errors_are_rejected ... ok
+test only_declared_json_resources_are_allowed_and_manifest_is_strict ... ok
+test duplicate_core_and_mismatched_signature_are_rejected_atomically ... ok
+test registering_the_same_plugin_replaces_its_previous_resources_atomically ... ok
+test valid_pack_registers_new_locale_and_keeps_fallback_chain ... ok
+test runtime_retains_verified_directory_but_new_runtime_starts_unavailable ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_syntax-0e7e23dd953667c2.exe)
+
+running 27 tests
+test ast::tests::scalar_names_round_trip ... ok
+test lexer::tests::accepts_ascii_identifier_and_leading_zero_integer ... ok
+test lexer::tests::applies_longest_operator_matching ... ok
+test lexer::tests::classifies_keywords_without_rewriting_names ... ok
+test lexer::tests::diagnoses_backtick_errors ... ok
+test lexer::tests::diagnoses_incomplete_number_exponent ... ok
+test lexer::tests::diagnoses_delimiter_errors ... ok
+test lexer::tests::diagnoses_invalid_string_escape ... ok
+test lexer::tests::diagnoses_unterminated_doc_comment ... ok
+test lexer::tests::diagnoses_unterminated_string ... ok
+test lexer::tests::does_not_create_implicit_indent_for_invalid_width ... ok
+test lexer::tests::does_not_indent_inside_delimiters ... ok
+test lexer::tests::does_not_synthesize_newline_at_eof ... ok
+test lexer::tests::emits_indent_and_dedent_tokens ... ok
+test lexer::tests::emits_one_newline_for_lf_and_crlf ... ok
+test lexer::tests::expands_horizontal_tabs_as_ignored_whitespace ... ok
+test lexer::tests::handles_line_and_doc_comments ... ok
+test lexer::tests::ignores_non_code_lines_for_indentation ... ok
+test lexer::tests::lone_carriage_return_is_invalid ... ok
+test lexer::tests::recovers_from_inconsistent_indentation ... ok
+test lexer::tests::recovers_from_unicode_escape_target ... ok
+test lexer::tests::reports_invalid_character_and_keeps_scanning ... ok
+test lexer::tests::tokenizes_backtick_identifiers ... ok
+test lexer::tests::tokenizes_delimiters_and_path_punctuation ... ok
+test lexer::tests::tokenizes_l1_literals ... ok
+test lexer::tests::tokenizes_minimal_assignment ... ok
+test lexer::tests::tokenizes_multiline_doc_comment ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\c05_tables.rs (core\rust\target\debug\deps\c05_tables-6bee9f4b28d6ed81.exe)
+
+running 3 tests
+test diagnoses_missing_table_body ... ok
+test diagnoses_invalid_table_shapes ... ok
+test parses_singleton_and_instance_tables ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c0_containers.rs (core\rust\target\debug\deps\c0_containers-7abef3933f5a59d6.exe)
+
+running 6 tests
+test diagnoses_invalid_dictionary_entry ... ok
+test parses_array_and_python_tuples ... ok
+test parses_dictionary_shapes_and_keys ... ok
+test parses_nested_dictionary_column ... ok
+test preserves_declaration_constraint_path ... ok
+test rejects_const_path_constraints ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c0_snapshots.rs (core\rust\target\debug\deps\c0_snapshots-1ea261292f63c007.exe)
+
+running 2 tests
+test container_parse_diagnostic_namespace_is_stable ... ok
+test nested_container_node_index_is_preorder ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2a_sets.rs (core\rust\target\debug\deps\c2a_sets-9a22300a2996855e.exe)
+
+running 6 tests
+test distinguishes_empty_dict_from_set_constructor ... ok
+test diagnoses_mixed_set_and_dictionary_entries ... ok
+test indexes_set_elements_in_preorder ... ok
+test parses_multiline_and_nested_set_values ... ok
+test parses_non_empty_set_literal ... ok
+test preserves_step_selector_after_expression ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2b_sets.rs (core\rust\target\debug\deps\c2b_sets-67d269085b07132b.exe)
+
+running 6 tests
+test accepts_none_and_duplicate_terms ... ok
+test accepts_multiline_annotation_and_keeps_constructor_call ... ok
+test does_not_misclassify_set_comparison ... ok
+test diagnoses_unsupported_set_annotation_forms ... ok
+test parses_heterogeneous_set_annotation ... ok
+test recovers_incomplete_set_annotation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2c_set_operations.rs (core\rust\target\debug\deps\c2c_set_operations-6aa0d79bdb2256d3.exe)
+
+running 3 tests
+test preserves_set_operator_precedence ... ok
+test parses_all_set_compound_assignments ... ok
+test tokenizes_set_operation_operators ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\concurrency_annotations.rs (core\rust\target\debug\deps\concurrency_annotations-c21cdc077e2901fa.exe)
+
+running 3 tests
+test parses_concurrency_declarations ... ok
+test rejects_unknown_generic_concurrency_spelling ... ok
+test parses_concurrency_function_annotations_and_stable_text ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\d0_imports.rs (core\rust\target\debug\deps\d0_imports-639893ff6f2444a4.exe)
+
+running 6 tests
+test parses_multiple_module_imports_and_aliases ... ok
+test attaches_docs_and_indexes_import_statement ... ok
+test diagnoses_unsupported_import_forms ... ok
+test parses_selected_imports_and_backticked_names ... ok
+test rejects_non_ascii_module_path_segments ... ok
+test preserves_imports_inside_nested_blocks ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\f04_functions.rs (core\rust\target\debug\deps\f04_functions-6528f976ea5db7e6.exe)
+
+running 14 tests
+test diagnoses_duplicate_parameters ... ok
+test diagnoses_invalid_error_control_flow ... ok
+test attaches_docs_to_error_control_flow ... ok
+test diagnoses_missing_block_and_control_tail ... ok
+test parses_backticked_function_name_and_keyword_only_marker ... ok
+test parses_complete_function_signature ... ok
+test parses_control_flow_blocks ... ok
+test parses_error_control_flow ... ok
+test parses_named_and_expanded_call_arguments ... ok
+test parses_nested_try_and_loop_dedents ... ok
+test preserves_function_dedent_before_following_statement ... ok
+test preserves_nested_if_dedents ... ok
+test records_entry_mode ... ok
+test rejects_unseparated_positional_marker ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\label_fhook.rs (core\rust\target\debug\deps\label_fhook-ebdaf57a84c35b3e.exe)
+
+running 7 tests
+test binding_positions_are_read_only ... ok
+test both_families_invalid_references ... ok
+test label_chains_and_breaks ... ok
+test monitor_paths ... ok
+test ordinary_tokens_unchanged ... ok
+test named_scope_and_table_tail ... ok
+test registered_forms_and_transparent_named_labels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\lexical_snapshots.rs (core\rust\target\debug\deps\lexical_snapshots-d893707b57fb1319.exe)
+
+running 17 tests
+test eof_kind_is_stable ... ok
+test crlf_snapshot ... ok
+test invalid_character_snapshot ... ok
+test l1_invalid_number_snapshot ... ok
+test l1_invalid_string_snapshot ... ok
+test l1_literals_snapshot ... ok
+test l1_operators_and_delimiters_snapshot ... ok
+test l2_backtick_snapshot ... ok
+test l2_comments_snapshot ... ok
+test l2_delimiters_snapshot ... ok
+test l2_indentation_snapshot ... ok
+test l2_invalid_backtick_snapshot ... ok
+test l2_invalid_doc_snapshot ... ok
+test l2_invalid_indent_snapshot ... ok
+test l2_multiline_doc_snapshot ... ok
+test l2_unclosed_delimiter_snapshot ... ok
+test minimal_assignment_snapshot ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\p1_expression.rs (core\rust\target\debug\deps\p1_expression-44ab6f88d8f60adf.exe)
+
+running 16 tests
+test avoids_duplicate_prefix_diagnostics ... ok
+test matches_error_spec_snapshot ... ok
+test matches_valid_spec_snapshot ... ok
+test parses_all_assignment_operators ... ok
+test parses_all_scalar_cast_targets ... ok
+test parses_calls_members_and_casts ... ok
+test parses_expression_operands_inside_selector ... ok
+test parses_expression_precedence ... ok
+test parses_extended_assignments ... ok
+test parses_new_and_keyword_comparisons ... ok
+test parses_selector_items_and_paths ... ok
+test preserves_expression_and_selector_spans ... ok
+test recovers_from_malformed_delimiter_corpus ... ok
+test recovers_selector_at_statement_boundary ... ok
+test reports_selector_and_cast_errors ... ok
+test fuzzes_parser_progress_on_small_inputs ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\p2_declarations.rs (core\rust\target\debug\deps\p2_declarations-8bf4066163dac88e.exe)
+
+running 4 tests
+test diagnoses_incomplete_declarations ... ok
+test parses_typed_declarations ... ok
+test parses_const_declarations ... ok
+test keeps_scalar_constructor_calls_as_expressions ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\p2_snapshots.rs (core\rust\target\debug\deps\p2_snapshots-08b02e5dc18602d0.exe)
+
+running 1 test
+test declaration_snapshot_is_stable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\p2_type_parameters.rs (core\rust\target\debug\deps\p2_type_parameters-fcc361a819972a64.exe)
+
+running 4 tests
+test parses_generic_set_parameter_and_return ... ok
+test rejects_type_parameter_in_variable_declaration ... ok
+test rejects_non_top_level_type_parameters ... ok
+test rejects_invalid_type_parameter_lists ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\parser_snapshots.rs (core\rust\target\debug\deps\parser_snapshots-c9c8812986903329.exe)
+
+running 14 tests
+test accepts_empty_and_repeated_newlines ... ok
+test accepts_statement_terminated_by_eof ... ok
+test accepts_calls_and_indexes ... ok
+test attaches_docs_to_expression_statement ... ok
+test p0_doc_comments_snapshot ... ok
+test p0_assignments_snapshot ... ok
+test p0_literals_snapshot ... ok
+test p0_errors_snapshot ... ok
+test p0_names_snapshot ... ok
+test preserves_crlf_statement_boundaries ... ok
+test preserves_lexical_diagnostic_and_recovers ... ok
+test rejects_indented_block_and_keeps_following_statement ... ok
+test reports_each_p0_boundary_error ... ok
+test parser_statement_split_keeps_dependency_boundary ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\type_directives.rs (core\rust\target\debug\deps\type_directives-9407732225eb51d0.exe)
+
+running 7 tests
+test nochak_does_not_enable_bom_or_parser_recovery ... ok
+test lexer_preserves_directives_without_changing_tokens ... ok
+test gaps_and_eof_do_not_find_a_later_target ... ok
+test duplicates_and_indentation_have_minimal_scope ... ok
+test nochak_requires_the_first_nonempty_line ... ok
+test only_exact_standalone_comments_are_directives ... ok
+test parse_failure_disables_directive_settlement ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_types-73eba960e81c6fef.exe)
+
+running 38 tests
+test containers::tests::models_shapes_and_materialization ... ok
+test concurrency::tests::candidate_a_accepts_scalars_and_safe_tuples ... ok
+test concurrency::tests::signatures_and_consumption_are_frozen ... ok
+test containers::tests::resolves_most_specific_constraint ... ok
+test conversion::tests::classifies_scalar_conversions ... ok
+test environment::tests::manages_scopes_and_mutability ... ok
+test materialization::tests::merges_constraints_by_path ... ok
+test numeric::tests::checks_boolean_arithmetic_and_ranges ... ok
+test numeric::tests::normalizes_decimal_zero_by_mantissa ... ok
+test numeric::tests::zero_lowering_preserves_runtime_budget_failures ... ok
+test numeric_text::tests::deterministic_numeric_identity_cases ... ok
+test numeric_text::tests::equal_decimal_spellings_share_identity ... ok
+test numeric_text::tests::syntax_is_complete_before_numeric_budgets ... ok
+test path_constraints::tests::rejects_set_member_paths ... ok
+test path_constraints::tests::reports_static_bounds ... ok
+test path_constraints::tests::resolves_nested_paths ... ok
+test numeric_text::tests::coefficient_boundaries_preserve_display_precision ... ok
+test selection_random::tests::reports_sampling_boundaries ... ok
+test selection_random::tests::samples_follow_modes ... ok
+test selection_random::tests::seeded_source_is_reproducible ... ok
+test selection_shape::tests::projects_heterogeneous_array ... ok
+test numeric_text::tests::zero_and_scales_have_independent_budget_checks ... ok
+test selection_shape::tests::repeats_dictionary_key_as_tuple ... ok
+test set_types::tests::classifies_hashability ... ok
+test set_types::tests::computes_static_set_operation_results ... ok
+test set_types::tests::distinguishes_empty_from_unknown_for_assignment ... ok
+test set_types::tests::formats_set_types ... ok
+test set_types::tests::keeps_set_member_types_invariant ... ok
+test set_types::tests::normalizes_heterogeneous_members ... ok
+test tables::tests::models_table_value_kinds_and_visibility ... ok
+test types::tests::displays_and_collects_type_variables ... ok
+test unify::tests::generalizes_and_instantiates ... ok
+test unify::tests::preserves_array_length_during_unification ... ok
+test unify::tests::preserves_empty_set_during_unification ... ok
+test unify::tests::rigid_variables_reject_concrete_bindings ... ok
+test unify::tests::unifies_set_member_unions ... ok
+test unify::tests::unifies_variables_and_rejects_recursive_types ... ok
+test checker::architecture_tests::module_dependency_direction_is_acyclic ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\c05_tables.rs (core\rust\target\debug\deps\c05_tables-f71325d595692df5.exe)
+
+running 8 tests
+test diagnoses_dynamic_field_initializer ... ok
+test diagnoses_constructor_contracts ... ok
+test constructs_instance_table ... ok
+test diagnoses_invalid_member_writes ... ok
+test diagnoses_private_member_access ... ok
+test diagnoses_lifecycle_contracts ... ok
+test registers_table_signature ... ok
+test checks_method_defaults_keywords_and_forward_calls ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c0_containers.rs (core\rust\target\debug\deps\c0_containers-84bc4477eb349499.exe)
+
+running 15 tests
+test builds_path_constraint_materialization_plan ... ok
+test enforces_homogeneous_array_prefix ... ok
+test checks_exact_selectors ... ok
+test checks_dictionary_selectors ... ok
+test infers_structured_container_types ... ok
+test enforces_typed_dictionary_column_values ... ok
+test merges_later_path_constraints ... ok
+test parent_path_constrains_nested_array_elements ... ok
+test preserves_dictionary_column_order_for_assignment ... ok
+test public_path_api_is_stable ... ok
+test rejects_duplicate_dictionary_keys ... ok
+test rejects_incompatible_initialized_container_redeclaration ... ok
+test validates_constraints_on_container_assignment ... ok
+test specific_path_overrides_parent_for_initialized_value ... ok
+test validates_late_constraints_against_initialized_container ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c0c1_snapshots.rs (core\rust\target\debug\deps\c0c1_snapshots-8b43c99fc3f131cb.exe)
+
+running 4 tests
+test c0_error_snapshot_is_stable ... ok
+test c0_valid_snapshot_is_stable ... ok
+test c1_error_snapshot_is_stable ... ok
+test c1_valid_snapshot_is_stable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c1_selectors.rs (core\rust\target\debug\deps\c1_selectors-098eec05c394ddee.exe)
+
+running 18 tests
+test defers_dynamic_selector_operands ... ok
+test checks_scalar_broadcast_assignment ... ok
+test checks_ordered_ranges_and_multiple_selection ... ok
+test checks_open_ranges_and_steps ... ok
+test dictionary_column_nonrandom_repetition_becomes_tuple ... ok
+test dictionary_column_repetition_becomes_tuple ... ok
+test excludes_descendants_of_exclusive_lower_boundary ... ok
+test exposes_normalized_selection_paths ... ok
+test invalid_broadcast_target_is_transactional ... ok
+test expands_nested_ranges_and_projects_shape ... ok
+test random_without_replacement_keeps_source_shape ... ok
+test records_random_modes_and_seed ... ok
+test rejects_advanced_dictionary_table_selection ... ok
+test rejects_invalid_random_seed ... ok
+test rejects_invalid_step_and_random_counts ... ok
+test rejects_range_through_dictionary_table ... ok
+test saturates_extremely_large_step ... ok
+test supports_negative_and_string_indices ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\c2a_sets.rs (core\rust\target\debug\deps\c2a_sets-b9c9018e50b2676a.exe)
+
+running 9 tests
+test checks_set_constructor_arity ... ok
+test checks_explicit_set_type ... ok
+test constrains_nested_set_members_without_indexing ... ok
+test checks_membership ... ok
+test infers_scalar_set_types ... ok
+test records_dynamic_set_checks ... ok
+test rejects_invalid_set_elements ... ok
+test rejects_nested_set_indexing_without_plan ... ok
+test rejects_set_indexing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2a_snapshots.rs (core\rust\target\debug\deps\c2a_snapshots-5e3af697e82b32b2.exe)
+
+running 2 tests
+test valid_snapshot_is_stable ... ok
+test error_snapshot_is_stable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2b_heterogeneous_sets.rs (core\rust\target\debug\deps\c2b_heterogeneous_sets-3c9446b54aa4b348.exe)
+
+running 7 tests
+test isolates_static_equality_by_type ... ok
+test infers_heterogeneous_member_union ... ok
+test keeps_dynamic_tail_and_runtime_marks ... ok
+test checks_set_assignment_compatibility ... ok
+test keeps_legacy_homogeneous_prefix_strict ... ok
+test preserves_explicit_union_on_binding ... ok
+test rejects_static_member_outside_union ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2b_snapshots.rs (core\rust\target\debug\deps\c2b_snapshots-cdfe2374cc3c91d6.exe)
+
+running 2 tests
+test error_snapshot_is_stable ... ok
+test valid_snapshot_is_stable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2c_set_operations.rs (core\rust\target\debug\deps\c2c_set_operations-1df727add5a347b0.exe)
+
+running 7 tests
+test infers_set_operation_result_types ... ok
+test propagates_dynamic_set_boundary ... ok
+test checks_set_comparisons ... ok
+test checks_set_compound_assignments ... ok
+test rejects_dynamic_set_operation_with_known_scalar ... ok
+test represents_static_empty_intersection ... ok
+test rejects_mixed_set_operations ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\c2c_snapshots.rs (core\rust\target\debug\deps\c2c_snapshots-65c673c34e2391d2.exe)
+
+running 2 tests
+test error_snapshot_is_stable ... ok
+test valid_snapshot_is_stable ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\control_flow_snapshots.rs (core\rust\target\debug\deps\control_flow_snapshots-f435286b968f5cec.exe)
+
+running 1 test
+test error_control_flow_snapshots_are_executed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\d19a_fixed_random.rs (core\rust\target\debug\deps\d19a_fixed_random-1541a3f5dd640f18.exe)
+
+running 12 tests
+test error_boundaries_are_distinguished_and_consume_no_randomness ... ok
+test error_display_text_is_stable ... ok
+test high_seed_bits_participate_in_the_fold ... ok
+test reseed_restarts_the_sequence ... ok
+test same_seed_reproduces_and_different_seeds_diverge ... ok
+test seed_sequence_matches_independent_xorshift64_star ... ok
+test the_two_modes_consume_the_same_stream_differently ... ok
+test with_replacement_allows_counts_above_the_source_length ... ok
+test with_replacement_follows_the_expected_draw_order_and_may_repeat ... ok
+test without_replacement_follows_the_expected_draw_order ... ok
+test zero_and_folded_zero_seeds_use_the_fallback_state ... ok
+test zero_count_is_empty_even_for_an_empty_source ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\f04_functions.rs (core\rust\target\debug\deps\f04_functions-2bf2ba638135a3ba.exe)
+
+running 18 tests
+test accepts_heterogeneous_iterables ... ok
+test checks_backticked_function_call ... ok
+test checks_boolean_conditions ... ok
+test checks_annotated_function_call ... ok
+test checks_direct_varargs_arguments ... ok
+test checks_loops_and_control_statements ... ok
+test diagnoses_function_call_and_return_errors ... ok
+test enforces_catch_recovery_boundaries ... ok
+test infers_function_types_from_later_calls ... ok
+test keeps_dynamic_raise_at_error_boundary ... ok
+test infers_recursive_and_forward_function_types ... ok
+test ordinary_dynamic_scalar_casts_skip_error_boundary_check ... ok
+test rejects_control_statements_outside_owner ... ok
+test preserves_function_binding_when_parameter_has_same_name ... ok
+test rejects_fatal_error_constructor ... ok
+test rejects_non_error_raise_value ... ok
+test rejects_unknown_error_type_name ... ok
+test rejects_unresolved_function_inference ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\i4a2_external_namespaces.rs (core\rust\target\debug\deps\i4a2_external_namespaces-bf355acd8688c144.exe)
+
+running 2 tests
+test resolves_nested_package_members_without_running_code ... ok
+test rejects_unknown_package_member_using_existing_diagnostic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\label_fhook.rs (core\rust\target\debug\deps\label_fhook-9301c4f0d2fa01c8.exe)
+
+running 15 tests
+test ambiguous_declarations ... ok
+test backtick_identity ... ok
+test boolean_and_forward_references ... ok
+test broken_mixed_chains ... ok
+test both_families_module_paths ... ok
+test imported_interfaces ... ok
+test module_anchor_and_shadowing ... ok
+test named_forms_and_freq_types ... ok
+test mixed_form_duplicates_and_scope_failures ... ok
+test nondefault_table_indentation ... ok
+test protected_from_type_labels ... ok
+test targets_and_duplicates ... ok
+test tables_and_resolution ... ok
+test read_only_targets ... ok
+test freq_readonly_private_and_protected ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\s0_types.rs (core\rust\target\debug\deps\s0_types-f72ae92699b03410.exe)
+
+running 15 tests
+test accepts_unbounded_integer_literal ... ok
+test checks_compile_time_constants ... ok
+test checks_literal_widths ... ok
+test checks_boolean_and_numeric_operations ... ok
+test distinguishes_backtick_name_from_boolean_constructor ... ok
+test folds_constants_and_reports_result_width_overflow ... ok
+test infers_and_locks_scalar_bindings ... ok
+test preserves_explicit_const_type ... ok
+test rejects_implicit_narrowing_without_runtime_marker ... ok
+test rejects_invalid_boolean_and_arithmetic ... ok
+test rejects_invalid_conversion_and_narrowing ... ok
+test rejects_invalid_static_boolean_conversion ... ok
+test reports_binding_errors ... ok
+test shares_conversion_matrix ... ok
+test supports_explicit_float_to_integer_truncation ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\type_directives.rs (core\rust\target\debug\deps\type_directives-6778c5cf39de7706.exe)
+
+running 12 tests
+test control_structure_errors_are_protected ... ok
+test earlier_type_namespaces_are_protected ... ok
+test does_not_cover_following_statements ... ok
+test delayed_function_inference_has_declaration_ownership ... ok
+test multiline_target_and_crlf_spans ... ok
+test nested_registration_owns_its_diagnostics ... ok
+test nochak_disables_line_directive_settlement ... ok
+test nochak_scope_does_not_extend_to_linked_sources ... ok
+test nesting_is_owned_by_the_smallest_statement ... ok
+test unused_expectation_and_orphan_directives_are_errors ... ok
+test suppresses_one_or_multiple_errors ... ok
+test nochak_filters_static_types_in_the_whole_file ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests xiao_i18n
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xiao_syntax
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xiao_types
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

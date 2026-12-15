@@ -1,0 +1,38 @@
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+   Compiling xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+   Compiling xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+   Compiling xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+   Compiling xiao-runtime-http v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-http)
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+   Compiling xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+   Compiling xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+   Compiling xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+   Compiling xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 21s
+     Running tests\type_directives.rs (core\rust\target\debug\deps\type_directives-e0b23196710cb488.exe)
+
+running 13 tests
+test accepted_expectation_runs_natively ... ignored, requires XIAO_CLANG, XIAO_LLVM_AS, XIAO_LLC and XIAO_RUNTIME_LIBRARY
+test accepted_expectation_reaches_vm ... ok
+test json_reports_directive_span_and_filters_matched_errors ... ok
+test lexical_and_parse_errors_are_never_suppressed ... ok
+test native_and_vm_reject_the_same_source ... ok
+test concurrency_argument_limit_is_not_a_type_error ... ok
+test concurrency_capability_errors_sharing_call_code_are_protected ... ok
+test nochak_preserves_lifetime_rejection ... ok
+test archive_replay_keeps_acceptance_identity ... ok
+test runtime_errors_are_unchanged ... ok
+test nochak_archive_replays_without_source_and_keeps_capability_checks ... ok
+test nochak_preserves_syntax_runtime_and_capability_errors ... ok
+test nochak_vm_and_json_keep_execution_and_line_precedence ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
