@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "batch": "23B/23C-REVIEW",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+  "reviewed_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "static review found observation-only changes; limited Windows/Linux IR equivalence; not universal proof",
+  "observation_delta": "fb46e633 is documentation/evidence-only for C6-C9: macOS edge status/attempt history corrected against workflow and GitHub API, WSL Runtime member diff archived with consistent 651/643/8 and suffix-only records, ir-64m provenance and supplemental 3-test list aligned; C6-C9 closed; no new product defect or release acceptance",
   "findings": [
     {
       "id": "R1",
@@ -38,7 +38,7 @@
       "blocks": "complete_cache_and_release_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Conditional HTTP link inputs are actual-content bound and reread before publish; three-platform HTTP archive miss/hit/restoration now evidenced. Entire dependency/material matrix and macOS 1B still incomplete.",
+      "assessment": "Conditional HTTP link inputs are actual-content bound and reread before publish; three-platform HTTP archive miss/hit/restoration now evidenced. Entire dependency/material matrix, full material-change cache matrix and macOS 1B remain incomplete.",
       "residual_severity": "high",
       "current_blocks": [
         "full_23b_acceptance",
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Prior material, fault, HTTP/performance evidence supplemented by Windows/WSL v6 O0 plain/FLA/BCF/SUB/triple-pass fixture HTTPS success with byte-exact body assertion, untrusted certificate, post-request cancellation and 40 close/drain runs. No macOS TLS/1B, trusted wrong SAN, internal resource accounting zero, wider TLS concurrency, full lifecycle/cache/fault matrix, actual EH load or precise publish kill/power loss proof.",
+      "assessment": "Prior material, fault, HTTP/performance evidence now supplemented by: macOS arm64 v1 (run 49816531045) and edge (run 49851999298) actual CLI TLS incl. trusted wrong SAN, 8 close/drain scenarios and 3x4 concurrency; Windows/WSL edge-v1 wrong SAN/8 scenarios/3x4 concurrency; bounded Windows/WSL txn-kill and cache/disk fault recovery; real >64MiB input-IR CLI rejection on Windows/WSL (input-ir-size, not growth/128x). Still open: input<=64MiB amplified final IR >64MiB / real ir-growth-or-size at the 64MiB limit, obfuscated internal resource counters zero, macOS 1B material/fault/transaction matrix, actual EH load, power-loss/filesystem-crash proof (process kills only), full lifecycle/cache/fault matrix, macOS adversarial deep CFG, archived full CLI suite failures.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -141,7 +141,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "Native validation uses the already read bytes, parent buffers dropped before recursion, text <=1MiB and borrowed bounded tokens remove reported repeated-read/parser amplification. Whole-input native Vec and cooperative deadline/actual compiler RSS upper-bound proof remain unclosed; sampled performance is finite evidence only."
+      "assessment": "Native validation uses the already read bytes, parent buffers dropped before recursion, text <=1MiB and borrowed bounded tokens remove reported repeated-read/parser amplification. ir-64m now evidences early input-ir-size rejection (34s/32s, sampled tree RSS 569MB/745MB) before tools; however plain --emit-llvm diagnostic peak was 1.996GB/2.334GB (>1GiB) and whole-input Vec, cooperative deadline and actual compiler RSS upper-bound proof remain unclosed; sampled performance/rejection evidence is finite."
     },
     {
       "id": "R9",
@@ -184,19 +184,18 @@
     }
   },
   "not_covered": [
-    "macOS CLI TLS, trusted wrong SAN, internal resource accounting zero under obfuscation, TLS close/drain beyond the four recorded scenarios or wider concurrent/race stress, other pass combinations including optional -O1 -fla, archived full CLI suite failures (Windows 1 / WSL 9), and old v5 -sub/triple blocked evidence retained as history (Windows/WSL O0 plain/FLA/BCF/SUB/triple-pass success body and close/drain are now evidenced)",
-    "Real >64MiB CLI failure (unit boundary exists)",
-    "macOS adversarial/deep CFG performance",
+    "Obfuscated internal HTTP/TLS resource counters zero (not_run without ABI/production backdoor), TLS concurrency beyond 3x4, other pass combinations including optional -O1 -fla, archived full CLI suite failures (Windows 1 / WSL 9), macOS adversarial/deep CFG performance, and macOS edge coverage is limited to plain/FLA/triple-pass O0 seed 1 (macOS v1 has plain/FLA/BCF/SUB/triple)",
+    "Real final IR >64MiB under input<=64MiB or real ir-growth-or-size at the 64MiB limit on valid input (real input-ir-size >64MiB rejection is now evidenced on Windows/WSL; real >128x rejection is in perf-128-revalidation; unit boundary tests unchanged)",
     "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
-    "macOS 1B material and accepted-identity fault/transaction matrix",
-    "Exact publication kill boundaries and power loss recovery",
-    "Full dependency/provenance/license/signature trust-root closure",
-    "Whole-compiler hard RSS/identity processing time proof",
+    "macOS 1B material, accepted-identity fault and transaction matrix",
+    "Power loss, write-cache loss, filesystem journal replay/torn metadata and concurrent-publisher kill race (only bounded process-tree kills and cache/disk fault recovery are evidenced)",
+    "Full dependency/provenance/license/signature trust-root closure, source scope B/C, and named legal/release signoffs",
+    "Whole-compiler hard RSS/identity processing time proof (plain --emit-llvm diagnostic exceeded 1GiB; sampled rejection tree RSS was 569MB/745MB)",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
-    "Named legal/release signoffs; this review is not those approvals"
+    "Full TAPI/YAML schema validation and actual system dylib content closure"
   ],
-  "independent_checks": "review.json#/final_23c_review",
-  "input_inventory": "review.json#/final_23c_review/inputs",
+  "independent_checks": "review.json#/c6_c9_reassessment/independent_checks",
+  "input_inventory": "review.json#/c6_c9_reassessment",
   "report": "README.md",
   "history": [
     {
@@ -2184,10 +2183,94 @@
       "basis": "v6 product fix reviewed, no new blocking finding; C4/C5 low wording/evidence precision items opened. Full report in c4_reassessment and prior README section 23C-v6.",
       "independent_checks": "c4_reassessment",
       "input_inventory": "c4_reassessment; final_23c_review/inputs (v5/v6 evidence snapshot)"
+    },
+{
+      "reviewed_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "open",
+        "C7": "open",
+        "C8": "open",
+        "C9": "open"
+      },
+      "basis": "tls_edge_txn_kill_ir64m_reassessment",
+      "independent_checks": "review.json#/tls_edge_txn_kill_ir64m_reassessment/independent_checks",
+      "input_inventory": "review.json#/tls_edge_txn_kill_ir64m_reassessment",
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ]
+    },
+{
+      "reviewed_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed"
+      },
+      "basis": "c6_c9_reassessment",
+      "independent_checks": "review.json#/c6_c9_reassessment/independent_checks",
+      "input_inventory": "review.json#/c6_c9_reassessment",
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R5"
+      ]
     }
   ],
   "reviewed_commits": [
-    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f", "6d90a9e3", "e0b9f24e", "338a7699"
+    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f", "6d90a9e3", "e0b9f24e", "338a7699", "aaef552d", "f1f12f58", "1e7dffb5", "7bfe6ffb", "a6d92c7b", "0d822c6d", "9dc8fdfb", "e2dee4a0", "12bacfe6", "727d4ea8", "fb46e633"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2352,10 +2435,70 @@
       "recommendation": "Preserve raw plugin report or a diagnostic excerpt carrying budget_limited, have verify-v6 derive acceptance from actual fields, and narrow the wording to SUB pass counts (23 each in -sub and triple; BCF 1; FLA 0).",
       "assessment": "338a7699 removes the zero_candidate_sub_accepted constant; verify-v6.py derives zero-candidate counts per function from the embedded identity report (eligible=false, transformations=0, reason=no_eligible_sites, changed=false), asserts equality with summary zero_candidate_records, and asserts exact counts (sub 23; triple sub 23/bcf 1/fla 0) for both platforms. Independent rerun passes and rewrites checks/v6-verification.json byte-identically; tracked checks/verify-v6.log line equals rerun output (log was already byte-identical since 6d90a9e3, so 338a7699 has no log diff despite commit-message wording). Identity reports contain no budget_limited field, and README/checks wording now states acceptance is supported by v5 diagnostic + product fix + v6 build success. No stale per-pass-23 claim remains. C5 closed.",
       "current_blocks": []
+    },
+{
+      "id": "C6",
+      "severity": "low",
+      "status": "closed",
+      "type": "stale_macos_edge_status_documentation",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md:425-431,441; docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/README.md:16-19,25,34-38,244,297; docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md:52",
+      "condition": "macos-edge-v1 evidence (run 49851999298) is imported and current workflow is workflow_dispatch-only, but the 23C-TLS-EDGE macOS status section, macos design/trigger sections, and checks summary still say macOS wrong-SAN/concurrency edge is not_run and that temporary push trigger remains",
+      "minimal_repro": "grep -n 'not_run\\|未测\\|push' on the three READMEs, compare with tls-cancel/crypto-cli/macos-edge-v1/README.md and .github/workflows/ollvm-macos-tls.yml",
+      "impact": "Readers of the design/status sections may believe macOS edge is untested or workflow still has push trigger; the top-level evidence table and macos-edge-v1 README are correct, so evidence/product conclusions are unaffected",
+      "blocks": [],
+      "recommendation": "Update the three stale sections to reflect imported run 49851999298 and dispatch-only workflow; keep earlier v1 history distinct from edge",
+      "assessment": "fb46e633 updates crypto-cli README, macos/README and checks/README to record macOS edge run 49851999298 attempt 1 (HEAD 9dc8fdfb, evidence commit e2dee4a0, complete=true) and dispatch-only workflow (push trigger removed at e2dee4a0). Verified current workflow has only workflow_dispatch and is not on main; remaining not_run hits in edited docs are qualified historical statements or internal-resource counters. All relative links in the four edited READMEs resolve (crypto-cli 100, checks 0, macos 28, macos-edge-v1 3); fixture-linux/runtime-member-diff.json link resolves. C6 closed.",
+      "closed_at_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+      "current_blocks": []
+    },
+{
+      "id": "C7",
+      "severity": "low",
+      "status": "closed",
+      "type": "wsl_fixture_runtime_member_diff_not_archived",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/fixture-build.json:62; docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md:352-357",
+      "condition": "WSL fixture Runtime archive SHA changed on rebuild while runtime source is unchanged; explanation (LLVM anonymous symbol suffix anon.*.llvm.<number>) exists only as a note",
+      "minimal_repro": "Inspect edge-v1/; no extracted member-level diff, nm output or hash manifest for old/new WSL Runtime archive is retained; verify-edge.py checks SHAs and old/new expected values only",
+      "impact": "Cannot independently verify the stated toolchain-nondeterminism explanation from archived evidence; Windows Runtime archive is byte-identical, source diff is only b8-evidence fixture.rs, and HTTP archive changes as expected, so fixture provenance remains plausible but not fully auditable",
+      "blocks": [],
+      "recommendation": "Retain member-list/hash diff or llvm-nm output for old/new Runtime archives with the build record",
+      "assessment": "fb46e633 adds edge-v1/fixture-linux/runtime-member-diff.json and references it from fixture-build.json, crypto-cli README and checks README. JSON is valid and internally consistent: method (ar long names, llvm-nm/symtab, ELF section hashes with .llvm.<digits> normalized); archives old 52644464 B/1ea926fa... and new 52644556 B/fd0b8272... match tls-cancel/linux-fixture/archives.json and edge-v1/fixture-linux/archives.json respectively; summary 651 members, 643 byte-identical, 8 differing xiao_runtime CGUs matches members list; all 53 changed symbol names and 48 section names are exactly old suffix 5288726121899432068 -> new 10242253568712373375 (0 mismatches this session), summary flags (member names identical, normalized section names/content equal, symtab size equal, no unexpected diffs) consistent with member records. Old/new archives are no longer present on the WSL host, so independent re-extraction was not possible; record-level verification retains per-member old/new sizes/SHAs for the 8 differing members and aggregate record for the 643 identical ones (archive size delta 92 B vs member raw delta 56 B not itemized in JSON; not contradictory). C7 closed as archived evidence record.",
+      "closed_at_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+      "current_blocks": []
+    },
+{
+      "id": "C8",
+      "severity": "low",
+      "status": "closed",
+      "type": "minor_evidence_document_precision",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/ir-64m/README.md:3; docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/internal-resources.json:13; docs/DevDocs/assets/23c/entry-20261215/ir-64m/README.md:23-24",
+      "condition": "Minor inconsistencies: ir-64m README names HEAD 12bacfe6 while evidence was committed at 727d4ea8 and does not state candidate core behavior-source commit (SHA matches perf-128-revalidation core); internal-resources.json lists only b8_1_http_client/b8_2_http_server while Rust test logs and READMEs record 3 passed including abi_http::tests::b8_3b_http_abi",
+      "minimal_repro": "git show 727d4ea8 --stat; read ir-64m/README.md line 3 and windows/probe.json candidate; diff internal-resources.json tests against checks/rust-fixture-test-edge.log",
+      "impact": "No product/evidence conclusion changes: verifier re-runs source/size/cleanup checks and both platform logs show 3 passed; only traceability wording is imprecise",
+      "blocks": [],
+      "recommendation": "Record evidence commit/HEAD, candidate core behavior source, and complete 3-test supplemental list",
+      "assessment": "fb46e633 sets ir-64m README to evidence commit 727d4ea8 on execution baseline 12bacfe6 (verified 727d4ea8 parent is 12bacfe6 and ir-64m files were added in 727d4ea8) and records full candidate core SHAs 7d134117.../0ce4ec10..., matching windows/wsl probe.json, perf-128-revalidation/aggregate.json core_sha256 (entry HEAD 4a0f2f8f per README) and v6-core-build.json v5_core_sha256. Behavior source 2b1408ac is an ancestor of 6d90a9e3; obfuscation.rs/process.rs/tools.rs SHA-256 values d2c74eb9.../47821cd7.../ae6bf047... match at both 2b1408ac and 4a0f2f8f. internal-resources.json now lists abi_http::tests::b8_3b_http_abi, http::client::tests::b8_1_http_client and http::server::tests::b8_2_http_server with 3 passed/0 failed/0 ignored, matching both platform logs and edge-checks.json; source refs resolve. C8 closed.",
+      "closed_at_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+      "current_blocks": []
+    },
+{
+      "id": "C9",
+      "severity": "low",
+      "status": "closed",
+      "type": "macos_edge_ci_attempt_history_omission",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos-edge-v1/README.md:5; docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/README.md:11-12",
+      "condition": "README says first run 49837991733 and rerun 49848925281 only failed at independent verify (CRLF/LF), but GitHub API shows 49837991733 is run_attempt=3: attempts 1 and 2 jobs were cancelled with no step records; only attempt 3 failed at the verify step. 49848925281 was attempt 1 and failed at verify; 49851999298 (9dc8fdfb) succeeded all steps",
+      "minimal_repro": "gh api repos/Programming-Language-Xiao/Xiao/actions/runs/49837991733 and .../attempts/{1,2,3}/jobs",
+      "impact": "Narrative omits two cancelled attempts of the first edge run; success/failure cause of the probe and verify CRLF fix are unaffected",
+      "blocks": [],
+      "recommendation": "Annotate 49837991733 attempts 1-2 cancelled and that the CRLF verify failure was attempt 3",
+      "assessment": "fb46e633 annotates attempt history in macos-edge-v1/README.md and macos/README.md. Independent GitHub API re-query: 49837991733 attempt 1 and attempt 2 each have one macos-tls-arm64 job conclusion cancelled with 0 steps; attempt 3 has edge probe success and independently-verify-edge failure; 49848925281 attempt 1 edge probe success and verify failure; 49851999298 attempt 1 (9dc8fdfb) all steps success; 49813568378 attempt 1 prepare step failure; 49816531045 attempt 1 all success. Docs match the API records. C9 closed.",
+      "closed_at_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+      "current_blocks": []
     }
   ],
-  "reviewed_code_head": "6d90a9e3cfc58a05f0a8f00151d70415b763b139",
-  "evidence_commit": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+  "reviewed_code_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+  "evidence_commit": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2371,7 +2514,11 @@
     "C2": "closed",
     "C3": "closed",
     "C4": "closed",
-    "C5": "closed"
+    "C5": "closed",
+    "C6": "closed",
+    "C7": "closed",
+    "C8": "closed",
+    "C9": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2427,9 +2574,9 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; C2/C3/C4/C5 closed; 23D remains limited draft in verified scope",
+    "23D": "limited draft documentation only; C1-C5 closed; 23D remains limited draft in verified scope",
     "23E": "blocked",
-    "23C": "continue targeted remediation and missing evidence; Windows/WSL v6 multi-pass TLS (plain/FLA/BCF/SUB/triple) and 40 close/drain runs evidenced; zero-candidate budget_limited and flattening too-many-blocks fix independently reviewed; macOS TLS/wrong SAN/internal-resource-zero/wider close-drain/other pass combos still open; R2/R3/R5 high residuals unchanged"
+    "23C": "continue targeted remediation/evidence: macOS arm64 TLS v1+edge, Windows/WSL edge, bounded txn-kill/cache-fault recovery and real >64MiB input-IR rejection evidenced; remaining: input<=64MiB amplified final IR >64MiB, macOS 1B/material cache/fault, actual EH load, obfuscated internal resource zero, power-loss/FS crash, TAPI/system dylib, resource hard boundary, R2/R3/R5 high residuals; low documentation/evidence findings C6-C9 open"
   },
   "final_23c_review": {
     "inputs": {
@@ -2735,5 +2882,457 @@
     "open_high": ["R2", "R3", "R5"],
     "stage_23e_allowed": false,
     "independent_checks_summary": "diff reviewed; changed_report code/tests and docs reconciled; verify-v6.py independently rerun and output matched archived v6-verification.json and verify-v6.log; Windows/Linux identity zero-candidate counts independently recomputed; gh verified workspace and maintenance runs and attempts."
+  },
+  "tls_edge_txn_kill_ir64m_reassessment": {
+    "reviewed_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+    "date": "2026-12-17",
+    "base_reviewed_head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+    "commits": [
+      "aaef552d",
+      "f1f12f58",
+      "1e7dffb5",
+      "7bfe6ffb",
+      "a6d92c7b",
+      "0d822c6d",
+      "9dc8fdfb",
+      "e2dee4a0",
+      "12bacfe6",
+      "727d4ea8"
+    ],
+    "changed_files": {
+      "product_changed": [
+        "core/rust/crates/xiao-runtime-http/src/http/fixture.rs (M, b8-evidence test-only)"
+      ],
+      "workflow_added": [
+        ".github/workflows/ollvm-macos-tls.yml (A)"
+      ],
+      "docs_modified": [
+        "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md (M)",
+        "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md (M)"
+      ],
+      "evidence_added": [
+        "macos-v1/",
+        "edge-v1/",
+        "macos-edge-v1/",
+        "txn-kill/",
+        "ir-64m/"
+      ],
+      "old_evidence_modified": false,
+      "acceptance_records_modified": false,
+      "basis": "git diff 338a7699..727d4ea8: only M files are fixture.rs, crypto-cli README, checks README, and its own review files; all other paths are additions; no product/ABI/manifest/registry/default-permission/128x change"
+    },
+    "fixture_alias_review": {
+      "status": "accepted_bounded_test_only",
+      "source_file": "core/rust/crates/xiao-runtime-http/src/http/fixture.rs",
+      "stored_diff_matches_git_diff": true,
+      "source_sha256_workspace_raw": "d063748430cd1fb948f95a8c679f8db635ebc10131aa24b820e9f1dabc3ca092",
+      "source_sha256_lf": "ae4866d481dffa7f9c973e5573437a9a1fa86962850a54561cb65d3990023979",
+      "source_diff_sha256": "d629322486f4a7f4925239adfb1f30d2beb82bdbe4e425c3b2cfa322321b1115",
+      "gating": "fixture module and abi wrapper are compiled only under cfg(all(feature=\"b8-evidence\", supported target)); xiao-runtime-http has no default features; non-fixture b8-runtime-archives build and production builds do not enable b8-evidence; XIAO_B8_TEST_TLS_HOST is read only when XIAO_B8_TEST_LOOPBACK_TLS=1 in with_native_loopback",
+      "behavior_review": "local_name accepts NAME or exact tls_alias; tls_client changed from local_name(NAME) to tls_active(), which is equivalent because local_name(NAME) only checked fixture.tls; under XIAO_B8_TEST_LOOPBACK_TLS=1 the frozen root/clock/loopback mapping for server.xiao.test already applied before this change (tls_client had no host parameter). No production root, clock, cert, WebPKI verification, ABI, manifest or 128x behavior changed. Alias accepts any non-empty string but only inside the explicit test-fixture build/environment and requests remain subject to WebPKI name verification (wrong SAN rejected).",
+      "materials": {
+        "windows_runtime_old_new": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7 (unchanged)",
+        "windows_http_old_new": "92e772f1...70369a -> d99dde68...1b05b",
+        "wsl_runtime_old_new": "1ea926fa...cbabc9 -> fd0b8272...41416d",
+        "wsl_http_old_new": "80f9d240...1519e -> 314308c7...f86a1",
+        "core_sha_windows": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+        "core_sha_wsl": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+        "new_fixture_sha_provenance": "fixture-build.json records source sha d063 (CRLF workspace); current repo raw sha matches; diff sha matches stored diff",
+        "wsl_runtime_change_note": "LLVM anonymous-symbol suffix explanation is only a note; member-level diff not archived (C7)"
+      }
+    },
+    "tls_edge_v1": {
+      "windows_and_wsl_complete": true,
+      "builds_per_platform": 5,
+      "records_per_platform": 85,
+      "base_scenarios": [
+        "tls-success",
+        "tls-untrusted",
+        "tls-wrong-san"
+      ],
+      "wrong_san": "each variant exit 3 HTTP_TLS_FAILED, stdout control prefix only, peer reported trusted_leaf_used=true, certificate_dns_mismatch=true, wrong.xiao.test, handshake failed and no HTTP request; public diagnostic identical to untrusted self-signed matching-name control (peer_error_identical true; Runtime does not expose rustls error class)",
+      "close_drain": "8 scenarios (4 prior + handshake-early-close/partial-record-close/slow-fragmented-cancel/half-close-after-response) repeats plain3/fla2/triple3, plus 3 groups of 4 concurrent processes/connections; all records success, process reaped, peer thread finished, <15s, byte-identical per scenario; fragmented-drain body exact secure",
+      "novel_timing_policy": "three new non-cancel timings are differential_only with recorded exit/code, not hardcoded product timeout",
+      "capabilities": "2 actual CLI calls/platform without --allow-crypto: exit 2 X06-RUNTIME-026, old EXE preserved, no new IR, no success cache",
+      "identity_cache": "embedded 128x policy, passes/seed, core sha, http component and fixture Runtime/HTTP archive SHA match; miss->hit EXE SHA equal; transformations FLA 23 / triple SUB2+BCF576+FLA22; zero-candidate SUB23/BCF1/FLA0",
+      "internal_resource_counters": "not_run honestly documented (test-only symbols absent from fixture archives; no ABI/backdoor added); un-obfuscated b8_ tests 3 passed supplemental only",
+      "cleanup_and_secrets": "cleanup JSONs record removed files; evidence dirs contain only untrusted-public.pem, no private keys; single files <1MiB",
+      "limits": "macOS edge was not yet evidenced at 7bfe6ffb time (covered later in macos-edge-v1); >4 concurrency, O1/other passes, full CLI suite remain open"
+    },
+    "macos_v1": {
+      "run": 49816531045,
+      "head": "f1f12f58f9ccab40ec00afbb1c84777db5a31280",
+      "event": "push (temporary trigger later removed)",
+      "outcomes": {
+        "prepare": "success",
+        "build": "success",
+        "fixture": "success",
+        "probe": "success",
+        "verify": "success"
+      },
+      "builds_records": {
+        "builds": 9,
+        "records": 55,
+        "variants": [
+          "plain",
+          "fla",
+          "bcf",
+          "sub",
+          "fla-bcf-sub"
+        ]
+      },
+      "rerun_verification": "verify-macos-tls.py --output temp passed and equals archived verification.json",
+      "initial_failure": "49813568378 failed at prepare step only (GITHUB_ENV OBF_SDK unbound in same step); prepare log retained",
+      "materials": "core 2b5c9a15... (distinct build), fixture runtime d4733da9... / http b06bae34..., macos.json matches template; index hashes checked 183 files, omitted only two >1MiB archives",
+      "secrets": "only untrusted-public.pem; no PRIVATE KEY matches",
+      "limits": "wrong SAN / 8 close-drain / concurrency not in v1; internal resource zero not_run"
+    },
+    "macos_edge_v1": {
+      "run": 49851999298,
+      "attempt": 1,
+      "head": "9dc8fdfb692839c901a58999987da1e31ccc9fa1",
+      "event": "push (temporary trigger later removed)",
+      "outcomes": {
+        "prepare": "success",
+        "build": "success",
+        "fixture": "success",
+        "probe": "success",
+        "verify": "success"
+      },
+      "builds_records": {
+        "builds": 5,
+        "records": 85,
+        "variants": [
+          "plain",
+          "fla",
+          "fla-bcf-sub"
+        ]
+      },
+      "wrong_san": "3 variants exit 3 HTTP_TLS_FAILED, peer trusted_leaf_used=true/certificate_dns_mismatch=true, no request; alias env scoped to child fixture process and absent from build/capability env",
+      "close_drain_concurrency": "8 scenarios repeats 3/2/3 + 3 groups x 4 concurrent matching single-connection bytes; all reaped/threads finished",
+      "capabilities": "2 actual CLI calls without --allow-crypto: exit 2 X06-RUNTIME-026, old EXE preserved, no new IR/cache",
+      "fixture": "same-HEAD b8-evidence rebuild: runtime 548648ba... / http 9d996800... differ from macos-v1; cross-platform archives not byte-comparable; omitted only >1MiB archives; manifest matches template",
+      "crlf_fix_review": "verify-macos-edge.py only added sha_lf/sha_crlf and accepts raw/LF/CRLF normalized hash equal to fixture-build source sha d063; all other assertions unchanged; current repo raw d063 passes",
+      "rerun_verification": "verify-macos-edge.py --output temp passed and equals archived verification.json",
+      "artifact_integrity": "index 226 files all bytes/sha match; omitted only two archives absent; no private key material; single files <1MiB",
+      "workflow": "current ollvm-macos-tls.yml on: workflow_dispatch only (no push trigger); both artifacts if:always upload with if-no-files-found error",
+      "ci_history": "49837991733 run_attempt=3 failed at verify (attempts 1/2 jobs cancelled without steps); 49848925281 attempt 1 failed at verify; 49851999298 success (C9 notes README wording)",
+      "limits": "internal resource zero not_run; >4 concurrency/O1/other passes/full CLI suite/macOS 1B remain open"
+    },
+    "txn_kill": {
+      "scope": "Windows/WSL actual CLI 10 kill + 4 fault cases each; complete=true means scripts finished; release_authorized=false, r4_closed=false",
+      "phase_hits": {
+        "windows": {
+          "kill_performed": 9,
+          "missed_exited_before_kill": 1,
+          "phases": {
+            "pre-staging": 1,
+            "staging-early": 2,
+            "staging-obf-opt": 1,
+            "staging-embedded": 1,
+            "final-artifact-staged": 1,
+            "cache-staging": 2,
+            "post-cache-commit": 2
+          }
+        },
+        "linux": {
+          "kill_performed": 10,
+          "missed_exited_before_kill": 0,
+          "phases": {
+            "pre-staging": 1,
+            "staging-early": 2,
+            "staging-obf-opt": 1,
+            "staging-embedded": 1,
+            "final-artifact-staged": 1,
+            "post-publish-pre-cache": 2,
+            "cache-staging": 1,
+            "post-cache-commit": 1
+          }
+        }
+      },
+      "honesty": "Windows publish-window-1 explicitly recorded kill_performed=false/process_exited_before_kill=true and counted as post-cache-commit, not a successful kill; phase records taken from pre-kill/timeline state",
+      "job_vs_pgrp": "Windows single-PID TerminateProcess of xiao-core during live opt: Job KILL_ON_JOB_CLOSE sample timeline at 0/1/20/50/200/600ms shows no surviving tool/core; WSL killpg of Bun group during live opt: independent-pgrp opt observed alive at 0/1ms (ppid reparented) and gone by 20ms, no test-side cleanup needed; README does not claim Linux parent-death reaping",
+      "stale_recovery": "pre-publish kills preserve old EXE bytes/runnable; no success cache; stale .xiao-obf-* preserved unchanged and not consumed; recovery miss->hit; post-publish new EXE complete identity/golden",
+      "cache_faults": "corrupt artifact -> X11-CLI-OBF-010/cache-identity; corrupt record -> OBF-010/cache-record; commit blocker -> exit0 published=true with cache absent then miss->hit; Windows locked artifact -> OBF-003/content-identity then hit; WSL 12MiB tmpfs -> exit2 X11-PROTOCOL-007/build (ENOSPC inferred, not claimed as kernel errno), old EXE preserved, staging/cache absent, recovery miss->hit; Windows disk-full and WSL locked are not_run",
+      "power_loss_r4": "README/summary/verify/cleanup explicitly say only process kills, no power loss/FS crash, no R4 closure/release",
+      "verification_rerun": "verify-txn-kill.py rerun on Windows host: windows 973 checks/235 files passed; linux 995 checks/243 files passed (archived Linux 1000 includes 5 live material-path checks unavailable on Windows; no failures)",
+      "limits": "no rename-interior kill, no concurrent publisher race, no cache-hit copy kill, no stale staging GC claim, no graceful cancel/console-close"
+    },
+    "ir_64m": {
+      "real_cli": true,
+      "not_unit_only": "actual Bun CLI build of generated .xiao (27000 Windows / 29400 WSL statements), plain -O0 --emit-llvm measured 67,173,535 B / 67,119,026 B; canonical input.ll 67,173,392 / 67,118,883 B, margins +64,528 / +10,019 over 67,108,864 B; startup main 143 B; deterministic source sha reproduced by verifier",
+      "rejection": "actual CLI -O0 -fla --obf-seed 1 on both platforms exit 2 X11-CLI-OBF-007 phase input-ir-size (raw JSON 331 B); not OBF-003, not ir-growth-or-size, not time-or-memory-budget; no timeout; wall 33.969s/32.193s",
+      "budget_rss_disclosure": "plain --emit-llvm diagnostic peaks 1,995,583,488 B / 2,334,670,848 B (>1GiB, clang-dominated) are explicitly disclosed as not the obfuscation budget path; rejection peaks 569,454,592 B / 745,275,392 B core+bun, sampled 50ms lower bound, both <1GiB and <300s",
+      "old_exe_cache_cleanup": "old EXE bytes/sha preserved and runs printing 7; no new IR/staging/success cache; cleanup removed 14 files/98,424,443 B (Windows) and 12/116,771,643 B (WSL), records match summary",
+      "verifier_rerun": "verify-ir-64m.py rerun passed: 5 top checks and 37 checks/platform; verify.json/summary.json rewritten byte-identically",
+      "limits": "no input<=64MiB amplified final IR >64MiB / real ir-growth-or-size at 64MiB limit; no macOS; single execution; core SHAs match perf-128-revalidation candidate core (source commit not restated -> C8)"
+    },
+    "ci": {
+      "query_time_utc": "2026-12-16T18:43:52Z",
+      "workspace_gates": {
+        "1e7dffb5": {
+          "run": 49822543296,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "7bfe6ffb": {
+          "run": 49831995892,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "a6d92c7b": {
+          "run": 49837990921,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "0d822c6d": {
+          "run": 49848925589,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "9dc8fdfb": {
+          "run": 49851999320,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "e2dee4a0": {
+          "run": 49856582477,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "12bacfe6": {
+          "run": 49869063653,
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "727d4ea8": {
+          "run": 49873814491,
+          "attempt": 1,
+          "job": "Linux workspace gates",
+          "status": "in_progress",
+          "conclusion": null,
+          "created_at": "2026-12-16T18:36:07Z"
+        }
+      },
+      "maintenance": {
+        "7bfe6ffb": {
+          "run": 49831996079,
+          "attempt": 3,
+          "conclusion": "success",
+          "attempt_1": "macOS job cancelled; other 5 jobs success",
+          "attempt_2": "macOS job cancelled; other 5 jobs success",
+          "attempt_3": "all 6 jobs success"
+        }
+      },
+      "macos_workflow": {
+        "49813568378": "aaef552d attempt 1 failure at prepare step (GITHUB_ENV OBF_SDK unbound)",
+        "49816531045": "f1f12f58 attempt 1 success (v1 evidence)",
+        "49837991733": "a6d92c7b attempt 3 failure at edge verify; attempts 1-2 jobs cancelled without steps",
+        "49848925281": "0d822c6d attempt 1 failure at edge verify",
+        "49851999298": "9dc8fdfb attempt 1 success (edge evidence)",
+        "current_trigger": "workflow_dispatch only"
+      }
+    },
+    "new_findings": [
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: input<=64MiB amplified final IR >64MiB/real growth boundary, obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS adversarial deep CFG, full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "stage_23e_allowed": false,
+    "independent_checks": "reviewed git diff 338a7699..727d4ea8 and stored fixture diff; reconciled edge-v1 summaries/records/verification and internal-resource/cleanup records; reran verify-macos-tls.py and verify-macos-edge.py to temp outputs matching archived verification.json; reconciled macOS index/omitted hashes and key scan; inspected txn-kill summaries/timelines/cache-fault records and reran verify-txn-kill.py (973/995 checks passed on Windows host); reran verify-ir-64m.py (37+37 platform checks passed); verified current workflow trigger and old evidence immutability; queried GitHub Actions API for commit/run status and attempts."
+  },
+  "final_23c_review_727d4ea8": {
+    "reviewed_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+    "assessments": "review.json#/tls_edge_txn_kill_ir64m_reassessment",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: input<=64MiB amplified final IR >64MiB/real growth boundary, obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS adversarial deep CFG, full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "c6_c9_reassessment": {
+    "reviewed_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+    "date": "2026-12-17",
+    "base_reviewed_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+    "reviewed_code_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+    "product_code_changed_since_reviewed_code_head": false,
+    "changed_files": [
+      "docs/DevDocs/assets/23c/entry-20261215/ir-64m/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/fixture-build.json (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/fixture-linux/runtime-member-diff.json (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/internal-resources.json (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos-edge-v1/README.md (M)"
+    ],
+    "changed_files_basis": "git diff 727d4ea8 fb46e633 --name-status: exactly the 8 docs/evidence files above; no product, workflow, acceptance, freeze or registry change; old v3-v6/macos-v1 evidence untouched",
+    "c6_status": "closed",
+    "c6_verification": {
+      "workflow_current": ".github/workflows/ollvm-macos-tls.yml on: workflow_dispatch only; no push trigger",
+      "workflow_push_removed_at": "e2dee4a0 (verified diff removes push.branches codex/23a-ollvm-probe)",
+      "workflow_on_main": false,
+      "macos_edge_run": 49851999298,
+      "macos_edge_attempt": 1,
+      "macos_edge_head": "9dc8fdfb692839c901a58999987da1e31ccc9fa1",
+      "macos_edge_evidence_commit": "e2dee4a0",
+      "docs_updated": ["crypto-cli/README.md", "crypto-cli/macos/README.md", "crypto-cli/checks/README.md", "crypto-cli/macos-edge-v1/README.md"],
+      "remaining_not_run_hits": "all are qualified historical statements or internal-resource counter not_run; no stale macOS edge untested/push-trigger claim found",
+      "relative_links_checked": {"crypto-cli/README.md": 100, "checks/README.md": 0, "macos/README.md": 28, "macos-edge-v1/README.md": 3, "broken": 0},
+      "workflow_header_observed": "on: workflow_dispatch:"
+    },
+    "c7_status": "closed",
+    "c7_verification": {
+      "file": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/fixture-linux/runtime-member-diff.json",
+      "sha256": "6a2ec1ce2f81cec0dd77f4d3585d8c0f34607d1a574c148d4ebece57e95f6972",
+      "valid_json": true,
+      "schema": "23c-edge-wsl-runtime-member-diff-v1",
+      "archives": {
+        "old": {"bytes": 52644464, "sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9", "matches": "tls-cancel/linux-fixture/archives.json"},
+        "new": {"bytes": 52644556, "sha256": "fd0b82721f7d2d5ad7b45660f61efd739cc71532ad6141bdefa4340b1d41416d", "matches": "edge-v1/fixture-linux/archives.json"}
+      },
+      "summary_consistent": {"member_count": 651, "byte_identical_members": 643, "differing_members": 8, "member_names_identical": true, "differing_names_match_members_list": true},
+      "changed_names_verified": {"symbols": 53, "sections": 48, "old_suffix": "5288726121899432068", "new_suffix": "10242253568712373375", "mismatches": 0, "all_differences_suffix_only": true},
+      "member_size_delta_raw_bytes": 56,
+      "archive_size_delta_bytes": 92,
+      "archives_present_on_host_now": false,
+      "limitation": "Old/new WSL archives are no longer present on host; only JSON structure, counts, suffix transform and archived SHA/size cross-check could be verified. Per-member hashes retained only for 8 differing members; 643 identical relies on recorded summary; archive size delta 92 vs member raw 56 not itemized (plausibly ar symbol-table member) but no contradiction found."
+    },
+    "c8_status": "closed",
+    "c8_verification": {
+      "ir64m_readme_head": "evidence commit 727d4ea8 (parent 12bacfe6) verified; ir-64m files added in 727d4ea8",
+      "candidate_core_sha256": {
+        "windows": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+        "wsl": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+        "matches_probe_json": true,
+        "matches_perf_128_revalidation_aggregate": true,
+        "matches_v6_core_build_v5_core_sha256": true
+      },
+      "behavior_source_commit": "2b1408ac",
+      "behavior_source_ancestor_of_6d90a9e3": true,
+      "behavior_source_file_sha256": {
+        "obfuscation.rs": "d2c74eb9ec6d20107755487415a18a2198b21e3b41ca93ae7ff99b38fac2d88d",
+        "process.rs": "47821cd763f89c32d816f3046353207715369b70a2a2ddc2323f5bfb61768da9",
+        "tools.rs": "ae6bf04783f96fb26479b5ca4f4b840cce25b69df4c1950062d0f3bd96d6723d",
+        "match_at_2b1408ac_and_4a0f2f8f": true
+      },
+      "internal_resources_tests": ["abi_http::tests::b8_3b_http_abi", "http::client::tests::b8_1_http_client", "http::server::tests::b8_2_http_server"],
+      "internal_resources_logs": {"windows": "3 passed; 0 failed; 0 ignored", "wsl": "3 passed; 0 failed; 0 ignored", "matches_edge_checks_json": true},
+      "source_refs_resolve": true
+    },
+    "c9_status": "closed",
+    "c9_verification": {
+      "gh_api_query": "2026-12-17 local gh run view / attempts jobs",
+      "runs": {
+        "49813568378": "attempt 1 failure at prepare (GITHUB_ENV OBF_SDK unbound)",
+        "49816531045": "attempt 1 all steps success, head f1f12f58",
+        "49837991733": "attempt 1 and 2: job macos-tls-arm64 conclusion cancelled with 0 steps; attempt 3 head a6d92c7b: edge probe step success, independently verify edge probe receipt failure, conclusion failure",
+        "49848925281": "attempt 1 head 0d822c6d: edge probe step success, independently verify edge probe receipt failure, conclusion failure",
+        "49851999298": "attempt 1 head 9dc8fdfb: all steps success, conclusion success"
+      },
+      "docs_match_api": true,
+      "push_event_note": "ci.json event=push for 49851999298 because temporary push trigger existed at 9dc8fdfb and was removed in e2dee4a0; consistent with documented history"
+    },
+    "new_findings": [],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: input<=64MiB amplified final IR >64MiB/real growth boundary, obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS adversarial deep CFG, full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "open_high": ["R2", "R3", "R5"],
+    "stage_23e_allowed": false,
+    "independent_checks": "Reviewed git diff 727d4ea8..fb46e633 (8 docs/evidence files only); verified workflow trigger current and e2dee4a0 removal of push; re-queried GitHub Actions API for runs 49813568378, 49816531045, 49837991733 attempts 1/2/3 jobs, 49848925281, 49851999298; validated runtime-member-diff JSON structure, counts, all 53+48 suffix transitions and cross-checked old/new archive SHA/bytes against archived fixture records; noted archives no longer present on WSL host; cross-checked ir-64m candidate core SHAs against probe.json, perf-128-revalidation aggregate and v6-core-build; verified behavior source commit 2b1408ac and file SHAs at 2b1408ac/4a0f2f8f; verified internal-resources tests against both Rust logs and edge-checks.json; checked relative Markdown links in edited READMEs (0 broken); validated all modified JSON files parse."
+  },
+  "final_23c_review_fb46e633": {
+    "reviewed_head": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+    "reviewed_code_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
+    "evidence_commit": "fb46e6330fb9194ab0dc7629d058f5a636c451cf",
+    "assessments": "review.json#/c6_c9_reassessment",
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: input<=64MiB amplified final IR >64MiB/real growth boundary, obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS adversarial deep CFG, full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
   }
 }
