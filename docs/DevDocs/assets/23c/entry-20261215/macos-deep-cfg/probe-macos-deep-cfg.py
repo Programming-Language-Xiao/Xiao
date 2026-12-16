@@ -389,14 +389,14 @@ def main():
             row['harness_timeout'] = timed_out
             row['orphans'] = find_orphans(proc.pid, tracked)
             peaks = {}
-            for sample in samples:
-                for process in sample['processes']:
+            for obs in samples:
+                for process in obs['processes']:
                     key = (process['pid'], process['start_time'])
                     old = peaks.get(key, dict(process, peak_rss=0))
                     old['peak_rss'] = max(old['peak_rss'], process['rss_bytes'])
                     peaks[key] = old
             row.update(process_peaks=list(peaks.values()),
-                       sampled_tree_peak_rss=max((sample['tree_rss'] for sample in samples), default=None),
+                       sampled_tree_peak_rss=max((obs['tree_rss'] for obs in samples), default=None),
                        sampling_errors=errors, sample_count=len(samples),
                        actual_max_interval_seconds=max((b['seconds'] - a['seconds']
                                                         for a, b in zip(samples, samples[1:])), default=None),
@@ -406,8 +406,8 @@ def main():
                        if peaks else None,
                        finished=True)
             with gzip.open(case_dir / 'rss-samples.jsonl.gz', 'wt', encoding='utf-8') as handle:
-                for sample in samples:
-                    handle.write(json.dumps(sample) + '\n')
+                for obs in samples:
+                    handle.write(json.dumps(obs) + '\n')
             raw_stdout = (case_dir / 'cli.stdout.log').read_bytes()
             try:
                 response = json.loads(raw_stdout)
