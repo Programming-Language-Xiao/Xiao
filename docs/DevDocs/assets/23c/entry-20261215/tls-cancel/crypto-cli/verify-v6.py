@@ -21,7 +21,7 @@ for platform,folder in [('windows','windows-v6'),('linux','linux-v6')]:
  builds={b['case']:b for b in d['builds']};expected_cases={'https-plain','https-fla','https-fla-repeat','https-bcf','https-bcf-repeat','https-sub','https-sub-repeat','https-fla-bcf-sub','https-fla-bcf-sub-repeat'}
  assert set(builds)==expected_cases and len(d['builds'])==9,(len(d['builds']),set(builds)^expected_cases)
  plain=builds['https-plain'];assert plain['exit']==0 and plain['status']=='success' and plain.get('cache_hit') is None and plain.get('old_exe_replaced') is True
- pass_counts={};exe_shas={plain['exe_sha256']}
+ pass_counts={};exe_shas={plain['exe_sha256']};zero_records={}
  for variant in ['fla','bcf','sub','fla-bcf-sub']:
   primary=builds['https-'+variant];repeat=builds['https-'+variant+'-repeat']
   assert primary['exit']==0 and primary['status']=='success' and primary['cache_hit'] is False,primary
@@ -37,9 +37,10 @@ for platform,folder in [('windows','windows-v6'),('linux','linux-v6')]:
   assert list(counts)==EXPECTED_PASSES[variant] and all(v>0 for v in counts.values()) and primary['pass_transformations']==counts,counts
   assert all(v>0 for v in primary['changed_functions'].values()),primary['changed_functions']
   if 'sub' in counts:
-   assert primary['zero_candidate_records']['sub']>=1,primary['zero_candidate_records']
-   sub_report=next(e for e in ident['report']['passes'] if e['pass']=='sub')
-   assert any(f['eligible'] is False and f['transformations']==0 and f.get('reason')=='no_eligible_sites' and f['changed'] is False for f in sub_report['functions'])
+   zero_by_pass={e['pass']:sum(1 for f in e['functions'] if f.get('eligible') is False and f['transformations']==0 and f.get('reason')=='no_eligible_sites' and f['changed'] is False) for e in ident['report']['passes']}
+   assert primary['zero_candidate_records']==zero_by_pass, (variant, primary['zero_candidate_records'], zero_by_pass)
+   assert zero_by_pass['sub']==23 and (variant=='sub' or zero_by_pass=={'sub':23,'bcf':1,'fla':0}), (variant, zero_by_pass)
+   zero_records[variant]=zero_by_pass
   if variant=='fla-bcf-sub':
    fla_report=next(e for e in ident['report']['passes'] if e['pass']=='fla')
    too_many=[f for f in fla_report['functions'] if f.get('skipped')=='too many blocks']
@@ -82,7 +83,7 @@ for platform,folder in [('windows','windows-v6'),('linux','linux-v6')]:
   subset=[rec for rec in recs if rec['scenario']==sc];secs=[rec['seconds'] for rec in subset]
   assert len(subset)==10 and sorted({rec['case'] for rec in subset})==sorted(['https-'+v for v in ['plain','fla','bcf','sub','fla-bcf-sub']]),sc
   close_stats[sc]=dict(exit=subset[0]['exit'],error_code=subset[0]['observed_error_code'],runs=len(subset),variants=sorted({rec['case'] for rec in subset}),stable=True,min_seconds=min(secs),max_seconds=max(secs))
- result[folder]=dict(complete=True,execution_complete=True,supported_variants=['plain','fla','bcf','sub','fla-bcf-sub'],blocked_variants=[],builds=9,records=55,semantic_comparison=True,body_exact='736563757265',pass_transformations=pass_counts,zero_candidate_sub_accepted=True,close_drain=close_stats,materials=d['materials'],runtime_materials_unchanged_vs_v5=True,core_changed_vs_v5=True)
+ result[folder]=dict(complete=True,execution_complete=True,supported_variants=['plain','fla','bcf','sub','fla-bcf-sub'],blocked_variants=[],builds=9,records=55,semantic_comparison=True,body_exact='736563757265',pass_transformations=pass_counts,zero_candidate_records=zero_records,close_drain=close_stats,materials=d['materials'],runtime_materials_unchanged_vs_v5=True,core_changed_vs_v5=True)
 caps={}
 for platform,folder in [('windows','windows-capabilities-v6'),('linux','linux-capabilities-v6')]:
  d=load(folder);assert d['complete'] is True and len(d['records'])==2,(folder,d.get('complete'),len(d.get('records',[])))

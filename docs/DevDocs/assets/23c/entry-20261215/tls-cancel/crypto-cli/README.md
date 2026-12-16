@@ -223,7 +223,9 @@ observation_reason=no_eligible_sites, budget_limited=true`，`xiao_entry` 有 2 
 
 - 仅当严格同时满足 `status=ran`、`eligible=false`、`eligible_sites=0`、`transformations=0`、
   `observation_reason=no_eligible_sites`、`budget_limited=true` 时接受该零候选观测，且不计入
-  changed/transformations；`budget_limited` 非布尔或必填字段缺失/类型不符/其它组合一律继续失败关闭。
+  changed/transformations；有候选/变换、其它原因或非 `ran` 组合仍 `X11-CLI-OBF-007` 拒绝，`budget_limited` 非布尔按
+  `X11-CLI-OBF-008`/inconsistent-transformation-record 拒绝；完全缺失该键时走既有 `ran` 分支（按未限流处理；冻结观测
+  插件始终输出布尔字段），其它必填字段缺失/类型不符或不一致仍失败关闭。
 - 修复预算误拒后三 pass 暴露另一处结构性跳过：BCF 块膨胀后 `xiao_entry` 的 flattening 记录
   `status=skipped, skip_reason=too many blocks`（初跑证据 [linux-v6-initial-unsupported-skip](linux-v6-initial-unsupported-skip/summary.json)）；
   产品原仅接受冻结的 `too few blocks`。现仅对 flattening 同时接受两个冻结结构原因 `too few blocks` /
@@ -256,13 +258,15 @@ features 不变）重建产品 core：Windows `9f14daf1...`（23000064 字节）
 | plain | success；cache n/a | n/a | 成功/不受信/取消与 close/drain 通过 |
 | `-fla` | miss→hit；重复 EXE SHA 相同 | FLA 23（23） | 与 plain 逐字一致 |
 | `-bcf` | miss→hit；重复 EXE SHA 相同 | BCF 576（23） | 与 plain 逐字一致 |
-| `-sub` | miss→hit；重复 EXE SHA 相同 | SUB 2（1）；23 个零候选记录含 `xiao_application_main` | 与 plain 逐字一致 |
-| `-fla -bcf -sub` | miss→hit；重复 EXE SHA 相同 | SUB 2（1）、BCF 576（23）、FLA 22（22）；`xiao_entry` flattening 为 `too many blocks` 结构跳过 | 与 plain 逐字一致 |
+| `-sub` | miss→hit；重复 EXE SHA 相同 | SUB 2（1）；零候选 SUB 23（含 `xiao_application_main`） | 与 plain 逐字一致 |
+| `-fla -bcf -sub` | miss→hit；重复 EXE SHA 相同 | SUB 2（1）、BCF 576（23）、FLA 22（22）；零候选 SUB 23/BCF 1/FLA 0；`xiao_entry` flattening 为 `too many blocks` 结构跳过 | 与 plain 逐字一致 |
 
 成功混淆构建逐项断言：内嵌 `budget_policy` 为 `23c-128x-64MiB-300s-1GiB-v1`，config passes/seed 正确，
 `runtime_link_inputs.components` 含 `http`，归档摘要含 fixture HTTP 与 Runtime 真实 SHA；首次
-`cache_hit=false`、重复 `cache_hit=true` 且重复 EXE SHA 与主构建及内嵌身份一致；零候选 `budget_limited`
-记录被接受且未计入 changed/transformations。三场景沿用 v4/v5 逐字节断言：成功 stdout 为
+`cache_hit=false`、重复 `cache_hit=true` 且重复 EXE SHA 与主构建及内嵌身份一致；零候选记录计数由内嵌报告逐函数重算
+（`eligible=false, transformations=0, changed=false, reason=no_eligible_sites`）并与摘要一致，未计入
+changed/transformations。内嵌身份报告不保留插件 `budget_limited` 原字段；零候选接受由 v5 诊断、产品判定修复与 v6
+构建成功共同支持（若仍误拒则无法产出这些 EXE）。三场景沿用 v4/v5 逐字节断言：成功 stdout 为
 `0\n0\n1\n1\n200\n6\n115\n101\n99\n117\n114\n101\n`（37 字节），末 6 行正文精确等于 `b"secure"`
 （hex `736563757265`）、stderr 空、exit 0；不受信证书 `HTTP_TLS_FAILED`/exit 3、stdout 仅控制前缀、
 对端握手失败且无 HTTP 请求；受控取消 `X09-DRIVER-001`/exit 2、对端收到加密请求并观察 EOF、进程回收；

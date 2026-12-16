@@ -3,7 +3,7 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-16",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "69adf63facc1e9ae69c04e461ddb1112e5273783",
+  "reviewed_head": "e0b9f24ea4c4808bf65aab8a469c044579ebdbce",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Prior material, fault, HTTP/performance evidence supplemented by Windows/WSL v4 O0 plain and FLA fixture HTTPS success with byte-exact body assertion, untrusted certificate and post-request cancellation. No macOS TLS/1B, trusted wrong SAN, full lifecycle/cache/fault matrix, actual EH load or precise publish kill/power loss proof.",
+      "assessment": "Prior material, fault, HTTP/performance evidence supplemented by Windows/WSL v6 O0 plain/FLA/BCF/SUB/triple-pass fixture HTTPS success with byte-exact body assertion, untrusted certificate, post-request cancellation and 40 close/drain runs. No macOS TLS/1B, trusted wrong SAN, internal resource accounting zero, wider TLS concurrency, full lifecycle/cache/fault matrix, actual EH load or precise publish kill/power loss proof.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -184,7 +184,7 @@
     }
   },
   "not_covered": [
-    "macOS CLI TLS, trusted wrong SAN, TLS close/drain races and internal resource accounting, BCF/triple TLS (Windows/WSL O0 FLA success body byte equality is now evidenced)",
+    "macOS CLI TLS, trusted wrong SAN, internal resource accounting zero under obfuscation, TLS close/drain beyond the four recorded scenarios or wider concurrent/race stress, other pass combinations including optional -O1 -fla, archived full CLI suite failures (Windows 1 / WSL 9), and old v5 -sub/triple blocked evidence retained as history (Windows/WSL O0 plain/FLA/BCF/SUB/triple-pass success body and close/drain are now evidenced)",
     "Real >64MiB CLI failure (unit boundary exists)",
     "macOS adversarial/deep CFG performance",
     "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
@@ -2130,10 +2130,36 @@
       "basis": "C2 closed; C3 low evidence README wording residuals open; full report in c2_reassessment and prior README section 23C-C2.",
       "independent_checks": "c2_reassessment",
       "input_inventory": "final_23c_review/inputs (v4 evidence snapshot)"
+    },
+    {
+      "reviewed_head": "69adf63facc1e9ae69c04e461ddb1112e5273783",
+      "date": "2026-12-16",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed"
+      },
+      "basis": "C3 closed; no new blocking finding; v4 TLS evidence in scope. Full report in c3_reassessment and prior README section 23C-C3.",
+      "independent_checks": "c3_reassessment",
+      "input_inventory": "c3_reassessment; final_23c_review/inputs (v4 evidence snapshot)"
     }
   ],
   "reviewed_commits": [
-    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f"
+    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f", "6d90a9e3", "e0b9f24e"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2268,10 +2294,36 @@
       "current_blocks": [],
       "closed_at_head": "69adf63facc1e9ae69c04e461ddb1112e5273783",
       "assessment": "69adf63f adds tracked windows-v4-commands.txt (13 lines: Git usr\\bin OpenSSL PATH and all three probe invocations matching local wrappers) and tracked probe-v3.py whose git blob 432e07399a5b943aa82d809682f74d353d80869d and sha256 29c7fb4cea6715c25a7558c9064c341f14ca358d7839a5e965c6d5d9d87ac84d are byte-identical to 426437f3:.../probe.py. README lines 32/82 now state probe.py was updated in place to v4 byte assertions and only the old v3 probe source snapshot is added; v3 results, generated https.xiao and old cleanup records are unchanged between 426437f3 and 69adf63f. Lines 65/91 point to windows-v4-commands.txt and accurately describe windows-v4-command.log as wrapper output only (vswhere warning + VsDevCmd banner, 750 bytes/12 lines). All 28 relative README links resolve and are tracked at 69adf63f."
+    },
+    {
+      "id": "C4",
+      "severity": "low",
+      "status": "remains",
+      "type": "budget_record_doc_and_missing_key_precision",
+      "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs:220-232; core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md:21-26; docs/UseDocs/tooling/cli/build.md:83",
+      "condition": "changed_report accepts zero-candidate budget_limited only when budget_limited is literally true; non-boolean budget_limited fails via the separate type check, and an absent budget_limited key is not rejected.",
+      "minimal_repro": "Static path and unit test: setting budget_limited to \"true\"/1/null on a zero-candidate record returns X11-CLI-OBF-008/inconsistent-transformation-record (test budget_limited_rejects_candidates_transforms_and_malformed_records asserts 008), not 007. Omitting the budget_limited key entirely makes entry[\"budget_limited\"] == true false and get(\"budget_limited\").is_some_and(...) false; a ran record with eligible=true, transformations=0, observation_reason=\"\" then falls through the pre-existing ran branch (not counted changed).",
+      "impact": "Documentation says missing/type-mismatched fields fail with X11-CLI-OBF-007 and implies all missing fields are rejected, while one type mismatch returns 008 and one missing key (budget_limited) is accepted by the pre-existing ran path. The frozen plugin serializer always emits a boolean budget_limited, so this is a schema-hardening/documentation precision gap, not a production budget-limit bypass or counted-change false credit.",
+      "blocks": [],
+      "recommendation": "Align wording with actual codes (007 vs 008) and state that missing budget_limited is not rejected, or require the key to be a boolean for ran records; add a mutation test for absent budget_limited if hardened.",
+      "current_blocks": []
+    },
+    {
+      "id": "C5",
+      "severity": "low",
+      "status": "remains",
+      "type": "v6_evidence_claim_precision",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md:43; verify-v6.py:40,85; README.md:259",
+      "condition": "v6 checks README says verify-v6 asserted per-pass 23 zero-candidate budget_limited records, while archived v6 identity reports omit budget_limited and verify-v6 only asserts zero_candidate_records['sub'] >= 1 and sets zero_candidate_sub_accepted=True as a constant.",
+      "minimal_repro": "Inspect windows-v6/https-fla-bcf-sub.identity.json report passes: sub has 23 no_eligible_sites zero-candidate functions, bcf has 1 (xiao_application_main), fla has 0 (skipped records); no function record contains budget_limited. verify-v6.py line 40 asserts only sub count >= 1, line 85 writes zero_candidate_sub_accepted=True unconditionally; probe-v6.py zero_records keys off eligible/transformations/reason only.",
+      "impact": "v6 artifacts do not directly preserve or re-verify the raw budget_limited=true flag for accepted zero-candidate records; acceptance is supported indirectly by the v5 sub-budget-diagnostic, the fixed plugin code, and successful v6 builds. checks README '每 pass 23 个' is inexact for BCF/FLA in the triple-pass build. No product result or pass count claim is contradicted.",
+      "blocks": [],
+      "recommendation": "Preserve raw plugin report or a diagnostic excerpt carrying budget_limited, have verify-v6 derive acceptance from actual fields, and narrow the wording to SUB pass counts (23 each in -sub and triple; BCF 1; FLA 0).",
+      "current_blocks": []
     }
   ],
-  "reviewed_code_head": "426437f3c729b6651b1ed165e71104e3e8469709",
-  "evidence_commit": "69adf63f",
+  "reviewed_code_head": "6d90a9e3cfc58a05f0a8f00151d70415b763b139",
+  "evidence_commit": "e0b9f24ea4c4808bf65aab8a469c044579ebdbce",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2285,7 +2337,9 @@
     "R10": "closed",
     "C1": "closed",
     "C2": "closed",
-    "C3": "closed"
+    "C3": "closed",
+    "C4": "remains",
+    "C5": "remains"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2341,14 +2395,14 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; C2 and C3 closed (Windows example naming, TLS byte-exact assertion, tracked windows-v4-commands.txt and probe-v3.py snapshot)",
+    "23D": "limited draft documentation only; C2/C3 closed; C4/C5 low wording/evidence precision items remain non-blocking",
     "23E": "blocked",
-    "23C": "continue targeted remediation and missing evidence; Windows/WSL v4 O0 FLA TLS body bytes now evidenced; macOS TLS/wrong SAN/close-drain/resource-zero still open; R2/R3/R5 high residuals unchanged"
+    "23C": "continue targeted remediation and missing evidence; Windows/WSL v6 multi-pass TLS (plain/FLA/BCF/SUB/triple) and 40 close/drain runs evidenced; zero-candidate budget_limited and flattening too-many-blocks fix independently reviewed; macOS TLS/wrong SAN/internal-resource-zero/wider close-drain/other pass combos still open; R2/R3/R5 high residuals unchanged"
   },
   "final_23c_review": {
     "inputs": {
       "base": "docs/DevDocs/assets/23c/entry-20261215/",
-      "tls": "tls-cancel/crypto-cli/{windows,linux}-v4/ and {windows,linux}-capabilities-v4/ (v3/capabilities historical preserved)",
+      "tls": "tls-cancel/crypto-cli/{windows,linux}-v5/, {windows,linux}-v6/, {windows,linux}-capabilities-v5/v6/ and v4 history (v3/capabilities historical preserved); initial failure directories preserved",
       "example": "tls-cancel/crypto-cli/obfuscation-example-windows/; docs/UseDocs/tooling/cli/{obfuscation-example,build}.md; docs/UseDocs/tooling/cli/obfuscation-example.xiao",
       "decision": "source-signoff/decisions/scope-A-20261216.json",
       "decision_sha256": "4faf2b46e40f8e40029db904b2d66c541b0aff3e3dabf8559972a815b50d3f6d",
@@ -2358,13 +2412,28 @@
     "wire_masks": {"default":"omitted (core 0x7f)","environment":"0xff","crypto":"0x17f","both":"0x1ff"},
     "archived_cli_full_suite_failures": {"windows":1,"wsl":9,"attribution":"unresolved"},
     "tls": {
-      "method": "reconciled v4 raw run/build logs, summaries and identities; byte-exact success response body asserted from program stdout and peer bytes; old v3 dirs/materials preserved; no binary rebuild or TLS rerun",
-      "per_platform": {"builds":3,"runs":9,"success_exit_0":3,"untrusted_exit_3":3,"cancel_exit_2":3,"capability_cases":12,"fla_transformations":23,"fla_cache_hits":[false,true],"body_exact_hex":"736563757265","response_body_exact_all_success":true},
-      "platforms": ["Windows","WSL"], "macos":"not_run",
-      "limits": "Client prints every response-body byte; probe asserts exact b\"secure\" (hex 736563757265) and peer-sent bytes for O0 FLA success only on Windows/WSL. No macOS TLS, trusted wrong SAN, BCF/triple TLS, TLS close/drain races or internal resource accounting. Post-request cancellation via internal control; native denial is no grant, not environment-only. No production roots tested."
+      "method": "independently reran verify-v5.py and verify-v6.py with outputs redirected to temp and both matched archived checks/*-verification.json; reconciled v6 raw build/run logs byte-for-byte with summary stdout_hex/stderr_hex and build responses; no binary rebuild or TLS rerun",
+      "v5": "Windows/WSL each 7 builds/33 runs complete=false/execution_complete=true; -sub and -fla -bcf -sub blocked X11-CLI-OBF-007/pass-budget-throttled with old EXE preserved/no new IR/no success cache; blocked and initial failure evidence retained unchanged",
+      "v6": {
+        "builds_per_platform": 9,
+        "runs_per_platform": 55,
+        "supported_variants": ["plain", "fla", "bcf", "sub", "fla-bcf-sub"],
+        "pass_transformations": {"fla": {"fla": 23}, "bcf": {"bcf": 576}, "sub": {"sub": 2}, "fla-bcf-sub": {"sub": 2, "bcf": 576, "fla": 22}},
+        "cache_hits": {"fla": [false, true], "bcf": [false, true], "sub": [false, true], "fla-bcf-sub": [false, true]},
+        "success_exit_0": 15,
+        "untrusted_exit_3": 15,
+        "cancel_exit_2": 15,
+        "close_drain_runs": 40,
+        "body_exact_hex": "736563757265",
+        "response_body_exact_all_success": true,
+        "capability_cli_calls_per_platform": 2,
+        "capability_code": "X06-RUNTIME-026"
+      },
+      "platforms": ["Windows", "WSL"], "macos": "not_run",
+      "limits": "Windows/WSL O0 seed 1 loopback fixed fixture root/name; exact body b\"secure\" across five variants and four close/drain scenarios. No macOS TLS, trusted wrong SAN, internal resource accounting zero, wider concurrent/race stress, other pass combinations (e.g. -O1 -fla), or full CLI suite rerun. Archived full CLI failures Windows 1 / WSL 9 unchanged. v6 identity reports omit budget_limited (C5)."
     },
     "source": {"scope":"A","owner_decision_consistent_with_relay":true,"references_matched":352,"manifest_maps_equal":true,"files":282,"content_correspondence":46,"unproven":236,"provenance_signoffs":0,"independent_reviewer":null,"merge_to_main_authorized":false,"experimental_distribution_authorized":false,"release_authorized":false},
-    "ci": {"workspace":{"run":49742191508,"attempt":1,"conclusion":"success","head":"8bf6e0d3"},"workspace_previous":{"run":49741694421,"attempt":1,"conclusion":"failure","head":"5472d77c","failure_only":"A0-DOCS-001 broken README link to gitignored .cmd"},"workspace_c3_fix":{"run":49746177616,"attempt":1,"head":"69adf63f","status":"in_progress","observed_at":"2026-12-16T07:44Z","job":"Linux workspace gates","step":"Run workspace gates"},"maintenance":{"triggered_for_these_docs_only_pushes":false,"prior_run":49720556234,"prior_run_conclusion":"success"}},
+    "ci": {"workspace_6d90a9e3":{"run":49788819848,"attempt":1,"conclusion":"failure","head":"6d90a9e3","failure_only":"A0-COVERAGE-001 repo documentation coverage 89.99% < 90%"},"maintenance_6d90a9e3":{"run":49788819626,"conclusion":"success","head":"6d90a9e3"},"workspace_e0b9f24e":{"run":49792425480,"attempt":1,"conclusion":"success","head":"e0b9f24e","coverage":"15036/16705 (90.01%)"},"maintenance_e0b9f24e":{"run":49792425506,"conclusion":"success","head":"e0b9f24e"},"prior_workspace":{"run":49742191508,"conclusion":"success","head":"8bf6e0d3"},"prior_workspace_failure":{"run":49741694421,"conclusion":"failure","head":"5472d77c","failure_only":"A0-DOCS-001 broken README link to gitignored .cmd"}},
     "open_high": ["R2","R3","R5"], "stage_23e_allowed":false
   },
   "c3_reassessment": {
@@ -2450,6 +2519,90 @@
     },
     "c3_status": "remains",
     "c3_summary": "tracked windows-v4-command.log contains only vswhere/VsDevCmd banner, not commands/OpenSSL path despite README claim; v3 probe.py modified in place while README says v3 probe source preserved unmodified (v3 results/generated https.xiao preserved; old probe recoverable only from 426437f3)"
+  },
+  "c4_reassessment": {
+    "reviewed_head": "e0b9f24ea4c4808bf65aab8a469c044579ebdbce",
+    "commits": [
+      "6d90a9e3cfc58a05f0a8f00151d70415b763b139",
+      "e0b9f24ea4c4808bf65aab8a469c044579ebdbce"
+    ],
+    "changed_files_summary": "product: obfuscation.rs, tests.rs, obfuscation/README.md; docs: crypto-cli README, checks/README.md, outcomes.json, UseDocs build.md; added v5/v6 crypto-cli evidence and checks (727 added files); no acceptance record, freeze doc, manifest, registry, Runtime/ABI or workflow change",
+    "product_fix_review": {
+      "zero_candidate_budget_limited": {
+        "condition": "budget_limited == true accepted only when status=ran, eligible=false, eligible_sites=u64(0), transformations=u64(0), observation_reason=no_eligible_sites; accepted record emits transformations=0/changed=false and never enters changed_functions.",
+        "bypass_review": "Frozen observer patch counts eligible_sites before budget throttling for SUB and BCF; FLA never sets budget_limited. Any eligible/candidate/transformation record with budget_limited=true still returns OBF-007 pass-budget-throttled; skipped budget_limited records also reach OBF-007 first. Non-bool budget_limited returns OBF-008; other missing/typed zero-candidate fields fail 007 when budget_limited=true. No real budget-limit relaxation or counted-change false credit found. Residual missing-key/doc precision is C4 (low, pre-existing behavior, frozen plugin always writes bool).",
+        "status": "accepted_for_scoped_fix; C4 low remains"
+      },
+      "flattening_structural_skips": {
+        "condition": "flattening skipped accepts skip_reason exactly too few blocks or too many blocks; budget substring checked first and returns OBF-007 upstream-budget-skip; other pass/reason returns OBF-008 unsupported-skip; skipped records always transformations=0/changed=false and pass still requires at least one changed required function.",
+        "basis": "Flattening.cpp isFlattenEligible emits too many blocks from Ctx.NumBlocks > Cfg.MaxBlocks (default 200), a configured structural limit, not budget; BCF-inflated xiao_entry triggers it in triple-pass evidence.",
+        "policy_consistency": "This extends the prior only-too-few-blocks acceptance. Freeze doc 23b-ollvm-freeze.md §3.1 allows explicit structural skips (example FLA too few blocks) and forbids silently treating budget/unsupported skips as normal; extension is consistent in substance and is recorded in obfuscation README, build.md, crypto-cli README, commit message and tests. Recorded as a documented behavior change, not a hidden relaxation.",
+        "status": "accepted_for_scoped_fix"
+      },
+      "tests_and_coverage": {
+        "new_tests": [
+          "zero_candidate_budget_limited_substitution_is_accepted_without_credit",
+          "budget_limited_rejects_candidates_transforms_and_malformed_records",
+          "flattening_structural_skips_accept_too_few_and_too_many_blocks_without_credit"
+        ],
+        "independent_rerun": "obfuscation::tests: 12 passed/0 failed/2 ignored; full xiao-codegen-llvm --lib rerun: 102 passed/0 failed/3 ignored (an initial concurrent full-lib run transiently failed tools::real_opt_invalid_ir_and_missing_registration_fail_closed; single-test and full rerun passed; test untouched by this commit, not reproduced as regression).",
+        "coverage": "e0b9f24e adds Rustdoc to 3 new test functions; 6d90a9e3 workspace gates failure was only A0-COVERAGE-001 89.99%; e0b9f24e workspace gates success 15036/16705 (90.01%)."
+      }
+    },
+    "tls_v5_evidence": {
+      "preserved": true,
+      "summary": "Both platforms remain complete=false/execution_complete=true with blocked_variants sub and fla-bcf-sub (X11-CLI-OBF-007/pass-budget-throttled, old EXE preserved/no new IR/no success cache); verify-v5 rerun equals archived checks/v5-verification.json; v5 README section, blocked build logs and sub-budget-diagnostic retained; v5 tree untouched by e0b9f24e."
+    },
+    "tls_v6_evidence": {
+      "credible_for_scoped_claims": true,
+      "per_platform": "Windows and WSL each summary complete=true, execution_complete=true, blocked_variants=[], 9 builds, 55 records; all builds exit 0; build stdout logs equal summary responses; every run log matches summary stdout_hex/stderr_hex; all 55 records status success, process_reaped and peer_thread_finished true.",
+      "variants_and_counts": "plain/FLA/BCF/SUB/triple-pass all succeed; FLA 23 (23 changed), BCF 576 (23 changed), SUB 2 (1 changed, 23 zero-candidate no_eligible_sites), triple SUB 2/BCF 576/FLA 22 (22 changed; xiao_entry fla skipped too many blocks, one too few blocks).",
+      "tls_and_close_drain": "Success/tls-fragmented-drain stdout exact 37 bytes with body bytes b\"secure\" (736563757265) asserted from program and peer; untrusted cert HTTP_TLS_FAILED/exit 3 handshake failed no HTTP request; cancel X09-DRIVER-001/exit 2 request seen EOF; all five variants byte-identical stdout/stderr/exit per scenario; 4 close/drain scenarios x 5 variants x 2 repeats = 40 stable runs; TLSv1.3/ALPN http/1.1 recorded.",
+      "identity_cache_materials": "128x policy 23c-128x-64MiB-300s-1GiB-v1, config passes/seed 1, core_sha256 matches rebuilt core records, HTTP component and Runtime/HTTP archive SHA present; primary cache_hit=false, repeat cache_hit=true and EXE SHA equal; four obfuscated EXE SHAs distinct from plain and each other; materials runtime/http/manifest/cert/root/source unchanged vs v5 except core; sources https.xiao byte-identical v4/v5/v6.",
+      "capabilities": "Windows/WSL capabilities-v6 each 2 actual CLI builds (-sub and -fla -bcf -sub without --allow-crypto) exit 2 X06-RUNTIME-026, old EXE preserved/no new IR/no success cache; logs equal summary responses; v5 bcf capability and v4 matrix retained.",
+      "initial_failures_and_links": "Initial failures retained: linux-v6-initial-probe-error (fla build identity exists, summary incomplete), linux-v6-initial-unsupported-skip (triple build exit 2 OBF-008 unsupported-skip), windows-v6-initial-stopped (incomplete runs, old core), linux-capabilities-v6-initial-core (old core SHA). crypto-cli README 68 relative links all exist and tracked; checks README has no links; both v6 command text files tracked; no v3/v4/v5 evidence files modified (outcomes.json additive, README/checks docs updated).",
+      "verification": "verify-v6.py rerun independently with output to temp equals archived checks/v6-verification.json; all asserts passed.",
+      "limits": "Does not directly preserve raw budget_limited=true flags in v6 identity (C5 low); acceptance of zero-candidate budget_limited relies on v5 diagnostic + code + successful build. Not covered honestly: macOS TLS, trusted wrong SAN, internal resource accounting zero, wider close/drain concurrency/stress, other pass combinations incl -O1 -fla, full CLI suite rerun (old Windows 1 / WSL 9 failures retained), production roots/trust chain, >64MiB real CLI, macOS 1B, EH real load, publish kill/power loss, provenance/license/signing."
+    },
+    "new_findings": [
+      {
+        "id": "C4",
+        "severity": "low",
+        "status": "remains",
+        "location": "obfuscation.rs:220-232; obfuscation/README.md:21-26; UseDocs/tooling/cli/build.md:83"
+      },
+      {
+        "id": "C5",
+        "severity": "low",
+        "status": "remains",
+        "location": "crypto-cli/checks/README.md:43; verify-v6.py:40,85; crypto-cli/README.md:259"
+      }
+    ],
+    "ci": {
+      "6d90a9e3_workspace": {
+        "run": 49788819848,
+        "conclusion": "failure",
+        "only_error": "A0-COVERAGE-001 repo documentation coverage 89.99% < 90%"
+      },
+      "6d90a9e3_maintenance": {
+        "run": 49788819626,
+        "conclusion": "success"
+      },
+      "e0b9f24e_workspace": {
+        "run": 49792425480,
+        "conclusion": "success",
+        "coverage": "15036/16705 (90.01%)"
+      },
+      "e0b9f24e_maintenance": {
+        "run": 49792425506,
+        "conclusion": "success"
+      }
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "independent_checks_summary": "verify-v5/v6 rerun outputs matched archives; raw v6 logs reconciled; links tracked; bun parser/index 30 pass/316 assertions rerun; Rust lib 102 passed/3 ignored rerun; gh verified four CI runs."
   },
   "c1_reassessment": {
     "head": "f3453eeaed88d6aca10961c72aefd630d57280d1",

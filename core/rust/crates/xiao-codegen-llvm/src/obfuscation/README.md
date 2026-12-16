@@ -20,8 +20,10 @@ Runtime/native 固定链接输入后。每项必须为绝对路径，经现有�
 Windows Job 与 Linux 进程组负责超限终止/收割；macOS 未验证而拒绝。预算不是发布阈值。
 插件在预算不足且函数无任何可变换候选时也会置位 `budget_limited`；`changed_report` 仅接受严格同时为
 `status=ran`、`eligible=false`、`eligible_sites=0`、`transformations=0`、`observation_reason=no_eligible_sites`、
-`budget_limited=true` 的零候选记录，并且不计入 changed/transformations。任何有候选、有变换、其它原因、
-缺失或类型不符的组合仍按 `X11-CLI-OBF-007` 失败关闭，不构成限流放宽。零可变换候选本身不构成预算限流。
+`budget_limited=true` 的零候选记录，并且不计入 changed/transformations。任何有候选、有变换、其它原因或非 `ran`
+组合仍按 `X11-CLI-OBF-007` 失败关闭；`budget_limited` 非布尔按 `X11-CLI-OBF-008`/inconsistent-transformation-record
+拒绝；完全缺失该键时走既有 `ran` 分支（按未限流处理；冻结观测插件始终输出布尔字段）；其余必填字段缺失/类型不符
+或不一致仍失败关闭，不构成限流放宽。零可变换候选本身不构成预算限流。
 flattening 的结构性跳过仅接受冻结的 `skip_reason` `too few blocks` 或 `too many blocks`（仍不计入 changed/transformations；
 其它 pass 或其它跳过原因继续 `X11-CLI-OBF-008`/unsupported-skip 失败关闭）。
 
