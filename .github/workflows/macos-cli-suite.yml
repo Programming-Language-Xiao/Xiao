@@ -1,0 +1,207 @@
+name: Xiao macOS CLI suite
+
+on:
+  push:
+    branches: [codex/23a-ollvm-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-cli-suite-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-cli-suite-arm64:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Initialize isolated paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/23c-macos-cli-suite-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$root/receipt/setup" "$root/receipt/logs"
+          printf 'CLI_ROOT=%s\nCLI_RECEIPT=%s\n' "$root" "$root/receipt" >> "$GITHUB_ENV"
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Record host tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            uname -a
+            sw_vers
+            bun --version
+            python3 --version
+            git --version
+            bash --version | head -n 1
+            zsh --version || true
+            fish --version || true
+            clang --version | head -n 1 || true
+            df -h "$RUNNER_TEMP"
+          } > "$CLI_RECEIPT/setup/tool-versions.txt"
+          cat "$CLI_RECEIPT/setup/tool-versions.txt"
+      - name: Install dependencies
+        id: install
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/install.log"
+          set +e
+          bun install --frozen-lockfile > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/install.exit"
+          printf 'bun install exit=%s\n' "$code"
+          tail -n 100 "$log" || true
+          exit "$code"
+      - name: Run full CLI test suite
+        id: cli_tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 30
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/cli-tests.log"
+          set +e
+          bun test cli/ts > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/cli-tests.exit"
+          printf 'bun test cli/ts exit=%s\n' "$code"
+          grep -aE '^\(fail\)|^\(skip\)|^[[:space:]]*[0-9]+ (pass|skip|fail|expect)|^Ran ' "$log" | tail -n 120 || true
+          exit "$code"
+      - name: Run TypeScript typecheck
+        id: typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 10
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/typecheck.log"
+          set +e
+          bun x tsc --noEmit -p tsconfig.json > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/typecheck.exit"
+          printf 'typecheck exit=%s\n' "$code"
+          tail -n 120 "$log" || true
+          exit "$code"
+      - name: Run parser and index focused tests
+        id: focused
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 10
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/focused.log"
+          set +e
+          bun test cli/ts/src/commands/parser.test.ts cli/ts/src/commands/index.test.ts > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/focused.exit"
+          printf 'focused tests exit=%s\n' "$code"
+          grep -aE '^\(fail\)|^[[:space:]]*[0-9]+ (pass|skip|fail|expect)|^Ran ' "$log" | tail -n 80 || true
+          exit "$code"
+      - name: Run docs gate
+        id: docs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 5
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/docs.log"
+          set +e
+          bun run check:docs > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/docs.exit"
+          printf 'check:docs exit=%s\n' "$code"
+          cat "$log" || true
+          exit "$code"
+      - name: Run usedocs gate
+        id: usedocs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 5
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/usedocs.log"
+          set +e
+          bun run check:usedocs > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/usedocs.exit"
+          printf 'check:usedocs exit=%s\n' "$code"
+          cat "$log" || true
+          exit "$code"
+      - name: Run layout gate
+        id: layout
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        timeout-minutes: 10
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$CLI_RECEIPT/logs/layout.log"
+          set +e
+          bun run check:layout > "$log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$CLI_RECEIPT/setup/layout.exit"
+          printf 'check:layout exit=%s\n' "$code"
+          cat "$log" || true
+          exit "$code"
+      - name: Collect bounded receipt and summary
+        id: finalize
+        if: always()
+        shell: bash
+        env:
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          CLI_TESTS_OUTCOME: ${{ steps.cli_tests.outcome }}
+          TYPECHECK_OUTCOME: ${{ steps.typecheck.outcome }}
+          FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
+          DOCS_OUTCOME: ${{ steps.docs.outcome }}
+          USEDOCS_OUTCOME: ${{ steps.usedocs.outcome }}
+          LAYOUT_OUTCOME: ${{ steps.layout.outcome }}
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/finalize-macos-cli-suite.py \
+            --receipt "$CLI_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --artifact-name "macos-cli-suite-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --install-outcome "$INSTALL_OUTCOME" \
+            --cli-tests-outcome "$CLI_TESTS_OUTCOME" \
+            --typecheck-outcome "$TYPECHECK_OUTCOME" \
+            --focused-outcome "$FOCUSED_OUTCOME" \
+            --docs-outcome "$DOCS_OUTCOME" \
+            --usedocs-outcome "$USEDOCS_OUTCOME" \
+            --layout-outcome "$LAYOUT_OUTCOME"
+      - name: Upload bounded receipt artifact
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: macos-cli-suite-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CLI_RECEIPT }}
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify receipt and enforce suite results
+        id: verify
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/verify-macos-cli-suite.py \
+            --receipt "$CLI_RECEIPT" \
+            --require-pass
