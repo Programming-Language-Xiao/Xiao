@@ -2,7 +2,7 @@
 
 import { expect, test } from "bun:test";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -112,3 +112,89 @@ test("Git 缺失、非仓库和超时都保留可查询诊断，且超时不等�
   expect(timeout.diagnostic?.reason).toBe("timeout");
   expect(Date.now() - started).toBeLessThan(500);
 });
+
+/** 经 cmd 查询 PID 是否存活；本环境 Bun 直接 spawn 其它 .exe 或 process.kill 可能阻塞数秒。 */
+const processAlive = (pid: number): boolean => {
+  const result = spawnSync(process.env.ComSpec ?? "cmd.exe",
+    ["/d", "/s", "/c", "tasklist", "/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"],
+    { encoding: "utf8", windowsHide: true });
+  return result.status === 0 && (result.stdout ?? "").includes(`",${pid}","`);
+};
+
+const waitForPid = async (pidFile: string, timeoutMs: number): Promise<number> => {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const pid = Number((await readFile(pidFile, "utf8")).trim());
+      if (Number.isInteger(pid) && pid > 0) return pid;
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  throw new Error("模拟 git 子进程未写出 PID");
+};
+
+const waitForExit = async (pid: number, timeoutMs: number): Promise<boolean> => {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (!processAlive(pid)) return true;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return !processAlive(pid);
+};
+
+/** Windows 下经 cmd 代理启动的假 git：先启动一个延迟子进程并写 PID，再由探针超时/限长终止。 */
+const runFakeGitTreeCase = async (
+  directory: string,
+  pidFile: string,
+  helperSource: (pidFile: string) => string,
+  timeoutMs: number,
+  expectedReason: "timeout" | "failed",
+): Promise<void> => {
+  const binDir = join(directory, "bin");
+  const helperPath = join(binDir, "helper.ts");
+  let pid: number | undefined;
+  try {
+    await mkdir(binDir);
+    await writeFile(helperPath, helperSource(pidFile), "utf8");
+    await writeFile(
+      join(binDir, "git.cmd"),
+      `@echo off\r\n"${process.execPath}" "${helperPath}"\r\n`,
+      "utf8",
+    );
+    const probe = probeGitSummary(directory, {
+      timeoutMs,
+      env: { ...process.env, PATH: `${binDir};${probePath}` },
+    });
+    pid = await waitForPid(pidFile, timeoutMs + 2000);
+    const result = await probe;
+    expect(result.summary).toBeNull();
+    expect(result.diagnostic?.reason).toBe(expectedReason);
+    expect(await waitForExit(pid, 10_000)).toBe(true);
+  } finally {
+    if (pid === undefined) {
+      try {
+        const parsed = Number((await readFile(pidFile, "utf8")).trim());
+        if (Number.isInteger(parsed) && parsed > 0) pid = parsed;
+      } catch {}
+    }
+    if (pid !== undefined && processAlive(pid)) {
+      spawnSync(process.env.ComSpec ?? "cmd.exe",
+        ["/d", "/s", "/c", "taskkill", "/PID", String(pid), "/T", "/F"], { windowsHide: true, stdio: "ignore" });
+    }
+    await rm(directory, { recursive: true, force: true });
+  }
+};
+
+test.skipIf(process.platform !== "win32")("Windows 探测超时经 cmd 代理时终止整棵进程树，不遗留孤儿", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "xiao-git-tree-timeout-"));
+  await runFakeGitTreeCase(directory, join(directory, "helper.pid"),
+    (pidFile) => `import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(pidFile)}, String(process.pid));\nsetInterval(() => {}, 1000);\n`,
+    3000, "timeout");
+}, 20_000);
+
+test.skipIf(process.platform !== "win32")("Windows 输出超过 64KiB 上限时终止整棵进程树，不遗留孤儿", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "xiao-git-tree-limit-"));
+  await runFakeGitTreeCase(directory, join(directory, "helper.pid"),
+    (pidFile) => `import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(pidFile)}, String(process.pid));\nprocess.stdout.write("x".repeat(70 * 1024));\nsetInterval(() => {}, 1000);\n`,
+    5000, "failed");
+}, 20_000);

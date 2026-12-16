@@ -4,7 +4,7 @@
 - 范围：`cli/ts` 完整测试集（37 文件 / 270 项）、`bun x tsc --noEmit -p tsconfig.json`、
   `commands/index.test.ts` + `commands/parser.test.ts` 专项、文档门禁
   `check:docs` / `check:usedocs` / `check:layout`。
-- 未修改协议、ABI、冻结契约；未修改 `crypto-cli/checks/` 等旧证据；未 commit/push。
+- 原 CLI 全集修复已由中枢提交为 `a643582d`；后续 C13 进程树修复仍在工作树，未 commit/push；未修改协议/ABI/冻结契约；未修改 `crypto-cli/checks/` 等旧证据。
 
 ## 原始失败清单（旧日志）
 
@@ -100,6 +100,58 @@
 文档门禁 `check:docs` / `check:usedocs` / `check:layout` 均通过（`docs.log`、`usedocs.log`、`layout.log`）。
 
 完整命令与工作目录、环境变量见 `commands.txt`；结构化汇总见 `summary.json`。
+
+## C13 修复（Windows 经 cmd 代理的进程树终止）
+
+复审 C13 low：`a643582d` 在 Windows 经 `cmd.exe` 启动 Git 后，超时/中止/64KiB 输出上限仍只
+`child.kill()`，只杀 `cmd.exe` 而可能遗留 `git.exe` 孙子进程。
+
+### 修复
+
+- 基线 HEAD `a643582d` 工作树，修改 `cli/ts/src/ui/git.ts`：统一 `terminate()` 逻辑，
+  超时（`controller.abort` → `onAbort`）与 64KiB 输出上限都走同一路径，`terminate` 与
+  `finish` 均幂等；非 win32 仍直接 `child.kill()`，原行为不变。
+- Windows 下以固定参数经 `cmd /d /s /c <SystemRoot>\System32\taskkill.exe /PID <pid> /T /F`
+  终止整棵进程树（`PID` 为数字，无 shell 拼接/用户输入；`stdio: "ignore"` 不阻塞探针返回）。
+  本环境 Bun 直接 spawn `.exe` 实测约 10 秒、经 cmd 约 0.1 秒，故与 `git` 启动方式一致经
+  cmd 调系统 taskkill。等 taskkill 退出/失败后再 `child.kill()` 兜底，避免先杀 `cmd.exe`
+  导致 `/T` 找不到孙子进程。
+- 解析、诊断码（`X11-REPL-GIT-001` / `unavailable` / `not-repository` / `timeout` /
+  `failed` / `no-branch`）、250ms 默认期限、64KiB 输出上限与退出码契约不变。
+
+### 回归测试（`cli/ts/src/ui/git.test.ts`，保留全部既有断言）
+
+- 新增两个 Windows-only 用例：临时假 `git.cmd` 启动长期存活的 Bun 孙子进程并写 PID，
+  分别覆盖探测超时（3000ms）与 70KiB 输出超限（`failed` 诊断）；断言结果契约后，经
+  cmd 包装的 `tasklist` 轮询确认该 PID 在 10 秒内消失。WSL 跳过分平台用例。
+- Windows `git.test.ts`：6 pass / 0 fail / 22 expect（`windows-git-c13.log`）；旧用例断言未改。
+
+### 手动孤儿进程检查（`c13-orphan-check.log`）
+
+命令（pwsh，仓库根目录）：
+
+```powershell
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun D:\project\Xiao\.xiao-orchestrator\tmp\c13-orphan-check.ts'
+```
+
+脚本经真实 `git.ts` 的 `probeGitSummary` 路径运行临时假 `git.cmd` 启动 `ping -n 30` 孙子进程：
+
+- 修复前（仅 `child.kill()`）：`before-fix during` 见 `PING.EXE` PID 43548；
+  `child.kill()` 后 1.2 秒仍为同一 PID 43548（孤儿存活）。
+- 修复后（`git.ts` 超时路径，`timeoutMs=2500`）：探测中见 `PING.EXE` PID 56316；
+  探针 2520ms 返回 `X11-REPL-GIT-001 timeout`；探针返回 1.5 秒后 `tasklist` 已无 `PING.EXE`。
+
+### C13 复跑结果（新日志，旧日志保持原样）
+
+| 项 | 结果 | 日志 |
+| --- | --- | --- |
+| Windows `bun test cli/ts` | 267 pass / 5 skip / 0 fail / 1353 expect（37 文件，89.04s） | `windows-after-c13.log` |
+| WSL `bun test cli/ts` | 264 pass / 8 skip / 0 fail / 1343 expect（37 文件，29.92s；新增 2 项 Windows-only 跳过） | `linux-after-c13.log` |
+| Windows `tsc --noEmit` | exit 0 | `windows-typecheck-c13.log` |
+| WSL `tsc --noEmit` | exit 0 | `linux-typecheck-c13.log` |
+| Windows parser/index 专项 | 30 pass / 0 fail / 316 expect | `windows-focused-c13.log` |
+| WSL parser/index 专项 | 30 pass / 0 fail / 316 expect | `linux-focused-c13.log` |
+| Windows `check:docs` / `check:usedocs` / `check:layout` | 全部 exit 0 | `docs-c13.log`、`usedocs-c13.log`、`layout-c13.log` |
 
 ## 残余与环境说明
 

@@ -116,5 +116,94 @@
   "residual": [
     "WSL 未执行 layout 全仓扫描（沿用历史约定，layout 以 Windows 结果为准）。",
     "未在 macOS 执行；未修改旧证据。"
-  ]
+  ],
+  "c13_process_tree_fix": {
+    "finding": "C13 low: Windows git probe via cmd.exe only child.kill() on timeout/abort/64KiB output cap, leaving grandchild git.exe alive",
+    "base_head": "a643582d",
+    "worktree_state": "C13 fix in working tree, not committed/pushed",
+    "fix": {
+      "file": "cli/ts/src/ui/git.ts",
+      "detail": "Unified idempotent terminate() used by abort (timeout) and 64KiB output cap; on win32 spawns fixed args cmd /d /s /c <SystemRoot>\\System32\\taskkill.exe /PID <pid> /T /F with stdio ignore (non-blocking), and child.kill() fallback after taskkill exit/error; non-win32 keeps child.kill(); parsing/diagnostics/timeout/output-cap/exit-code contracts unchanged.",
+      "why_cmd_wrapper": "In this Windows/Bun environment direct spawn of .exe stalls ~10s; cmd-wrapped taskkill runs ~0.1s, consistent with existing git spawn. child.kill() waits for taskkill completion so /T sees the live parent cmd.exe tree."
+    },
+    "regression_tests": {
+      "file": "cli/ts/src/ui/git.test.ts",
+      "added": 2,
+      "platform": "win32 only (skipped on WSL)",
+      "cases": [
+        "timeout (3000ms) with fake git.cmd launching long-lived Bun grandchild writing PID; asserts timeout diagnostic and PID gone within 10s",
+        "70KiB output cap with fake git.cmd launching long-lived Bun grandchild writing PID; asserts failed diagnostic and PID gone within 10s"
+      ],
+      "existing_assertions": "retained",
+      "windows_git_test": { "log": "windows-git-c13.log", "pass": 6, "skip": 0, "fail": 0, "expect_calls": 22 }
+    },
+    "orphan_check": {
+      "log": "c13-orphan-check.log",
+      "command": "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun D:\\project\\Xiao\\.xiao-orchestrator\\tmp\\c13-orphan-check.ts'",
+      "script_path": "D:/project/Xiao/.xiao-orchestrator/tmp/c13-orphan-check.ts",
+      "baseline_ping": "none",
+      "before_fix_kill_child_only": {
+        "during": "PING.EXE PID 43548",
+        "after_1200ms": "PING.EXE PID 43548 still alive"
+      },
+      "after_fix_probe_timeout": {
+        "timeout_ms": 2500,
+        "during": "PING.EXE PID 56316",
+        "probe_result": "X11-REPL-GIT-001 timeout, elapsed 2520ms",
+        "after_1500ms": "no PING.EXE"
+      }
+    },
+    "after": {
+      "windows": {
+        "log": "windows-after-c13.log",
+        "pass": 267,
+        "skip": 5,
+        "fail": 0,
+        "expect_calls": 1353,
+        "files": 37,
+        "seconds": 89.04
+      },
+      "wsl": {
+        "log": "linux-after-c13.log",
+        "pass": 264,
+        "skip": 8,
+        "fail": 0,
+        "expect_calls": 1343,
+        "files": 37,
+        "seconds": 29.92,
+        "note": "2 new Windows-only tests skipped"
+      },
+      "typecheck": {
+        "windows": { "log": "windows-typecheck-c13.log", "exit": 0 },
+        "wsl": { "log": "linux-typecheck-c13.log", "exit": 0 }
+      },
+      "focused": {
+        "windows": { "log": "windows-focused-c13.log", "pass": 30, "fail": 0, "expect_calls": 316 },
+        "wsl": { "log": "linux-focused-c13.log", "pass": 30, "fail": 0, "expect_calls": 316 }
+      },
+      "docs_gates": {
+        "docs": { "log": "docs-c13.log", "exit": 0 },
+        "usedocs": { "log": "usedocs-c13.log", "exit": 0 },
+        "layout": { "log": "layout-c13.log", "exit": 0 }
+      }
+    },
+    "commands": [
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun test cli/ts' -> windows-after-c13.log",
+      "wsl.exe -d Ubuntu-26.04 -e bash -lc 'export PATH=/root/23b2-tools/bun-linux-x64:$PATH; cd /mnt/d/project/Xiao/Xiao; bun test cli/ts' -> linux-after-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun x tsc --noEmit -p tsconfig.json' -> windows-typecheck-c13.log",
+      "wsl.exe -d Ubuntu-26.04 -e bash -lc 'export PATH=/root/23b2-tools/bun-linux-x64:$PATH; cd /mnt/d/project/Xiao/Xiao; bun x tsc --noEmit -p tsconfig.json' -> linux-typecheck-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun test cli/ts/src/commands/index.test.ts cli/ts/src/commands/parser.test.ts' -> windows-focused-c13.log",
+      "wsl.exe -d Ubuntu-26.04 -e bash -lc 'export PATH=/root/23b2-tools/bun-linux-x64:$PATH; cd /mnt/d/project/Xiao/Xiao; bun test cli/ts/src/commands/index.test.ts cli/ts/src/commands/parser.test.ts' -> linux-focused-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun test cli/ts/src/ui/git.test.ts' -> windows-git-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun run check:docs' -> docs-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun run check:usedocs' -> usedocs-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun run check:layout' -> layout-c13.log",
+      "pwsh -NoProfile -Command 'Set-Location D:\\project\\Xiao\\Xiao; bun D:\\project\\Xiao\\.xiao-orchestrator\\tmp\\c13-orphan-check.ts' -> c13-orphan-check.log"
+    ],
+    "residual": [
+      "C13 fix not committed/pushed; review directory untouched.",
+      "Old evidence logs unchanged; new C13 runs recorded in *-c13.log.",
+      "macOS not run for this C13 change; non-win32 behavior unchanged and skipped tests remain Windows-only."
+    ]
+  }
 }

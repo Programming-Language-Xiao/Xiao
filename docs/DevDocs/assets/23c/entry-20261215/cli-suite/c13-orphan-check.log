@@ -1,0 +1,16 @@
+[baseline PING.EXE]
+��Ϣ: û�����е�����ƥ��ָ����׼��
+[before-fix (kill child cmd only) start]
+2026-12-16T21:59:35.202Z
+[before-fix during]
+"PING.EXE","43548","Console","1","5,836 K"
+[before-fix 1.2s after child.kill()]
+"PING.EXE","43548","Console","1","5,836 K"
+[after-fix (git.ts timeout via fake git.cmd) start]
+2026-12-16T21:59:39.570Z
+[after-fix during probe]
+"PING.EXE","56316","Console","1","5,836 K"
+[after-fix probe result]
+{"summary":null,"diagnostic":{"code":"X11-REPL-GIT-001","reason":"timeout"}} elapsed=2520ms
+[after-fix 1.5s after probe return]
+��Ϣ: û�����е�����ƥ��ָ����׼��

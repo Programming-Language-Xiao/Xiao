@@ -83,6 +83,7 @@ async function readGitStatus(cwd: string, env: NodeJS.ProcessEnv, signal: AbortS
     let stdoutBytes = 0;
     let stderrBytes = 0;
     let settled = false;
+    let terminated = false;
     const finish = (error: Error | null, output = "") => {
       if (settled) return;
       settled = true;
@@ -90,14 +91,39 @@ async function readGitStatus(cwd: string, env: NodeJS.ProcessEnv, signal: AbortS
       if (error === null) resolve(output);
       else reject(error);
     };
+    const terminate = () => {
+      if (terminated) return;
+      terminated = true;
+      if (process.platform !== "win32" || child.pid === undefined) {
+        child.kill();
+        return;
+      }
+      // Windows 下 child.kill() 只杀直接子进程（cmd.exe），需要按 PID 终止整棵进程树。
+      // 本环境 Bun 直接 spawn .exe 会延迟约 10 秒，经 cmd 启动系统 taskkill 约 0.1 秒；
+      // 参数全部固定（PID 为数字），不拼 shell；等 taskkill 结束后再 child.kill() 兜底，
+      // 避免抢先杀掉 cmd.exe 后 /T 找不到孙子进程。
+      const systemRoot = env.SystemRoot ?? env.windir ?? process.env.SystemRoot ?? process.env.windir;
+      const taskkill = systemRoot === undefined ? "taskkill" : `${systemRoot}\\System32\\taskkill.exe`;
+      const fallback = () => { child.kill(); };
+      try {
+        const killer = spawn(env.ComSpec ?? process.env.ComSpec ?? "cmd.exe",
+          ["/d", "/s", "/c", taskkill, "/PID", String(child.pid), "/T", "/F"], {
+            env, shell: false, windowsHide: true, stdio: "ignore",
+          });
+        killer.once("error", fallback);
+        killer.once("exit", fallback);
+      } catch {
+        fallback();
+      }
+    };
     const onAbort = () => {
-      child.kill();
+      terminate();
       finish(Object.assign(new Error("Git 探测已取消"), { code: "ABORT_ERR" }));
     };
     const collect = (chunk: Buffer, chunks: Buffer[], bytes: number): number => {
       const total = bytes + chunk.byteLength;
       if (total > 64 * 1024) {
-        child.kill();
+        terminate();
         finish(new Error("Git 状态输出超过上限"));
       } else chunks.push(chunk);
       return total;
