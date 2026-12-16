@@ -1,0 +1,129 @@
+{
+  "scope": "Windows corrected obfuscation-example commands and output naming",
+  "complete": true,
+  "builds": [
+    {
+      "case": "doc-plain",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "obfuscation-example.xiao",
+        "-o",
+        "plain.exe",
+        "-O0"
+      ],
+      "exit": 0,
+      "build_stdout_hex": "",
+      "build_stderr_hex": "e4baa7e789a92020443a5c54656d705c3233632d63322d6578616d706c652d77696e5c706c61696e2e6578650ae68c87e7bab920207869616f2d666e76316136342d626665343064386165666633333830300ae4bc98e58c96e68c87e7bab920207869616f2d6c6c766d2d666e76316136342d303830366535333862643264396265310ae4baa7e789a9e69198e8a6812020356261636434646332393639643762343834326339376364633261346232636364643239383730343030376337633363376662636362313866363666396337300ae58e9fe7949fe4bc98e58c96e5908ee7abaf2020636c616e67efbc885869616f204c4c564d205061737320e5b09ae69caae6b3a8e5868cefbc9be4bb85e4bdbfe794a820636c616e6720e4bc98e58c96efbc890ae4baa7e789a92052756e74696d652020636f66662020e7bb84e4bbb620636f6e7461696e6572732c2072632c2076616c75652c207765616befbc88434f464620e5afbce587bae8a1a8e69caae9aa8ce8af81e8a381e589aaefbc890a",
+      "output": "plain.exe",
+      "output_exists": true,
+      "absent_path": null,
+      "absent_path_exists": null,
+      "output_bytes": 1284608,
+      "output_sha256": "5bacd4dc2969d7b4842c97cdc2a4b2ccdd298704007c7c3c7fbccb18f66f9c70",
+      "run_argv": [
+        "D:\\Temp\\23c-c2-example-win\\plain.exe"
+      ],
+      "run_exit": 0,
+      "run_stdout_hex": "310a",
+      "run_stderr_hex": "",
+      "status": "success"
+    },
+    {
+      "case": "doc-obfuscated",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "obfuscation-example.xiao",
+        "-o",
+        "obfuscated.exe",
+        "-O0",
+        "-fla",
+        "-bcf",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "build_stdout_hex": "",
+      "build_stderr_hex": "",
+      "output": "obfuscated.exe",
+      "output_exists": true,
+      "absent_path": null,
+      "absent_path_exists": null,
+      "output_bytes": 1543168,
+      "output_sha256": "f0e3a31004dd5118b79f0f4522a7e2cc30c7feba4e11ab272d7c1dff90e965ce",
+      "run_argv": [
+        "D:\\Temp\\23c-c2-example-win\\obfuscated.exe"
+      ],
+      "run_exit": 0,
+      "run_stdout_hex": "310a",
+      "run_stderr_hex": "",
+      "status": "success"
+    },
+    {
+      "case": "explicit-noext",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "obfuscation-example.xiao",
+        "-o",
+        "plain-noext",
+        "-O0"
+      ],
+      "exit": 0,
+      "build_stdout_hex": "",
+      "build_stderr_hex": "e4baa7e789a92020443a5c54656d705c3233632d63322d6578616d706c652d77696e5c706c61696e2d6e6f6578740ae68c87e7bab920207869616f2d666e76316136342d626665343064386165666633333830300ae4bc98e58c96e68c87e7bab920207869616f2d6c6c766d2d666e76316136342d303830366535333862643264396265310ae4baa7e789a9e69198e8a6812020376538336163383434316463386563396363393461656439653064646662356464353164353034646461353030366636386333636130656431393931643265330ae58e9fe7949fe4bc98e58c96e5908ee7abaf2020636c616e67efbc885869616f204c4c564d205061737320e5b09ae69caae6b3a8e5868cefbc9be4bb85e4bdbfe794a820636c616e6720e4bc98e58c96efbc890ae4baa7e789a92052756e74696d652020636f66662020e7bb84e4bbb620636f6e7461696e6572732c2072632c2076616c75652c207765616befbc88434f464620e5afbce587bae8a1a8e69caae9aa8ce8af81e8a381e589aaefbc890a",
+      "output": "plain-noext",
+      "output_exists": true,
+      "absent_path": "D:\\Temp\\23c-c2-example-win\\plain-noext.exe",
+      "absent_path_exists": false,
+      "output_bytes": 1284608,
+      "output_sha256": "7e83ac8441dc8ec9cc94aed9e0ddfb5dd51d504dda5006f68c3ca0ed1991d2e3",
+      "run_argv": [
+        "D:\\Temp\\23c-c2-example-win\\plain-noext"
+      ],
+      "run_exit": 0,
+      "run_stdout_hex": "310a",
+      "run_stderr_hex": "",
+      "status": "success"
+    },
+    {
+      "case": "default-omitted",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "obfuscation-example.xiao",
+        "-O0"
+      ],
+      "exit": 0,
+      "build_stdout_hex": "",
+      "build_stderr_hex": "e4baa7e789a92020443a5c54656d705c3233632d63322d6578616d706c652d77696e5c6275696c645c6f62667573636174696f6e2d6578616d706c652e6578650ae68c87e7bab920207869616f2d666e76316136342d626665343064386165666633333830300ae4bc98e58c96e68c87e7bab920207869616f2d6c6c766d2d666e76316136342d303830366535333862643264396265310ae4baa7e789a9e69198e8a6812020633164303638373131326364373634646566306362313236653930343163643130623435653061373730353730393134663162613061393531636264653938320ae58e9fe7949fe4bc98e58c96e5908ee7abaf2020636c616e67efbc885869616f204c4c564d205061737320e5b09ae69caae6b3a8e5868cefbc9be4bb85e4bdbfe794a820636c616e6720e4bc98e58c96efbc890ae4baa7e789a92052756e74696d652020636f66662020e7bb84e4bbb620636f6e7461696e6572732c2072632c2076616c75652c207765616befbc88434f464620e5afbce587bae8a1a8e69caae9aa8ce8af81e8a381e589aaefbc890a",
+      "output": "build/obfuscation-example.exe",
+      "output_exists": true,
+      "absent_path": "D:\\Temp\\23c-c2-example-win\\build\\obfuscation-example",
+      "absent_path_exists": false,
+      "output_bytes": 1284608,
+      "output_sha256": "c1d0687112cd764def0cb126e9041cd10b45e0a770570914f1ba0a951cbde982",
+      "run_argv": [
+        "D:\\Temp\\23c-c2-example-win\\build\\obfuscation-example.exe"
+      ],
+      "run_exit": 0,
+      "run_stdout_hex": "310a",
+      "run_stderr_hex": "",
+      "status": "success"
+    }
+  ],
+  "materials": {
+    "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+    "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+    "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+    "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8"
+  },
+  "platform": "win32",
+  "release_authorized": false
+}

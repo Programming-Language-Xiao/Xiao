@@ -10,16 +10,26 @@
 
 | 平台/证据 | 状态 | 范围 |
 | --- | --- | --- |
-| [Windows TLS](windows-v3/summary.json) | success / complete=true | plain、FLA miss、FLA hit，各运行 3 场景，共 3 构建 / 9 运行 |
-| [WSL TLS](linux-v3/summary.json) | success / complete=true | 同上；均真实 Bun CLI 与链接原生产物 |
-| [Windows 能力](windows-capabilities/summary.json) | success / complete=true | 12 次实际 CLI；source 四种授权、快捷运行、真实缓存 .xiaoc、归档、原生 TLS 未授权保护 |
-| [WSL 能力](linux-capabilities/summary.json) | success / complete=true | 同上 |
+| [Windows TLS v4](windows-v4/summary.json) | success / complete=true | 正文逐字节断言；plain、FLA miss、FLA hit，各运行 3 场景，共 3 构建 / 9 运行 |
+| [WSL TLS v4](linux-v4/summary.json) | success / complete=true | 同上；均真实 Bun CLI 与链接原生产物 |
+| [Windows 能力 v4](windows-capabilities-v4/summary.json) | success / complete=true | 12 次实际 CLI；source 四种授权、快捷运行、真实缓存 .xiaoc、归档、原生 TLS 未授权保护 |
+| [WSL 能力 v4](linux-capabilities-v4/summary.json) | success / complete=true | 同上 |
+| [Windows 示例命令](obfuscation-example-windows/summary.json) | success / complete=true | 2 条文档命令真实构建/运行；另验证显式无扩展名与默认名 |
+| [Windows TLS v3（历史）](windows-v3/summary.json) | success / complete=true | 旧探针仅断言 200/长度；原证据保留 |
+| [WSL TLS v3（历史）](linux-v3/summary.json) | success / complete=true | 同上 |
+| [Windows 能力（历史）](windows-capabilities/summary.json) | success / complete=true | 原证据保留 |
+| [WSL 能力（历史）](linux-capabilities/summary.json) | success / complete=true | 原证据保留 |
 | macOS | not_run | 本机无法运行，见下方设计；不改 workflow、不 dispatch |
 
-TLS 成功：固定根/名称 `server.xiao.test`，TLS1.3 + ALPN http/1.1，回环对端响应
-200 / `secure`（6 字节）；程序输出 `0\n0\n1\n1\n200\n6\n`，stderr 空，exit 0。
-FLA 与 plain 的 stdout/stderr/exit 逐字一致，FLA 计数 >0，HTTP 组件/归档摘要与
-`23c-128x-64MiB-300s-1GiB-v1` 内嵌身份校验，缓存 miss→hit 且 EXE SHA 一致。
+v4 TLS 成功：固定根/名称 `server.xiao.test`，TLS1.3 + ALPN http/1.1，回环对端响应
+200 / `secure`（6 字节）；程序输出
+`0\n0\n1\n1\n200\n6\n115\n101\n99\n117\n114\n101\n`，stderr 空，exit 0。探针从程序
+stdout 末六行重建字节并断言精确等于 `b"secure"`（hex `736563757265`），同时核对对端
+发送正文同为 `736563757265`；各成功记录含 `observed_response_body_hex`、
+`expected_response_body_hex`、`peer_response_body_hex` 与 `response_body_exact=true`。
+FLA 与 plain 的 stdout/stderr/exit 逐字一致，FLA 计数 >0（23 次变换），HTTP 组件/归档
+摘要与 `23c-128x-64MiB-300s-1GiB-v1` 内嵌身份校验，缓存 miss→hit 且 EXE SHA 一致。
+v3 探针仅断言状态与长度，原结果及源码保留不改写。
 
 信任失败：临时自签 RSA 证书，SAN 名称匹配，证书有效期 2026-01-01 至 2028-01-01，
 覆盖夹具固定墙钟；不加入信任根。预期 recoverable `HTTP_TLS_FAILED`、exit 3，
@@ -37,6 +47,27 @@ close/drain 证据仍保留在 [上批回执](../README.md)。
 `X06-RUNTIME-026`，旧 EXE 保持、无新 IR/成功缓存；详见各 capabilities 摘要。
 该构建拒绝与运行时证书拒绝属于不同阶段。
 
+## 示例页 Windows 命令修正与实测
+
+`docs/UseDocs/tooling/cli/obfuscation-example.md` 已改为 Windows 显式
+`-o plain.exe`/`-o obfuscated.exe`，并说明 `-o` 按给定路径原样使用、仅省略 `-o` 的默认名
+在 Windows 追加 `.exe`；`docs/UseDocs/tooling/cli/build.md` 同步澄清。
+[obfuscation-example-windows/summary.json](obfuscation-example-windows/summary.json) 在隔离目录
+用候选 core/manifest 实际构建并运行（源码与 `obfuscation-example.xiao` 逐字节一致）：
+
+- `doc-plain`：文档 Windows 命令，构建 exit 0，`plain.exe` 存在；运行 stdout `1\n`
+  （hex `310a`）、stderr 空、exit 0。
+- `doc-obfuscated`：文档 Windows 三 pass 命令，构建 exit 0，`obfuscated.exe` 存在；运行结果同上。
+- `explicit-noext`：`-o plain-noext` 产出无扩展名的 `plain-noext`，`plain-noext.exe` 不存在。
+- `default-omitted`：省略 `-o` 产出 `build/obfuscation-example.exe`，无扩展名裸名不存在。
+
+原始构建/运行 stdout/stderr、exit、输出存在性与产物 SHA 见该目录；
+[probe-example.py](probe-example.py) 与 [run-example-windows.cmd](run-example-windows.cmd) 可复现。
+初次本机尝试在构建前因 Git Bash PATH/工具链环境失败，原始记录保留在
+`obfuscation-example-windows-initial-gitbash-path/` 与
+`obfuscation-example-windows-initial-link-probe/`；最终结果在干净 Windows PATH + VsDevCmd
+下取得，不是产品拒绝。
+
 ## 材料与复现
 
 沿用独立 B8 `b8-evidence` / Runtime `tls-test-support` 归档，无重新构建、无源码或
@@ -45,12 +76,19 @@ close/drain 证据仍保留在 [上批回执](../README.md)。
 全部保存在各平台 TLS summary.materials 中；Windows Runtime SHA 为
 `4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7`，HTTP SHA 为
 `92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a`。
+v4 沿用同一材料摘要且未重建夹具；`https.xiao` 改为打印响应正文字节
+（Windows 收据 `8827b404c4c70359a683d628ddd60115808cad0069fc8a134d034c9a26c52399`，
+WSL LF 收据 `8c8667f7d17b2c443ae23e96a350e70262f5860e5756083afd7609efaff69d05`），
+v3 源码与结果保留原字节。
 
 [probe.py](probe.py) 使用实际 CLI argv、独立工作目录/缓存/XIAO_HOME；`--sources https`
 仅运行本批 TLS 集合。参数 `--repo --core --runtime --sdk --manifest --work --receipt`
 均为显式路径；runtime 同目录 `http/` 下须有相应 HTTP 归档。SDK 工具取自固定清单。
-[probe-capabilities.py](probe-capabilities.py) 运行能力正负例。逐次响应 JSON、构建/运行
-stdout/stderr、exit、内嵌身份与 SHA 位于上表目录。所有网络连接只在本机回环。
+[probe-capabilities.py](probe-capabilities.py) 运行能力正负例；v4 结果另见
+`windows-capabilities-v4/`、`linux-capabilities-v4/`。逐次响应 JSON、构建/运行
+stdout/stderr、exit、内嵌身份与 SHA 位于上表目录；[verify-v4.py](verify-v4.py) 独立复核
+缓存、身份、正文逐字节与能力断言并写入 [checks/v4-verification.json](checks/v4-verification.json)。
+`run-windows-v4.cmd` 记录 Windows 复现命令（含 Git `usr\bin` 的 OpenSSL 路径）。所有网络连接只在本机回环。
 夹具通过宿主内部测试变量安装固定根和时间，不依赖给 Xiao 程序 environment 能力。
 私钥仅在临时工作目录，未复制进本批证据。
 
@@ -64,6 +102,8 @@ stdout/stderr、exit、内嵌身份与 SHA 位于上表目录。所有网络连�
 最终集合用有效期覆盖固定时间的自签证书验证真实信任失败。
 独立的“受信证书但错误 DNS SAN”尚 not_run：现有 fixture 仅映射固定名称，且未提供签发 CA 私钥；
 本批未改 DNS/产品或关闭校验。未来可另备隔离签发材料，保持生产根不变。
+本次 v4 初次命令行尝试因干净 PATH 缺少 `openssl` 在生成临时证书前退出，环境日志保留为
+`windows-v4-command-initial.log`；补齐 Git `usr\bin` 后重跑，未计入产品结果。
 
 ## macOS 设计与边界
 
@@ -85,3 +125,9 @@ CLI全集仍有未解决失败：Windows Git冷启动1项；WSL main/REPL多行�
 临时缓存与本批生成私钥已清理，保留EXE/字节码/归档摘要与原始证据；清理记录见
 `cleanup-windows.json`、`cleanup-linux.json`。Windows初次清理遇到只读缓存文件，
 范围校验后仅对本批缓存解除只读重试；未清理共享SDK、core或fixture归档。
+
+23C-C2 v4 复查：typecheck、Windows/WSL parser/index 专项各 30 项、`cargo fmt --check`、
+Python 语法与 docs/usedocs/layout 门禁均通过，`verify-v4.py` 独立断言通过；原始日志见
+[checks 的 v4 段](checks/README.md)。v4 临时缓存与私钥已清理，记录见
+`cleanup-windows-v4.json`、`cleanup-linux-v4.json`；未复制私钥入证据，v3 证据与旧清理记录未改写。
+本批未 commit/push，未修改产品 Rust/TS、Runtime/ABI、协议、默认权限、清单/registry/限额或根 README 来源披露。

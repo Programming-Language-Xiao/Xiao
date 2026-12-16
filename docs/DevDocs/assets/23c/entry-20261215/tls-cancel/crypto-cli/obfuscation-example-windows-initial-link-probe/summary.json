@@ -1,0 +1,34 @@
+{
+  "scope": "Windows corrected obfuscation-example commands and output naming",
+  "complete": false,
+  "builds": [
+    {
+      "case": "doc-plain",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "obfuscation-example.xiao",
+        "-o",
+        "plain.exe",
+        "-O0"
+      ],
+      "exit": 70,
+      "response": null,
+      "output": "plain.exe",
+      "output_exists": false,
+      "absent_path": null,
+      "absent_path_exists": null,
+      "status": "failed",
+      "error": "build exited nonzero"
+    }
+  ],
+  "materials": {
+    "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+    "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+    "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+    "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8"
+  },
+  "platform": "win32",
+  "release_authorized": false
+}

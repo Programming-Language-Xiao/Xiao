@@ -17,3 +17,13 @@
 
 当前核心/夹具真实 CLI 对照全部通过，不等于完整 CLI 测试集通过，也不等于 macOS、
 TLS所有生命周期或发布签收通过。
+
+## 23C-C2 v4 复查（2026-12-16）
+
+- `bun x tsc --noEmit -p tsconfig.json` 通过：`typecheck-v4.log`。
+- Windows/WSL parser/index 专项均 30 pass / 0 fail / 316 assertions：`ts-focused-v4.log`、`linux-ts-focused-v4.log`。
+- `cargo fmt --manifest-path core/rust/Cargo.toml --all --check` 通过：`rust-fmt-v4.log`（空输出）。
+- Python `py_compile`（probe/probe-capabilities/probe-example/cleanup-v4/verify-v4/check-v4）在 Windows/WSL 均通过：`python-syntax-v4.log`、`linux-python-syntax-v4.log`。
+- 文档门禁 docs/usedocs/layout 均通过：`docs-v4.log`、`usedocs-v4.log`、`layout-v4.log`。
+- `verify-v4.py` 独立复核通过：`v4-verification.json`，核对两平台 3 构建/9 运行、缓存 miss→hit、EXE SHA、FLA 身份/23 次变换、成功正文精确 `b"secure"`（程序与对端 hex `736563757265`）、信任失败/取消退出与能力 12 次调用、示例 4 个构建/运行。
+- 汇总记录见 `v4-checks.json`、`linux-v4-checks.json`。原 v3 全集失败记录（Windows 1 / WSL 9）保持原样；本批未改产品代码，也未重跑 CLI 全集。

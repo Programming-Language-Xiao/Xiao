@@ -4,6 +4,7 @@ P=pathlib.Path
 def sha(p):return hashlib.sha256(P(p).read_bytes()).hexdigest()
 def write(p,j):P(p).write_text(json.dumps(j,indent=2)+'\n',encoding='utf-8')
 CONTROL='def choose(bool flag) -> int\n    if flag\n        return 1\n    return 0\n\nfor marker in [0, 0, 1, 1]\n    print(choose(marker > 0))\n'
+EXPECTED_BODY=b'secure'
 def main():
  p=argparse.ArgumentParser()
  p.add_argument('--sources',default='https',help='Optional comma-separated subset, each with its own plain baseline')
@@ -29,7 +30,7 @@ def main():
  rows=[];builds=[];goldens={}
  sources={}
  for name,operation in [('http','request'),('https','request_tls')]:
-  sources[name]='import std.http as http\nfrom std.args import argv\n\n'+CONTROL+'\nclient = http.client_open()\ntry\n    response = http.'+operation+'(client, "GET", argv()[0], [], [], 1000)\n    try\n        print(http.response_status(response))\n        print(len(http.response_body(response)))\n    finally\n        http.response_close(response)\nfinally\n    http.client_close(client)\n'
+  sources[name]='import std.http as http\nfrom std.args import argv\n\n'+CONTROL+'\nclient = http.client_open()\ntry\n    response = http.'+operation+'(client, "GET", argv()[0], [], [], 1000)\n    try\n        body = http.response_body(response)\n        print(http.response_status(response))\n        print(len(body))\n        for value in body\n            print(value)\n    finally\n        http.response_close(response)\nfinally\n    http.client_close(client)\n'
  sources['resources']='import std.http as http\n\n'+CONTROL+'\nindex = 0\nwhile index < 40\n    client = http.client_open()\n    http.client_close(client)\n    http.client_close(client)\n    index = index + 1\nprint(index)\n'
  sources['server']='import std.http as http\n\n'+CONTROL+'\nserver = http.server_listen("127.0.0.1", 0)\ntry\n    request = http.server_next(server, 4000)\n    try\n        print(http.request_method(request))\n        print(http.request_path(request))\n        http.server_reply(request, 200, [], [111, 107])\n    finally\n        http.server_discard(request)\nfinally\n    http.server_close(server)\nhttp.server_close(server)\nprint("closed")\n'
  sources['server-discard']=sources['server'].replace('        http.server_reply(request, 200, [], [111, 107])\n','')
@@ -77,7 +78,7 @@ def main():
      if scenario in ['http-cancel','tls-cancel']:cancel.write_bytes(b'1')
      elif scenario in ['http-timeout']:pass
      elif scenario=='http-peer-close':s.close();peer_result['closed_without_response']=True;return
-     else:s.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 6\r\nConnection: close\r\n\r\nsecure')
+     else:s.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: '+str(len(EXPECTED_BODY)).encode()+b'\r\nConnection: close\r\n\r\n'+EXPECTED_BODY);peer_result['response_body_hex']=EXPECTED_BODY.hex()
      if is_tls and scenario=='tls-success':
       try:s=s.unwrap();peer_result['close_notify_exchange']=True
       except ssl.SSLError as e:peer_result['close_notify_sent_peer_closed']=str(e)
@@ -101,7 +102,14 @@ def main():
    assert proc.returncode==expected[0],info
    if expected[1]:assert ('code='+expected[1]).encode() in stderr,info
    else:assert not stderr,info
-   if scenario in ['http-success','tls-success']:assert stdout==b'0\n0\n1\n1\n200\n6\n',info
+   if scenario in ['http-success','tls-success']:
+    expected_stdout=b'0\n0\n1\n1\n200\n6\n'+b''.join(str(byte).encode()+b'\n' for byte in EXPECTED_BODY)
+    assert stdout==expected_stdout,info
+    lines=stdout.splitlines()
+    body=bytes(int(value) for value in lines[6:])
+    assert lines[4]==b'200' and lines[5]==str(len(EXPECTED_BODY)).encode() and body==EXPECTED_BODY,(body,info)
+    assert peer_result.get('response_body_hex')==EXPECTED_BODY.hex(),info
+    info.update(observed_response_body_hex=body.hex(),expected_response_body_hex=EXPECTED_BODY.hex(),response_body_exact=True,peer_response_body_hex=peer_result['response_body_hex'])
    if scenario=='resources':assert stdout==b'0\n0\n1\n1\n40\n'
    if scenario=='tls-success':assert peer_result['tls_version']=='TLSv1.3' and peer_result['alpn']=='http/1.1'
    if scenario in ['tls-name','tls-untrusted']:assert peer_result.get('tls_handshake_failed') and 'request_hex' not in peer_result

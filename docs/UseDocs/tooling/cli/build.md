@@ -26,8 +26,9 @@ xiao build -o <output> <file.xiao> [-debug] [--emit-llvm <path>] [-O0|-O1|-O2|-O
 xiao build -xar <config.xiao|file.xiao> [-o <output.xar>] [-O0|-O1|-O2|-O3] [-debug]
 ```
 
-`-o`（或 `--output`）指定可执行文件路径。省略时，输出为
-`build/<源码基名>`；Windows 自动追加 `.exe`。`--emit-llvm` 可额外保存 LLVM 文本，父目录
+`-o`（或 `--output`）指定可执行文件路径，显式路径按原样使用，Windows 不会自动追加 `.exe`。
+省略时，默认输出为 `build/<源码基名>`；Windows 仅在默认名上追加 `.exe`，即
+`build/<源码基名>.exe`。`--emit-llvm` 可额外保存 LLVM 文本，父目录
 不存在时会由构建后端创建。支持 `-O0` 至 `-O3`；缺省按命令行、项目配置、全局配置、
 内建 `-O0` 的优先级确定。原生路径使用 clang 对应的 `-O` 参数，并明确报告
 `optimization_backend=clang`、`xiao_passes_registered=false`。输入必须是 `.xiao` 文件。

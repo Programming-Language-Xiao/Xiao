@@ -21,14 +21,21 @@ for value in [1]
     print(value)
 ```
 
-在该源码所在的、无项目配置干扰的隔离目录执行：
+在该源码所在的、无项目配置干扰的隔离目录执行。Windows（PowerShell/cmd）：
+
+```text
+xiao build obfuscation-example.xiao -o plain.exe -O0
+xiao build obfuscation-example.xiao -o obfuscated.exe -O0 -fla -bcf -sub --obf-seed 1
+```
+
+Linux/macOS：
 
 ```text
 xiao build obfuscation-example.xiao -o plain -O0
 xiao build obfuscation-example.xiao -o obfuscated -O0 -fla -bcf -sub --obf-seed 1
 ```
 
-Windows输出名自动补`.exe`，运行`plain.exe`和`obfuscated.exe`；Linux/macOS运行`./plain`和`./obfuscated`。预期两者stdout均为下列UTF-8/LF字节，stderr为空，exit为0：
+`-o`按给定路径原样输出，Windows不会给显式路径自动追加`.exe`；只有省略`-o`时的默认名`build/<源码基名>`在Windows带`.exe`。因此Windows运行`plain.exe`和`obfuscated.exe`（PowerShell写`.\plain.exe`、`.\obfuscated.exe`），Linux/macOS运行`./plain`和`./obfuscated`。预期两者stdout均为下列UTF-8/LF字节，stderr为空，exit为0：
 
 ```text
 1

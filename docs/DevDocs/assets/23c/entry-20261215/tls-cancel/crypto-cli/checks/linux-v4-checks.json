@@ -1,0 +1,15 @@
+[
+  {
+    "name": "linux-ts-focused-v4",
+    "command": "bun test cli/ts/src/commands/parser.test.ts cli/ts/src/commands/index.test.ts",
+    "exit": 0,
+    "passed": 30,
+    "failed": 0,
+    "expects": 316
+  },
+  {
+    "name": "linux-python-syntax-v4",
+    "command": "python3 -m py_compile probe.py probe-capabilities.py probe-example.py cleanup-v4.py verify-v4.py check-v4.py",
+    "exit": 0
+  }
+]

@@ -56,5 +56,63 @@
     "TLS BCF/three-pass differential"
   ],
   "runtime_abi_registry_manifest_budgets_changed": false,
-  "commit_push_release": false
+  "commit_push_release": false,
+  "tls_v4": {
+    "windows": {
+      "builds": 3,
+      "runs": 9,
+      "complete": true,
+      "cache_hits": [
+        null,
+        false,
+        true
+      ],
+      "semantic_comparison": true,
+      "body_exact_hex": "736563757265"
+    },
+    "wsl": {
+      "builds": 3,
+      "runs": 9,
+      "complete": true,
+      "cache_hits": [
+        null,
+        false,
+        true
+      ],
+      "semantic_comparison": true,
+      "body_exact_hex": "736563757265"
+    }
+  },
+  "capabilities_v4": {
+    "windows_cli_calls": 12,
+    "wsl_cli_calls": 12,
+    "complete": true,
+    "bytecode_actual": true,
+    "native_denial_preserves_exe_ir_cache": true
+  },
+  "obfuscation_example_windows": {
+    "complete": true,
+    "builds": 4,
+    "doc_plain_exe": true,
+    "doc_obfuscated_exe": true,
+    "explicit_noext_preserved": true,
+    "default_omitted_adds_exe": true
+  },
+  "checks_v4": {
+    "typecheck": true,
+    "windows_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "wsl_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "rust_fmt": true,
+    "python_syntax": true,
+    "docs": true,
+    "usedocs": true,
+    "layout": true,
+    "verify_v4": true
+  }
 }
