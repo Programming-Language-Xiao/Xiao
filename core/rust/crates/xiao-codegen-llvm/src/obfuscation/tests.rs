@@ -190,6 +190,7 @@ fn missing_duplicate_and_unsupported_records_fail_closed() {
         })
     ));
 }
+/// 验证严格零候选的 substitution budget_limited 记录被接受且不计入变换数。
 #[test]
 fn zero_candidate_budget_limited_substitution_is_accepted_without_credit() {
     let config =
@@ -227,6 +228,7 @@ fn zero_candidate_budget_limited_substitution_is_accepted_without_credit() {
     ));
 }
 
+/// 验证有候选、有变换或字段畸形的 budget_limited 记录仍失败关闭。
 #[test]
 fn budget_limited_rejects_candidates_transforms_and_malformed_records() {
     let config =
@@ -357,6 +359,7 @@ fn budget_limited_rejects_candidates_transforms_and_malformed_records() {
     ));
 }
 
+/// 验证 flattening 仅接受 too few/too many blocks 结构跳过且不计入变换数。
 #[test]
 fn flattening_structural_skips_accept_too_few_and_too_many_blocks_without_credit() {
     let config =
