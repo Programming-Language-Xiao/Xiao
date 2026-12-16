@@ -77,7 +77,8 @@ async function checkActivation(contents: string, success: boolean, expected: str
       ? 'source "$XIAO_TEST_HOOK"; xiao ' + args.join(" ") + '; set -l _xiao_status $status; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" $_xiao_status "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"'
       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
     const result = shell === "powershell"
-      ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+      // 测试生成的临时 hook 脚本不依赖本机执行策略：Restricted 机器上仅对该子进程放行。
+      ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
     expect(result.error).toBeUndefined();
     expect(result.status).toBe(uncaughtFailure ? 1 : 0);

@@ -1,0 +1,58 @@
+# 23C-CLI-SUITE 复现/修复后命令记录（2026-12-17）
+
+仓库：D:/project/Xiao/Xiao（分支 codex/23a-ollvm-probe，基线 HEAD 21cf343f）
+Bun：1.4.5
+
+## Windows（Windows 11 Pro 10.0.26300，PowerShell 子进程由 pwsh -NoProfile 启动）
+
+工作目录：D:\project\Xiao\Xiao
+
+# 修复前（Restricted 策略，无额外环境变量）：
+powershell / pwsh:
+  bun test cli/ts
+  -> windows-before-restricted-policy.log（252 pass / 5 skip / 13 fail）
+
+# 修复前（沿用旧基线的进程级执行策略环境变量）：
+pwsh -NoProfile -Command '$env:PSExecutionPolicyPreference="Bypass"; Set-Location D:\project\Xiao\Xiao; bun test cli/ts'
+  -> windows-before.log（264 pass / 5 skip / 1 fail）
+
+# 修复后（不设置 PSExecutionPolicyPreference，默认 Restricted 策略）：
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun test cli/ts'
+  -> windows-after.log（265 pass / 5 skip / 0 fail）
+
+# typecheck：
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun x tsc --noEmit -p tsconfig.json'
+  -> windows-typecheck.log（exit 0）
+
+# parser/index 专项：
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun test cli/ts/src/commands/index.test.ts cli/ts/src/commands/parser.test.ts'
+  -> windows-focused.log（30 pass / 0 fail / 316 expect）
+
+# 文档门禁：
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun run check:docs'
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun run check:usedocs'
+pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun run check:layout'
+  -> docs.log、usedocs.log、layout.log
+
+# 真实 CLI Git 冷启动对照（工作目录 D:\project\Xiao\.xiao-orchestrator\tmp\gitcli，
+# 含 global.xiao: [CLI] git = { summary = true }）：
+powershell / pwsh:
+  $env:NO_COLOR="1"; $env:XIAO_GLOBAL_CONFIG="D:\project\Xiao\.xiao-orchestrator\tmp\gitcli\global.xiao";
+  "" | bun D:\project\Xiao\Xiao\cli\ts\src\main.ts -debug
+  -> 修复前约 20841ms，输出 X11-REPL-GIT-001 timeout；修复后约 877ms，无降级诊断
+
+## WSL（Ubuntu-26.04，git 仓库挂在 /mnt/d，使用仓库同一工作树）
+
+wsl.exe -d Ubuntu-26.04 -e bash -lc 'export PATH=/root/23b2-tools/bun-linux-x64:$PATH; cd /mnt/d/project/Xiao/Xiao; bun test cli/ts'
+  -> linux-before.log（修复前：256 pass / 6 skip / 8 fail；旧证据 9 fail）
+  -> linux-after.log（修复后：264 pass / 6 skip / 0 fail）
+
+wsl.exe -d Ubuntu-26.04 -e bash -lc 'export PATH=/root/23b2-tools/bun-linux-x64:$PATH; cd /mnt/d/project/Xiao/Xiao; bun x tsc --noEmit -p tsconfig.json'
+  -> linux-typecheck.log（exit 0）
+
+wsl.exe -d Ubuntu-26.04 -e bash -lc 'export PATH=/root/23b2-tools/bun-linux-x64:$PATH; cd /mnt/d/project/Xiao/Xiao; bun test cli/ts/src/commands/index.test.ts cli/ts/src/commands/parser.test.ts'
+  -> linux-focused.log（30 pass / 0 fail / 316 expect）
+
+# 注：WSL typecheck 首次调用 bun x tsc 时 Bun 解析/缓存依赖并输出
+# "Resolving dependencies / Resolved, downloaded and extracted / Saved lockfile"，
+# 未修改仓库跟踪文件（git status 仅显示本批 4 个测试文件 + 新证据目录）。

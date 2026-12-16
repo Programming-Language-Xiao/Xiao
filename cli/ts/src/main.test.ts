@@ -195,11 +195,11 @@ describe("CLI 入口", () => {
       spawnProcess: () => new FakeCore(requests) as never,
       env: { NO_COLOR: "1" }, isTTY: true,
     });
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
     input.write(Buffer.from("first\rsecond\r!outLF!\r"));
-    await new Promise((resolve) => setTimeout(resolve, 5));
+    await waitFor(() => printed.includes("按 Enter 确认并运行"));
     input.write(Buffer.from("\r"));
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await waitFor(() => printed.includes("first\r\nsecond\r\n"));
     input.end();
     expect(await session).toBe(0);
     expect(requests.map((request) => (request.source as { text: string }).text)).toEqual(["first\nsecond"]);

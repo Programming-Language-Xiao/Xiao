@@ -1,0 +1,70 @@
+23C-CLI-SUITE 根因诊断记录（2026-12-17，辅助脚本位于仓库外 D:/project/Xiao/.xiao-orchestrator/tmp/）
+
+## Windows Bun 子进程创建开销（git.test.ts + git.ts）
+
+命令（pwsh -NoProfile 下，全新 Bun 1.4.5 进程）：
+
+1) fresh: node:child_process spawn("git", ["--version"])
+   node-async:git 0 10170ms git version 2.56.1.windows.2
+
+2) fresh: node:child_process spawn(fullpath where.exe)
+   node-async:C:/Windows/System32/where.exe 0 10175ms
+
+3) fresh: Bun.spawn cmd /c exit 0 / node cmd /c git --version
+   bun-cmd 0 42ms
+   fresh-node-cmd-git 0 196ms
+
+4) fresh Bun 进程经 cmd 启动 bun / git：
+   cmd-bun 0 117-120ms（连续 5 次）
+   cmd first -> node-git 0 149ms
+   cmd first -> bun-e 0 64-70ms（三次重复）
+
+5) 清理 PATH（去除 Git/mingw/ucrt 条目）后仍复现直接 spawn 阻塞：
+   clean: spawn 0 10075.3ms
+   with ucrt: spawn 0 10094.3ms
+   with usr/bin: spawn 0 10091.4ms
+   with cmd: spawn 0 10100.0ms
+
+6) 同一进程连续 in-process probeGitSummary（Bun 直接 spawn git，250ms 上限）：
+   0 106ms ok
+   1 99ms ok
+   2 10071ms timeout
+   （另一轮 5 次进程：每次第 3 个探针 10057-10071ms timeout；旧证据
+   crypto-cli/checks/ts-git-msys-path.stderr.log 记录同一 X11-REPL-GIT-001 timeout）
+
+7) 旧证据中的同类观察：
+   docs/DevDocs/assets/23c/entry-20261214/r4/windows-http-1c/environment-followup.json
+   - minimal_path_retry: git_available=false，git cold start skipped
+   - msys_git_retry: "child completes within extended existing environment deadline but git probe returns X11-REPL-GIT-001 timeout"
+
+8) 真实 CLI 冷启动对照（目录含 global.xiao: [CLI] git = { summary = true }，
+   "" | bun cli/ts/src/main.ts -debug）：
+   - 修复前（git.ts 直接 spawn git）：约 20841ms，输出
+     X11-REPL-GIT-001: Git 摘要已降级（timeout）
+   - 修复后（git.ts Windows 经 cmd.exe /d /s /c 启动 git）：约 877ms，仅提示符输出，
+     无 Git 降级诊断
+   - 同一环境关闭 git 摘要时 CLI 启动约 520-885ms
+
+9) 修复后 git.test.ts 连续 6 次运行：均 4 pass / 0 fail（约 2.0-2.1s/次），
+   其中冷子进程测试约 120ms（WSL 同一测试约 122ms）。
+
+## WSL 多行会话初始化时序（multiline.test.ts / main.test.ts）
+
+在 WSL Ubuntu-26.04 中运行辅助脚本，复现测试的固定 0/5/10/20ms 延时：
+
+  4.7ms write first chunk; listeners 0 isRaw false readableFlowing null
+  10.9ms write \r; listeners 0 confirmPrinted false
+  24.7ms setRawMode true
+  26.9ms data listener attached
+  27.1ms end listener attached
+  31.7ms onCommand run ["code"] listeners 1
+  38.7ms end
+  40.0ms setRawMode false
+  40.2ms session done ["code"] commands ["run"] execCalls 0 printed confirm true
+
+说明：
+- runMultilineSession 在 resolveEffectiveLocale（读取 /mnt/d 上配置）完成前未进入 raw mode、
+  未挂 data 监听；测试在 0-5ms 写入的多个块在流缓冲中合并，确认后的第二个 Enter 被同一块
+  规则丢弃；若在监听建立前 input.end()，onEnd 先置 finished=true 使排队 consume 直接返回，
+  输入被整体丢弃。这是测试夹具固定短延时假设在慢文件系统上的竞态，不是 Linux 多行逻辑 bug。
+- 旧日志 9 fail 与本批复现 8 fail 的差异项正是同一竞态的偶发通过/失败（确认态尺寸变化）。

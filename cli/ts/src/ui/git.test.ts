@@ -2,7 +2,7 @@
 
 import { expect, test } from "bun:test";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -32,15 +32,16 @@ const gitArgs = (args: string[]) => process.platform === "win32" ? ["/c", "git",
 const gitAvailable = spawnSync(gitCommand, gitArgs(["--version"]), { windowsHide: true }).status === 0;
 
 /**
- * `Bun.spawn` 自身的开销受**本进程** PATH 影响。
- *
- * 当 PATH 里含 Git for Windows / MSYS2 的 `mingw64\bin` 时，spawn 一个子进程会从
- * 约 0.1 秒变成约 10 秒（本机实测 10262ms）；给子进程换一份干净 PATH **不能**免除
- * 这笔开销，因为慢在父进程这一侧。
- *
- * 这是**环境属性**，不是探测逻辑的问题：同一台机器上任何 spawn 都慢，因此无法
- * 用它区分"回归"与"环境"。本测试据此调整时限，其余断言（探测结果、诊断、退出码）
+ * `Bun.spawn` 自身的开销是**环境属性**，不是探测逻辑的问题：同一台机器上运行时
+ * 开销会混淆“回归”与“环境”，因此本测试只隔离它，其余断言（探测结果、诊断、退出码）
  * 保持原样。
+ *
+ * 早先观察到 PATH 含 Git for Windows / MSYS2 的 `mingw64\bin` 时，spawn 子进程会从
+ * 约 0.1 秒变成约 10 秒（本机实测 10262ms），故保留该时限放宽。2026-12-17 复测发现
+ * 在 Bun 进程中直接 spawn `bun.exe`/`git.exe`/`where.exe` 也可能偶发阻塞约 10 秒，
+ * 而经 `cmd.exe` 启动同样二进制约 0.1~0.2 秒（产品 `git.ts` 已在 Windows 改走 cmd）。
+ * 因此测试夹具在 Windows 也经 cmd 启动冷子进程，避免运行时创建子进程的开销污染
+ * 探测计时；被测子进程仍是全新进程，冷加载 `git.ts` 并首次调用 `probeGitSummary`。
  */
 const isMingw64Bin = (entry: string) => entry.replace(/\\/g, "/").toLowerCase().endsWith("/mingw64/bin");
 const pathHasMingw64Bin = (process.env.PATH ?? "")
@@ -59,14 +60,22 @@ test.skipIf(!gitAvailable)("冷进程首次探测及时返回真实无上游分�
   try {
     execFileSync(gitCommand, gitArgs(["init", "-b", "main"]), { cwd: directory, windowsHide: true, stdio: "ignore" });
     const moduleUrl = pathToFileURL(join(import.meta.dir, "git.ts")).href;
-    const script = `import { probeGitSummary } from ${JSON.stringify(moduleUrl)}; console.log(JSON.stringify(await probeGitSummary(${JSON.stringify(directory)})));`;
+    const scriptPath = join(directory, "probe.ts");
+    await writeFile(scriptPath, `import { probeGitSummary } from ${JSON.stringify(moduleUrl)};\nconsole.log(JSON.stringify(await probeGitSummary(${JSON.stringify(directory)})));\n`, "utf8");
     const started = performance.now();
-    const child = Bun.spawn([process.execPath, "-e", script], {
-      cwd: directory,
-      env: { ...process.env, PATH: probePath },
-      stdout: "pipe",
-      stderr: "pipe",
-    });
+    const child = process.platform === "win32"
+      ? Bun.spawn([process.env.ComSpec ?? "cmd.exe", "/d", "/s", "/c", process.execPath, scriptPath], {
+        cwd: directory,
+        env: { ...process.env, PATH: probePath },
+        stdout: "pipe",
+        stderr: "pipe",
+      })
+      : Bun.spawn([process.execPath, scriptPath], {
+        cwd: directory,
+        env: { ...process.env, PATH: probePath },
+        stdout: "pipe",
+        stderr: "pipe",
+      });
     const deadline = setTimeout(() => child.kill(), spawnBudgetMs);
     try {
       const [exitCode, output, errors] = await Promise.all([

@@ -70,7 +70,12 @@ export function parseGitStatus(output: string): GitSummary | null {
 /** 异步启动单条 Git 命令，限制双向输出并在取消时立即结束子进程。 */
 async function readGitStatus(cwd: string, env: NodeJS.ProcessEnv, signal: AbortSignal): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawn("git", ["status", "--porcelain=v2", "--branch"], {
+    const args = ["status", "--porcelain=v2", "--branch"];
+    // Windows 下经 cmd 启动固定参数 Git：直接 spawn git.exe 在部分 Bun/Windows 环境
+    // 每次可能阻塞约 10 秒，导致 250ms 探测期限误报超时；cmd 路径保持原有输出与退出码。
+    const command = process.platform === "win32" ? env.ComSpec ?? process.env.ComSpec ?? "cmd.exe" : "git";
+    const commandArgs = process.platform === "win32" ? ["/d", "/s", "/c", "git", ...args] : args;
+    const child = spawn(command, commandArgs, {
       cwd, env, shell: false, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
     });
     const stdout: Buffer[] = [];
@@ -102,7 +107,14 @@ async function readGitStatus(cwd: string, env: NodeJS.ProcessEnv, signal: AbortS
     child.on("error", (error) => finish(error));
     child.on("close", (code) => {
       if (code === 0) finish(null, Buffer.concat(stdout).toString("utf8"));
-      else finish(Object.assign(new Error("Git 状态查询失败"), { stderr: Buffer.concat(stderr).toString("utf8") }));
+      else {
+        const errorText = Buffer.concat(stderr).toString("utf8");
+        const outputText = Buffer.concat(stdout).toString("utf8");
+        const missingCommand = process.platform === "win32" && code !== null
+          && outputText === "" && /(?:'git'|"git")/iu.test(errorText);
+        if (missingCommand) finish(Object.assign(new Error("找不到 Git 命令"), { code: "ENOENT" }));
+        else finish(Object.assign(new Error("Git 状态查询失败"), { stderr: errorText }));
+      }
     });
     signal.addEventListener("abort", onAbort, { once: true });
     if (signal.aborted) onAbort();

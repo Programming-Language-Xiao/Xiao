@@ -49,9 +49,9 @@ test("raw mode 保留真实多行、剔除 !outLF!，Ctrl+C 恢复状态并返�
     input, output, error, write: writeSafely, env: { NO_COLOR: "1" }, isTTY: true, color: "never",
     onCommand: (command) => commands.push(command), terminalSize: { width: 80, height: 24 },
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("code\r!outLF!\r"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.write(Buffer.from("\u0003\u0003"));
   const result = await session;
   expect(result.exitCode).toBe(130);
@@ -512,14 +512,16 @@ test("Ctrl+D 完成后排队的数据不会污染已结束的编辑状态", asyn
 test("括号粘贴中以换行结束的控制行按 Enter 语义剔除", async () => {
   const input = rawInput();
   const output = new PassThrough();
+  let printed = "";
+  output.on("data", (chunk: Buffer) => { printed += chunk.toString(); });
   const commands: string[] = [];
   const session = runMultilineSession({
     input, output, error: new PassThrough(), write: writeSafely, env: {}, isTTY: true, color: "never",
     onCommand: (command) => commands.push(command),
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("\u001b[200~!outLF!\n\u001b[201~"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.write(Buffer.from("\u0003\u0004"));
   const result = await session;
   expect(result.exitCode).toBe(0);
@@ -560,9 +562,9 @@ test("同一输入块中的第二个 Enter 不得绕过可见确认态", async (
     input, output, error: new PassThrough(), write: writeSafely, env: {}, isTTY: true, color: "never",
     executeSource: async () => { called = true; throw new Error("不得自动执行"); },
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("code\r!outLF!\r\r"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.end();
   const result = await session;
   expect(called).toBe(false);
@@ -591,11 +593,11 @@ test("确认后调用完整源码并恢复覆盖模式、剪贴板和光标", as
       };
     },
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("!ovr!\rfirst\rsecond\u0017\u0019\r!outLF!\r"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.write(Buffer.from("\r"));
-  await new Promise((resolve) => setTimeout(resolve, 20));
+  await waitFor(() => printed.includes("内存:2.00MB\r\n"));
   input.end();
   const result = await session;
   expect(requests).toEqual(["first\nsecond"]);
@@ -611,6 +613,8 @@ test("确认后调用完整源码并恢复覆盖模式、剪贴板和光标", as
 test("执行期 SIGINT 只取消本次运行，缓冲区和光标可继续编辑", async () => {
   const input = rawInput();
   const output = new PassThrough();
+  let printed = "";
+  output.on("data", (chunk: Buffer) => { printed += chunk.toString(); });
   let startRun!: () => void;
   const running = new Promise<void>((resolve) => { startRun = resolve; });
   const session = runMultilineSession({
@@ -624,14 +628,14 @@ test("执行期 SIGINT 只取消本次运行，缓冲区和光标可继续编辑
       };
     },
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("code\r!outLF!\r"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.write(Buffer.from("\r"));
   await running;
   expect(input.isRaw).toBe(false);
   process.emit("SIGINT");
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => input.isRaw === true);
   expect(input.isRaw).toBe(true);
   input.end();
   const result = await session;
@@ -662,14 +666,14 @@ test("确认态尺寸变化重画标题，输出期间不重排历史内容", as
       };
     },
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("code\r!outLF!\r"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("─".repeat(20)));
   output.columns = 30;
   output.emit("resize");
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("─".repeat(30)));
   input.write(Buffer.from("\r"));
-  await new Promise((resolve) => setTimeout(resolve, 15));
+  await waitFor(() => printed.includes("─".repeat(40) + "\r\n"));
   input.end();
   await session;
   expect(printed).toContain("─ 按 Enter 确认并运行");
@@ -688,11 +692,11 @@ test("核心执行失败仍结束输出段并保留编辑状态", async () => {
     input, output, error, write: writeSafely, env: {}, isTTY: true, color: "never",
     executeSource: async () => { throw new Error("核心不可用"); },
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("code\r!outLF!\r"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.write(Buffer.from("\r"));
-  await new Promise((resolve) => setTimeout(resolve, 10));
+  await waitFor(() => errors.includes("X11-CLI-001: 核心不可用\r\n") && printed.includes("内存:?MB\r\n"));
   input.end();
   const result = await session;
   expect(result.state.lines).toEqual(["code"]);
@@ -749,10 +753,11 @@ test("Kitty 所有按键确认后 Shift+Enter 进入确认态", async () => {
     input, output, error: new PassThrough(), write: writeSafely, env: {}, isTTY: true, color: "never",
     onCommand: (command) => commands.push(command),
   });
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await waitFor(() => input.isRaw && input.listenerCount("data") > 0);
   input.write(Buffer.from("code\u001b[?0u\u001b[?28u\u001b[13;2u"));
-  await new Promise((resolve) => setTimeout(resolve, 5));
+  await waitFor(() => printed.includes("按 Enter 确认并运行"));
   input.write(Buffer.from("\u0003"));
+  await waitFor(() => printed.lastIndexOf("    1|code") > printed.lastIndexOf("按 Enter 确认并运行"));
   input.end();
   const result = await session;
   expect(commands).toEqual(["run"]);

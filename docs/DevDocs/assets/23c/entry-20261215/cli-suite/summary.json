@@ -1,0 +1,120 @@
+{
+  "batch": "23C-CLI-SUITE",
+  "date": "2026-12-17",
+  "branch": "codex/23a-ollvm-probe",
+  "head": "21cf343f",
+  "scope": {
+    "cli_tests": "bun test cli/ts",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
+    "focused": "bun test cli/ts/src/commands/index.test.ts cli/ts/src/commands/parser.test.ts",
+    "docs_gates": ["bun run check:docs", "bun run check:usedocs", "bun run check:layout"]
+  },
+  "legacy_failures": {
+    "windows_old_log": {
+      "file": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/ts-tests.log",
+      "pass": 264,
+      "skip": 5,
+      "fail": 1,
+      "failed_tests": ["冷进程首次探测及时返回真实无上游分支"],
+      "failure": "exit 143 at 2280.89ms, 2000ms deadline"
+    },
+    "wsl_old_log": {
+      "file": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/linux-ts-tests.log",
+      "pass": 255,
+      "skip": 6,
+      "fail": 9,
+      "failed_tests": [
+        "CLI 入口 > --inLF 执行完整缓冲区时沿用 CLI 核心注入",
+        "raw mode 保留真实多行、剔除 !outLF!，Ctrl+C 恢复状态并返回新提示符码",
+        "括号粘贴中以换行结束的控制行按 Enter 语义剔除",
+        "同一输入块中的第二个 Enter 不得绕过可见确认态",
+        "确认后调用完整源码并恢复覆盖模式、剪贴板和光标",
+        "执行期 SIGINT 只取消本次运行，缓冲区和光标可继续编辑",
+        "确认态尺寸变化重画标题，输出期间不重排历史内容",
+        "核心执行失败仍结束输出段并保留编辑状态",
+        "Kitty 所有按键确认后 Shift+Enter 进入确认态"
+      ]
+    }
+  },
+  "reproduced_before": {
+    "windows_restricted_policy": {
+      "log": "windows-before-restricted-policy.log",
+      "pass": 252,
+      "skip": 5,
+      "fail": 13,
+      "breakdown": "1 git cold-start + 12 powershell activation tests blocked by machine ExecutionPolicy=Restricted"
+    },
+    "windows_baseline_bypass_env": {
+      "log": "windows-before.log",
+      "env": "PSExecutionPolicyPreference=Bypass",
+      "pass": 264,
+      "skip": 5,
+      "fail": 1
+    },
+    "wsl": {
+      "log": "linux-before.log",
+      "pass": 256,
+      "skip": 6,
+      "fail": 8,
+      "note": "旧日志第 9 项确认态尺寸变化本次偶发通过，同属慢文件系统固定延时竞态"
+    }
+  },
+  "root_causes": {
+    "windows_git_cold_start": {
+      "class": "product CLI + test fixture environment spawn path",
+      "detail": "In Bun processes on this Windows environment, direct spawn of git.exe/where.exe/bun.exe intermittently blocks ~10s even with clean PATH, while cmd /c same command takes ~0.1-0.2s. Product readGitStatus spawned git directly, so cold probe exceeded its 250ms deadline and returned X11-REPL-GIT-001 timeout (real CLI pre-fix ~20.8s with timeout diagnostic); test harness Bun.spawn(bun.exe) also hit ~10s, killing the child at 2s (exit 143).",
+      "fix": "Product cli/ts/src/ui/git.ts spawns git via cmd.exe /d /s /c on Windows and maps cmd's quoted missing-git error to ENOENT (preserving unavailable diagnostic); output parsing, timeout/kill, exit codes unchanged. Test fixture launches cold child via cmd wrapper and temp probe.ts; cold child still freshly loads git.ts and first-calls probeGitSummary with all assertions intact."
+    },
+    "wsl_multiline_main": {
+      "class": "test fixture timing race",
+      "detail": "runMultilineSession awaits resolveEffectiveLocale before attaching raw-mode input listeners; on WSL /mnt/d this takes ~25ms while failing tests only sleep 0-20ms. Input chunks written before listeners coalesce (dropping a second Enter in the same block), or input.end() before consumption makes onEnd set finished=true and drop queued input.",
+      "fix": "Replace fixed sleeps with waitFor on raw/listener readiness, visible confirmation state, rendered output/error completion, and raw-mode restoration; all assertions unchanged."
+    },
+    "windows_activation_policy": {
+      "class": "test fixture / environment dependency",
+      "detail": "12 PowerShell activation tests fail on ExecutionPolicy=Restricted because test runs generated hook.ps1 with powershell.exe -File; old baseline passed with PSExecutionPolicyPreference=Bypass.",
+      "fix": "Pass -ExecutionPolicy Bypass for the test-created hook child process only; assertions unchanged."
+    }
+  },
+  "real_cli_git_probe": {
+    "before": { "elapsed_ms": 20841, "output": "X11-REPL-GIT-001: Git 摘要已降级（timeout）" },
+    "after": { "elapsed_ms": 877, "output": "prompt only, no degraded git diagnostic" }
+  },
+  "after": {
+    "windows": {
+      "log": "windows-after.log",
+      "pass": 265,
+      "skip": 5,
+      "fail": 0,
+      "expect_calls": 1347,
+      "files": 37,
+      "seconds": 85.39
+    },
+    "wsl": {
+      "log": "linux-after.log",
+      "pass": 264,
+      "skip": 6,
+      "fail": 0,
+      "expect_calls": 1343,
+      "files": 37,
+      "seconds": 28.84
+    },
+    "typecheck": {
+      "windows": { "log": "windows-typecheck.log", "exit": 0 },
+      "wsl": { "log": "linux-typecheck.log", "exit": 0 }
+    },
+    "focused": {
+      "windows": { "log": "windows-focused.log", "pass": 30, "fail": 0, "expect_calls": 316 },
+      "wsl": { "log": "linux-focused.log", "pass": 30, "fail": 0, "expect_calls": 316 }
+    },
+    "docs_gates": {
+      "docs": { "log": "docs.log", "exit": 0 },
+      "usedocs": { "log": "usedocs.log", "exit": 0 },
+      "layout": { "log": "layout.log", "exit": 0 }
+    }
+  },
+  "residual": [
+    "WSL 未执行 layout 全仓扫描（沿用历史约定，layout 以 Windows 结果为准）。",
+    "未在 macOS 执行；未修改旧证据。"
+  ]
+}
