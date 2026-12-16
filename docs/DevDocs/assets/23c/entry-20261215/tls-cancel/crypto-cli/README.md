@@ -30,6 +30,7 @@
 | [Windows 能力（历史）](windows-capabilities/summary.json) | success / complete=true | 原证据保留 |
 | [WSL 能力（历史）](linux-capabilities/summary.json) | success / complete=true | 原证据保留 |
 | [macOS arm64](macos-v1/README.md) | success / complete=true（run 49816531045） | 实际 CLI plain/FLA/BCF/SUB/三 pass 三场景 + close/drain 五变体，正文逐字节 `b"secure"`，能力负例；见 [macos/README.md](macos/README.md) |
+| [macOS arm64 edge](macos-edge-v1/README.md) | success / complete=true（run 49851999298） | wrong.xiao.test 受信错误 SAN、8 类 close/drain + 3 组 4 并发压力、能力负例；旧 v1 证据保留 |
 
 v4 TLS 成功：固定根/名称 `server.xiao.test`，TLS1.3 + ALPN http/1.1，回环对端响应
 200 / `secure`（6 字节）；程序输出

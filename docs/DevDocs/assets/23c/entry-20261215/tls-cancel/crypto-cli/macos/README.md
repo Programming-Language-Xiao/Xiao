@@ -5,11 +5,13 @@
 plain / FLA / BCF / SUB / 三 pass HTTPS 成功、不受信证书、受控取消、close/drain、
 受信证书错误 DNS SAN、8 类 close/drain 并发/压力以及未授权能力负例。
 
-**当前状态：v1 已在 `macos-15` arm64 真机成功运行（run `49816531045`，HEAD `f1f12f58`，
-artifact `ollvm-macos-tls-49816531045-1`），结果导入 [../macos-v1/README.md](../macos-v1/README.md)
-并经 `verify-macos-tls.py` 本地复核，complete=true；首跑 `49813568378` 仅为工作流 prepare
-步骤引用时序失败。** 既有 v5/v6 证据、`macos-v1` 与 v1 探针/复核脚本未改写；生产
-Runtime/ABI/协议/工具清单/默认权限/registry/128× 策略不变。
+**当前状态：v1（run `49816531045`，HEAD `f1f12f58`）与 edge（run `49851999298`，HEAD `9dc8fdfb`）
+均已在 `macos-15` arm64 真机成功运行，结果分别导入 [../macos-v1/README.md](../macos-v1/README.md)
+与 [../macos-edge-v1/README.md](../macos-edge-v1/README.md)，并经 `verify-macos-tls.py` /
+`verify-macos-edge.py` 本地复核，complete=true；edge 前两次失败仅 verify 的 CRLF/LF 摘要
+比较问题，探针本身成功，修复后本 run 全绿；v1 首跑 `49813568378` 仅 prepare 步骤引用时序失败。**
+既有 v5/v6 证据、`macos-v1` 旧记录与 v1 探针/复核脚本未改写；生产 Runtime/ABI/协议/工具清单/
+默认权限/registry/128× 策略不变。
 
 **本轮新增的 macOS edge（错误 SAN、8 类 close/drain 并发/压力）尚未在 macOS 真机运行，
 当前为 `not_run`**：已新增 `probe-macos-edge.py` / `verify-macos-edge.py`、工作流 edge

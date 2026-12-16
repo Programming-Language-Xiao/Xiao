@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-16T17:04:41.355553+00:00",
+  "workflow": "OLLVM 23 isolated macOS arm64 TLS probe",
+  "repository": "Programming-Language-Xiao/Xiao",
+  "run_id": "49851999298",
+  "run_attempt": "1",
+  "job": "macos-tls-arm64",
+  "sha": "9dc8fdfb692839c901a58999987da1e31ccc9fa1",
+  "ref": "refs/heads/codex/23a-ollvm-probe",
+  "event": "push",
+  "runner": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "image_os": "macos15",
+    "image_version": "20261207.0585.1"
+  },
+  "outcomes": {
+    "prepare": "success",
+    "build": "success",
+    "fixture": "success",
+    "probe": "success",
+    "verify": "success"
+  },
+  "tools": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "bun": "1.4.5",
+    "python": "Python 3.15.2",
+    "python_ssl": "OpenSSL 4.1.1 1 Dec 2026",
+    "openssl": "OpenSSL 1.1.1w  11 Sep 2023",
+    "uname": "Darwin sat12-bq150-9305702f-591b-43ec-971a-234f970ad291-2E4CA114D0C8.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64",
+    "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241"
+  },
+  "materials": {
+    "core": {
+      "path": "/Users/runner/work/_temp/23c-macos-tls-49851999298-1/target/debug/xiao-core",
+      "bytes": 56782440,
+      "sha256": "322e9af5d65e657c1efff791ecc966391171d4a18203dce6a456a0769e55c70a"
+    },
+    "compiled_manifest": {
+      "path": "/Users/runner/work/_temp/23c-macos-edge-49851999298-1/receipt/setup/compiled-macos-manifest.json",
+      "bytes": 4966,
+      "sha256": "20d22ea955ba655865cb7db2a66ca5b415862c15802e6eb3bd2aa3954cc8b3ae"
+    },
+    "fixture_archives": {
+      "target": "aarch64-apple-darwin",
+      "features": [
+        "b8-evidence"
+      ],
+      "core_features": [
+        "tls-test-support"
+      ],
+      "core": {
+        "path": "/Users/runner/work/_temp/23c-macos-tls-49851999298-1/fixture/libxiao_runtime.a",
+        "bytes": 35624376,
+        "sha256": "548648ba8cac932104bdf47b77f200bfa28c65b4f92430ed3a46818ef88edc8a"
+      },
+      "http": {
+        "path": "/Users/runner/work/_temp/23c-macos-tls-49851999298-1/fixture/http/libxiao_runtime_http.a",
+        "bytes": 2054888,
+        "sha256": "9d996800cece4fb6ef0370596cb77bca1ae946865ab3149cd798458d08679b82"
+      }
+    },
+    "committed_template_head_sha256": "fe2aa997c38234f7154c3d6572e82ab22090e675219bdc912fb9dbed356ab749"
+  },
+  "probe": {
+    "complete": true,
+    "execution_complete": true,
+    "capabilities_complete": true,
+    "blocked_variants": [],
+    "builds": 5,
+    "records": 85,
+    "capability_calls": 2,
+    "materials": {
+      "core_sha256": "322e9af5d65e657c1efff791ecc966391171d4a18203dce6a456a0769e55c70a",
+      "runtime_sha256": "548648ba8cac932104bdf47b77f200bfa28c65b4f92430ed3a46818ef88edc8a",
+      "http_sha256": "9d996800cece4fb6ef0370596cb77bca1ae946865ab3149cd798458d08679b82",
+      "manifest_sha256": "20d22ea955ba655865cb7db2a66ca5b415862c15802e6eb3bd2aa3954cc8b3ae",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+      "source_sha256": "8c8667f7d17b2c443ae23e96a350e70262f5860e5756083afd7609efaff69d05"
+    },
+    "platform": {
+      "os": "macos",
+      "machine": "arm64",
+      "system": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "python": "3.15.2",
+      "python_ssl": "OpenSSL 4.1.1 1 Dec 2026",
+      "tls13": true,
+      "openssl": "OpenSSL 1.1.1w  11 Sep 2023"
+    }
+  },
+  "artifact": {
+    "name": "ollvm-macos-edge-49851999298-1",
+    "max_single_file_bytes": 1048576,
+    "private_key_files": "forbidden"
+  },
+  "omitted": [
+    {
+      "path": "setup/http/libxiao_runtime_http.a",
+      "reason": "source-exceeds-1MiB",
+      "bytes": 2054888,
+      "sha256": "9d996800cece4fb6ef0370596cb77bca1ae946865ab3149cd798458d08679b82"
+    },
+    {
+      "path": "setup/libxiao_runtime.a",
+      "reason": "source-exceeds-1MiB",
+      "bytes": 35624376,
+      "sha256": "548648ba8cac932104bdf47b77f200bfa28c65b4f92430ed3a46818ef88edc8a"
+    }
+  ],
+  "problems": []
+}
