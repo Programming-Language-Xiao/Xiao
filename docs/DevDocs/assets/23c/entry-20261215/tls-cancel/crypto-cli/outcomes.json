@@ -1,5 +1,5 @@
 {
-  "scope": "23C-TLS-CAP; no release",
+  "scope": "23C-TLS-CAP / 23C-TLS-PASSES; no release",
   "tls": {
     "windows": {
       "builds": 3,
@@ -52,8 +52,8 @@
     "macOS TLS actual CLI",
     "trusted chain with wrong DNS SAN",
     "internal resources zero under obfuscation",
-    "TLS server drain/close races",
-    "TLS BCF/three-pass differential"
+    "TLS close/drain beyond abrupt-after-response, truncated-before-response, close-notify-before-response and fragmented-drain",
+    "other pass combinations and optional -O1 -fla"
   ],
   "runtime_abi_registry_manifest_budgets_changed": false,
   "commit_push_release": false,
@@ -114,5 +114,361 @@
     "usedocs": true,
     "layout": true,
     "verify_v4": true
+  },
+  "tls_v5": {
+    "windows": {
+      "builds": 7,
+      "builds_succeeded": 5,
+      "records": 33,
+      "complete": false,
+      "execution_complete": true,
+      "supported_variants": [
+        "plain",
+        "fla",
+        "bcf"
+      ],
+      "blocked_variants": [
+        "sub",
+        "fla-bcf-sub"
+      ],
+      "blocked_code": "X11-CLI-OBF-007",
+      "blocked_phase": "pass-budget-throttled",
+      "cache_hits": {
+        "fla": [
+          false,
+          true
+        ],
+        "bcf": [
+          false,
+          true
+        ]
+      },
+      "pass_transformations": {
+        "fla": {
+          "fla": 23
+        },
+        "bcf": {
+          "bcf": 576
+        }
+      },
+      "semantic_comparison": true,
+      "body_exact_hex": "736563757265",
+      "close_drain": {
+        "scenarios": 4,
+        "repeats": 2,
+        "variants": [
+          "plain",
+          "fla",
+          "bcf"
+        ],
+        "stable": true,
+        "abrupt_after_response": "HTTP_TLS_FAILED/3",
+        "truncated_before_response": "HTTP_TLS_FAILED/3",
+        "close_notify_before_response": "HTTP_PROTOCOL/3",
+        "fragmented_drain": "success/0"
+      }
+    },
+    "wsl": {
+      "builds": 7,
+      "builds_succeeded": 5,
+      "records": 33,
+      "complete": false,
+      "execution_complete": true,
+      "supported_variants": [
+        "plain",
+        "fla",
+        "bcf"
+      ],
+      "blocked_variants": [
+        "sub",
+        "fla-bcf-sub"
+      ],
+      "blocked_code": "X11-CLI-OBF-007",
+      "blocked_phase": "pass-budget-throttled",
+      "cache_hits": {
+        "fla": [
+          false,
+          true
+        ],
+        "bcf": [
+          false,
+          true
+        ]
+      },
+      "pass_transformations": {
+        "fla": {
+          "fla": 23
+        },
+        "bcf": {
+          "bcf": 576
+        }
+      },
+      "semantic_comparison": true,
+      "body_exact_hex": "736563757265",
+      "close_drain": {
+        "scenarios": 4,
+        "repeats": 2,
+        "variants": [
+          "plain",
+          "fla",
+          "bcf"
+        ],
+        "stable": true,
+        "abrupt_after_response": "HTTP_TLS_FAILED/3",
+        "truncated_before_response": "HTTP_TLS_FAILED/3",
+        "close_notify_before_response": "HTTP_PROTOCOL/3",
+        "fragmented_drain": "success/0"
+      }
+    }
+  },
+  "capabilities_v5": {
+    "windows_cli_calls": 1,
+    "wsl_cli_calls": 1,
+    "complete": true,
+    "representative_pass": "bcf",
+    "denial_code": "X06-RUNTIME-026",
+    "native_denial_preserves_exe_ir_cache": true
+  },
+  "sub_budget_diagnostic": {
+    "platforms": [
+      "windows",
+      "wsl"
+    ],
+    "scope": "diagnostic-only manual plugin opt on plain CLI IR; not a successful product CLI build",
+    "function": "xiao_application_main",
+    "eligible_sites": 0,
+    "transformations": 0,
+    "budget_limited": true,
+    "xiao_entry_sub_transformations": 2
+  },
+  "checks_v5": {
+    "typecheck": true,
+    "windows_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "wsl_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "rust_fmt": true,
+    "python_syntax": true,
+    "docs": true,
+    "usedocs": true,
+    "layout": true,
+    "verify_v5": true,
+    "wsl_extra": "docs/usedocs passed (docs 221.9s); layout not completed in WSL, use Windows layout"
+  },
+  "sub_budget_fix": {
+    "changed_files": [
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tests.rs"
+    ],
+    "zero_candidate_budget_limited": "accepted only when budget_limited=true and status=ran, eligible=false, eligible_sites=0, transformations=0, observation_reason=no_eligible_sites; excluded from changed/transformations; any other budget_limited or malformed record remains fail-closed",
+    "flattening_structural_skips": [
+      "too few blocks",
+      "too many blocks"
+    ],
+    "non_bool_budget_limited_fail_closed": true,
+    "plugin_observer_patch_manifest_sdk_runtime_abi_protocol_registry_128x_unchanged": true,
+    "rust_tests": {
+      "windows_xiao_codegen_llvm_lib": {
+        "passed": 102,
+        "failed": 0,
+        "ignored": 3
+      },
+      "wsl_xiao_codegen_llvm_lib": {
+        "passed": 103,
+        "failed": 0,
+        "ignored": 5
+      },
+      "clippy_windows": true,
+      "fmt_windows_wsl": true
+    }
+  },
+  "core_rebuild_v6": {
+    "scope": "isolated target rebuild with fixes; features unchanged; fixture runtime/http not rebuilt",
+    "windows_core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+    "windows_core_bytes": 23000064,
+    "linux_core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+    "linux_core_bytes": 97365584,
+    "windows_v5_core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+    "linux_v5_core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+    "fixture_materials_unchanged_vs_v5": true,
+    "manifest_unchanged": true,
+    "record": "v6-core-build.json"
+  },
+  "tls_v6": {
+    "windows": {
+      "builds": 9,
+      "builds_succeeded": 9,
+      "records": 55,
+      "complete": true,
+      "execution_complete": true,
+      "supported_variants": [
+        "plain",
+        "fla",
+        "bcf",
+        "sub",
+        "fla-bcf-sub"
+      ],
+      "blocked_variants": [],
+      "cache_hits": {
+        "fla": [
+          false,
+          true
+        ],
+        "bcf": [
+          false,
+          true
+        ],
+        "sub": [
+          false,
+          true
+        ],
+        "fla-bcf-sub": [
+          false,
+          true
+        ]
+      },
+      "pass_transformations": {
+        "fla": {
+          "fla": 23
+        },
+        "bcf": {
+          "bcf": 576
+        },
+        "sub": {
+          "sub": 2
+        },
+        "fla-bcf-sub": {
+          "sub": 2,
+          "bcf": 576,
+          "fla": 22
+        }
+      },
+      "zero_candidate_sub_accepted": true,
+      "flattening_too_many_blocks_accepted": true,
+      "semantic_comparison": true,
+      "body_exact_hex": "736563757265",
+      "close_drain": {
+        "scenarios": 4,
+        "repeats": 2,
+        "variants": [
+          "plain",
+          "fla",
+          "bcf",
+          "sub",
+          "fla-bcf-sub"
+        ],
+        "runs_per_scenario": 10,
+        "stable": true,
+        "abrupt_after_response": "HTTP_TLS_FAILED/3",
+        "truncated_before_response": "HTTP_TLS_FAILED/3",
+        "close_notify_before_response": "HTTP_PROTOCOL/3",
+        "fragmented_drain": "success/0"
+      }
+    },
+    "wsl": {
+      "builds": 9,
+      "builds_succeeded": 9,
+      "records": 55,
+      "complete": true,
+      "execution_complete": true,
+      "supported_variants": [
+        "plain",
+        "fla",
+        "bcf",
+        "sub",
+        "fla-bcf-sub"
+      ],
+      "blocked_variants": [],
+      "cache_hits": {
+        "fla": [
+          false,
+          true
+        ],
+        "bcf": [
+          false,
+          true
+        ],
+        "sub": [
+          false,
+          true
+        ],
+        "fla-bcf-sub": [
+          false,
+          true
+        ]
+      },
+      "pass_transformations": {
+        "fla": {
+          "fla": 23
+        },
+        "bcf": {
+          "bcf": 576
+        },
+        "sub": {
+          "sub": 2
+        },
+        "fla-bcf-sub": {
+          "sub": 2,
+          "bcf": 576,
+          "fla": 22
+        }
+      },
+      "zero_candidate_sub_accepted": true,
+      "flattening_too_many_blocks_accepted": true,
+      "semantic_comparison": true,
+      "body_exact_hex": "736563757265",
+      "close_drain": {
+        "scenarios": 4,
+        "repeats": 2,
+        "variants": [
+          "plain",
+          "fla",
+          "bcf",
+          "sub",
+          "fla-bcf-sub"
+        ],
+        "runs_per_scenario": 10,
+        "stable": true,
+        "abrupt_after_response": "HTTP_TLS_FAILED/3",
+        "truncated_before_response": "HTTP_TLS_FAILED/3",
+        "close_notify_before_response": "HTTP_PROTOCOL/3",
+        "fragmented_drain": "success/0"
+      }
+    }
+  },
+  "capabilities_v6": {
+    "windows_cli_calls": 2,
+    "wsl_cli_calls": 2,
+    "cases": [
+      "sub",
+      "fla-bcf-sub"
+    ],
+    "complete": true,
+    "denial_code": "X06-RUNTIME-026",
+    "native_denial_preserves_exe_ir_cache": true
+  },
+  "checks_v6": {
+    "typecheck": true,
+    "windows_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "wsl_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "rust_fmt": true,
+    "rust_codegen_lib_tests": true,
+    "rust_clippy": true,
+    "python_syntax": true,
+    "docs": true,
+    "usedocs": true,
+    "layout": true,
+    "verify_v6": true,
+    "wsl_extra": "usedocs passed; layout remains Windows-authoritative"
   }
 }

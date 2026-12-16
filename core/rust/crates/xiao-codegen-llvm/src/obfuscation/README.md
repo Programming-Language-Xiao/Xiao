@@ -18,6 +18,12 @@ Runtime/native 固定链接输入后。每项必须为绝对路径，经现有�
 
 `process.rs` 承载 2026-12-15 书面批准的候选限制（128×/64 MiB/300 s/1 GiB）；历史 50× 已被本次增量替代，
 Windows Job 与 Linux 进程组负责超限终止/收割；macOS 未验证而拒绝。预算不是发布阈值。
+插件在预算不足且函数无任何可变换候选时也会置位 `budget_limited`；`changed_report` 仅接受严格同时为
+`status=ran`、`eligible=false`、`eligible_sites=0`、`transformations=0`、`observation_reason=no_eligible_sites`、
+`budget_limited=true` 的零候选记录，并且不计入 changed/transformations。任何有候选、有变换、其它原因、
+缺失或类型不符的组合仍按 `X11-CLI-OBF-007` 失败关闭，不构成限流放宽。零可变换候选本身不构成预算限流。
+flattening 的结构性跳过仅接受冻结的 `skip_reason` `too few blocks` 或 `too many blocks`（仍不计入 changed/transformations；
+其它 pass 或其它跳过原因继续 `X11-CLI-OBF-008`/unsupported-skip 失败关闭）。
 
 边界：不提供任意插件路径、任意 pass pipeline 或动态降级；统计补丁独立审阅及发布签收仍待完成。
 

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "linux-ts-focused-v6",
+    "argv": [
+      "/root/23b2-tools/bun-linux-x64/bun",
+      "test",
+      "cli/ts/src/commands/parser.test.ts",
+      "cli/ts/src/commands/index.test.ts"
+    ],
+    "exit": 0,
+    "seconds": 19.555027881
+  },
+  {
+    "name": "linux-python-syntax-v6",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "py_compile",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-v6.py",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-capabilities-v6.py",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/verify-v6.py",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/cleanup-v6.py",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/check-v6.py"
+    ],
+    "exit": 0,
+    "seconds": 0.2786813070000562
+  },
+  {
+    "name": "linux-rust-fmt-v6",
+    "argv": [
+      "/root/.cargo/bin/cargo",
+      "fmt",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--all",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 40.64232957699994
+  },
+  {
+    "name": "linux-rust-codegen-v6",
+    "argv": [
+      "/root/.cargo/bin/cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-codegen-llvm",
+      "--lib",
+      "-j",
+      "2"
+    ],
+    "exit": 0,
+    "seconds": 29.899180234999903
+  },
+  {
+    "name": "linux-usedocs-v6",
+    "argv": [
+      "/root/23b2-tools/bun-linux-x64/bun",
+      "run",
+      "check:usedocs"
+    ],
+    "exit": 0,
+    "seconds": 69.1572429470001
+  }
+]

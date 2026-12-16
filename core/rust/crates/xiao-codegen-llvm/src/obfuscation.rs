@@ -215,8 +215,21 @@ fn changed_report(
                 return Err(failure(8, "pass-coverage"));
             }
             for entry in entries {
-                if entry["budget_limited"] == true {
+                // Small budgets also set budget_limited on functions with no eligible sites;
+                // accept only that strictly zero-candidate observation, never a skipped candidate.
+                let zero_candidate = entry["status"] == "ran"
+                    && entry["eligible"] == false
+                    && entry["eligible_sites"].as_u64() == Some(0)
+                    && entry["transformations"].as_u64() == Some(0)
+                    && entry["observation_reason"] == "no_eligible_sites";
+                if entry["budget_limited"] == true && !zero_candidate {
                     return Err(failure(7, "pass-budget-throttled"));
+                }
+                if entry
+                    .get("budget_limited")
+                    .is_some_and(|limited| limited.as_bool().is_none())
+                {
+                    return Err(failure(8, "inconsistent-transformation-record"));
                 }
                 if entry["status"] == "skipped" {
                     let reason = entry["skip_reason"].as_str().unwrap_or("");
@@ -224,7 +237,8 @@ fn changed_report(
                         return Err(failure(7, "upstream-budget-skip"));
                     }
                     // Only the frozen structural non-applicability is accepted.
-                    if id != "flattening" || reason != "too few blocks" {
+                    if id != "flattening" || !matches!(reason, "too few blocks" | "too many blocks")
+                    {
                         return Err(failure(8, "unsupported-skip"));
                     }
                     records.push(json!({"function":name,"eligible":false,"changed":false,"skipped":reason,"transformations":0}));

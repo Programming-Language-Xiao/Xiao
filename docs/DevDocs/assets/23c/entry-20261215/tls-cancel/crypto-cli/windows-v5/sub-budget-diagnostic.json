@@ -1,0 +1,56 @@
+{
+  "scope": "diagnostic-only manual plugin opt on plain CLI IR; not a successful product CLI build",
+  "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+  "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+  "plain_emit_ir_sha256": "047d7b9f5561d81b7a61c447ce8ad16ba6ecab53462d64b093b9c5dcd17c7c5c",
+  "isolated_input_ir_sha256": "38fd58f53bc7fd5ace5de2a8b5b288c2fa6d634e8df1eb47a35a5221c00a8f86",
+  "function_count": 24,
+  "substitution_transformations_total": 2,
+  "functions_with_substitution": [
+    {
+      "function": "xiao_entry",
+      "transformations": 2,
+      "eligible_sites": 2,
+      "budget_limited": false
+    }
+  ],
+  "budget_limited_functions": [
+    {
+      "function": "xiao_application_main",
+      "pass_id": "substitution",
+      "eligible": false,
+      "eligible_sites": 0,
+      "transformations": 0,
+      "observation_reason": "no_eligible_sites"
+    }
+  ],
+  "build_argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23ctls-subdiag-win\\https.xiao",
+    "-o",
+    "D:\\Temp\\23ctls-subdiag-win\\diag-plain.exe",
+    "-O0",
+    "--json",
+    "--allow-crypto",
+    "--emit-llvm",
+    "D:\\Temp\\23ctls-subdiag-win\\diag-plain.ll"
+  ],
+  "opt_argv": [
+    "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+    "-load-pass-plugin=D:/Temp/xiao-23b-observer-build/Obfuscator.dll",
+    "-passes=obfuscation,verify",
+    "-obf-all=substitution(loop=1)",
+    "-obf-pipeline-ordering=substitution",
+    "-obf-seed=1",
+    "-obf-ir-budget-multiplier=128",
+    "-obf-deterministic",
+    "-obf-verify",
+    "-obf-report-json=D:\\Temp\\23ctls-subdiag-win\\report.json",
+    "-S",
+    "D:\\Temp\\23ctls-subdiag-win\\input.ll",
+    "-o",
+    "D:\\Temp\\23ctls-subdiag-win\\obf.ll"
+  ]
+}

@@ -191,6 +191,233 @@ fn missing_duplicate_and_unsupported_records_fail_closed() {
     ));
 }
 #[test]
+fn zero_candidate_budget_limited_substitution_is_accepted_without_credit() {
+    let config =
+        ObfuscationConfig::from_value(json!({"schema_version":1,"passes":["sub"],"seed":"1"}))
+            .unwrap();
+    let transformed = json!({"id":"substitution","status":"ran","changed":true,"actual_changed":true,"eligible":true,"eligible_sites":2,"transformations":2,"observation_reason":"","budget_limited":false});
+    let zero = json!({"id":"substitution","status":"ran","changed":false,"actual_changed":false,"eligible":false,"eligible_sites":0,"transformations":0,"observation_reason":"no_eligible_sites","budget_limited":true});
+    let report = json!({"schema":"llvm_obfuscator.obf_map","functions":[{"name":"xiao_entry","declaration":false,"passes":[transformed]},{"name":"xiao_application_main","declaration":false,"passes":[zero.clone()]}]});
+    let required = ["xiao_entry".to_owned(), "xiao_application_main".to_owned()];
+    let summary = changed_report(&report, &config, &required).unwrap();
+    assert_eq!(
+        summary["passes"][0]["changed_functions"],
+        json!(["xiao_entry"])
+    );
+    let records = summary["passes"][0]["functions"].as_array().unwrap();
+    assert_eq!(
+        records[1],
+        json!({"function":"xiao_application_main","eligible":false,"changed":false,"transformations":0,"reason":"no_eligible_sites"})
+    );
+    assert_eq!(
+        records
+            .iter()
+            .map(|record| record["transformations"].as_u64().unwrap())
+            .sum::<u64>(),
+        2
+    );
+    // A zero-candidate function alone satisfies no changed requirement.
+    let only_zero = json!({"schema":"llvm_obfuscator.obf_map","functions":[{"name":"xiao_application_main","declaration":false,"passes":[zero]}]});
+    assert!(matches!(
+        changed_report(&only_zero, &config, &["xiao_application_main".to_owned()]),
+        Err(CodegenError::Obfuscation {
+            code: "X11-CLI-OBF-008",
+            stage: "zero-changed"
+        })
+    ));
+}
+
+#[test]
+fn budget_limited_rejects_candidates_transforms_and_malformed_records() {
+    let config =
+        ObfuscationConfig::from_value(json!({"schema_version":1,"passes":["sub"],"seed":"1"}))
+            .unwrap();
+    let required = ["user".to_owned()];
+    let report_with = |entry: Value| json!({"schema":"llvm_obfuscator.obf_map","functions":[{"name":"user","declaration":false,"passes":[entry]}]});
+    // A genuine throttled run with eligible candidates/transformations stays rejected.
+    let throttled = json!({"id":"substitution","status":"ran","changed":true,"actual_changed":true,"eligible":true,"eligible_sites":1,"transformations":1,"observation_reason":"","budget_limited":true});
+    assert!(matches!(
+        changed_report(&report_with(throttled), &config, &required),
+        Err(CodegenError::Obfuscation {
+            code: "X11-CLI-OBF-007",
+            stage: "pass-budget-throttled"
+        })
+    ));
+    let zero = json!({"id":"substitution","status":"ran","changed":false,"actual_changed":false,"eligible":false,"eligible_sites":0,"transformations":0,"observation_reason":"no_eligible_sites","budget_limited":true});
+    // The strict zero-candidate record passes the budget gate but cannot satisfy changed coverage.
+    assert!(matches!(
+        changed_report(&report_with(zero.clone()), &config, &required),
+        Err(CodegenError::Obfuscation {
+            code: "X11-CLI-OBF-008",
+            stage: "zero-changed"
+        })
+    ));
+    type Mutation = (&'static str, Box<dyn Fn(&mut Value)>);
+    let mutations: Vec<Mutation> = vec![
+        (
+            "eligible_sites>0",
+            Box::new(|entry| entry["eligible_sites"] = json!(1)),
+        ),
+        (
+            "eligible_sites string",
+            Box::new(|entry| entry["eligible_sites"] = json!("0")),
+        ),
+        (
+            "eligible_sites missing",
+            Box::new(|entry| {
+                entry.as_object_mut().unwrap().remove("eligible_sites");
+            }),
+        ),
+        (
+            "eligible true",
+            Box::new(|entry| entry["eligible"] = json!(true)),
+        ),
+        (
+            "eligible missing",
+            Box::new(|entry| {
+                entry.as_object_mut().unwrap().remove("eligible");
+            }),
+        ),
+        (
+            "transformations>0",
+            Box::new(|entry| {
+                entry["transformations"] = json!(1);
+                entry["actual_changed"] = json!(true);
+            }),
+        ),
+        (
+            "transformations string",
+            Box::new(|entry| entry["transformations"] = json!("0")),
+        ),
+        (
+            "transformations missing",
+            Box::new(|entry| {
+                entry.as_object_mut().unwrap().remove("transformations");
+            }),
+        ),
+        (
+            "other reason",
+            Box::new(|entry| entry["observation_reason"] = json!("budget_exhausted")),
+        ),
+        (
+            "reason missing",
+            Box::new(|entry| {
+                entry.as_object_mut().unwrap().remove("observation_reason");
+            }),
+        ),
+        (
+            "status skipped",
+            Box::new(|entry| {
+                entry["status"] = json!("skipped");
+                entry["skip_reason"] = json!("too few blocks");
+            }),
+        ),
+        (
+            "eligible with site but no transform",
+            Box::new(|entry| {
+                entry["eligible"] = json!(true);
+                entry["eligible_sites"] = json!(1);
+            }),
+        ),
+    ];
+    for (name, mutate) in mutations {
+        let mut entry = zero.clone();
+        mutate(&mut entry);
+        let result = changed_report(&report_with(entry), &config, &required);
+        assert!(
+            matches!(
+                result,
+                Err(CodegenError::Obfuscation {
+                    code: "X11-CLI-OBF-007",
+                    stage: "pass-budget-throttled"
+                })
+            ),
+            "{name}: {result:?}"
+        );
+    }
+    for limited in [json!("true"), json!(1), json!(null)] {
+        let mut entry = zero.clone();
+        entry["budget_limited"] = limited;
+        assert!(matches!(
+            changed_report(&report_with(entry), &config, &required),
+            Err(CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-008",
+                stage: "inconsistent-transformation-record"
+            })
+        ));
+    }
+    let mut inconsistent = zero;
+    inconsistent["actual_changed"] = json!(true);
+    assert!(matches!(
+        changed_report(&report_with(inconsistent), &config, &required),
+        Err(CodegenError::Obfuscation {
+            code: "X11-CLI-OBF-008",
+            stage: "inconsistent-transformation-record"
+        })
+    ));
+}
+
+#[test]
+fn flattening_structural_skips_accept_too_few_and_too_many_blocks_without_credit() {
+    let config =
+        ObfuscationConfig::from_value(json!({"schema_version":1,"passes":["fla"],"seed":"1"}))
+            .unwrap();
+    let ran = json!({"id":"flattening","status":"ran","changed":true,"actual_changed":true,"eligible":true,"eligible_sites":1,"transformations":1,"observation_reason":"","budget_limited":false});
+    let skipped = |reason: &str| json!({"id":"flattening","status":"skipped","skip_reason":reason,"observation_reason":reason,"changed":false,"actual_changed":false,"eligible":false,"eligible_sites":0,"transformations":0,"budget_limited":false});
+    let report = json!({"schema":"llvm_obfuscator.obf_map","functions":[{"name":"xiao_entry","declaration":false,"passes":[ran]},{"name":"small","declaration":false,"passes":[skipped("too few blocks")]},{"name":"fused","declaration":false,"passes":[skipped("too many blocks")]}]});
+    let required = [
+        "xiao_entry".to_owned(),
+        "small".to_owned(),
+        "fused".to_owned(),
+    ];
+    let summary = changed_report(&report, &config, &required).unwrap();
+    assert_eq!(
+        summary["passes"][0]["changed_functions"],
+        json!(["xiao_entry"])
+    );
+    let records = summary["passes"][0]["functions"].as_array().unwrap();
+    assert_eq!(records[1]["skipped"], "too few blocks");
+    assert_eq!(records[2]["skipped"], "too many blocks");
+    assert_eq!(records[2]["transformations"], 0);
+    assert_eq!(records[2]["changed"], false);
+    assert_eq!(
+        records
+            .iter()
+            .map(|record| record["transformations"].as_u64().unwrap())
+            .sum::<u64>(),
+        1
+    );
+    // Structural skips never satisfy changed coverage on their own.
+    let only_skipped = json!({"schema":"llvm_obfuscator.obf_map","functions":[{"name":"fused","declaration":false,"passes":[skipped("too many blocks")]}]});
+    assert!(matches!(
+        changed_report(&only_skipped, &config, &["fused".to_owned()]),
+        Err(CodegenError::Obfuscation {
+            code: "X11-CLI-OBF-008",
+            stage: "zero-changed"
+        })
+    ));
+    // The same reason outside flattening or other flattening reasons stays fail-closed.
+    for (pass_name, pass_id, reason) in [
+        ("bcf", "bcf", "too many blocks"),
+        ("fla", "flattening", "no candidates"),
+    ] {
+        let entry = json!({"id":pass_id,"status":"skipped","skip_reason":reason,"observation_reason":reason,"changed":false,"actual_changed":false,"eligible":false,"eligible_sites":0,"transformations":0,"budget_limited":false});
+        let report = json!({"schema":"llvm_obfuscator.obf_map","functions":[{"name":"user","declaration":false,"passes":[entry]}]});
+        let config = ObfuscationConfig::from_value(
+            json!({"schema_version":1,"passes":[pass_name],"seed":"1"}),
+        )
+        .unwrap();
+        assert!(matches!(
+            changed_report(&report, &config, &["user".to_owned()]),
+            Err(CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-008",
+                stage: "unsupported-skip"
+            })
+        ));
+    }
+}
+
+#[test]
 fn embedded_identity_is_framed_and_integrity_checked() {
     let value = json!({"domain":DOMAIN,"config":{"seed":"1"}});
     let payload = serde_json::to_vec(&value).unwrap();

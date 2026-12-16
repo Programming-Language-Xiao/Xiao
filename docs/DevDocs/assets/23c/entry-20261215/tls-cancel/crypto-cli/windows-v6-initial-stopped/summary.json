@@ -1,0 +1,680 @@
+{
+  "scope": "actual CLI multi-pass TLS, close/drain and cancellation",
+  "variants": [
+    {
+      "variant": "plain",
+      "passes": []
+    },
+    {
+      "variant": "fla",
+      "passes": [
+        "fla"
+      ]
+    },
+    {
+      "variant": "bcf",
+      "passes": [
+        "bcf"
+      ]
+    },
+    {
+      "variant": "sub",
+      "passes": [
+        "sub"
+      ]
+    },
+    {
+      "variant": "fla-bcf-sub",
+      "passes": [
+        "fla",
+        "bcf",
+        "sub"
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "case": "https-plain",
+      "variant": "plain",
+      "passes": [],
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23ctls-cap-win-v6\\https.xiao",
+        "-o",
+        "D:\\Temp\\23ctls-cap-win-v6\\https-plain.exe",
+        "-O0",
+        "--json",
+        "--allow-crypto"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxq1q6mn-uj4r0566",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "D:\\Temp\\23ctls-cap-win-v6\\https-plain.exe",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-dbac15d904f3294b",
+          "uses_runtime": true,
+          "runtime_components": [
+            "args",
+            "concurrency",
+            "containers",
+            "env",
+            "http",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "5d4b864a20cb9279197a271833a6ed1bbc384ca85fe8dff073da7ba242b4df82",
+          "artifact_runtime": {
+            "object_format": "coff",
+            "declared_components": [
+              "args",
+              "concurrency",
+              "containers",
+              "env",
+              "http",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "args",
+              "concurrency",
+              "containers",
+              "env",
+              "http",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_args_argv",
+              "xiao_runtime_array_new",
+              "xiao_runtime_concurrency_cancellation_check",
+              "xiao_runtime_dynamic_check",
+              "xiao_runtime_env_run_native",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_begin",
+              "xiao_runtime_error_checkpoint_finish",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_http_client_close",
+              "xiao_runtime_http_client_open",
+              "xiao_runtime_http_request_tls",
+              "xiao_runtime_http_response_body",
+              "xiao_runtime_http_response_close",
+              "xiao_runtime_http_response_status",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_string_new",
+              "xiao_runtime_value_array_owned",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_iter_get",
+              "xiao_runtime_value_iter_len",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_str_owned",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "ADVAPI32.dll",
+              "IPHLPAPI.DLL",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "bcrypt.dll",
+              "bcryptprimitives.dll",
+              "kernel32.dll",
+              "ntdll.dll",
+              "ws2_32.dll"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "status": "success",
+      "exe_sha256": "5d4b864a20cb9279197a271833a6ed1bbc384ca85fe8dff073da7ba242b4df82",
+      "old_exe_replaced": true,
+      "cache_hit": null
+    },
+    {
+      "case": "https-fla",
+      "variant": "fla",
+      "passes": [
+        "fla"
+      ],
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23ctls-cap-win-v6\\https.xiao",
+        "-o",
+        "D:\\Temp\\23ctls-cap-win-v6\\https-fla.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--allow-crypto",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxq1qsye-1e6aa731",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"4fe4abffa626ef298e0ad35dd2bc3ed5fcf8d813398aa03aa8fb0fef5f0e1c00\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "status": "success",
+      "exe_sha256": "dddcd0dcc9dcbec25b286ae59459a4ff9f06d3754e8ef5f38b4b11ee475f6683",
+      "old_exe_replaced": true,
+      "pass_transformations": {
+        "fla": 23
+      },
+      "changed_functions": {
+        "fla": 23
+      },
+      "zero_candidate_records": {
+        "fla": 0
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "https-fla-repeat",
+      "variant": "fla",
+      "passes": [
+        "fla"
+      ],
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23ctls-cap-win-v6\\https.xiao",
+        "-o",
+        "D:\\Temp\\23ctls-cap-win-v6\\https-fla-repeat.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--allow-crypto",
+        "--obf-seed",
+        "1"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxq1rhtc-3z48snaq",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"4fe4abffa626ef298e0ad35dd2bc3ed5fcf8d813398aa03aa8fb0fef5f0e1c00\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "status": "success",
+      "exe_sha256": "dddcd0dcc9dcbec25b286ae59459a4ff9f06d3754e8ef5f38b4b11ee475f6683",
+      "cache_hit": true,
+      "cache_entries_before": 1,
+      "cache_entries_after": 1
+    }
+  ],
+  "records": [
+    {
+      "scenario": "tls-success",
+      "case": "https-plain",
+      "iteration": null,
+      "peer_events": [],
+      "errors": [],
+      "exit": 0,
+      "stdout_hex": "300a300a310a310a3230300a360a3131350a3130310a39390a3131370a3131340a3130310a",
+      "stderr_hex": "",
+      "seconds": 0.031000000017229468,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36313632350d0a0d0a",
+        "response_body_hex": "736563757265",
+        "response_sent": true,
+        "close_notify_exchange": true,
+        "eof": true
+      },
+      "observed_error_code": null,
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 0,
+      "expected_error_code": null,
+      "expected_failure": false,
+      "observed_response_body_hex": "736563757265",
+      "expected_response_body_hex": "736563757265",
+      "response_body_exact": true,
+      "peer_response_body_hex": "736563757265",
+      "status": "success"
+    },
+    {
+      "scenario": "tls-untrusted",
+      "case": "https-plain",
+      "iteration": null,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f544c535f4641494c4544206d6573736167655f69643d72756e74696d652e687474705f746c735f6661696c656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f544c535f4641494c45445d3a204854545020e79a8420544c5320e4bca0e8be93e5a4b1e8b4a50a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.014999999955762178,
+      "peer": {
+        "accepted": true,
+        "tls_handshake_failed": true,
+        "tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      },
+      "observed_error_code": "HTTP_TLS_FAILED",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_TLS_FAILED",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-cancel",
+      "case": "https-plain",
+      "iteration": null,
+      "peer_events": [],
+      "errors": [],
+      "exit": 2,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d666174616c20636f64653d5830392d4452495645522d303031206d6573736167655f69643d7831312e6472697665722e72656a656374656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d320a666174616c205b5830392d4452495645522d3030315d3a20e58e9fe7949fe8bf90e8a18ce8a2abe58f96e6b6880a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.031000000017229468,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36313632390d0a0d0a",
+        "response_body_hex": "736563757265",
+        "eof": true
+      },
+      "observed_error_code": "X09-DRIVER-001",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 2,
+      "expected_error_code": "X09-DRIVER-001",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-abrupt-after-response",
+      "case": "https-plain",
+      "iteration": 0,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f544c535f4641494c4544206d6573736167655f69643d72756e74696d652e687474705f746c735f6661696c656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f544c535f4641494c45445d3a204854545020e79a8420544c5320e4bca0e8be93e5a4b1e8b4a50a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.01600000000325963,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36313633310d0a0d0a",
+        "response_body_hex": "736563757265",
+        "response_sent": true,
+        "abrupt_close": true,
+        "close_notify_sent": false
+      },
+      "observed_error_code": "HTTP_TLS_FAILED",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_TLS_FAILED",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-abrupt-after-response",
+      "case": "https-plain",
+      "iteration": 1,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f544c535f4641494c4544206d6573736167655f69643d72756e74696d652e687474705f746c735f6661696c656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f544c535f4641494c45445d3a204854545020e79a8420544c5320e4bca0e8be93e5a4b1e8b4a50a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.030999999959021807,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36313633330d0a0d0a",
+        "response_body_hex": "736563757265",
+        "response_sent": true,
+        "abrupt_close": true,
+        "close_notify_sent": false
+      },
+      "observed_error_code": "HTTP_TLS_FAILED",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_TLS_FAILED",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-truncated-before-response",
+      "case": "https-plain",
+      "iteration": 0,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f544c535f4641494c4544206d6573736167655f69643d72756e74696d652e687474705f746c735f6661696c656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f544c535f4641494c45445d3a204854545020e79a8420544c5320e4bca0e8be93e5a4b1e8b4a50a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.03200000000651926,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36313633350d0a0d0a",
+        "closed_without_response": true,
+        "response_sent": false,
+        "abrupt_close": true,
+        "close_notify_sent": false
+      },
+      "observed_error_code": "HTTP_TLS_FAILED",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_TLS_FAILED",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-truncated-before-response",
+      "case": "https-plain",
+      "iteration": 1,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f544c535f4641494c4544206d6573736167655f69643d72756e74696d652e687474705f746c735f6661696c656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f544c535f4641494c45445d3a204854545020e79a8420544c5320e4bca0e8be93e5a4b1e8b4a50a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.015000000013969839,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36313633370d0a0d0a",
+        "closed_without_response": true,
+        "response_sent": false,
+        "abrupt_close": true,
+        "close_notify_sent": false
+      },
+      "observed_error_code": "HTTP_TLS_FAILED",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_TLS_FAILED",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-close-notify-before-response",
+      "case": "https-plain",
+      "iteration": 0,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f50524f544f434f4c206d6573736167655f69643d72756e74696d652e687474705f70726f746f636f6c20706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f50524f544f434f4c5d3a204854545020e6b688e681afe8afade6b395e68896e8beb9e7958ce697a0e695880a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.03200000000651926,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36353335330d0a0d0a",
+        "close_notify_sent": true,
+        "response_sent": false
+      },
+      "observed_error_code": "HTTP_PROTOCOL",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_PROTOCOL",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-close-notify-before-response",
+      "case": "https-plain",
+      "iteration": 1,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f50524f544f434f4c206d6573736167655f69643d72756e74696d652e687474705f70726f746f636f6c20706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f50524f544f434f4c5d3a204854545020e6b688e681afe8afade6b395e68896e8beb9e7958ce697a0e695880a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.031000000017229468,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a35353732390d0a0d0a",
+        "close_notify_sent": true,
+        "response_sent": false
+      },
+      "observed_error_code": "HTTP_PROTOCOL",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_PROTOCOL",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-fragmented-drain",
+      "case": "https-plain",
+      "iteration": 0,
+      "peer_events": [],
+      "errors": [],
+      "exit": 0,
+      "stdout_hex": "300a300a310a310a3230300a360a3131350a3130310a39390a3131370a3131340a3130310a",
+      "stderr_hex": "",
+      "seconds": 0.21899999998277053,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a35353733310d0a0d0a",
+        "response_body_hex": "736563757265",
+        "response_sent": true,
+        "fragments": 4,
+        "fragment_delay_seconds": 0.05,
+        "close_notify_sent": true,
+        "eof": true
+      },
+      "observed_error_code": null,
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 0,
+      "expected_error_code": null,
+      "expected_failure": false,
+      "observed_response_body_hex": "736563757265",
+      "expected_response_body_hex": "736563757265",
+      "response_body_exact": true,
+      "peer_response_body_hex": "736563757265",
+      "status": "success"
+    },
+    {
+      "scenario": "tls-fragmented-drain",
+      "case": "https-plain",
+      "iteration": 1,
+      "peer_events": [],
+      "errors": [],
+      "exit": 0,
+      "stdout_hex": "300a300a310a310a3230300a360a3131350a3130310a39390a3131370a3131340a3130310a",
+      "stderr_hex": "",
+      "seconds": 0.21899999998277053,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a35353733330d0a0d0a",
+        "response_body_hex": "736563757265",
+        "response_sent": true,
+        "fragments": 4,
+        "fragment_delay_seconds": 0.05,
+        "close_notify_sent": true,
+        "eof": true
+      },
+      "observed_error_code": null,
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 0,
+      "expected_error_code": null,
+      "expected_failure": false,
+      "observed_response_body_hex": "736563757265",
+      "expected_response_body_hex": "736563757265",
+      "response_body_exact": true,
+      "peer_response_body_hex": "736563757265",
+      "status": "success"
+    },
+    {
+      "scenario": "tls-success",
+      "case": "https-fla",
+      "iteration": null,
+      "peer_events": [],
+      "errors": [],
+      "exit": 0,
+      "stdout_hex": "300a300a310a310a3230300a360a3131350a3130310a39390a3131370a3131340a3130310a",
+      "stderr_hex": "",
+      "seconds": 0.031000000017229468,
+      "peer": {
+        "accepted": true,
+        "tls_version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "request_hex": "474554202f68656c6c6f20485454502f312e310d0a486f73743a207365727665722e7869616f2e746573743a36303635350d0a0d0a",
+        "response_body_hex": "736563757265",
+        "response_sent": true,
+        "close_notify_exchange": true,
+        "eof": true
+      },
+      "observed_error_code": null,
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 0,
+      "expected_error_code": null,
+      "expected_failure": false,
+      "observed_response_body_hex": "736563757265",
+      "expected_response_body_hex": "736563757265",
+      "response_body_exact": true,
+      "peer_response_body_hex": "736563757265",
+      "status": "success"
+    },
+    {
+      "scenario": "tls-untrusted",
+      "case": "https-fla",
+      "iteration": null,
+      "peer_events": [],
+      "errors": [],
+      "exit": 3,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f544c535f4641494c4544206d6573736167655f69643d72756e74696d652e687474705f746c735f6661696c656420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f544c535f4641494c45445d3a204854545020e79a8420544c5320e4bca0e8be93e5a4b1e8b4a50a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a",
+      "seconds": 0.031000000017229468,
+      "peer": {
+        "accepted": true,
+        "tls_handshake_failed": true,
+        "tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      },
+      "observed_error_code": "HTTP_TLS_FAILED",
+      "process_reaped": true,
+      "peer_thread_finished": true,
+      "expected_runtime_exit": 3,
+      "expected_error_code": "HTTP_TLS_FAILED",
+      "expected_failure": true,
+      "status": "success"
+    },
+    {
+      "scenario": "tls-cancel",
+      "case": "https-fla",
+      "iteration": null,
+      "peer_events": [],
+      "errors": []
+    }
+  ],
+  "execution_complete": false,
+  "complete": false,
+  "blocked_variants": [],
+  "close_drain": {
+    "scenarios": [
+      "tls-abrupt-after-response",
+      "tls-truncated-before-response",
+      "tls-close-notify-before-response",
+      "tls-fragmented-drain"
+    ],
+    "repeats": 2,
+    "variants": [
+      "plain"
+    ]
+  },
+  "materials": {
+    "core_sha256": "cacb840bc3b24a2765180943e162d68bb2bd31d1133fe60a099bee9b3b4f6ae5",
+    "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+    "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a",
+    "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+    "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+    "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+    "source_sha256": "8827b404c4c70359a683d628ddd60115808cad0069fc8a134d034c9a26c52399"
+  },
+  "network": "loopback only; fixed fixture DNS mapping only server.xiao.test",
+  "release_authorized": false
+}

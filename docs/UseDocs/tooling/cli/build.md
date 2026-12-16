@@ -80,7 +80,7 @@ xiao build input.xiao -o output -O0 -fla -bcf -sub --obf-seed 1
 
 ### 成本、适用范围与风险
 
-2026-12-15书面批准的固定候选IR增长上限为128×；IR硬上限64MiB、构建300秒、单编译器进程RSS1GiB不变，插件budget_limited仍拒绝。50×是旧回执的历史限制，不能混作当前策略。此批准允许受信本地候选测试，不是发布性能承诺；墙钟/采样RSS与硬预算的计时/统计范围不同。混淆可能显著增加IR、机器指令、EXE体积和运行成本。
+2026-12-15书面批准的固定候选IR增长上限为128×；IR硬上限64MiB、构建300秒、单编译器进程RSS1GiB不变，插件budget_limited仍拒绝。但插件在预算小且函数无候选时也会置位budget_limited：仅严格零候选记录（`status=ran`、`eligible=false`、`eligible_sites=0`、`transformations=0`、`observation_reason=no_eligible_sites`、`budget_limited=true`）不算限流，且不计入changed/transformations；有候选/变换、其它原因或字段缺失/类型不符一律仍按`X11-CLI-OBF-007`失败关闭。零可变换候选本身不构成预算限流。flattening 的结构性跳过仅接受冻结原因 `too few blocks` 与 `too many blocks`，仍不计入 changed/transformations，其它 pass 或跳过原因继续失败关闭。50×是旧回执的历史限制，不能混作当前策略。此批准允许受信本地候选测试，不是发布性能承诺；墙钟/采样RSS与硬预算的计时/统计范围不同。混淆可能显著增加IR、机器指令、EXE体积和运行成本。
 
 单元素示例O0三pass五次冷构建的有限实测如下，来自不同机器/核心/目标，不是平台速度排行或通用程序上界：
 

@@ -1,0 +1,102 @@
+{
+  "scope": "23C-TLS-PASSES v6 unauthorized SUB/triple-pass native TLS denial",
+  "complete": true,
+  "records": [
+    {
+      "case": "native-tls-denied-sub",
+      "passes": [
+        "sub"
+      ],
+      "representative_passes": [
+        "sub"
+      ],
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23ctls-cap-linux-v6caps/https.xiao",
+        "-o",
+        "/root/23ctls-cap-linux-v6caps/native-tls-denied-sub",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxq232k6-6b9y2wmv",
+        "error": {
+          "code": "X06-RUNTIME-026",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "build",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "status": "rejected",
+      "old_exe_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "old_exe_sha256": "a55d812fd8ad732b448e388a2207d818319e91a213237268a4ab87ea330c4e6e",
+      "no_new_ir_absent": true
+    },
+    {
+      "case": "native-tls-denied-fla-bcf-sub",
+      "passes": [
+        "fla",
+        "bcf",
+        "sub"
+      ],
+      "representative_passes": [
+        "fla",
+        "bcf",
+        "sub"
+      ],
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23ctls-cap-linux-v6caps/https.xiao",
+        "-o",
+        "/root/23ctls-cap-linux-v6caps/native-tls-denied-fla-bcf-sub",
+        "-fla",
+        "-bcf",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxq233ct-011mur6g",
+        "error": {
+          "code": "X06-RUNTIME-026",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "build",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "status": "rejected",
+      "old_exe_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "old_exe_sha256": "a55d812fd8ad732b448e388a2207d818319e91a213237268a4ab87ea330c4e6e",
+      "no_new_ir_absent": true
+    }
+  ],
+  "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+  "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+  "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "release_authorized": false
+}

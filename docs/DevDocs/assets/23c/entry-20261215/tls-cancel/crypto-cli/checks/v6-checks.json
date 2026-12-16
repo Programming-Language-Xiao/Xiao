@@ -1,0 +1,132 @@
+[
+  {
+    "name": "typecheck-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "x",
+      "tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "exit": 0,
+    "seconds": 0.7029999999795109
+  },
+  {
+    "name": "ts-focused-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "test",
+      "cli/ts/src/commands/parser.test.ts",
+      "cli/ts/src/commands/index.test.ts"
+    ],
+    "exit": 0,
+    "seconds": 1.0160000000032596
+  },
+  {
+    "name": "docs-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:docs"
+    ],
+    "exit": 0,
+    "seconds": 5.76500000001397
+  },
+  {
+    "name": "usedocs-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:usedocs"
+    ],
+    "exit": 0,
+    "seconds": 1.375
+  },
+  {
+    "name": "layout-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:layout"
+    ],
+    "exit": 0,
+    "seconds": 11.21899999998277
+  },
+  {
+    "name": "rust-fmt-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.cargo\\bin\\cargo.EXE",
+      "fmt",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--all",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 6.9060000000172295
+  },
+  {
+    "name": "rust-codegen-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.cargo\\bin\\cargo.EXE",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-codegen-llvm",
+      "--lib",
+      "-j",
+      "2"
+    ],
+    "exit": 0,
+    "seconds": 1.702999999979511
+  },
+  {
+    "name": "rust-clippy-v6",
+    "argv": [
+      "C:\\Users\\xiaoc\\.cargo\\bin\\cargo.EXE",
+      "clippy",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-codegen-llvm",
+      "--all-targets",
+      "-j",
+      "2",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "seconds": 1.1410000000032596
+  },
+  {
+    "name": "python-syntax-v6",
+    "argv": [
+      "D:\\Program Dev\\python312\\python.exe",
+      "-m",
+      "py_compile",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\probe-v6.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\probe-capabilities-v6.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\verify-v6.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\cleanup-v6.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\check-v6.py"
+    ],
+    "exit": 0,
+    "seconds": 0.17099999997299165
+  },
+  {
+    "name": "verify-v6",
+    "argv": [
+      "D:\\Program Dev\\python312\\python.exe",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\verify-v6.py"
+    ],
+    "exit": 0,
+    "seconds": 0.2190000000409782
+  }
+]

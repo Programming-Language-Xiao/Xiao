@@ -1,0 +1,51 @@
+{
+  "scope": "23C-TLS-PASSES v5 representative new-pass unauthorized native TLS denial",
+  "complete": true,
+  "records": [
+    {
+      "case": "native-tls-denied-bcf",
+      "passes": [
+        "bcf"
+      ],
+      "representative_new_pass": "bcf",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23ctls-cap-linux-v5caps/tls.xiao",
+        "-o",
+        "/root/23ctls-cap-linux-v5caps/old-bcf",
+        "-bcf",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxq0p6d0-r8enokov",
+        "error": {
+          "code": "X06-RUNTIME-026",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "build",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "status": "rejected",
+      "old_exe_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "old_exe_sha256": "a55d812fd8ad732b448e388a2207d818319e91a213237268a4ab87ea330c4e6e",
+      "no_new_ir_absent": true
+    }
+  ],
+  "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+  "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+  "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "release_authorized": false
+}

@@ -1,0 +1,25 @@
+# 23C-TLS-PASSES v6 Windows 复现命令（不含密钥）
+# 前置：Visual Studio 2026 Developer Command Prompt (x64)、Git usr\bin 的 OpenSSL 及 Python 3.12 在 PATH 中。
+set CARGO_BUILD_JOBS=2
+set PATH=%PATH%;D:\Program Dev\Git\usr\bin
+
+# 0) 用修复后的 obfuscation.rs 在隔离 target 重建产品 core（features 不变，CARGO_PROFILE_DEV_OPT_LEVEL=1）
+set CARGO_PROFILE_DEV_OPT_LEVEL=1
+set CARGO_TARGET_DIR=D:\Temp\23c6-build\target-win
+cargo build --offline --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2
+copy /Y D:\Temp\23c6-build\target-win\debug\xiao-core.exe D:\Temp\23c6-build\xiao-core.exe
+
+# 1) TLS v6 多 pass 与 close/drain（plain/FLA/BCF/SUB/三 pass 全部成功；每变体 3 场景 + 4 类 close/drain×2）
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe-v6.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c6-build/xiao-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --sdk D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23ctls-cap-win-v6 --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-v6
+
+# 2) 未授权 -sub 与 -fla -bcf -sub 的 TLS 构建能力拒绝与旧产物保护
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe-capabilities-v6.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c6-build/xiao-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23ctls-cap-win-v6caps --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-capabilities-v6
+
+# 3) 独立复核 v6 全部证据
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\verify-v6.py
+
+# 4) 检查：typecheck/ts-focused/docs/usedocs/layout/rust-fmt/Rust codegen tests/clippy/Python 语法/verify-v6
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\check-v6.py
+
+# 5) 清理临时缓存与私钥（保留 EXE 与原始证据）
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\cleanup-v6.py

@@ -12,6 +12,14 @@
 | --- | --- | --- |
 | [Windows TLS v4](windows-v4/summary.json) | success / complete=true | 正文逐字节断言；plain、FLA miss、FLA hit，各运行 3 场景，共 3 构建 / 9 运行 |
 | [WSL TLS v4](linux-v4/summary.json) | success / complete=true | 同上；均真实 Bun CLI 与链接原生产物 |
+| [Windows TLS v5](windows-v5/summary.json) | partial / complete=false | 同一源码 O0：plain/FLA/BCF 三场景 + close/drain 4 场景×2；SUB/三 pass 被 OBF-007 拒绝（7 构建/33 运行） |
+| [WSL TLS v5](linux-v5/summary.json) | partial / complete=false | 同上 |
+| [Windows 能力 v5](windows-capabilities-v5/summary.json) | success / complete=true | 代表性新增 pass `-bcf` 未授权原生 TLS 仍 X06-RUNTIME-026，保旧 EXE/无新 IR/无成功缓存 |
+| [WSL 能力 v5](linux-capabilities-v5/summary.json) | success / complete=true | 同上 |
+| [Windows TLS v6](windows-v6/summary.json) | success / complete=true | 同一源码 O0：plain/FLA/BCF/SUB/三 pass 各 3 场景 + close/drain 4 场景×2；9 构建 / 55 运行 |
+| [WSL TLS v6](linux-v6/summary.json) | success / complete=true | 同上 |
+| [Windows 能力 v6](windows-capabilities-v6/summary.json) | success / complete=true | 未授权 `-sub`、`-fla -bcf -sub` 原生 TLS 仍 X06-RUNTIME-026，保旧 EXE/无新 IR/无成功缓存（2 次 CLI） |
+| [WSL 能力 v6](linux-capabilities-v6/summary.json) | success / complete=true | 同上 |
 | [Windows 能力 v4](windows-capabilities-v4/summary.json) | success / complete=true | 12 次实际 CLI；source 四种授权、快捷运行、真实缓存 .xiaoc、归档、原生 TLS 未授权保护 |
 | [WSL 能力 v4](linux-capabilities-v4/summary.json) | success / complete=true | 同上 |
 | [Windows 示例命令](obfuscation-example-windows/summary.json) | success / complete=true | 2 条文档命令真实构建/运行；另验证显式无扩展名与默认名 |
@@ -113,8 +121,9 @@ core 与 fixture archive 路径，不改生产清单。Python ssl 需要 TLS1.3 
 服务端使用固定 DER 证书与 PKCS8，发送 close_notify，测试变量仅传入 fixture EXE。
 保留能力正负例、信任失败、取消、EXE/身份/cache 原始证据。尚未真机验证。
 
-本批只覆盖 O0 FLA；BCF/三 pass TLS 语义、受信错误名称、内部资源归零、TLS 服务端
-close/drain 竞争、macOS 仍待后续补证；不据此声称 TLS 全范围或 R4 关闭。
+v4 只覆盖 O0 FLA；v5 已补 `-bcf` 的 TLS 场景与 TLS close/drain 差分，但 `-sub` /
+`-fla -bcf -sub` 构建被产品 OBF-007 预算节流拒绝（见 v5 段）；受信错误名称、内部资源归零、
+更广 close/drain 竞争、macOS 仍待后续补证；不据此声称 TLS 全范围或 R4 关闭。
 门禁原始日志与初次失败见 [checks](checks/README.md)，后续修正检查单独保存，不覆盖失败。
 
 
@@ -131,3 +140,170 @@ Python 语法与 docs/usedocs/layout 门禁均通过，`verify-v4.py` 独立断�
 [checks 的 v4 段](checks/README.md)。v4 临时缓存与私钥已清理，记录见
 `cleanup-windows-v4.json`、`cleanup-linux-v4.json`；未复制私钥入证据，v3 证据与旧清理记录未改写。
 本批未 commit/push，未修改产品 Rust/TS、Runtime/ABI、协议、默认权限、清单/registry/限额或根 README 来源披露。
+
+## 23C-TLS-PASSES v5 补证（2026-12-16）
+
+[v5 探针](probe-v5.py) 在 Windows/WSL 实际 CLI 上扩展 O0 多 pass 与 TLS close/drain。沿用 v4 同一
+源码（[Windows](windows-v5/https.xiao) / [WSL](linux-v5/https.xiao) 与 v4 逐字节相同）、同一固定核心、
+fixture Runtime/HTTP 归档与证书；材料 SHA 与 v4 完全一致，未重建夹具。每平台 7 次构建、33 条运行记录；
+由于 `-sub` 与 `-fla -bcf -sub` 被产品拒绝，两平台摘要均为 `complete=false`、`execution_complete=true`，
+**不得当作多 pass TLS 全部通过**。
+
+| 变体（O0，`--obf-seed 1`） | 构建 / 缓存 | 内嵌身份 pass 计数 | TLS 三场景 |
+| --- | --- | --- | --- |
+| plain | success；cache n/a | n/a | 成功/不受信/取消通过 |
+| `-fla` | miss→hit；重复 EXE SHA 相同 | FLA 23 次（23/24 函数 changed） | 与 plain 逐字一致 |
+| `-bcf` | miss→hit；重复 EXE SHA 相同 | BCF 576 次（23/24 函数 changed） | 与 plain 逐字一致 |
+| `-sub` | blocked：exit 2 `X11-CLI-OBF-007` / `pass-budget-throttled` | 无成功身份 | 未运行 |
+| `-fla -bcf -sub` | blocked：同上 | 无成功身份 | 未运行 |
+
+成功混淆构建逐项断言：内嵌 `budget_policy` 为 `23c-128x-64MiB-300s-1GiB-v1`，config passes/seed 正确，
+`runtime_link_inputs.components` 含 `http`，归档摘要含 fixture HTTP 与 Runtime 的真实 SHA；首次
+`cache_hit=false`、重复构建 `cache_hit=true` 且重复 EXE SHA 与主构建及内嵌身份一致。三场景沿用 v4
+逐字节断言：成功 stdout 为 `0\n0\n1\n1\n200\n6\n115\n101\n99\n117\n114\n101\n`（37 字节），末 6 行重建
+正文精确等于 `b"secure"`（hex `736563757265`）、stderr 空、exit 0；不受信证书 `HTTP_TLS_FAILED`/exit 3、
+stdout 仅控制前缀、对端握手失败且无 HTTP 请求；受控取消 `X09-DRIVER-001`/exit 2、对端收到加密请求并
+观察 EOF、进程回收。plain/FLA/BCF 的 stdout/stderr/exit 逐字一致。成功及完成握手的场景均协商
+TLSv1.3 与 ALPN `http/1.1`（不受信证书握手失败）。
+
+### `-sub` / 三 pass 的实际阻塞（不是成功）
+
+在两平台，`https-sub` 与 `https-fla-bcf-sub` 构建均返回 exit 2、`X11-CLI-OBF-007`、
+`phase=pass-budget-throttled`；旧 EXE 保持、无新 IR、无成功缓存（见 summary 的 `blocked_variants`），
+没有生成可运行 EXE 或内嵌身份，因此没有伪造其 TLS 场景、pass 计数或缓存结果。独立诊断
+（[Windows](windows-v5/sub-budget-diagnostic.json)、[WSL](linux-v5/sub-budget-diagnostic.json)；
+[diagnose-sub.py](diagnose-sub.py) 用同候选插件与 128× 预算对 plain CLI IR 隔离 `@main` 后手工 opt，
+仅用于定位，**不是产品 CLI 成功**）显示：24 个函数中唯一 `budget_limited=true` 的是 3 指令生成启动
+包装 `xiao_application_main`（`eligible_sites=0`，`transformations=0`）；`xiao_entry` 有 2 个 SUB
+候选并实际变换 2 次。插件 SUB 自动预算上限至少 64，而该 3 指令函数在 IR 预算下限 256 下可用预算
+小于 768，因此必然置位 `budget_limited`；产品 `changed_report` 对所有函数的 `budget_limited` 失败关闭，
+故任何带 HTTP 动态入口的候选经 CLI `-sub` 或含 SUB 组合都会被拒绝。本批不改产品/插件/预算，也不以
+非 TLS 或手工 opt 结果替代 TLS 成功证据；该限制留待后续批次处理。
+
+### TLS close/drain 差分
+
+对 plain、FLA、BCF（三 pass 被拒未运行）每平台每场景重复 2 次，共 3 变体×2 = 6 次/场景；每次进程回收、
+对端线程结束、无 15 s 超时，三变体 stdout/stderr/exit 逐字一致、重复间稳定：
+
+| 场景 | 对端行为 | 一致观察 |
+| --- | --- | --- |
+| `tls-abrupt-after-response` | 完整 200/`secure` 响应后不发 close_notify 直接 TCP close | exit 3 / `HTTP_TLS_FAILED`；stdout 控制前缀；对端见请求与响应、`abrupt_close=true`、`close_notify_sent=false` |
+| `tls-truncated-before-response` | 握手并收到加密请求后直接 close，无响应/无 close_notify | exit 3 / `HTTP_TLS_FAILED`；stdout 控制前缀；对端 `closed_without_response=true`、`abrupt_close=true` |
+| `tls-close-notify-before-response` | 握手并收到加密请求后正常 close_notify，无响应 | exit 3 / `HTTP_PROTOCOL`；stdout 控制前缀；对端 `close_notify_sent=true`、`response_sent=false` |
+| `tls-fragmented-drain` | 4 个 TLS 记录各间隔 0.05 s 发送完整响应后正常 close_notify | exit 0、stderr 空、正文逐字节 `b"secure"`；对端 `fragments=4`、`close_notify_sent=true`、`eof=true` |
+
+观察与 B8 冻结语义一致：结果未交付前 TLS 截断为 `HTTP_TLS_FAILED`，响应前干净关闭通知为
+`HTTP_PROTOCOL`，完整响应+关闭通知成功。每场景单次耗时见 summary 的 `seconds`（均远低于超时上限）。
+
+### 能力负例与检查
+
+代表性新增 pass 未授权构建：[Windows](windows-capabilities-v5/summary.json) /
+[WSL](linux-capabilities-v5/summary.json) 各 1 次实际 CLI（`-bcf --obf-seed 1`，无 `--allow-crypto`）仍
+exit 2 `X06-RUNTIME-026`，旧 EXE 保持、无新 IR、无成功缓存；v4 的 12 次能力矩阵原样保留。
+
+复现命令见 [windows-v5-commands.txt](windows-v5-commands.txt) 与
+[linux-v5-commands.txt](linux-v5-commands.txt)（均为已入库文本，不链接被 `.gitignore` 忽略的 `.cmd`）。
+[verify-v5.py](verify-v5.py) 独立断言缓存/身份/正文/close-drain/能力并写出
+[checks/v5-verification.json](checks/v5-verification.json)。临时缓存与私钥已清理，保留 EXE 与原始摘要，
+见 [cleanup-windows-v5.json](cleanup-windows-v5.json)、[cleanup-linux-v5.json](cleanup-linux-v5.json)；
+v3/v4 证据与旧探针源码未改写。
+
+未覆盖：`-sub` 与 `-fla -bcf -sub` 的 TLS 成功场景/pass 计数/缓存/身份（上述产品阻塞）；
+三 pass 的 close/drain；macOS TLS；受信证书错误 SAN；混淆内部资源计数归零；更广 TLS close/drain
+并发或压力矩阵；其它 pass 组合（含可选 `-O1 -fla`）；完整 CLI 全集未重跑（旧 Windows 1 / WSL 9
+失败记录保留）。
+
+## 23C-SUB-BUDGET / 23C-TLS-PASSES v6 补证（2026-12-16）
+
+v5 阻塞的根因是插件在预算小且函数没有可变换候选时也置位 `budget_limited`：TLS 程序中 24 个函数里
+仅生成启动包装 `xiao_application_main` 出现 `eligible=false, eligible_sites=0, transformations=0,
+observation_reason=no_eligible_sites, budget_limited=true`，`xiao_entry` 有 2 个 SUB 候选并实际变换 2 次；
+产品 `changed_report` 原先对任何 `budget_limited=true` 失败关闭（`X11-CLI-OBF-007`/`pass-budget-throttled`）。
+修复仅改 `core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs::changed_report`：
+
+- 仅当严格同时满足 `status=ran`、`eligible=false`、`eligible_sites=0`、`transformations=0`、
+  `observation_reason=no_eligible_sites`、`budget_limited=true` 时接受该零候选观测，且不计入
+  changed/transformations；`budget_limited` 非布尔或必填字段缺失/类型不符/其它组合一律继续失败关闭。
+- 修复预算误拒后三 pass 暴露另一处结构性跳过：BCF 块膨胀后 `xiao_entry` 的 flattening 记录
+  `status=skipped, skip_reason=too many blocks`（初跑证据 [linux-v6-initial-unsupported-skip](linux-v6-initial-unsupported-skip/summary.json)）；
+  产品原仅接受冻结的 `too few blocks`。现仅对 flattening 同时接受两个冻结结构原因 `too few blocks` /
+  `too many blocks`，仍不计入 changed/transformations，且该 pass 仍必须至少有一个实际变换函数；其它
+  pass 或其它跳过原因继续 `X11-CLI-OBF-008`/unsupported-skip 失败关闭。
+
+未改插件源码/观测 patch/工具清单/SDK/128× 策略或任何 Runtime/ABI/协议/registry；生产 manifest SHA 不变
+（Windows `44eacb3e...` / Linux `d7180166...`）。新增/扩展单元测试覆盖零候选接受、候选/变换/布尔/原因/
+缺失/类型拒绝矩阵、flattening 两个结构跳过及仅跳过零变化拒绝，既有真实限流/128×/上游 budget skip
+测试保留；`xiao-codegen-llvm --lib` 102 passed / 3 ignored。
+
+### 重建与材料身份
+
+在隔离 target 用相同命令/profile（`CARGO_PROFILE_DEV_OPT_LEVEL=1`，`-p xiao-driver --bin xiao-core`，
+features 不变）重建产品 core：Windows `9f14daf1...`（23000064 字节）、WSL `764ff165...`（97365584 字节），
+均不同于 v5 核心；构建日志见 [Windows initial](checks/core-build-windows-v6-initial.log)、
+[Windows fix](checks/core-build-windows-v6-fix.log)、[WSL initial](checks/core-build-linux-v6-initial.log)、
+[WSL fix](checks/core-build-linux-v6-fix.log)。夹具 Runtime/HTTP 归档未重建，features 仍为
+`b8-evidence` / `core_features tls-test-support` 且 SHA 与 v5 相同（Windows Runtime `4c9e131d...` / HTTP
+`92e772f1...`；WSL Runtime `1ea926fa...` / HTTP `80f9d240...`）；完整记录见 [v6-core-build.json](v6-core-build.json)。
+
+### 实际 CLI 结果
+
+两平台各 9 次实际 CLI 构建（plain 1 次 + 4 个混淆变体各首次/重复）、55 条运行记录；固定源码与
+`https.xiao` 逐字节同 v4/v5（源码 SHA 未变），O0、`--obf-seed 1`、`--allow-crypto`，隔离工作目录/缓存。
+全部构建 `complete=true`，无 `blocked_variants`。
+
+| 变体（O0，`--obf-seed 1`） | 构建 / 缓存 | 内嵌身份 pass 变换（changed 函数数） | TLS 三场景与 close/drain |
+| --- | --- | --- | --- |
+| plain | success；cache n/a | n/a | 成功/不受信/取消与 close/drain 通过 |
+| `-fla` | miss→hit；重复 EXE SHA 相同 | FLA 23（23） | 与 plain 逐字一致 |
+| `-bcf` | miss→hit；重复 EXE SHA 相同 | BCF 576（23） | 与 plain 逐字一致 |
+| `-sub` | miss→hit；重复 EXE SHA 相同 | SUB 2（1）；23 个零候选记录含 `xiao_application_main` | 与 plain 逐字一致 |
+| `-fla -bcf -sub` | miss→hit；重复 EXE SHA 相同 | SUB 2（1）、BCF 576（23）、FLA 22（22）；`xiao_entry` flattening 为 `too many blocks` 结构跳过 | 与 plain 逐字一致 |
+
+成功混淆构建逐项断言：内嵌 `budget_policy` 为 `23c-128x-64MiB-300s-1GiB-v1`，config passes/seed 正确，
+`runtime_link_inputs.components` 含 `http`，归档摘要含 fixture HTTP 与 Runtime 真实 SHA；首次
+`cache_hit=false`、重复 `cache_hit=true` 且重复 EXE SHA 与主构建及内嵌身份一致；零候选 `budget_limited`
+记录被接受且未计入 changed/transformations。三场景沿用 v4/v5 逐字节断言：成功 stdout 为
+`0\n0\n1\n1\n200\n6\n115\n101\n99\n117\n114\n101\n`（37 字节），末 6 行正文精确等于 `b"secure"`
+（hex `736563757265`）、stderr 空、exit 0；不受信证书 `HTTP_TLS_FAILED`/exit 3、stdout 仅控制前缀、
+对端握手失败且无 HTTP 请求；受控取消 `X09-DRIVER-001`/exit 2、对端收到加密请求并观察 EOF、进程回收；
+五变体 stdout/stderr/exit 逐字一致。
+
+### TLS close/drain 差分（含三 pass）
+
+五变体每场景重复 2 次，共 5 变体×4 场景×2 = 40 次 close/drain 运行（加上三场景共 55 条运行）；每次
+进程回收、对端线程结束、无 15 s 超时，五变体 stdout/stderr/exit 逐字一致、重复间稳定：
+
+| 场景 | 对端行为 | 五变体一致观察 |
+| --- | --- | --- |
+| `tls-abrupt-after-response` | 完整 200/`secure` 响应后不发 close_notify 直接 TCP close | exit 3 / `HTTP_TLS_FAILED`；stdout 控制前缀；对端见请求与响应、`abrupt_close=true`、`close_notify_sent=false` |
+| `tls-truncated-before-response` | 握手并收到加密请求后直接 close，无响应/无 close_notify | exit 3 / `HTTP_TLS_FAILED`；stdout 控制前缀；对端 `closed_without_response=true`、`abrupt_close=true` |
+| `tls-close-notify-before-response` | 握手并收到加密请求后正常 close_notify，无响应 | exit 3 / `HTTP_PROTOCOL`；stdout 控制前缀；对端 `close_notify_sent=true`、`response_sent=false` |
+| `tls-fragmented-drain` | 4 个 TLS 记录各间隔 0.05 s 发送完整响应后正常 close_notify | exit 0、stderr 空、正文逐字节 `b"secure"`；对端 `fragments=4`、`close_notify_sent=true`、`eof=true` |
+
+观察与 B8 冻结语义一致；成功及完成握手的场景均协商 TLSv1.3 与 ALPN `http/1.1`。单次耗时见各
+summary 与 `seconds`（均远低于超时上限）。
+
+### 能力负例与初跑说明
+
+未授权 `-sub` 与 `-fla -bcf -sub` 原生 TLS 构建：[Windows](windows-capabilities-v6/summary.json) /
+[WSL](linux-capabilities-v6/summary.json) 各 2 次实际 CLI（无 `--allow-crypto`）仍 exit 2
+`X06-RUNTIME-026`，旧 EXE 保持、无新 IR、无成功缓存；v5 的 `-bcf` 负例与 v4 能力矩阵原样保留。
+
+初跑时的探针缺陷与中间证据分别保留：[linux-v6-initial-probe-error](linux-v6-initial-probe-error/summary.json)
+（探针读取 flattening skipped 记录时误用 `reason` 键触发 KeyError，产品构建本身已成功，修复为 `.get('reason')`）、
+[linux-v6-initial-unsupported-skip](linux-v6-initial-unsupported-skip/summary.json)（三 pass 暴露
+`too many blocks` 结构跳过）、[windows-v6-initial-stopped](windows-v6-initial-stopped/summary.json)
+（接受 `too many blocks` 前的旧核心首次 Windows v6 试跑，主动中止）和
+[linux-capabilities-v6-initial-core](linux-capabilities-v6-initial-core/summary.json)
+（旧核心能力证据，SHA 已被最终核心取代）；均不作为最终成功证据。
+
+复现命令见 [windows-v6-commands.txt](windows-v6-commands.txt) 与
+[linux-v6-commands.txt](linux-v6-commands.txt)（已入库文本，不链接被 `.gitignore` 忽略的 `.cmd`）。
+[verify-v6.py](verify-v6.py) 独立断言缓存/身份/正文/零候选/结构跳过/close-drain/能力并写出
+[checks/v6-verification.json](checks/v6-verification.json)。临时缓存与私钥已清理，保留 EXE 与原始摘要，
+见 [cleanup-windows-v6.json](cleanup-windows-v6.json)、[cleanup-linux-v6.json](cleanup-linux-v6.json)；
+v3/v4/v5 证据与旧探针源码未改写。
+
+未覆盖：受信证书错误 SAN；混淆内部资源计数归零；更广 TLS close/drain 并发或压力矩阵；其它 pass
+组合（含可选 `-O1 -fla`）；macOS TLS；完整 CLI 全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）。
+v5 的 `-sub`/三 pass 阻塞记录仅作为历史失败证据保留，已由本段 v6 实际 CLI 成功证据补上。

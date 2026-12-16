@@ -1,0 +1,94 @@
+[
+  {
+    "name": "typecheck-v5",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "x",
+      "tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "exit": 0,
+    "seconds": 0.6400000000139698
+  },
+  {
+    "name": "ts-focused-v5",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "test",
+      "cli/ts/src/commands/parser.test.ts",
+      "cli/ts/src/commands/index.test.ts"
+    ],
+    "exit": 0,
+    "seconds": 0.9689999999827705
+  },
+  {
+    "name": "docs-v5",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:docs"
+    ],
+    "exit": 0,
+    "seconds": 5.186999999976251
+  },
+  {
+    "name": "usedocs-v5",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:usedocs"
+    ],
+    "exit": 0,
+    "seconds": 1.2350000000442378
+  },
+  {
+    "name": "layout-v5",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:layout"
+    ],
+    "exit": 0,
+    "seconds": 11.125
+  },
+  {
+    "name": "rust-fmt-v5",
+    "argv": [
+      "C:\\Users\\xiaoc\\.cargo\\bin\\cargo.EXE",
+      "fmt",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--all",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 6.921999999962281
+  },
+  {
+    "name": "python-syntax-v5",
+    "argv": [
+      "D:\\Program Dev\\python312\\python.exe",
+      "-m",
+      "py_compile",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\probe-v5.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\probe-capabilities-v5.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\verify-v5.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\cleanup-v5.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\check-v5.py",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\diagnose-sub.py"
+    ],
+    "exit": 0,
+    "seconds": 0.14000000001396984
+  },
+  {
+    "name": "verify-v5",
+    "argv": [
+      "D:\\Program Dev\\python312\\python.exe",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\tls-cancel\\crypto-cli\\verify-v5.py"
+    ],
+    "exit": 0,
+    "seconds": 0.15600000001722947
+  }
+]

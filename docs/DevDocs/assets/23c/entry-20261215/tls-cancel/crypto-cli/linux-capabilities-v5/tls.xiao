@@ -1,0 +1,3 @@
+import std.http as http
+client = http.client_open()
+http.request_tls(client, "GET", "https://server.xiao.test:1/", [], [], 100)

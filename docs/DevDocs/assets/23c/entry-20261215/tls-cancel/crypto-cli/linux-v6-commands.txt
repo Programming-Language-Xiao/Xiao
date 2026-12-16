@@ -1,0 +1,22 @@
+# 23C-TLS-PASSES v6 WSL 复现命令（Ubuntu-26.04，root；不含密钥）
+export PATH=/root/23b2-tools/bun-linux-x64:$PATH
+
+# 0) 用修复后的 obfuscation.rs 在隔离 target 重建产品 core（features 不变，CARGO_PROFILE_DEV_OPT_LEVEL=1）
+export CARGO_PROFILE_DEV_OPT_LEVEL=1 CARGO_TARGET_DIR=/root/23c6-build/target CARGO_BUILD_JOBS=2
+cargo build --offline --locked --manifest-path /mnt/d/project/Xiao/Xiao/core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2
+cp /root/23c6-build/target/debug/xiao-core /root/23c6-build/xiao-core
+
+# 1) TLS v6 多 pass 与 close/drain（plain/FLA/BCF/SUB/三 pass 全部成功；每变体 3 场景 + 4 类 close/drain×2）
+python3 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-v6.py --repo /mnt/d/project/Xiao/Xiao --core /root/23c6-build/xiao-core --runtime /root/23c2b-fixture-linux/libxiao_runtime.a --sdk /root/23fix-sdk/LLVM-23.1.7-Linux-X64 --manifest /mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json --work /root/23ctls-cap-linux-v6 --receipt /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/linux-v6
+
+# 2) 未授权 -sub 与 -fla -bcf -sub 的 TLS 构建能力拒绝与旧产物保护
+python3 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-capabilities-v6.py --repo /mnt/d/project/Xiao/Xiao --core /root/23c6-build/xiao-core --runtime /root/23c2b-fixture-linux/libxiao_runtime.a --manifest /mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json --work /root/23ctls-cap-linux-v6caps --receipt /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/linux-capabilities-v6
+
+# 3) 独立复核 v6 全部证据（Windows 侧执行；也可在任一平台运行同一脚本）
+python3 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/verify-v6.py
+
+# 4) 检查：WSL parser/index、Python 语法、rustfmt、xiao-codegen-llvm 单元测试与 usedocs（Windows 结果覆盖 typecheck/docs/layout/clippy）
+python3 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/check-v6.py
+
+# 5) 清理临时缓存与私钥（保留 EXE 与原始证据）
+python3 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/cleanup-v6.py

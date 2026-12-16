@@ -1,0 +1,56 @@
+{
+  "scope": "diagnostic-only manual plugin opt on plain CLI IR; not a successful product CLI build",
+  "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+  "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+  "plain_emit_ir_sha256": "393465dbc5449c3050fa06b3a7b82ac90cf6425c339a9f1857b7b8bd2a9f3758",
+  "isolated_input_ir_sha256": "e4e0f0cea26d4aa4060dca1172e4e0c8467958d0a60053ca7e719dc3dd11b978",
+  "function_count": 24,
+  "substitution_transformations_total": 2,
+  "functions_with_substitution": [
+    {
+      "function": "xiao_entry",
+      "transformations": 2,
+      "eligible_sites": 2,
+      "budget_limited": false
+    }
+  ],
+  "budget_limited_functions": [
+    {
+      "function": "xiao_application_main",
+      "pass_id": "substitution",
+      "eligible": false,
+      "eligible_sites": 0,
+      "transformations": 0,
+      "observation_reason": "no_eligible_sites"
+    }
+  ],
+  "build_argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23ctls-subdiag-linux/https.xiao",
+    "-o",
+    "/root/23ctls-subdiag-linux/diag-plain",
+    "-O0",
+    "--json",
+    "--allow-crypto",
+    "--emit-llvm",
+    "/root/23ctls-subdiag-linux/diag-plain.ll"
+  ],
+  "opt_argv": [
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+    "-load-pass-plugin=/root/23b-observer-build/Obfuscator.so",
+    "-passes=obfuscation,verify",
+    "-obf-all=substitution(loop=1)",
+    "-obf-pipeline-ordering=substitution",
+    "-obf-seed=1",
+    "-obf-ir-budget-multiplier=128",
+    "-obf-deterministic",
+    "-obf-verify",
+    "-obf-report-json=/root/23ctls-subdiag-linux/report.json",
+    "-S",
+    "/root/23ctls-subdiag-linux/input.ll",
+    "-o",
+    "/root/23ctls-subdiag-linux/obf.ll"
+  ]
+}

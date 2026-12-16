@@ -1,0 +1,97 @@
+{
+  "scope": "23C-SUB-BUDGET v6 isolated product core rebuild; production manifests, fixture archives, plugin, SDK and 128x policy unchanged",
+  "source_head": "e5984e39ffcb08360daa06cf4385513d282a2001",
+  "product_changes": [
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs",
+      "sha256": "d02abfbf04e6c7c8ece96947e2af65969204a94a7fc683982b0e02c24c738b3a",
+      "summary": "changed_report accepts only strict zero-candidate budget_limited observation (status=ran, eligible=false, eligible_sites=0, transformations=0, observation_reason=no_eligible_sites) and accepts flattening structural skips too few blocks / too many blocks; all other budget_limited/malformed records remain fail-closed"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tests.rs",
+      "sha256": "26fb7b8924c435b612dcdf633513417520aa09a4fdd8dbc8d0deb386eb885f37",
+      "summary": "unit tests for zero-candidate acceptance, rejection matrix, flattening structural skips; existing throttle/128x/upstream budget tests retained"
+    }
+  ],
+  "core_build_command": {
+    "argv": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-driver",
+      "--bin",
+      "xiao-core",
+      "-j",
+      "2"
+    ],
+    "environment": {
+      "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    "profile": "dev (optimized + debuginfo, opt-level=1)",
+    "features": "default; no extra feature flags (same build command/profile as v5)"
+  },
+  "platforms": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "target_dir": "D:/Temp/23c6-build/target-win",
+      "core_path": "D:/Temp/23c6-build/xiao-core.exe",
+      "core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+      "core_bytes": 23000064,
+      "v5_core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "fix_rebuild": {
+        "initial_build_log": "checks/core-build-windows-v6-initial.log",
+        "fix_rebuild_log": "checks/core-build-windows-v6-fix.log",
+        "fix_rebuild_exit": 0,
+        "fix_rebuild_seconds": 125
+      }
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "target_dir": "/root/23c6-build/target",
+      "core_path": "/root/23c6-build/xiao-core",
+      "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+      "core_bytes": 97365584,
+      "v5_core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "fix_rebuild": {
+        "initial_build_log": "checks/core-build-linux-v6-initial.log",
+        "fix_rebuild_log": "checks/core-build-linux-v6-fix.log",
+        "fix_rebuild_exit": 0,
+        "fix_rebuild_seconds": 72
+      }
+    }
+  },
+  "fixture_materials_unchanged": {
+    "rebuilt": false,
+    "reason": "only xiao-codegen-llvm obfuscation logic changed; fixture archives and production manifests are unchanged and verified by SHA",
+    "features": [
+      "b8-evidence"
+    ],
+    "core_features": [
+      "tls-test-support"
+    ],
+    "windows": {
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a"
+    },
+    "linux": {
+      "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "http_sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e"
+    }
+  },
+  "production_manifests_unchanged": {
+    "windows_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+    "linux_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c"
+  },
+  "untouched": [
+    "plugin source and observer patch",
+    "tool manifests",
+    "SDK",
+    "128x IR growth / 64MiB / 300s / 1GiB policy",
+    "Runtime / ABI / protocol / registry"
+  ]
+}
