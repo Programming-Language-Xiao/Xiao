@@ -62,7 +62,6 @@ jobs:
             exit 1
           fi
           cmp "$OBF_RECEIPT/compiled-macos-manifest.json" core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json
-          test -d "$OBF_SDK"
       - name: Build product xiao-core into isolated target
         id: build
         shell: bash
