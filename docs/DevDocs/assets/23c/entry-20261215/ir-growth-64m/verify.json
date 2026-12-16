@@ -1,0 +1,935 @@
+{
+  "schema": "23c-ir-growth-64m-verify-v1",
+  "target": "input IR<=64MiB obfuscated to final IR>64MiB with ratio<=128x triggering X11-CLI-OBF-007/ir-growth-or-size",
+  "ir_limit_bytes": 67108864,
+  "growth_max": 128,
+  "checks": [
+    {
+      "check": "windows_platform_passed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "wsl_platform_passed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "generator_reproduces_tuned_source",
+      "passed": true,
+      "detail": {
+        "bytes": 13081,
+        "sha256": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583"
+      }
+    },
+    {
+      "check": "windows_generator_matches_reproduction",
+      "passed": true,
+      "detail": {
+        "probe": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583",
+        "reproduced": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583"
+      }
+    },
+    {
+      "check": "wsl_generator_matches_reproduction",
+      "passed": true,
+      "detail": {
+        "probe": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583",
+        "reproduced": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583"
+      }
+    },
+    {
+      "check": "no_tracked_evidence_diff",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "old_23c_evidence_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_files_under_1mib",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "no_pycache_or_pyc",
+      "passed": true,
+      "detail": [
+        "README.md",
+        "cleanup.py",
+        "docs-check.log",
+        "gen-branchy-xiao.py",
+        "probe-ir-growth-64m.py",
+        "summary.json",
+        "verify-ir-growth-64m.py",
+        "verify.json",
+        "windows\\cal-diag-default.stderr.log",
+        "windows\\cal-diag-default.stdout.log",
+        "windows\\cal-diag-plugin.stderr.log",
+        "windows\\cal-diag-plugin.stdout.log",
+        "windows\\cal-obf.stderr.log",
+        "windows\\cal-obf.stdout.log",
+        "windows\\cal-plain.stderr.log",
+        "windows\\cal-plain.stdout.log",
+        "windows\\calibration-diag.json",
+        "windows\\cleanup.json",
+        "windows\\diag-default.stderr.log",
+        "windows\\diag-default.stdout.log",
+        "windows\\diag-plugin.stderr.log",
+        "windows\\diag-plugin.stdout.log",
+        "windows\\diag.json",
+        "windows\\obf.stderr.log",
+        "windows\\obf.stdout.log",
+        "windows\\plain.stderr.log",
+        "windows\\plain.stdout.log",
+        "windows\\probe.json",
+        "windows\\sentinel.stderr.log",
+        "windows\\sentinel.stdout.log",
+        "wsl\\cal-diag-default.stderr.log",
+        "wsl\\cal-diag-default.stdout.log",
+        "wsl\\cal-diag-plugin.stderr.log",
+        "wsl\\cal-diag-plugin.stdout.log",
+        "wsl\\cal-obf.stderr.log",
+        "wsl\\cal-obf.stdout.log",
+        "wsl\\cal-plain.stderr.log",
+        "wsl\\cal-plain.stdout.log",
+        "wsl\\calibration-diag.json",
+        "wsl\\cleanup.json",
+        "wsl\\diag-default.stderr.log",
+        "wsl\\diag-default.stdout.log",
+        "wsl\\diag-plugin.stderr.log",
+        "wsl\\diag-plugin.stdout.log",
+        "wsl\\diag.json",
+        "wsl\\obf.stderr.log",
+        "wsl\\obf.stdout.log",
+        "wsl\\plain.stderr.log",
+        "wsl\\plain.stdout.log",
+        "wsl\\probe.json",
+        "wsl\\sentinel.stderr.log",
+        "wsl\\sentinel.stdout.log"
+      ]
+    },
+    {
+      "check": "no_cmd_files",
+      "passed": true,
+      "detail": [
+        "README.md",
+        "cleanup.py",
+        "docs-check.log",
+        "gen-branchy-xiao.py",
+        "probe-ir-growth-64m.py",
+        "summary.json",
+        "verify-ir-growth-64m.py",
+        "verify.json",
+        "windows\\cal-diag-default.stderr.log",
+        "windows\\cal-diag-default.stdout.log",
+        "windows\\cal-diag-plugin.stderr.log",
+        "windows\\cal-diag-plugin.stdout.log",
+        "windows\\cal-obf.stderr.log",
+        "windows\\cal-obf.stdout.log",
+        "windows\\cal-plain.stderr.log",
+        "windows\\cal-plain.stdout.log",
+        "windows\\calibration-diag.json",
+        "windows\\cleanup.json",
+        "windows\\diag-default.stderr.log",
+        "windows\\diag-default.stdout.log",
+        "windows\\diag-plugin.stderr.log",
+        "windows\\diag-plugin.stdout.log",
+        "windows\\diag.json",
+        "windows\\obf.stderr.log",
+        "windows\\obf.stdout.log",
+        "windows\\plain.stderr.log",
+        "windows\\plain.stdout.log",
+        "windows\\probe.json",
+        "windows\\sentinel.stderr.log",
+        "windows\\sentinel.stdout.log",
+        "wsl\\cal-diag-default.stderr.log",
+        "wsl\\cal-diag-default.stdout.log",
+        "wsl\\cal-diag-plugin.stderr.log",
+        "wsl\\cal-diag-plugin.stdout.log",
+        "wsl\\cal-obf.stderr.log",
+        "wsl\\cal-obf.stdout.log",
+        "wsl\\cal-plain.stderr.log",
+        "wsl\\cal-plain.stdout.log",
+        "wsl\\calibration-diag.json",
+        "wsl\\cleanup.json",
+        "wsl\\diag-default.stderr.log",
+        "wsl\\diag-default.stdout.log",
+        "wsl\\diag-plugin.stderr.log",
+        "wsl\\diag-plugin.stdout.log",
+        "wsl\\diag.json",
+        "wsl\\obf.stderr.log",
+        "wsl\\obf.stdout.log",
+        "wsl\\plain.stderr.log",
+        "wsl\\plain.stdout.log",
+        "wsl\\probe.json",
+        "wsl\\sentinel.stderr.log",
+        "wsl\\sentinel.stdout.log"
+      ]
+    },
+    {
+      "check": "no_large_artifact_extensions_committed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "docs_check_log_present",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "platforms": {
+    "windows": {
+      "platform": "windows",
+      "verdict": "rejected_time_or_memory_budget_preempted_by_ll_size_guard",
+      "passed": true,
+      "checks": [
+        {
+          "check": "platform_matches",
+          "passed": true,
+          "detail": "windows"
+        },
+        {
+          "check": "probe_passed",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "check": "budget_policy_recorded",
+          "passed": true,
+          "detail": "23c-128x-64MiB-300s-1GiB-v1"
+        },
+        {
+          "check": "ir_limit_recorded",
+          "passed": true,
+          "detail": 67108864
+        },
+        {
+          "check": "growth_max_recorded",
+          "passed": true,
+          "detail": 128
+        },
+        {
+          "check": "generator_defaults",
+          "passed": true,
+          "detail": {
+            "blocks": 22,
+            "pads": 1,
+            "tweak_chars": 6944,
+            "pad_shape": 5,
+            "pad_name": "pad0"
+          }
+        },
+        {
+          "check": "generator_source_consistent",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "generator_script_digest_recorded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "plain_ir_under_64mib",
+          "passed": true,
+          "detail": 691373
+        },
+        {
+          "check": "input_in_suggested_range",
+          "passed": true,
+          "detail": 691230
+        },
+        {
+          "check": "input_under_64mib",
+          "passed": true,
+          "detail": 691230
+        },
+        {
+          "check": "canonical_matches_plain",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "input_plus_startup_equals_plain",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "diag_passed",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "check": "diag_input_matches_plain_analysis",
+          "passed": true,
+          "detail": {
+            "diag": 691230,
+            "plain_analysis": 691230
+          }
+        },
+        {
+          "check": "diag_startup_matches_plain_analysis",
+          "passed": true,
+          "detail": {
+            "diag": 143,
+            "plain_analysis": 143
+          }
+        },
+        {
+          "check": "diag_final_over_64mib",
+          "passed": true,
+          "detail": 67147283
+        },
+        {
+          "check": "diag_ratio_le_128",
+          "passed": true,
+          "detail": 97.14173719
+        },
+        {
+          "check": "diag_not_128x_branch",
+          "passed": true,
+          "detail": {
+            "final": 67147283,
+            "input_times_128": 88477440
+          }
+        },
+        {
+          "check": "diag_report_clean",
+          "passed": true,
+          "detail": {
+            "functions_total": 46,
+            "required_functions_total": 46,
+            "budget_limited_count": 0,
+            "skipped_count": 0,
+            "clean_for_product": true
+          }
+        },
+        {
+          "check": "diag_all_passes_changed",
+          "passed": true,
+          "detail": {
+            "substitution": [
+              1,
+              1
+            ],
+            "bcf": [
+              46,
+              1448
+            ],
+            "flattening": [
+              46,
+              46
+            ]
+          }
+        },
+        {
+          "check": "calibration_passed",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "check": "calibration_hashes_match_product_identity",
+          "passed": true,
+          "detail": {
+            "source_ir_sha256": "9a1a2e687425ead5b8ce494a9bcd73f8937b92f2461a2b00c60d7c7cd878abac",
+            "startup_sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b",
+            "final_ir_sha256": "c6ca26a9d7b1c50afa27af7222e8384ee7df72d460957bd8ad3d0a016b629b23",
+            "source_sha256": "3818835f39996fb59e94eec7758fb9ac3042a8fab2d8e46fc2b80aca23b05529",
+            "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda"
+          }
+        },
+        {
+          "check": "obf_exit_2",
+          "passed": true,
+          "detail": 2
+        },
+        {
+          "check": "obf_no_timeout",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "obf_code_007",
+          "passed": true,
+          "detail": "X11-CLI-OBF-007"
+        },
+        {
+          "check": "obf_not_003",
+          "passed": true,
+          "detail": "X11-CLI-OBF-007"
+        },
+        {
+          "check": "obf_response_exit_code",
+          "passed": true,
+          "detail": 2
+        },
+        {
+          "check": "obf_not_input_ir_size",
+          "passed": true,
+          "detail": "time-or-memory-budget"
+        },
+        {
+          "check": "obf_not_pass_budget",
+          "passed": true,
+          "detail": "time-or-memory-budget"
+        },
+        {
+          "check": "all_probe_assertions",
+          "passed": true,
+          "detail": {
+            "exit_2": true,
+            "no_timeout": true,
+            "response_type_error": true,
+            "code_obf_007": true,
+            "not_obf_003": true,
+            "not_obf_008_zero_changed": true,
+            "stage_not_input_ir_size": true,
+            "stage_not_pass_budget_throttled": true,
+            "stage_not_upstream_budget_skip": true,
+            "plain_under_64mib": true,
+            "input_in_suggested_range": true,
+            "input_under_64mib": true,
+            "old_exe_sha_unchanged": true,
+            "old_exe_bytes_unchanged": true,
+            "old_exe_runs_same_after": true,
+            "no_new_case_entries": true,
+            "no_new_ir": true,
+            "no_staging_residue": true,
+            "no_success_cache": true,
+            "diag_final_over_64mib": true,
+            "diag_ratio_le_128": true,
+            "diag_not_over_128x": true,
+            "diag_report_clean": true,
+            "calibration_hashes_match": true,
+            "stage_time_or_memory_budget": true,
+            "raw_obf_over_64mib_guard": true,
+            "lineending_window_infeasible": true,
+            "product_peak_rss_below_1gib": true
+          }
+        },
+        {
+          "check": "no_new_entries",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "no_new_ir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "no_staging_residue",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "no_success_cache",
+          "passed": true,
+          "detail": {
+            "path": "D:\\Temp\\23cg-final-win\\obf-case\\.xiao-cache\\xiao.obfuscation.v1",
+            "exists_before": false,
+            "exists_after": false,
+            "entries_before": [],
+            "entries_after": []
+          }
+        },
+        {
+          "check": "old_exe_bytes_and_sha_preserved",
+          "passed": true,
+          "detail": {
+            "before": {
+              "path": "D:\\Temp\\23cg-final-win\\obf-case\\old.exe",
+              "bytes": 1024512,
+              "sha256": "caf14c08c1f1834529a1c8d13ee6fad233db2d1ab2be7be857941d61f7fffcf4"
+            },
+            "after": {
+              "path": "D:\\Temp\\23cg-final-win\\obf-case\\old.exe",
+              "bytes": 1024512,
+              "sha256": "caf14c08c1f1834529a1c8d13ee6fad233db2d1ab2be7be857941d61f7fffcf4"
+            }
+          }
+        },
+        {
+          "check": "old_exe_runs_after",
+          "passed": true,
+          "detail": {
+            "returncode": 0,
+            "stdout_hex": "370a",
+            "stderr_hex": "",
+            "stdout_text": "7\n",
+            "stderr_text": ""
+          }
+        },
+        {
+          "check": "obf_final_and_ratio_match_diag",
+          "passed": true,
+          "detail": {
+            "final": 67147283,
+            "ratio": 97.14173719
+          }
+        },
+        {
+          "check": "product_peak_rss_below_1gib",
+          "passed": true,
+          "detail": 304914432
+        },
+        {
+          "check": "product_wall_below_300s",
+          "passed": true,
+          "detail": 18.438
+        },
+        {
+          "check": "verdict_windows",
+          "passed": true,
+          "detail": "rejected_time_or_memory_budget_preempted_by_ll_size_guard"
+        },
+        {
+          "check": "stage_time_or_memory_budget",
+          "passed": true,
+          "detail": "time-or-memory-budget"
+        },
+        {
+          "check": "raw_obf_over_64mib",
+          "passed": true,
+          "detail": 67902626
+        },
+        {
+          "check": "crlf_renderer",
+          "passed": true,
+          "detail": 755466
+        },
+        {
+          "check": "canonical_window_infeasible",
+          "passed": true,
+          "detail": {
+            "raw_minus_canonical_bytes": 755486,
+            "crlf_count": 755466,
+            "line_count": 755466,
+            "canonical_delta_explanation": "canonical_ir removes '; ModuleID = ...', rewrites source_filename and normalizes line endings; Windows opt writes CRLF so each line loses one byte",
+            "startup_bytes": 143,
+            "raw_le_64mib_and_final_over_64mib_window_bytes": -755343,
+            "raw_le_64mib_and_final_over_64mib_feasible": false,
+            "note": "final = raw - raw_minus_canonical + startup; a product run can keep raw<=IR_BYTES (avoiding the .ll>64MiB guard) and still have final>IR_BYTES only when startup > raw_minus_canonical"
+          }
+        },
+        {
+          "check": "final_window_consistent",
+          "passed": true,
+          "detail": {
+            "raw": 67902626,
+            "delta": 755486,
+            "startup": 143,
+            "final": 67147283
+          }
+        },
+        {
+          "check": "obf_stdout_log_present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "diag_json_present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "calibration_diag_json_present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "cleanup_recorded",
+          "passed": true,
+          "detail": {
+            "removed_files": 43,
+            "bytes_removed": 84637962
+          }
+        },
+        {
+          "check": "cleanup_work_absent_windows",
+          "passed": true,
+          "detail": "D:\\Temp\\23cg-final-win"
+        }
+      ]
+    },
+    "wsl": {
+      "platform": "wsl",
+      "verdict": "rejected_ir_growth_or_size_final_over_64mib_ratio_le_128",
+      "passed": true,
+      "checks": [
+        {
+          "check": "platform_matches",
+          "passed": true,
+          "detail": "wsl"
+        },
+        {
+          "check": "probe_passed",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "check": "budget_policy_recorded",
+          "passed": true,
+          "detail": "23c-128x-64MiB-300s-1GiB-v1"
+        },
+        {
+          "check": "ir_limit_recorded",
+          "passed": true,
+          "detail": 67108864
+        },
+        {
+          "check": "growth_max_recorded",
+          "passed": true,
+          "detail": 128
+        },
+        {
+          "check": "generator_defaults",
+          "passed": true,
+          "detail": {
+            "blocks": 22,
+            "pads": 1,
+            "tweak_chars": 6944,
+            "pad_shape": 5,
+            "pad_name": "pad0"
+          }
+        },
+        {
+          "check": "generator_source_consistent",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "generator_script_digest_recorded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "plain_ir_under_64mib",
+          "passed": true,
+          "detail": 661066
+        },
+        {
+          "check": "input_in_suggested_range",
+          "passed": true,
+          "detail": 660923
+        },
+        {
+          "check": "input_under_64mib",
+          "passed": true,
+          "detail": 660923
+        },
+        {
+          "check": "canonical_matches_plain",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "input_plus_startup_equals_plain",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "diag_passed",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "check": "diag_input_matches_plain_analysis",
+          "passed": true,
+          "detail": {
+            "diag": 660923,
+            "plain_analysis": 660923
+          }
+        },
+        {
+          "check": "diag_startup_matches_plain_analysis",
+          "passed": true,
+          "detail": {
+            "diag": 143,
+            "plain_analysis": 143
+          }
+        },
+        {
+          "check": "diag_final_over_64mib",
+          "passed": true,
+          "detail": 67108923
+        },
+        {
+          "check": "diag_ratio_le_128",
+          "passed": true,
+          "detail": 101.53818675
+        },
+        {
+          "check": "diag_not_128x_branch",
+          "passed": true,
+          "detail": {
+            "final": 67108923,
+            "input_times_128": 84598144
+          }
+        },
+        {
+          "check": "diag_report_clean",
+          "passed": true,
+          "detail": {
+            "functions_total": 46,
+            "required_functions_total": 46,
+            "budget_limited_count": 0,
+            "skipped_count": 0,
+            "clean_for_product": true
+          }
+        },
+        {
+          "check": "diag_all_passes_changed",
+          "passed": true,
+          "detail": {
+            "substitution": [
+              1,
+              1
+            ],
+            "bcf": [
+              46,
+              1448
+            ],
+            "flattening": [
+              46,
+              46
+            ]
+          }
+        },
+        {
+          "check": "calibration_passed",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "check": "calibration_hashes_match_product_identity",
+          "passed": true,
+          "detail": {
+            "source_ir_sha256": "61a80961af054fd2faa1f6c4787fd3b8af533db15c31fd401f3ff17775e51ce7",
+            "startup_sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b",
+            "final_ir_sha256": "e8875ee7a59fbf67d8e2a34956140a1666fb7a4de24e393d7d4175fb33034f56",
+            "source_sha256": "3818835f39996fb59e94eec7758fb9ac3042a8fab2d8e46fc2b80aca23b05529",
+            "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d"
+          }
+        },
+        {
+          "check": "obf_exit_2",
+          "passed": true,
+          "detail": 2
+        },
+        {
+          "check": "obf_no_timeout",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "obf_code_007",
+          "passed": true,
+          "detail": "X11-CLI-OBF-007"
+        },
+        {
+          "check": "obf_not_003",
+          "passed": true,
+          "detail": "X11-CLI-OBF-007"
+        },
+        {
+          "check": "obf_response_exit_code",
+          "passed": true,
+          "detail": 2
+        },
+        {
+          "check": "obf_not_input_ir_size",
+          "passed": true,
+          "detail": "ir-growth-or-size"
+        },
+        {
+          "check": "obf_not_pass_budget",
+          "passed": true,
+          "detail": "ir-growth-or-size"
+        },
+        {
+          "check": "all_probe_assertions",
+          "passed": true,
+          "detail": {
+            "exit_2": true,
+            "no_timeout": true,
+            "response_type_error": true,
+            "code_obf_007": true,
+            "not_obf_003": true,
+            "not_obf_008_zero_changed": true,
+            "stage_not_input_ir_size": true,
+            "stage_not_pass_budget_throttled": true,
+            "stage_not_upstream_budget_skip": true,
+            "plain_under_64mib": true,
+            "input_in_suggested_range": true,
+            "input_under_64mib": true,
+            "old_exe_sha_unchanged": true,
+            "old_exe_bytes_unchanged": true,
+            "old_exe_runs_same_after": true,
+            "no_new_case_entries": true,
+            "no_new_ir": true,
+            "no_staging_residue": true,
+            "no_success_cache": true,
+            "diag_final_over_64mib": true,
+            "diag_ratio_le_128": true,
+            "diag_not_over_128x": true,
+            "diag_report_clean": true,
+            "calibration_hashes_match": true,
+            "stage_ir_growth_or_size": true,
+            "final_over_64mib_alone_exceeds_limit": true,
+            "growth_ratio_le_128_excludes_128x_branch": true,
+            "raw_obf_at_or_below_limit": true,
+            "product_peak_rss_below_1gib": true
+          }
+        },
+        {
+          "check": "no_new_entries",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "no_new_ir",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "no_staging_residue",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "no_success_cache",
+          "passed": true,
+          "detail": {
+            "path": "/root/23cg-final-wsl/obf-case/.xiao-cache/xiao.obfuscation.v1",
+            "exists_before": false,
+            "exists_after": false,
+            "entries_before": [],
+            "entries_after": []
+          }
+        },
+        {
+          "check": "old_exe_bytes_and_sha_preserved",
+          "passed": true,
+          "detail": {
+            "before": {
+              "path": "/root/23cg-final-wsl/obf-case/old",
+              "bytes": 7009704,
+              "sha256": "7d915500dad64d478b66dcfffa0555b138e70653680256148f78c881950c3c48"
+            },
+            "after": {
+              "path": "/root/23cg-final-wsl/obf-case/old",
+              "bytes": 7009704,
+              "sha256": "7d915500dad64d478b66dcfffa0555b138e70653680256148f78c881950c3c48"
+            }
+          }
+        },
+        {
+          "check": "old_exe_runs_after",
+          "passed": true,
+          "detail": {
+            "returncode": 0,
+            "stdout_hex": "370a",
+            "stderr_hex": "",
+            "stdout_text": "7\n",
+            "stderr_text": ""
+          }
+        },
+        {
+          "check": "obf_final_and_ratio_match_diag",
+          "passed": true,
+          "detail": {
+            "final": 67108923,
+            "ratio": 101.53818675
+          }
+        },
+        {
+          "check": "product_peak_rss_below_1gib",
+          "passed": true,
+          "detail": 377135104
+        },
+        {
+          "check": "product_wall_below_300s",
+          "passed": true,
+          "detail": 22.95
+        },
+        {
+          "check": "verdict_wsl",
+          "passed": true,
+          "detail": "rejected_ir_growth_or_size_final_over_64mib_ratio_le_128"
+        },
+        {
+          "check": "stage_ir_growth_or_size",
+          "passed": true,
+          "detail": "ir-growth-or-size"
+        },
+        {
+          "check": "raw_obf_at_or_below_limit",
+          "passed": true,
+          "detail": 67108800
+        },
+        {
+          "check": "lone_lf_only",
+          "passed": true,
+          "detail": 0
+        },
+        {
+          "check": "canonical_window_feasible",
+          "passed": true,
+          "detail": {
+            "raw_minus_canonical_bytes": 20,
+            "crlf_count": 0,
+            "line_count": 754573,
+            "canonical_delta_explanation": "canonical_ir removes '; ModuleID = ...', rewrites source_filename and normalizes line endings; Windows opt writes CRLF so each line loses one byte",
+            "startup_bytes": 143,
+            "raw_le_64mib_and_final_over_64mib_window_bytes": 123,
+            "raw_le_64mib_and_final_over_64mib_feasible": true,
+            "note": "final = raw - raw_minus_canonical + startup; a product run can keep raw<=IR_BYTES (avoiding the .ll>64MiB guard) and still have final>IR_BYTES only when startup > raw_minus_canonical"
+          }
+        },
+        {
+          "check": "final_window_consistent",
+          "passed": true,
+          "detail": {
+            "raw": 67108800,
+            "delta": 20,
+            "startup": 143,
+            "final": 67108923
+          }
+        },
+        {
+          "check": "obf_stdout_log_present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "diag_json_present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "calibration_diag_json_present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "cleanup_recorded",
+          "passed": true,
+          "detail": {
+            "removed_files": 40,
+            "bytes_removed": 120742104
+          }
+        },
+        {
+          "check": "cleanup_work_absent_windows",
+          "passed": true,
+          "detail": "/root/23cg-final-wsl"
+        }
+      ]
+    }
+  },
+  "passed": true
+}

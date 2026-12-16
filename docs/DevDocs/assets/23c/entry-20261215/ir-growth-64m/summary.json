@@ -1,0 +1,144 @@
+{
+  "schema": "23c-ir-growth-64m-summary-v1",
+  "verdict": "wsl_rejected_ir_growth_or_size_final_over_64mib_ratio_le_128; windows_rejected_time_or_memory_budget_preempted_by_ll_size_guard",
+  "target_statement": "input IR<=64MiB, obfuscated final IR>64MiB, ratio<=128x (excludes only-128x branch); wsl reached product check_ir_size ir-growth-or-size (final>64MiB size branch); windows product .ll>64MiB guard returned time-or-memory-budget before check_ir_size, so windows did not trigger ir-growth-or-size; independent opt diagnostic still measured final>64MiB ratio<=128x",
+  "ir_limit_bytes": 67108864,
+  "growth_max": 128,
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "generator": {
+    "script": "gen-branchy-xiao.py",
+    "script_sha256": "60b2c784a2c09ff6c18d5761a31179bf28cfeab0eef6afaf8fdaed297336759b",
+    "parameters": {
+      "blocks": 22,
+      "pads": 1,
+      "tweak_chars": 6944,
+      "pad_shape": 5,
+      "pad_name": "pad0"
+    },
+    "source_bytes": 13081,
+    "source_sha256": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583",
+    "shape": "22 pairs of branch-rich mix{i}/step{i} functions + pad0 + small xiao_entry for-loop calling mix0 + print(total) + print(<tweak>) 1-byte-granularity literal; unused functions are still compiled and obfuscated"
+  },
+  "platforms": {
+    "windows": {
+      "probe_passed": true,
+      "verdict": "rejected_time_or_memory_budget_preempted_by_ll_size_guard",
+      "target_triggered": false,
+      "source_bytes": 13081,
+      "source_sha256": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583",
+      "plain_ir_bytes": 691373,
+      "obf_input_bytes": 691230,
+      "startup_main_bytes": 143,
+      "diag_raw_obfuscated_bytes": 67902626,
+      "diag_raw_lines": 755466,
+      "diag_raw_crlf": 755466,
+      "diag_canonical_obfuscated_bytes": 67147140,
+      "diag_final_ir_bytes": 67147283,
+      "diag_final_ir_over_limit_bytes": 38419,
+      "diag_growth_ratio": 97.14173719,
+      "diag_input_times_128": 88477440,
+      "diag_over_128x": false,
+      "diag_report_clean": true,
+      "diag_pass_transformations": {
+        "substitution": 1,
+        "bcf": 1448,
+        "flattening": 46
+      },
+      "diag_pass_transformed_functions": {
+        "substitution": 1,
+        "bcf": 46,
+        "flattening": 46
+      },
+      "diag_plugin_wall_seconds": 3.829,
+      "diag_plugin_peak_rss_bytes": 238436352,
+      "lineending_window_bytes": -755343,
+      "lineending_window_feasible": false,
+      "actual_obf_exit": 2,
+      "actual_obf_code": "X11-CLI-OBF-007",
+      "actual_obf_stage": "time-or-memory-budget",
+      "actual_obf_wall_seconds": 18.438,
+      "actual_obf_peak_rss_bytes": 304914432,
+      "actual_old_exe_bytes": 1024512,
+      "actual_old_exe_sha256": "caf14c08c1f1834529a1c8d13ee6fad233db2d1ab2be7be857941d61f7fffcf4",
+      "actual_old_exe_runs_after": true,
+      "actual_no_new_entries": true,
+      "actual_no_new_ir": true,
+      "actual_no_staging_residue": true,
+      "actual_no_success_cache": true,
+      "calibration_hashes_match": true,
+      "cleanup_files": 43,
+      "cleanup_bytes": 84637962
+    },
+    "wsl": {
+      "probe_passed": true,
+      "verdict": "rejected_ir_growth_or_size_final_over_64mib_ratio_le_128",
+      "target_triggered": true,
+      "source_bytes": 13081,
+      "source_sha256": "cbf5f522bd6a1b4ef263dfb159b9a417cf2773594fa9c58d525eceab8e3d7583",
+      "plain_ir_bytes": 661066,
+      "obf_input_bytes": 660923,
+      "startup_main_bytes": 143,
+      "diag_raw_obfuscated_bytes": 67108800,
+      "diag_raw_lines": 754573,
+      "diag_raw_crlf": 0,
+      "diag_canonical_obfuscated_bytes": 67108780,
+      "diag_final_ir_bytes": 67108923,
+      "diag_final_ir_over_limit_bytes": 59,
+      "diag_growth_ratio": 101.53818675,
+      "diag_input_times_128": 84598144,
+      "diag_over_128x": false,
+      "diag_report_clean": true,
+      "diag_pass_transformations": {
+        "substitution": 1,
+        "bcf": 1448,
+        "flattening": 46
+      },
+      "diag_pass_transformed_functions": {
+        "substitution": 1,
+        "bcf": 46,
+        "flattening": 46
+      },
+      "diag_plugin_wall_seconds": 2.525,
+      "diag_plugin_peak_rss_bytes": 235085824,
+      "lineending_window_bytes": 123,
+      "lineending_window_feasible": true,
+      "actual_obf_exit": 2,
+      "actual_obf_code": "X11-CLI-OBF-007",
+      "actual_obf_stage": "ir-growth-or-size",
+      "actual_obf_wall_seconds": 22.95,
+      "actual_obf_peak_rss_bytes": 377135104,
+      "actual_old_exe_bytes": 7009704,
+      "actual_old_exe_sha256": "7d915500dad64d478b66dcfffa0555b138e70653680256148f78c881950c3c48",
+      "actual_old_exe_runs_after": true,
+      "actual_no_new_entries": true,
+      "actual_no_new_ir": true,
+      "actual_no_staging_residue": true,
+      "actual_no_success_cache": true,
+      "calibration_hashes_match": true,
+      "cleanup_files": 40,
+      "cleanup_bytes": 120742104
+    }
+  },
+  "windows_wsl_differences": {
+    "input_ir_bytes": {
+      "windows": 691230,
+      "wsl": 660923
+    },
+    "diag_final_ir_bytes": {
+      "windows": 67147283,
+      "wsl": 67108923
+    },
+    "diag_growth_ratio": {
+      "windows": 97.14173719,
+      "wsl": 101.53818675
+    },
+    "lineendings": "Windows fixed opt writes CRLF on every line; canonical_ir strips CR, so raw-canonical=755486 > startup 143, making raw<=64MiB && final>64MiB impossible and raw>64MiB trips process.rs .ll-size guard; Linux/WSL writes LF, raw-canonical=20 < startup 143 gives a 123-byte feasible window"
+  },
+  "uncovered": [
+    "macOS not run (no local macOS toolchain/host)",
+    "Windows actual CLI did not reach check_ir_size/ir-growth-or-size (time-or-memory-budget guard preempted); only independent replay measured final>64MiB and ratio<=128x",
+    "the sample uses one 6944-byte trailing string literal as a transparent 1-byte size-tuning knob (input+finals both contain it; measured code-only WSL shape5 growth is already ~102x)",
+    "single real CLI run per platform; RSS is 50ms polling lower bound, not instantaneous hard-peak proof",
+    "no independent review, release signoff, or product limit/plugin/manifest/SDK/runtime change"
+  ]
+}
