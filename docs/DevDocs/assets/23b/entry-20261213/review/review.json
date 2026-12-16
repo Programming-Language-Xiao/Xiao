@@ -3,13 +3,13 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-17",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "b1c6df73666fb96f0672edeb9331f87ac51b2558",
+  "reviewed_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "47a90d5b adds two evidence batches on unchanged product code (727d4ea8): (1) 18976bce ir-growth-64m: real WSL CLI input IR 660,923B -> diagnostic final 67,108,923B (+59B over 64MiB, 101.54x<=128x) returned X11-CLI-OBF-007/ir-growth-or-size; identity hashes match independent opt replay calibration; Windows same-source diagnostic final 67,147,283B (97.14x) but CRLF raw >64MiB tripped process.rs .ll-size guard returning time-or-memory-budget, honestly recorded as not reaching target stage. (2) 8f2ad1f4/0818e696/47a90d5b macOS arm64 deep CFG run 49893736704 success: 5 stress sources, 13 builds = 11 success / 2 rejected (wide-16/deep-8/deep-24 triple success + repeat cache hit; nested-loops OBF-008/zero-changed; condition-empty OBF-007/ir-growth-or-size); artifact 156 files byte-identical to imported v1; workflow now dispatch-only. New non-release-blocking findings C10 (medium: deep CFG allowed-rejection gate too broad / no per-sample expected outcome), C11 (low: check-contracts/README stale after push removal), C12 (low: ir-growth README phrasing overstates SUB transformation count). No release or full acceptance change.",
+  "observation_delta": "6ef29489 (parent a643582d) closes C13: cli/ts/src/ui/git.ts readGitStatus adds idempotent terminate() used by abort/timeout (onAbort) and 64KiB stdout/stderr cap; win32 spawns fixed args via env.ComSpec/process.env.ComSpec/cmd.exe [\"/d\",\"/s\",\"/c\", taskkill, \"/PID\", String(child.pid), \"/T\", \"/F\"] with taskkill = <SystemRoot>\\System32\\taskkill.exe (SystemRoot/windir from env then process.env, else PATH taskkill) (shell:false; numeric PID only; no user input or concatenation; stdio ignore), and child.kill() fallback on taskkill exit/error/spawn throw; non-win32 unchanged child.kill(); parse/diagnostic/250ms timeout/64KiB caps/exit-code contract unchanged. git.test.ts adds two Windows-only fake git.cmd -> Bun grandchild PID orphan regressions (3000ms timeout and 70KiB output cap) checked via cmd-wrapped tasklist; skipped on WSL. cli-suite evidence adds C13 logs plus README/summary C13 sections; old evidence byte-identical; old logs unchanged. Independent reruns: Windows git.test.ts 6 pass/0 fail/22 expect; full Windows CLI 267 pass/5 skip/0 fail/1353 expect (272 tests/37 files, 90.20s); WSL full CLI 264 pass/8 skip/0 fail/1343 expect (272 tests/37 files, 30.42s) and git.test.ts 4 pass/2 skip/0 fail/16 expect; tsc --noEmit Windows/WSL exit 0. Independent probes: old child.kill on cmd leaves PING.EXE alive 1.2s; fixed timeout path returned timeout in 1522ms with new PING gone; 70KiB stdout/stderr helper paths returned failed in ~200ms with helper gone. C13 closed; no new findings (non-blocking observations: taskkill failure/absence fallback only kills cmd, fake-SystemRoot probe left helper alive; taskkill path unquoted from trusted env; killer has no timeout). 6ef29489 is local commit only (branch ahead of origin/codex/23a-ollvm-probe by 1, not pushed), so no CI for it; a643582d workspace gates run 49910321638 now independently rechecked completed/success. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E blocked.",
   "findings": [
     {
       "id": "R1",
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Substantial evidence now covers: macOS arm64 v1/edge TLS incl. trusted wrong SAN, close/drain and 3x4 concurrency; Windows/WSL edge; bounded txn-kill and cache/disk fault recovery; real >64MiB input-IR rejection on Windows/WSL (input-ir-size); real input<=64MiB amplified final IR >64MiB rejection on WSL (ir-growth-64m, 18976bce: input 660,923B, diagnostic final 67,108,923B=64MiB+59B, ratio 101.53818675x<=128x, actual CLI exit2 X11-CLI-OBF-007/ir-growth-or-size, identity calibration hashes match; Windows same source diagnostic final 67,147,283B/97.14x but CRLF raw 67,902,626B tripped .ll-size guard returning time-or-memory-budget, so Windows actual target stage was NOT hit and is honestly recorded as partial); macOS arm64 deep/adversarial CFG light probe (run 49893736704, 13 builds 11 success/2 rejected: wide-16/deep-8/deep-24 triple success with repeat cache hit/identity/IR<=128x<=64MiB, nested-loops OBF-008/zero-changed, condition-empty OBF-007/ir-growth-or-size, old EXE/no new IR/cache protections). Still open: Windows actual ir-growth-or-size at >64MiB (guard preempts), macOS >64MiB, obfuscated internal resource counters zero, macOS 1B material/fault/transaction matrix, actual EH load, power-loss/filesystem-crash proof (process kills only), full lifecycle/cache/fault matrix, archived full CLI suite failures, and deep CFG probe per-sample expected-outcome gate (C10).",
+      "assessment": "Substantial evidence now covers: macOS arm64 v1/edge TLS incl. trusted wrong SAN, close/drain and 3x4 concurrency; Windows/WSL edge; bounded txn-kill and cache/disk fault recovery; real >64MiB input-IR rejection on Windows/WSL (input-ir-size); real input<=64MiB amplified final IR >64MiB rejection on WSL (ir-growth-64m, 18976bce: input 660,923B, diagnostic final 67,108,923B=64MiB+59B, ratio 101.53818675x<=128x, actual CLI exit2 X11-CLI-OBF-007/ir-growth-or-size, identity calibration hashes match; Windows same source diagnostic final 67,147,283B/97.14x but CRLF raw 67,902,626B tripped .ll-size guard returning time-or-memory-budget, so Windows actual target stage was NOT hit and is honestly recorded as partial); macOS arm64 deep/adversarial CFG light probe (run 49893736704, 13 builds 11 success/2 rejected: wide-16/deep-8/deep-24 triple success with repeat cache hit/identity/IR<=128x<=64MiB, nested-loops OBF-008/zero-changed, condition-empty OBF-007/ir-growth-or-size, old EXE/no new IR/cache protections). Still open: Windows actual ir-growth-or-size at >64MiB (guard preempts), macOS >64MiB, obfuscated internal resource counters zero, macOS 1B material/fault/transaction matrix, actual EH load, power-loss/filesystem-crash proof (process kills only), full lifecycle/cache/fault matrix, and macOS full CLI suite (Windows 265/5/0 and WSL 264/6/0 CLI suites now green in a643582d; C10 closed by b1c6df73).",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -184,7 +184,7 @@
     }
   },
   "not_covered": [
-    "Obfuscated internal HTTP/TLS resource counters zero (not_run without ABI/production backdoor), TLS concurrency beyond 3x4, other pass combinations including optional -O1 -fla, archived full CLI suite failures (Windows 1 / WSL 9), macOS adversarial/deep CFG coverage beyond the 5 O0 triple-pass stress sources light probe (no performance matrix, runtime RSS/throughput), and macOS edge coverage is limited to plain/FLA/triple-pass O0 seed 1 (macOS v1 has plain/FLA/BCF/SUB/triple)",
+    "Obfuscated internal HTTP/TLS resource counters zero (not_run without ABI/production backdoor), TLS concurrency beyond 3x4, other pass combinations including optional -O1 -fla, macOS full CLI suite not run (Windows 267 pass/5 skip/0 fail and WSL 264 pass/8 skip/0 fail on 6ef29489), macOS adversarial/deep CFG coverage beyond the 5 O0 triple-pass stress sources light probe (no performance matrix, runtime RSS/throughput), and macOS edge coverage is limited to plain/FLA/triple-pass O0 seed 1 (macOS v1 has plain/FLA/BCF/SUB/triple)",
     "Real final IR >64MiB under input<=64MiB: WSL hit X11-CLI-OBF-007/ir-growth-or-size (diagnostic final 67,108,923B=64MiB+59B, 101.54x<=128x, calibration identity hashes matched); Windows same source diagnostic 67,147,283B/97.14x was preempted by CRLF raw>64MiB .ll-size guard returning time-or-memory-budget (Windows actual target stage not hit); macOS >64MiB not tested",
     "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
     "macOS 1B material, accepted-identity fault and transaction matrix",
@@ -193,10 +193,11 @@
     "Whole-compiler hard RSS/identity processing time proof (plain --emit-llvm diagnostic exceeded 1GiB; sampled rejection tree RSS was 569MB/745MB, ir-64m WSL 359.7MiB/Windows 290.8MiB are polling lower bounds)",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "Deep CFG probe per-sample expected-outcome regression gate (C10), refreshed local workflow contract/docs (C11), and ir-growth README phrasing precision (C12)"
+    "macOS full CLI suite, typecheck and focused rerun on 6ef29489 (non-win32 path unchanged; WSL suite, git.test.ts skip and typecheck verified)",
+    "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/deep_cfg_c10_c12_fix_reassessment",
-  "input_inventory": "review.json#/deep_cfg_c10_c12_fix_reassessment",
+  "independent_checks": "review.json#/c13_process_tree_fix_reassessment",
+  "input_inventory": "review.json#/c13_process_tree_fix_reassessment",
   "report": "README.md",
   "history": [
     {
@@ -2403,6 +2404,102 @@
         "C11",
         "C12"
       ]
+    },
+    {
+      "reviewed_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "open"
+      },
+      "basis": "cli_suite_reassessment",
+      "independent_checks": "review.json#/cli_suite_reassessment",
+      "input_inventory": "review.json#/cli_suite_reassessment",
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R5",
+        "C13"
+      ],
+      "findings_closed": [],
+      "findings_opened": [
+        "C13"
+      ]
+    },
+    {
+      "reviewed_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed"
+      },
+      "basis": "c13_process_tree_fix_reassessment",
+      "independent_checks": "review.json#/c13_process_tree_fix_reassessment",
+      "input_inventory": "review.json#/c13_process_tree_fix_reassessment",
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R5"
+      ],
+      "findings_closed": [
+        "C13"
+      ]
     }
   ],
   "reviewed_commits": [
@@ -2428,7 +2525,9 @@
     "8f2ad1f4",
     "0818e696",
     "47a90d5b",
-    "b1c6df73"
+    "b1c6df73",
+    "a643582d",
+    "6ef29489"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2708,10 +2807,28 @@
       "reproduced_this_session": true,
       "assessment": "b1c6df73 rewords ir-growth-64m/README.md line 26 to state every function has per-pass records with no skips, bcf/fla transform 46/46, and substitution transforms only xiao_entry (1/46). Independent check of wsl/probe.json and windows/probe.json report.passes confirms substitution records=46, transformed_functions=[xiao_entry], transformations_total=1; bcf/fla transform 46/46. Consistent with README line 12 and line 98. Closed.",
       "closed_at_head": "b1c6df73666fb96f0672edeb9331f87ac51b2558"
+    },
+    {
+      "id": "C13",
+      "severity": "low",
+      "status": "closed",
+      "type": "windows_cmd_wrapper_child_process_tree_cleanup",
+      "location": "cli/ts/src/ui/git.ts::readGitStatus (win32 cmd spawn; onAbort, collect output-cap and error paths)",
+      "condition": "Windows readGitStatus spawns cmd.exe as an intermediate process; timeout (250ms), AbortSignal abort and 64KiB output-cap paths call child.kill(), which on Windows terminates only the direct cmd.exe process and not its git.exe child.",
+      "minimal_repro": "Independent review script spawned cmd.exe /d /s /c ping -n 30 127.0.0.1 using node:child_process.spawn(shell:false), waited 700ms, called child.kill(), then waited 700ms: the spawned PING.EXE PID was still alive (cleaned with taskkill /F). Same spawn/kill structure as git.ts.",
+      "impact": "Probe result/diagnostic still returns immediately on timeout/abort/output-cap and no untrusted input is involved, but a git.exe grandchild can outlive the killed cmd.exe until natural exit; previously direct-spawn killed git.exe itself. Read-only short-lived git status and trusted-local environment limit impact; no wrong output/diagnostic or data corruption reproduced.",
+      "blocks": [],
+      "current_blocks": [],
+      "recommendation": "Terminate the Windows process tree for timeout/abort/output-cap (Job Object with KILL_ON_JOB_CLOSE or taskkill /T /F /PID), or avoid the cmd intermediary on kill; add an orphan-process assertion to Windows cold/timeout tests.",
+      "reproduced_this_session": true,
+      "synthetic_reproduction_only": true,
+      "assessment": "6ef29489 adds idempotent terminate() in readGitStatus: win32 spawns fixed args cmd /d /s /c <SystemRoot>\\System32\\taskkill.exe /PID <pid> /T /F (shell:false, numeric PID, env/process.env SystemRoot/windir fallback, stdio ignore), with child.kill() fallback on taskkill error/exit or spawn throw; non-win32 keeps child.kill(); abort/timeout (onAbort) and 64KiB stdout/stderr caps all call terminate; parse/diagnostic/timeout/cap/exit-code contracts unchanged. Independent reruns: Windows git.test.ts 6 pass/0 fail/22 expect; full CLI 267 pass/5 skip/0 fail/1353 expect; WSL full CLI 264 pass/8 skip/0 fail/1343 expect; both typechecks exit 0. Independent probes reproduce old cmd child.kill PING orphan surviving 1.2s, then verify fixed timeout path returns timeout at 1522ms with new PING gone and 70KiB stdout/stderr helper paths return failed in ~200ms with helper gone. Two new Windows-only tests cover timeout and 70KiB stdout orphan via cmd-wrapped tasklist; WSL skips them. Non-blocking robustness observations (not new findings): taskkill failure/absence fallback only kills cmd (fake-SystemRoot probe left helper alive), killer has no independent timeout, taskkill path is unquoted and sourced from caller env (same trusted-local env boundary as ComSpec/PATH). Normal Windows path verified; closed.",
+      "opened_at_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+      "closed_at_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453"
     }
   ],
-  "reviewed_code_head": "727d4ea8605e7bf1f513c1a6710d0f59fa15571c",
-  "evidence_commit": "b1c6df73666fb96f0672edeb9331f87ac51b2558",
+  "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+  "evidence_commit": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2734,7 +2851,8 @@
     "C9": "closed",
     "C10": "closed",
     "C11": "closed",
-    "C12": "closed"
+    "C12": "closed",
+    "C13": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2790,9 +2908,9 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; C10/C11/C12 are closed and do not expand scope",
+    "23D": "limited draft documentation only; C13 low is closed and no new findings; scope unchanged",
     "23E": "blocked",
-    "23C": "continue targeted remediation/evidence: WSL real ir-growth-or-size rejection and macOS arm64 deep/adversarial CFG light probe evidenced and C10/C11/C12 closed; remaining: Windows actual ir-growth-or-size, macOS 1B/material cache/fault, actual EH load, obfuscated internal resource zero, power-loss/FS crash, full CLI suite, TAPI/system dylib, resource hard boundary, R2/R3/R5 source/license/signature/final review"
+    "23C": "continue targeted remediation/evidence: CLI suite Windows 267/5/0 and WSL 264/8/0 green with C13 Windows process-tree cleanup verified and C13 closed; macOS full CLI suite not run; remaining: Windows actual ir-growth-or-size, macOS 1B/material cache/fault, actual EH load, obfuscated internal resource zero, power-loss/FS crash, TAPI/system dylib, resource hard boundary, R2/R3/R5 source/license/signature/final review"
   },
   "final_23c_review": {
     "inputs": {
@@ -4531,6 +4649,377 @@
       ],
       "medium": [
         "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "cli_suite_reassessment": {
+    "reviewed_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "date": "2026-12-17",
+    "base_reviewed_head": "21cf343fec3f9c11cc19282137adc3818f73a88d",
+    "reviewed_code_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "evidence_commit": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "reviewed_commits": [
+      "a643582d"
+    ],
+    "changed_files": [
+      "cli/ts/src/environments/activation.test.ts (M)",
+      "cli/ts/src/main.test.ts (M)",
+      "cli/ts/src/repl/multiline.test.ts (M)",
+      "cli/ts/src/ui/git.test.ts (M)",
+      "cli/ts/src/ui/git.ts (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/README.md (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/commands.txt (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/docs.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/layout.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-after.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-before.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-focused.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-typecheck.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/root-cause-evidence.txt (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/summary.json (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/usedocs.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-after.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-before-restricted-policy.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-before.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-focused.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-typecheck.log (A)"
+    ],
+    "changed_files_basis": "git show --stat a643582d: 21 files, 1539 insertions/43 deletions; 5 cli/ts files plus 16 new files under docs/DevDocs/assets/23c/entry-20261215/cli-suite/. No product Rust/core, ABI, manifest, policy, acceptance record or old archived evidence modified; git diff 21cf343f..a643582d -- docs/DevDocs/assets/23c/entry-20261215 lists only cli-suite/ additions. Review-only edits at this HEAD: review.json and README.md, not committed/pushed.",
+    "product_change_review": {
+      "file": "cli/ts/src/ui/git.ts",
+      "sha256": "6c548ef23bd0e68306b0214c7bcfe2c8578fe7044dd86cde17bbd410c030e4c3",
+      "win32_command": "env.ComSpec ?? process.env.ComSpec ?? \"cmd.exe\"",
+      "win32_args": [
+        "/d",
+        "/s",
+        "/c",
+        "git",
+        "status",
+        "--porcelain=v2",
+        "--branch"
+      ],
+      "spawn_options": "shell:false, windowsHide:true, cwd/env passed via spawn options, stdio [ignore, pipe, pipe]",
+      "injection_assessment": "Fixed constant args; no shell string concatenation and no user input in command line; cwd/env not interpolated; /d disables AutoRun; /s fixes quote stripping; fixed args contain no metacharacters. ComSpec/PATH/PATHEXT resolution stays within caller/trusted-local environment (cmd may select git.cmd/git.bat on PATH) and is not untrusted-input forwarding.",
+      "comspec_and_path_semantics": "Uses env.ComSpec from options.env first, then process.env.ComSpec, then cmd.exe; empty-string ComSpec would fail spawn ENOENT -> unavailable (not observed in real paths). Non-empty fallback is caller-controlled env, same trust class as PATH; no new untrusted channel.",
+      "non_win32_unchanged": true,
+      "enoent_mapping": "win32 only: code !== null && stdout === '' && stderr matches /(?:'git'|\"git\")/iu -> Error {code:'ENOENT'} -> diagnostic unavailable; otherwise failed with stderr preserved (not-repository substring contract unchanged).",
+      "independent_missing_git_probe": "probeGitSummary(tempdir, {env:{...process.env, PATH:'C:\\\\Windows\\\\System32', ComSpec:process.env.ComSpec}, timeoutMs:5000}) returned {summary:null, diagnostic:{code:'X11-REPL-GIT-001', reason:'unavailable'}}.",
+      "heuristic_note": "Quoted-'git' text match is locale/format dependent and broader than a dedicated cmd not-found phrase; a non-zero git error with empty stdout and quoted 'git' in stderr could map to unavailable. No realistic false-positive reproduction; existing missing/not-repository tests inject runStatus rather than exercising real cmd missing path.",
+      "output_timeout_abort_contract": "parseGitStatus, 250ms timeout race, AbortSignal cancellation, 64KiB stdout/stderr caps, exit-code 0 parse and non-zero failed diagnostic remain unchanged; externally observable probe result contract preserved.",
+      "c13_new_finding": "Windows cmd intermediary: child.kill() terminates only cmd.exe; independently reproduced ping grandchild surviving 700ms after kill. See new_findings#/C13; low, open, non-blocking."
+    },
+    "test_change_review": {
+      "git_test": {
+        "file": "cli/ts/src/ui/git.test.ts",
+        "sha256": "c1be9f040035d7f6e9dab604907398745fdaa6b3b2428a49e4bf844ee998987e",
+        "change": "Windows cold child spawned via [ComSpec ?? cmd.exe, /d, /s, /c, process.execPath, scriptPath] with script written to temp probe.ts; non-Windows direct process.execPath script; existing mingw64 PATH budget relaxation retained.",
+        "assertions_preserved": true,
+        "assessment": "Cold child is still a fresh Bun process loading git.ts and first-calling probeGitSummary; asserts exit 0, empty stderr, elapsed < spawnBudgetMs, branch main/ahead null/behind null, second probe, detached no-branch; temp cleanup retained. No skip/assertion weakened; writing probe.ts in temp repo does not affect parsed branch header."
+      },
+      "multiline_test": {
+        "file": "cli/ts/src/repl/multiline.test.ts",
+        "sha256": "4aec37319f26b0328ba0a06ab744cb8fc5821520ecb3bed23af8ed5ad1b9d70d",
+        "change": "8 failing tests replace fixed setTimeout(0/5/10/15/20) with existing waitFor (2s deadline, throws) on raw-mode/data-listener readiness, visible confirm state, rendered output/error/resize, raw restoration; two tests add printed buffer only for sync.",
+        "assertions_preserved": true,
+        "assessment": "All original expects (exit codes, state.lines, commands, requests, raw mode restore, terminal sequences, error text, title redraw) retained; no skip/timeout change. Some untouched tests keep fixed sleeps (pre-existing, not failing)."
+      },
+      "main_test": {
+        "file": "cli/ts/src/main.test.ts",
+        "sha256": "b055abb5e3e848b6ebc703905e8dc5190154570f40e40774fe1d1cfdd9d34f47",
+        "change": "--inLF test replaces three fixed sleeps with waitFor on ready, confirm state, rendered output; existing waitFor helper used.",
+        "assertions_preserved": true
+      },
+      "activation_test": {
+        "file": "cli/ts/src/environments/activation.test.ts",
+        "sha256": "5aabbcf68511232abe0300a5e616cf63d629db4ab79620a13c76594cca53a33b",
+        "change": "powershell.exe child for test-created hook.ps1 adds -ExecutionPolicy Bypass only; product activation scripts and assertions untouched.",
+        "assertions_preserved": true,
+        "policy_note": "Restricted machine previously failed 12 PowerShell activation tests; independent Windows run now 13 pass/4 skip."
+      }
+    },
+    "evidence_verification": {
+      "legacy_failure_logs": {
+        "windows_old": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/ts-tests.log: 264 pass/5 skip/1 fail; only fail 冷进程首次探测及时返回真实无上游分支 exit 143 @2280.89ms (2000ms deadline).",
+        "wsl_old": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/linux-ts-tests.log: 255 pass/6 skip/9 fail; matches summary.json list."
+      },
+      "cli_suite_logs": {
+        "windows-before-restricted-policy.log": "252 pass/5 skip/13 fail (1 git cold + 12 powershell activation under default Restricted policy)",
+        "windows-before.log": "264 pass/5 skip/1 fail with PSExecutionPolicyPreference=Bypass; exit 143 @2318.90ms",
+        "windows-after.log": "265 pass/5 skip/0 fail; 1347 expect; 270 tests/37 files; 85.39s",
+        "linux-before.log": "256 pass/6 skip/8 fail; old log 9th failure occasionally passed as disclosed timing flake",
+        "linux-after.log": "264 pass/6 skip/0 fail; 1343 expect; 270 tests/37 files; 28.84s",
+        "focused": "windows-focused.log and linux-focused.log both 30 pass/0 fail/316 expect",
+        "typecheck": "windows-typecheck.log and linux-typecheck.log 0 bytes with recorded exit 0",
+        "docs_gates": "docs.log/usedocs.log/layout.log all pass; WSL layout not run per documented convention"
+      },
+      "summary_consistency": "summary.json head is baseline 21cf343f, legacy pass/skip/fail and reproduced before/after counts match archived logs; root-cause-evidence.txt contains Bun direct-spawn ~10s vs cmd ~0.1-0.2s and real CLI 20841ms -> 877ms comparison.",
+      "old_evidence_unchanged": {
+        "tls_cancel_ts_tests_sha256_21cf343f_and_a643582d": "89b92a6be7f4e0d6a707d61f0cc7f8a2f4c656e4e6359c829cbee3e04ae577e8",
+        "tls_cancel_linux_ts_tests_sha256_21cf343f_and_a643582d": "dbe6461d95afecad30cb0c4a609807d9ad40aafc246599c6ad7a68724715d86e",
+        "other_old_evidence_modified": false
+      }
+    },
+    "independent_reruns": {
+      "windows_cli_suite": "bun test cli/ts: 265 pass/5 skip/0 fail/1347 expect, 270 tests/37 files, 83.75s, exit 0",
+      "wsl_cli_suite": "Ubuntu-26.04 bun test cli/ts: 264 pass/6 skip/0 fail/1343 expect, 270 tests/37 files, 30.06s, exit 0",
+      "typecheck": "bun x tsc --noEmit -p tsconfig.json: Windows exit 0; WSL exit 0",
+      "focused": "Windows and WSL commands/index.test.ts + commands/parser.test.ts: 30 pass/0 fail/316 expect each (WSL 18.47s)",
+      "direct_tests_windows": "git.test.ts 4 pass/0 fail/16 expect (2.20s); activation.test.ts 13 pass/4 skip/0 fail (77.61s); multiline.test.ts + main.test.ts 41 pass/0 fail/166 expect (1.69s)",
+      "docs_gates_windows": "check:docs exit 0, check:usedocs exit 0, check:layout exit 0",
+      "real_cli_cold_probe_windows": "with temp global.xiao CLI.git.summary=true and empty stdin: ~671ms, prompt only, no X11-REPL-GIT-001 timeout; temp cwd was not a git repository so this demonstrates no 20s timeout, not branch summary rendering",
+      "missing_git_cmd_probe": "PATH=C:\\\\Windows\\\\System32 temp dir -> diagnostic unavailable as described above",
+      "cmd_grandchild_kill_probe": "cmd /d /s /c ping -n 30 127.0.0.1; child.kill() after 700ms; spawned PING.EXE still alive at +700ms, manually killed -> C13 reproduction",
+      "wsl_independently_rerun": true,
+      "macos_full_cli_suite": "not run"
+    },
+    "ci": {
+      "a643582d_workspace_gates": {
+        "run_id": "49910321638",
+        "workflow": "Xiao workspace gates",
+        "event": "push",
+        "head_sha": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+        "status_at_2026_12_16T21_43Z": "in_progress",
+        "conclusion": null,
+        "jobs": "Linux workspace gates in_progress at Run workspace gates (Setup Rust success; cache/run/post steps pending/in_progress)",
+        "counted_as_pass": false
+      },
+      "maintenance_triggered": false,
+      "maintenance_paths_basis": ".github/workflows/maintenance-regression.yml push.paths includes .github/workflows/maintenance-regression.yml, core/rust/**, tests/fuzz/**, tests/benchmarks/**, tests/fixtures/**, docs/UseDocs/library/**, specific tools/gates/*, docs/DevDocs/assets/20o-* paths and stdlib/**; a643582d changes only cli/ts/** and docs/DevDocs/assets/23c/entry-20261215/cli-suite/**, none matched. gh api runs?head_sha=a643582d... returned only run 49910321638.",
+      "workspace_gates_trigger_basis": "workspace-gates push.paths includes cli/** and docs/**, so 49910321638 was triggered.",
+      "previous_21cf343f_workspace_gates": {
+        "run_id": "49900426934",
+        "conclusion": "success",
+        "verified_via": "gh run view"
+      }
+    },
+    "new_findings": [
+      "C13"
+    ],
+    "observed_minor_notes": [
+      "cli-suite/README.md:7 says 未 commit/push while the evidence is now committed by a643582d; prior evidence READMEs typically clarify 执行期间未 commit/push，本证据目录由 <commit> 提交入库; wording-only suggestion, not a defect.",
+      "ENOENT mapping uses a loose quoted-'git' stderr heuristic and has no direct unit test through real cmd missing-git path (existing missing test injects runStatus); real cmd missing-git was manually verified to produce unavailable.",
+      "git.test.ts cold/timeout coverage asserts result and elapsed but not absence of orphaned child processes on Windows; C13 was found by independent probe, not by this suite.",
+      "WSL layout gate remains Windows-authoritative per documented convention; macOS full CLI suite/typecheck/focused not run in this batch.",
+      "windows-after.log and linux-after.log omit per-test lines (summary-only like old logs); counts, expect totals, file totals and durations match independent reruns."
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS full CLI suite (Windows/WSL full CLI suite now green)",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [
+        "C13 Windows cmd-wrapper abort/timeout/64KiB-cap kills only cmd.exe and can leave git.exe grandchild until natural exit (open, non-blocking)"
+      ],
+      "stage_23e_allowed": false
+    },
+    "conclusions": "a643582d fixes the archived CLI suite failures with bounded Windows git transport and race-eliminating test changes, without weakening assertions, modifying old evidence, or changing non-Windows behavior. Independent Windows/WSL full CLI suites (265/5/0 and 264/6/0), typecheck, focused tests and docs gates pass; old evidence hashes unchanged. New C13 low (open) documents a Windows cmd-wrapper process-tree cleanup residual that does not alter probe result/diagnostic contract and is non-blocking. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E remains blocked by R2/R3/R5 high and R4/R7/R8 medium (plus C13 low).",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "independent_checks": "review.json#/cli_suite_reassessment",
+    "input_inventory": "review.json#/cli_suite_reassessment"
+  },
+  "final_23c_review_a643582d": {
+    "reviewed_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "reviewed_code_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "evidence_commit": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "assessments": "review.json#/cli_suite_reassessment",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [
+        "C13 Windows cmd-wrapper abort/timeout/64KiB-cap kills only cmd.exe and can leave git.exe grandchild until natural exit (open, non-blocking)"
+      ],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "c13_process_tree_fix_reassessment": {
+    "reviewed_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "date": "2026-12-17",
+    "base_reviewed_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+    "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "evidence_commit": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "reviewed_commits": [
+      "6ef29489"
+    ],
+    "changed_files": [
+      "cli/ts/src/ui/git.test.ts (M)",
+      "cli/ts/src/ui/git.ts (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/c13-orphan-check.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/docs-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/layout-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-after-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-focused-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/linux-typecheck-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/summary.json (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/usedocs-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-after-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-focused-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-git-c13.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/windows-typecheck-c13.log (A)"
+    ],
+    "changed_files_basis": "git show --stat 6ef29489: 15 files, 702 insertions/5 deletions; product/test files are git.ts (+28/-2) and git.test.ts (+87/-1); evidence is cli-suite README.md + summary.json modified and 11 new C13 logs. No files outside cli/ts/src/ui and docs/DevDocs/assets/23c/entry-20261215/cli-suite changed; old evidence logs in cli-suite are byte-identical between a643582d and 6ef29489; no Rust/core, core protocol, ABI, manifest, policy or acceptance record changed. Review-only edits to review.json/README.md this round, not committed/pushed.",
+    "product_change_review": {
+      "file": "cli/ts/src/ui/git.ts",
+      "sha256": "2e9f5ee29f557bb550e01a3845fe99aefb71ab09a2ad0ab3dd2211a4b81d402e",
+      "base_sha256_a643582d": "6c548ef23bd0e68306b0214c7bcfe2c8578fe7044dd86cde17bbd410c030e4c3",
+      "diff_scope": "Adds `let terminated = false` and terminate() helper; onAbort (250ms timeout abort) and collect() 64KiB stdout/stderr cap call terminate() instead of child.kill(). Windows git spawn command/args, non-win32 path, parseGitStatus, diagnostics, timeout and output caps unchanged; normal successful path does not call terminate.",
+      "terminate_implementation": "const systemRoot = env.SystemRoot ?? env.windir ?? process.env.SystemRoot ?? process.env.windir; taskkill = systemRoot === undefined ? \"taskkill\" : `${systemRoot}\\\\System32\\\\taskkill.exe`; fallback = () => { child.kill(); }; try { killer = spawn(env.ComSpec ?? process.env.ComSpec ?? \"cmd.exe\", [\"/d\",\"/s\",\"/c\", taskkill, \"/PID\", String(child.pid), \"/T\", \"/F\"], { env, shell: false, windowsHide: true, stdio: \"ignore\" }); killer.once(\"error\", fallback); killer.once(\"exit\", fallback); } catch { fallback(); }",
+      "idempotency_and_race": "terminated is set true before spawning killer, so abort/output-cap/later data cannot launch duplicate killers; finish remains settled-idempotent, so first outcome wins and probe returns immediately on timeout or 64KiB cap without awaiting taskkill/child exit. child.kill() fallback runs only after taskkill exit/error (or sync spawn throw), avoiding killing cmd.exe before /T can see grandchildren. If natural exit races with terminate, taskkill may fail on an already-gone PID and fallback is harmless; no result/diagnostic race observed. child.pid === undefined falls back to direct child.kill().",
+      "injection_assessment": "Fixed /d /s /c taskkill /PID /T /F arguments; only variable is numeric child.pid; taskkill absolute path is built from env/process.env SystemRoot/windir (trusted local caller environment, same boundary as the existing ComSpec/PATH used for cmd git), not untrusted user input; no shell string concatenation. Residual edge: path is unquoted and caller env can alter SystemRoot/windir (spaces/metacharacters could break or change cmd interpretation), but a caller controlling env already controls ComSpec/PATH; no new boundary.",
+      "fallback_assessment": "On killer error/exit or synchronous spawn throw, fallback child.kill() terminates only the direct cmd.exe. Normal C:\\Windows\\System32\\taskkill.exe path verified to terminate the full tree (tests and independent ping/Bun helper probes). A deliberate fake SystemRoot=C:\\NoSuchRoot-C13 probe confirmed that when taskkill cannot run, the fallback returns timeout at 1526ms, kills cmd.exe, but leaves the grandchild Bun PID alive (manually cleaned). killer has no independent timeout. Recorded as non-blocking robustness observation, not a new finding; normal trusted Windows system path works.",
+      "non_win32": "process.platform !== \"win32\" or child.pid === undefined calls child.kill() only, unchanged from a643582d; no killer spawn on non-win32. WSL full CLI suite 264 pass/8 skip/0 fail/1343 expect and git.test.ts 4 pass/2 skip/0 fail/16 expect (the two new tests are Windows-only) confirm unchanged behavior.",
+      "contracts_preserved": "parseGitStatus, 250ms default deadline, AbortSignal abort, stdout/stderr 64KiB caps, exit-code mapping, X11-REPL-GIT-001 reason codes and immediate probe return contract unchanged; normal success path unchanged."
+    },
+    "test_change_review": {
+      "file": "cli/ts/src/ui/git.test.ts",
+      "sha256": "a1c98508a02e258105f0b2cfee02e540ba9b89d9fb4aa8409b3200c92ae8aab3",
+      "base_sha256_a643582d": "e5484871b6381e7a5b16b1616a285c4a4b449fcaed3ee07b1880de26ddd1839c",
+      "change": "Adds mkdir/readFile imports and processAlive/waitForPid/waitForExit/runFakeGitTreeCase helpers plus two skipIf(process.platform !== \"win32\") tests. Fake git.cmd launches a long-lived Bun grandchild that writes its PID; the timeout case (timeoutMs=3000) expects reason timeout; the 70KiB stdout case (timeoutMs=5000) expects reason failed; both assert summary null and poll cmd-wrapped tasklist for up to 10s for PID exit. finally kills leftover PID (taskkill /T /F) and removes temp dir.",
+      "existing_assertions_retained": "Existing cold-process, parse, missing/not-repository/timeout tests unchanged; WSL run 4 pass/2 skip/0 fail/16 expect (Windows-only new cases skipped).",
+      "coverage_gaps": "Separate stderr>64KiB case not added (same collect/terminate path as stdout; independently verified by this review probe). Taskkill-failure fallback path not asserted by suite."
+    },
+    "evidence_verification": {
+      "c13_logs": {
+        "windows-after-c13.log": "267 pass/5 skip/0 fail/1353 expect; 272 tests/37 files; 89.04s",
+        "windows-git-c13.log": "6 pass/0 fail/22 expect; 8.35s",
+        "windows-focused-c13.log": "30 pass/0 fail/316 expect",
+        "linux-after-c13.log": "264 pass/8 skip/0 fail/1343 expect; 272 tests/37 files; 29.92s",
+        "linux-focused-c13.log": "30 pass/0 fail/316 expect; 18.55s",
+        "typecheck": "windows-typecheck-c13.log and linux-typecheck-c13.log empty; recorded exit 0; independently rerun exit 0 both",
+        "docs_gates": "docs-c13.log/usedocs-c13.log/layout-c13.log pass messages recorded; not rerun this round (review-only edits)"
+      },
+      "c13_orphan_check_log": "c13-orphan-check.log: before-fix child.kill leaves PING.EXE PID 43548 alive at +1.2s; after-fix timeoutMs=2500 probe returns X11-REPL-GIT-001 timeout at elapsed=2520ms with PING.EXE PID 56316 observed during probe and absent 1.5s after return. tasklist Chinese messages appear mojibake in log; PID/timing evidence readable.",
+      "summary_consistency": "summary.json c13_process_tree_fix after counts match archived logs; original head 21cf343f baseline kept; C13 section's worktree_state and README.md:7 still describe the fix as uncommitted/in working tree, now stale after 6ef29489 commit (unpushed); wording-only, evidence files not modified.",
+      "old_evidence_unchanged": {
+        "rule": "git diff a643582d..6ef29489 under docs/DevDocs/assets/23c/entry-20261215 only lists cli-suite README.md, summary.json and new *-c13.log/c13-orphan-check.log; all previous cli-suite logs byte-identical.",
+        "commands.txt_sha256": "e48fa5c3db6482837d647a4f6d311bf4889c3ad8e676f174cafc888ce7f3c828",
+        "windows-after.log_sha256": "f4d62268be7e2da0ade018c6425d1386adcefa81c61480b50b75fde791536ffc",
+        "linux-after.log_sha256": "aa0322fb2f355f92ebf01512325ec8e002cef0a21ddb28fcd1dd97c61be61fab",
+        "windows-focused.log_sha256": "4e786992e530fe2944a37db57eac51de661f2c7bba9fbf15e086c6ff349331fe",
+        "other_old_evidence_modified": false
+      }
+    },
+    "independent_reruns": {
+      "windows_git_test": "pwsh bun test cli/ts/src/ui/git.test.ts: 6 pass/0 fail/22 expect, 8.54s, exit 0",
+      "windows_full_cli_suite": "pwsh bun test cli/ts: 267 pass/5 skip/0 fail/1353 expect, 272 tests/37 files, 90.20s, exit 0",
+      "wsl_git_test": "Ubuntu-26.04 bun test cli/ts/src/ui/git.test.ts: 4 pass/2 skip/0 fail/16 expect, 18.12s, exit 0",
+      "wsl_full_cli_suite": "Ubuntu-26.04 bun test cli/ts: 264 pass/8 skip/0 fail/1343 expect, 272 tests/37 files, 30.42s, exit 0",
+      "typecheck": "bun x tsc --noEmit -p tsconfig.json: Windows exit 0; WSL exit 0",
+      "independent_process_tree_probe": {
+        "old_behavior": "spawn cmd /d /s /c ping -n 30 127.0.0.1; child.kill() after 700ms; new PING.EXE remained alive 1.2s after kill (cleaned via taskkill).",
+        "timeout_path_ping": "fake git.cmd -> ping -n 30; probeGitSummary(timeoutMs=1500) returned {summary:null,diagnostic:{code:\"X11-REPL-GIT-001\",reason:\"timeout\"}} at 1522ms; new PING.EXE observed during probe and absent 1.2s after return.",
+        "stdout_cap_path": "fake git.cmd -> Bun helper writes PID, writes 70KiB stdout, sleeps; probe returned {summary:null,diagnostic:{code:\"X11-REPL-GIT-001\",reason:\"failed\"}} at 197ms; helper PID absent 1.2s later.",
+        "stderr_cap_path": "same helper writing 70KiB stderr; probe returned failed at 217ms; helper PID absent 1.2s later."
+      },
+      "fallback_probe": "fake SystemRoot=C:\\NoSuchRoot-C13 (nonexistent taskkill path): timeout path returned timeout at 1526ms, original cmd.exe killed by child.kill() fallback, helper Bun PID 13692 remained alive and required manual taskkill; confirms fallback only kills cmd in abnormal env, not normal system path.",
+      "macos": "not run (C13 change only affects win32 branch; two new tests are Windows-only; WSL verifies skip/non-win32 unchanged)."
+    },
+    "ci": {
+      "6ef29489_pushed": false,
+      "branch": "codex/23a-ollvm-probe ahead 1 of origin/codex/23a-ollvm-probe; origin at a643582d091af1af7080e1d9efec62b337c5a0d2",
+      "ci_for_6ef29489": "no CI run triggered because commit is local/unpushed",
+      "a643582d_workspace_gates_recheck": {
+        "run_id": "49910321638",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a643582d091af1af7080e1d9efec62b337c5a0d2",
+        "verified_via": "gh run view 49910321638 --json status,conclusion,headSha,displayTitle"
+      }
+    },
+    "c13_verification": {
+      "finding": "C13",
+      "status": "closed",
+      "closed_at_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+      "normal_windows_path": "verified by Windows git.test.ts timeout and 70KiB orphan cases plus independent ping/stdout/stderr probes; probe diagnostic remains immediate and contracts unchanged.",
+      "non_win32": "unchanged child.kill(); WSL full suite 264 pass/8 skip/0 fail and git.test.ts 4 pass/2 skip verified.",
+      "new_findings": [],
+      "fallback_observation": "taskkill failure/absence fallback only child.kill; unquoted path from trusted caller env; killer has no timeout. Non-blocking robustness note, normal Windows system path verified."
+    },
+    "new_findings": [],
+    "observed_minor_notes": [
+      "cli-suite/README.md:7 and summary.json c13_process_tree_fix.worktree_state/fix descriptions still say the C13 fix is only in working tree/not committed; 6ef29489 has committed it (unpushed). Wording-only; evidence files not modified.",
+      "c13-orphan-check.log tasklist Chinese messages appear mojibake (console encoding), but PID lines and timings are readable.",
+      "c13_process_tree_fix after notes say old evidence logs unchanged; confirmed. summary baseline head remains 21cf343f while new logs measure its fix commits.",
+      "Taskkill failure/absence fallback only child.kill (verified with fake SystemRoot), killer has no independent timeout, and taskkill path is unquoted from caller env; normal Windows SystemRoot path verified. Non-blocking residual robustness observations, not raised as a new finding.",
+      "macOS not run: C13 change only touches win32 branch and new tests are win32-only; WSL verifies skip and non-win32 unchanged."
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS full CLI suite (Windows/WSL full CLI suite now green)",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": []
+    },
+    "conclusions": "6ef29489 closes C13 low: Windows readGitStatus now invokes fixed-arg cmd-wrapped System32 taskkill /PID /T /F with child.kill() fallback, idempotently on timeout/abort and 64KiB stdout/stderr caps; non-win32 stays child.kill(); parsing/diagnostics/timeouts/caps unchanged. Independent Windows/WSL git.test.ts and full CLI suites, typechecks, and ping/Bun-helper orphan probes confirm the normal Windows tree-kill path and unchanged non-Windows path; old evidence is byte-identical. No new findings. Non-blocking robustness notes: taskkill failure/absence fallback only kills cmd, unquoted path from trusted env, no killer timeout. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E remains blocked by R2/R3/R5 high and R4/R7/R8 medium (C13 now closed).",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "independent_checks": "review.json#/c13_process_tree_fix_reassessment",
+    "input_inventory": "review.json#/c13_process_tree_fix_reassessment"
+  },
+  "final_23c_review_6ef29489": {
+    "reviewed_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "evidence_commit": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "assessments": "review.json#/c13_process_tree_fix_reassessment",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS full CLI suite",
         "R7 limited TAPI schema and system dylib content closure",
         "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
       ],

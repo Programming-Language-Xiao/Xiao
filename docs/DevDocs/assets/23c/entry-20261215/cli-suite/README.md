@@ -4,7 +4,7 @@
 - 范围：`cli/ts` 完整测试集（37 文件 / 270 项）、`bun x tsc --noEmit -p tsconfig.json`、
   `commands/index.test.ts` + `commands/parser.test.ts` 专项、文档门禁
   `check:docs` / `check:usedocs` / `check:layout`。
-- 原 CLI 全集修复已由中枢提交为 `a643582d`；后续 C13 进程树修复仍在工作树，未 commit/push；未修改协议/ABI/冻结契约；未修改 `crypto-cli/checks/` 等旧证据。
+- 原 CLI 全集修复已由中枢提交为 `a643582d`；后续 C13 进程树修复由中枢提交为 `6ef29489`；未修改协议/ABI/冻结契约；未修改 `crypto-cli/checks/` 等旧证据。
 
 ## 原始失败清单（旧日志）
 

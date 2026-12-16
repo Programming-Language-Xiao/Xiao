@@ -120,7 +120,7 @@
   "c13_process_tree_fix": {
     "finding": "C13 low: Windows git probe via cmd.exe only child.kill() on timeout/abort/64KiB output cap, leaving grandchild git.exe alive",
     "base_head": "a643582d",
-    "worktree_state": "C13 fix in working tree, not committed/pushed",
+    "worktree_state": "C13 fix committed by coordinator as 6ef29489 (pushed with review closure)",
     "fix": {
       "file": "cli/ts/src/ui/git.ts",
       "detail": "Unified idempotent terminate() used by abort (timeout) and 64KiB output cap; on win32 spawns fixed args cmd /d /s /c <SystemRoot>\\System32\\taskkill.exe /PID <pid> /T /F with stdio ignore (non-blocking), and child.kill() fallback after taskkill exit/error; non-win32 keeps child.kill(); parsing/diagnostics/timeout/output-cap/exit-code contracts unchanged.",
