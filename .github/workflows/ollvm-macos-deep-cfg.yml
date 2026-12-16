@@ -1,0 +1,152 @@
+name: OLLVM 23 isolated macOS arm64 deep CFG probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/23a-ollvm-probe]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollvm-macos-deep-cfg-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-deep-cfg-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_INCREMENTAL: 0
+    steps:
+      - name: Initialize isolated paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/23c-macos-deep-cfg-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$root/receipt/setup" "$root/prepare-receipt" "$root/work" "$root/target"
+          printf 'DEEP_ROOT=%s\nDEEP_WORK=%s\nDEEP_TARGET=%s\nDEEP_RECEIPT=%s\n' "$root" "$root/work" "$root/target" "$root/receipt" >> "$GITHUB_ENV"
+          printf 'OBF_WORK=%s\nOBF_RECEIPT=%s\n' "$root/prepare-work" "$root/prepare-receipt" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Record host tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            uname -a
+            sw_vers
+            xcodebuild -version
+            xcrun --show-sdk-path
+            rustc --version
+            cargo --version
+            bun --version
+            python3 --version
+            df -h "$RUNNER_TEMP"
+          } > "$DEEP_RECEIPT/setup/tool-versions.txt"
+          cat "$DEEP_RECEIPT/setup/tool-versions.txt"
+      - name: Prepare frozen LLVM, observer plugin and compiled manifest
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py > "$OBF_RECEIPT/prepare.log" 2>&1; then
+            tail -n 150 "$OBF_RECEIPT/prepare.log" || true
+            exit 1
+          fi
+          cmp "$OBF_RECEIPT/compiled-macos-manifest.json" core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json
+      - name: Build product xiao-core and runtime into isolated target
+        id: build
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ env.DEEP_TARGET }}
+        run: |
+          set -euo pipefail
+          if ! bun install --frozen-lockfile > "$DEEP_RECEIPT/setup/bun-install.log" 2>&1; then
+            tail -n 100 "$DEEP_RECEIPT/setup/bun-install.log" || true
+            exit 1
+          fi
+          if ! cargo build --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2 > "$DEEP_RECEIPT/setup/core-build.log" 2>&1; then
+            tail -n 150 "$DEEP_RECEIPT/setup/core-build.log" || true
+            exit 1
+          fi
+          if ! cargo build --locked --release --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib -j 2 > "$DEEP_RECEIPT/setup/runtime-build.log" 2>&1; then
+            tail -n 150 "$DEEP_RECEIPT/setup/runtime-build.log" || true
+            exit 1
+          fi
+          test -f "$DEEP_TARGET/debug/xiao-core"
+          test -f "$DEEP_TARGET/release/libxiao_runtime.a"
+          shasum -a 256 "$DEEP_TARGET/debug/xiao-core" | tee "$DEEP_RECEIPT/setup/core-sha256.txt"
+          shasum -a 256 "$DEEP_TARGET/release/libxiao_runtime.a" | tee "$DEEP_RECEIPT/setup/runtime-sha256.txt"
+      - name: Run actual Bun CLI macOS arm64 deep CFG stress probe
+        id: probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/probe-macos-deep-cfg.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --core "$DEEP_TARGET/debug/xiao-core" \
+            --runtime "$DEEP_TARGET/release/libxiao_runtime.a" \
+            --sdk "$OBF_SDK" \
+            --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" \
+            --work "$DEEP_WORK" \
+            --receipt "$DEEP_RECEIPT/probe" \
+            --summary "$DEEP_RECEIPT/macos-deep-cfg.json" \
+            > "$DEEP_RECEIPT/probe.stdout.log" 2> "$DEEP_RECEIPT/probe.stderr.log"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            tail -n 150 "$DEEP_RECEIPT/probe.stderr.log" || true
+            exit "$code"
+          fi
+      - name: Independently verify deep CFG probe receipt
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/verify-macos-deep-cfg.py \
+            --receipt "$DEEP_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" \
+            --output "$DEEP_RECEIPT/verification.json" \
+            > "$DEEP_RECEIPT/verify.stdout.log" 2> "$DEEP_RECEIPT/verify.stderr.log"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            tail -n 150 "$DEEP_RECEIPT/verify.stderr.log" || true
+            exit "$code"
+          fi
+          cat "$DEEP_RECEIPT/verify.stdout.log"
+      - name: Collect bounded receipt and reject secrets or oversize files
+        if: always()
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/finalize-macos-deep-cfg.py \
+            --receipt "$DEEP_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --prepare-receipt "$OBF_RECEIPT" \
+            --core "$DEEP_TARGET/debug/xiao-core" \
+            --runtime "$DEEP_TARGET/release/libxiao_runtime.a" \
+            --prepare-outcome "$PREPARE_OUTCOME" \
+            --build-outcome "$BUILD_OUTCOME" \
+            --probe-outcome "$PROBE_OUTCOME" \
+            --verify-outcome "$VERIFY_OUTCOME"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ollvm-macos-deep-cfg-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.DEEP_RECEIPT }}
+          if-no-files-found: error
+          retention-days: 30

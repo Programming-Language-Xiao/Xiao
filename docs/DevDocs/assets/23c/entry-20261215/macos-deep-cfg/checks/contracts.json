@@ -1,0 +1,61 @@
+{
+  "scope": "synthetic local contracts and receipt fixtures only, no macOS execution",
+  "workflow_contract": true,
+  "workflow": {
+    "runs_on": "macos-15",
+    "timeout_minutes": 120,
+    "push_branches": [
+      "codex/23a-ollvm-probe"
+    ],
+    "workflow_dispatch": true,
+    "steps": 11,
+    "referenced_paths": [
+      "docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py",
+      "docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/finalize-macos-deep-cfg.py",
+      "docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/probe-macos-deep-cfg.py",
+      "docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/verify-macos-deep-cfg.py"
+    ]
+  },
+  "probe_self_check": true,
+  "non_darwin_guard": {
+    "host": "win32/AMD64",
+    "tested": true,
+    "exit": 2,
+    "message": "requires macOS arm64",
+    "work_created": false
+  },
+  "sample_constants": true,
+  "allowed_rejections": 16,
+  "invalid_rejections_blocked": [
+    "old_preserved",
+    "no_new_ir",
+    "no_success_cache",
+    "repeat",
+    "code",
+    "stage",
+    "orphans",
+    "harness_timeout",
+    "cache_entries_after"
+  ],
+  "synthetic_receipt": {
+    "builds": 13,
+    "successes": 11,
+    "rejections": 2,
+    "tamper_cases": [
+      "success-stdout-mismatch",
+      "rejected-old-artifact-not-preserved",
+      "growth-over-128x",
+      "identity-core-mismatch",
+      "probe-file-1MiB",
+      "private-key-material"
+    ],
+    "verify_after_restore": true
+  },
+  "finalize": {
+    "oversize_setup_omitted": true,
+    "verify_after_finalize": true,
+    "private_key_quarantined_and_exit_1": true
+  },
+  "passed": true,
+  "macos_executed": false
+}

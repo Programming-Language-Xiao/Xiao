@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "scope": "local non-macOS pre-flight checks for 23C-MACOS-DEEP-CFG workflow, probe, verify and finalize; not macOS runtime evidence",
+  "macos_deep_cfg_status": "not_run",
+  "checks": {
+    "python_py_compile": {
+      "files": [
+        "probe-macos-deep-cfg.py",
+        "verify-macos-deep-cfg.py",
+        "finalize-macos-deep-cfg.py",
+        "check-contracts.py"
+      ],
+      "exit": 0,
+      "log": "py-compile.log"
+    },
+    "actionlint": {
+      "workflow": ".github/workflows/ollvm-macos-deep-cfg.yml",
+      "actionlint_version": "1.7.7",
+      "exit": 0,
+      "log": "actionlint.log"
+    },
+    "workflow_yaml_contract": {
+      "runs_on": "macos-15",
+      "timeout_minutes": 120,
+      "push_branches": [
+        "codex/23a-ollvm-probe"
+      ],
+      "workflow_dispatch": true,
+      "step_ids": [
+        "prepare",
+        "build",
+        "probe",
+        "verify"
+      ],
+      "always_upload_artifacts": [
+        "ollvm-macos-deep-cfg-${{ github.run_id }}-${{ github.run_attempt }}"
+      ],
+      "referenced_paths_exist": true,
+      "exit": 0,
+      "log": "workflow-contract.log"
+    },
+    "probe_non_darwin_guard": {
+      "host": "win32/AMD64",
+      "help_exit": 0,
+      "guard_message": "probe-macos-deep-cfg requires macOS arm64 (darwin/arm64); refusing to fabricate macOS evidence on win32/AMD64",
+      "guard_exit": 2,
+      "work_and_receipt_not_created": true
+    },
+    "synthetic_receipt_contracts": {
+      "log": "contracts.json",
+      "scope": "synthetic 13-build receipt (plain 5 + triple 5 + repeat 3; 11 success, 2 allowed rejections) and tamper fixtures only; not commit/not macOS evidence",
+      "verify_synthetic_receipt_exit": 0,
+      "tamper_cases_rejected": [
+        "success-stdout-mismatch",
+        "rejected-old-artifact-not-preserved",
+        "growth-over-128x",
+        "identity-core-mismatch",
+        "probe-file-1MiB",
+        "private-key-material"
+      ],
+      "verify_after_restore_exit": 0,
+      "finalize_oversize_setup_omitted_exit": 0,
+      "verify_after_finalize_exit": 0,
+      "finalize_private_key_rejected_exit": 1,
+      "private_key_quarantined": true,
+      "invalid_rejection_classes_blocked": 9,
+      "allowed_rejection_cells": 16
+    },
+    "docs_gates": {
+      "check_docs_exit": 0,
+      "check_usedocs_exit": 0,
+      "check_layout_exit": 0,
+      "log": "docs-gates.log"
+    }
+  },
+  "production_scope_unchanged": "no product Runtime/ABI/protocol/tool manifest/default capability/registry/128x/64MiB/300s/1GiB policy/root README changes; old macos evidence untouched; no commit/push/dispatch"
+}
