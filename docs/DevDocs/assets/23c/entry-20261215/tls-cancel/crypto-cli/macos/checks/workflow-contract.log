@@ -1,0 +1,9 @@
+$ python parse .github/workflows/ollvm-macos-tls.yml
+keys ['name', True, 'permissions', 'concurrency', 'jobs']
+on {'workflow_dispatch': None, 'push': {'branches': ['codex/23a-ollvm-probe']}}
+runs-on macos-15
+steps 12
+upload artifact: ollvm-macos-tls-${{ github.run_id }}-${{ github.run_attempt }} (if: always())
+referenced paths exist: prepare-macos-product.py, b8-runtime-archives.py, probe-macos-tls.py, verify-macos-tls.py, finalize-macos-tls.py, B7 fixtures, committed macos.json template
+workflow contract ok
+exit=0

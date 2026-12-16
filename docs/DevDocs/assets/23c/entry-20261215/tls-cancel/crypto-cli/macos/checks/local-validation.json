@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "local non-macOS pre-flight checks for 23C-MACOS-TLS workflow and scripts; not macOS runtime evidence",
+  "macos_tls_status": "not_run",
+  "checks": {
+    "python_py_compile": {
+      "files": [
+        "probe-macos-tls.py",
+        "verify-macos-tls.py",
+        "finalize-macos-tls.py"
+      ],
+      "exit": 0,
+      "log": "py-compile.log"
+    },
+    "actionlint": {
+      "workflow": ".github/workflows/ollvm-macos-tls.yml",
+      "actionlint_version": "1.7.7",
+      "exit": 0,
+      "log": "actionlint.log"
+    },
+    "workflow_yaml_contract": {
+      "runs_on": "macos-15",
+      "push_branches": [
+        "codex/23a-ollvm-probe"
+      ],
+      "workflow_dispatch": true,
+      "always_upload_artifact_name": "ollvm-macos-tls-${{ github.run_id }}-${{ github.run_attempt }}",
+      "referenced_paths_exist": true,
+      "exit": 0
+    },
+    "probe_non_darwin_guard": {
+      "host": "win32/AMD64",
+      "help_exit": 0,
+      "guard_message": "probe-macos-tls requires macOS arm64 (darwin/arm64); refusing to fabricate macOS evidence on win32/AMD64",
+      "guard_exit": 1,
+      "work_and_receipt_not_created": true
+    },
+    "synthetic_receipt_contracts": {
+      "note": "D:/Temp synthetic fixtures exercising verify-macos-tls.py and finalize-macos-tls.py logic only; not committed and not macOS evidence",
+      "verify_synthetic_receipt_exit": 0,
+      "finalize_bounded_copy_exit": 0,
+      "finalize_rejects_private_key_and_oversize_exit": 1,
+      "oversize_and_key_files_excluded_from_artifact": true
+    },
+    "docs_gates": {
+      "check_docs_exit": 0,
+      "check_usedocs_exit": 0,
+      "check_layout_exit": 0,
+      "log": "docs-gates.log"
+    }
+  },
+  "production_scope_unchanged": "no Runtime/ABI/protocol/manifest template/default capability/registry/128x policy/root README changes; old v5/v6 evidence untouched"
+}

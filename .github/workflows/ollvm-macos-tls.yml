@@ -1,0 +1,171 @@
+name: OLLVM 23 isolated macOS arm64 TLS probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/23a-ollvm-probe
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollvm-macos-tls-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-tls-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_INCREMENTAL: 0
+    steps:
+      - name: Initialize isolated paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/23c-macos-tls-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$root/receipt/setup" "$root/prepare-receipt" "$root/work"
+          printf 'TLS_ROOT=%s\nTLS_WORK=%s\nTLS_TARGET=%s\nTLS_RECEIPT=%s\n' "$root" "$root/work" "$root/target" "$root/receipt" >> "$GITHUB_ENV"
+          printf 'OBF_WORK=%s\nOBF_RECEIPT=%s\nFIXTURE_TARGET=%s\nFIXTURE_OUT=%s\n' "$root/prepare-work" "$root/prepare-receipt" "$root/fixture-target" "$root/fixture" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Record host tools and require Python TLS 1.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            uname -a
+            sw_vers
+            xcodebuild -version
+            xcrun --show-sdk-path
+            rustc --version
+            cargo --version
+            bun --version
+            python3 --version
+            python3 -c 'import ssl; assert ssl.HAS_TLSv1_3, ssl.OPENSSL_VERSION; print("python ssl", ssl.OPENSSL_VERSION, "TLS1.3", ssl.HAS_TLSv1_3)'
+            openssl version
+            df -h "$RUNNER_TEMP"
+          } > "$TLS_RECEIPT/setup/tool-versions.txt"
+          cat "$TLS_RECEIPT/setup/tool-versions.txt"
+      - name: Prepare frozen LLVM, observer plugin and compiled manifest
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py > "$OBF_RECEIPT/prepare.log" 2>&1; then
+            tail -n 150 "$OBF_RECEIPT/prepare.log" || true
+            exit 1
+          fi
+          cmp "$OBF_RECEIPT/compiled-macos-manifest.json" core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json
+          test -d "$OBF_SDK"
+      - name: Build product xiao-core into isolated target
+        id: build
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ env.TLS_TARGET }}
+        run: |
+          set -euo pipefail
+          if ! bun install --frozen-lockfile > "$TLS_RECEIPT/setup/bun-install.log" 2>&1; then
+            tail -n 100 "$TLS_RECEIPT/setup/bun-install.log" || true
+            exit 1
+          fi
+          if ! cargo build --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2 > "$TLS_RECEIPT/setup/core-build.log" 2>&1; then
+            tail -n 150 "$TLS_RECEIPT/setup/core-build.log" || true
+            exit 1
+          fi
+          test -f "$TLS_TARGET/debug/xiao-core"
+          shasum -a 256 "$TLS_TARGET/debug/xiao-core" | tee "$TLS_RECEIPT/setup/core-sha256.txt"
+      - name: Build isolated fixture Runtime and HTTP archives
+        id: fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XIAO_LLVM_AR="$OBF_SDK/bin/llvm-ar"
+          export XIAO_LLVM_NM="$OBF_SDK/bin/llvm-nm"
+          test -x "$XIAO_LLVM_AR"
+          test -x "$XIAO_LLVM_NM"
+          if ! python3 tools/gates/b8-runtime-archives.py --fixture --target aarch64-apple-darwin --target-dir "$FIXTURE_TARGET" --output-dir "$FIXTURE_OUT" > "$TLS_RECEIPT/setup/fixture-command.log" 2>&1; then
+            tail -n 100 "$TLS_RECEIPT/setup/fixture-command.log" || true
+            tail -n 150 "$FIXTURE_OUT/cargo.stderr.log" 2>/dev/null || true
+            exit 1
+          fi
+          test -f "$FIXTURE_OUT/archives.json"
+          test -f "$FIXTURE_OUT/libxiao_runtime.a"
+          test -f "$FIXTURE_OUT/http/libxiao_runtime_http.a"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("fixture archives", d["target"], d["features"], d["core_features"], d["core"]["sha256"], d["http"]["sha256"])' "$FIXTURE_OUT/archives.json"
+      - name: Run actual Bun CLI macOS arm64 TLS probe
+        id: probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/probe-macos-tls.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --core "$TLS_TARGET/debug/xiao-core" \
+            --runtime "$FIXTURE_OUT/libxiao_runtime.a" \
+            --http "$FIXTURE_OUT/http/libxiao_runtime_http.a" \
+            --sdk "$OBF_SDK" \
+            --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" \
+            --work "$TLS_WORK" \
+            --receipt "$TLS_RECEIPT/probe" \
+            > "$TLS_RECEIPT/probe.stdout.log" 2> "$TLS_RECEIPT/probe.stderr.log"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            tail -n 150 "$TLS_RECEIPT/probe.stderr.log" || true
+            exit "$code"
+          fi
+      - name: Independently verify probe receipt
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/verify-macos-tls.py \
+            --receipt "$TLS_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" \
+            --fixture-archives "$FIXTURE_OUT/archives.json" \
+            --output "$TLS_RECEIPT/verification.json" \
+            > "$TLS_RECEIPT/verify.stdout.log" 2> "$TLS_RECEIPT/verify.stderr.log"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            tail -n 150 "$TLS_RECEIPT/verify.stderr.log" || true
+            exit "$code"
+          fi
+          cat "$TLS_RECEIPT/verify.stdout.log"
+      - name: Collect bounded receipt and reject secrets or oversize files
+        if: always()
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          FIXTURE_OUTCOME: ${{ steps.fixture.outcome }}
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/finalize-macos-tls.py \
+            --receipt "$TLS_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --prepare-receipt "$OBF_RECEIPT" \
+            --fixture-output "$FIXTURE_OUT" \
+            --core "$TLS_TARGET/debug/xiao-core" \
+            --prepare-outcome "$PREPARE_OUTCOME" \
+            --build-outcome "$BUILD_OUTCOME" \
+            --fixture-outcome "$FIXTURE_OUTCOME" \
+            --probe-outcome "$PROBE_OUTCOME" \
+            --verify-outcome "$VERIFY_OUTCOME"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ollvm-macos-tls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.TLS_RECEIPT }}
+          if-no-files-found: error
+          retention-days: 30

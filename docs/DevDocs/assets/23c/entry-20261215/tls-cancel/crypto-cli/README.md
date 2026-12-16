@@ -27,7 +27,7 @@
 | [WSL TLS v3（历史）](linux-v3/summary.json) | success / complete=true | 同上 |
 | [Windows 能力（历史）](windows-capabilities/summary.json) | success / complete=true | 原证据保留 |
 | [WSL 能力（历史）](linux-capabilities/summary.json) | success / complete=true | 原证据保留 |
-| macOS | not_run | 本机无法运行，见下方设计；不改 workflow、不 dispatch |
+| [macOS arm64](macos/README.md) | not_run（工作流已备） | 新增轻量隔离 workflow/探针，待推送触发真实 CI；无 macOS TLS 证据，旧证据不改 |
 
 v4 TLS 成功：固定根/名称 `server.xiao.test`，TLS1.3 + ALPN http/1.1，回环对端响应
 200 / `secure`（6 字节）；程序输出
@@ -311,3 +311,13 @@ v3/v4/v5 证据与旧探针源码未改写。
 未覆盖：受信证书错误 SAN；混淆内部资源计数归零；更广 TLS close/drain 并发或压力矩阵；其它 pass
 组合（含可选 `-O1 -fla`）；macOS TLS；完整 CLI 全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）。
 v5 的 `-sub`/三 pass 阻塞记录仅作为历史失败证据保留，已由本段 v6 实际 CLI 成功证据补上。
+
+## macOS arm64 TLS 工作流（待真机证据）
+
+新增独立轻量工作流 [ollvm-macos-tls.yml](../../../../../../../.github/workflows/ollvm-macos-tls.yml)
+与 macOS 探针/独立复核/收尾脚本，设计、复现命令、artifact 字段、导入步骤与风险见
+[macos/README.md](macos/README.md)。当前尚未在 macOS 真机运行，状态仍为 `not_run`；不把探针、
+合同或旧 Windows/WSL/macOS HTTP 证据写成 macOS TLS 结果。workflow 在 `push` 到
+`codex/23a-ollvm-probe` 时触发（保留 `workflow_dispatch`），artifact 名称
+`ollvm-macos-tls-<run_id>-<run_attempt>`，always 上传 bounded receipt；本批不 commit/push/
+dispatch，未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 策略或根 README。
