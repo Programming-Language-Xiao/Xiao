@@ -20,6 +20,8 @@
 | [WSL TLS v6](linux-v6/summary.json) | success / complete=true | 同上 |
 | [Windows 能力 v6](windows-capabilities-v6/summary.json) | success / complete=true | 未授权 `-sub`、`-fla -bcf -sub` 原生 TLS 仍 X06-RUNTIME-026，保旧 EXE/无新 IR/无成功缓存（2 次 CLI） |
 | [WSL 能力 v6](linux-capabilities-v6/summary.json) | success / complete=true | 同上 |
+| [Windows TLS edge-v1](edge-v1/windows/summary.json) | success / complete=true | 新夹具 SHA；受信证书错误 DNS SAN、8 类 close/drain/取消×重复、3 组 4 并发、能力负例；5 构建 / 85 运行 |
+| [WSL TLS edge-v1](edge-v1/linux/summary.json) | success / complete=true | 同上；Linux Runtime 归档 SHA 因 LLVM 匿名符号编号重建变化，HTTP 为新夹具 |
 | [Windows 能力 v4](windows-capabilities-v4/summary.json) | success / complete=true | 12 次实际 CLI；source 四种授权、快捷运行、真实缓存 .xiaoc、归档、原生 TLS 未授权保护 |
 | [WSL 能力 v4](linux-capabilities-v4/summary.json) | success / complete=true | 同上 |
 | [Windows 示例命令](obfuscation-example-windows/summary.json) | success / complete=true | 2 条文档命令真实构建/运行；另验证显式无扩展名与默认名 |
@@ -323,3 +325,118 @@ v5 的 `-sub`/三 pass 阻塞记录仅作为历史失败证据保留，已由本
 仅因工作流 prepare 同步骤引用 `GITHUB_ENV` 报 unbound variable 失败（prepare 成功），修正为
 `f1f12f58` 后成功；仍受信错误 SAN、内部资源归零、更广并发、可选 O1/其它 pass 与发布签收未测，
 未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 策略或根 README。
+
+## 23C-TLS-EDGE：受信证书错误 SAN、close/drain 并发/压力与内部资源复查（2026-12-16）
+
+本批仅改 `core/rust/crates/xiao-runtime-http/src/http/fixture.rs`（仅 `#[cfg(feature="b8-evidence")]` 测试构建）：
+在已有 `XIAO_B8_TEST_LOOPBACK_TLS=1` 生效时，读取可选环境变量 `XIAO_B8_TEST_TLS_HOST` 把一个额外
+测试主机名别名映射到回环，并沿用同一隔离测试根/固定墙钟；默认名称 `server.xiao.test`、证书 SAN、
+标准 WebPKI 校验、生产根、生产构建（无 feature 时该模块不编译）、ABI/协议/工具清单/默认权限/
+registry/128× 策略与根 README 均未改。差异仅此测试文件，见
+[fixture-source.diff](edge-v1/fixture-windows/fixture-source.diff) 与
+[fixture-build.json](edge-v1/fixture-build.json)。Windows 探针须在 Visual Studio Developer
+Command Prompt 环境运行（clang 链接探测与 `cargo test` 需要 VS 环境），复现命令见
+[windows-edge-commands.txt](windows-edge-commands.txt)、[linux-edge-commands.txt](linux-edge-commands.txt)
+（已入库文本，不链接被忽略的 `.cmd`）。
+
+### 隔离夹具重建
+
+两平台使用与旧夹具相同的 features/target（`xiao-runtime-http/b8-evidence`、`xiao-runtime/tls-test-support`）
+重建 Runtime/HTTP 归档；`archives.json`、Cargo 日志分别保存于
+[fixture-windows](edge-v1/fixture-windows/archives.json) / [fixture-linux](edge-v1/fixture-linux/archives.json)，
+19 个 HTTP ABI 归属、成员数、共享成员与 allocator 拆分校验均通过：
+
+| 平台 | Runtime 归档 SHA（旧 → 新） | HTTP 归档 SHA（旧 → 新） |
+| --- | --- | --- |
+| Windows | `4c9e131d…31cb7` → `4c9e131d…31cb7`（字节相同） | `92e772f1…70369a` → `d99dde68…1b05b` |
+| WSL | `1ea926fa…cbabc9` → `fd0b8272…41416d` | `80f9d240…1519e` → `314308c7…f86a1` |
+
+Windows Runtime 归档与旧夹具逐字节相同；WSL Runtime 归档重建 SHA 变化，但 runtime 源码未改、唯一源码差异
+在 `xiao-runtime-http` 的 fixture.rs，提取成员对比显示差异为 LLVM 匿名符号编号后缀
+（`anon.*.llvm.<number>`），属工具链非确定性而非源码/语义变更；HTTP 归档按预期包含别名扩展而变化。
+核心仍复用 v6 同 HEAD 隔离构建的 `xiao-core`（Windows `9f14daf1…` / WSL `764ff165…`），未重建核心、
+未改生产清单（Windows `44eacb3e…` / Linux `d7180166…`）。
+
+### 实际 CLI 结果
+
+两平台各 5 次实际 Bun CLI 构建（plain 1 次，`-fla`、`-fla -bcf -sub` 各首次 miss 与重复 hit）与 85 条运行记录；
+[Windows](edge-v1/windows/summary.json) / [WSL](edge-v1/linux/summary.json) 均为 `execution_complete=true`、
+`complete=true`、`capabilities_complete=true`、`blocked_variants=[]`。真实 O0 `--obf-seed 1 --allow-crypto` 构建身份：
+FLA 23 次变换；三 pass SUB 2 / BCF 576 / FLA 22 次变换，零候选记录 SUB 23 / BCF 1 / FLA 0（含
+`xiao_application_main`），flattening `too many blocks` 结构跳过；内嵌 `budget_policy`、核心 SHA、组件
+`http` 与本次新夹具 Runtime/HTTP 归档 SHA 全部匹配，重复构建命中缓存且 EXE SHA 与内嵌身份一致。
+未授权 `plain` 与 `-fla -bcf -sub` 原生 TLS 构建仍 exit 2 `X06-RUNTIME-026`，旧 EXE 保持、无新 IR、
+无成功缓存（每平台 2 次 CLI，记录在各 summary 的 `capabilities`）。
+
+**受信证书错误 DNS SAN**：对端使用固定隔离根签发的 `server.der` 叶证书（SAN `server.xiao.test`）
+与固定墙钟，客户端 URL/SNI 使用 `wrong.xiao.test`，由 `XIAO_B8_TEST_TLS_HOST=wrong.xiao.test` 仅在
+`b8-evidence` 夹具中映射回环；证书链/有效期本身有效，只有 WebPKI 名称不匹配。三变体（plain、FLA、
+三 pass）结果逐字一致：exit 3、`code=HTTP_TLS_FAILED`、stdout 仅控制前缀 `0\n0\n1\n1\n`、stderr 为脱敏
+TLS 失败诊断（span 377..441）；对端握手失败且未收到任何 HTTP 请求（`trusted_leaf_used=true`、
+`certificate_dns_mismatch=true`、`requested_host=wrong.xiao.test`、无 `request_hex`）。
+对照 `tls-untrusted`（同名为匹配 SAN 的临时自签证书、未加入信任根）同样是 exit 3 / `HTTP_TLS_FAILED`、
+对端握手失败且无请求；两者**公开 Runtime 诊断与退出逐字相同**（`public_diagnostic_identical=true`、
+Python 对端均报握手期 EOF），Runtime 不暴露底层 rustls 错误类别，因此不能声称存在不同的错误码；
+二者区别由测试材料与场景保证：受信夹具叶证书仅名称不匹配 vs 未受信自签链。控制场景 `tls-success`
+同证书/根/墙钟在 `server.xiao.test` 下成功（exit 0，正文逐字节 `b"secure"`/hex `736563757265`，
+TLS1.3 + ALPN `http/1.1`）。
+
+**close/drain 与新增时序**（每场景 plain/FLA/三 pass 各 3/2/3 次重复，共 8 次顺序运行；加 3 组并发 4 次，
+涉及并发的 3 场景各 12 次；每次进程回收、对端线程结束、无挂起/超时，`seconds` 最大约 0.33 s）：
+
+| 场景 | 对端行为 | 两平台各变体记录一致观察 |
+| --- | --- | --- |
+| `tls-abrupt-after-response` | 完整响应后无 close_notify 直接 TCP close | exit 3 / `HTTP_TLS_FAILED` |
+| `tls-truncated-before-response` | 握手并收到请求后直接 close，无响应/无 close_notify | exit 3 / `HTTP_TLS_FAILED` |
+| `tls-close-notify-before-response` | 收到请求后正常 close_notify，无响应 | exit 3 / `HTTP_PROTOCOL` |
+| `tls-fragmented-drain` | 4 个 TLS 记录间隔 0.05 s 发送完整响应后 close_notify | exit 0、stderr 空、正文 `b"secure"` |
+| `tls-handshake-early-close` | accept 后读取 ClientHello 字节即关闭，不回 ServerHello | 记录实际码 exit 3 / `HTTP_TLS_FAILED`；无 HTTP 请求 |
+| `tls-partial-record-close` | 握手+收到请求后仅发送首条加密 TLS record 前半（42/85 字节）即 shutdown/close | 记录实际码 exit 3 / `HTTP_TLS_FAILED`；record 截断、无 close_notify |
+| `tls-slow-fragmented-cancel` | 发首片后写原生取消文件，再慢速分片（0.1 s/片） | exit 2 / `X09-DRIVER-001`；对端在取消前发 1 片，后续写出现 BrokenPipe/SSLEOF，EOF |
+| `tls-half-close-after-response` | 完整响应后 TCP 写半关闭，无 TLS close_notify | 记录实际码 exit 3 / `HTTP_TLS_FAILED`；对端收到完整响应 |
+
+新时序中 `tls-handshake-early-close`、`tls-partial-record-close`、`tls-half-close-after-response` 在探针中标记
+`differential_only=true`（不硬编码预期，按 plain/混淆逐字差分与重复稳定校验，记录的实际码如上且两平台一致）；
+`tls-slow-fragmented-cancel` 使用既有根取消语义预期 `X09-DRIVER-001`/exit 2，前四个沿用既有 close/drain
+冻结语义预期。`tls-fragmented-drain` 的合法成功正文逐字节 `b"secure"` 断言继续保留。探针初版在
+`tls-partial-record-close` 发送半条 record 后等待客户端关闭而未立即关闭写端，曾得到 `HTTP_TIMEOUT`；
+修正为先 `shutdown(SHUT_WR)` 再关闭后重跑两平台完整证据，最终记录为 exit 3 / `HTTP_TLS_FAILED`（不是
+产品 timeout/flaky，该中间结果未保留为最终证据）。**并发**：
+`concurrent-fragmented-drain`、`concurrent-slow-cancel`、`concurrent-abrupt-close` 三组各由 4 个独立进程/回环连接
+（plain、FLA、三 pass、plain）经 barrier 同时启动，全部进程被回收、对端线程结束、无挂起，各成员
+stdout/stderr/exit 与单连接基线逐字一致（各 `summary.json` 的 `records` 与
+[edge-verification.json](checks/edge-verification.json) 的 `concurrency` 段）。无可观测 flaky；
+未把 `seconds` 或外部 EOF 当作内部计数证明。
+
+### 混淆内部资源计数：not_run
+
+在**不修改 ABI/生产代码语义、不新增生产测试后门**前提下，无法对混淆 EXE 观测内部 HTTP/TLS 资源计数归零。
+评估与证据见 [internal-resources.json](edge-v1/internal-resources.json)：HTTP 内部计数为私有静态/字段
+（`limits.rs`/`pool.rs`/`client/mod.rs`/`tls/mod.rs`），`snapshot`/`server_snapshot`/`pool::count` 仅在
+`#[cfg(test)]` 编译，重建夹具归档的 `llvm-nm --defined-only` 中不存在这些符号；`XIAO_B8_TEST_*` 仅配置回环
+TLS 夹具；`XIAO_RUNTIME_RELEASE_TRACE_PATH` 只记录 Runtime 堆对象/并发句柄释放事件，无分配事件也不覆盖
+HTTP 限额/pool/socket/memory/TLS session 计数；`start_memory_measurement` 无 CLI/env/ABI 入口；
+`allocation_testing`/`heap_observation` 需要 test/test-failpoints，未进入夹具归档。因此本批如实 not_run，
+不伪造计数。补充：`check-edge.py` 在两平台运行未混淆的 Cargo `#[cfg(test)]` 测试
+`b8_1_http_client`、`b8_2_http_server`、`b8_3b_http_abi`（3 passed / 0 failed / 0 ignored），包含内部
+`limits::snapshot`/`pool`/response 归零与 TLS WrongName 等校验，但**不能**写成混淆产物内部计数证据。
+
+### macOS 状态
+
+macOS wrong-SAN 与并发/压力 edge **未测（待办）**：现有 `macos-v1` 证据、`macos/probe-macos-tls.py` 与
+`ollvm-macos-tls.yml` 保持原样未改，workflow 仍仅 `workflow_dispatch`，本批未改 workflow、未 dispatch、
+未推送。`probe-edge.py` 为跨平台 Python/CLI 探针但未在 macOS runner 运行/验证；若后续复用，需在 macOS
+工作流重新准备临时分支 push 触发（或默认分支后 `workflow_dispatch`）、用同 HEAD 重建含本批 fixture 别名的
+Runtime/HTTP 归档，并扩展 probe/verify/收尾断言后再取真机证据；本批不声称 macOS edge 已测。
+
+### 复核、清理与未覆盖
+
+[verify-edge.py](verify-edge.py) 独立复核两平台夹具/清单/源码 SHA、5 构建、85 运行、缓存/身份/正文、
+受信错误名称与不受信对照、8 场景重复与并发、能力负例，输出
+[checks/edge-verification.json](checks/edge-verification.json)。探针 `finally` 已删除临时私钥与缓存，
+[cleanup-edge.py](cleanup-edge.py) 记录保留 EXE 摘要并确认密钥不存在
+（[cleanup-windows-edge.json](edge-v1/cleanup-windows-edge.json)、
+[cleanup-linux-edge.json](edge-v1/cleanup-linux-edge.json)）。旧 v3–v6/macos-v1 证据与原探针源码未改写。
+未覆盖：macOS wrong-SAN/stress；混淆内部资源计数归零；更多并发规模（>4 进程/连接）或更长时延/多次运行压力；
+可选 `-O1` 与其它 pass 组合；完整 CLI 测试全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）；本次未发布、
+未签收 23E、未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 或根 README。

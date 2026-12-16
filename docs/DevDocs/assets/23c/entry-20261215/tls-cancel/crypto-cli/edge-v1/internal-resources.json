@@ -1,0 +1,36 @@
+{
+  "scope": "23C-TLS-EDGE evaluation: can obfuscated actual CLI executions observe internal HTTP/TLS resource counters reaching zero using existing test support without ABI or production backdoors?",
+  "conclusion": "not_run",
+  "requested_observation": "plain and obfuscated EXE internal resource counters (client/response/active/listener/dns/socket/memory/pool/TLS session/handle counts) return to zero after close/drain/cancel and process exit",
+  "feasible_without_abi_or_production_test_backdoor": false,
+  "reasons": [
+    "HTTP internal counters are process-private statics/fields: xiao-runtime-http/src/http/limits.rs defines CLIENTS/RESPONSES/ACTIVE/LISTENERS/ACCEPTED/DNS/SOCKETS/MEMORY/CONNECTIONS/PEERS; its snapshot/server_snapshot helpers are compiled only under #[cfg(test)] (limits.rs:367,374). pool::count is #[cfg(test)] (pool.rs:169). HttpRuntime.allocated/responses/pending_responses/clients are private fields (client/mod.rs:143-149). TlsSession LIVE_SESSIONS/sessions_used are crate-private only (xiao-runtime/src/tls/mod.rs:56-61).",
+    "Fixture archives are built with xiao-runtime-http/b8-evidence and xiao-runtime/tls-test-support only; cfg(test) code is absent. llvm-nm --defined-only over both rebuilt fixture HTTP archives found no snapshot symbols.",
+    "Existing environment test hooks do not expose these counters: XIAO_B8_TEST_LOOPBACK_TLS/XIAO_B8_TEST_LISTEN_PORT_FILE/XIAO_B8_TEST_TLS_HOST only configure loopback TLS roots/wall/name mapping; XIAO_RUNTIME_RELEASE_TRACE_PATH (generated native entry xiao_runtime_release_trace_begin/flush) records only release events for Runtime heap objects/concurrency handles, has no allocation events, and does not track HTTP limits/pool/socket/memory/TLS-session counters; start_memory_measurement has no CLI/env/ABI entry; allocation_testing/heap_observation require cfg(test) or feature test-failpoints (fixture core_features is tls-test-support only).",
+    "Exposing an internal counter snapshot would require new exported ABI symbols, a production-visible test hook/environment protocol, or test-failpoints in a fixture archive; all would modify production/ABI semantics or introduce a backdoor, which this batch forbids."
+  ],
+  "supplemental_existing_tests_not_obfuscated": {
+    "tests": ["http::client::tests::b8_1_http_client", "http::server::tests::b8_2_http_server"],
+    "scope": "Cargo #[cfg(test)] crate tests only, run via check-edge.py as supplemental; they assert limits::snapshot()/server_snapshot() zero/unchanged, pool/response empty, TLS WrongName/UnknownRoot/Expired/WrongAlpn/OldTls/close paths, and server drain snapshots zero. They are NOT obfuscated CLI evidence and do not close the internal-counter gap.",
+    "source_refs": [
+      "core/rust/crates/xiao-runtime-http/src/http/limits.rs:367",
+      "core/rust/crates/xiao-runtime-http/src/http/client/pool.rs:169",
+      "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs:221",
+      "core/rust/crates/xiao-runtime-http/src/http/client/tests/tls_peer.rs:47",
+      "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs:133",
+      "core/rust/crates/xiao-runtime-http/src/http/client/tests/resources.rs:13"
+    ]
+  },
+  "missing_to_run": [
+    "An existing frozen/read-only ABI or CLI/env-accessible snapshot of HTTP/TLS internal counters that is compiled into fixture archives without altering production ABI or adding a backdoor",
+    "Allocation/free accounting visible after process exit that covers HTTP private memory/socket/pool/TLS session resources (release trace is release-only and excludes these counters)",
+    "A supported test harness that links the obfuscated native program while observing these private counters"
+  ],
+  "evidence_from_this_batch": {
+    "fixture_archives_checked": {
+      "windows_http": "edge-v1/fixture-windows/archives.json",
+      "linux_http": "edge-v1/fixture-linux/archives.json"
+    },
+    "observable_alternative_recorded": "External lifecycle facts (process reaped, peer thread finished, peer EOF/no HTTP request on handshake failure, listener/connection behavior, plain vs obfuscated byte-identical outputs) are recorded in edge-v1/windows and edge-v1/linux summaries; they are not internal counter readings."
+  }
+}

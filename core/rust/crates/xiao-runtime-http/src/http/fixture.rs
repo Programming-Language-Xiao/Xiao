@@ -34,6 +34,7 @@ const KEY: &[u8] = include_bytes!(concat!(
 /// 当前测试线程的回环配置。
 struct Fixture {
     tls: bool,
+    tls_alias: Option<String>,
     listening: Rc<dyn Fn(u16)>,
 }
 
@@ -48,8 +49,16 @@ pub(crate) fn with_native_loopback<T>(run: impl FnOnce() -> T) -> T {
     if !tls && port_path.is_none() {
         return run();
     }
-    with_loopback(
+    let tls_alias = if tls {
+        std::env::var_os("XIAO_B8_TEST_TLS_HOST")
+            .and_then(|value| value.into_string().ok())
+            .filter(|value| !value.is_empty())
+    } else {
+        None
+    };
+    with_loopback_config(
         tls,
+        tls_alias,
         move |port| {
             if let Some(path) = &port_path {
                 std::fs::write(path, port.to_string()).expect("回环监听端口确认");
@@ -65,6 +74,16 @@ pub fn with_loopback<T>(
     listening: impl Fn(u16) + 'static,
     run: impl FnOnce() -> T,
 ) -> T {
+    with_loopback_config(tls, None, listening, run)
+}
+
+/// 安装固定的回环环境及可选的额外测试名称映射。
+fn with_loopback_config<T>(
+    tls: bool,
+    tls_alias: Option<String>,
+    listening: impl Fn(u16) + 'static,
+    run: impl FnOnce() -> T,
+) -> T {
     /// 测试退出时恢复外层配置。
     struct Restore(Option<Fixture>);
     impl Drop for Restore {
@@ -75,6 +94,7 @@ pub fn with_loopback<T>(
     }
     let _restore = Restore(LOOPBACK.replace(Some(Fixture {
         tls,
+        tls_alias,
         listening: Rc::new(listening),
     })));
     run()
@@ -89,15 +109,23 @@ pub(super) fn listening(port: u16) {
     }
 }
 
-/// 只接受冻结名称映射到回环。
+/// 只接受冻结名称及显式测试别名映射到回环。
 pub(super) fn local_name(name: &str) -> bool {
-    name == NAME
-        && LOOPBACK.with_borrow(|current| current.as_ref().is_some_and(|fixture| fixture.tls))
+    LOOPBACK.with_borrow(|current| {
+        current.as_ref().is_some_and(|fixture| {
+            fixture.tls && (name == NAME || fixture.tls_alias.as_deref() == Some(name))
+        })
+    })
+}
+
+/// 当前测试配置是否启用了隔离的 TLS 回环环境。
+fn tls_active() -> bool {
+    LOOPBACK.with_borrow(|current| current.as_ref().is_some_and(|fixture| fixture.tls))
 }
 
 /// 在当前测试范围为客户端加载固定根和墙钟。
 pub(super) fn tls_client(clock: Arc<TimeContext>) -> (Arc<TimeContext>, Option<RootCertStore>) {
-    if !local_name(NAME) {
+    if !tls_active() {
         return (clock, None);
     }
     let mut roots = RootCertStore::empty();

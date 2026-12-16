@@ -1,0 +1,27 @@
+# 23C-TLS-EDGE Windows 复现命令（不含密钥）
+# 前置：在 Visual Studio Developer Command Prompt (x64) 中执行（探针 clang 链接探测与
+# cargo test 都需要 VS 环境）、Git usr\bin 的 OpenSSL 及 Python 3.12 在 PATH 中。
+
+# 0) 重建隔离 fixture Runtime/HTTP（仅 b8-evidence 测试别名扩展；与旧夹具同 features/target）
+set CARGO_BUILD_JOBS=2
+set CMAKE_GENERATOR=Ninja
+set PATH=%PATH%;D:\Program Dev\Git\usr\bin
+set XIAO_LLVM_AR=D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\llvm-ar.exe
+set XIAO_LLVM_NM=D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\llvm-nm.exe
+python tools\gates\b8-runtime-archives.py --target x86_64-pc-windows-msvc --fixture --target-dir D:/Temp/23c-edge-worker/target-fixture-win --output-dir D:/Temp/23c-edge-fixture-windows
+# 新夹具 SHA（完整见 edge-v1/fixture-windows/archives.json）：
+#   runtime 4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7（与旧相同）
+#   http    d99dde6890c1b60579e5792a9ffb01216347e1fb88c772ee0189336ec701b05b
+
+# 1) TLS edge 实际 CLI 探针（wrong SAN、8 类 close/drain × 重复、3 组 4 并发、能力负例）
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe-edge.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c6-build/xiao-core.exe --runtime D:/Temp/23c-edge-fixture-windows/xiao_runtime.lib --sdk D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23c-edge-work-win --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/windows
+
+# 2) 独立复核全部 edge 证据
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\verify-edge.py
+
+# 3) 本地检查（typecheck/parser-index/docs/usedocs/layout/rustfmt/fixture Rust 测试/py_compile/verify-edge）
+set XIAO_EDGE_FIXTURE_TARGET=D:/Temp/23c-edge-worker/target-fixture-win
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\check-edge.py
+
+# 4) 清理临时缓存与私钥（保留 EXE 与原始证据）
+"D:\Program Dev\python312\python.exe" docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\cleanup-edge.py

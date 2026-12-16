@@ -1,0 +1,24 @@
+# 23C-TLS-EDGE WSL 复现命令（Ubuntu-26.04，root；不含密钥）
+export PATH=/root/23b2-tools/bun-linux-x64:/root/.cargo/bin:$PATH
+
+# 0) 重建隔离 fixture Runtime/HTTP（仅 b8-evidence 测试别名扩展；与旧夹具同 features/target）
+export CARGO_BUILD_JOBS=2
+export XIAO_LLVM_AR=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-ar
+export XIAO_LLVM_NM=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-nm
+python3 tools/gates/b8-runtime-archives.py --target x86_64-unknown-linux-gnu --fixture --target-dir /root/23c-edge-fixture-target --output-dir /root/23c-edge-fixture-linux
+# 新夹具 SHA（完整见 edge-v1/fixture-linux/archives.json）：
+#   runtime fd0b82721f7d2d5ad7b45660f61efd739cc71532ad6141bdefa4340b1d41416d
+#   http    314308c715fea2c513cdc60b99da4dadeee3f48892e9a8c742963fa870bf86a1
+
+# 1) TLS edge 实际 CLI 探针（wrong SAN、8 类 close/drain × 重复、3 组 4 并发、能力负例）
+python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-edge.py --repo /mnt/d/project/Xiao/Xiao --core /root/23c6-build/xiao-core --runtime /root/23c-edge-fixture-linux/libxiao_runtime.a --sdk /root/23fix-sdk/LLVM-23.1.7-Linux-X64 --manifest /mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json --work /root/23c-edge-work-linux --receipt /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1/linux
+
+# 2) 独立复核全部 edge 证据（Windows/WSL 执行同一脚本）
+python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/verify-edge.py
+
+# 3) 本地检查（parser/index/usedocs/rustfmt/fixture Rust 测试/py_compile）
+export XIAO_EDGE_FIXTURE_TARGET=/root/23c-edge-fixture-target
+python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/check-edge.py
+
+# 4) 清理临时缓存与私钥（保留 EXE 与原始证据）
+python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/cleanup-edge.py

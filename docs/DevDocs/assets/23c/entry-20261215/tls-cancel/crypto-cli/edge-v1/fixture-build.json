@@ -1,0 +1,65 @@
+{
+  "scope": "23C-TLS-EDGE isolated fixture Runtime/HTTP rebuild after b8-evidence-only TLS host alias extension",
+  "source": {
+    "file": "core/rust/crates/xiao-runtime-http/src/http/fixture.rs",
+    "sha256": "d063748430cd1fb948f95a8c679f8db635ebc10131aa24b820e9f1dabc3ca092",
+    "diff_sha256": "d629322486f4a7f4925239adfb1f30d2beb82bdbe4e425c3b2cfa322321b1115",
+    "diff_only_file": "core/rust/crates/xiao-runtime-http/src/http/fixture.rs",
+    "extension": "b8-evidence only: optional XIAO_B8_TEST_TLS_HOST host alias mapped to loopback under XIAO_B8_TEST_LOOPBACK_TLS=1, sharing the same frozen test root and fixed wall clock; production features/paths/root/certificate verification untouched"
+  },
+  "production_manifests": {
+    "windows_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+    "linux_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "unchanged": true
+  },
+  "platforms": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "features": [
+        "b8-evidence"
+      ],
+      "core_features": [
+        "tls-test-support"
+      ],
+      "build_command": "VsDevCmd x64; CARGO_BUILD_JOBS=2; CMAKE_GENERATOR=Ninja; XIAO_LLVM_AR/NM=LLVM23-full; python tools/gates/b8-runtime-archives.py --target x86_64-pc-windows-msvc --fixture --target-dir D:/Temp/23c-edge-worker/target-fixture-win --output-dir D:/Temp/23c-edge-fixture-windows",
+      "metadata": "fixture-windows/archives.json",
+      "cargo_logs": [
+        "fixture-windows/cargo.stdout.log",
+        "fixture-windows/cargo.stderr.log"
+      ],
+      "old": {
+        "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+        "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a"
+      },
+      "new": {
+        "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+        "http_sha256": "d99dde6890c1b60579e5792a9ffb01216347e1fb88c772ee0189336ec701b05b"
+      },
+      "note": "Runtime archive byte-identical to old fixture; only fixture HTTP archive changed (the extended fixture module lives there)."
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "features": [
+        "b8-evidence"
+      ],
+      "core_features": [
+        "tls-test-support"
+      ],
+      "build_command": "PATH=/root/.cargo/bin:...; CARGO_BUILD_JOBS=2; XIAO_LLVM_AR/NM=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-{ar,nm}; python3 tools/gates/b8-runtime-archives.py --target x86_64-unknown-linux-gnu --fixture --target-dir /root/23c-edge-fixture-target --output-dir /root/23c-edge-fixture-linux",
+      "metadata": "fixture-linux/archives.json",
+      "cargo_logs": [
+        "fixture-linux/cargo.stdout.log",
+        "fixture-linux/cargo.stderr.log"
+      ],
+      "old": {
+        "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+        "http_sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e"
+      },
+      "new": {
+        "runtime_sha256": "fd0b82721f7d2d5ad7b45660f61efd739cc71532ad6141bdefa4340b1d41416d",
+        "http_sha256": "314308c715fea2c513cdc60b99da4dadeee3f48892e9a8c742963fa870bf86a1"
+      },
+      "note": "Runtime archive SHA changed on rebuild although runtime source is unchanged and the only source diff is in xiao-runtime-http fixture.rs; extracted member diff shows LLVM anonymous symbol suffix differences (e.g. anon.*.llvm.<number>) in several xiao_runtime CGUs, i.e. toolchain nondeterminism, not a source change. Windows runtime archive was byte-identical. HTTP archive changed as expected."
+    }
+  }
+}

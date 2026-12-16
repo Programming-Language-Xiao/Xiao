@@ -1,0 +1,540 @@
+{
+  "windows": {
+    "complete": true,
+    "execution_complete": true,
+    "supported_variants": [
+      "plain",
+      "fla",
+      "fla-bcf-sub"
+    ],
+    "blocked_variants": [],
+    "builds": 5,
+    "records": 85,
+    "base_scenarios": [
+      "tls-success",
+      "tls-untrusted",
+      "tls-wrong-san"
+    ],
+    "close_drain": {
+      "tls-abrupt-after-response": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": false,
+        "runs": 12,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 4,
+        "stable": true,
+        "min_seconds": 0.0,
+        "max_seconds": 0.06300000002374873
+      },
+      "tls-truncated-before-response": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": false,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.030999999959021807,
+        "max_seconds": 0.03200000000651926
+      },
+      "tls-close-notify-before-response": {
+        "exit": 3,
+        "error_code": "HTTP_PROTOCOL",
+        "differential_only": false,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.01600000000325963,
+        "max_seconds": 0.045999999972991645
+      },
+      "tls-fragmented-drain": {
+        "exit": 0,
+        "error_code": null,
+        "differential_only": false,
+        "runs": 12,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 4,
+        "stable": true,
+        "min_seconds": 0.2029999999795109,
+        "max_seconds": 0.2809999999590218
+      },
+      "tls-handshake-early-close": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": true,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.01600000000325963,
+        "max_seconds": 0.03200000000651926
+      },
+      "tls-partial-record-close": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": true,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.0779999999795109,
+        "max_seconds": 0.11000000004423782
+      },
+      "tls-slow-fragmented-cancel": {
+        "exit": 2,
+        "error_code": "X09-DRIVER-001",
+        "differential_only": false,
+        "runs": 12,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 4,
+        "stable": true,
+        "min_seconds": 0.2649999999557622,
+        "max_seconds": 0.32800000003771856
+      },
+      "tls-half-close-after-response": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": true,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.01600000000325963,
+        "max_seconds": 0.03200000000651926
+      }
+    },
+    "concurrency": {
+      "concurrent-fragmented-drain": {
+        "scenario": "tls-fragmented-drain",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "runs": 4,
+        "all_reaped": true,
+        "all_peer_threads_finished": true,
+        "max_seconds": 0.2809999999590218,
+        "matches_single_connection": true
+      },
+      "concurrent-slow-cancel": {
+        "scenario": "tls-slow-fragmented-cancel",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "runs": 4,
+        "all_reaped": true,
+        "all_peer_threads_finished": true,
+        "max_seconds": 0.32800000003771856,
+        "matches_single_connection": true
+      },
+      "concurrent-abrupt-close": {
+        "scenario": "tls-abrupt-after-response",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "runs": 4,
+        "all_reaped": true,
+        "all_peer_threads_finished": true,
+        "max_seconds": 0.06300000002374873,
+        "matches_single_connection": true
+      }
+    },
+    "wrong_san": {
+      "plain": {
+        "wrong_san": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+        },
+        "untrusted": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+        },
+        "public_diagnostic_identical": true,
+        "peer_error_identical": true
+      },
+      "fla": {
+        "wrong_san": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+        },
+        "untrusted": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+        },
+        "public_diagnostic_identical": true,
+        "peer_error_identical": true
+      },
+      "fla-bcf-sub": {
+        "wrong_san": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+        },
+        "untrusted": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+        },
+        "public_diagnostic_identical": true,
+        "peer_error_identical": true
+      }
+    },
+    "pass_transformations": {
+      "fla": {
+        "fla": 23
+      },
+      "fla-bcf-sub": {
+        "sub": 2,
+        "bcf": 576,
+        "fla": 22
+      }
+    },
+    "zero_candidate_records": {
+      "fla-bcf-sub": {
+        "sub": 23,
+        "bcf": 1,
+        "fla": 0
+      }
+    },
+    "capabilities": {
+      "cli_calls": 2,
+      "cases": [
+        "plain",
+        "fla-bcf-sub"
+      ],
+      "denial_code": "X06-RUNTIME-026"
+    },
+    "materials": {
+      "core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_sha256": "d99dde6890c1b60579e5792a9ffb01216347e1fb88c772ee0189336ec701b05b",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+      "source_sha256": "8827b404c4c70359a683d628ddd60115808cad0069fc8a134d034c9a26c52399"
+    },
+    "fixture": {
+      "old_http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a",
+      "new_http_sha256": "d99dde6890c1b60579e5792a9ffb01216347e1fb88c772ee0189336ec701b05b",
+      "old_runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "new_runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_changed": true,
+      "runtime_changed": false
+    }
+  },
+  "linux": {
+    "complete": true,
+    "execution_complete": true,
+    "supported_variants": [
+      "plain",
+      "fla",
+      "fla-bcf-sub"
+    ],
+    "blocked_variants": [],
+    "builds": 5,
+    "records": 85,
+    "base_scenarios": [
+      "tls-success",
+      "tls-untrusted",
+      "tls-wrong-san"
+    ],
+    "close_drain": {
+      "tls-abrupt-after-response": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": false,
+        "runs": 12,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 4,
+        "stable": true,
+        "min_seconds": 0.0054086459999780345,
+        "max_seconds": 0.008005640000078529
+      },
+      "tls-truncated-before-response": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": false,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.005992784000000029,
+        "max_seconds": 0.007345076999968114
+      },
+      "tls-close-notify-before-response": {
+        "exit": 3,
+        "error_code": "HTTP_PROTOCOL",
+        "differential_only": false,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.04868461600005958,
+        "max_seconds": 0.053492270999981884
+      },
+      "tls-fragmented-drain": {
+        "exit": 0,
+        "error_code": null,
+        "differential_only": false,
+        "runs": 12,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 4,
+        "stable": true,
+        "min_seconds": 0.20602806800002327,
+        "max_seconds": 0.2093729919999987
+      },
+      "tls-handshake-early-close": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": true,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.004138701999977457,
+        "max_seconds": 0.004456030000028477
+      },
+      "tls-partial-record-close": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": true,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.056096668999998656,
+        "max_seconds": 0.056962307000048895
+      },
+      "tls-slow-fragmented-cancel": {
+        "exit": 2,
+        "error_code": "X09-DRIVER-001",
+        "differential_only": false,
+        "runs": 12,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 4,
+        "stable": true,
+        "min_seconds": 0.2549304699999766,
+        "max_seconds": 0.25785215899998093
+      },
+      "tls-half-close-after-response": {
+        "exit": 3,
+        "error_code": "HTTP_TLS_FAILED",
+        "differential_only": true,
+        "runs": 8,
+        "variants": [
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "concurrency_runs": 0,
+        "stable": true,
+        "min_seconds": 0.005971439999996164,
+        "max_seconds": 0.006484477999947558
+      }
+    },
+    "concurrency": {
+      "concurrent-fragmented-drain": {
+        "scenario": "tls-fragmented-drain",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "runs": 4,
+        "all_reaped": true,
+        "all_peer_threads_finished": true,
+        "max_seconds": 0.2093729919999987,
+        "matches_single_connection": true
+      },
+      "concurrent-slow-cancel": {
+        "scenario": "tls-slow-fragmented-cancel",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "runs": 4,
+        "all_reaped": true,
+        "all_peer_threads_finished": true,
+        "max_seconds": 0.25785215899998093,
+        "matches_single_connection": true
+      },
+      "concurrent-abrupt-close": {
+        "scenario": "tls-abrupt-after-response",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "runs": 4,
+        "all_reaped": true,
+        "all_peer_threads_finished": true,
+        "max_seconds": 0.008005640000078529,
+        "matches_single_connection": true
+      }
+    },
+    "wrong_san": {
+      "plain": {
+        "wrong_san": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+        },
+        "untrusted": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+        },
+        "public_diagnostic_identical": true,
+        "peer_error_identical": true
+      },
+      "fla": {
+        "wrong_san": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+        },
+        "untrusted": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+        },
+        "public_diagnostic_identical": true,
+        "peer_error_identical": true
+      },
+      "fla-bcf-sub": {
+        "wrong_san": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+        },
+        "untrusted": {
+          "exit": 3,
+          "error_code": "HTTP_TLS_FAILED",
+          "peer_tls_error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+        },
+        "public_diagnostic_identical": true,
+        "peer_error_identical": true
+      }
+    },
+    "pass_transformations": {
+      "fla": {
+        "fla": 23
+      },
+      "fla-bcf-sub": {
+        "sub": 2,
+        "bcf": 576,
+        "fla": 22
+      }
+    },
+    "zero_candidate_records": {
+      "fla-bcf-sub": {
+        "sub": 23,
+        "bcf": 1,
+        "fla": 0
+      }
+    },
+    "capabilities": {
+      "cli_calls": 2,
+      "cases": [
+        "plain",
+        "fla-bcf-sub"
+      ],
+      "denial_code": "X06-RUNTIME-026"
+    },
+    "materials": {
+      "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+      "runtime_sha256": "fd0b82721f7d2d5ad7b45660f61efd739cc71532ad6141bdefa4340b1d41416d",
+      "http_sha256": "314308c715fea2c513cdc60b99da4dadeee3f48892e9a8c742963fa870bf86a1",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+      "source_sha256": "8c8667f7d17b2c443ae23e96a350e70262f5860e5756083afd7609efaff69d05"
+    },
+    "fixture": {
+      "old_http_sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e",
+      "new_http_sha256": "314308c715fea2c513cdc60b99da4dadeee3f48892e9a8c742963fa870bf86a1",
+      "old_runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "new_runtime_sha256": "fd0b82721f7d2d5ad7b45660f61efd739cc71532ad6141bdefa4340b1d41416d",
+      "http_changed": true,
+      "runtime_changed": true
+    }
+  }
+}
