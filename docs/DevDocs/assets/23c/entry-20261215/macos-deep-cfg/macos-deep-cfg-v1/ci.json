@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-16T20:26:14.292958+00:00",
+  "workflow": "OLLVM 23 isolated macOS arm64 deep CFG probe",
+  "repository": "Programming-Language-Xiao/Xiao",
+  "run_id": "49893736704",
+  "run_attempt": "1",
+  "job": "macos-deep-cfg-arm64",
+  "sha": "0818e696661cba0be32e12aff267e80b751db9c8",
+  "ref": "refs/heads/codex/23a-ollvm-probe",
+  "event": "push",
+  "runner": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "image_os": "macos15",
+    "image_version": "20261207.0585.1"
+  },
+  "outcomes": {
+    "prepare": "success",
+    "build": "success",
+    "probe": "success",
+    "verify": "success"
+  },
+  "tools": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "bun": "1.4.5",
+    "python": "Python 3.15.2",
+    "uname": "Darwin sjc22-bt143-f3a7476b-e97b-4c83-9a3a-4353999b2632-26B0ED704DA0.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64",
+    "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241"
+  },
+  "materials": {
+    "core": {
+      "path": "/Users/runner/work/_temp/23c-macos-deep-cfg-49893736704-1/target/debug/xiao-core",
+      "bytes": 56784520,
+      "sha256": "4968295f23f699ae34bcd4d22b0edb6855eeb662d981c423ba83399d600c43e8"
+    },
+    "runtime": {
+      "path": "/Users/runner/work/_temp/23c-macos-deep-cfg-49893736704-1/target/release/libxiao_runtime.a",
+      "bytes": 35613080,
+      "sha256": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8"
+    },
+    "compiled_manifest": {
+      "path": "/Users/runner/work/_temp/23c-macos-deep-cfg-49893736704-1/receipt/setup/compiled-macos-manifest.json",
+      "bytes": 4976,
+      "sha256": "e2fb000ea8ca832c374c274ae44a06b0b8e8dd64196feaa11ff92ff64a3c14d5"
+    },
+    "committed_template_head_sha256": "fe2aa997c38234f7154c3d6572e82ab22090e675219bdc912fb9dbed356ab749"
+  },
+  "probe": {
+    "complete": true,
+    "policy": "23c-128x-64MiB-300s-1GiB-v1",
+    "outcomes": {
+      "success": 11,
+      "rejected": 2
+    },
+    "successes": 11,
+    "rejections": 2,
+    "samples": 5,
+    "records": 13,
+    "host": {
+      "platform": "darwin",
+      "machine": "arm64",
+      "uname": [
+        "Darwin",
+        "sjc22-bt143-f3a7476b-e97b-4c83-9a3a-4353999b2632-26B0ED704DA0.local",
+        "24.6.0",
+        "Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE",
+        "arm64"
+      ],
+      "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 17.0.0 (clang-1700.6.4.2)]",
+      "mac_ver": [
+        "15.8.3",
+        [
+          "",
+          "",
+          ""
+        ],
+        "arm64"
+      ]
+    },
+    "release_authorized": false
+  },
+  "artifact": {
+    "name": "ollvm-macos-deep-cfg-49893736704-1",
+    "max_single_file_bytes": 1048576,
+    "private_key_files": "forbidden"
+  },
+  "omitted": [],
+  "problems": [],
+  "release_authorized": false
+}

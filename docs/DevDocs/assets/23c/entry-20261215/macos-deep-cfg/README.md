@@ -3,10 +3,13 @@
 本目录为 `macos-15` arm64 独立轻量 CI 工作流与探针/复核脚本，用实际 Bun CLI 对
 5 个来自 [perf-128-revalidation](../perf-128-revalidation/README.md) 的深/宽/嵌套
 控制流对抗样本执行 plain 与 O0 三 pass 构建，记录真实成功/拒绝、输出/退出一致、
-128×身份、缓存、旧产物保护、墙钟与 RSS 采样及无超时/孤儿。**当前状态：`not_run`**
-（本机 Windows/WSL 未执行 macOS 探针；待中枢推送触发后在 `macos-15` 真机取证并导入）。
-本批不改生产 Runtime/ABI/协议/工具清单/默认权限/registry/128×/64MiB/300s/1GiB 策略
-或根 README，不 commit/push/dispatch；旧证据不改写。
+128×身份、缓存、旧产物保护、墙钟与 RSS 采样及无超时/孤儿。**当前状态：已在 `macos-15`
+arm64 真机成功运行（run `49893736704`，HEAD `0818e696`，13 builds：11 success / 2 rejected），
+结果导入 [macos-deep-cfg-v1/README.md](macos-deep-cfg-v1/README.md) 并经本地 verify 复核；
+首跑 `49888096451` attempt 1 cancelled、attempt 2 探针变量遮蔽 KeyError，修复后全绿。**
+本批不改生产 Runtime/ABI/协议/工具清单/默认权限/registry/128×/64MiB/300s/1GiB 策略或根
+README；临时 push 触发已在证据提交中移除（只保留 workflow_dispatch，未入默认分支前不可直接
+dispatch）；旧证据不改写。
 
 ## 样本选择与预期
 

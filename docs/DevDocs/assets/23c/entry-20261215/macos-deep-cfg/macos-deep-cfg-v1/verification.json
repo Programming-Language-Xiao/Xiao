@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "samples": 5,
+  "builds": 13,
+  "successes": 11,
+  "rejections": 2,
+  "sample_outcomes": {
+    "wide-16": {
+      "plain": "success",
+      "triple": "success",
+      "triple_code": null,
+      "triple_stage": null,
+      "repeated": true,
+      "ir_growth": 26.10550585900448,
+      "wall_seconds": 21.101001750000023,
+      "sampled_tree_peak_rss": 377487360
+    },
+    "deep-8": {
+      "plain": "success",
+      "triple": "success",
+      "triple_code": null,
+      "triple_stage": null,
+      "repeated": true,
+      "ir_growth": 89.11901401825195,
+      "wall_seconds": 16.477506000000062,
+      "sampled_tree_peak_rss": 382173184
+    },
+    "deep-24": {
+      "plain": "success",
+      "triple": "success",
+      "triple_code": null,
+      "triple_stage": null,
+      "repeated": true,
+      "ir_growth": 30.539017670696825,
+      "wall_seconds": 18.506413708000082,
+      "sampled_tree_peak_rss": 384532480
+    },
+    "nested-loops": {
+      "plain": "success",
+      "triple": "rejected",
+      "triple_code": "X11-CLI-OBF-008",
+      "triple_stage": "zero-changed",
+      "repeated": false,
+      "ir_growth": null,
+      "wall_seconds": 12.517133917000024,
+      "sampled_tree_peak_rss": 330907648
+    },
+    "condition-empty": {
+      "plain": "success",
+      "triple": "rejected",
+      "triple_code": "X11-CLI-OBF-007",
+      "triple_stage": "ir-growth-or-size",
+      "repeated": false,
+      "ir_growth": null,
+      "wall_seconds": 12.096983249999994,
+      "sampled_tree_peak_rss": 330809344
+    }
+  },
+  "materials": {
+    "core_sha256": "4968295f23f699ae34bcd4d22b0edb6855eeb662d981c423ba83399d600c43e8",
+    "runtime_sha256": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8",
+    "manifest_sha256": "e2fb000ea8ca832c374c274ae44a06b0b8e8dd64196feaa11ff92ff64a3c14d5"
+  },
+  "compiled_manifest_sha256": "e2fb000ea8ca832c374c274ae44a06b0b8e8dd64196feaa11ff92ff64a3c14d5",
+  "host": {
+    "platform": "darwin",
+    "machine": "arm64",
+    "uname": [
+      "Darwin",
+      "sjc22-bt143-f3a7476b-e97b-4c83-9a3a-4353999b2632-26B0ED704DA0.local",
+      "24.6.0",
+      "Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE",
+      "arm64"
+    ],
+    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "mac_ver": [
+      "15.8.3",
+      [
+        "",
+        "",
+        ""
+      ],
+      "arm64"
+    ]
+  },
+  "receipt_files_bounded": true,
+  "private_key_scan": "clean",
+  "release_authorized": false,
+  "scope": "independent receipt verification only; macOS execution is not re-run locally"
+}

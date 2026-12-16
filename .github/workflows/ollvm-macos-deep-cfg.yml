@@ -2,8 +2,6 @@ name: OLLVM 23 isolated macOS arm64 deep CFG probe
 
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/23a-ollvm-probe]
 
 permissions:
   contents: read
