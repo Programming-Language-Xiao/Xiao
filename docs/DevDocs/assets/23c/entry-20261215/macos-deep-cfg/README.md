@@ -25,12 +25,16 @@ dispatch）；旧证据不改写。
 | [condition-empty](sources/condition-empty.xiao) | 空输出条件（增长拒绝） | 41 | `da42fd07...7ca4072e` | 空 | OBF-007/ir-growth-or-size（约 177×） |
 
 完整 SHA256 见探针与复核脚本常量及 [checks/contracts.json](checks/contracts.json)。
-历史 stress 记录见 [windows-stress](../perf-128-revalidation/windows-stress/README.md)；
-当前 HEAD 已接受 flattening 的 `too few blocks`/`too many blocks` 结构跳过（`6d90a9e3`），
-因此三 pass 在 macOS 上的实际成功/拒绝可能变化。探针**不硬编码三 pass 必须成功**：
-`condition-empty` 用于暴露真实 `X11-CLI-OBF-007/ir-growth-or-size` 等预算拒绝；
-其它样本若返回允许的预算/结构拒绝则如实记录，不伪装成功；任何其它错误码/阶段或保护
-断言失败都使步骤失败。
+历史 stress 记录见 [windows-stress](../perf-128-revalidation/windows-stress/README.md)。
+探针与独立复核**冻结逐样本期望**（与已归档 `macos-deep-cfg-v1` 实际结果一致）：
+`wide-16`/`deep-8`/`deep-24` 必须三 pass success 并完成 repeat 缓存命中；
+`nested-loops` 必须 `X11-CLI-OBF-008/zero-changed` 拒绝；`condition-empty` 必须
+`X11-CLI-OBF-007/ir-growth-or-size` 拒绝；5 个 plain 构建必须全部 success。环境/超时/
+内存/作业/预算限流类 stage（如 `time-or-memory-budget`、`memory-budget`、`budget-job-*`、
+`pass-budget-throttled` 等）不再作为固定样本允许结果；成功样本拒绝、拒绝样本成功、
+缺 repeat 或 stage 不符均使探针/verify 失败。已归档 `macos-deep-cfg-v1/` 中旧
+`allowed_rejections` 字段保留当时的历史宽集合；v1 实际逐项结果符合上述冻结期望，
+verify 不依赖该历史字段。
 
 ## 探针与断言
 
@@ -50,9 +54,10 @@ dispatch）；旧证据不改写。
   `input.ll`/`obfuscated.ll`/`embedded.ll` 重建 canonical final IR，必须匹配
   `final_ir_sha256`/`source_ir_sha256`、`final<=128×input` 且 `<=64MiB`；object/IR 快照 gzip
   与摘要存入 receipt（最后观察，只有身份匹配才称完整）。
-- 允许拒绝：`X11-CLI-OBF-007` 的预算/资源阶段（`ir-growth-or-size`、
-  `pass-budget-throttled`、`upstream-budget-skip`、`time-or-memory-budget` 等）与
-  `X11-CLI-OBF-008` 的 `zero-changed`/`unsupported-skip`。拒绝必须旧 EXE 保持、
+- 允许拒绝（仅固定样本期望的精确单元）：`X11-CLI-OBF-007/ir-growth-or-size`（仅
+  `condition-empty`）与 `X11-CLI-OBF-008/zero-changed`（仅 `nested-loops`）；探针与
+  verify 均不再接受预算/资源/环境类其它 stage（超时、内存、作业、构建墙钟、
+  `unsupported-skip` 等）。拒绝必须旧 EXE 保持、
   无新辅助 IR、缓存条目前后完全一致（fresh 目录为空）、无 identity/runtime 运行记录、
   无超时/孤儿；真实 code/stage/响应/观察快照原样保存，不重试覆盖。
 - 墙钟：Python `perf_counter` 包住 CLI build 进程，包含工具发现/身份扫描/链接，与产品
@@ -69,7 +74,8 @@ dispatch）；旧证据不改写。
 
 独立复核 [verify-macos-deep-cfg.py](verify-macos-deep-cfg.py) 不运行产品/编译器，只复核
 receipt：manifest 不可变字段与角色、材料摘要、样本源码字节、逐条 CLI/运行原始日志、
-`gzip` RSS 重算峰值/间隔、旧产物/缓存/identity 字段、非预期拒绝、canonical IR 重算与
+`gzip` RSS 重算峰值/间隔、旧产物/缓存/identity 字段、逐样本冻结期望（success/rejected
+及精确 code/stage/repeat）、canonical IR 重算与
 128×/64MiB、repeat 身份/EXE 相等、receipt 单文件 `<1MiB` 与私钥标记扫描。收尾脚本
 [finalize-macos-deep-cfg.py](finalize-macos-deep-cfg.py) `if: always()` 收集 bounded
 prepare/构建日志，生成 `ci.json`/`index.json`/`omitted.json`，将 `>=1MiB` setup 源移出并
@@ -81,9 +87,13 @@ prepare/构建日志，生成 `ci.json`/`index.json`/`omitted.json`，将 `>=1Mi
   单 job `macos-deep-cfg-arm64`：`runs-on: macos-15`（arm64；Intel 无 brew bottle 不可用），
   `timeout-minutes: 120`，`CARGO_BUILD_JOBS=2`，`permissions: contents: read`，concurrency
   按 ref 串行不取消在途。
-- **触发**：当前含 `workflow_dispatch` 与临时 `push: branches: [codex/23a-ollvm-probe]`
-  供中枢提交推送触发（不设置 `paths` 过滤，避免漏掉运行期依赖变更）；本批不自行
-  dispatch。**导入证据后由中枢移除 `push` 触发**（只保留 `workflow_dispatch`）。
+- **触发**：当前工作流**仅 `workflow_dispatch`**；临时 `push: branches: [codex/23a-ollvm-probe]`
+  在运行 `49893736704` 时用于推送触发（`ci.json` 的 `event=push` 属该段历史，不设置
+  `paths` 过滤以免漏掉运行期依赖变更），已于 `47a90d5b` 移除。工作流尚未进入默认
+  分支前不能直接 GitHub dispatch；移除 push 前的旧合同日志另存
+  [checks/workflow-contract-push-era.log](checks/workflow-contract-push-era.log)，当前
+  `check-contracts.py`、`checks/workflow-contract.log` 与 `checks/contracts.json` 均按
+  dispatch-only 校验并含缺 `workflow_dispatch`/错误触发负例。
 - 步骤：复用 [prepare-macos-product.py](../../../23b/entry-20261213/prepare-macos-product.py)
   校验 Homebrew LLVM `23.1.7_1`/LLD/依赖闭包并构建观测插件、生成
   `compiled-macos-manifest.json` 后 `cmp` 产品 [macos.json](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json)；
@@ -126,7 +136,8 @@ prepare/构建日志，生成 `ci.json`/`index.json`/`omitted.json`，将 `>=1Mi
   ```
 
   复核只需 Python 标准库；若失败/部分运行，保留真实 `complete=false`/日志/`omitted`
-  与 quarantine 记录，不覆盖旧证据，再移除临时 `push` 触发（由中枢处理）。
+  与 quarantine 记录，不覆盖旧证据；临时 `push` 触发已在 `47a90d5b` 移除，当前 workflow
+  仅保留 `workflow_dispatch`。
 
 ## 本地复现命令（`macos-15` arm64 runner/主机）
 
@@ -170,13 +181,17 @@ python3 docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/finalize-macos-dee
 ## 本地检查（非 macOS 证据）
 
 `checks/` 目录记录本地预检：[py-compile.log](checks/py-compile.log)、
-[actionlint.log](checks/actionlint.log)、[workflow-contract.log](checks/workflow-contract.log)、
+[actionlint.log](checks/actionlint.log)、[workflow-contract.log](checks/workflow-contract.log)
+（移除 push 前的旧日志另存 [workflow-contract-push-era.log](checks/workflow-contract-push-era.log)）、
 [docs-gates.log](checks/docs-gates.log)、[contracts.json](checks/contracts.json) 与
 [local-validation.json](checks/local-validation.json)。[check-contracts.py](check-contracts.py)
-检查 workflow YAML/路径/artifact/触发合同、probe/verify 样本与拒绝契约、`--self-check`、
-非 Darwin 平台保护（明确失败且不创建输出），在临时目录构造 13-build 合成 receipt
-（含 3 success+repeat、1 OBF-007、1 OBF-008）验证 `verify-macos-deep-cfg.py` 与 6 类篡改
-拒绝，以及 `finalize-macos-deep-cfg.py` 的 oversize setup 省略、私钥隔离与复核复跑。
+按 dispatch-only 检查 workflow YAML/路径/artifact/触发合同，并验证缺 `workflow_dispatch`、
+含 `push`、仅 `push`、额外 `schedule` 4 个负例均失败；检查 probe/verify 样本、冻结逐样本
+期望与收窄后的 2 个拒绝单元、`--self-check`、非 Darwin 平台保护（明确失败且不创建输出），
+在临时目录构造 13-build 合成 receipt（5 plain success + 3 success+repeat + 1 OBF-007 +
+1 OBF-008）验证 `verify-macos-deep-cfg.py` 与 11 类篡改拒绝（含成功改拒绝、环境失败 stage、
+错误 stage、缺 repeat、拒绝改成功），以及 `finalize-macos-deep-cfg.py` 的 oversize setup
+省略、私钥隔离与复核复跑。
 这些合成 fixture 仅为合同测试，不冒充 macOS 结果；真实结论必须来自中枢触发后的 CI
 artifact 与导入复核。
 
@@ -186,9 +201,11 @@ artifact 与导入复核。
   10+ 次构建共用 120 分钟 job；慢 runner/排队/镜像更新可能超时或前置失败，此时收尾仍
   上传已得日志/partial，步骤失败不伪造成功。单次 CLI 外层 wall >300s 或 380s 未完成按
   失败处理，不改产品 300s 门槛。
-- **平台 lowering/结构跳过**：macOS LLVM lowering/优化与 Windows/WSL 不同，深/宽样本
-  可能成功也可能触发允许的 OBF-007/008（或预算限流/时间 RSS）；探针记录真实阶段，
-  不按 Windows 历史结果强制成功。非允许拒绝码/阶段视为失败，需复核而非静默通过。
+- **平台 lowering/结构跳过**：历史 Windows/WSL 结果与固定 macOS 期望不同；当前固定
+  5 样本按冻结期望校验（wide-16/deep-8/deep-24 success+repeat，nested-loops
+  OBF-008/zero-changed，condition-empty OBF-007/ir-growth-or-size，plain 全 success）。
+  若未来平台/工具链变化使结果偏离，探针/verify 失败，需复核并显式更新期望，不静默
+  当作允许拒绝。
 - **观察/采样局限**：staging 快照是只读竞态观察，最后读取可能不完整；成功必须与内嵌
   identity 匹配，失败则反映真实缺失而非填造。`ps` 采样是下界，实际间隔受进程调度影响，
   短命子进程/同秒 PID 复用可能漏检；孤儿检查依赖已观察后代与进程组，极短命孤儿仍是

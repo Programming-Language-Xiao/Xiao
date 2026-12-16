@@ -1,6 +1,8 @@
-on {"workflow_dispatch": "", "push": {"branches": ["codex/23a-ollvm-probe"]}}
+on {"workflow_dispatch": ""}
+trigger dispatch-only (temporary push removed in 47a90d5b; historical log: workflow-contract-push-era.log)
 runs-on macos-15 timeout 120 steps 11
 uploads ["ollvm-macos-deep-cfg-${{ github.run_id }}-${{ github.run_attempt }}"]
 referenced paths exist 5
+workflow negative cases rejected: missing-workflow-dispatch, push-trigger-present, push-only-trigger, extra-schedule-trigger
 workflow contract ok
 exit=0

@@ -4,10 +4,9 @@
   "workflow": {
     "runs_on": "macos-15",
     "timeout_minutes": 120,
-    "push_branches": [
-      "codex/23a-ollvm-probe"
-    ],
+    "dispatch_only": true,
     "workflow_dispatch": true,
+    "push_trigger": false,
     "steps": 11,
     "referenced_paths": [
       "docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py",
@@ -16,6 +15,12 @@
       "docs/DevDocs/assets/23c/entry-20261215/macos-deep-cfg/verify-macos-deep-cfg.py"
     ]
   },
+  "workflow_negative_cases": [
+    "missing-workflow-dispatch",
+    "push-trigger-present",
+    "push-only-trigger",
+    "extra-schedule-trigger"
+  ],
   "probe_self_check": true,
   "non_darwin_guard": {
     "host": "win32/AMD64",
@@ -25,14 +30,52 @@
     "work_created": false
   },
   "sample_constants": true,
-  "allowed_rejections": 16,
+  "expected_outcomes": {
+    "wide-16": {
+      "status": "success",
+      "repeat": true,
+      "code": null,
+      "stage": null
+    },
+    "deep-8": {
+      "status": "success",
+      "repeat": true,
+      "code": null,
+      "stage": null
+    },
+    "deep-24": {
+      "status": "success",
+      "repeat": true,
+      "code": null,
+      "stage": null
+    },
+    "nested-loops": {
+      "status": "rejected",
+      "repeat": false,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed"
+    },
+    "condition-empty": {
+      "status": "rejected",
+      "repeat": false,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size"
+    }
+  },
+  "allowed_rejections": 2,
   "invalid_rejections_blocked": [
     "old_preserved",
     "no_new_ir",
     "no_success_cache",
     "repeat",
-    "code",
-    "stage",
+    "code-x11-cli-obf-002",
+    "stage-backend-or-link",
+    "stage-time-or-memory-budget",
+    "stage-memory-budget",
+    "stage-pass-budget-throttled",
+    "stage-input-ir-size",
+    "stage-unsupported-skip",
+    "code-008-with-007-stage",
     "orphans",
     "harness_timeout",
     "cache_entries_after"
@@ -47,7 +90,12 @@
       "growth-over-128x",
       "identity-core-mismatch",
       "probe-file-1MiB",
-      "private-key-material"
+      "private-key-material",
+      "success-sample-changed-to-rejected",
+      "environment-failure-stage",
+      "wrong-stage-rejected",
+      "missing-repeat",
+      "rejected-sample-changed-to-success"
     ],
     "verify_after_restore": true
   },

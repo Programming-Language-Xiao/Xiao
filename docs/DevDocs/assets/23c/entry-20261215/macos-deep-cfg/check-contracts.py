@@ -22,55 +22,94 @@ def load_module(name, filename):
 probe = load_module('deep_probe', 'probe-macos-deep-cfg.py')
 verify = load_module('deep_verify', 'verify-macos-deep-cfg.py')
 
-# Workflow YAML contract
+# Workflow YAML contract (current workflow is workflow_dispatch-only; the
+# temporary push trigger was removed in 47a90d5b and is kept only as history).
 workflow_path = repo / '.github/workflows/ollvm-macos-deep-cfg.yml'
 workflow = yaml.load(workflow_path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
-assert workflow['on']['workflow_dispatch'] in (None, '')
-assert workflow['on']['push']['branches'] == ['codex/23a-ollvm-probe']
-assert workflow['permissions'] == {'contents': 'read'}
-assert workflow['concurrency']['group'] == 'ollvm-macos-deep-cfg-${{ github.ref }}'
-assert workflow['concurrency']['cancel-in-progress'] == 'false'
-job = workflow['jobs']['macos-deep-cfg-arm64']
-assert job['runs-on'] == 'macos-15' and int(job['timeout-minutes']) <= 120
-assert job['env'] == {'CARGO_BUILD_JOBS': '2', 'CARGO_INCREMENTAL': '0'}
-steps = job['steps']
-by_id = {step['id']: step for step in steps if 'id' in step}
-assert set(by_id) == {'prepare', 'build', 'probe', 'verify'}
-assert 'prepare-macos-product.py' in by_id['prepare']['run']
-assert 'cmp "$OBF_RECEIPT/compiled-macos-manifest.json"' in by_id['prepare']['run']
-for token in ['xiao-core', 'xiao-runtime --lib', 'libxiao_runtime.a']:
-    assert token in by_id['build']['run'], token
-assert by_id['build']['env']['CARGO_TARGET_DIR'] == '${{ env.DEEP_TARGET }}'
-for token in ['probe-macos-deep-cfg.py', '--work "$DEEP_WORK"', '--receipt "$DEEP_RECEIPT/probe"',
-              '--summary "$DEEP_RECEIPT/macos-deep-cfg.json"']:
-    assert token in by_id['probe']['run'], token
-for token in ['verify-macos-deep-cfg.py', '--receipt "$DEEP_RECEIPT"', '--output "$DEEP_RECEIPT/verification.json"']:
-    assert token in by_id['verify']['run'], token
-finalize = next(step for step in steps if step.get('name') == 'Collect bounded receipt and reject secrets or oversize files')
-assert finalize['if'] == 'always()' and 'finalize-macos-deep-cfg.py' in finalize['run']
-upload = next(step for step in steps if str(step.get('uses', '')).startswith('actions/upload-artifact@'))
-assert upload['if'] == 'always()' and upload['with']['name'] == 'ollvm-macos-deep-cfg-${{ github.run_id }}-${{ github.run_attempt }}'
-assert upload['with']['path'] == '${{ env.DEEP_RECEIPT }}'
-assert upload['with']['if-no-files-found'] == 'error' and upload['with']['retention-days'] == '30'
-referenced = sorted(set(re.findall(r'docs/DevDocs/[A-Za-z0-9_./-]+\.py', '\n'.join(step.get('run', '') for step in steps))))
-assert referenced
-for path in referenced + ['core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json']:
-    assert (repo / path).is_file(), path
+def validate_workflow_contract(candidate):
+    on = candidate.get('on')
+    assert isinstance(on, dict), ('workflow triggers must be a mapping', on)
+    assert set(on) == {'workflow_dispatch'}, ('workflow must be workflow_dispatch-only', sorted(on))
+    assert on['workflow_dispatch'] in (None, ''), on['workflow_dispatch']
+    assert candidate['permissions'] == {'contents': 'read'}
+    assert candidate['concurrency']['group'] == 'ollvm-macos-deep-cfg-${{ github.ref }}'
+    assert candidate['concurrency']['cancel-in-progress'] == 'false'
+    job = candidate['jobs']['macos-deep-cfg-arm64']
+    assert job['runs-on'] == 'macos-15' and int(job['timeout-minutes']) <= 120
+    assert job['env'] == {'CARGO_BUILD_JOBS': '2', 'CARGO_INCREMENTAL': '0'}
+    steps = job['steps']
+    by_id = {step['id']: step for step in steps if 'id' in step}
+    assert set(by_id) == {'prepare', 'build', 'probe', 'verify'}
+    assert 'prepare-macos-product.py' in by_id['prepare']['run']
+    assert 'cmp "$OBF_RECEIPT/compiled-macos-manifest.json"' in by_id['prepare']['run']
+    for token in ['xiao-core', 'xiao-runtime --lib', 'libxiao_runtime.a']:
+        assert token in by_id['build']['run'], token
+    assert by_id['build']['env']['CARGO_TARGET_DIR'] == '${{ env.DEEP_TARGET }}'
+    for token in ['probe-macos-deep-cfg.py', '--work "$DEEP_WORK"', '--receipt "$DEEP_RECEIPT/probe"',
+                  '--summary "$DEEP_RECEIPT/macos-deep-cfg.json"']:
+        assert token in by_id['probe']['run'], token
+    for token in ['verify-macos-deep-cfg.py', '--receipt "$DEEP_RECEIPT"', '--output "$DEEP_RECEIPT/verification.json"']:
+        assert token in by_id['verify']['run'], token
+    finalize = next(step for step in steps if step.get('name') == 'Collect bounded receipt and reject secrets or oversize files')
+    assert finalize['if'] == 'always()' and 'finalize-macos-deep-cfg.py' in finalize['run']
+    upload = next(step for step in steps if str(step.get('uses', '')).startswith('actions/upload-artifact@'))
+    assert upload['if'] == 'always()' and upload['with']['name'] == 'ollvm-macos-deep-cfg-${{ github.run_id }}-${{ github.run_attempt }}'
+    assert upload['with']['path'] == '${{ env.DEEP_RECEIPT }}'
+    assert upload['with']['if-no-files-found'] == 'error' and upload['with']['retention-days'] == '30'
+    referenced = sorted(set(re.findall(r'docs/DevDocs/[A-Za-z0-9_./-]+\.py', '\n'.join(step.get('run', '') for step in steps))))
+    assert referenced
+    for path in referenced + ['core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json']:
+        assert (repo / path).is_file(), path
+    return dict(steps=steps, upload=upload, referenced=referenced)
+
+workflow_contract = validate_workflow_contract(workflow)
+steps = workflow_contract['steps']
+upload = workflow_contract['upload']
+referenced = workflow_contract['referenced']
+workflow_negative_cases = []
+for label, mutated in [
+    ('missing-workflow-dispatch', dict(workflow, on={})),
+    ('push-trigger-present', dict(workflow, on={'workflow_dispatch': '', 'push': {'branches': ['codex/23a-ollvm-probe']}})),
+    ('push-only-trigger', dict(workflow, on={'push': {'branches': ['codex/23a-ollvm-probe']}})),
+    ('extra-schedule-trigger', dict(workflow, on={'workflow_dispatch': '', 'schedule': [{'cron': '0 0 * * *'}]})),
+]:
+    try:
+        validate_workflow_contract(mutated)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError(('invalid workflow admitted', label))
+    workflow_negative_cases.append(label)
 checks.joinpath('workflow-contract.log').write_text(
     'on ' + json.dumps(workflow['on']) + '\n'
+    'trigger dispatch-only (temporary push removed in 47a90d5b; historical log: workflow-contract-push-era.log)\n'
     'runs-on macos-15 timeout 120 steps ' + str(len(steps)) + '\n'
     'uploads ' + json.dumps([upload['with']['name']]) + '\n'
-    'referenced paths exist ' + str(len(referenced) + 1) + '\nworkflow contract ok\nexit=0\n', encoding='utf-8')
+    'referenced paths exist ' + str(len(referenced) + 1) + '\n'
+    'workflow negative cases rejected: ' + ', '.join(workflow_negative_cases) + '\n'
+    'workflow contract ok\nexit=0\n', encoding='utf-8')
 
 # Probe/verify constants and rejection contracts
 assert probe.POLICY == verify.POLICY == '23c-128x-64MiB-300s-1GiB-v1'
-assert probe.ALLOWED_REJECTIONS == verify.ALLOWED_REJECTIONS
+assert probe.ALLOWED_REJECTIONS == verify.ALLOWED_REJECTIONS == {
+    'X11-CLI-OBF-007': ['ir-growth-or-size'],
+    'X11-CLI-OBF-008': ['zero-changed'],
+}
+FROZEN_OUTCOMES = {
+    'wide-16': dict(status='success', repeat=True, code=None, stage=None),
+    'deep-8': dict(status='success', repeat=True, code=None, stage=None),
+    'deep-24': dict(status='success', repeat=True, code=None, stage=None),
+    'nested-loops': dict(status='rejected', repeat=False, code='X11-CLI-OBF-008', stage='zero-changed'),
+    'condition-empty': dict(status='rejected', repeat=False, code='X11-CLI-OBF-007', stage='ir-growth-or-size'),
+}
+assert probe.EXPECTED_OUTCOMES == verify.EXPECTED_OUTCOMES == FROZEN_OUTCOMES
 assert len(probe.SAMPLES) == len(verify.EXPECTED_SAMPLES) == 5
 for sample, expected in zip(probe.SAMPLES, verify.EXPECTED_SAMPLES):
     data = (root / 'sources' / (sample['name'] + '.xiao')).read_bytes()
     assert sample['name'] == expected['name'] and sample['sha256'] == expected['sha256']
     assert sample['bytes'] == expected['bytes'] == len(data) and sample['sha256'] == sha(data)
     assert sample['stdout'] == expected['stdout']
+assert {sample['name'] for sample in probe.SAMPLES} == set(FROZEN_OUTCOMES)
 
 base = dict(case='fixture', repeat=False, exit=2, code='X11-CLI-OBF-007', stage='ir-growth-or-size', status='rejected',
             old_preserved=True, no_new_ir=True, no_success_cache=True,
@@ -85,20 +124,34 @@ for code, stages in probe.ALLOWED_REJECTIONS.items():
         probe.validate_rejection(row)
         verify.validate_rejection(row)
         accepted += 1
+assert accepted == 2
 blocked = []
-for key, value in [('old_preserved', False), ('no_new_ir', False), ('no_success_cache', False),
-                   ('repeat', True), ('code', 'X11-CLI-OBF-002'), ('stage', 'backend-or-link'),
-                   ('orphans', [dict(pid=1)]), ('harness_timeout', True),
-                   ('cache_entries_after', ['x'])]:
-    bad = dict(base, **{key: value})
+for label, patch in [
+    ('old_preserved', dict(old_preserved=False)),
+    ('no_new_ir', dict(no_new_ir=False)),
+    ('no_success_cache', dict(no_success_cache=False)),
+    ('repeat', dict(repeat=True)),
+    ('code-x11-cli-obf-002', dict(code='X11-CLI-OBF-002')),
+    ('stage-backend-or-link', dict(stage='backend-or-link')),
+    ('stage-time-or-memory-budget', dict(stage='time-or-memory-budget')),
+    ('stage-memory-budget', dict(stage='memory-budget')),
+    ('stage-pass-budget-throttled', dict(stage='pass-budget-throttled')),
+    ('stage-input-ir-size', dict(stage='input-ir-size')),
+    ('stage-unsupported-skip', dict(stage='unsupported-skip')),
+    ('code-008-with-007-stage', dict(code='X11-CLI-OBF-008')),
+    ('orphans', dict(orphans=[dict(pid=1)])),
+    ('harness_timeout', dict(harness_timeout=True)),
+    ('cache_entries_after', dict(cache_entries_after=['x'])),
+]:
+    bad = dict(base, **patch)
     for validator in [probe.validate_rejection, verify.validate_rejection]:
         try:
             validator(bad)
         except AssertionError:
             pass
         else:
-            raise AssertionError((validator.__name__, 'admitted invalid rejection', key))
-    blocked.append(key)
+            raise AssertionError((validator.__name__, 'admitted invalid rejection', label))
+    blocked.append(label)
 
 # Probe self-check and non-Darwin guard
 with tempfile.TemporaryDirectory(prefix='23c-deep-contracts-') as td:
@@ -201,9 +254,10 @@ with tempfile.TemporaryDirectory(prefix='23c-deep-contracts-') as td:
         {'pass': 'fla', 'changed_functions': ['xiao_entry'],
          'functions': [dict(function='xiao_entry', transformations=1)]}])
 
-    def success_record(sample, repeat=False):
+    def success_record(sample, repeat=False, base=None):
+        base = probe_dir if base is None else base
         label = sample['name'] + '-triple' + ('-repeat' if repeat else '')
-        case_dir = probe_dir / label
+        case_dir = base / label
         case_dir.mkdir()
         response = dict(type='result', operation='build', exit_code=0, error={},
                         value=dict(kind='obfuscation', value=json.dumps(dict(cache_hit=repeat))))
@@ -290,10 +344,18 @@ with tempfile.TemporaryDirectory(prefix='23c-deep-contracts-') as td:
     tamper_cases = []
     original = summary_path.read_bytes()
 
-    def expect_verify_failure(label):
-        run = subprocess.run(cmd, capture_output=True, text=True)
-        assert run.returncode != 0, ('tamper accepted', label)
+    def expect_verify_failure(label, rcpt=None, contains=None):
+        target = receipt if rcpt is None else rcpt
+        out = tmp / ('tamper-' + label + '.json')
+        run = subprocess.run([sys.executable, str(root / 'verify-macos-deep-cfg.py'),
+                              '--receipt', str(target), '--repo', str(repo),
+                              '--manifest', str(manifest_path), '--output', str(out)],
+                             capture_output=True, text=True)
+        assert run.returncode != 0, ('tamper accepted', label, run.stdout, run.stderr)
+        if contains is not None:
+            assert contains in run.stderr, ('wrong failure reason', label, contains, run.stderr)
         tamper_cases.append(label)
+        return run
 
     data = json.loads(original)
     next(row for row in data['records'] if row['case'] == 'wide-16-triple')['stdout_hex'] = b'bad\n'.hex()
@@ -324,6 +386,93 @@ with tempfile.TemporaryDirectory(prefix='23c-deep-contracts-') as td:
     expect_verify_failure('private-key-material')
     key_file.unlink()
     assert subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+
+    def copy_receipt(name):
+        target = tmp / ('tamper-receipt-' + name)
+        shutil.copytree(receipt, target)
+        return target
+
+    def summary_data(rcpt):
+        return json.loads((rcpt / 'macos-deep-cfg.json').read_text(encoding='utf-8'))
+
+    def write_summary(rcpt, data):
+        counts = collections.Counter(row['status'] for row in data['records'])
+        data['outcomes'] = dict(counts)
+        data['successes'] = counts.get('success', 0)
+        data['rejections'] = counts.get('rejected', 0)
+        (rcpt / 'macos-deep-cfg.json').write_text(json.dumps(data), encoding='utf-8')
+
+    def rejection_response(code, stage):
+        return dict(type='result', operation='build', exit_code=2,
+                    error=dict(code=code, phase=stage), value=None)
+
+    def set_case_rejected(rcpt, case, code, stage, drop_repeat=False):
+        data = summary_data(rcpt)
+        row = next(r for r in data['records'] if r['case'] == case)
+        response = rejection_response(code, stage)
+        row.update(status='rejected', exit=2, code=code, stage=stage, repeat=False, response=response,
+                   old_preserved=True, no_new_ir=True, no_success_cache=True,
+                   cache_entries_before=[], cache_entries_after=[], snapshots={}, runtime_exit=None)
+        for key in ['identity_sha256', 'ir', 'cache_hit', 'identity_config', 'budget_policy',
+                    'core_sha256', 'target', 'counts', 'changed_functions', 'semantic_equal']:
+            row.pop(key, None)
+        case_dir = rcpt / 'probe' / case
+        for path in list(case_dir.iterdir()):
+            if path.name not in ('cli.stdout.log', 'cli.stderr.log', 'rss-samples.jsonl.gz'):
+                path.unlink()
+        (case_dir / 'cli.stdout.log').write_text(json.dumps(response), encoding='utf-8')
+        if drop_repeat:
+            repeat_case = case + '-repeat'
+            shutil.rmtree(rcpt / 'probe' / repeat_case)
+            data['records'] = [r for r in data['records'] if r['case'] != repeat_case]
+        write_summary(rcpt, data)
+
+    # Fixed success sample regressing to an allowed-looking rejection must fail.
+    rcpt = copy_receipt('success-to-rejected')
+    set_case_rejected(rcpt, 'wide-16-triple', 'X11-CLI-OBF-007', 'ir-growth-or-size', drop_repeat=True)
+    expect_verify_failure('success-sample-changed-to-rejected', rcpt, 'wide-16-triple-repeat')
+
+    # Environment/job failure stages are no longer admissible sample outcomes.
+    rcpt = copy_receipt('environment-failure')
+    data = summary_data(rcpt)
+    response = rejection_response('X11-CLI-OBF-007', 'time-or-memory-budget')
+    row = next(r for r in data['records'] if r['case'] == 'nested-loops-triple')
+    row.update(code='X11-CLI-OBF-007', stage='time-or-memory-budget', response=response)
+    (rcpt / 'probe' / 'nested-loops-triple' / 'cli.stdout.log').write_text(json.dumps(response), encoding='utf-8')
+    write_summary(rcpt, data)
+    expect_verify_failure('environment-failure-stage', rcpt, 'sample rejection mismatch')
+
+    # Wrong stage on a fixed rejected sample fails even if it was in the old wide set.
+    rcpt = copy_receipt('wrong-stage')
+    data = summary_data(rcpt)
+    response = rejection_response('X11-CLI-OBF-008', 'unsupported-skip')
+    row = next(r for r in data['records'] if r['case'] == 'nested-loops-triple')
+    row.update(code='X11-CLI-OBF-008', stage='unsupported-skip', response=response)
+    (rcpt / 'probe' / 'nested-loops-triple' / 'cli.stdout.log').write_text(json.dumps(response), encoding='utf-8')
+    write_summary(rcpt, data)
+    expect_verify_failure('wrong-stage-rejected', rcpt, 'sample rejection mismatch')
+
+    # Missing repeat for a fixed success sample must fail.
+    rcpt = copy_receipt('missing-repeat')
+    data = summary_data(rcpt)
+    shutil.rmtree(rcpt / 'probe' / 'deep-8-triple-repeat')
+    data['records'] = [r for r in data['records'] if r['case'] != 'deep-8-triple-repeat']
+    write_summary(rcpt, data)
+    expect_verify_failure('missing-repeat', rcpt, 'deep-8-triple-repeat')
+
+    # Fixed rejection sample becoming a complete-looking success+repeat must fail
+    # (the pre-C10 verify accepted this complete-looking 12 success/1 rejected receipt).
+    rcpt = copy_receipt('rejected-to-success')
+    data = summary_data(rcpt)
+    shutil.rmtree(rcpt / 'probe' / 'condition-empty-triple')
+    empty_sample = next(sample for sample in probe.SAMPLES if sample['name'] == 'condition-empty')
+    new_row = success_record(empty_sample, False, base=rcpt / 'probe')
+    new_repeat = success_record(empty_sample, True, base=rcpt / 'probe')
+    data['records'] = [new_row if row['case'] == 'condition-empty-triple' else row
+                       for row in data['records']]
+    data['records'].append(new_repeat)
+    write_summary(rcpt, data)
+    expect_verify_failure('rejected-sample-changed-to-success', rcpt, 'condition-empty-triple-repeat')
 
     # Finalize boundedness/secret tests on copies.
     fin_receipt = tmp / 'fin-receipt'
@@ -361,10 +510,12 @@ with tempfile.TemporaryDirectory(prefix='23c-deep-contracts-') as td:
     out = dict(
         scope='synthetic local contracts and receipt fixtures only, no macOS execution',
         workflow_contract=True, workflow=dict(runs_on='macos-15', timeout_minutes=120,
-                                              push_branches=['codex/23a-ollvm-probe'], workflow_dispatch=True,
+                                              dispatch_only=True, workflow_dispatch=True, push_trigger=False,
                                               steps=len(steps), referenced_paths=referenced),
+        workflow_negative_cases=workflow_negative_cases,
         probe_self_check=True, non_darwin_guard=guard,
-        sample_constants=True, allowed_rejections=accepted, invalid_rejections_blocked=blocked,
+        sample_constants=True, expected_outcomes=probe.EXPECTED_OUTCOMES,
+        allowed_rejections=accepted, invalid_rejections_blocked=blocked,
         synthetic_receipt=dict(builds=verified['builds'], successes=verified['successes'],
                                rejections=verified['rejections'], tamper_cases=tamper_cases,
                                verify_after_restore=True),
@@ -372,4 +523,6 @@ with tempfile.TemporaryDirectory(prefix='23c-deep-contracts-') as td:
                       private_key_quarantined_and_exit_1=True),
         passed=True, macos_executed=False)
     checks.joinpath('contracts.json').write_text(json.dumps(out, indent=2) + '\n', encoding='utf-8')
-print(str(accepted) + ' allowed rejection cells; ' + str(len(blocked)) + ' invalid rejection classes blocked; 13-build synthetic receipt verified; ' + str(len(tamper_cases)) + ' tamper classes rejected; finalize bounds/secret checks passed')
+print(str(accepted) + ' allowed rejection cells; ' + str(len(blocked)) + ' invalid rejection classes blocked; '
+      + str(len(workflow_negative_cases)) + ' workflow negative cases rejected; 13-build synthetic receipt verified; '
+      + str(len(tamper_cases)) + ' tamper classes rejected; finalize bounds/secret checks passed')

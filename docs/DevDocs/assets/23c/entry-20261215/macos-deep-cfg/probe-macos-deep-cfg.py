@@ -1,8 +1,11 @@
 """Actual Bun CLI macOS arm64 deep/wide/nested CFG stress probe.
 
 Plain and O0 three-pass builds over deterministic stress sources copied from
-perf-128-revalidation. Budget/structural refusals are recorded truthfully;
-successful builds must satisfy identity, 128x/64MiB, cache and runtime checks.
+perf-128-revalidation. Each fixed sample has a frozen outcome expectation
+(three sample builds must succeed and repeat; nested-loops/condition-empty must
+reject with their exact code/stage). Environment/timeout stages are failures,
+not sample outcomes. Successful builds must satisfy identity, 128x/64MiB, cache
+and runtime checks.
 """
 import argparse, collections, gzip, hashlib, importlib.util, json, os, pathlib, platform, shutil, signal, subprocess, sys, threading, time
 P = pathlib.Path
@@ -28,13 +31,20 @@ SAMPLES = [
          sha256='da42fd07be57b065f4df2a3c50903d760f34e97bb3a239da892fb5ba7ca4072e', stdout=b''),
 ]
 ALLOWED_REJECTIONS = {
-    'X11-CLI-OBF-007': sorted([
-        'budget-job-assign', 'budget-job-create', 'budget-process-resume', 'build-time',
-        'identity-directory-depth', 'identity-resource-budget', 'input-ir-size',
-        'ir-growth-or-size', 'link-script-token-budget', 'link-text-size', 'memory-budget',
-        'pass-budget-throttled', 'time-or-memory-budget', 'upstream-budget-skip']),
-    'X11-CLI-OBF-008': sorted(['unsupported-skip', 'zero-changed']),
+    'X11-CLI-OBF-007': ['ir-growth-or-size'],
+    'X11-CLI-OBF-008': ['zero-changed'],
 }
+EXPECTED_OUTCOMES = {
+    'wide-16': dict(status='success', repeat=True, code=None, stage=None),
+    'deep-8': dict(status='success', repeat=True, code=None, stage=None),
+    'deep-24': dict(status='success', repeat=True, code=None, stage=None),
+    'nested-loops': dict(status='rejected', repeat=False, code='X11-CLI-OBF-008', stage='zero-changed'),
+    'condition-empty': dict(status='rejected', repeat=False, code='X11-CLI-OBF-007', stage='ir-growth-or-size'),
+}
+assert set(EXPECTED_OUTCOMES) == {sample['name'] for sample in SAMPLES}
+for _expected in EXPECTED_OUTCOMES.values():
+    if _expected['status'] == 'rejected':
+        assert _expected['stage'] in ALLOWED_REJECTIONS[_expected['code']]
 
 
 def sha_bytes(data):
@@ -245,9 +255,11 @@ def main():
                     old_preserved=True, no_new_ir=True, no_success_cache=True,
                     cache_entries_before=[], cache_entries_after=[], orphans=[], harness_timeout=False)
         validate_rejection(base)
+        validate_rejection(dict(base, code='X11-CLI-OBF-008', stage='zero-changed'))
         for key, value in [('old_preserved', False), ('no_new_ir', False), ('no_success_cache', False),
                            ('repeat', True), ('code', 'X11-CLI-OBF-002'),
-                           ('stage', 'backend-or-link'), ('orphans', [dict(pid=1)])]:
+                           ('stage', 'backend-or-link'), ('stage', 'time-or-memory-budget'),
+                           ('stage', 'unsupported-skip'), ('orphans', [dict(pid=1)])]:
             bad = dict(base, **{key: value})
             try:
                 validate_rejection(bad)
@@ -255,7 +267,10 @@ def main():
                 pass
             else:
                 raise AssertionError('invalid rejection admitted: ' + key)
+        assert EXPECTED_OUTCOMES['wide-16']['status'] == 'success' and EXPECTED_OUTCOMES['wide-16']['repeat'] is True
+        assert EXPECTED_OUTCOMES['condition-empty']['stage'] == 'ir-growth-or-size'
         result = dict(self_check=True, parse_ps=True, descendants=True, rejection_contract=True,
+                      outcome_expectations=True,
                       host=sys.platform + '/' + platform.machine(), macos_execution=False)
         if args.self_check_output:
             write_json(args.self_check_output, result)
@@ -507,14 +522,26 @@ def main():
 
     for sample in SAMPLES:
         name = sample['name']
+        expected = EXPECTED_OUTCOMES[name]
         plain_cwd = work / (name + '-plain')
-        build_case(name + '-plain', sample, False, False, plain_cwd)
+        plain = build_case(name + '-plain', sample, False, False, plain_cwd)
+        assert plain['status'] == 'success' and plain['repeat'] is False, \
+            ('plain build must succeed for fixed sample', name, plain['status'], plain.get('code'), plain.get('stage'))
         triple_cwd = work / (name + '-triple')
         first = build_case(name + '-triple', sample, True, False, triple_cwd)
-        if first['status'] == 'success':
+        assert first['status'] == expected['status'], \
+            ('sample outcome mismatch', name, expected['status'], first['status'], first.get('code'), first.get('stage'))
+        if expected['status'] == 'rejected':
+            assert first['code'] == expected['code'] and first['stage'] == expected['stage'], \
+                ('sample rejection mismatch', name, expected['code'], expected['stage'], first['code'], first['stage'])
+            assert expected['repeat'] is False and first['repeat'] is False
+        else:
+            assert expected['repeat'] is True
             identity = json.loads((receipt / (name + '-triple') / 'identity.json').read_text(encoding='utf-8'))
-            build_case(name + '-triple-repeat', sample, True, True, triple_cwd,
-                       baseline=dict(identity=identity, exe_sha256=first['exe_sha256']))
+            repeat = build_case(name + '-triple-repeat', sample, True, True, triple_cwd,
+                                baseline=dict(identity=identity, exe_sha256=first['exe_sha256']))
+            assert repeat['status'] == 'success' and repeat['repeat'] is True, \
+                ('repeat build must succeed for fixed success sample', name, repeat['status'])
     save(True)
     print('probe-macos-deep-cfg:', json.dumps([(r['case'], r['status'], r.get('code'), r.get('stage')) for r in rows]))
 

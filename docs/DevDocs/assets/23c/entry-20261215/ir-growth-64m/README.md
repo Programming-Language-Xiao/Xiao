@@ -23,7 +23,7 @@
 
 - 22 组 `mix{i}(int left, int right) -> int` / `step{i}(int seed, int k) -> int`：if/else 比较、取模、加减与多返回路径，为 FLA/BCF/SUB 提供大量基本块与候选；每个函数约 259–298 条优化前 IR 指令，BCF 变换 31–32 个块、FLA 均生效。
 - 1 个 `pad0(int x) -> int`（`if x > 0 return x - 1; return 1`）作为结构/尺寸微调单元。
-- 顶层只有一个小 `for index in [0, 1, 2, 3]` 循环调用 `mix0`，再 `print(total)`：xiao_entry 基本块数保持低于 flattening 的 MaxBlocks 经 BCF 后上限，同时 for 迭代器产生 `add i64` 候选使 substitution 有 1 次真实变换。所有已定义函数（包括未从顶层调用的函数）仍被 Xiao 编译并由 sub/bcf/fla 逐个处理；固定候选 core 行为源为 `2b1408ac`（早于 `6d90a9e3`），旧 core 不接受 flattening 的 `too many blocks`/`too few blocks` 结构性跳过（会 `unsupported-skip`），因此必须让每个函数都被三 pass 实际变换且无跳过。
+- 顶层只有一个小 `for index in [0, 1, 2, 3]` 循环调用 `mix0`，再 `print(total)`：xiao_entry 基本块数保持低于 flattening 的 MaxBlocks 经 BCF 后上限，同时 for 迭代器产生 `add i64` 候选使 substitution 有 1 次真实变换。所有已定义函数（包括未从顶层调用的函数）仍被 Xiao 编译并进入 sub/bcf/fla 逐函数记录；固定候选 core 行为源为 `2b1408ac`（早于 `6d90a9e3`），旧 core 不接受 flattening 的 `too many blocks`/`too few blocks` 结构性跳过（会 `unsupported-skip`），因此必须保证每函数均有逐 pass 记录且无跳过（bcf/fla 变换 46/46；sub 仅变换 `xiao_entry`，1/46）。
 - 末尾 `print("a" * 6944)` 是 1 字节粒度的确定性尺寸旋钮：字符串常量同时计入 input 与 final IR，在十进制位数不变区间内字符数 +/-1 使 canonical/final 字节数精确 +/-1。6944 B 仅占 input 约 1.05%（code-only 部分仍约 102× 增长）；用于把 WSL raw `obfuscated.ll` 精确落在 64 MiB - 64 B（canonical-20 + startup 143 → final 64 MiB +59 B）。
 
 WSL 调参测量（独立 opt，与产品同 flags；均无 budget_limited/skip）：

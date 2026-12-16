@@ -2,6 +2,9 @@
 
 Re-checks raw logs, process sampling, cache/old-artifact protections, identity,
 128x/64MiB IR growth, byte-exact runtime output and bounded/secret-free receipt.
+Enforces frozen per-sample outcomes: wide-16/deep-8/deep-24 must succeed and
+repeat, nested-loops must reject OBF-008/zero-changed, condition-empty must
+reject OBF-007/ir-growth-or-size, and plain builds must always succeed.
 Never treats a local verify as macOS execution evidence.
 """
 import argparse, collections, gzip, hashlib, json, pathlib, re
@@ -25,12 +28,15 @@ EXPECTED_SAMPLES = [
          stdout=b''),
 ]
 ALLOWED_REJECTIONS = {
-    'X11-CLI-OBF-007': sorted([
-        'budget-job-assign', 'budget-job-create', 'budget-process-resume', 'build-time',
-        'identity-directory-depth', 'identity-resource-budget', 'input-ir-size',
-        'ir-growth-or-size', 'link-script-token-budget', 'link-text-size', 'memory-budget',
-        'pass-budget-throttled', 'time-or-memory-budget', 'upstream-budget-skip']),
-    'X11-CLI-OBF-008': sorted(['unsupported-skip', 'zero-changed']),
+    'X11-CLI-OBF-007': ['ir-growth-or-size'],
+    'X11-CLI-OBF-008': ['zero-changed'],
+}
+EXPECTED_OUTCOMES = {
+    'wide-16': dict(status='success', repeat=True, code=None, stage=None),
+    'deep-8': dict(status='success', repeat=True, code=None, stage=None),
+    'deep-24': dict(status='success', repeat=True, code=None, stage=None),
+    'nested-loops': dict(status='rejected', repeat=False, code='X11-CLI-OBF-008', stage='zero-changed'),
+    'condition-empty': dict(status='rejected', repeat=False, code='X11-CLI-OBF-007', stage='ir-growth-or-size'),
 }
 IMMUTABLE_MANIFEST_KEYS = ['schema_version', 'llvm', 'host', 'source_commit', 'source_tree',
                            'source_manifest_sha256', 'patches', 'abi', 'manifest_variant',
@@ -214,6 +220,7 @@ def main():
             assert path.stat().st_size < MAX_FILE_BYTES, ('JSON file >= 1MiB', rel, path.stat().st_size)
     expected = {sample['name']: sample for sample in EXPECTED_SAMPLES}
     assert len(expected) == 5 and len(summary['samples']) == 5
+    assert set(EXPECTED_OUTCOMES) == set(expected), (sorted(EXPECTED_OUTCOMES), sorted(expected))
     assert [item['name'] for item in summary['samples']] == [sample['name'] for sample in EXPECTED_SAMPLES]
     for item in summary['samples']:
         check = expected[item['name']]
@@ -233,13 +240,13 @@ def main():
     for sample in EXPECTED_SAMPLES:
         expected_cases.add(sample['name'] + '-plain')
         expected_cases.add(sample['name'] + '-triple')
-        triple = by_case.get(sample['name'] + '-triple')
-        if triple is not None and triple['status'] == 'success':
+        if EXPECTED_OUTCOMES[sample['name']]['repeat']:
             expected_cases.add(sample['name'] + '-triple-repeat')
     assert set(by_case) == expected_cases, (sorted(set(by_case) ^ expected_cases))
     sample_outcomes = {}
     for sample in EXPECTED_SAMPLES:
         name = sample['name']
+        expectation = EXPECTED_OUTCOMES[name]
         plain = by_case[name + '-plain']
         triple = by_case[name + '-triple']
         repeat = by_case.get(name + '-triple-repeat')
@@ -264,7 +271,8 @@ def main():
                 assert '--emit-llvm' in row['argv'] and '-fla' not in row['argv'] and '--obf-seed' not in row['argv']
             assert '-O0' in row['argv'] and '--json' in row['argv']
         # plain
-        assert plain['status'] == 'success' and plain['passes'] is False and plain['repeat'] is False
+        assert plain['status'] == 'success' and plain['passes'] is False and plain['repeat'] is False, \
+            ('plain build must succeed', name, plain['status'], plain.get('code'), plain.get('stage'))
         assert plain['exit'] == 0 and plain['code'] is None and plain['runtime_exit'] == 0
         assert plain['runtime_harness_timeout'] is False and plain['runtime_orphans'] == []
         assert plain['stdout_hex'] == sample['stdout'].hex() and plain['stderr_hex'] == ''
@@ -283,7 +291,13 @@ def main():
         # triple
         case_dir = probe / triple['case']
         assert triple['repeat'] is False
-        if triple['status'] == 'rejected':
+        assert triple['status'] == expectation['status'], \
+            ('sample outcome mismatch', name, expectation['status'], triple['status'], triple.get('code'), triple.get('stage'))
+        if expectation['status'] == 'rejected':
+            assert expectation['repeat'] is False and expectation['code'], (name, expectation)
+            assert triple['code'] == expectation['code'] and triple['stage'] == expectation['stage'], \
+                ('sample rejection mismatch', name, expectation['code'], expectation['stage'],
+                 triple['code'], triple['stage'])
             validate_rejection(triple)
             error = triple['response'].get('error') or {}
             assert error.get('code') == triple['code'] and error.get('phase') == triple['stage'], triple['case']
@@ -292,6 +306,7 @@ def main():
             assert 'runtime_exit' not in triple or triple['runtime_exit'] is None
             assert repeat is None, (name, 'repeat must not run after rejection')
         else:
+            assert expectation['status'] == 'success' and expectation['repeat'] is True, (name, expectation)
             assert triple['status'] == 'success'
             assert triple['exit'] == 0 and triple['code'] is None and triple['response']['exit_code'] == 0
             assert triple['runtime_exit'] == 0 and triple['runtime_harness_timeout'] is False

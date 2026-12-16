@@ -22,10 +22,17 @@
     "workflow_yaml_contract": {
       "runs_on": "macos-15",
       "timeout_minutes": 120,
-      "push_branches": [
-        "codex/23a-ollvm-probe"
-      ],
+      "dispatch_only": true,
       "workflow_dispatch": true,
+      "push_trigger": false,
+      "temporary_push_removed_in": "47a90d5b",
+      "historical_push_log": "workflow-contract-push-era.log",
+      "negative_cases_rejected": [
+        "missing-workflow-dispatch",
+        "push-trigger-present",
+        "push-only-trigger",
+        "extra-schedule-trigger"
+      ],
       "step_ids": [
         "prepare",
         "build",
@@ -48,23 +55,36 @@
     },
     "synthetic_receipt_contracts": {
       "log": "contracts.json",
-      "scope": "synthetic 13-build receipt (plain 5 + triple 5 + repeat 3; 11 success, 2 allowed rejections) and tamper fixtures only; not commit/not macOS evidence",
+      "scope": "synthetic 13-build receipt (plain 5 + triple 5 + repeat 3; 11 success, 2 exact frozen rejections) and tamper fixtures only; not commit/not macOS evidence",
       "verify_synthetic_receipt_exit": 0,
+      "frozen_outcomes": {
+        "wide-16": "success+repeat",
+        "deep-8": "success+repeat",
+        "deep-24": "success+repeat",
+        "nested-loops": "X11-CLI-OBF-008/zero-changed",
+        "condition-empty": "X11-CLI-OBF-007/ir-growth-or-size",
+        "plain": "all success"
+      },
       "tamper_cases_rejected": [
         "success-stdout-mismatch",
         "rejected-old-artifact-not-preserved",
         "growth-over-128x",
         "identity-core-mismatch",
         "probe-file-1MiB",
-        "private-key-material"
+        "private-key-material",
+        "success-sample-changed-to-rejected",
+        "environment-failure-stage",
+        "wrong-stage-rejected",
+        "missing-repeat",
+        "rejected-sample-changed-to-success"
       ],
       "verify_after_restore_exit": 0,
       "finalize_oversize_setup_omitted_exit": 0,
       "verify_after_finalize_exit": 0,
       "finalize_private_key_rejected_exit": 1,
       "private_key_quarantined": true,
-      "invalid_rejection_classes_blocked": 9,
-      "allowed_rejection_cells": 16
+      "invalid_rejection_classes_blocked": 15,
+      "allowed_rejection_cells": 2
     },
     "docs_gates": {
       "check_docs_exit": 0,
