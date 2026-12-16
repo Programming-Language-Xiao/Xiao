@@ -1,0 +1,446 @@
+{
+  "schema": "23c-ir-64m-probe-v1",
+  "platform": "windows",
+  "scope": "actual Bun xiao build CLI; plain O0 --emit-llvm measurement then -fla --obf-seed 1 rejection attempt",
+  "completed_at": "2026-12-16T18:25:44.186556+00:00",
+  "host": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "cpu_count": 32,
+    "memory_total_bytes": 33483370496
+  },
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "ir_limit_bytes": 67108864,
+  "candidate": {
+    "repo": "D:\\project\\Xiao\\Xiao",
+    "core": {
+      "path": "D:\\Temp\\23c4a-core.exe",
+      "bytes": 23000576,
+      "sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda"
+    },
+    "runtime": {
+      "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+      "bytes": 44868978,
+      "sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e"
+    },
+    "sdk": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc",
+    "clang": {
+      "path": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+      "bytes": 113268224,
+      "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+    },
+    "manifest": {
+      "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-codegen-llvm\\src\\obfuscation\\windows.json",
+      "bytes": 20982,
+      "sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "llvm": "23.1.7",
+      "host": "windows-x86_64",
+      "abi": "UCRT64;RTTI=ON;EH=OFF;MSVC-backend",
+      "manifest_variant": "23b-observer-v1"
+    },
+    "plugin": {
+      "path": "D:\\Temp\\xiao-23b-observer-build\\Obfuscator.dll",
+      "bytes": 3081528,
+      "sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea"
+    },
+    "opt": {
+      "path": "D:\\Program Dev\\msys64\\ucrt64\\bin\\opt.exe",
+      "bytes": 268945,
+      "sha256": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53"
+    },
+    "bun": {
+      "path": "C:/Users/xiaoc/.bun/bin/bun.exe",
+      "version": "1.4.5"
+    },
+    "cli_entry": "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "env_overrides": {
+      "XIAO_CORE_PATH": "D:\\Temp\\23c4a-core.exe",
+      "XIAO_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+      "XIAO_CLANG": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+      "XIAO_LLVM_AS": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe",
+      "XIAO_LLC": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe",
+      "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "XIAO_HOME": "D:\\Temp\\23c64m-probe-win\\home",
+      "NO_COLOR": "1"
+    }
+  },
+  "generator": {
+    "path": "D:\\Temp\\23c64m-probe-win\\huge-27000.xiao",
+    "statements": 27000,
+    "prefix": "x = 0\n",
+    "repeated_statement": "x = x + 1\n",
+    "source_bytes": 270006,
+    "source_sha256": "c792b386f396db3e27d02f954307640d914120e3652806a2c7e737ed47d6ec18",
+    "source": {
+      "path": "D:\\Temp\\23c64m-probe-win\\huge-27000.xiao",
+      "bytes": 270006,
+      "sha256": "c792b386f396db3e27d02f954307640d914120e3652806a2c7e737ed47d6ec18"
+    },
+    "generator_script": {
+      "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\ir-64m\\gen-huge-xiao.py",
+      "sha256": "4f35f54ce264e523a0ae327bab465c4bfe5afc525f568e81a2efbffaef50c2ab"
+    }
+  },
+  "sentinel": {
+    "source": {
+      "path": "D:\\Temp\\23c64m-probe-win\\prep-case\\sentinel.xiao",
+      "bytes": 9,
+      "sha256": "896abce6abd56a56397a878660d2cba6f1398ef128ca6ead0acac98a6c8f38f7"
+    },
+    "build": {
+      "argv": [
+        "C:/Users/xiaoc/.bun/bin/bun.exe",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c64m-probe-win\\prep-case\\sentinel.xiao",
+        "-o",
+        "D:\\Temp\\23c64m-probe-win\\prep-case\\sentinel.exe",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "D:\\Temp\\23c64m-probe-win\\prep-case",
+      "exit": 0,
+      "timed_out": false,
+      "wall_seconds": 8.172,
+      "rss": {
+        "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+        "request_interval_ms": 50.0,
+        "sample_count": 150,
+        "errors": 0,
+        "failures": [],
+        "observed_interval_ms": {
+          "min": 46.0,
+          "mean": 54.43,
+          "max": 78.0
+        },
+        "peak_rss_bytes": 151990272,
+        "peak_at_seconds": 7.735,
+        "peak_processes": [
+          {
+            "pid": 71780,
+            "name": "lld-link.exe",
+            "rss_bytes": 66265088
+          },
+          {
+            "pid": 13320,
+            "name": "bun.exe",
+            "rss_bytes": 45248512
+          },
+          {
+            "pid": 62096,
+            "name": "clang.exe",
+            "rss_bytes": 22822912
+          },
+          {
+            "pid": 53164,
+            "name": "23c4a-core.exe",
+            "rss_bytes": 9535488
+          },
+          {
+            "pid": 20396,
+            "name": "conhost.exe",
+            "rss_bytes": 8118272
+          }
+        ],
+        "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+      },
+      "stdout": {
+        "bytes": 1301,
+        "sha256": "fb7eb41fe1f9108e32a46a41aaa541af694d399dfb6da9072b47ae10add89dca",
+        "saved_log": "sentinel.stdout.log",
+        "saved_bytes": 1301,
+        "truncated": false
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "saved_log": "sentinel.stderr.log",
+        "saved_bytes": 0,
+        "truncated": false
+      }
+    },
+    "exe": {
+      "path": "D:\\Temp\\23c64m-probe-win\\prep-case\\sentinel.exe",
+      "bytes": 1024512,
+      "sha256": "d05f351e079998e15e1ef28114c85ab7fbc3f964ff29322df1bb2d2263c975bc"
+    },
+    "run": {
+      "returncode": 0,
+      "stdout_hex": "370a",
+      "stderr_hex": "",
+      "stdout_text": "7\n",
+      "stderr_text": ""
+    }
+  },
+  "plain_build": {
+    "argv": [
+      "C:/Users/xiaoc/.bun/bin/bun.exe",
+      "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+      "build",
+      "D:\\Temp\\23c64m-probe-win\\huge-27000.xiao",
+      "-o",
+      "D:\\Temp\\23c64m-probe-win\\plain-case\\plain.exe",
+      "-O0",
+      "--emit-llvm",
+      "D:\\Temp\\23c64m-probe-win\\plain-case\\plain.ll",
+      "--json"
+    ],
+    "cwd": "D:\\Temp\\23c64m-probe-win\\plain-case",
+    "exit": 0,
+    "timed_out": false,
+    "wall_seconds": 53.063,
+    "rss": {
+      "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+      "request_interval_ms": 50.0,
+      "sample_count": 965,
+      "errors": 0,
+      "failures": [],
+      "observed_interval_ms": {
+        "min": 46.0,
+        "mean": 54.947,
+        "max": 78.0
+      },
+      "peak_rss_bytes": 1995583488,
+      "peak_at_seconds": 51.219,
+      "peak_processes": [
+        {
+          "pid": 32040,
+          "name": "clang.exe",
+          "rss_bytes": 1741021184
+        },
+        {
+          "pid": 80804,
+          "name": "23c4a-core.exe",
+          "rss_bytes": 178929664
+        },
+        {
+          "pid": 49624,
+          "name": "bun.exe",
+          "rss_bytes": 44732416
+        },
+        {
+          "pid": 63608,
+          "name": "clang.exe",
+          "rss_bytes": 22794240
+        },
+        {
+          "pid": 29844,
+          "name": "conhost.exe",
+          "rss_bytes": 8105984
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 11886187,
+      "sha256": "c5214accb28ff3a418affa25ae6ca20b2e0d7a519728adbc250ca56184a9ae08",
+      "saved_log": "plain.stdout.preview.log",
+      "saved_bytes": 2048,
+      "truncated": true
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "plain.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "outputs": {
+      "ir": {
+        "path": "D:\\Temp\\23c64m-probe-win\\plain-case\\plain.ll",
+        "bytes": 67173535,
+        "sha256": "0b72a4c435d052fc11de913e6bdfd2133fb807befac34ef825202e60dd66b03e"
+      },
+      "exe": {
+        "path": "D:\\Temp\\23c64m-probe-win\\plain-case\\plain.exe",
+        "bytes": 17040384,
+        "sha256": "d732f06e1ace274d5a84f423b3e5747f4d6ccc0a36dcd9c22a4e404a6d1bf60f"
+      }
+    }
+  },
+  "ir_size_analysis": {
+    "plain_ir_file_bytes": 67173535,
+    "plain_ir_text_bytes": 67173535,
+    "canonical_ir_bytes": 67173535,
+    "canonical_ir_matches_plain_bytes": true,
+    "startup_main_bytes": 143,
+    "obf_input_bytes": 67173392,
+    "input_plus_startup_bytes": 67173535,
+    "limit_bytes": 67108864,
+    "plain_margin_bytes": 64671,
+    "plain_ratio_to_limit": 1.00096367,
+    "obf_input_margin_bytes": 64528,
+    "obf_input_ratio_to_limit": 1.00096154,
+    "plain_over_64mib": true,
+    "obf_input_over_64mib": true,
+    "method": "plain LLVM text measured by actual CLI `-O0 --emit-llvm`; obfuscation input computed with the product's canonical_ir + isolate_startup semantics (drops startup main; module has no ModuleID/source_filename/HTTP rewrite lines)",
+    "final_ir_bytes": null,
+    "growth_ratio": null
+  },
+  "obf_build": {
+    "argv": [
+      "C:/Users/xiaoc/.bun/bin/bun.exe",
+      "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+      "build",
+      "D:\\Temp\\23c64m-probe-win\\huge-27000.xiao",
+      "-o",
+      "D:\\Temp\\23c64m-probe-win\\obf-case\\old.exe",
+      "-O0",
+      "-fla",
+      "--obf-seed",
+      "1",
+      "--json"
+    ],
+    "cwd": "D:\\Temp\\23c64m-probe-win\\obf-case",
+    "exit": 2,
+    "timed_out": false,
+    "wall_seconds": 33.969,
+    "rss": {
+      "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+      "request_interval_ms": 50.0,
+      "sample_count": 607,
+      "errors": 0,
+      "failures": [],
+      "observed_interval_ms": {
+        "min": 46.0,
+        "mean": 55.95,
+        "max": 78.0
+      },
+      "peak_rss_bytes": 569454592,
+      "peak_at_seconds": 31.656,
+      "peak_processes": [
+        {
+          "pid": 45264,
+          "name": "23c4a-core.exe",
+          "rss_bytes": 517373952
+        },
+        {
+          "pid": 8276,
+          "name": "bun.exe",
+          "rss_bytes": 43978752
+        },
+        {
+          "pid": 29492,
+          "name": "conhost.exe",
+          "rss_bytes": 8101888
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 331,
+      "sha256": "eb68eb0a6fa998edc7bec685262fe21fe9a32c532800075adbf6e7bba1e639d6",
+      "saved_log": "obf.stdout.log",
+      "saved_bytes": 331,
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "obf.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "case_dir": "D:\\Temp\\23c64m-probe-win\\obf-case",
+    "case_before": [
+      {
+        "type": "file",
+        "path": "old.exe",
+        "bytes": 1024512
+      }
+    ],
+    "case_after": [
+      {
+        "type": "file",
+        "path": "old.exe",
+        "bytes": 1024512
+      }
+    ],
+    "case_entries_before": 1,
+    "new_entries": [],
+    "removed_entries": [],
+    "new_ir_files": [],
+    "staging_residue": [],
+    "cache": {
+      "path": "D:\\Temp\\23c64m-probe-win\\obf-case\\.xiao-cache\\xiao.obfuscation.v1",
+      "exists_before": false,
+      "exists_after": false,
+      "entries_before": [],
+      "entries_after": []
+    },
+    "old_exe_before": {
+      "path": "D:\\Temp\\23c64m-probe-win\\obf-case\\old.exe",
+      "bytes": 1024512,
+      "sha256": "d05f351e079998e15e1ef28114c85ab7fbc3f964ff29322df1bb2d2263c975bc"
+    },
+    "old_run_before": {
+      "returncode": 0,
+      "stdout_hex": "370a",
+      "stderr_hex": "",
+      "stdout_text": "7\n",
+      "stderr_text": ""
+    },
+    "old_exe_after": {
+      "path": "D:\\Temp\\23c64m-probe-win\\obf-case\\old.exe",
+      "bytes": 1024512,
+      "sha256": "d05f351e079998e15e1ef28114c85ab7fbc3f964ff29322df1bb2d2263c975bc"
+    },
+    "old_run_after": {
+      "returncode": 0,
+      "stdout_hex": "370a",
+      "stderr_hex": "",
+      "stdout_text": "7\n",
+      "stderr_text": ""
+    },
+    "parsed_response": {
+      "type": "error",
+      "request_id": "build-mxqgpxxh-o10vle94",
+      "error": {
+        "code": "X11-CLI-OBF-007",
+        "message_id": "x11.driver.native_build",
+        "message": "混淆构建失败；本次未报告发布成功",
+        "text": "混淆构建失败；本次未报告发布成功",
+        "phase": "input-ir-size",
+        "next_step": null,
+        "details": {}
+      },
+      "report": null,
+      "exit_code": 2
+    },
+    "response_summary": {
+      "type": "error",
+      "exit_code": 2,
+      "code": "X11-CLI-OBF-007",
+      "phase": "input-ir-size",
+      "message": "混淆构建失败；本次未报告发布成功",
+      "message_id": "x11.driver.native_build",
+      "request_id": "build-mxqgpxxh-o10vle94"
+    },
+    "final_ir_bytes": null,
+    "final_ir_note": "input-ir-size check fires before default optimization, obf plugin, output verification, growth check, backend or link; no final IR was produced",
+    "growth_ratio": null,
+    "assertions": {
+      "exit_2": true,
+      "no_timeout": true,
+      "response_type_error": true,
+      "code_obf_007": true,
+      "not_obf_003": true,
+      "stage_input_ir_size": true,
+      "not_ir_growth_or_size": true,
+      "not_time_or_memory_budget": true,
+      "plain_and_input_over_64mib": true,
+      "old_exe_sha_unchanged": true,
+      "old_exe_bytes_unchanged": true,
+      "old_exe_runs_same_after": true,
+      "no_new_case_entries": true,
+      "no_new_ir": true,
+      "no_staging_residue": true,
+      "no_success_cache": true
+    }
+  },
+  "passed": true,
+  "verdict": "rejected_input_ir_size",
+  "failed_assertions": []
+}

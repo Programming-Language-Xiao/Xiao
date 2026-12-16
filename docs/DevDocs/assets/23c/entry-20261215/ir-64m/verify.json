@@ -1,0 +1,524 @@
+{
+  "schema": "23c-ir-64m-verify-v1",
+  "passed": true,
+  "checks": [
+    {
+      "check": "both_platforms_passed",
+      "passed": true,
+      "detail": {
+        "windows": true,
+        "wsl": true
+      }
+    },
+    {
+      "check": "platform_parameters_and_sources_recorded",
+      "passed": true,
+      "detail": {
+        "windows": 27000,
+        "wsl": 29400
+      }
+    },
+    {
+      "check": "evidence_files_under_1mib",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "no_large_artifacts_or_pycache_in_evidence",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "old_23c_evidence_unmodified",
+      "passed": true,
+      "detail": {
+        "diff": "",
+        "unexpected_status": []
+      }
+    }
+  ],
+  "platform_checks": {
+    "windows": [
+      {
+        "check": "platform_matches",
+        "passed": true,
+        "detail": "windows"
+      },
+      {
+        "check": "probe_passed",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "check": "verdict",
+        "passed": true,
+        "detail": "rejected_input_ir_size"
+      },
+      {
+        "check": "budget_policy_recorded",
+        "passed": true,
+        "detail": "23c-128x-64MiB-300s-1GiB-v1"
+      },
+      {
+        "check": "plain_ir_over_64mib",
+        "passed": true,
+        "detail": 67173535
+      },
+      {
+        "check": "obf_input_over_64mib",
+        "passed": true,
+        "detail": 67173392
+      },
+      {
+        "check": "plain_ir_just_over_limit",
+        "passed": true,
+        "detail": 64671
+      },
+      {
+        "check": "obf_input_just_over_limit",
+        "passed": true,
+        "detail": 64528
+      },
+      {
+        "check": "canonical_matches_plain",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "input_plus_startup_equals_plain",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "final_ir_not_produced",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "growth_ratio_not_applicable",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "generator_statements",
+        "passed": true,
+        "detail": 27000
+      },
+      {
+        "check": "generator_source_consistent",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "generator_reproduced_deterministically",
+        "passed": true,
+        "detail": {
+          "expected_bytes": 270006,
+          "actual_bytes": 270006,
+          "expected_sha256": "c792b386f396db3e27d02f954307640d914120e3652806a2c7e737ed47d6ec18",
+          "actual_sha256": "c792b386f396db3e27d02f954307640d914120e3652806a2c7e737ed47d6ec18"
+        }
+      },
+      {
+        "check": "obf_exit_2",
+        "passed": true,
+        "detail": 2
+      },
+      {
+        "check": "obf_no_timeout",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "obf_code_007",
+        "passed": true,
+        "detail": "X11-CLI-OBF-007"
+      },
+      {
+        "check": "obf_not_003",
+        "passed": true,
+        "detail": "X11-CLI-OBF-007"
+      },
+      {
+        "check": "obf_stage_input_ir_size",
+        "passed": true,
+        "detail": "input-ir-size"
+      },
+      {
+        "check": "obf_not_growth_stage",
+        "passed": true,
+        "detail": "input-ir-size"
+      },
+      {
+        "check": "obf_not_budget_stage",
+        "passed": true,
+        "detail": "input-ir-size"
+      },
+      {
+        "check": "obf_response_exit_code",
+        "passed": true,
+        "detail": 2
+      },
+      {
+        "check": "all_probe_assertions",
+        "passed": true,
+        "detail": {
+          "exit_2": true,
+          "no_timeout": true,
+          "response_type_error": true,
+          "code_obf_007": true,
+          "not_obf_003": true,
+          "stage_input_ir_size": true,
+          "not_ir_growth_or_size": true,
+          "not_time_or_memory_budget": true,
+          "plain_and_input_over_64mib": true,
+          "old_exe_sha_unchanged": true,
+          "old_exe_bytes_unchanged": true,
+          "old_exe_runs_same_after": true,
+          "no_new_case_entries": true,
+          "no_new_ir": true,
+          "no_staging_residue": true,
+          "no_success_cache": true
+        }
+      },
+      {
+        "check": "no_new_entries",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "no_new_ir",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "no_staging_residue",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "no_success_cache",
+        "passed": true,
+        "detail": {
+          "path": "D:\\Temp\\23c64m-probe-win\\obf-case\\.xiao-cache\\xiao.obfuscation.v1",
+          "exists_before": false,
+          "exists_after": false,
+          "entries_before": [],
+          "entries_after": []
+        }
+      },
+      {
+        "check": "old_exe_bytes_and_sha_preserved",
+        "passed": true,
+        "detail": {
+          "before": {
+            "path": "D:\\Temp\\23c64m-probe-win\\obf-case\\old.exe",
+            "bytes": 1024512,
+            "sha256": "d05f351e079998e15e1ef28114c85ab7fbc3f964ff29322df1bb2d2263c975bc"
+          },
+          "after": {
+            "path": "D:\\Temp\\23c64m-probe-win\\obf-case\\old.exe",
+            "bytes": 1024512,
+            "sha256": "d05f351e079998e15e1ef28114c85ab7fbc3f964ff29322df1bb2d2263c975bc"
+          }
+        }
+      },
+      {
+        "check": "old_exe_runs_after",
+        "passed": true,
+        "detail": {
+          "returncode": 0,
+          "stdout_hex": "370a",
+          "stderr_hex": "",
+          "stdout_text": "7\n",
+          "stderr_text": ""
+        }
+      },
+      {
+        "check": "obf_stdout_log_present",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "obf_stdout_log_matches_summary",
+        "passed": true,
+        "detail": {
+          "code": "X11-CLI-OBF-007",
+          "phase": "input-ir-size"
+        }
+      },
+      {
+        "check": "obf_stdout_log_small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "plain_stdout_preview_only",
+        "passed": true,
+        "detail": {
+          "bytes": 11886187,
+          "saved_bytes": 2048
+        }
+      },
+      {
+        "check": "sentinel_runs",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "plain_build_exit_0",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "cleanup_removed_large_artifacts",
+        "passed": true,
+        "detail": {
+          "bytes_removed": 98424443,
+          "removed_files": 14
+        }
+      }
+    ],
+    "wsl": [
+      {
+        "check": "platform_matches",
+        "passed": true,
+        "detail": "wsl"
+      },
+      {
+        "check": "probe_passed",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "check": "verdict",
+        "passed": true,
+        "detail": "rejected_input_ir_size"
+      },
+      {
+        "check": "budget_policy_recorded",
+        "passed": true,
+        "detail": "23c-128x-64MiB-300s-1GiB-v1"
+      },
+      {
+        "check": "plain_ir_over_64mib",
+        "passed": true,
+        "detail": 67119026
+      },
+      {
+        "check": "obf_input_over_64mib",
+        "passed": true,
+        "detail": 67118883
+      },
+      {
+        "check": "plain_ir_just_over_limit",
+        "passed": true,
+        "detail": 10162
+      },
+      {
+        "check": "obf_input_just_over_limit",
+        "passed": true,
+        "detail": 10019
+      },
+      {
+        "check": "canonical_matches_plain",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "input_plus_startup_equals_plain",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "final_ir_not_produced",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "growth_ratio_not_applicable",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "generator_statements",
+        "passed": true,
+        "detail": 29400
+      },
+      {
+        "check": "generator_source_consistent",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "generator_reproduced_deterministically",
+        "passed": true,
+        "detail": {
+          "expected_bytes": 294006,
+          "actual_bytes": 294006,
+          "expected_sha256": "ca0bcf667909d48e3daf5a7cf2dcc940870ccc3a3c2e4bd28cf5bd14b8edf148",
+          "actual_sha256": "ca0bcf667909d48e3daf5a7cf2dcc940870ccc3a3c2e4bd28cf5bd14b8edf148"
+        }
+      },
+      {
+        "check": "obf_exit_2",
+        "passed": true,
+        "detail": 2
+      },
+      {
+        "check": "obf_no_timeout",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "obf_code_007",
+        "passed": true,
+        "detail": "X11-CLI-OBF-007"
+      },
+      {
+        "check": "obf_not_003",
+        "passed": true,
+        "detail": "X11-CLI-OBF-007"
+      },
+      {
+        "check": "obf_stage_input_ir_size",
+        "passed": true,
+        "detail": "input-ir-size"
+      },
+      {
+        "check": "obf_not_growth_stage",
+        "passed": true,
+        "detail": "input-ir-size"
+      },
+      {
+        "check": "obf_not_budget_stage",
+        "passed": true,
+        "detail": "input-ir-size"
+      },
+      {
+        "check": "obf_response_exit_code",
+        "passed": true,
+        "detail": 2
+      },
+      {
+        "check": "all_probe_assertions",
+        "passed": true,
+        "detail": {
+          "exit_2": true,
+          "no_timeout": true,
+          "response_type_error": true,
+          "code_obf_007": true,
+          "not_obf_003": true,
+          "stage_input_ir_size": true,
+          "not_ir_growth_or_size": true,
+          "not_time_or_memory_budget": true,
+          "plain_and_input_over_64mib": true,
+          "old_exe_sha_unchanged": true,
+          "old_exe_bytes_unchanged": true,
+          "old_exe_runs_same_after": true,
+          "no_new_case_entries": true,
+          "no_new_ir": true,
+          "no_staging_residue": true,
+          "no_success_cache": true
+        }
+      },
+      {
+        "check": "no_new_entries",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "no_new_ir",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "no_staging_residue",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "no_success_cache",
+        "passed": true,
+        "detail": {
+          "path": "/root/23c64m-probe/obf-case/.xiao-cache/xiao.obfuscation.v1",
+          "exists_before": false,
+          "exists_after": false,
+          "entries_before": [],
+          "entries_after": []
+        }
+      },
+      {
+        "check": "old_exe_bytes_and_sha_preserved",
+        "passed": true,
+        "detail": {
+          "before": {
+            "path": "/root/23c64m-probe/obf-case/old",
+            "bytes": 7009704,
+            "sha256": "f116be0d4608019eaa763d762045db3c06c0b8a2250b538a7db92f1b2ee0f1f3"
+          },
+          "after": {
+            "path": "/root/23c64m-probe/obf-case/old",
+            "bytes": 7009704,
+            "sha256": "f116be0d4608019eaa763d762045db3c06c0b8a2250b538a7db92f1b2ee0f1f3"
+          }
+        }
+      },
+      {
+        "check": "old_exe_runs_after",
+        "passed": true,
+        "detail": {
+          "returncode": 0,
+          "stdout_hex": "370a",
+          "stderr_hex": "",
+          "stdout_text": "7\n",
+          "stderr_text": ""
+        }
+      },
+      {
+        "check": "obf_stdout_log_present",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "obf_stdout_log_matches_summary",
+        "passed": true,
+        "detail": {
+          "code": "X11-CLI-OBF-007",
+          "phase": "input-ir-size"
+        }
+      },
+      {
+        "check": "obf_stdout_log_small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "plain_stdout_preview_only",
+        "passed": true,
+        "detail": {
+          "bytes": 12944802,
+          "saved_bytes": 2048
+        }
+      },
+      {
+        "check": "sentinel_runs",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "plain_build_exit_0",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "cleanup_removed_large_artifacts",
+        "passed": true,
+        "detail": {
+          "bytes_removed": 116771643,
+          "removed_files": 12
+        }
+      }
+    ]
+  }
+}

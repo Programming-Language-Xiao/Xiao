@@ -1,0 +1,94 @@
+{
+  "schema": "23c-ir-64m-summary-v1",
+  "verdict": "rejected_input_ir_size_on_all_platforms",
+  "ir_limit_bytes": 67108864,
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "generator": {
+    "script": "gen-huge-xiao.py",
+    "shape": "x = 0 followed by N lines of x = x + 1 (deterministic LF UTF-8)",
+    "statements_by_platform": {
+      "windows": 27000,
+      "wsl": 29400
+    },
+    "source": {
+      "windows": {
+        "bytes": 270006,
+        "sha256": "c792b386f396db3e27d02f954307640d914120e3652806a2c7e737ed47d6ec18"
+      },
+      "wsl": {
+        "bytes": 294006,
+        "sha256": "ca0bcf667909d48e3daf5a7cf2dcc940870ccc3a3c2e4bd28cf5bd14b8edf148"
+      }
+    },
+    "wsl_calibration_note": "same 27000-statement source gave plain IR 61591826 bytes on WSL (below 64MiB); tuned WSL to 29400 so both platforms land just over 64MiB"
+  },
+  "platforms": {
+    "windows": {
+      "passed": true,
+      "source_bytes": 270006,
+      "source_sha256": "c792b386f396db3e27d02f954307640d914120e3652806a2c7e737ed47d6ec18",
+      "statements": 27000,
+      "plain_ir_bytes": 67173535,
+      "plain_ir_margin_bytes": 64671,
+      "obf_input_bytes": 67173392,
+      "obf_input_margin_bytes": 64528,
+      "startup_main_bytes": 143,
+      "plain_wall_seconds": 53.063,
+      "plain_peak_rss_bytes": 1995583488,
+      "obf_wall_seconds": 33.969,
+      "obf_peak_rss_bytes": 569454592,
+      "obf_exit": 2,
+      "obf_code": "X11-CLI-OBF-007",
+      "obf_stage": "input-ir-size",
+      "final_ir_bytes": null,
+      "growth_ratio": null,
+      "old_exe_bytes": 1024512,
+      "old_exe_sha256": "d05f351e079998e15e1ef28114c85ab7fbc3f964ff29322df1bb2d2263c975bc",
+      "old_exe_runs_after": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "no_staging_residue": true,
+      "cleanup_bytes_removed": 98424443,
+      "cleanup_removed_files": 14
+    },
+    "wsl": {
+      "passed": true,
+      "source_bytes": 294006,
+      "source_sha256": "ca0bcf667909d48e3daf5a7cf2dcc940870ccc3a3c2e4bd28cf5bd14b8edf148",
+      "statements": 29400,
+      "plain_ir_bytes": 67119026,
+      "plain_ir_margin_bytes": 10162,
+      "obf_input_bytes": 67118883,
+      "obf_input_margin_bytes": 10019,
+      "startup_main_bytes": 143,
+      "plain_wall_seconds": 53.026,
+      "plain_peak_rss_bytes": 2334670848,
+      "obf_wall_seconds": 32.193,
+      "obf_peak_rss_bytes": 745275392,
+      "obf_exit": 2,
+      "obf_code": "X11-CLI-OBF-007",
+      "obf_stage": "input-ir-size",
+      "final_ir_bytes": null,
+      "growth_ratio": null,
+      "old_exe_bytes": 7009704,
+      "old_exe_sha256": "f116be0d4608019eaa763d762045db3c06c0b8a2250b538a7db92f1b2ee0f1f3",
+      "old_exe_runs_after": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "no_staging_residue": true,
+      "cleanup_bytes_removed": 116771643,
+      "cleanup_removed_files": 12
+    }
+  },
+  "verify": {
+    "passed": true,
+    "details": "verify.json"
+  },
+  "notes": [
+    "actual Bun CLI build; plain -O0 --emit-llvm measured; -fla --obf-seed 1 rejected at input-ir-size",
+    "input size computed from actual plain CLI IR via product canonical_ir+isolate_startup semantics",
+    "rejection occurs before default optimization/obf plugin/growth check/backend/link; final IR and growth ratio are null",
+    "RSS is 50ms-polled process-tree sum lower bound, not an instantaneous hard-peak proof",
+    "large source/IR/EXE cleaned from isolated temp work dirs; candidate core/runtime/SDK/manifest/plugin untouched"
+  ]
+}

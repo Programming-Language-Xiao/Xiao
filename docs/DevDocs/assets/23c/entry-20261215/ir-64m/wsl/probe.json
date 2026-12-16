@@ -1,0 +1,431 @@
+{
+  "schema": "23c-ir-64m-probe-v1",
+  "platform": "wsl",
+  "scope": "actual Bun xiao build CLI; plain O0 --emit-llvm measurement then -fla --obf-seed 1 rejection attempt",
+  "completed_at": "2026-12-16T18:29:34.048211+00:00",
+  "host": {
+    "system": "Linux",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "python": "3.14.4",
+    "cpu_count": 32,
+    "memory_total_bytes": 16333848576
+  },
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "ir_limit_bytes": 67108864,
+  "candidate": {
+    "repo": "/mnt/d/project/Xiao/Xiao",
+    "core": {
+      "path": "/root/23c4a-core",
+      "bytes": 97363656,
+      "sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d"
+    },
+    "runtime": {
+      "path": "/root/23fix2-http/libxiao_runtime.a",
+      "bytes": 52630216,
+      "sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b"
+    },
+    "sdk": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64",
+    "clang": {
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+      "bytes": 282510768,
+      "sha256": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e"
+    },
+    "manifest": {
+      "path": "/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json",
+      "bytes": 3779,
+      "sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "llvm": "23.1.7",
+      "host": "linux-x86_64",
+      "abi": "RTTI/EH match fixed SDK; GNU",
+      "manifest_variant": "23b-observer-v1"
+    },
+    "plugin": {
+      "path": "/root/23b-observer-build/Obfuscator.so",
+      "bytes": 1820184,
+      "sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a"
+    },
+    "opt": {
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+      "bytes": 200042192,
+      "sha256": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26"
+    },
+    "bun": {
+      "path": "/root/23b2-tools/bun-linux-x64/bun",
+      "version": "1.4.5"
+    },
+    "cli_entry": "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "env_overrides": {
+      "XIAO_CORE_PATH": "/root/23c4a-core",
+      "XIAO_RUNTIME_LIBRARY": "/root/23fix2-http/libxiao_runtime.a",
+      "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+      "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+      "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+      "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+      "XIAO_HOME": "/root/23c64m-probe/home",
+      "NO_COLOR": "1"
+    }
+  },
+  "generator": {
+    "path": "/root/23c64m-probe/huge-29400.xiao",
+    "statements": 29400,
+    "prefix": "x = 0\n",
+    "repeated_statement": "x = x + 1\n",
+    "source_bytes": 294006,
+    "source_sha256": "ca0bcf667909d48e3daf5a7cf2dcc940870ccc3a3c2e4bd28cf5bd14b8edf148",
+    "source": {
+      "path": "/root/23c64m-probe/huge-29400.xiao",
+      "bytes": 294006,
+      "sha256": "ca0bcf667909d48e3daf5a7cf2dcc940870ccc3a3c2e4bd28cf5bd14b8edf148"
+    },
+    "generator_script": {
+      "path": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/ir-64m/gen-huge-xiao.py",
+      "sha256": "4f35f54ce264e523a0ae327bab465c4bfe5afc525f568e81a2efbffaef50c2ab"
+    }
+  },
+  "sentinel": {
+    "source": {
+      "path": "/root/23c64m-probe/prep-case/sentinel.xiao",
+      "bytes": 9,
+      "sha256": "896abce6abd56a56397a878660d2cba6f1398ef128ca6ead0acac98a6c8f38f7"
+    },
+    "build": {
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c64m-probe/prep-case/sentinel.xiao",
+        "-o",
+        "/root/23c64m-probe/prep-case/sentinel",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "/root/23c64m-probe/prep-case",
+      "exit": 0,
+      "timed_out": false,
+      "wall_seconds": 2.979,
+      "rss": {
+        "method": "Linux /proc tree VmRSS sum (shared pages counted per process)",
+        "request_interval_ms": 50.0,
+        "sample_count": 60,
+        "errors": 0,
+        "failures": [],
+        "observed_interval_ms": {
+          "min": 50.171,
+          "mean": 50.204,
+          "max": 50.298
+        },
+        "peak_rss_bytes": 220704768,
+        "peak_at_seconds": 2.661,
+        "peak_processes": [
+          {
+            "pid": 570,
+            "name": "ld",
+            "rss_bytes": 82333696
+          },
+          {
+            "pid": 568,
+            "name": "clang",
+            "rss_bytes": 69009408
+          },
+          {
+            "pid": 495,
+            "name": "bun",
+            "rss_bytes": 53841920
+          },
+          {
+            "pid": 539,
+            "name": "23c4a-core",
+            "rss_bytes": 15519744
+          }
+        ],
+        "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+      },
+      "stdout": {
+        "bytes": 1501,
+        "sha256": "171cf1a8074e9379e44a4fffed008244830cf1a047d0ccc1a2cc4107cf62e9c4",
+        "saved_log": "sentinel.stdout.log",
+        "saved_bytes": 1501,
+        "truncated": false
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "saved_log": "sentinel.stderr.log",
+        "saved_bytes": 0,
+        "truncated": false
+      }
+    },
+    "exe": {
+      "path": "/root/23c64m-probe/prep-case/sentinel",
+      "bytes": 7009704,
+      "sha256": "f116be0d4608019eaa763d762045db3c06c0b8a2250b538a7db92f1b2ee0f1f3"
+    },
+    "run": {
+      "returncode": 0,
+      "stdout_hex": "370a",
+      "stderr_hex": "",
+      "stdout_text": "7\n",
+      "stderr_text": ""
+    }
+  },
+  "plain_build": {
+    "argv": [
+      "/root/23b2-tools/bun-linux-x64/bun",
+      "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+      "build",
+      "/root/23c64m-probe/huge-29400.xiao",
+      "-o",
+      "/root/23c64m-probe/plain-case/plain",
+      "-O0",
+      "--emit-llvm",
+      "/root/23c64m-probe/plain-case/plain.ll",
+      "--json"
+    ],
+    "cwd": "/root/23c64m-probe/plain-case",
+    "exit": 0,
+    "timed_out": false,
+    "wall_seconds": 53.026,
+    "rss": {
+      "method": "Linux /proc tree VmRSS sum (shared pages counted per process)",
+      "request_interval_ms": 50.0,
+      "sample_count": 1057,
+      "errors": 0,
+      "failures": [],
+      "observed_interval_ms": {
+        "min": 50.155,
+        "mean": 50.211,
+        "max": 50.428
+      },
+      "peak_rss_bytes": 2334670848,
+      "peak_at_seconds": 51.215,
+      "peak_processes": [
+        {
+          "pid": 661,
+          "name": "clang-23",
+          "rss_bytes": 1803628544
+        },
+        {
+          "pid": 620,
+          "name": "23c4a-core",
+          "rss_bytes": 407220224
+        },
+        {
+          "pid": 660,
+          "name": "clang",
+          "rss_bytes": 69066752
+        },
+        {
+          "pid": 575,
+          "name": "bun",
+          "rss_bytes": 54755328
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 12944802,
+      "sha256": "f5b9cd79b19c88a0d86362a10bce0fdd711a4fe82d7efa831064ea00baad8855",
+      "saved_log": "plain.stdout.preview.log",
+      "saved_bytes": 2048,
+      "truncated": true
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "plain.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "outputs": {
+      "ir": {
+        "path": "/root/23c64m-probe/plain-case/plain.ll",
+        "bytes": 67119026,
+        "sha256": "8809bb7c35fa7a05da49c338659031a12d25633b2a8e8a7717ed382e4df998f0"
+      },
+      "exe": {
+        "path": "/root/23c64m-probe/plain-case/plain",
+        "bytes": 22392560,
+        "sha256": "c0fdf249253d22e61daa8d33bb9a79f754de2207c7144ee52f2252787dbc86e8"
+      }
+    }
+  },
+  "ir_size_analysis": {
+    "plain_ir_file_bytes": 67119026,
+    "plain_ir_text_bytes": 67119026,
+    "canonical_ir_bytes": 67119026,
+    "canonical_ir_matches_plain_bytes": true,
+    "startup_main_bytes": 143,
+    "obf_input_bytes": 67118883,
+    "input_plus_startup_bytes": 67119026,
+    "limit_bytes": 67108864,
+    "plain_margin_bytes": 10162,
+    "plain_ratio_to_limit": 1.00015143,
+    "obf_input_margin_bytes": 10019,
+    "obf_input_ratio_to_limit": 1.00014929,
+    "plain_over_64mib": true,
+    "obf_input_over_64mib": true,
+    "method": "plain LLVM text measured by actual CLI `-O0 --emit-llvm`; obfuscation input computed with the product's canonical_ir + isolate_startup semantics (drops startup main; module has no ModuleID/source_filename/HTTP rewrite lines)",
+    "final_ir_bytes": null,
+    "growth_ratio": null
+  },
+  "obf_build": {
+    "argv": [
+      "/root/23b2-tools/bun-linux-x64/bun",
+      "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+      "build",
+      "/root/23c64m-probe/huge-29400.xiao",
+      "-o",
+      "/root/23c64m-probe/obf-case/old",
+      "-O0",
+      "-fla",
+      "--obf-seed",
+      "1",
+      "--json"
+    ],
+    "cwd": "/root/23c64m-probe/obf-case",
+    "exit": 2,
+    "timed_out": false,
+    "wall_seconds": 32.193,
+    "rss": {
+      "method": "Linux /proc tree VmRSS sum (shared pages counted per process)",
+      "request_interval_ms": 50.0,
+      "sample_count": 642,
+      "errors": 0,
+      "failures": [],
+      "observed_interval_ms": {
+        "min": 50.153,
+        "mean": 50.217,
+        "max": 50.469
+      },
+      "peak_rss_bytes": 745275392,
+      "peak_at_seconds": 30.481,
+      "peak_processes": [
+        {
+          "pid": 733,
+          "name": "23c4a-core",
+          "rss_bytes": 689786880
+        },
+        {
+          "pid": 675,
+          "name": "bun",
+          "rss_bytes": 55488512
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 331,
+      "sha256": "ac44afaf8e522362145020deebfdc00d71abd91b1391c7eac8834b89b6aa7d8a",
+      "saved_log": "obf.stdout.log",
+      "saved_bytes": 331,
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "obf.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "case_dir": "/root/23c64m-probe/obf-case",
+    "case_before": [
+      {
+        "type": "file",
+        "path": "old",
+        "bytes": 7009704
+      }
+    ],
+    "case_after": [
+      {
+        "type": "file",
+        "path": "old",
+        "bytes": 7009704
+      }
+    ],
+    "case_entries_before": 1,
+    "new_entries": [],
+    "removed_entries": [],
+    "new_ir_files": [],
+    "staging_residue": [],
+    "cache": {
+      "path": "/root/23c64m-probe/obf-case/.xiao-cache/xiao.obfuscation.v1",
+      "exists_before": false,
+      "exists_after": false,
+      "entries_before": [],
+      "entries_after": []
+    },
+    "old_exe_before": {
+      "path": "/root/23c64m-probe/obf-case/old",
+      "bytes": 7009704,
+      "sha256": "f116be0d4608019eaa763d762045db3c06c0b8a2250b538a7db92f1b2ee0f1f3"
+    },
+    "old_run_before": {
+      "returncode": 0,
+      "stdout_hex": "370a",
+      "stderr_hex": "",
+      "stdout_text": "7\n",
+      "stderr_text": ""
+    },
+    "old_exe_after": {
+      "path": "/root/23c64m-probe/obf-case/old",
+      "bytes": 7009704,
+      "sha256": "f116be0d4608019eaa763d762045db3c06c0b8a2250b538a7db92f1b2ee0f1f3"
+    },
+    "old_run_after": {
+      "returncode": 0,
+      "stdout_hex": "370a",
+      "stderr_hex": "",
+      "stdout_text": "7\n",
+      "stderr_text": ""
+    },
+    "parsed_response": {
+      "type": "error",
+      "request_id": "build-mxqgu9se-4llpe80c",
+      "error": {
+        "code": "X11-CLI-OBF-007",
+        "message_id": "x11.driver.native_build",
+        "message": "混淆构建失败；本次未报告发布成功",
+        "text": "混淆构建失败；本次未报告发布成功",
+        "phase": "input-ir-size",
+        "next_step": null,
+        "details": {}
+      },
+      "report": null,
+      "exit_code": 2
+    },
+    "response_summary": {
+      "type": "error",
+      "exit_code": 2,
+      "code": "X11-CLI-OBF-007",
+      "phase": "input-ir-size",
+      "message": "混淆构建失败；本次未报告发布成功",
+      "message_id": "x11.driver.native_build",
+      "request_id": "build-mxqgu9se-4llpe80c"
+    },
+    "final_ir_bytes": null,
+    "final_ir_note": "input-ir-size check fires before default optimization, obf plugin, output verification, growth check, backend or link; no final IR was produced",
+    "growth_ratio": null,
+    "assertions": {
+      "exit_2": true,
+      "no_timeout": true,
+      "response_type_error": true,
+      "code_obf_007": true,
+      "not_obf_003": true,
+      "stage_input_ir_size": true,
+      "not_ir_growth_or_size": true,
+      "not_time_or_memory_budget": true,
+      "plain_and_input_over_64mib": true,
+      "old_exe_sha_unchanged": true,
+      "old_exe_bytes_unchanged": true,
+      "old_exe_runs_same_after": true,
+      "no_new_case_entries": true,
+      "no_new_ir": true,
+      "no_staging_residue": true,
+      "no_success_cache": true
+    }
+  },
+  "passed": true,
+  "verdict": "rejected_input_ir_size",
+  "failed_assertions": []
+}
