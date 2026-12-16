@@ -1,0 +1,15 @@
+    Finished `release` profile [optimized] target(s) in 0.52s
+   Compiling xiao-runtime-http v0.1.0 (/root/xiao25-native-before/core/rust/crates/xiao-runtime-http)
+   Compiling xiao-vm v0.1.0 (/root/xiao25-native-before/core/rust/crates/xiao-vm)
+   Compiling xiao-xar v0.1.0 (/root/xiao25-native-before/core/rust/crates/xiao-xar)
+   Compiling xiao-driver v0.1.0 (/root/xiao25-native-before/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.89s
+     Running tests/label_fhook_native.rs (/root/xiao25-native-target/debug/deps/label_fhook_native-05a74917378ee8a7)
+
+running 1 test
+baseline scalar: NativeRunResult { status: Some(0), stdout: "3\n", stderr: "" }
+baseline table: NativeRunResult { status: Some(0), stdout: "7\n", stderr: "" }
+test native_default_off_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.89s
+

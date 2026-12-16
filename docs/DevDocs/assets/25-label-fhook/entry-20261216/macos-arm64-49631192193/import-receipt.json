@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "run": 49631192193,
+  "run_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49631192193",
+  "head": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+  "created_at": "2026-12-15T19:45:53Z",
+  "updated_at": "2026-12-15T20:06:17Z",
+  "jobs": [
+    {
+      "name": "verify",
+      "id": 152852426728,
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "versions": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "old-revision": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "current-revision": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "old-capture": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "frontend-vm-bytecode": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "driver-vm-archive": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "baseline": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "baseline-repeat": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "xiao_clang-version": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "xiao_llvm_as-version": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "xiao_llc-version": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "xiao_opt-version": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "runtime": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "native_hooks_execution": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "native_module_hooks": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "native_inline_and_overflow": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "native_call_transparency": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "old-native-capture": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "native_default_off_baseline": {
+      "exit": 0,
+      "status": "passed"
+    },
+    "baseline_sha256": {
+      "plain.tac.txt": "f335b5d2d589885c511a14e9b1b9c44a33524293512674a5a6f3f5b33d37853d",
+      "plain.ir.json": "544abd1243412e2f5859da9778e7b78d869b0a2d2d191d372f0744196087165d",
+      "table.xiaoc": "c48260577a95babbe4ccb0bd23480629c6c6b2d11441dce6e261145c846fd380",
+      "plain.xar": "e282dc9a68b17eca19b3ad253f9c7819f0e93d92c2b035f7435d9192d9d52dd7",
+      "plain.xiaoc": "5bd46c9a2433e50265f1b710b20f45c16bb0f7582e69d5a01684fff64c93aa27",
+      "table.tac.txt": "0a2d967f8310bc90285f05e23cb57cac8fdccfb8078fd40cffd90dabd7ee6365",
+      "table.ir.json": "223b4657db814d7b0207d772f0e5bb9d22fb7e43b355227a0d27a082575f8bdf",
+      "plain.bytecode": "c83c4fa0bbb2819f239c5296246799954e059b3ea8920be6f0b3181dea614c4d",
+      "plain.cache-index.pb": "af9c0e799b1aefa5b0f52329cb7ab709914bd58548ea25ab0aa6101e2b0d248a",
+      "table.cache-index.pb": "2256f7ec2d0c77bfc190c46b6b268ea4b16c29c27a58fa52e19805af9da5cf5b",
+      "table.xar": "9e611b226b688cbf3239863c83fcc5e22c10bf1944d1d99340c85b0ebf03a6f6",
+      "table.bytecode": "0870e8d9e3eb7fee84b4dc5412328c657ff8055d795386025010c82e762b9854"
+    },
+    "native_baseline_sha256": {
+      "scalar.current.ll": "e16cbeb7996b5b004023e9d97dd9e5811bac0e9181339c31ae3868fbb8140c3b",
+      "scalar.ll": "e16cbeb7996b5b004023e9d97dd9e5811bac0e9181339c31ae3868fbb8140c3b",
+      "table.current.ll": "3d61ef5d5fed2cf9829c1422d14da6c0caa8b1b7eb82e4b22fefc4e7fde2a020",
+      "table.identity": "9aeb4bbc7adccb5586a7df807b6bf5a2664760a2bdfceb41ce70394e0f8124bb",
+      "object-input.ll": "3d61ef5d5fed2cf9829c1422d14da6c0caa8b1b7eb82e4b22fefc4e7fde2a020",
+      "table.ll": "3d61ef5d5fed2cf9829c1422d14da6c0caa8b1b7eb82e4b22fefc4e7fde2a020",
+      "scalar.identity": "9aeb4bbc7adccb5586a7df807b6bf5a2664760a2bdfceb41ce70394e0f8124bb"
+    }
+  },
+  "artifact": "label-fhook-macos-49631192193-1",
+  "files": [
+    {
+      "path": "baseline-repeat.log",
+      "sha256": "7afdb2f561d7ffa24784f60570520719b55d8ad54892e6ca5e679c8636185f7b",
+      "bytes": 508
+    },
+    {
+      "path": "baseline.log",
+      "sha256": "23f34c6d6e330dea19a287be6beb2d622886afdf80a5e08be5c2259953a772eb",
+      "bytes": 600
+    },
+    {
+      "path": "current-revision.log",
+      "sha256": "8f9eb47ef66c6171c1180842aefce36e5838327e9a0cee4976ed3293adfd7ca6",
+      "bytes": 70
+    },
+    {
+      "path": "driver-vm-archive.log",
+      "sha256": "8d28d3a5c17b53c7bafbf762a9e6ef6b7fb53be1e80db9cc5a9183300b1bb79e",
+      "bytes": 2564
+    },
+    {
+      "path": "frontend-vm-bytecode.log",
+      "sha256": "26f9833d4afea285593e7f70ecfbd97e5e84fdb6c8eb655f9f9b66ff5d916b33",
+      "bytes": 49758
+    },
+    {
+      "path": "native_call_transparency.log",
+      "sha256": "6a8825863ccbd0441371d8c1997b09c3033bafe0819ed7c52713e87a0ccb87e5",
+      "bytes": 1051
+    },
+    {
+      "path": "native_default_off_baseline.log",
+      "sha256": "65e2e72b1537ea09c82cdadf76233bf3f74a2dc28fae340b21f1a00bac4f6e36",
+      "bytes": 732
+    },
+    {
+      "path": "native_hooks_execution.log",
+      "sha256": "6686da6310ac3b8224740d897886d148c43d7111f40791aa859d715f3dc32ce9",
+      "bytes": 2064
+    },
+    {
+      "path": "native_inline_and_overflow.log",
+      "sha256": "650287b346766f7a0ecf1c434aa0dd7808a0bdd6e1c02011d6c47d49abd74ca0",
+      "bytes": 677
+    },
+    {
+      "path": "native_module_hooks.log",
+      "sha256": "3e9d5c19cbad7564820fd371008459c6354889d06261ded75a2046c5272b858f",
+      "bytes": 933
+    },
+    {
+      "path": "old-capture.log",
+      "sha256": "65e11ab77b366368d753ad0ac2aa260184b03fb641b38d4f8e1292a8e749e3e9",
+      "bytes": 7702
+    },
+    {
+      "path": "old-native-capture.log",
+      "sha256": "507aba8a82d2c3811a72e87ce9c3fed6dc7ea56e11d32e40e653deae62e261fc",
+      "bytes": 539
+    },
+    {
+      "path": "old-revision.log",
+      "sha256": "42e673b489c7792970dd60f1e4dfdef87b758d6d2784c2a454145910f634712f",
+      "bytes": 74
+    },
+    {
+      "path": "runtime.log",
+      "sha256": "89d6df6de90bd13468a5a816e957f3b5477903e68415b34dac47d31d7d0c4b71",
+      "bytes": 2678
+    },
+    {
+      "path": "summary.json",
+      "sha256": "b252fd769c29365f68a078b2a1e6edbf1be8bc733a131f50e5c89b74a2305488",
+      "bytes": 3050
+    },
+    {
+      "path": "versions.log",
+      "sha256": "747311edeac6760ee6599773f170260555c24dfee22c307c44050ca8ceb0da5f",
+      "bytes": 209
+    },
+    {
+      "path": "xiao_clang-version.log",
+      "sha256": "bb320e21025f68d07abae152825676ab62bdd5df055f26567f6469ba7716a818",
+      "bytes": 186
+    },
+    {
+      "path": "xiao_llc-version.log",
+      "sha256": "846f4a3c7f3abdb381d68843aa871ee1d4c0c459a66a05dfe8f3051c8965e5c1",
+      "bytes": 1883
+    },
+    {
+      "path": "xiao_llvm_as-version.log",
+      "sha256": "6837c32defe90bd0380e10d7c07a604d5eb9d092cfb831d2d5d8458de5ec7ffc",
+      "bytes": 100
+    },
+    {
+      "path": "xiao_opt-version.log",
+      "sha256": "1592c4593ca991d1cf0af402248c0e5c3f80de16f703c241aa5a95e8a5753b70",
+      "bytes": 161
+    }
+  ]
+}

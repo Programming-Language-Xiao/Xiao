@@ -270,6 +270,14 @@ impl<'source> Parser<'source> {
             return None;
         }
         let target = self.parse_name();
+        if target.monitor_reference(self.source).is_some() {
+            self.push_error(
+                FHOOK_READ_ONLY_CODE,
+                "x25.label.fhook.read_only",
+                target.span,
+                "标生成变量不能声明或重置".to_owned(),
+            );
+        }
         let constraint_path = if self.at(TokenKind::LeftBracket) {
             self.parse_declaration_path()
         } else {
@@ -881,6 +889,7 @@ impl<'source> Parser<'source> {
                     span: token.span(),
                 }
             }
+            TokenKind::MonitorReference => Expression::Name(self.parse_name()),
             kind if is_expression_name_token(kind) => Expression::Name(self.parse_name()),
             TokenKind::Plus | TokenKind::Minus => {
                 self.bump();
@@ -2211,7 +2220,10 @@ fn is_set_type_term_token(kind: TokenKind) -> bool {
 
 /// 判断 Token 是否可作为声明目标名称。
 fn is_declaration_name_token(kind: TokenKind) -> bool {
-    matches!(kind, TokenKind::Identifier | TokenKind::BacktickIdentifier)
+    matches!(
+        kind,
+        TokenKind::Identifier | TokenKind::BacktickIdentifier | TokenKind::MonitorReference
+    )
 }
 
 /// 判断语法节点是否可作为表体成员。

@@ -174,6 +174,8 @@ mod tests {
             leading_docs: Vec::new(),
         };
         let make_module = |name: &str, body| IrModule {
+            hooks: Vec::new(),
+            hook_reads: Vec::new(),
             name: name.to_owned(),
             kind: "file".to_owned(),
             path: name.to_owned(),

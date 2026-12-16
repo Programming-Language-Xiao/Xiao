@@ -130,3 +130,26 @@ fn missing_message_parameter_retries_with_original_text() {
     assert!(!result.format_failed);
     assert_eq!(result.text, "stack overflow: 调用栈已耗尽");
 }
+
+#[test]
+/// 25 的五个标诊断在中英文目录均有稳定注册。
+fn monitor_label_messages_are_registered() {
+    let renderer = builtin_renderer();
+    for locale in ["zh-CN", "en-US"] {
+        for suffix in [
+            "invalid_target",
+            "duplicate",
+            "unresolved_reference",
+            "read_only",
+            "invalid_reference",
+        ] {
+            let id = format!("x25.label.fhook.{suffix}");
+            let params = BTreeMap::from([(
+                "message".to_owned(),
+                MessageParam::Text("detail".to_owned()),
+            )]);
+            let rendered = renderer.render(&LocaleContext::new(locale), &id, &params);
+            assert_eq!(rendered.fallback, Fallback::Exact, "{id}");
+        }
+    }
+}

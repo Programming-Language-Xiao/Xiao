@@ -448,6 +448,13 @@ impl<'a> ModuleGenerator<'a> {
         if self.options.debug_startup.is_some() {
             self.declaration("declare i32 @xiao_native_debug_start()");
         }
+        for hook in &self.program.hooks {
+            let symbol = crate::hooks::symbol("entry", hook.function, &hook.kind);
+            self.globals.insert(
+                symbol,
+                crate::hooks::global("entry", hook.function, &hook.kind),
+            );
+        }
         self.collect_functions()?;
         let mut definitions = Vec::new();
         for statement in &self.program.body {
@@ -628,6 +635,9 @@ impl<'a> ModuleGenerator<'a> {
                 ty.llvm(),
                 slot.name
             ));
+        }
+        if let Some(span)=function.module.program.body.iter().find(|statement| matches!(&statement.kind,IrStatementKind::Function{name: candidate,..} if candidate.span==name.span)).map(|statement|statement.span) {
+            function.emit_hook_updates(span);
         }
         function.emit_statements(body)?;
         if !function.terminated {
@@ -1101,9 +1111,70 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
         Ok(())
     }
 
+    /// 在原有参数绑定完成后发射入口原子更新，错误沿用静态数值通道。
+    fn emit_hook_updates(&mut self, span: IrSpan) {
+        let hooks = self
+            .module
+            .program
+            .hooks
+            .iter()
+            .filter(|hook| hook.function == span)
+            .cloned()
+            .collect::<Vec<_>>();
+        for hook in hooks {
+            let symbol = crate::hooks::symbol("entry", span, &hook.kind);
+            let prefix = self.module.next_label("hook");
+            let failed = self.module.next_label("hook.overflow");
+            let next = self.module.next_label("hook.continue");
+            for line in crate::hooks::update(&symbol, &hook.kind, &prefix, &failed) {
+                self.emit_line(line);
+            }
+            if xiao_syntax::LABEL_REGISTRY
+                .iter()
+                .find(|entry| entry.variable == hook.kind)
+                .is_some_and(|entry| entry.update == xiao_syntax::HookUpdate::FetchAddOne)
+            {
+                self.emit_line(format!("  br label %{next}"));
+                self.terminated = true;
+                self.emit_label(failed);
+                self.emit_static_failure(
+                    span,
+                    StaticFailure::NumericOverflow("int 运算溢出".to_owned()),
+                );
+                self.emit_label(next);
+            }
+        }
+    }
+
     /// 将一个 IR 表达式发射为 LLVM 值和静态标量类别。
     fn emit_expression(&mut self, expression: &IrExpression) -> Result<(String, Scalar)> {
         let expected = Scalar::from_type(&expression.ty, expression.span)?;
+        if let Some(read) = self
+            .module
+            .program
+            .hook_reads
+            .iter()
+            .find(|read| read.span == expression.span)
+            .cloned()
+        {
+            if read.module.is_some() {
+                return Err(unsupported(
+                    "跨模块标读取需要动态后端",
+                    Some(expression.span),
+                ));
+            }
+            let symbol = crate::hooks::symbol("entry", read.function, &read.kind);
+            let value = self.module.next_temp();
+            self.emit_line(format!(
+                "  {value} = load atomic i64, ptr {symbol} monotonic, align 8"
+            ));
+            if expected == Scalar::Bool {
+                let boolean = self.module.next_temp();
+                self.emit_line(format!("  {boolean} = icmp ne i64 {value}, 0"));
+                return Ok((boolean, expected));
+            }
+            return Ok((value, expected));
+        }
         match &expression.kind {
             IrExpressionKind::Literal { literal, text } => {
                 if literal == "str" {

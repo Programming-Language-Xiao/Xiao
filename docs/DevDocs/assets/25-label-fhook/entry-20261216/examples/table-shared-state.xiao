@@ -1,0 +1,14 @@
+[[Counter]]
+    # @fhook.moni()
+    # @fhook.freq()
+    def `访问`(self) -> int
+        return \#freq(`访问`())
+
+first = new Counter()
+second = new Counter()
+print(\#moni(Counter.`访问`()))
+print(\#freq(Counter.`访问`()))
+print(first.`访问`())
+print(second.`访问`())
+print(\#moni(Counter.`访问`()))
+print(\#freq(Counter.`访问`()))

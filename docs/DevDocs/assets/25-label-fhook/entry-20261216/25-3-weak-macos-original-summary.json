@@ -1,0 +1,101 @@
+{
+  "versions": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "old-revision": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "current-revision": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "old-capture": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "frontend-vm-bytecode": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "driver-vm-archive": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "baseline": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "baseline-repeat": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "xiao_clang-version": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "xiao_llvm_as-version": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "xiao_llc-version": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "xiao_opt-version": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "runtime": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "native_hooks_execution": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "native_module_hooks": {
+    "exit": 101,
+    "status": "failed"
+  },
+  "native_inline_and_overflow": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "native_call_transparency": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "old-native-capture": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "native_default_off_baseline": {
+    "exit": 0,
+    "status": "passed"
+  },
+  "baseline_sha256": {
+    "plain.tac.txt": "f335b5d2d589885c511a14e9b1b9c44a33524293512674a5a6f3f5b33d37853d",
+    "plain.ir.json": "544abd1243412e2f5859da9778e7b78d869b0a2d2d191d372f0744196087165d",
+    "table.xiaoc": "c48260577a95babbe4ccb0bd23480629c6c6b2d11441dce6e261145c846fd380",
+    "plain.xar": "e282dc9a68b17eca19b3ad253f9c7819f0e93d92c2b035f7435d9192d9d52dd7",
+    "plain.xiaoc": "5bd46c9a2433e50265f1b710b20f45c16bb0f7582e69d5a01684fff64c93aa27",
+    "table.tac.txt": "0a2d967f8310bc90285f05e23cb57cac8fdccfb8078fd40cffd90dabd7ee6365",
+    "table.ir.json": "223b4657db814d7b0207d772f0e5bb9d22fb7e43b355227a0d27a082575f8bdf",
+    "plain.bytecode": "c83c4fa0bbb2819f239c5296246799954e059b3ea8920be6f0b3181dea614c4d",
+    "plain.cache-index.pb": "af9c0e799b1aefa5b0f52329cb7ab709914bd58548ea25ab0aa6101e2b0d248a",
+    "table.cache-index.pb": "2256f7ec2d0c77bfc190c46b6b268ea4b16c29c27a58fa52e19805af9da5cf5b",
+    "table.xar": "9e611b226b688cbf3239863c83fcc5e22c10bf1944d1d99340c85b0ebf03a6f6",
+    "table.bytecode": "0870e8d9e3eb7fee84b4dc5412328c657ff8055d795386025010c82e762b9854"
+  },
+  "native_baseline_sha256": {
+    "scalar.current.ll": "e16cbeb7996b5b004023e9d97dd9e5811bac0e9181339c31ae3868fbb8140c3b",
+    "scalar.ll": "e16cbeb7996b5b004023e9d97dd9e5811bac0e9181339c31ae3868fbb8140c3b",
+    "table.current.ll": "3d61ef5d5fed2cf9829c1422d14da6c0caa8b1b7eb82e4b22fefc4e7fde2a020",
+    "table.identity": "9aeb4bbc7adccb5586a7df807b6bf5a2664760a2bdfceb41ce70394e0f8124bb",
+    "object-input.ll": "3d61ef5d5fed2cf9829c1422d14da6c0caa8b1b7eb82e4b22fefc4e7fde2a020",
+    "table.ll": "3d61ef5d5fed2cf9829c1422d14da6c0caa8b1b7eb82e4b22fefc4e7fde2a020",
+    "scalar.identity": "9aeb4bbc7adccb5586a7df807b6bf5a2664760a2bdfceb41ce70394e0f8124bb"
+  }
+}

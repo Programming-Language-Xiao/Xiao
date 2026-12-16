@@ -22,3 +22,6 @@
 位于 `dynamic/`，详细边界见 `dynamic/README.md`。`text.rs` 提供 `escape_llvm` 和
 `stable_hash` 的 crate 级单一来源，静态和动态路径共同消费；`dynamic_architecture_tests.rs`
 锁定模块登记、依赖方向和门面不回流实现。
+
+
+25-1B-2：`hooks.rs` 共用声明槽符号和 relaxed 原子更新模板，静态/动态路径按 hooks/hook_reads 身份读取；freq CAS 复用既有溢出错误。Windows/WSL 实测与未收口门禁见 25 回执，macOS 待 CI。

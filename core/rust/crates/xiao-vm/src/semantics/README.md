@@ -28,3 +28,6 @@ B4-2B 的 `numeric_intrinsics.rs` 将 34～48 依 `cmath_parameters` 绑定到�
 
 B7-6A 的密码调用沿用值槽参数绑定器，并在 Runtime 的请求上下文借读或移交句柄。
 `runtime_checks.rs` 保存 TAC 运行时检查的操作数判定和稳定错误码，故障路由由解释循环负责。
+
+
+25-1B-1：`hooks.rs` 保存每运行实例共享原子函数状态，子线程/任务共享 Arc，模块按声明身份初始化；读取/入口更新为 relaxed，溢出复用 int 错误。

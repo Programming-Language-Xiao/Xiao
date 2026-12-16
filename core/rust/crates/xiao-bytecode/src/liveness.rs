@@ -315,7 +315,9 @@ pub(crate) fn instruction_use_def(
                 }
             }
         }
-        TacOp::LoadConst(_)
+        TacOp::HookEnter { .. }
+        | TacOp::HookRead { .. }
+        | TacOp::LoadConst(_)
         | TacOp::PackageRoot(_)
         | TacOp::ImportModule { .. }
         | TacOp::LoadNone

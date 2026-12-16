@@ -1,0 +1,518 @@
+['cargo', 'test', '-p', 'xiao-driver', '--test', 'label_fhook_capture', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '--', '--exact', 'capture_old_baseline']
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded crypto-common v0.1.7
+  Downloaded flate2 v1.1.10
+  Downloaded quote v1.0.47
+  Downloaded version_check v0.9.5
+  Downloaded toml_datetime v0.6.11
+  Downloaded zmij v1.0.23
+  Downloaded ureq-proto v0.6.4
+  Downloaded once_cell v1.21.4
+  Downloaded toml_edit v0.22.27
+  Downloaded typenum v1.20.1
+  Downloaded rustls-webpki v0.103.17
+  Downloaded num-bigint v0.4.8
+  Downloaded aho-corasick v1.1.5
+  Downloaded ureq v3.4.2
+  Downloaded winnow v0.7.15
+  Downloaded zlib-rs v0.6.9
+  Downloaded webpki-roots v1.0.12
+  Downloaded serde_json v1.0.157
+  Downloaded libm v0.2.16
+  Downloaded hashbrown v0.17.2
+  Downloaded syn v3.0.5
+  Downloaded memchr v2.8.3
+  Downloaded http v1.5.0
+  Downloaded cc v1.5.1
+  Downloaded regex-syntax v0.8.12
+  Downloaded rustls v0.23.48
+  Downloaded serde_core v1.0.230
+  Downloaded serde v1.0.230
+  Downloaded indexmap v2.14.2
+  Downloaded tar v0.4.46
+  Downloaded proc-macro2 v1.0.107
+  Downloaded miniz_oxide v0.9.1
+  Downloaded base64 v0.23.1
+  Downloaded num-traits v0.2.19
+  Downloaded getrandom v0.2.17
+  Downloaded bytes v1.12.1
+  Downloaded bigdecimal v0.4.11
+  Downloaded shlex v2.0.1
+  Downloaded regex-automata v0.4.19
+  Downloaded serde_derive v1.0.230
+  Downloaded rustls-pki-types v1.15.1
+  Downloaded num-integer v0.1.47
+  Downloaded log v0.4.34
+  Downloaded zeroize v1.9.2
+  Downloaded unicode-ident v1.0.24
+  Downloaded sha2 v0.10.9
+  Downloaded crc32fast v1.5.2
+  Downloaded libc v0.2.189
+  Downloaded subtle v2.6.1
+  Downloaded simd-adler32 v0.3.10
+  Downloaded itoa v1.0.18
+  Downloaded utf8-zero v0.8.1
+  Downloaded untrusted v0.9.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded httparse v1.10.1
+  Downloaded find-msvc-tools v0.1.14
+  Downloaded digest v0.10.7
+  Downloaded generic-array v0.14.7
+  Downloaded equivalent v1.0.3
+  Downloaded cpufeatures v0.2.17
+  Downloaded adler2 v2.0.1
+  Downloaded filetime v0.2.29
+  Downloaded cfg-if v1.0.5
+  Downloaded autocfg v1.5.1
+  Downloaded block-buffer v0.10.4
+  Downloaded ring v0.17.14
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.230
+   Compiling itoa v1.0.18
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.5
+   Compiling serde v1.0.230
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling serde_derive v1.0.230
+   Compiling memchr v2.8.3
+   Compiling typenum v1.20.1
+   Compiling serde_json v1.0.157
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling xiao-runtime-abi v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-runtime-abi)
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling xiao-source v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-source)
+   Compiling xiao-i18n v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-intrinsics v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-intrinsics)
+   Compiling xiao-syntax v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-syntax)
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+   Compiling cc v1.5.1
+   Compiling autocfg v1.5.1
+   Compiling ring v0.17.14
+   Compiling xiao-types v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-types)
+   Compiling xiao-lifetime v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-lifetime)
+   Compiling getrandom v0.2.17
+   Compiling zeroize v1.9.2
+   Compiling num-traits v0.2.19
+   Compiling untrusted v0.9.0
+   Compiling xiao-modules v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-modules)
+   Compiling xiao-ir v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-ir)
+   Compiling libm v0.2.16
+   Compiling subtle v2.6.1
+   Compiling crc32fast v1.5.2
+   Compiling num-integer v0.1.47
+   Compiling bigdecimal v0.4.11
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling indexmap v2.14.2
+   Compiling xiao-optimizer v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-optimizer)
+   Compiling miniz_oxide v0.9.1
+   Compiling num-bigint v0.4.8
+   Compiling rustls-pki-types v1.15.1
+   Compiling toml_datetime v0.6.11
+   Compiling winnow v0.7.15
+   Compiling regex-syntax v0.8.12
+   Compiling httparse v1.10.1
+   Compiling regex-automata v0.4.19
+   Compiling toml_edit v0.22.27
+   Compiling flate2 v1.1.10
+   Compiling xiao-standard-library v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-standard-library)
+   Compiling zlib-rs v0.6.9
+   Compiling rustls v0.23.48
+   Compiling log v0.4.34
+   Compiling bytes v1.12.1
+   Compiling http v1.5.0
+   Compiling rustls-webpki v0.103.17
+   Compiling xiao-bytecode v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-bytecode)
+   Compiling xiao-runtime v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-runtime)
+   Compiling xiao-lock v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-lock)
+   Compiling base64 v0.23.1
+   Compiling once_cell v1.21.4
+warning: constant `MAX_INPUT_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:16:18
+   |
+16 | pub(crate) const MAX_INPUT_BYTES: usize = 65_536;
+   |                  ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MAX_OPERATION_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:18:18
+   |
+18 | pub(crate) const MAX_OPERATION_BYTES: usize = 8 * 1024 * 1024;
+   |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_PROTECTED_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:20:18
+   |
+20 | pub(crate) const MAX_PROTECTED_BYTES: usize = 128 * 1024 * 1024;
+   |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: static `PROTECTED_BYTES` is never used
+  --> crates/xiao-runtime/src/crypto.rs:22:8
+   |
+22 | static PROTECTED_BYTES: AtomicUsize = AtomicUsize::new(0);
+   |        ^^^^^^^^^^^^^^^
+
+warning: struct `Reservation` is never constructed
+  --> crates/xiao-runtime/src/crypto.rs:46:19
+   |
+46 | pub(crate) struct Reservation(usize);
+   |                   ^^^^^^^^^^^
+
+warning: associated function `acquire` is never used
+  --> crates/xiao-runtime/src/crypto.rs:50:19
+   |
+48 | impl Reservation {
+   | ---------------- associated function in this implementation
+49 |     /// 先核对单次上限，再原子预约进程内额度。
+50 |     pub(crate) fn acquire(bytes: usize) -> Option<Self> {
+   |                   ^^^^^^^
+
+warning: struct `SensitiveBytes` is never constructed
+  --> crates/xiao-runtime/src/crypto.rs:72:19
+   |
+72 | pub(crate) struct SensitiveBytes(Vec<u8>);
+   |                   ^^^^^^^^^^^^^^
+
+warning: associated items `reserve`, `as_slice`, `as_mut_slice`, `extend_from_slice`, `resize_zeroed`, and `extend_from_values` are never used
+   --> crates/xiao-runtime/src/crypto.rs:76:19
+    |
+ 74 | impl SensitiveBytes {
+    | ------------------- associated items in this implementation
+ 75 |     /// 一次预留所需空间，从分配成功起负责擦除。
+ 76 |     pub(crate) fn reserve(capacity: usize, message: &'static str) -> RuntimeResult<Self> {
+    |                   ^^^^^^^
+...
+ 81 |     pub(crate) fn as_slice(&self) -> &[u8] {
+    |                   ^^^^^^^^
+...
+ 86 |     pub(crate) fn as_mut_slice(&mut self) -> &mut [u8] {
+    |                   ^^^^^^^^^^^^
+...
+ 91 |     pub(crate) fn extend_from_slice(&mut self, bytes: &[u8]) {
+    |                   ^^^^^^^^^^^^^^^^^
+...
+ 97 |     pub(crate) fn resize_zeroed(&mut self, len: usize) {
+    |                   ^^^^^^^^^^^^^
+...
+103 |     pub(crate) fn extend_from_values<C>(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: struct `ValidatedBytes` is never constructed
+   --> crates/xiao-runtime/src/crypto.rs:122:19
+    |
+122 | pub(crate) struct ValidatedBytes<'a>(&'a [RuntimeValue]);
+    |                   ^^^^^^^^^^^^^^
+
+warning: methods `len` and `copy_to` are never used
+   --> crates/xiao-runtime/src/crypto.rs:126:19
+    |
+124 | impl ValidatedBytes<'_> {
+    | ----------------------- methods in this implementation
+125 |     /// 返回原始输入的字节数。
+126 |     pub(crate) fn len(&self) -> usize {
+    |                   ^^^
+...
+131 |     pub(crate) fn copy_to<C>(
+    |                   ^^^^^^^
+
+warning: function `validate_bytes` is never used
+   --> crates/xiao-runtime/src/crypto.rs:150:15
+    |
+150 | pub(crate) fn validate_bytes<'a, C>(
+    |               ^^^^^^^^^^^^^^
+
+warning: function `digest` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:16:15
+   |
+16 | pub(crate) fn digest<C>(
+   |               ^^^^^^
+
+warning: function `hex_digest` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:32:15
+   |
+32 | pub(crate) fn hex_digest<C>(
+   |               ^^^^^^^^^^
+
+warning: function `execute` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:49:4
+   |
+49 | fn execute<T, R, C>(
+   |    ^^^^^^^
+
+warning: function `algorithm_spec` is never used
+  --> crates/xiao-runtime/src/hash/mod.rs:89:4
+   |
+89 | fn algorithm_spec(name: &str) -> RuntimeResult<(&'static Algorithm, usize)> {
+   |    ^^^^^^^^^^^^^^
+
+warning: function `checked_backend` is never used
+   --> crates/xiao-runtime/src/hash/mod.rs:104:4
+    |
+104 | fn checked_backend<C>(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `limit_error` is never used
+   --> crates/xiao-runtime/src/hash/mod.rs:120:4
+    |
+120 | fn limit_error() -> RuntimeError {
+    |    ^^^^^^^^^^^
+
+warning: function `internal_error` is never used
+   --> crates/xiao-runtime/src/hash/mod.rs:130:4
+    |
+130 | fn internal_error() -> RuntimeError {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `sign` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:16:15
+   |
+16 | pub(crate) fn sign<C>(
+   |               ^^^^
+
+warning: function `verify` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:40:15
+   |
+40 | pub(crate) fn verify<C>(
+   |               ^^^^^^
+
+warning: function `verify_with_backend` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:51:4
+   |
+51 | fn verify_with_backend<C>(
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_lengths` is never used
+  --> crates/xiao-runtime/src/hmac/mod.rs:87:4
+   |
+87 | fn validate_lengths(
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `buffers` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:120:4
+    |
+120 | fn buffers<T, C>(
+    |    ^^^^^^^
+
+warning: function `compute_tag` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:142:4
+    |
+142 | fn compute_tag(algorithm: Algorithm, key: &[u8], data: &[u8]) -> Tag {
+    |    ^^^^^^^^^^^
+
+warning: function `call_backend` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:149:4
+    |
+149 | fn call_backend<C>(
+    |    ^^^^^^^^^^^^
+
+warning: function `limit_error` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:159:4
+    |
+159 | fn limit_error() -> RuntimeError {
+    |    ^^^^^^^^^^^
+
+warning: function `internal_error` is never used
+   --> crates/xiao-runtime/src/hmac/mod.rs:169:4
+    |
+169 | fn internal_error() -> RuntimeError {
+    |    ^^^^^^^^^^^^^^
+
+warning: method `node_chunks` is never used
+   --> crates/xiao-runtime/src/operation_control.rs:120:19
+    |
+ 67 | impl<'a, C> Control<'a, C> {
+    | -------------------------- method in this implementation
+...
+120 |     pub(crate) fn node_chunks<T>(
+    |                   ^^^^^^^^^^^
+
+warning: associated items `try_ascii_slot` and `write_ascii` are never used
+   --> crates/xiao-runtime/src/value/mod.rs:196:19
+    |
+114 | impl StringHandle {
+    | ----------------- associated items in this implementation
+...
+196 |     pub(crate) fn try_ascii_slot(capacity: usize) -> RuntimeResult<Self> {
+    |                   ^^^^^^^^^^^^^^
+...
+207 |     pub(crate) fn write_ascii(&self, text: &str) -> RuntimeResult<()> {
+    |                   ^^^^^^^^^^^
+
+   Compiling ureq-proto v0.6.4
+   Compiling xiao-codegen-llvm v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-codegen-llvm)
+warning: `xiao-runtime` (lib) generated 29 warnings
+   Compiling xiao-runtime-http v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-runtime-http)
+warning: type alias `Headers` is never used
+  --> crates/xiao-runtime-http/src/http/mod.rs:13:6
+   |
+13 | type Headers = Vec<(String, String)>;
+   |      ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `deadline`, `wake`, `prepare`, and `handlers` are never read
+  --> crates/xiao-runtime-http/src/http/mod.rs:44:16
+   |
+42 | pub(crate) struct Run<'a, C> {
+   |                   --- fields in this struct
+43 |     pub(crate) checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>,
+44 |     pub(crate) deadline: Option<Instant>,
+   |                ^^^^^^^^
+45 |     pub(crate) wake: Option<&'a RuntimeCancellation>,
+   |                ^^^^
+46 |     pub(super) prepare: Option<&'a dyn Fn() -> RuntimeResult<()>>,
+   |                ^^^^^^^
+47 |     pub(super) handlers: Option<&'a dyn Fn() -> RuntimeResult<()>>,
+   |                ^^^^^^^^
+
+warning: fields `method`, `url`, `headers`, `body`, and `timeout_ms` are never read
+  --> crates/xiao-runtime-http/src/http/mod.rs:52:16
+   |
+51 | pub(crate) struct Request<'a> {
+   |                   ------- fields in this struct
+52 |     pub(crate) method: &'a str,
+   |                ^^^^^^
+53 |     pub(crate) url: &'a str,
+   |                ^^^
+54 |     pub(crate) headers: HeaderInput<'a>,
+   |                ^^^^^^^
+55 |     pub(crate) body: BodyInput<'a>,
+   |                ^^^^
+56 |     pub(crate) timeout_ms: i64,
+   |                ^^^^^^^^^^
+
+warning: multiple variants are never constructed
+  --> crates/xiao-runtime-http/src/http/mod.rs:62:5
+   |
+61 | enum Error {
+   |      ----- variants in this enum
+62 |     InvalidInput,
+   |     ^^^^^^^^^^^^
+63 |     State,
+   |     ^^^^^
+64 |     Protocol,
+   |     ^^^^^^^^
+65 |     Unsupported,
+   |     ^^^^^^^^^^^
+66 |     TargetDenied,
+   |     ^^^^^^^^^^^^
+67 |     AddressInUse,
+   |     ^^^^^^^^^^^^
+68 |     Dns,
+   |     ^^^
+69 |     Connect,
+   |     ^^^^^^^
+70 |     Io,
+   |     ^^
+71 |     Tls,
+   |     ^^^
+72 |     Timeout,
+   |     ^^^^^^^
+73 |     Limit,
+   |     ^^^^^
+74 |     Rate,
+   |     ^^^^
+...
+81 |     Internal,
+   |     ^^^^^^^^
+   |
+   = note: `Error` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `prepare` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:211:8
+    |
+209 | impl<C> Run<'_, C> {
+    | ------------------ method in this implementation
+210 |     /// 在宿主效果或句柄登记前完成结果槽的可恢复分配。
+211 |     fn prepare(&self) -> RuntimeResult<()> {
+    |        ^^^^^^^
+
+warning: function `allocation_error` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:222:4
+    |
+222 | fn allocation_error() -> RuntimeError {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `allocate` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:232:4
+    |
+232 | fn allocate<T>(count: usize) -> RuntimeResult<Vec<T>> {
+    |    ^^^^^^^^
+
+warning: function `copy_string` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:237:4
+    |
+237 | fn copy_string<C>(source: &str, mut check: impl FnMut() -> Result<(), C>) -> Result<String, C> {
+    |    ^^^^^^^^^^^
+
+warning: function `copy_body` is never used
+   --> crates/xiao-runtime-http/src/http/mod.rs:242:4
+    |
+242 | fn copy_body<C>(source: &[u8], mut check: impl FnMut() -> Result<(), C>) -> Result<Vec<u8>, C> {
+    |    ^^^^^^^^^
+
+warning: field `0` is never read
+ --> crates/xiao-runtime-http/src/http/input.rs:8:12
+  |
+8 |     Values(&'a [RuntimeValue]),
+  |     ------ ^^^^^^^^^^^^^^^^^^
+  |     |
+  |     field in this variant
+  |
+  = note: `HeaderInput` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+  |
+8 -     Values(&'a [RuntimeValue]),
+8 +     Values(()),
+  |
+
+warning: field `0` is never read
+  --> crates/xiao-runtime-http/src/http/input.rs:16:12
+   |
+16 |     Values(&'a [RuntimeValue]),
+   |     ------ ^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `BodyInput` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Values(&'a [RuntimeValue]),
+16 +     Values(()),
+   |
+
+warning: `xiao-runtime-http` (lib) generated 11 warnings
+   Compiling webpki-roots v1.0.12
+   Compiling xiao-config v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-config)
+   Compiling filetime v0.2.29
+   Compiling utf8-zero v0.8.1
+   Compiling percent-encoding v2.3.2
+   Compiling ureq v3.4.2
+   Compiling tar v0.4.46
+   Compiling xiao-vm v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-vm)
+   Compiling xiao-artifacts v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-artifacts)
+   Compiling xiao-package v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-package)
+   Compiling xiao-xar v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-xar)
+   Compiling xiao-driver v0.1.0 (/Users/runner/work/_temp/label-fhook-work/old/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 23s
+     Running tests/label_fhook_capture.rs (/Users/runner/work/_temp/label-fhook-work/old-target/debug/deps/label_fhook_capture-264d5879e7814cfa)
+
+running 1 test
+test capture_old_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.32s
+

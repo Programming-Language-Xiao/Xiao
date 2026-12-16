@@ -1,0 +1,13 @@
+# @fhook.moni()
+def work(int n) -> int
+    if n > 0
+        return work(n - 1)
+    return 17
+
+# @fhook.freq(work())
+print(\#moni(work()))
+print(\#freq(work()))
+print(work(2))
+print(work(1))
+print(\#moni(work()))
+print(\#freq(work()))

@@ -143,3 +143,14 @@ pub const INVALID_TABLE_MEMBER_CODE: &str = "X05-PARSE-006";
 
 /// 表声明缺少有效缩进体时使用的稳定诊断编号。
 pub const MISSING_TABLE_BODY_CODE: &str = "X05-PARSE-007";
+
+/// 标链没有有效函数目标。
+pub const FHOOK_TARGET_CODE: &str = "X25-LABEL-FHOOK-001";
+/// 同一函数重复监视标。
+pub const FHOOK_DUPLICATE_CODE: &str = "X25-LABEL-FHOOK-002";
+/// 监视引用没有唯一已标记函数目标。
+pub const FHOOK_RESOLUTION_CODE: &str = "X25-LABEL-FHOOK-003";
+/// 监视引用进入写位置。
+pub const FHOOK_READ_ONLY_CODE: &str = "X25-LABEL-FHOOK-004";
+/// 监视引用形状或作用域非法。
+pub const FHOOK_REFERENCE_CODE: &str = "X25-LABEL-FHOOK-005";

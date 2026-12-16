@@ -1,0 +1,11 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.88s
+     Running tests\label_fhook_native.rs (core\rust\target\debug\deps\label_fhook_native-ae3e8f049f792add.exe)
+
+running 1 test
+baseline scalar: NativeRunResult { status: Some(0), stdout: "3\n", stderr: "" }
+baseline table: NativeRunResult { status: Some(0), stdout: "7\n", stderr: "" }
+test native_default_off_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.21s
+

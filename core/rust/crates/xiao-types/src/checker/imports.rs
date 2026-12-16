@@ -233,7 +233,7 @@ impl TypeChecker<'_> {
         self.context.apply(&signature.return_type)
     }
 
-    fn imported_function_module(&self, expression: &Expression) -> Option<String> {
+    pub(super) fn imported_function_module(&self, expression: &Expression) -> Option<String> {
         match expression {
             Expression::Name(name) => self
                 .environment

@@ -17,6 +17,30 @@ use crate::tac::{
 
 /// 降低一个表达式并返回结果寄存器。
 pub(super) fn lower(lowerer: &mut Lowerer<'_>, expression: &IrExpression) -> VReg {
+    if let Some(read) = lowerer
+        .program
+        .hook_reads
+        .iter()
+        .find(|read| read.span == expression.span)
+        .cloned()
+    {
+        let descriptor = xiao_syntax::LABEL_REGISTRY
+            .iter()
+            .find(|entry| entry.variable == read.kind)
+            .expect("已验证注册标");
+        let kind = crate::hooks::code(descriptor.kind);
+        let dst = lowerer.new_register(Lowerer::class_of_type(&expression.ty), expression.span);
+        lowerer.emit(TacInstr::with_dst(
+            TacOp::HookRead {
+                function: read.function,
+                module: read.module,
+                kind,
+            },
+            dst,
+            expression.span,
+        ));
+        return dst;
+    }
     let register = match &expression.kind {
         IrExpressionKind::Literal { literal, text } => {
             lower_literal(lowerer, literal, text, expression)

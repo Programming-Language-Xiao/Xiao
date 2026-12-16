@@ -1,0 +1,35 @@
+   Compiling xiao-driver v0.1.0 (/root/xiao25-baseline-91/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.74s
+     Running tests/label_fhook_baseline.rs (/root/xiao25-native-target/debug/deps/label_fhook_baseline-fd1b0fa43d1cf154)
+
+running 1 test
+test default_off_bytes_match_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+rsync: [Receiver] mkdir "/root/xiao25-native-current/docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline" failed: No such file or directory (2)
+rsync error: error in file IO (code 11) at main.c(821) [Receiver=3.5.2]
+rsync: [sender] write error: Broken pipe (32)
+rsync error: error in file IO (code 11) at io.c(967) [sender=3.5.2]
+   Compiling xiao-driver v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.71s
+     Running tests/label_fhook_baseline.rs (/root/xiao25-native-target/debug/deps/label_fhook_baseline-7a3febc4a696d487)
+
+running 1 test
+test default_off_bytes_match_baseline ... FAILED
+
+failures:
+
+---- default_off_bytes_match_baseline stdout ----
+
+thread 'default_off_bytes_match_baseline' (586) panicked at crates/xiao-driver/tests/label_fhook_baseline.rs:38:40:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    default_off_bytes_match_baseline
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p xiao-driver --test label_fhook_baseline`

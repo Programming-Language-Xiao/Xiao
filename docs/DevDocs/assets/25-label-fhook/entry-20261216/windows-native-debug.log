@@ -1,0 +1,55 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.06s
+     Running tests\label_fhook_native.rs (core\rust\target\debug\deps\label_fhook_native-4140fedbacd2663f.exe)
+
+running 5 tests
+test native_call_transparency ... transparent 0: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 1: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 2: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 3: [Err("动态函数 f 的参数形态"), Err("动态函数 f 的参数形态")]
+transparent 4: [Err("名称 f 没有动态值槽"), Err("名称 f 没有动态值槽")]
+ok
+
+thread 'native_default_off_baseline' (29928) panicked at crates\xiao-driver\tests\label_fhook_native.rs:108:9:
+ArtifactReproducibilityReport { first_fingerprint: "xiao-repro-fnv1a64-ed87372be027b2fc", second_fingerprint: "xiao-repro-fnv1a64-f2ebd0a7c7df937f", identical: false, normalized_fields: [], unexpected_differences: ["artifact-bytes"] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test native_default_off_baseline ... FAILED
+test native_hooks_execution ... scalar O0: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O1: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O2: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O3: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+table O0: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O1: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O2: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O3: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+error O0: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O1: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O2: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O3: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+concurrent O0: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O1: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O2: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O3: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+ok
+test native_inline_and_overflow ... forced-inline: Some(0) 2
+3
+2
+
+overflow: Some(0) X06-RUNTIME-009
+9223372036854775807
+ 
+ok
+test native_module_hooks ... module O0: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+module O1: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+module O2: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+module O3: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+ok
+
+failures:
+
+failures:
+    native_default_off_baseline
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 121.44s
+
+error: test failed, to rerun pass `-p xiao-driver --test label_fhook_native`

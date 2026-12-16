@@ -1,0 +1,46 @@
+name: Xiao 25 label fhook macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Rust
+        run: rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt
+      - name: Set up LLVM
+        id: llvm
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          if ! brew list --versions llvm >/dev/null 2>&1; then
+            brew install llvm
+          fi
+          printf 'LLVM_BIN=%s\n' "$(brew --prefix llvm 2>/dev/null)/bin" >> "$GITHUB_ENV"
+      - name: Run independent old baseline and current verification
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          llvm_bin="${LLVM_BIN:-$(brew --prefix llvm 2>/dev/null)/bin}"
+          python3 -B tools/gates/label_fhook_macos.py \
+            --llvm-bin "$llvm_bin" --output "$RUNNER_TEMP/label-fhook-evidence"
+      - name: Upload bounded logs and summary
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: label-fhook-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/label-fhook-evidence
+          if-no-files-found: warn

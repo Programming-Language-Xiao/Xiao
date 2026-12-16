@@ -20,6 +20,35 @@ const DICT_METHOD_FUNCTION_PREFIX: &str = "__xiao_stdlib_dict_";
 impl<'a> DynamicGenerator<'a> {
     /// 发射一个表达式并返回 ABI 值 SSA 名称。
     pub(super) fn emit_expression(&mut self, expression: &IrExpression) -> Result<String> {
+        if let Some(read) = self.hook_read(expression.span) {
+            let module = read
+                .module
+                .as_deref()
+                .map(|module| {
+                    xiao_standard_library::canonical_module_identity(module)
+                        .unwrap_or_else(|| module.to_owned())
+                })
+                .unwrap_or_else(|| self.hook_module.clone());
+            let symbol = crate::hooks::symbol(&module, read.function, &read.kind);
+            let value = self.next_temp();
+            self.emit(format!(
+                "  {value} = load atomic i64, ptr {symbol} monotonic, align 8"
+            ));
+            let descriptor = xiao_syntax::LABEL_REGISTRY
+                .iter()
+                .find(|entry| entry.variable == read.kind)
+                .expect("validated hook");
+            let result = if descriptor.ty == xiao_syntax::ScalarType::Bool {
+                let condition = self.next_temp();
+                self.emit(format!("  {condition} = icmp ne i64 {value}, 0"));
+                let boolean = self.next_temp();
+                self.emit(format!("  {boolean} = zext i1 {condition} to i8"));
+                self.emit_value_call("xiao_runtime_value_bool", &format!("i8 {boolean}"))
+            } else {
+                self.emit_value_call("xiao_runtime_value_int", &format!("i64 {value}"))
+            };
+            return Ok(result);
+        }
         let value = match &expression.kind {
             IrExpressionKind::Literal { literal, text } => {
                 self.emit_literal(literal, text, &expression.ty, expression.span)

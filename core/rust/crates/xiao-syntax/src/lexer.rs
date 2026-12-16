@@ -144,6 +144,7 @@ impl<'source> Lexer<'source> {
                     self.skip_line_comment();
                     continue;
                 }
+                b'\\' if bytes.get(start + 1) == Some(&b'#') => self.scan_monitor_reference(),
                 b'`' => self.scan_backtick_identifier(),
                 b'\'' | b'"' => self.scan_string(),
                 b'0'..=b'9' => self.scan_integer(),
@@ -247,6 +248,7 @@ impl<'source> Lexer<'source> {
                         "@expect-type-error" => Some(crate::TypeDirectiveKind::Expect),
                         _ => None,
                     };
+                    let kind = kind.or_else(|| self.scan_label(start));
                     if let Some(kind) = kind {
                         self.type_directives.push(crate::TypeDirective {
                             kind,
@@ -266,6 +268,50 @@ impl<'source> Lexer<'source> {
             self.apply_indentation(whitespace_start, self.offset, logical_width);
         }
         self.at_line_start = false;
+    }
+
+    /// 精确标行仅接受 `# @`；注册名称匹配后的参数错误不能静默降级。
+    fn scan_label(&mut self, start: usize) -> Option<crate::LabelKind> {
+        let raw = &self.source.text()[start..self.offset];
+        let text = raw.strip_prefix("# @")?.trim_end_matches([' ', '\t']);
+        let descriptor = crate::LABEL_REGISTRY.iter().find(|entry| {
+            text.strip_prefix(entry.name).is_some_and(|tail| {
+                tail.is_empty()
+                    || !tail.as_bytes()[0].is_ascii_alphanumeric()
+                        && tail.as_bytes()[0] != b'_'
+                        && tail.as_bytes()[0] != b'.'
+            })
+        })?;
+        let tail = &text[descriptor.name.len()..];
+        let form = if tail == "()" && descriptor.adjacent {
+            Some(crate::LabelForm::Adjacent)
+        } else if descriptor.named {
+            tail.strip_prefix('(')
+                .and_then(|value| value.strip_suffix("())"))
+                .and_then(|value| {
+                    crate::monitor::simple_name(
+                        self.source,
+                        start + 3 + descriptor.name.len() + 1,
+                        value,
+                    )
+                })
+                .map(crate::LabelForm::Named)
+        } else {
+            None
+        };
+        match form {
+            Some(form) => Some(crate::LabelKind::Hook(descriptor.kind, form)),
+            None => {
+                let span = self.source.span(start, self.offset).expect("标区间");
+                self.diagnostics.push(Diagnostic::error_at(
+                    FHOOK_REFERENCE_CODE,
+                    "x25.label.fhook.invalid_reference",
+                    span,
+                    "已注册标的参数形状非法".to_owned(),
+                ));
+                None
+            }
+        }
     }
 
     /// 消费行首的空格和 Tab，并返回展开后的逻辑宽度。
@@ -340,6 +386,62 @@ impl<'source> Lexer<'source> {
             span,
             format!("缩进宽度 {width} 不能对应四个空格的层级"),
         ));
+    }
+
+    /// 消费专用监视引用；非法转义也保留为非法 token，不进入注释分支。
+    fn scan_monitor_reference(&mut self) -> Token {
+        let start = self.offset;
+        let mut depth = 0usize;
+        let mut quoted = false;
+        let mut escaped = false;
+        while self.offset < self.source.len_bytes() {
+            let ch = self.source.text()[self.offset..]
+                .chars()
+                .next()
+                .expect("字符边界");
+            if matches!(ch, '\n' | '\r') {
+                break;
+            }
+            self.offset += ch.len_utf8();
+            if quoted {
+                if escaped {
+                    escaped = false;
+                } else if ch == '\\' {
+                    escaped = true;
+                } else if ch == '`' {
+                    quoted = false;
+                }
+                continue;
+            }
+            match ch {
+                '`' => quoted = true,
+                '(' => depth += 1,
+                ')' if depth > 0 => {
+                    depth -= 1;
+                    if depth == 0 {
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        if self.delimiters.is_empty() {
+            while self.source.as_bytes().get(self.offset) == Some(&b')') {
+                self.offset += 1;
+            }
+        }
+        let span = self.source.span(start, self.offset).expect("监视引用区间");
+        if crate::MonitorReference::parse(self.source, span).is_some() {
+            Token::new(TokenKind::MonitorReference, span)
+        } else {
+            self.diagnostics.push(Diagnostic::error_at(
+                FHOOK_REFERENCE_CODE,
+                "x25.label.fhook.invalid_reference",
+                span,
+                "监视变量引用语法非法".to_owned(),
+            ));
+            Token::new(TokenKind::Invalid, span)
+        }
     }
 
     /// 扫描一个反引号包裹的 UTF-8 名称。

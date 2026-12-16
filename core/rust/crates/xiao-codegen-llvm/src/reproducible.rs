@@ -247,6 +247,15 @@ fn normalize_line(line: &str) -> String {
 fn normalize_artifact(bytes: &[u8], format: ObjectFormat) -> (Vec<u8>, Vec<String>) {
     let mut normalized = bytes.to_vec();
     let mut fields = Vec::new();
+    if format == ObjectFormat::Coff && normalized.len() >= 20 && normalized.get(0..2) != Some(b"MZ")
+    {
+        let machine = u16::from_le_bytes([normalized[0], normalized[1]]);
+        let sections = u16::from_le_bytes([normalized[2], normalized[3]]);
+        if matches!(machine, 0x8664 | 0xaa64) && sections > 0 && sections < 512 {
+            normalized[4..8].fill(0);
+            fields.push("COFF.Object.TimeDateStamp".to_owned());
+        }
+    }
     if format == ObjectFormat::Coff && normalized.len() >= 0x40 {
         let pe_offset = u32::from_le_bytes([
             normalized[0x3c],
@@ -533,6 +542,19 @@ mod tests {
         let report = compare_artifact_bytes(&first, &second, ObjectFormat::Coff, &[]);
         assert!(report.identical);
         assert_eq!(report.normalized_fields, vec!["PE.TimeDateStamp"]);
+    }
+
+    #[test]
+    fn normalizes_coff_object_timestamp() {
+        let mut first = vec![0_u8; 128];
+        first[0..2].copy_from_slice(&0x8664_u16.to_le_bytes());
+        first[2..4].copy_from_slice(&3_u16.to_le_bytes());
+        first[4..8].copy_from_slice(&1_u32.to_le_bytes());
+        let mut second = first.clone();
+        second[4..8].copy_from_slice(&2_u32.to_le_bytes());
+        let report = compare_artifact_bytes(&first, &second, ObjectFormat::Coff, &[]);
+        assert!(report.identical);
+        assert_eq!(report.normalized_fields, vec!["COFF.Object.TimeDateStamp"]);
     }
 
     #[test]

@@ -1193,6 +1193,26 @@ pub fn builtin_renderer() -> MessageRenderer {
             "x03.type.typed_prefix_requires_container",
             "type error: {message}",
         ),
+        (
+            "x25.label.fhook.invalid_target",
+            "invalid function monitor label target: {message}",
+        ),
+        (
+            "x25.label.fhook.duplicate",
+            "duplicate function monitor label: {message}",
+        ),
+        (
+            "x25.label.fhook.unresolved_reference",
+            "unresolved function monitor reference: {message}",
+        ),
+        (
+            "x25.label.fhook.read_only",
+            "function monitor is read only: {message}",
+        ),
+        (
+            "x25.label.fhook.invalid_reference",
+            "invalid function monitor reference: {message}",
+        ),
         ("x04.type.break_outside_loop", "type error: {message}"),
         ("x04.type.call_argument", "type error: {message}"),
         (

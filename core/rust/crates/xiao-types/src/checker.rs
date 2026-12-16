@@ -48,6 +48,9 @@ mod function_checker;
 /// 已声明模块接口的绑定和调用检查。
 #[path = "checker/imports.rs"]
 mod imports;
+/// 函数监视标、路径及只读校验。
+#[path = "checker/monitor.rs"]
+mod monitor;
 /// 类型检查结果和运行时检查标记的公开模型。
 #[path = "checker/result.rs"]
 mod result;
@@ -150,6 +153,9 @@ pub struct TypeChecker<'source> {
     /// 函数体中直接执行数组变更的函数摘要。
     mutating_functions: BTreeSet<String>,
     loop_depth: usize,
+    hook_function_candidates: BTreeMap<(Option<String>, String), Vec<SourceSpan>>,
+    monitor_declarations: BTreeSet<(SourceSpan, xiao_syntax::HookKind)>,
+    monitor_references: BTreeMap<SourceSpan, (Option<String>, SourceSpan, xiao_syntax::HookKind)>,
 }
 
 /// 正在检查的函数上下文；只存静态返回约束，不持有运行时栈。
@@ -233,6 +239,9 @@ impl<'source> TypeChecker<'source> {
             concurrency_calls: Vec::new(),
             mutating_functions: BTreeSet::new(),
             loop_depth: 0,
+            hook_function_candidates: BTreeMap::new(),
+            monitor_declarations: BTreeSet::new(),
+            monitor_references: BTreeMap::new(),
         }
     }
 
@@ -550,6 +559,7 @@ impl<'source> TypeChecker<'source> {
     #[must_use]
     pub fn check_program(mut self, program: &Program) -> TypeCheckResult {
         self.statement_spans = xiao_syntax::statement_spans(&program.statements);
+        self.register_monitor_labels(program);
         self.collect_mutating_functions(&program.statements);
         self.register_top_level_functions(&program.statements);
         self.register_top_level_tables(&program.statements);
@@ -565,6 +575,7 @@ impl<'source> TypeChecker<'source> {
         }
         self.apply_type_directives(program);
         TypeCheckResult {
+            monitor_references: self.monitor_references,
             nodes: self.nodes,
             diagnostics: self.diagnostics,
             runtime_checks: self.runtime_checks,

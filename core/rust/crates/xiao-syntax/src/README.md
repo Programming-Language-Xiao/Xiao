@@ -22,3 +22,6 @@
 解析器负责函数参数分隔、默认值、`/`/`*`/`**` 结构和缩进 `Dedent` 恢复；参数数量、类型统一、
 条件类型和循环位置由独立的 `xiao-types` 模块负责。入口只记录 `EntryMode`，不生成启动函数。
 本阶段不依赖 Runtime、字节码、LLVM 或 CLI；新增语法必须同步 04 阶段 UseDocs 和模块登记。
+
+
+25-1A：`labels.rs` 保存通用标描述与双形态，`monitor.rs` 保存专用引用路径结构；lexer 原位识别、parser 通过 `type_directives.rs` 按声明身份绑定；不生成运行时状态。

@@ -202,6 +202,8 @@ struct DynamicGenerator<'a> {
     pending_return_releases: Vec<(Option<u32>, String)>,
     /// 已在当前入口初始化的模块，保证多次 import 只执行一次。
     initialized_modules: BTreeSet<String>,
+    /// 当前表达式所属模块，按 IR 身份读取标。
+    hook_module: String,
 }
 
 impl<'a> DynamicGenerator<'a> {
@@ -251,11 +253,25 @@ impl<'a> DynamicGenerator<'a> {
             function_scope: None,
             pending_return_releases: Vec::new(),
             initialized_modules: BTreeSet::new(),
+            hook_module: "entry".to_owned(),
         }
     }
 
     /// 生成 ABI 类型、声明、入口和释放序列。
     fn generate(mut self) -> Result<LlvmModule> {
+        for hook in &self.program.hooks {
+            self.globals
+                .push(crate::hooks::global("entry", hook.function, &hook.kind));
+        }
+        for module in &self.program.modules {
+            for hook in &module.hooks {
+                self.globals.push(crate::hooks::global(
+                    &module.name,
+                    hook.function,
+                    &hook.kind,
+                ));
+            }
+        }
         self.collect_table_initializers()?;
         self.collect_table_methods();
         self.collect_slots(self.body)?;
@@ -291,7 +307,7 @@ impl<'a> DynamicGenerator<'a> {
         let capture_arguments = imported_standard_modules.contains("stdlib.args")
             || imported_standard_modules.contains("stdlib.cli");
         for module in self.program.modules.iter().filter(|module| {
-            module.name.starts_with("stdlib.")
+            (module.name.starts_with("stdlib.") || !module.hooks.is_empty())
                 && module.kind == "file"
                 && imported_standard_modules.contains(&module.name)
         }) {
@@ -299,6 +315,13 @@ impl<'a> DynamicGenerator<'a> {
                 let xiao_ir::IrStatementKind::Function { name, .. } = &statement.kind else {
                     continue;
                 };
+                if module.name.starts_with("stdlib.")
+                    && !matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml")
+                {
+                    self.function_definitions
+                        .entry(name.text.clone())
+                        .or_insert(statement);
+                }
                 if !matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml") {
                     self.function_definitions
                         .entry(name.text.clone())
@@ -549,6 +572,7 @@ impl<'a> DynamicGenerator<'a> {
         );
         let mut generator =
             DynamicGenerator::new(self.program, self.options, self.concurrency_plan);
+        generator.hook_module = frame_module.clone();
         generator.callback = callback;
         generator.body = body;
         generator.next_global = self.next_global;
@@ -654,6 +678,7 @@ impl<'a> DynamicGenerator<'a> {
                 generator.emit_registered_checks_at(parameter.name.span, &value);
             }
         }
+        generator.emit_hook_updates(statement.span)?;
         generator.emit_statements(body)?;
         if !generator.terminated {
             generator.emit("  store ptr null, ptr %xiao.return.source".to_owned());
@@ -765,6 +790,7 @@ impl<'a> DynamicGenerator<'a> {
                         || declaration.starts_with("declare i32 @xiao_runtime_fs_")
                         || declaration.starts_with("declare i32 @xiao_runtime_env_")
                         || declaration.starts_with("declare i32 @xiao_runtime_log_write(")
+                        || declaration.starts_with("declare i32 @xiao_runtime_error_raise_numeric(")
                         || is_value_slot_declaration(declaration)
                 })
                 .cloned(),
@@ -805,6 +831,13 @@ impl<'a> DynamicGenerator<'a> {
         if self.program.body.iter().any(matches) {
             if let xiao_ir::IrStatementKind::Function { name, .. } = &statement.kind {
                 return Some(("entry".to_owned(), name.text.clone()));
+            }
+        }
+        for top in &self.program.body {
+            if let xiao_ir::IrStatementKind::Table { body, .. } = &top.kind {
+                if body.iter().any(matches) {
+                    return Some(("entry".to_owned(), String::new()));
+                }
             }
         }
         for module in &self.program.modules {
@@ -878,6 +911,58 @@ impl<'a> DynamicGenerator<'a> {
             lines.push("}".to_owned());
             lines.push(String::new());
             self.function_texts.push(lines.join("\n"));
+        }
+        Ok(())
+    }
+}
+
+impl DynamicGenerator<'_> {
+    /// 只消费当前模块类型阶段已经绑定的读取身份。
+    fn hook_read(&self, span: IrSpan) -> Option<xiao_ir::IrHookRead> {
+        let reads = if self.hook_module == "entry" {
+            &self.program.hook_reads
+        } else {
+            &self
+                .program
+                .modules
+                .iter()
+                .find(|module| module.name == self.hook_module)?
+                .hook_reads
+        };
+        reads.iter().find(|read| read.span == span).cloned()
+    }
+    /// 函数参数复制/检查之后发射更新，溢出传播至原有函数错误出口。
+    fn emit_hook_updates(&mut self, span: IrSpan) -> Result<()> {
+        let hooks = if self.hook_module == "entry" {
+            self.program.hooks.clone()
+        } else {
+            self.program
+                .modules
+                .iter()
+                .find(|module| module.name == self.hook_module)
+                .map(|module| module.hooks.clone())
+                .unwrap_or_default()
+        };
+        for hook in hooks.into_iter().filter(|hook| hook.function == span) {
+            let symbol = crate::hooks::symbol(&self.hook_module, span, &hook.kind);
+            let prefix = self.next_label("hook");
+            let failed = self.next_label("hook.overflow");
+            let next = self.next_label("hook.continue");
+            for line in crate::hooks::update(&symbol, &hook.kind, &prefix, &failed) {
+                self.emit(line);
+            }
+            if xiao_syntax::LABEL_REGISTRY
+                .iter()
+                .find(|entry| entry.variable == hook.kind)
+                .is_some_and(|entry| entry.update == xiao_syntax::HookUpdate::FetchAddOne)
+            {
+                self.emit(format!("  br label %{next}"));
+                self.emit_label(&failed);
+                self.declarations.insert("declare i32 @xiao_runtime_error_raise_numeric(i32, ptr, i64, ptr, i64, i64, i64)".to_owned());
+                self.emit(format!("  call i32 @xiao_runtime_error_raise_numeric(i32 0, ptr null, i64 0, ptr null, i64 0, i64 {}, i64 {})",span.start,span.end));
+                self.emit(format!("  br label %{}", self.error_target()));
+                self.emit_label(&next);
+            }
         }
         Ok(())
     }

@@ -504,6 +504,14 @@ fn decode_op(
 ) -> Result<TacOp, EncodeError> {
     let index = |reader: &mut Reader<'_>, field: &'static str| reader.index(width, field);
     Ok(match opcode_value {
+        51 => TacOp::HookEnter {
+            kind: reader.byte("hook.kind")?,
+        },
+        52 => TacOp::HookRead {
+            kind: reader.byte("hook.kind")?,
+            function: decode_span(reader)?,
+            module: reader.optional_string("hook.module")?,
+        },
         0 => TacOp::LoadConst(ConstId::new(index(reader, "ConstId")?)),
         1 => TacOp::LoadNone,
         2 => TacOp::LoadFunc(FuncId::new(index(reader, "FuncId")?)),

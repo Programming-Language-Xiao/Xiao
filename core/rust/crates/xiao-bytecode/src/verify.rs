@@ -158,6 +158,12 @@ pub fn verify_program(program: &IrProgram, tac: &TacProgram) -> TacVerification 
             ));
         }
     }
+    if let Err(error) = crate::hooks::validate_declarations(program, tac) {
+        push_error(&mut result, "program.hooks", error);
+    }
+    if let Err(error) = crate::hooks::validate(tac) {
+        push_error(&mut result, "program.hooks", error);
+    }
     validate_concurrency_plans(program, tac, &mut result);
     if tac.functions.is_empty() {
         push_error(&mut result, "program.functions", "函数表不能为空");
@@ -770,6 +776,18 @@ fn validate_instruction(
             &format!("{path}.dst"),
             result,
         ),
+        TacOp::HookEnter { .. } => {}
+        TacOp::HookRead { kind, .. } => {
+            if let Ok(descriptor) = crate::hooks::descriptor(*kind) {
+                expect_dst_class(
+                    function,
+                    instruction.dst,
+                    class_of_scalar(descriptor.ty),
+                    &format!("{path}.dst"),
+                    result,
+                );
+            }
+        }
         TacOp::LoadFunc(id) => {
             check_function_reference(tac, *id, &format!("{path}.function"), result);
         }

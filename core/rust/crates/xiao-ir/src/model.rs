@@ -79,6 +79,12 @@ pub struct IrProgram {
     /// 类型阶段冻结的表签名；空表保持旧快照的编码形状。
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub table_signatures: Vec<crate::IrTableSignature>,
+    /// 按函数声明身份登记的标；空集合不改变历史 JSON。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hooks: Vec<IrHookDeclaration>,
+    /// 已由类型层解析到声明的读取；不重新解析路径文本。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hook_reads: Vec<IrHookRead>,
     /// 入口源码区间；脚本模式使用程序区间。
     pub span: IrSpan,
 }
@@ -107,6 +113,8 @@ impl IrProgram {
             broadcast_assignment_plans: Vec::new(),
             random_seed_plans: Vec::new(),
             table_signatures: Vec::new(),
+            hooks: Vec::new(),
+            hook_reads: Vec::new(),
             span,
         }
     }
@@ -160,6 +168,12 @@ pub enum IrEntryMode {
 /// 一个文件模块或目录命名空间的 IR 摘要。
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct IrModule {
+    /// 模块函数标声明；无标模块不改变旧格式。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hooks: Vec<IrHookDeclaration>,
+    /// 模块内已绑定的函数状态读取。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hook_reads: Vec<IrHookRead>,
     /// 逻辑模块名称。
     pub name: String,
     /// `file` 或 `namespace`。
@@ -1282,4 +1296,25 @@ pub struct IrDynamicLifetimeCheck {
     pub value: Option<u32>,
     /// 保守策略原因。
     pub reason: String,
+}
+
+/// 一份由标生成的函数状态声明。
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+pub struct IrHookDeclaration {
+    /// 所属函数声明区间。
+    pub function: IrSpan,
+    /// 注册表的生成变量族名。
+    pub kind: String,
+}
+/// 类型检查完成的监视读取。
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+pub struct IrHookRead {
+    /// 读取表达式区间。
+    pub span: IrSpan,
+    /// 目标声明区间（模块内身份）。
+    pub function: IrSpan,
+    /// 导入模块的规范身份；本模块为空。
+    pub module: Option<String>,
+    /// 注册表的变量族名。
+    pub kind: String,
 }

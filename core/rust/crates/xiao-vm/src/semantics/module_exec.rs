@@ -57,6 +57,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         program: Rc<TacProgram>,
         execute: impl FnOnce(&mut Self) -> Result<T, Fault>,
     ) -> Result<T, Fault> {
+        self.hooks.initialize(identity, &program);
         let previous_program = self.active_program.replace(program.clone());
         let previous_module = std::mem::replace(&mut self.current_module, identity.to_owned());
         let previous_metadata = std::mem::replace(

@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "batch": "25-REVIEW",
+  "date": "2026-12-16",
+  "reviewer": "Independent Codex review session, not implementation or release signatory",
+  "reviewed_branch": "codex/25-label-fhook",
+  "reviewed_head": "6ba42d2a38f33394265a0ee1f5d3288913551995",
+  "diff_base": "main (three-dot)",
+  "verdict": "accept_limited",
+  "limited_windows_wsl_technical_acceptance": true,
+  "full_25_acceptance": false,
+  "merge_recommendation": "may merge in documented Windows x64/Linux x64/macOS arm64 draft scope after required current-head CI passes; do not claim Intel native or raw native byte equivalence",
+  "release_authorized": false,
+  "only_review_directory_modified": true,
+  "commit_push": false,
+  "preexisting_untracked_preserved": ".codex-tmp/",
+  "findings": [
+    {
+      "id": "F25-01",
+      "severity": "medium",
+      "status": "closed_for_macos_arm64",
+      "category": "missing_platform_evidence",
+      "location": "core/rust/crates/xiao-driver/tests/label_fhook_native.rs and maintenance-regression.yml",
+      "condition": "full three-platform acceptance inferred from general macOS maintenance job",
+      "minimal_repro": "inspect ignored label_fhook_native cases and absence of explicit corresponding --ignored CI invocation",
+      "impact": "25-specific macOS atomic/call/module/overflow/default-off semantics unverified",
+      "blocks_full_acceptance": false,
+      "confirmed_product_bug": false,
+      "assessment": "Dedicated arm64 actual native 5/5 plus frontend/VM/archive/repeat baseline evidenced; Intel native remains outside accepted scope."
+    },
+    {
+      "id": "F25-02",
+      "severity": "medium",
+      "status": "closed",
+      "category": "native_baseline_platform_selection",
+      "location": "core/rust/crates/xiao-driver/tests/label_fhook_native.rs:24",
+      "condition": "run native_default_off_baseline on macOS",
+      "minimal_repro": "cfg(windows) else linux-baseline chooses Linux identity/IR fixtures for macOS",
+      "impact": "cannot produce platform-correct macOS default-off proof; capture must not overwrite Linux evidence",
+      "blocks_full_acceptance": false,
+      "runtime_reproduced": false,
+      "assessment": "Explicit macOS baseline env points to fresh old-commit capture; no Linux baseline reuse. Native binary comparison remains normalized, separately disclosed."
+    },
+    {
+      "id": "F25-03",
+      "severity": "low",
+      "status": "remains",
+      "category": "baseline_test_isolation",
+      "location": "core/rust/crates/xiao-driver/tests/label_fhook_baseline.rs",
+      "condition": "parallel/restarted baseline tests reuse fixed POSIX project path or cache path",
+      "minimal_repro": "two checkouts run fixed /tmp/xiao-25-default-off-baseline fixture concurrently",
+      "impact": "possible test interference; no product cache bug demonstrated",
+      "blocks_full_acceptance": false,
+      "runtime_reproduced": false
+    },
+    {
+      "id": "F25-04",
+      "severity": "low",
+      "status": "remains",
+      "category": "native_byte_evidence_scope",
+      "location": "label_fhook_native.rs::native_default_off_baseline; reproducible.rs::compare_artifact_bytes",
+      "condition": "claiming native Mach-O raw whole-file bytes unchanged based on test pass",
+      "impact": "existing comparator removes absolute-path byte ranges; old emitted IR is recompiled with current toolchain, not compared to saved old executable bytes",
+      "minimal_repro": "inspect remove_absolute_path_ranges in compare_artifact_bytes; raw object/EXE SHA equality not asserted",
+      "blocks_full_acceptance": false,
+      "blocks_raw_byte_claim": true
+    }
+  ],
+  "independent_tests": {
+    "passed": 41,
+    "failed": 0,
+    "ignored_native": 5,
+    "frontend": 22,
+    "driver_vm_baseline_ir": 16,
+    "vm_atomic": 3,
+    "native_actual_rerun": false
+  },
+  "archived_tests_recounted": {
+    "crate_tests": {
+      "blocks": 160,
+      "passed": 1311,
+      "failed": 0,
+      "ignored": 92
+    },
+    "windows_native": 5,
+    "wsl_native_and_vm": 19
+  },
+  "ci": {
+    "workspace": {
+      "run": "49577309145",
+      "conclusion": "success",
+      "head_matches": true
+    },
+    "maintenance": {
+      "run": "49577309262",
+      "conclusion": "success",
+      "all_six_jobs_success": true,
+      "head_matches": true
+    },
+    "source": "read-only gh API; web page unavailable",
+    "label_specific_macos_native_claimed": false
+  },
+  "covered": [
+    "dual form registry/chain/named-scope and typed read-only cases",
+    "VM real frontend and no-source archive replay",
+    "entry checks and atomic checked counter",
+    "LLVM static/dynamic entry and monotonic CAS inspection",
+    "encoded widths/corruption/optimization and source declaration validation",
+    "Windows default-off frontend/archive byte fixtures",
+    "archived Windows/WSL native and baseline logs",
+    "CI status and lock dependency diff"
+  ],
+  "not_covered": [
+    "Intel macOS native hooks and native baseline",
+    "Raw whole-file native object/EXE equality without comparator normalization",
+    "Current HEAD workspace final CI result (in progress at query)",
+    "All diagnostic/left-value/async/callback edge shapes and large contention/performance",
+    "Independent old binary/executable artifact reread and full CI log replay"
+  ],
+  "compatibility_scope": "Old repository decoder rejects unknown 51/52; no runtime ABI bump or claim about arbitrary third-party executors",
+  "documentation_status": "draft preserved; no new registry",
+  "evidence": "logs/25-3-verification.json",
+  "inventory": "logs/inventory.json",
+  "report": "README.md",
+  "history": [
+    {
+      "schema_version": 1,
+      "batch": "25-REVIEW",
+      "date": "2026-12-16",
+      "reviewer": "Independent Codex review session, not implementation or release signatory",
+      "reviewed_branch": "codex/25-label-fhook",
+      "reviewed_head": "2bdfeedf59fb6e18d2c5615be359e09d46072fcc",
+      "diff_base": "main (three-dot)",
+      "verdict": "restricted",
+      "limited_windows_wsl_technical_acceptance": true,
+      "full_25_acceptance": false,
+      "merge_recommendation": "do not merge as fully accepted 25; restricted integration requires maintainer acceptance of platform gaps",
+      "release_authorized": false,
+      "only_review_directory_modified": true,
+      "commit_push": false,
+      "preexisting_untracked_preserved": ".codex-tmp/",
+      "findings": [
+        {
+          "id": "F25-01",
+          "severity": "medium",
+          "status": "remains",
+          "category": "missing_platform_evidence",
+          "location": "core/rust/crates/xiao-driver/tests/label_fhook_native.rs and maintenance-regression.yml",
+          "condition": "full three-platform acceptance inferred from general macOS maintenance job",
+          "minimal_repro": "inspect ignored label_fhook_native cases and absence of explicit corresponding --ignored CI invocation",
+          "impact": "25-specific macOS atomic/call/module/overflow/default-off semantics unverified",
+          "blocks_full_acceptance": true,
+          "confirmed_product_bug": false
+        },
+        {
+          "id": "F25-02",
+          "severity": "medium",
+          "status": "remains",
+          "category": "native_baseline_platform_selection",
+          "location": "core/rust/crates/xiao-driver/tests/label_fhook_native.rs:24",
+          "condition": "run native_default_off_baseline on macOS",
+          "minimal_repro": "cfg(windows) else linux-baseline chooses Linux identity/IR fixtures for macOS",
+          "impact": "cannot produce platform-correct macOS default-off proof; capture must not overwrite Linux evidence",
+          "blocks_full_acceptance": true,
+          "runtime_reproduced": false
+        },
+        {
+          "id": "F25-03",
+          "severity": "low",
+          "status": "remains",
+          "category": "baseline_test_isolation",
+          "location": "core/rust/crates/xiao-driver/tests/label_fhook_baseline.rs",
+          "condition": "parallel/restarted baseline tests reuse fixed POSIX project path or cache path",
+          "minimal_repro": "two checkouts run fixed /tmp/xiao-25-default-off-baseline fixture concurrently",
+          "impact": "possible test interference; no product cache bug demonstrated",
+          "blocks_full_acceptance": false,
+          "runtime_reproduced": false
+        }
+      ],
+      "independent_tests": {
+        "passed": 41,
+        "failed": 0,
+        "ignored_native": 5,
+        "frontend": 22,
+        "driver_vm_baseline_ir": 16,
+        "vm_atomic": 3,
+        "native_actual_rerun": false
+      },
+      "archived_tests_recounted": {
+        "crate_tests": {
+          "blocks": 160,
+          "passed": 1311,
+          "failed": 0,
+          "ignored": 92
+        },
+        "windows_native": 5,
+        "wsl_native_and_vm": 19
+      },
+      "ci": {
+        "workspace": {
+          "run": "49577309145",
+          "conclusion": "success",
+          "head_matches": true
+        },
+        "maintenance": {
+          "run": "49577309262",
+          "conclusion": "success",
+          "all_six_jobs_success": true,
+          "head_matches": true
+        },
+        "source": "read-only gh API; web page unavailable",
+        "label_specific_macos_native_claimed": false
+      },
+      "covered": [
+        "dual form registry/chain/named-scope and typed read-only cases",
+        "VM real frontend and no-source archive replay",
+        "entry checks and atomic checked counter",
+        "LLVM static/dynamic entry and monotonic CAS inspection",
+        "encoded widths/corruption/optimization and source declaration validation",
+        "Windows default-off frontend/archive byte fixtures",
+        "archived Windows/WSL native and baseline logs",
+        "CI status and lock dependency diff"
+      ],
+      "not_covered": [
+        "25-specific macOS native and default-off baseline execution",
+        "all macOS documentation and thread gates",
+        "fresh execution of archived native binaries or old decoder",
+        "all diagnostic span and left-value combinations",
+        "large-scale contention/performance/memory and all async/callback shapes",
+        "original old random-path executable raw-byte identity",
+        "independent full eight-crate rerun and old-commit baseline recapture"
+      ],
+      "compatibility_scope": "Old repository decoder rejects unknown 51/52; no runtime ABI bump or claim about arbitrary third-party executors",
+      "documentation_status": "draft preserved; no new registry",
+      "evidence": "logs/verification.json",
+      "inventory": "logs/inventory.json",
+      "report": "README.md"
+    }
+  ],
+  "reviewed_code_head": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+  "platform_acceptance": {
+    "windows_x64": "limited accepted (prior local evidence)",
+    "linux_x64": "limited accepted (prior WSL evidence)",
+    "macos_arm64": "limited accepted (dedicated run49631192193)",
+    "macos_x86_64": "frontend/VM/archive/baseline partial; native not_run"
+  },
+  "current_ci": [
+    {
+      "conclusion": "",
+      "databaseId": 49635669737,
+      "headSha": "6ba42d2a38f33394265a0ee1f5d3288913551995",
+      "name": "Xiao workspace gates",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49631191956,
+      "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "name": "Xiao workspace gates",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49631192188,
+      "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "name": "Xiao maintenance regression",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49631192193,
+      "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "name": "Xiao 25 label fhook macOS",
+      "status": "completed"
+    }
+  ],
+  "independent_checks": "logs/25-3-verification.json",
+  "macos_review": {
+    "head": "6ba42d2a38f33394265a0ee1f5d3288913551995",
+    "code_head": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+    "imports": {
+      "macos-arm64-49631192193": {
+        "files_verified": 20,
+        "stages": {
+          "versions": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "old-revision": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "current-revision": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "old-capture": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "frontend-vm-bytecode": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "driver-vm-archive": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "baseline": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "baseline-repeat": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "xiao_clang-version": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "xiao_llvm_as-version": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "xiao_llc-version": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "xiao_opt-version": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "runtime": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "native_hooks_execution": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "native_module_hooks": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "native_inline_and_overflow": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "native_call_transparency": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "old-native-capture": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "native_default_off_baseline": {
+            "exit": 0,
+            "status": "passed"
+          }
+        },
+        "head": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+        "summary_sha256": "b252fd769c29365f68a078b2a1e6edbf1be8bc733a131f50e5c89b74a2305488"
+      },
+      "macos-intel-49617170057": {
+        "files_verified": 0,
+        "stages": {
+          "versions": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "old-revision": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "current-revision": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "old-capture": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "frontend-vm-bytecode": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "driver-vm-archive": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "baseline": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "baseline-repeat": {
+            "exit": 0,
+            "status": "passed"
+          },
+          "native": {
+            "status": "not_run",
+            "reason": "missing LLVM tools: ['clang', 'llvm-as', 'llc', 'opt']"
+          }
+        },
+        "head": "84f94469",
+        "summary_sha256": "d9f5612bc29561da18268a299b2463d184cc0bd379545e0c6bed5933322de880"
+      }
+    },
+    "ci_at_query": [
+      {
+        "conclusion": "",
+        "databaseId": 49635669737,
+        "headSha": "6ba42d2a38f33394265a0ee1f5d3288913551995",
+        "name": "Xiao workspace gates",
+        "status": "in_progress"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49631191956,
+        "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+        "name": "Xiao workspace gates",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49631192188,
+        "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+        "name": "Xiao maintenance regression",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49631192193,
+        "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+        "name": "Xiao 25 label fhook macOS",
+        "status": "completed"
+      }
+    ],
+    "local_test": {
+      "name": "hook_roots_follow_object_format_and_preserve_unmarked_arguments",
+      "passed": 1,
+      "log": "25-3-root-test.log"
+    },
+    "baseline_scope": {
+      "frontend_archive": "strict bytes vs old 91fb71a4 fresh macOS capture",
+      "native_ir_identity": "strict bytes vs old generator",
+      "native_object_exe": "old LLVM rebuilt with current toolchain and compared via existing path-normalizing comparator; not proof raw whole-file equal"
+    },
+    "limitations": [
+      "Intel native not_run",
+      "No raw imported native baseline binaries or comparator reports",
+      "Current workspace CI in progress at query; no final conclusion claimed",
+      "No fresh macOS CI rerun by reviewer"
+    ]
+  }
+}

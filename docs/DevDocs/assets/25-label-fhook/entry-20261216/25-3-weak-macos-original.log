@@ -1,0 +1,20 @@
+['cargo', 'test', '-p', 'xiao-driver', '--test', 'label_fhook_native', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '--', '--ignored', '--exact', 'native_module_hooks', '--nocapture', '--test-threads=1']
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running tests/label_fhook_native.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/label_fhook_native-91075a3bb54bd7e0)
+
+running 1 test
+test native_module_hooks ... module O0: NativeRunResult { status: Some(0), stdout: "1\ntrue\n1\n2\n2\n", stderr: "" }
+
+thread 'native_module_hooks' (90285) panicked at crates/xiao-driver/tests/label_fhook_native.rs:290:56:
+called `Result::unwrap()` on an `Err` value: ArtifactVerification { path: "/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/../../../../docs/DevDocs/assets/25-label-fhook/entry-20261216/linux-module/module-1.bin", message: "产物未观察到 IR 层登记的 Runtime 组件：weak" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    native_module_hooks
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 2.06s
+
+error: test failed, to rerun pass `-p xiao-driver --test label_fhook_native`

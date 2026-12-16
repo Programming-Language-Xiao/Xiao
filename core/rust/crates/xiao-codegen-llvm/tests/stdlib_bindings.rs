@@ -92,6 +92,8 @@ fn function(function: &str, parameters: &[&str], result: IrExpression) -> IrStat
 /// 两模块各有同名 pick/relay，pick 的形参集合不同。
 fn module(module: &str, parameters: &[&str]) -> IrModule {
     IrModule {
+        hooks: Vec::new(),
+        hook_reads: Vec::new(),
         name: module.to_owned(),
         kind: "file".to_owned(),
         path: module.to_owned(),

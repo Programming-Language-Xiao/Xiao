@@ -1,0 +1,29 @@
+   Compiling xiao-driver v0.1.0 (/root/xiao25-native-current/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.45s
+     Running tests/label_fhook_baseline.rs (/root/xiao25-native-target/debug/deps/label_fhook_baseline-7a3febc4a696d487)
+
+running 1 test
+test default_off_bytes_match_baseline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/label_fhook_vm.rs (/root/xiao25-native-target/debug/deps/label_fhook_vm-47295e7c3fbbff83)
+
+running 14 tests
+test parameter_checks_precede_hooks ... ok
+test encoded_contract_and_corruption ... ok
+test hook_effects_survive_tac_optimization ... ok
+test table_and_backtick ... ok
+test errors_and_rejected_arguments ... ok
+test table_instances_share_declaration ... ok
+test hook_read_obeys_module_initialization ... ok
+test archive_replay ... ok
+test documentation_examples_run ... ok
+test entry_and_calls ... ok
+test project_import ... ok
+test optimization_and_archive_identity ... ok
+test labels_preserve_call_semantics ... ok
+test concurrent_calls ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+

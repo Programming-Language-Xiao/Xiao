@@ -65,10 +65,13 @@ fn gaps_and_eof_do_not_find_a_later_target() {
 }
 
 #[test]
-/// 重复只绑定最后一条；缩进使用 Tab 展开宽度而不是字节数。
+/// 连续标共同绑定目标；缩进使用 Tab 展开宽度而不是字节数。
 fn duplicates_and_indentation_have_minimal_scope() {
     let parsed = program("# @ignore-type\n# @expect-type-error\nprint(1)\n");
-    assert_eq!(parsed.type_directives[0].target, None);
+    assert_eq!(
+        parsed.type_directives[0].target,
+        Some(parsed.statements[0].span())
+    );
     assert_eq!(parsed.type_directives[1].kind, TypeDirectiveKind::Expect);
     assert_eq!(
         parsed.type_directives[1].target,

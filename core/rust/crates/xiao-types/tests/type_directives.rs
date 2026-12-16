@@ -82,7 +82,7 @@ fn unused_expectation_and_orphan_directives_are_errors() {
     assert!(codes("# @ignore-type\nprint(1)\n").is_empty());
     assert_eq!(
         codes("# @ignore-type\n# @expect-type-error\nprint(1)\n"),
-        [TYPE_DIRECTIVE_CODE, TYPE_DIRECTIVE_CODE]
+        [TYPE_DIRECTIVE_CODE]
     );
 }
 

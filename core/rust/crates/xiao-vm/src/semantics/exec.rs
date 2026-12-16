@@ -13,6 +13,9 @@ mod resource_intrinsics;
 use resource_intrinsics::{resource_argument, validate_resource_contract};
 #[path = "call_arguments.rs"]
 mod call_arguments;
+/// 共享原子函数状态。
+#[path = "hooks.rs"]
+mod hooks;
 use call_arguments::bind_arguments;
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -205,6 +208,7 @@ impl VmSession {
 /// 三地址解释器。
 pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     program: &'p TacProgram,
+    hooks: Arc<hooks::HookState>,
     active_program: Option<Rc<TacProgram>>,
     module_loader: Option<&'p dyn ModuleLoader>,
     session: VmSession,
@@ -272,7 +276,10 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         session: VmSession,
         capabilities: u64,
     ) -> Self {
+        let hooks = Arc::new(hooks::HookState::default());
+        hooks.initialize("", program);
         Self {
+            hooks,
             program,
             active_program: None,
             module_loader: None,
@@ -727,6 +734,23 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
     /// 执行一条指令。
     fn step(&mut self, function: &TacFunction, instruction: &TacInstr) -> Result<Flow, Fault> {
         match &instruction.op {
+            TacOp::HookEnter { kind } => {
+                let span = self.frames.last().expect("函数帧").function;
+                let program = self.active_program.as_deref().unwrap_or(self.program);
+                self.hooks.enter(
+                    &self.current_module,
+                    program.functions[span.get() as usize].span,
+                    *kind,
+                )?;
+            }
+            TacOp::HookRead {
+                function,
+                module,
+                kind,
+            } => {
+                let value = self.read_hook(module.as_deref(), *function, *kind)?;
+                self.write_operand(instruction.dst, value);
+            }
             TacOp::LoadConst(id) => {
                 let Some(constant) = self
                     .active_program

@@ -1,0 +1,53 @@
+{
+  "baseline": "91fb71a4",
+  "platform": "Windows",
+  "jobs": 2,
+  "call_arguments_restored_to_baseline": true,
+  "commit_push": false,
+  "status": "passed",
+  "b1-fix1-crates-final": {
+    "passed": 233,
+    "failed": 0,
+    "ignored": 0,
+    "result_blocks": 20,
+    "exit": 0,
+    "log": "b1-fix1-crates-final.log"
+  },
+  "b1-fix1-vm": {
+    "passed": 26,
+    "failed": 0,
+    "ignored": 1,
+    "result_blocks": 3,
+    "exit": 0,
+    "log": "b1-fix1-vm.log"
+  },
+  "clippy": {
+    "exit": 0,
+    "log": "b1-fix1-clippy.log"
+  },
+  "fmt": {
+    "exit": 0,
+    "log": "b1-fix1-fmt.log"
+  },
+  "docs": {
+    "exit": 0,
+    "log": "b1-fix1-docs.log"
+  },
+  "usedocs": {
+    "exit": 0,
+    "log": "b1-fix1-usedocs.log"
+  },
+  "layout": {
+    "exit": 0,
+    "log": "b1-fix1-layout.log"
+  },
+  "coverage": {
+    "exit": 0,
+    "log": "b1-fix1-coverage.log"
+  },
+  "boundaries": [
+    "旧生产验证器仍可能拒绝变长/隐式数值调用；加标前后接受结果一致，原绑定器另有直接 VM 回归",
+    "LLVM 原生保持 25-1B-2 未实现",
+    "模块读取执行既有初始化；初始化失败不返回零值"
+  ]
+}

@@ -9,8 +9,18 @@ mod ast;
 mod diagnostics;
 /// 05-A 导入路径、别名和选择导入数据结构。
 mod imports;
+/// 通用标注册描述。
+mod labels;
 /// UTF-8 源码词法扫描器。
 mod lexer;
+/// 标身份、双形态及后续执行元数据。
+pub use labels::{
+    HookKind, HookTiming, HookUpdate, LABEL_REGISTRY, LabelDescriptor, LabelForm, LabelTarget,
+};
+/// 监视变量引用路径。
+mod monitor;
+/// 结构化监视引用。
+pub use monitor::MonitorReference;
 /// 可恢复的 P0/P1/P2 语法解析器。
 mod parser;
 /// 索引路径和选择器数据结构。
@@ -41,7 +51,9 @@ pub use selectors::{IndexPath, PathSegment, RandomMode, Selector, SelectorItem};
 pub use token::{KeywordKind, LexDiagnostic, Token, TokenKind};
 
 /// Type-check directives and statement ownership traversal.
-pub use type_directives::{TypeDirective, TypeDirectiveKind, statement_spans};
+pub use type_directives::{
+    Label, LabelKind, TypeDirective, TypeDirectiveKind, name_identity, statement_spans,
+};
 
 /// 冻结的 day1 官方导入清单和编译期展开。
 pub mod day1;

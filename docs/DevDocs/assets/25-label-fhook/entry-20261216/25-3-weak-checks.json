@@ -1,0 +1,29 @@
+{
+  "guard": "explicit llvm.used weak-release retention only",
+  "docs": 0,
+  "linux_native": {
+    "passed": 5,
+    "exit": 0,
+    "log": "25-3-weak-linux.log"
+  },
+  "windows_native": {
+    "passed": 5,
+    "exit": 0,
+    "log": "25-3-weak-windows.log"
+  },
+  "macos_fixed": "pending workflow rerun",
+  "linker_root": "-Wl,-u,_xiao_runtime_value_release_weak",
+  "unmarked": "no new linker arguments; Windows/Linux baseline passed; Mach-O actual baseline pending",
+  "usedocs": 0,
+  "fmt": 0,
+  "fix": "Mach-O hook weak retention",
+  "clippy": 0,
+  "llvm_unit": {
+    "passed": 65,
+    "exit": 0,
+    "log": "25-3-weak-unit.log"
+  },
+  "commit_push": false,
+  "layout": 0,
+  "macos_original_run": "49625298760"
+}

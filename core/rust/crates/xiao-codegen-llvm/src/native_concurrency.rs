@@ -654,6 +654,8 @@ mod tests {
         arguments[0].value.ty = IrType::None;
         let mut program = IrProgram::new(IrEntryMode::Script, vec![original], span);
         program.modules.push(IrModule {
+            hooks: Vec::new(),
+            hook_reads: Vec::new(),
             name: "helper".to_owned(),
             kind: "file".to_owned(),
             path: "helper.xiao".to_owned(),
@@ -699,6 +701,8 @@ mod tests {
         let span = IrSpan::new(2, 8);
         let mut program = IrProgram::new(IrEntryMode::Script, Vec::new(), span);
         program.modules.push(IrModule {
+            hooks: Vec::new(),
+            hook_reads: Vec::new(),
             name: "helper".to_owned(),
             kind: "file".to_owned(),
             path: "helper.xiao".to_owned(),

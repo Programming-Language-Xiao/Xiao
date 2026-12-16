@@ -1,0 +1,74 @@
+{
+  "frontend-tests": {
+    "passed": 346,
+    "failed": 0,
+    "ignored": 0,
+    "result_blocks": 42,
+    "log": "frontend-tests.log"
+  },
+  "24-driver-tests": {
+    "passed": 12,
+    "failed": 0,
+    "ignored": 1,
+    "result_blocks": 1,
+    "log": "24-driver-tests.log"
+  },
+  "additional-tests": {
+    "passed": 22,
+    "failed": 0,
+    "ignored": 0,
+    "result_blocks": 2,
+    "log": "additional-tests.log"
+  },
+  "baseline": "78430023",
+  "platform": "Windows",
+  "jobs": 2,
+  "rustc": "1.96.0",
+  "cargo": "1.96.0",
+  "bun": "1.4.5",
+  "clippy": {
+    "exit": 0,
+    "packages": [
+      "xiao-syntax",
+      "xiao-types",
+      "xiao-i18n",
+      "xiao-driver",
+      "xiao-ir"
+    ],
+    "all_targets": true
+  },
+  "fmt": {
+    "exit": 0
+  },
+  "docs": {
+    "exit": 0,
+    "log": "docs.log"
+  },
+  "usedocs": {
+    "exit": 0,
+    "log": "usedocs.log"
+  },
+  "layout": {
+    "exit": 0,
+    "log": "layout.log"
+  },
+  "coverage": {
+    "exit": 0,
+    "log": "coverage.log",
+    "documented": 15040,
+    "total": 16608,
+    "percent": 90.56,
+    "public_documented": 6731,
+    "public_total": 6731,
+    "public_percent": 100
+  },
+  "diff_check": {
+    "exit": 0
+  },
+  "scope": {
+    "execution_25_1B": "not implemented",
+    "commit_push": false,
+    "other_branches_modified": false,
+    "24_freeze_modified": false
+  }
+}

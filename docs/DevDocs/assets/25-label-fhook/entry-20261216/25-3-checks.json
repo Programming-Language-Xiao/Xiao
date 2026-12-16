@@ -1,0 +1,50 @@
+{
+  "linux": {
+    "exit": 0,
+    "log": "25-3-linux.log",
+    "passed": 15
+  },
+  "head": "e526c31d",
+  "actionlint": {
+    "shellcheck": "disabled (not installed)",
+    "version": "1.7.7",
+    "exit": 0,
+    "log": "25-3-actionlint.log"
+  },
+  "uncovered": [
+    "macOS baseline capture and strict old/current comparison",
+    "macOS real O0-O3/native threads/inline/overflow/module execution",
+    "workflow requires Rust 1.96.0 and Homebrew llvm@21 availability"
+  ],
+  "contract": {
+    "exit": 0,
+    "pyyaml": "6.0.4",
+    "passed": 3,
+    "python": "3.12",
+    "log": "25-3-contract.log"
+  },
+  "product_changes": false,
+  "review": "restricted unchanged",
+  "usedocs": 0,
+  "commit_push_dispatch": false,
+  "windows": {
+    "exit": 0,
+    "ignored": 5,
+    "passed": 16,
+    "log": "25-3-windows.log"
+  },
+  "clippy": 0,
+  "old_harness": {
+    "compile": 0,
+    "four_cache_archive_cmp": 0,
+    "log": "25-3-old-harness.log",
+    "capture": 0,
+    "platform": "WSL Linux, not macOS",
+    "commit": "91fb71a4"
+  },
+  "macos": "not_run; pending central commit/push and workflow_dispatch",
+  "docs": 0,
+  "layout": 0,
+  "batch": "25-3",
+  "fmt": 0
+}

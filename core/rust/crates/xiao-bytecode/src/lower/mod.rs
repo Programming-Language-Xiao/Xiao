@@ -496,6 +496,24 @@ impl<'ir> Lowerer<'ir> {
         for (parameter, register) in parameters.iter().zip(&parameter_registers) {
             self.emit_runtime_checks(parameter.name.span, *register);
         }
+        for hook in self
+            .program
+            .hooks
+            .iter()
+            .filter(|hook| hook.function == span && !name.is_empty())
+        {
+            if let Some(descriptor) = xiao_syntax::LABEL_REGISTRY
+                .iter()
+                .find(|entry| entry.variable == hook.kind)
+            {
+                self.emit(TacInstr::new(
+                    TacOp::HookEnter {
+                        kind: crate::hooks::code(descriptor.kind),
+                    },
+                    span,
+                ));
+            }
+        }
         self.lower_statements(body, "normal");
         if !self.current_block_terminated() {
             if name.is_empty() {

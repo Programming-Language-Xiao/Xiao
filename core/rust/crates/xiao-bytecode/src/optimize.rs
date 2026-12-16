@@ -889,7 +889,9 @@ fn compact_registers(function: &mut TacFunction, plans: &[crate::lower::TacRelea
 fn remap_registers(op: &mut TacOp, remap: &BTreeMap<VReg, VReg>) {
     let map = |register: &mut VReg| *register = remap[register];
     match op {
-        TacOp::LoadConst(_)
+        TacOp::HookEnter { .. }
+        | TacOp::HookRead { .. }
+        | TacOp::LoadConst(_)
         | TacOp::LoadNone
         | TacOp::LoadFunc(_)
         | TacOp::PackageRoot(_)
