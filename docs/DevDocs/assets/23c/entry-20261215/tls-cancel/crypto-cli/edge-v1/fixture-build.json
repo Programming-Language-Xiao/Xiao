@@ -59,7 +59,8 @@
         "runtime_sha256": "fd0b82721f7d2d5ad7b45660f61efd739cc71532ad6141bdefa4340b1d41416d",
         "http_sha256": "314308c715fea2c513cdc60b99da4dadeee3f48892e9a8c742963fa870bf86a1"
       },
-      "note": "Runtime archive SHA changed on rebuild although runtime source is unchanged and the only source diff is in xiao-runtime-http fixture.rs; extracted member diff shows LLVM anonymous symbol suffix differences (e.g. anon.*.llvm.<number>) in several xiao_runtime CGUs, i.e. toolchain nondeterminism, not a source change. Windows runtime archive was byte-identical. HTTP archive changed as expected."
+      "member_diff_evidence": "fixture-linux/runtime-member-diff.json",
+      "note": "Runtime archive SHA changed on rebuild although runtime source is unchanged and the only source diff is in xiao-runtime-http fixture.rs. Old/new archives were still present on the host (/root/23c2b-fixture-linux/libxiao_runtime.a and /root/23c-edge-fixture-linux/libxiao_runtime.a); extracted member/symbol/section diff is archived at fixture-linux/runtime-member-diff.json: 643/651 members are byte-identical with identical names; 8 xiao_runtime CGU members differ only in LLVM internal name suffixes (.llvm.5288726121899432068 -> .llvm.10242253568712373375; 53 symbol names + 48 section names), with normalized non-name section contents identical and symtab sizes equal. Windows runtime archive was byte-identical. HTTP archive changed as expected. This archived diff is name/section-level extraction evidence, not a semantic re-link or source-tree proof."
     }
   }
 }

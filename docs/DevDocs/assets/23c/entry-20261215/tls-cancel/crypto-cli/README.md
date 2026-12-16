@@ -21,7 +21,7 @@
 | [Windows 能力 v6](windows-capabilities-v6/summary.json) | success / complete=true | 未授权 `-sub`、`-fla -bcf -sub` 原生 TLS 仍 X06-RUNTIME-026，保旧 EXE/无新 IR/无成功缓存（2 次 CLI） |
 | [WSL 能力 v6](linux-capabilities-v6/summary.json) | success / complete=true | 同上 |
 | [Windows TLS edge-v1](edge-v1/windows/summary.json) | success / complete=true | 新夹具 SHA；受信证书错误 DNS SAN、8 类 close/drain/取消×重复、3 组 4 并发、能力负例；5 构建 / 85 运行 |
-| [WSL TLS edge-v1](edge-v1/linux/summary.json) | success / complete=true | 同上；Linux Runtime 归档 SHA 因 LLVM 匿名符号编号重建变化，HTTP 为新夹具 |
+| [WSL TLS edge-v1](edge-v1/linux/summary.json) | success / complete=true | 同上；Linux Runtime 归档 SHA 因 LLVM `.llvm.<number>` 内部名称后缀重建变化（成员级差异见 [runtime-member-diff.json](edge-v1/fixture-linux/runtime-member-diff.json)），HTTP 为新夹具 |
 | [Windows 能力 v4](windows-capabilities-v4/summary.json) | success / complete=true | 12 次实际 CLI；source 四种授权、快捷运行、真实缓存 .xiaoc、归档、原生 TLS 未授权保护 |
 | [WSL 能力 v4](linux-capabilities-v4/summary.json) | success / complete=true | 同上 |
 | [Windows 示例命令](obfuscation-example-windows/summary.json) | success / complete=true | 2 条文档命令真实构建/运行；另验证显式无扩展名与默认名 |
@@ -111,8 +111,9 @@ Windows 复现命令记录在 [windows-v4-commands.txt](windows-v4-commands.txt)
 [windows-v2/summary.json](windows-v2/summary.json) 的成功场景通过，但数字 IP URL
 在连接前即 HTTP_INVALID_INPUT，并非名称不匹配。两次均为探针假设错误，不伪造为产品成功。
 最终集合用有效期覆盖固定时间的自签证书验证真实信任失败。
-独立的“受信证书但错误 DNS SAN”尚 not_run：现有 fixture 仅映射固定名称，且未提供签发 CA 私钥；
+独立的“受信证书但错误 DNS SAN”在 v4 初跑时仍 not_run：现有 fixture 仅映射固定名称，且未提供签发 CA 私钥；
 本批未改 DNS/产品或关闭校验。未来可另备隔离签发材料，保持生产根不变。
+（后续 Windows/WSL edge-v1 与 macOS edge 真机已用仅 `b8-evidence` 生效的 `XIAO_B8_TEST_TLS_HOST` 测试别名补证受信错误 SAN；本段保留 v4 初跑时的历史状态。）
 本次 v4 初次命令行尝试因干净 PATH 缺少 `openssl` 在生成临时证书前退出，环境日志保留为
 `windows-v4-command-initial.log`；补齐 Git `usr\bin` 后重跑，未计入产品结果。
 
@@ -122,11 +123,12 @@ CLI 无平台分支。后续 CI 应先构建同源码/features 的独立 fixture
 保存 SHA 与符号拆分记录，再在独立目录按上表运行两个探针；使用固定 SDK/macOS 清单、
 core 与 fixture archive 路径，不改生产清单。Python ssl 需要 TLS1.3 和 OpenSSL CLI；
 服务端使用固定 DER 证书与 PKCS8，发送 close_notify，测试变量仅传入 fixture EXE。
-保留能力正负例、信任失败、取消、EXE/身份/cache 原始证据。尚未真机验证。
+保留能力正负例、信任失败、取消、EXE/身份/cache 原始证据。设计时尚无真机证据，后续已由 macOS arm64 v1（run `49816531045`）与 edge（run `49851999298`）真机补上，结果分别导入 [macos-v1/README.md](macos-v1/README.md) 与 [macos-edge-v1/README.md](macos-edge-v1/README.md)。
 
 v4 只覆盖 O0 FLA；v5 已补 `-bcf` 的 TLS 场景与 TLS close/drain 差分，但 `-sub` /
 `-fla -bcf -sub` 构建被产品 OBF-007 预算节流拒绝（见 v5 段）；受信错误名称、内部资源归零、
-更广 close/drain 竞争、macOS 仍待后续补证；不据此声称 TLS 全范围或 R4 关闭。
+更广 close/drain 竞争、macOS 当时仍待后续补证（后续 v6、edge-v1、macOS v1/edge 已补其中多项；
+混淆内部资源归零仍 not_run）；不据此声称 TLS 全范围或 R4 关闭。
 门禁原始日志与初次失败见 [checks](checks/README.md)，后续修正检查单独保存，不覆盖失败。
 
 
@@ -311,8 +313,9 @@ summary 与 `seconds`（均远低于超时上限）。
 见 [cleanup-windows-v6.json](cleanup-windows-v6.json)、[cleanup-linux-v6.json](cleanup-linux-v6.json)；
 v3/v4/v5 证据与旧探针源码未改写。
 
-未覆盖：受信证书错误 SAN；混淆内部资源计数归零；更广 TLS close/drain 并发或压力矩阵；其它 pass
+未覆盖（v6 批次）：受信证书错误 SAN；混淆内部资源计数归零；更广 TLS close/drain 并发或压力矩阵；其它 pass
 组合（含可选 `-O1 -fla`）；macOS TLS；完整 CLI 全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）。
+后续 edge-v1 与 macOS 真机证据见本页后文；混淆内部资源计数归零仍 not_run。
 v5 的 `-sub`/三 pass 阻塞记录仅作为历史失败证据保留，已由本段 v6 实际 CLI 成功证据补上。
 
 ## macOS arm64 TLS 工作流（真机证据：run 49816531045）
@@ -324,7 +327,9 @@ v5 的 `-sub`/三 pass 阻塞记录仅作为历史失败证据保留，已由本
 不受信 `HTTP_TLS_FAILED`/3、取消 `X09-DRIVER-001`/2、缓存/身份/能力负例）通过，证据导入
 [macos-v1/README.md](macos-v1/README.md) 并经 `verify-macos-tls.py` 本地复核。首跑 `49813568378`
 仅因工作流 prepare 同步骤引用 `GITHUB_ENV` 报 unbound variable 失败（prepare 成功），修正为
-`f1f12f58` 后成功；仍受信错误 SAN、内部资源归零、更广并发、可选 O1/其它 pass 与发布签收未测，
+`f1f12f58` 后成功；v1 本身受信错误 SAN、内部资源归零、更广并发、可选 O1/其它 pass 与发布签收未测；
+其中受信错误 SAN、8 类 close-drain 与 3 组 4 并发已由后续 edge 真机 run `49851999298` 补证（见下节与
+[macos-edge-v1/README.md](macos-edge-v1/README.md)），内部资源归零、可选 O1/其它 pass 与发布签收仍未测。
 未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 策略或根 README。
 
 ## 23C-TLS-EDGE：受信证书错误 SAN、close/drain 并发/压力与内部资源复查（2026-12-16）
@@ -352,9 +357,13 @@ Command Prompt 环境运行（clang 链接探测与 `cargo test` 需要 VS 环�
 | Windows | `4c9e131d…31cb7` → `4c9e131d…31cb7`（字节相同） | `92e772f1…70369a` → `d99dde68…1b05b` |
 | WSL | `1ea926fa…cbabc9` → `fd0b8272…41416d` | `80f9d240…1519e` → `314308c7…f86a1` |
 
-Windows Runtime 归档与旧夹具逐字节相同；WSL Runtime 归档重建 SHA 变化，但 runtime 源码未改、唯一源码差异
-在 `xiao-runtime-http` 的 fixture.rs，提取成员对比显示差异为 LLVM 匿名符号编号后缀
-（`anon.*.llvm.<number>`），属工具链非确定性而非源码/语义变更；HTTP 归档按预期包含别名扩展而变化。
+Windows Runtime 归档与旧夹具逐字节相同；WSL Runtime 归档重建 SHA 变化，但相对本批唯一源码差异
+在 `xiao-runtime-http` 的 fixture.rs。旧/新 WSL Runtime 归档仍在宿主可提取，成员级对比证据已归档
+[fixture-linux/runtime-member-diff.json](edge-v1/fixture-linux/runtime-member-diff.json)：651 个成员中
+643 个字节相同且成员名相同，8 个 `xiao_runtime` CGU 成员仅内部名称的 LLVM 后缀变化
+（`.llvm.5288726121899432068` → `.llvm.10242253568712373375`，53 个符号名 + 48 个节名），归一后非名称节
+内容与 `.symtab` 大小一致；未观察到代码/只读数据节内容差异，属名称/序号级重建差异而非源码修改证据，不
+代替语义重链。HTTP 归档按预期包含别名扩展而变化。
 核心仍复用 v6 同 HEAD 隔离构建的 `xiao-core`（Windows `9f14daf1…` / WSL `764ff165…`），未重建核心、
 未改生产清单（Windows `44eacb3e…` / Linux `d7180166…`）。
 
@@ -424,11 +433,15 @@ HTTP 限额/pool/socket/memory/TLS session 计数；`start_memory_measurement` �
 
 ### macOS 状态
 
-macOS wrong-SAN 与并发/压力 edge **未测（待办）**：现有 `macos-v1` 证据、`macos/probe-macos-tls.py` 与
-`ollvm-macos-tls.yml` 保持原样未改，workflow 仍仅 `workflow_dispatch`，本批未改 workflow、未 dispatch、
-未推送。`probe-edge.py` 为跨平台 Python/CLI 探针但未在 macOS runner 运行/验证；若后续复用，需在 macOS
-工作流重新准备临时分支 push 触发（或默认分支后 `workflow_dispatch`）、用同 HEAD 重建含本批 fixture 别名的
-Runtime/HTTP 归档，并扩展 probe/verify/收尾断言后再取真机证据；本批不声称 macOS edge 已测。
+macOS edge（受信错误 SAN、8 类 close/drain 与 3 组 4 并发压力）已真机成功并导入：run `49851999298`
+（attempt 1，HEAD `9dc8fdfb`；证据提交 `e2dee4a0`），结果在
+[macos-edge-v1/README.md](macos-edge-v1/README.md)（`complete=true`，5 构建 / 85 运行，含能力负例），并经
+`verify-macos-edge.py` 本地复核通过；此前 `macos-v1`（run `49816531045`，HEAD `f1f12f58`）证据保持原样。
+历史：edge-v1 取证时 macOS edge 尚未运行，当时本节记录为 `not_run`/待办；后续由上述真机 run 补证。当前
+`.github/workflows/ollvm-macos-tls.yml` 仅 `workflow_dispatch`（无 `push` 触发；取证期间的临时 `push` 触发已
+在 `e2dee4a0` 移除，不要重新加）。该 workflow 尚未进入默认分支，当前不能直接 `workflow_dispatch`，需默认分支
+后或临时触发才能重跑。`probe-edge.py` 仍只用于 Windows/WSL；macOS 使用独立的
+[macos/probe-macos-edge.py](macos/probe-macos-edge.py) 与 [macos/verify-macos-edge.py](macos/verify-macos-edge.py)。
 
 ### 复核、清理与未覆盖
 
@@ -438,6 +451,8 @@ Runtime/HTTP 归档，并扩展 probe/verify/收尾断言后再取真机证据�
 [cleanup-edge.py](cleanup-edge.py) 记录保留 EXE 摘要并确认密钥不存在
 （[cleanup-windows-edge.json](edge-v1/cleanup-windows-edge.json)、
 [cleanup-linux-edge.json](edge-v1/cleanup-linux-edge.json)）。旧 v3–v6/macos-v1 证据与原探针源码未改写。
-未覆盖：macOS wrong-SAN/stress；混淆内部资源计数归零；更多并发规模（>4 进程/连接）或更长时延/多次运行压力；
-可选 `-O1` 与其它 pass 组合；完整 CLI 测试全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）；本次未发布、
+未覆盖：混淆内部资源计数归零；更多并发规模（>4 进程/连接）或更长时延/多次运行压力；
+可选 `-O1` 与其它 pass 组合；完整 CLI 测试全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）；macOS 1B
+（Windows/WSL edge 未在 macOS 执行；macOS edge 已由 run `49851999298` 补证 wrong-SAN/8 类 close-drain/
+3 组 4 并发并导入 [macos-edge-v1/README.md](macos-edge-v1/README.md)）；本次未发布、
 未签收 23E、未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 或根 README。

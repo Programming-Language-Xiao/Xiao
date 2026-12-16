@@ -1,6 +1,6 @@
 # 23C-64M：真实 >64 MiB 输入 IR 的 CLI 拒绝证据
 
-分支 `codex/23a-ollvm-probe`，HEAD `12bacfe6`。本批仅构造语料、实际运行 Bun CLI、记录与清理；不改产品/限额/插件/清单/SDK/Runtime/ABI/协议/权限/根 README，不改旧证据，不 commit/push。固定候选 core/manifest/SDK/插件全部复用既有 23C 本地路径，未重建大件。
+分支 `codex/23a-ollvm-probe`，证据提交 HEAD `727d4ea8`（执行基线 `12bacfe6`）。本批仅构造语料、实际运行 Bun CLI、记录与清理；不改产品/限额/插件/清单/SDK/Runtime/ABI/协议/权限/根 README，不改旧证据；执行期间未 commit/push，本证据目录由 `727d4ea8` 提交入库。固定候选 core/manifest/SDK/插件全部复用既有 23C 本地路径，未重建大件。
 
 ## 结论
 
@@ -69,6 +69,8 @@ bun cli/ts/src/main.ts build <source> -o <old> -O0 -fla --obf-seed 1 --json
 ```
 
 环境变量覆盖：`XIAO_CORE_PATH`、`XIAO_RUNTIME_LIBRARY`、`XIAO_CLANG`、`XIAO_LLVM_AS`、`XIAO_LLC`、`XIAO_OPT`、`XIAO_HOME=<work>/home`、`NO_COLOR=1`；固定候选与摘要记录在各平台 `probe.json` 的 `candidate` 中（Windows core SHA-256 `7d134117…424fda`、manifest `44eacb3e…edfd`、plugin `b3ac7b56…f3ea`；WSL core `0ce4ec10…34751d`、manifest `d7180166…6b736c`、plugin `c48b517f…6a8b5a`）。旧 EXE 哨兵由同源 `print(7)\n` plain 构建产生，拒绝前运行输出 `7\n`，拒绝后 SHA/字节/运行结果一致。
+
+候选 core 行为源与构建 SHA：本批复用固定 128× core，完整 SHA-256 为 Windows `7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda`、WSL `0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d`，与 [perf-128-revalidation](../perf-128-revalidation/aggregate.json) 记录的 core 一致（该批入口 HEAD 为 `4a0f2f8f`，使用 4A 保存的固定 128× core），也即 [v6-core-build.json](../tls-cancel/crypto-cli/v6-core-build.json) 标注的 `v5_core_sha256`。该 core 的行为来源为 `2b1408ac`（128× IR 增长预算落地；对应 `obfuscation.rs` SHA-256 `d2c74eb9ec6d20107755487415a18a2198b21e3b41ca93ae7ff99b38fac2d88d`、`process.rs` `47821cd763f89c32d816f3046353207715369b70a2a2ddc2323f5bfb61768da9`、`tools.rs` `ae6bf04783f96fb26479b5ca4f4b840cce25b69df4c1950062d0f3bd96d6723d`，与 `4a0f2f8f` 产品树一致）。该 core 早于 v6 `6d90a9e3` 修复，故与 v6 重建 core（`9f14daf1…`/`764ff165…`）不同；本批按上述实际 SHA 核对 `probe.json`，未重建 core。
 
 ## 实测结果
 

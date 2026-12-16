@@ -10,9 +10,10 @@
     "Exposing an internal counter snapshot would require new exported ABI symbols, a production-visible test hook/environment protocol, or test-failpoints in a fixture archive; all would modify production/ABI semantics or introduce a backdoor, which this batch forbids."
   ],
   "supplemental_existing_tests_not_obfuscated": {
-    "tests": ["http::client::tests::b8_1_http_client", "http::server::tests::b8_2_http_server"],
-    "scope": "Cargo #[cfg(test)] crate tests only, run via check-edge.py as supplemental; they assert limits::snapshot()/server_snapshot() zero/unchanged, pool/response empty, TLS WrongName/UnknownRoot/Expired/WrongAlpn/OldTls/close paths, and server drain snapshots zero. They are NOT obfuscated CLI evidence and do not close the internal-counter gap.",
+    "tests": ["abi_http::tests::b8_3b_http_abi", "http::client::tests::b8_1_http_client", "http::server::tests::b8_2_http_server"],
+    "scope": "Cargo #[cfg(test)] crate tests only, run via check-edge.py as supplemental (3 passed / 0 failed / 0 ignored on both platforms; logs: checks/rust-fixture-test-edge.log and checks/linux-rust-fixture-test-edge.log); they assert ABI value-slot/ownership/failure atomicity/local host effects, limits::snapshot()/server_snapshot() zero/unchanged, pool/response empty, TLS WrongName/UnknownRoot/Expired/WrongAlpn/OldTls/close paths, and server drain snapshots zero. They are NOT obfuscated CLI evidence and do not close the internal-counter gap.",
     "source_refs": [
+      "core/rust/crates/xiao-runtime-http/src/abi_http_tests.rs:63",
       "core/rust/crates/xiao-runtime-http/src/http/limits.rs:367",
       "core/rust/crates/xiao-runtime-http/src/http/client/pool.rs:169",
       "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs:221",

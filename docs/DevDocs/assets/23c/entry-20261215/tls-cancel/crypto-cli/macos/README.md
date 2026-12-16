@@ -5,24 +5,29 @@
 plain / FLA / BCF / SUB / 三 pass HTTPS 成功、不受信证书、受控取消、close/drain、
 受信证书错误 DNS SAN、8 类 close/drain 并发/压力以及未授权能力负例。
 
-**当前状态：v1（run `49816531045`，HEAD `f1f12f58`）与 edge（run `49851999298`，HEAD `9dc8fdfb`）
-均已在 `macos-15` arm64 真机成功运行，结果分别导入 [../macos-v1/README.md](../macos-v1/README.md)
-与 [../macos-edge-v1/README.md](../macos-edge-v1/README.md)，并经 `verify-macos-tls.py` /
-`verify-macos-edge.py` 本地复核，complete=true；edge 前两次失败仅 verify 的 CRLF/LF 摘要
-比较问题，探针本身成功，修复后本 run 全绿；v1 首跑 `49813568378` 仅 prepare 步骤引用时序失败。**
+**当前状态：v1（run `49816531045` attempt 1，HEAD `f1f12f58`）与 edge（run `49851999298`
+attempt 1，HEAD `9dc8fdfb`）均已在 `macos-15` arm64 真机成功运行，结果分别导入
+[../macos-v1/README.md](../macos-v1/README.md) 与 [../macos-edge-v1/README.md](../macos-edge-v1/README.md)，
+并经 `verify-macos-tls.py` / `verify-macos-edge.py` 本地复核，`complete=true`。edge 首次运行
+`49837991733` 的 attempt 1/2 job 被取消（无 step 记录），attempt 3 在独立 verify 步骤因 CRLF/LF
+摘要比较失败（探针本身成功）；重跑 `49848925281` attempt 1 同样仅在 verify 失败；`0d822c6d`/`9dc8fdfb`
+修复后 `49851999298` attempt 1 全绿（`e2dee4a0` 导入证据并移除临时 push 触发）。v1 首跑
+`49813568378` attempt 1 仅 prepare 步骤引用时序失败。**
 既有 v5/v6 证据、`macos-v1` 旧记录与 v1 探针/复核脚本未改写；生产 Runtime/ABI/协议/工具清单/
 默认权限/registry/128× 策略不变。
 
-**本轮新增的 macOS edge（错误 SAN、8 类 close/drain 并发/压力）尚未在 macOS 真机运行，
-当前为 `not_run`**：已新增 `probe-macos-edge.py` / `verify-macos-edge.py`、工作流 edge
-步骤与临时 `push` 分支触发，待中枢推送触发后下载 `ollvm-macos-edge-<run_id>-<attempt>`
-导入 [../macos-edge-v1/README.md](../macos-edge-v1/README.md) 并补填真机结果。
+**macOS edge（受信错误 SAN、8 类 close/drain 并发/压力）已完成真机取证：run `49851999298`
+（attempt 1，HEAD `9dc8fdfb`）成功，结果已导入 [../macos-edge-v1/README.md](../macos-edge-v1/README.md)
+并经 `verify-macos-edge.py` 本地复核，`complete=true`。当前 `.github/workflows/ollvm-macos-tls.yml`
+仅 `workflow_dispatch`（无 `push` 触发；取证期间临时 `push` 触发已在 `e2dee4a0` 移除，不要重新加）。
+由于该 workflow 尚未进入默认分支，当前不能直接 `workflow_dispatch`，需默认分支后或临时触发才能重跑。
+（历史：edge 取证前本节曾记录为 `not_run`/待 push 触发；该状态已由上述真机结果取代。）**
 
 ## 新增/更新文件
 
 | 文件 | 作用 |
 | --- | --- |
-| [工作流](../../../../../../../../.github/workflows/ollvm-macos-tls.yml) | `macos-15` 单 job：准备固定 LLVM 23.1.7_1 / lld / 观测插件与 compiled manifest，隔离构建产品 `xiao-core` 与 fixture Runtime/HTTP release 静态库，先跑 v1 再跑 edge 探针与各自独立复核，分别 always 上传 bounded artifact；本轮含临时 `push` 分支触发（中枢导入后移除） |
+| [工作流](../../../../../../../../.github/workflows/ollvm-macos-tls.yml) | `macos-15` 单 job：准备固定 LLVM 23.1.7_1 / lld / 观测插件与 compiled manifest，隔离构建产品 `xiao-core` 与 fixture Runtime/HTTP release 静态库，先跑 v1 再跑 edge 探针与各自独立复核，分别 always 上传 bounded artifact；当前仅 `workflow_dispatch`（无 `push` 触发；取证期间的临时 `push` 触发已在 `e2dee4a0` 移除） |
 | [probe-macos-tls.py](probe-macos-tls.py) | v1 探针（未改）：9 次构建、55 次运行（5 变体 × 3 场景 + 4 类 close/drain ×2）与 2 次未授权能力负例 |
 | [verify-macos-tls.py](verify-macos-tls.py) | v1 离线独立复核（未改）：摘要、原始日志、内嵌身份、归档/清单摘要、正文逐字节、缓存、EXE SHA、能力负例与 receipt 安全性 |
 | [probe-macos-edge.py](probe-macos-edge.py) | 新增 edge 探针：5 次构建、85 次运行（3 变体 × 3 基础场景含 wrong SAN + 8 类 close/drain 重复 + 3 组 4 并发）与 2 次能力负例 |
@@ -31,10 +36,11 @@ plain / FLA / BCF / SUB / 三 pass HTTPS 成功、不受信证书、受控取消
 
 ## 工作流触发与 artifact
 
-- 触发：`workflow_dispatch`，以及**本批临时**添加到 `push.branches` 的
-  `codex/23a-ollvm-probe`（新 workflow 尚未进入默认分支，无法直接 `workflow_dispatch`；
-  中枢推送本分支触发后，导入证据时**由中枢移除该 push 触发**）。未设置 `paths` 过滤，
-  避免漏掉运行期依赖变更；该分支上的推送都会运行。本地未 commit/push/dispatch。
+- 触发：当前仅 `workflow_dispatch`（无 `push` 触发）。历史取证期间曾临时把
+  `codex/23a-ollvm-probe` 加入 `push.branches`，已在导入 edge 证据的 `e2dee4a0` 移除，
+  **不要重新加 `push` 触发**。该 workflow 尚未进入默认分支，当前不能直接 dispatch；
+  需默认分支后可 `workflow_dispatch`，或另行临时触发。历史触发期间未设置 `paths` 过滤，
+  避免漏掉运行期依赖变更。
 - 权限 `contents: read`，`concurrency` 按 ref 串行不取消在途；单 job 超时 120 分钟，
   同 job 共享一次 prepare/core/fixture，依次运行 v1 与 edge 探针/复核。
 - 两个 artifact 均 `if: always()`、`if-no-files-found: error`、保留 30 天，固定名称：
@@ -241,8 +247,8 @@ python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/final
 
 ## 证据导入与复核
 
-1. 中枢推送 `codex/23a-ollvm-probe` 触发 workflow（临时 push 触发；导入后由中枢移除），
-   下载两个固定名称 artifact：v1 `ollvm-macos-tls-<run_id>-<run_attempt>`、edge
+1. 历史取证流程：当时推送 `codex/23a-ollvm-probe` 触发 workflow（临时 push 触发；导入后由中枢移除，
+   当前 workflow 仅 `workflow_dispatch`），下载两个固定名称 artifact：v1 `ollvm-macos-tls-<run_id>-<run_attempt>`、edge
    `ollvm-macos-edge-<run_id>-<run_attempt>`。解压后检查 `index.json`、`ci.json`、
    `omitted.json`（仅允许 >1MiB 的 setup 静态库等记录字节数/SHA256，不得含 probe 证据
    或私钥）、无 `server-key*`/`untrusted-key*`/`*.pk8`/`*.csr` 文件、receipt 单文件
@@ -294,13 +300,14 @@ actionlint 1.7.7、workflow YAML/路径/artifact 合同、探针 `--help` 与非
 （明确失败且不创建 work/receipt）、`check:docs`/`check:usedocs`/`check:layout`，以及
 在 `D:/Temp` 用合成 receipt 对 verify-macos-edge/finalize 逻辑做的边界测试（不提交、不冒充
 macOS 结果）。这些本地检查不证明 macOS 准备脚本、链接、Python ssl/OpenSSL 或实际 CLI TLS
-行为；**macOS edge 当前仍为 `not_run`，真机结论只来自后续中枢推送触发的 CI artifact**。
+行为；**macOS edge 真机结论来自后续 CI artifact（run `49851999298`，已导入 `macos-edge-v1` 并经本地
+`verify-macos-edge.py` 复核成功），本地预检不替代真机证据**。
 
 ## 已知风险与未覆盖
 
-- **edge 未真机验证前**：workflow 语法/actionlint、Python 语法与平台保护仅本机检查；
-  macOS edge 的导出/8 类时序/并发/错误 SAN 断言、fixture 新 SHA 与旧 `macos-v1` 差异
-  均待 push 后真实 runner 证据；v1 真机结果仍以 `macos-v1` 为准。
+- **历史风险（edge 真机取证前）**：workflow 语法/actionlint、Python 语法与平台保护仅本机
+  检查，不证明真实 runner 行为；macOS edge 已由 run `49851999298` 真机补证并导入
+  `macos-edge-v1`，v1 真机结果仍以 `macos-v1` 为准。后续若镜像/工具链变化，仍应重新取真机证据。
 - **Homebrew/LLVM 与 runner 镜像**：prepare 脚本逐项断言 LLVM `23.1.7_1`、LLD
   `23.1.7`、bottle SHA、formula 闭包与 source patch/树身份；若 GitHub 更新 `macos-15`
   镜像或 bottle 漂移会快速失败并保留 `prepare.log`/`brew-*.json`。
