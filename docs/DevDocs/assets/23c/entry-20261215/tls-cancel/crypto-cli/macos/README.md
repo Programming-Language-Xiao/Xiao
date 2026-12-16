@@ -5,10 +5,11 @@
 plain / FLA / BCF / SUB / 三 pass HTTPS 成功、不受信证书、受控取消、close/drain
 以及未授权能力负例。
 
-**当前状态：workflow/探针已在本机通过语法与合同检查，但尚未在 macOS 真机运行，
-macOS TLS 仍为 `not_run`；不得把本目录的脚本、合同或旧 Windows/WSL/macOS HTTP 证据
-当作 macOS TLS 结果。** 既有 v5/v6 证据与探针未改写；生产 Runtime/ABI/协议/工具清单/
-默认权限/registry/128× 策略不变。
+**当前状态：已在 `macos-15` arm64 真机成功运行（run `49816531045`，HEAD `f1f12f58`，
+artifact `ollvm-macos-tls-49816531045-1`），结果导入 [../macos-v1/README.md](../macos-v1/README.md)
+并经 `verify-macos-tls.py` 本地复核，complete=true；首跑 `49813568378` 仅工作流 prepare 步骤
+引用时序失败。** 既有 v5/v6 证据与探针未改写；生产 Runtime/ABI/协议/工具清单/默认权限/
+registry/128× 策略不变。
 
 ## 新增文件
 

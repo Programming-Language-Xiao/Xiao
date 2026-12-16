@@ -1,0 +1,55 @@
+{
+  "target": "aarch64-apple-darwin",
+  "features": [
+    "b8-evidence"
+  ],
+  "core_features": [
+    "tls-test-support"
+  ],
+  "core": {
+    "path": "/Users/runner/work/_temp/23c-macos-tls-49816531045-1/fixture/libxiao_runtime.a",
+    "bytes": 35624376,
+    "sha256": "d4733da9b05594f62f59eeb3b251e188610d1a02eac90d125255ccb42d8f2694"
+  },
+  "http": {
+    "path": "/Users/runner/work/_temp/23c-macos-tls-49816531045-1/fixture/http/libxiao_runtime_http.a",
+    "bytes": 2039496,
+    "sha256": "b06bae34b96b3da4f3ca6e1f6f613698e7aee7c9706a3e8ba6a961ac92a327f2"
+  },
+  "cargo": {
+    "path": "/Users/runner/work/_temp/23c-macos-tls-49816531045-1/fixture/cargo.stdout.log",
+    "bytes": 92178,
+    "sha256": "707a8b618dc10b8cbf1a5089fa7c4f08e28fd8771cbdfe2e418328bc6da81f49"
+  },
+  "cargo_http": {
+    "path": "/Users/runner/work/_temp/23c-macos-tls-49816531045-1/fixture-target/release/libxiao_runtime_http.a",
+    "bytes": 37663784,
+    "sha256": "ed43515ade76ae5a8edfec2d879016140208c98fbbd76908fd06d6e11ec30112"
+  },
+  "core_members": 707,
+  "http_members": 129,
+  "core_abi_count": 279,
+  "http_abi": [
+    "xiao_runtime_http_client_close",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_http_request",
+    "xiao_runtime_http_request_body",
+    "xiao_runtime_http_request_headers",
+    "xiao_runtime_http_request_method",
+    "xiao_runtime_http_request_path",
+    "xiao_runtime_http_request_target",
+    "xiao_runtime_http_request_tls",
+    "xiao_runtime_http_response_body",
+    "xiao_runtime_http_response_close",
+    "xiao_runtime_http_response_headers",
+    "xiao_runtime_http_response_status",
+    "xiao_runtime_http_server_close",
+    "xiao_runtime_http_server_discard",
+    "xiao_runtime_http_server_listen",
+    "xiao_runtime_http_server_next",
+    "xiao_runtime_http_server_port",
+    "xiao_runtime_http_server_reply"
+  ],
+  "core_http_symbols": 0,
+  "duplicate_abi_symbols": 0
+}

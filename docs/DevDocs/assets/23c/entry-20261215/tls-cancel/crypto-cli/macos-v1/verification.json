@@ -1,0 +1,173 @@
+{
+  "complete": true,
+  "execution_complete": true,
+  "capabilities_complete": true,
+  "supported_variants": [
+    "plain",
+    "fla",
+    "bcf",
+    "sub",
+    "fla-bcf-sub"
+  ],
+  "blocked_variants": [],
+  "builds": 9,
+  "records": 55,
+  "capability_calls": 2,
+  "semantic_comparison": true,
+  "body_exact": "736563757265",
+  "pass_transformations": {
+    "fla": {
+      "fla": 23
+    },
+    "bcf": {
+      "bcf": 576
+    },
+    "sub": {
+      "sub": 2
+    },
+    "fla-bcf-sub": {
+      "sub": 2,
+      "bcf": 576,
+      "fla": 22
+    }
+  },
+  "zero_candidate_records": {
+    "fla": {
+      "fla": 0
+    },
+    "bcf": {
+      "bcf": 1
+    },
+    "sub": {
+      "sub": 23
+    },
+    "fla-bcf-sub": {
+      "sub": 23,
+      "bcf": 1,
+      "fla": 0
+    }
+  },
+  "flattening_skips": {
+    "fla-bcf-sub": {
+      "too few blocks": 1,
+      "too many blocks": 1
+    }
+  },
+  "close_drain": {
+    "tls-abrupt-after-response": {
+      "exit": 3,
+      "error_code": "HTTP_TLS_FAILED",
+      "runs": 10,
+      "variants": [
+        "https-bcf",
+        "https-fla",
+        "https-fla-bcf-sub",
+        "https-plain",
+        "https-sub"
+      ],
+      "stable": true,
+      "min_seconds": 0.004028875000017251,
+      "max_seconds": 0.009643834000030438
+    },
+    "tls-truncated-before-response": {
+      "exit": 3,
+      "error_code": "HTTP_TLS_FAILED",
+      "runs": 10,
+      "variants": [
+        "https-bcf",
+        "https-fla",
+        "https-fla-bcf-sub",
+        "https-plain",
+        "https-sub"
+      ],
+      "stable": true,
+      "min_seconds": 0.0038360419999889928,
+      "max_seconds": 0.019330249999939042
+    },
+    "tls-close-notify-before-response": {
+      "exit": 3,
+      "error_code": "HTTP_PROTOCOL",
+      "runs": 10,
+      "variants": [
+        "https-bcf",
+        "https-fla",
+        "https-fla-bcf-sub",
+        "https-plain",
+        "https-sub"
+      ],
+      "stable": true,
+      "min_seconds": 0.003956375000029766,
+      "max_seconds": 0.015070166999976209
+    },
+    "tls-fragmented-drain": {
+      "exit": 0,
+      "error_code": null,
+      "runs": 10,
+      "variants": [
+        "https-bcf",
+        "https-fla",
+        "https-fla-bcf-sub",
+        "https-plain",
+        "https-sub"
+      ],
+      "stable": true,
+      "min_seconds": 0.3697458750000351,
+      "max_seconds": 0.6633146670000087
+    }
+  },
+  "materials": {
+    "core_sha256": "2b5c9a15ba05309f1bd03f19ab3824b52751c3abf920f0298ce893d3b88af698",
+    "runtime_sha256": "d4733da9b05594f62f59eeb3b251e188610d1a02eac90d125255ccb42d8f2694",
+    "http_sha256": "b06bae34b96b3da4f3ca6e1f6f613698e7aee7c9706a3e8ba6a961ac92a327f2",
+    "manifest_sha256": "045142e1f73b92b08029ac4c37cff407f08bce427d80a5e344d56105be090600",
+    "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+    "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+    "source_sha256": "8c8667f7d17b2c443ae23e96a350e70262f5860e5756083afd7609efaff69d05"
+  },
+  "platform": {
+    "os": "macos",
+    "machine": "arm64",
+    "system": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2",
+    "python_ssl": "OpenSSL 4.1.1 1 Dec 2026",
+    "tls13": true,
+    "openssl": "OpenSSL 1.1.1w  11 Sep 2023"
+  },
+  "fixture_archives": {
+    "core_features": [
+      "tls-test-support"
+    ],
+    "features": [
+      "b8-evidence"
+    ],
+    "core_members": 707,
+    "http_members": 129,
+    "core_abi_count": 279,
+    "http_abi": [
+      "xiao_runtime_http_client_close",
+      "xiao_runtime_http_client_open",
+      "xiao_runtime_http_request",
+      "xiao_runtime_http_request_body",
+      "xiao_runtime_http_request_headers",
+      "xiao_runtime_http_request_method",
+      "xiao_runtime_http_request_path",
+      "xiao_runtime_http_request_target",
+      "xiao_runtime_http_request_tls",
+      "xiao_runtime_http_response_body",
+      "xiao_runtime_http_response_close",
+      "xiao_runtime_http_response_headers",
+      "xiao_runtime_http_response_status",
+      "xiao_runtime_http_server_close",
+      "xiao_runtime_http_server_discard",
+      "xiao_runtime_http_server_listen",
+      "xiao_runtime_http_server_next",
+      "xiao_runtime_http_server_port",
+      "xiao_runtime_http_server_reply"
+    ],
+    "core_http_symbols": 0,
+    "duplicate_abi_symbols": 0
+  },
+  "compiled_manifest_sha256": "045142e1f73b92b08029ac4c37cff407f08bce427d80a5e344d56105be090600",
+  "receipt_files_bounded": true,
+  "private_key_scan": "clean"
+}

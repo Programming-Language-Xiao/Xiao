@@ -1,0 +1,367 @@
+[
+  {
+    "path": "/Users/runner/work/_temp/23c-macos-tls-49816531045-1/prepare-work/plugin-build/Obfuscator.dylib",
+    "sha256": "34646b6e5cfe1c3c82fb6b3dd137cf2eca88483c78dc922ccca014828efcfb43",
+    "otool": "/Users/runner/work/_temp/23c-macos-tls-49816531045-1/prepare-work/plugin-build/Obfuscator.dylib:\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.180.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+    "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib:\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libffi.dylib (compatibility version 1.0.0, current version 40.0.0)\n\t/usr/lib/libedit.3.dylib (compatibility version 2.0.0, current version 3.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n\t/opt/homebrew/opt/z3/lib/libz3.5.5.dylib (compatibility version 5.5.0, current version 5.5.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.6.0)\n\t/usr/lib/libxml2.2.dylib (compatibility version 10.0.0, current version 10.9.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/z3/lib/libz3.5.5.dylib",
+        "path": "/opt/homebrew/Cellar/z3/5.5.0/lib/libz3.5.5.0.0.dylib",
+        "sha256": "702e32394543a340f937864f6c5071690f8de61f0a33aa16563d5c84efbc5fa1",
+        "owner": "z3"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+        "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+        "sha256": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59",
+        "owner": "zstd"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+    "sha256": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59",
+    "otool": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib:\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.6.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+        "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+        "sha256": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59",
+        "owner": "zstd"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/z3/5.5.0/lib/libz3.5.5.0.0.dylib",
+    "sha256": "702e32394543a340f937864f6c5071690f8de61f0a33aa16563d5c84efbc5fa1",
+    "otool": "/opt/homebrew/Cellar/z3/5.5.0/lib/libz3.5.5.0.0.dylib:\n\t/opt/homebrew/opt/z3/lib/libz3.5.5.dylib (compatibility version 5.5.0, current version 5.5.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/z3/lib/libz3.5.5.dylib",
+        "path": "/opt/homebrew/Cellar/z3/5.5.0/lib/libz3.5.5.0.0.dylib",
+        "sha256": "702e32394543a340f937864f6c5071690f8de61f0a33aa16563d5c84efbc5fa1",
+        "owner": "z3"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/bin/ld64.lld",
+    "sha256": "28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/bin/ld64.lld:\n\t@rpath/liblldELF.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldMachO.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldMinGW.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldWasm.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCOFF.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "@rpath/liblldELF.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldELF.23.1.dylib",
+        "sha256": "c9c6a2c6f4b8fce23f1cda386ade33c6a8c1585dda9a394568ae1b6fb2a60601",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldMachO.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMachO.23.1.dylib",
+        "sha256": "648ca06450d5fe9acc9599c8635dd7bfef8eba2a46cd329dfee0732f236ab451",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldMinGW.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMinGW.23.1.dylib",
+        "sha256": "100ae92e3d37463d7efe9a5707a26de08a488302f0d25bd731f29a54e73a0e16",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldWasm.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldWasm.23.1.dylib",
+        "sha256": "778bcad631a6bb8a4e652a3ca03ab2a5e5be15d3aba387e24b454e642ea778dc",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCOFF.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCOFF.23.1.dylib",
+        "sha256": "cb2f32e2408fcb6c261a6b24c100677290a3e47db2311926f283f7c858693853",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+    "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib:\n\t/opt/homebrew/opt/lld/lib/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/lld/lib/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCOFF.23.1.dylib",
+    "sha256": "cb2f32e2408fcb6c261a6b24c100677290a3e47db2311926f283f7c858693853",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCOFF.23.1.dylib:\n\t/opt/homebrew/opt/lld/lib/liblldCOFF.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/lld/lib/liblldCOFF.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCOFF.23.1.dylib",
+        "sha256": "cb2f32e2408fcb6c261a6b24c100677290a3e47db2311926f283f7c858693853",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldWasm.23.1.dylib",
+    "sha256": "778bcad631a6bb8a4e652a3ca03ab2a5e5be15d3aba387e24b454e642ea778dc",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldWasm.23.1.dylib:\n\t/opt/homebrew/opt/lld/lib/liblldWasm.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/lld/lib/liblldWasm.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldWasm.23.1.dylib",
+        "sha256": "778bcad631a6bb8a4e652a3ca03ab2a5e5be15d3aba387e24b454e642ea778dc",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMinGW.23.1.dylib",
+    "sha256": "100ae92e3d37463d7efe9a5707a26de08a488302f0d25bd731f29a54e73a0e16",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMinGW.23.1.dylib:\n\t/opt/homebrew/opt/lld/lib/liblldMinGW.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCOFF.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/lld/lib/liblldMinGW.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMinGW.23.1.dylib",
+        "sha256": "100ae92e3d37463d7efe9a5707a26de08a488302f0d25bd731f29a54e73a0e16",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCOFF.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCOFF.23.1.dylib",
+        "sha256": "cb2f32e2408fcb6c261a6b24c100677290a3e47db2311926f283f7c858693853",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMachO.23.1.dylib",
+    "sha256": "648ca06450d5fe9acc9599c8635dd7bfef8eba2a46cd329dfee0732f236ab451",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMachO.23.1.dylib:\n\t/opt/homebrew/opt/lld/lib/liblldMachO.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/lld/lib/liblldMachO.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMachO.23.1.dylib",
+        "sha256": "648ca06450d5fe9acc9599c8635dd7bfef8eba2a46cd329dfee0732f236ab451",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldELF.23.1.dylib",
+    "sha256": "c9c6a2c6f4b8fce23f1cda386ade33c6a8c1585dda9a394568ae1b6fb2a60601",
+    "otool": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldELF.23.1.dylib:\n\t/opt/homebrew/opt/lld/lib/liblldELF.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/liblldCommon.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.6.0)\n\t/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/lld/lib/liblldELF.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldELF.23.1.dylib",
+        "sha256": "c9c6a2c6f4b8fce23f1cda386ade33c6a8c1585dda9a394568ae1b6fb2a60601",
+        "owner": "lld"
+      },
+      {
+        "install_name": "@rpath/liblldCommon.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+        "owner": "lld"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+        "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+        "sha256": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59",
+        "owner": "zstd"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+    "sha256": "90ec0a200eae02f5b5e3f9af2f09d6c9023ac605858a4a7ec965bb4fc3afcccc",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc:\n\t@rpath/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "@rpath/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+    "sha256": "312cedf6f975c674d921351ce9d06993220a8091e13d37510c4ab66daf6f7e46",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as:\n\t@rpath/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "@rpath/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-config",
+    "sha256": "502aa3197ea25766bbfae299a576d6dffe8f696cacc588eeaa271c9a9ee127cd",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-config:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n\t/opt/homebrew/opt/z3/lib/libz3.5.5.dylib (compatibility version 5.5.0, current version 5.5.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.6.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/z3/lib/libz3.5.5.dylib",
+        "path": "/opt/homebrew/Cellar/z3/5.5.0/lib/libz3.5.5.0.0.dylib",
+        "sha256": "702e32394543a340f937864f6c5071690f8de61f0a33aa16563d5c84efbc5fa1",
+        "owner": "z3"
+      },
+      {
+        "install_name": "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+        "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+        "sha256": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59",
+        "owner": "zstd"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+    "sha256": "e82266fa320dcc28f8e13b2a5966458c57116ff27a4bc12f1c1d1318c5c6049f",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23:\n\t@rpath/libclang-cpp.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t@rpath/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "@rpath/libclang-cpp.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib",
+        "sha256": "c5a2cd34fdda7de3262c4b1a79aae42a018d6128fecfce8384bb39d7f4cf8292",
+        "owner": "llvm"
+      },
+      {
+        "install_name": "@rpath/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib",
+    "sha256": "c5a2cd34fdda7de3262c4b1a79aae42a018d6128fecfce8384bb39d7f4cf8292",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib:\n\t/opt/homebrew/opt/llvm/lib/libclang-cpp.23.1.dylib (compatibility version 23.1.0, current version 23.1.0)\n\t/usr/lib/libxcselect.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)\n\t@rpath/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3423.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "/opt/homebrew/opt/llvm/lib/libclang-cpp.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib",
+        "sha256": "c5a2cd34fdda7de3262c4b1a79aae42a018d6128fecfce8384bb39d7f4cf8292",
+        "owner": "llvm"
+      },
+      {
+        "install_name": "@rpath/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  },
+  {
+    "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt",
+    "sha256": "4457cf2c70a8dfacb58138ef788b84d030c410e5965ee0829763c50cd23cc9b3",
+    "otool": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt:\n\t@rpath/libLLVM.23.1.dylib (compatibility version 1.0.0, current version 23.1.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1900.178.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)",
+    "resolved_dependencies": [
+      {
+        "install_name": "@rpath/libLLVM.23.1.dylib",
+        "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+        "owner": "llvm"
+      }
+    ]
+  }
+]

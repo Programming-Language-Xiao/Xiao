@@ -27,7 +27,7 @@
 | [WSL TLS v3（历史）](linux-v3/summary.json) | success / complete=true | 同上 |
 | [Windows 能力（历史）](windows-capabilities/summary.json) | success / complete=true | 原证据保留 |
 | [WSL 能力（历史）](linux-capabilities/summary.json) | success / complete=true | 原证据保留 |
-| [macOS arm64](macos/README.md) | not_run（工作流已备） | 新增轻量隔离 workflow/探针，待推送触发真实 CI；无 macOS TLS 证据，旧证据不改 |
+| [macOS arm64](macos-v1/README.md) | success / complete=true（run 49816531045） | 实际 CLI plain/FLA/BCF/SUB/三 pass 三场景 + close/drain 五变体，正文逐字节 `b"secure"`，能力负例；见 [macos/README.md](macos/README.md) |
 
 v4 TLS 成功：固定根/名称 `server.xiao.test`，TLS1.3 + ALPN http/1.1，回环对端响应
 200 / `secure`（6 字节）；程序输出
@@ -312,12 +312,14 @@ v3/v4/v5 证据与旧探针源码未改写。
 组合（含可选 `-O1 -fla`）；macOS TLS；完整 CLI 全集未重跑（旧 Windows 1 / WSL 9 失败记录保留）。
 v5 的 `-sub`/三 pass 阻塞记录仅作为历史失败证据保留，已由本段 v6 实际 CLI 成功证据补上。
 
-## macOS arm64 TLS 工作流（待真机证据）
+## macOS arm64 TLS 工作流（真机证据：run 49816531045）
 
-新增独立轻量工作流 [ollvm-macos-tls.yml](../../../../../../../.github/workflows/ollvm-macos-tls.yml)
+独立轻量工作流 [ollvm-macos-tls.yml](../../../../../../../.github/workflows/ollvm-macos-tls.yml)
 与 macOS 探针/独立复核/收尾脚本，设计、复现命令、artifact 字段、导入步骤与风险见
-[macos/README.md](macos/README.md)。当前尚未在 macOS 真机运行，状态仍为 `not_run`；不把探针、
-合同或旧 Windows/WSL/macOS HTTP 证据写成 macOS TLS 结果。workflow 在 `push` 到
-`codex/23a-ollvm-probe` 时触发（保留 `workflow_dispatch`），artifact 名称
-`ollvm-macos-tls-<run_id>-<run_attempt>`，always 上传 bounded receipt；本批不 commit/push/
-dispatch，未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 策略或根 README。
+[macos/README.md](macos/README.md)。**macOS arm64 真机 run `49816531045`（HEAD `f1f12f58`）success**：
+实际 CLI plain/FLA/BCF/SUB/三 pass 三场景 + 四类 close/drain 五变体（正文逐字节 `b"secure"`、
+不受信 `HTTP_TLS_FAILED`/3、取消 `X09-DRIVER-001`/2、缓存/身份/能力负例）通过，证据导入
+[macos-v1/README.md](macos-v1/README.md) 并经 `verify-macos-tls.py` 本地复核。首跑 `49813568378`
+仅因工作流 prepare 同步骤引用 `GITHUB_ENV` 报 unbound variable 失败（prepare 成功），修正为
+`f1f12f58` 后成功；仍受信错误 SAN、内部资源归零、更广并发、可选 O1/其它 pass 与发布签收未测，
+未改生产 Runtime/ABI/协议/清单/默认权限/registry/128× 策略或根 README。
