@@ -62,7 +62,7 @@ close/drain 证据仍保留在 [上批回执](../README.md)。
 - `default-omitted`：省略 `-o` 产出 `build/obfuscation-example.exe`，无扩展名裸名不存在。
 
 原始构建/运行 stdout/stderr、exit、输出存在性与产物 SHA 见该目录；
-[probe-example.py](probe-example.py) 与 [run-example-windows.cmd](run-example-windows.cmd) 可复现。
+[probe-example.py](probe-example.py) 与 [Windows 示例摘要](obfuscation-example-windows/summary.json) 可复现（本地 `.cmd` 包装因仓库 `.gitignore` 的 `*.cmd` 规则未入库）。
 初次本机尝试在构建前因 Git Bash PATH/工具链环境失败，原始记录保留在
 `obfuscation-example-windows-initial-gitbash-path/` 与
 `obfuscation-example-windows-initial-link-probe/`；最终结果在干净 Windows PATH + VsDevCmd
@@ -88,7 +88,7 @@ v3 源码与结果保留原字节。
 `windows-capabilities-v4/`、`linux-capabilities-v4/`。逐次响应 JSON、构建/运行
 stdout/stderr、exit、内嵌身份与 SHA 位于上表目录；[verify-v4.py](verify-v4.py) 独立复核
 缓存、身份、正文逐字节与能力断言并写入 [checks/v4-verification.json](checks/v4-verification.json)。
-`run-windows-v4.cmd` 记录 Windows 复现命令（含 Git `usr\bin` 的 OpenSSL 路径）。所有网络连接只在本机回环。
+Windows 复现命令记录在 [windows-v4-command.log](windows-v4-command.log)（含 Git `usr\bin` 的 OpenSSL 路径；本地 `run-windows-v4.cmd` 包装因 `*.cmd` 忽略未入库）。所有网络连接只在本机回环。
 夹具通过宿主内部测试变量安装固定根和时间，不依赖给 Xiao 程序 environment 能力。
 私钥仅在临时工作目录，未复制进本批证据。
 
