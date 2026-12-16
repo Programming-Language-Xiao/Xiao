@@ -1,0 +1,1876 @@
+{
+  "schema_version": 1,
+  "batch": "23C-SRC",
+  "state": "draft_unsigned_request",
+  "baseline_head": "153542d23a19d598a6200fd19edf502f85e4c62b",
+  "proposed_scopes": [
+    {
+      "scope": "A",
+      "title": "继续固定 23B/23C 隔离候选开发测试",
+      "status": "unsigned_request_only",
+      "required_signers": [
+        "星崽（发布责任人）",
+        "具名独立供应链/许可审阅者"
+      ],
+      "satisfied_conditions": [
+        "固定 282 文件清单三份路径/SHA 映射一致",
+        "46 内容对应/236 未对应与 0/282 来源签收事实保留",
+        "既有 23B 限域风险接受及根 README 披露存在"
+      ],
+      "unmet_conditions": [
+        "星崽亲自明确扩展至 23C 的边界；既有 23B 接受不自动扩大",
+        "独立审阅者确认固定身份、差异、失败关闭与未授权分发边界；不得宣称来源已闭合",
+        "清单/插件/补丁变化及上游公告触发复审；仅受信本地候选，不开放远程/多租户"
+      ],
+      "residual_risk": "high / R5 remains；内容匹配不等于原始作者授权；依赖、通知、签名闭包未签收",
+      "acceptable_statement_template": "我仅同意所列固定 commit/tree/源码与补丁摘要的隔离开发测试，知悉 236 缺内容对应、原始权属授权独立闭合 0、来源签收 0/282 及 high 风险。本声明不授权 main 合并、实验工具包分发或公开发布，不证明源码自有。",
+      "signed_by_release_owner": null,
+      "independent_reviewer": null,
+      "signed_at": null,
+      "release_authorized": false
+    },
+    {
+      "scope": "B",
+      "title": "合入 main / 实验功能分发",
+      "status": "unsigned_request_only",
+      "required_signers": [
+        "星崽（发布责任人）",
+        "具名独立供应链/许可审阅者"
+      ],
+      "satisfied_conditions": [
+        "固定 282 文件清单三份路径/SHA 映射一致",
+        "46 内容对应/236 未对应与 0/282 来源签收事实保留",
+        "既有 23B 限域风险接受及根 README 披露存在"
+      ],
+      "unmet_conditions": [
+        "具名独立供应链/许可审阅者填写真实姓名、范围、结论、实际日期及证据摘要",
+        "逐文件核对原项目/URL/commit、作者/贡献授权、原许可证/NOTICE、导入改写 patch 与保留通知；GPL/未知许可拒绝，不推定全树继承 LLVM 许可",
+        "冻结 opt/插件/LLVM/SDK/CRT/动态库及构建工具来源、版本、摘要、许可与传递依赖闭包",
+        "许可证与适用 NOTICE/署名随工具包及分发物交付，审核源码/二进制分发差异",
+        "main 候选合并与实验工具包分发分别明确批准；默认关闭、范围、接收人和回退方案确定",
+        "实验分发也须完成签名/信任根/吊销方案，不能以实验标签绕过许可义务"
+      ],
+      "residual_risk": "high / R5 remains；内容匹配不等于原始作者授权；依赖、通知、签名闭包未签收",
+      "acceptable_statement_template": "在具名独立审阅结论与逐文件来源/通知闭包已满足且列明分发边界后，我仅批准记录中明确选择的 main 候选合并或实验分发。此声明不授权公开产品发布；条件不满足时不得采用本模板作批准。",
+      "signed_by_release_owner": null,
+      "independent_reviewer": null,
+      "signed_at": null,
+      "release_authorized": false
+    },
+    {
+      "scope": "C",
+      "title": "公开发布",
+      "status": "unsigned_request_only",
+      "required_signers": [
+        "星崽（发布责任人）",
+        "具名独立供应链/许可审阅者"
+      ],
+      "satisfied_conditions": [
+        "固定 282 文件清单三份路径/SHA 映射一致",
+        "46 内容对应/236 未对应与 0/282 来源签收事实保留",
+        "既有 23B 限域风险接受及根 README 披露存在"
+      ],
+      "unmet_conditions": [
+        "具名独立供应链/许可审阅者填写真实姓名、范围、结论、实际日期及证据摘要",
+        "逐文件核对原项目/URL/commit、作者/贡献授权、原许可证/NOTICE、导入改写 patch 与保留通知；GPL/未知许可拒绝，不推定全树继承 LLVM 许可",
+        "冻结 opt/插件/LLVM/SDK/CRT/动态库及构建工具来源、版本、摘要、许可与传递依赖闭包",
+        "许可证与适用 NOTICE/署名随工具包及分发物交付，审核源码/二进制分发差异",
+        "工具包签名、签名主体、信任根、验签失败关闭、密钥轮换/吊销与回滚方案具名验收",
+        "CVE/供应链公告监控责任人、响应时限、停发/撤回/重新审计流程明确",
+        "23E 最终技术、安全、来源与发布签收分别完成；TLS 能力另批核验，本材料不替代其门槛",
+        "236 个缺内容对应文件及全部 282 文件原始权属/授权须最终复核补证或移除/替换；未解决则拒绝该实现分发",
+        "星崽按具体版本、平台、工具包与产品摘要亲自最终批准"
+      ],
+      "residual_risk": "high / R5 remains；内容匹配不等于原始作者授权；依赖、通知、签名闭包未签收",
+      "acceptable_statement_template": "我已核对具名独立审阅、最终逐文件授权与通知闭包、依赖闭包、签名信任根/吊销、公告响应及 23E 全部门槛，批准此记录明确列出的版本和摘要公开发布。任何未决 GPL/未知许可或未完成门槛使本声明不可使用。",
+      "signed_by_release_owner": null,
+      "independent_reviewer": null,
+      "signed_at": null,
+      "release_authorized": false
+    }
+  ],
+  "signed_by_release_owner": null,
+  "independent_reviewer": null,
+  "signed_at": null,
+  "release_authorized": false,
+  "existing_acceptance_not_modified": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-risk-acceptance.json",
+  "release_gates": [
+    "具名独立供应链/许可审阅者填写真实姓名、范围、结论、实际日期及证据摘要",
+    "逐文件核对原项目/URL/commit、作者/贡献授权、原许可证/NOTICE、导入改写 patch 与保留通知；GPL/未知许可拒绝，不推定全树继承 LLVM 许可",
+    "冻结 opt/插件/LLVM/SDK/CRT/动态库及构建工具来源、版本、摘要、许可与传递依赖闭包",
+    "许可证与适用 NOTICE/署名随工具包及分发物交付，审核源码/二进制分发差异",
+    "工具包签名、签名主体、信任根、验签失败关闭、密钥轮换/吊销与回滚方案具名验收",
+    "CVE/供应链公告监控责任人、响应时限、停发/撤回/重新审计流程明确",
+    "23E 最终技术、安全、来源与发布签收分别完成；TLS 能力另批核验，本材料不替代其门槛"
+  ],
+  "evidence_caveats": [
+    "receipt 341 项：190 工作区原始字节匹配、150 仅 CRLF/LF 差异、README.md 一项内容漂移；旧清单未覆盖后续披露更新，不能称全量通过",
+    "extended/files.json 的 external_origin_proven 对 LICENSE 为 true（1），不是原始作者授权闭合；summary 的独立授权闭合仍 0",
+    "未重新取得完整 xollvm/LLVM 原始树或源包，不声称重放全源码比对；仅复算现存材料"
+  ],
+  "references": [
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/bash32-rtti-validation.json",
+      "bytes": 1184,
+      "sha256": "fcc269d2d728f439b107732867640b4361230e1229c2efd5f506cfa5e13b4631"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/candidates.md",
+      "bytes": 1363,
+      "sha256": "1112b2951c73d0a6e1605d65fff1fd272126a178f2ddab612e1f375f47f4eb7e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/ci-finalize.py",
+      "bytes": 1103,
+      "sha256": "6458d1ed55d0bc1728f8f45cefeb8f384acfe7568df0392cd242894d27337b15"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/dispatch-422-validation.json",
+      "bytes": 2060,
+      "sha256": "17f06ca40133fbe62c16055c885025aedfd3aa6a85b61387afe4fe1ef8a5d9e2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/effectiveness.ll",
+      "bytes": 1149,
+      "sha256": "b7f3beef1fdf9787c2ee5e7a1f142091f75d807f9e269d42003edc136d14a092"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/effectiveness.md",
+      "bytes": 1886,
+      "sha256": "b4e51ab6f5910f63426002804990be3d77e269c69383be18a38459dcbfa4b199"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/effectiveness.py",
+      "bytes": 2795,
+      "sha256": "a34361c70bba851b6e1551c12ab6795f6baccc68451032057f695b52c4b4d901"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/extend-source-audit.py",
+      "bytes": 9140,
+      "sha256": "4338005108f7f9d4389ddbd6e4f7f983fafbb315fa6db4531a02c97cc4cf7371"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/finalize.py",
+      "bytes": 1851,
+      "sha256": "eee0d52bf0bb3f0d65a4130752f31694530fdd203728f61bc9358b85c6cfcc10"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/freeze.md",
+      "bytes": 2230,
+      "sha256": "1c6a9f4bab0f950c6eac61acdb3a061de0ccfdbb7c6077eba4908733dc3c7ddb"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/gate-recommendation.md",
+      "bytes": 2183,
+      "sha256": "900088a4cfa44ac54e0f033a894d850fabb91749b09337ecfaa734e155680a66"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/generate.py",
+      "bytes": 4155,
+      "sha256": "0eb5c6eed75418c5ba463c001a360a128c99d0e975b8ff4652599233fe37fdba"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/host-identity.py",
+      "bytes": 1144,
+      "sha256": "017efbf85ee6b8e4841aa3d2b7e7f8a6b3744356e8888b7720de6898b4b3c7c4"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-build.sh",
+      "bytes": 390,
+      "sha256": "468bf630a9460a44ec411cdd22ae6893fbcb25d173a13d4d0d5a3d3d5aa8ac38"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-peer-http10-failure/host-events.json",
+      "bytes": 179,
+      "sha256": "2d910449d12399235c27cef0ae93b32487d6568745101f6d78957c0fd485b3fd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-peer-http10-failure/orchestration.json",
+      "bytes": 766,
+      "sha256": "c10502720ab804bbe1423b1ce3b84342709748659fcc2c205405fefcaa73bd6c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-peer-http10-failure/real/generation.json",
+      "bytes": 7043,
+      "sha256": "87b8727d42aee78dfaa81ab7c8edd256ff8bbe6ee3830c37854406b3268b8040"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-peer-http10-failure/real/http-close.xiao",
+      "bytes": 352,
+      "sha256": "3e50c949b2c55b9e79484e8da8a8630785f548765d56bcb131253d862147b787"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-peer-http10-failure/real/xiao-identity.json",
+      "bytes": 312,
+      "sha256": "aafe76f6d13e2bae579252d95503d8d7f411b687b519c8bf56f336923782dd99"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-probe.py",
+      "bytes": 3198,
+      "sha256": "983cf8794a87fa3b294c381c0c86412463db1fb7dbbca0c71557aba0cdacfda5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/http-summary.json",
+      "bytes": 241,
+      "sha256": "7d5c435931408bee3826e8deb30f629c791603d8a571ac085a791606c42fec7a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/identity-linux.sh",
+      "bytes": 602,
+      "sha256": "bb87f20d2003737a2be385cc236eebcfacdfdd86ca3a7a011d5dc07bff6e840c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/import-macos.py",
+      "bytes": 3289,
+      "sha256": "5992429a5665c27c3749b84bfcb000256897a04f017588821b3d526467913d5a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/licenses.md",
+      "bytes": 5161,
+      "sha256": "32b181cc937b7c4f300a1453908a7f5db96e5767fdd352785d813ff68e4fe4d4"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/core-build.log",
+      "bytes": 4518,
+      "sha256": "a82d05df6864af41d55ff720da8ca46fec25da45d79e1dbe210cf24db0330555"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/commands.json.gz",
+      "bytes": 164002,
+      "sha256": "49ef1f201ba959d846361da39408668187e07c65f1ce347dd38caa28ffe4fe36"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/effectiveness.json",
+      "bytes": 15099,
+      "sha256": "b46166d24e004b934237d630a4dd6b131fda77543451948c2bd50acca985e937"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/matrix.json",
+      "bytes": 40762,
+      "sha256": "09ca219087e10703c6161c739eced42eabdca027f6b6fc1cd54e9537cb8f1f51"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-bcf+sub.asm.txt",
+      "bytes": 19492,
+      "sha256": "39de57070112d833e958ce70a70744850e516972b0dc1ad9705ec3138eff8422"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-bcf.asm.txt",
+      "bytes": 15412,
+      "sha256": "b028feb9ae1da9d071e0c7cbd5f5f558b6eab623c1557aafb14a071f7335a31b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-fla+bcf+sub.asm.txt",
+      "bytes": 163390,
+      "sha256": "a55f3857d87efa150b73f64ae41f87ac8bd0fbd2ff830a553662c029fe84a4af"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-fla+bcf.asm.txt",
+      "bytes": 159148,
+      "sha256": "ec00645f1c654bdfefaa6e8b0ff1a8de4b5de8e6ba0b18cb8b262c9aca1e5667"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-fla+sub.asm.txt",
+      "bytes": 33846,
+      "sha256": "6d6d96f16ca0822f29c466b4dfdbee9d466831e4dee109630cd2c63fe89db108"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-fla.asm.txt",
+      "bytes": 29652,
+      "sha256": "505082d890e2773d84aabe7427d7240046f858bb21950155a764d1f7a2b3752e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O0-sub.asm.txt",
+      "bytes": 7386,
+      "sha256": "ba8c4fb0a49cb31bedb7774c3ffc8b64fba0b8f28a98ccc8f20a80f993687c91"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-bcf+sub.asm.txt",
+      "bytes": 8511,
+      "sha256": "221095b6e0232cd1c252fd3771e437b1c1e0ca14c88897583c00e2208f326930"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-bcf.asm.txt",
+      "bytes": 5822,
+      "sha256": "3d2768949a3ae4281539f683bf0fcbf011857920b8f0e244262f5ea0656b03e6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-fla+bcf+sub.asm.txt",
+      "bytes": 43768,
+      "sha256": "257bf873046b7d0c15fe2a1b78559d6072305d515a6c5d3d127bba788bd75e93"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-fla+bcf.asm.txt",
+      "bytes": 41161,
+      "sha256": "24389028452c85cf424cdcb00b9fbda20cf54f0268f18a276ffbdb909bd601de"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-fla+sub.asm.txt",
+      "bytes": 14839,
+      "sha256": "fd7fd14a7c36c5ca2320645b848d7be720d06de010b5d87d5d3affdbe650bc0d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-fla.asm.txt",
+      "bytes": 11983,
+      "sha256": "b0138c49f3bb0a3852edd549c6fb74fa01bfd9fdea8d79af10744d1a2a4f4161"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O1-sub.asm.txt",
+      "bytes": 4332,
+      "sha256": "caf2a80ebd9daeeda995d78572b75497159dbd2eef98f4b06c18113dee6ae938"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-bcf+sub.asm.txt",
+      "bytes": 8511,
+      "sha256": "221095b6e0232cd1c252fd3771e437b1c1e0ca14c88897583c00e2208f326930"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-bcf.asm.txt",
+      "bytes": 5822,
+      "sha256": "3d2768949a3ae4281539f683bf0fcbf011857920b8f0e244262f5ea0656b03e6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-fla+bcf+sub.asm.txt",
+      "bytes": 49901,
+      "sha256": "142895edd5bc271d8f16657f3105d6db407e5f87bbaac29efaf737f92f17012f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-fla+bcf.asm.txt",
+      "bytes": 47363,
+      "sha256": "b31b642633ea562c29e56bc345cbd129b6b88b8b2bbd71844cb904b0f2d98493"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-fla+sub.asm.txt",
+      "bytes": 17525,
+      "sha256": "9c486ea2630eda1dbc5b72e484c0eee564670fd25abb8a0b2692a0456b4d50c7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-fla.asm.txt",
+      "bytes": 14808,
+      "sha256": "032308355dd5f1a992977bcb977a643c2acbc69802d163d87e34437e6905175f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O2-sub.asm.txt",
+      "bytes": 4332,
+      "sha256": "caf2a80ebd9daeeda995d78572b75497159dbd2eef98f4b06c18113dee6ae938"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-bcf+sub.asm.txt",
+      "bytes": 8511,
+      "sha256": "221095b6e0232cd1c252fd3771e437b1c1e0ca14c88897583c00e2208f326930"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-bcf.asm.txt",
+      "bytes": 5822,
+      "sha256": "3d2768949a3ae4281539f683bf0fcbf011857920b8f0e244262f5ea0656b03e6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-fla+bcf+sub.asm.txt",
+      "bytes": 50104,
+      "sha256": "0af65be93f30babf1ae030ac733ca662bd8ff3b7a153e3b083f0f9af7391b8f1"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-fla+bcf.asm.txt",
+      "bytes": 47563,
+      "sha256": "e4aee3c94cf79873f43a56314bb5f7249157762cb935361fe332dfb18164711c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-fla+sub.asm.txt",
+      "bytes": 17525,
+      "sha256": "9c486ea2630eda1dbc5b72e484c0eee564670fd25abb8a0b2692a0456b4d50c7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-fla.asm.txt",
+      "bytes": 14808,
+      "sha256": "032308355dd5f1a992977bcb977a643c2acbc69802d163d87e34437e6905175f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/O3-sub.asm.txt",
+      "bytes": 4332,
+      "sha256": "caf2a80ebd9daeeda995d78572b75497159dbd2eef98f4b06c18113dee6ae938"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/effect/tools.json",
+      "bytes": 2913,
+      "sha256": "d8e20e5cc6066436a0497c3e58ed23a40fd04eaa65abca15d005a06ebc35bb90"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/host-identity.json",
+      "bytes": 3803,
+      "sha256": "df9b03b7706dd1ac5faa7d973170681ff5783d3a7e887fdd264a895bc2dabd7d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/archive-identity.json",
+      "bytes": 1730,
+      "sha256": "0f252f72cfcbad2cfb06249651d4a8b0f8ce0f7a1fec8bbcc8211449f66b3562"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/build.log",
+      "bytes": 498,
+      "sha256": "8fd083aae151adcd4c114a1b13103d86089aa25716ae15e08cc1cf39099f7ed9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/host-events.json",
+      "bytes": 10261,
+      "sha256": "99600bcedc3927978ecd56ee01df7ea5f27e1df57637dd1e8b134757c2c79479"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/matrix/commands.json.gz",
+      "bytes": 18171207,
+      "sha256": "ba7100ca2bf65943c33ea81bcf3285e597a3efef1babe8e2233c5b4121c99d15"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/matrix/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/matrix/matrix.json",
+      "bytes": 42141,
+      "sha256": "d3d32267440f88e83ace7ff2c1a502ead5bc8f6895c4e0ed97343f1bdff77d9c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/matrix/tools.json",
+      "bytes": 2913,
+      "sha256": "d8e20e5cc6066436a0497c3e58ed23a40fd04eaa65abca15d005a06ebc35bb90"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/orchestration.json",
+      "bytes": 1660,
+      "sha256": "508fea946180bd542f6db839783d8bbc16f788221598c3078ca26fe9dfdaf6eb"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/real/generation.json",
+      "bytes": 6622,
+      "sha256": "2388f325fca2735fa302e6d71e6ec615409f13a102704b9c236fe7b5d131c056"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/real/http-close.xiao",
+      "bytes": 352,
+      "sha256": "588377eaa8d979138e3f502a8e55dffbc55da3552235ddb0cda80358674bb9fa"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/real/xiao-identity.json",
+      "bytes": 312,
+      "sha256": "aafe76f6d13e2bae579252d95503d8d7f411b687b519c8bf56f336923782dd99"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/minimal/commands.json.gz",
+      "bytes": 37726,
+      "sha256": "e4b96fe42c7723ec9d63f1a7cffdaf4a4f1789a60e3a33cd00bb1edfad5b4924"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/minimal/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/minimal/matrix.json",
+      "bytes": 40543,
+      "sha256": "e66dcca2974fd672f280fa47d8986071db932ff7076f69b5105429f4ef40eabd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/minimal/tools.json",
+      "bytes": 2913,
+      "sha256": "d8e20e5cc6066436a0497c3e58ed23a40fd04eaa65abca15d005a06ebc35bb90"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/native-libs.args.txt",
+      "bytes": 50,
+      "sha256": "6991fe6bc668ac17f48e47be5ef5a2c545e73f42f227facc4fd763dd4eb584c7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/native-libs.stderr.txt",
+      "bytes": 234,
+      "sha256": "6f3306f40cb91b368437bb055aeffa90b3b51a00790f367a331cc7ac067d1a00"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/performance-summary.json",
+      "bytes": 646,
+      "sha256": "847da0f522241a69da8e1a0813807ce1b20b9373b085fec2d1f534f21c17ad8d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/plugin-CMakeCache.txt",
+      "bytes": 28341,
+      "sha256": "e308d9c29f118da13770c2540d27d066bbcdb9fca4a90e7f9c7a1d8978952e26"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/control.xiao",
+      "bytes": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/denied.xiao",
+      "bytes": 24,
+      "sha256": "25b5b556ee8ca0c4123b782c857fff403eea59df69158f2c7be8ec5cefa722a6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/error.xiao",
+      "bytes": 29,
+      "sha256": "3b4a4164afeaecf19f0c35b713ffe1cb939208b037aa92b940e7c7c1f7e657cd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/generation.json",
+      "bytes": 17942,
+      "sha256": "baff7bd9e48100dfdfbc0091a2d1f94daf79f8f5605a72aedec156e1af87e9f9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/xiao-identity.json",
+      "bytes": 322,
+      "sha256": "52404accd3ab26d6d67d7d2fb070ecb89d7c8d7b0d49d5db26da4399bcf37121"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real-matrix/commands.json.gz",
+      "bytes": 3101532,
+      "sha256": "416629b01b95d02bf66196475342b81ea628a7d9d74a074edfe2c18334842b36"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real-matrix/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real-matrix/matrix.json",
+      "bytes": 151363,
+      "sha256": "d0930dfb8e676cd7c9705012180f779af23616560db387fecdb6d413a3c11823"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real-matrix/tools.json",
+      "bytes": 2913,
+      "sha256": "d8e20e5cc6066436a0497c3e58ed23a40fd04eaa65abca15d005a06ebc35bb90"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/runtime-build.log",
+      "bytes": 2598,
+      "sha256": "18620789edb04a1164a8513be57ffdc5063fb61587ba9db8140b1b1c3acb90c7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/sha256.json",
+      "bytes": 9935,
+      "sha256": "995efbdfd3dc6f1ba5fc45deda98c39ce407dec62fe811f86ac4d14426073472"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/summary.json",
+      "bytes": 202,
+      "sha256": "7ce0aa93d3a8aae0254737451944f67a15ab2dad128a2a10972cfc505c37b129"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-debug-runtime-failure/control.xiao",
+      "bytes": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-debug-runtime-failure/denied.xiao",
+      "bytes": 24,
+      "sha256": "25b5b556ee8ca0c4123b782c857fff403eea59df69158f2c7be8ec5cefa722a6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-debug-runtime-failure/error.xiao",
+      "bytes": 29,
+      "sha256": "3b4a4164afeaecf19f0c35b713ffe1cb939208b037aa92b940e7c7c1f7e657cd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-debug-runtime-failure/generation.json",
+      "bytes": 14937,
+      "sha256": "d5281a540f37f5eb6203b3cfb628de89e336719722e3d308f21a79802e685b9d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-debug-runtime-failure/xiao-identity.json",
+      "bytes": 320,
+      "sha256": "caf4098870053c811e66adb555571009a25db22856926a52b3e1d9f0dfeb5514"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-path-failure/real/control.xiao",
+      "bytes": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-path-failure/real/denied.xiao",
+      "bytes": 24,
+      "sha256": "25b5b556ee8ca0c4123b782c857fff403eea59df69158f2c7be8ec5cefa722a6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-path-failure/real/error.xiao",
+      "bytes": 29,
+      "sha256": "3b4a4164afeaecf19f0c35b713ffe1cb939208b037aa92b940e7c7c1f7e657cd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-path-failure/real/generation.json",
+      "bytes": 8854,
+      "sha256": "8dac39b879dfe97cd6b664a33b7f74dfa9c35ae1fbd44f78d788d0d8d59e4180"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-path-failure/real/xiao-identity.json",
+      "bytes": 320,
+      "sha256": "caf4098870053c811e66adb555571009a25db22856926a52b3e1d9f0dfeb5514"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux-run.log",
+      "bytes": 144,
+      "sha256": "aca3ed972335767af9a5afc69e75d9fe3813eedff7103674ac7d2985a12daa82"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/brew-dependencies.txt",
+      "bytes": 2273,
+      "sha256": "d144e831fea329ea442350900b17d7d95674c208dd83f891982e355aa267e28a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/brew-llvm.json",
+      "bytes": 6692,
+      "sha256": "9f1ba3eb673c1dd10cc8c79d132c80e21c01e0d4d302341c3244c0a94541ff53"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/CMakeCache.txt",
+      "bytes": 36865,
+      "sha256": "917b89e96f5fc45eddd8fc5e046a92f4041d3ad64e2a26dad4dd9e8bab3fb55c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/commands.json.gz",
+      "bytes": 169710,
+      "sha256": "b1ad57dee3dd674aa37928b284806a2274f3437f9b45d7dd12d6e6c54f900f41"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/effectiveness.json",
+      "bytes": 15099,
+      "sha256": "56709c801bcef48b926e33a0dc6bf3a9a04bea192fb181e54fdc79b863ade64b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/matrix.json",
+      "bytes": 40662,
+      "sha256": "fc2a26f694f6ad27adcc3bf6ec9cdd68ca551cb1aac911df6624e196470e398b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-bcf+sub.asm.txt",
+      "bytes": 21074,
+      "sha256": "493d01ae1c8316f0588e3d950e85ac855ad900bfbdf2361bd7530731190a3786"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-bcf.asm.txt",
+      "bytes": 16872,
+      "sha256": "cd2bb1a174e2941b94f0a90f61dbe0b3a5bc2a6971047b1f8dc2ad75f2d1e340"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-fla+bcf+sub.asm.txt",
+      "bytes": 168760,
+      "sha256": "7c20e726f969af9c629f8fc4c177cc32735cc5499a3b1f266e51e642568a2f4e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-fla+bcf.asm.txt",
+      "bytes": 163896,
+      "sha256": "a87d80ec79dc7c77d69a6db5400e61a57d55abdae99266876adc0cd44246612e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-fla+sub.asm.txt",
+      "bytes": 36710,
+      "sha256": "885015d007e6e06179e560cba288ed03bc56bf9159bc0a047bb57570bd7fd82e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-fla.asm.txt",
+      "bytes": 32284,
+      "sha256": "f4351cda750e80e751e49a2930531142f117cb8174cedbd62956681cbdb12742"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O0-sub.asm.txt",
+      "bytes": 7824,
+      "sha256": "b0c41928a4b3793acf240c4bb87ac2905d0e288fc7f7c9774ecc85ed90febbe7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-bcf+sub.asm.txt",
+      "bytes": 9303,
+      "sha256": "0a2ac7d396d52f459ad2ba5e46b3036c49dc5190514210af95412e353a869cc1"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-bcf.asm.txt",
+      "bytes": 6079,
+      "sha256": "0197e6df859883ba6e11ae51ebfed3d280a4ae207a3c7c8392714b99b5acabcc"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-fla+bcf+sub.asm.txt",
+      "bytes": 45681,
+      "sha256": "775fca802cc10ad0a4c3dbe6ae512463637df15e4e48863d0a3a8143ff37458c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-fla+bcf.asm.txt",
+      "bytes": 42572,
+      "sha256": "96ddd5865f09c7b6edb11748d25d2dc8aad73acf4c3a966b4a6b5731fffc6c8c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-fla+sub.asm.txt",
+      "bytes": 17174,
+      "sha256": "af9965944d4ab98135f0411703e4129d21648c4f08c579b1ed085f59f1c6513f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-fla.asm.txt",
+      "bytes": 13411,
+      "sha256": "277c1af31eda2efc0173e053037c1b3def625936e245777d785a3873effb2f4b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O1-sub.asm.txt",
+      "bytes": 5460,
+      "sha256": "bf4401ccffcb0758850723a768af91eb8972e46a70b7253d0b93803e52d00c16"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-bcf+sub.asm.txt",
+      "bytes": 9269,
+      "sha256": "b751c6a03a5a6832b0af2aff3f3be4056f3b8e2913bed3aaf50ec2d1066d1171"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-bcf.asm.txt",
+      "bytes": 6048,
+      "sha256": "53fbecbfd6aaf856407e9272e87de9ca16d76019251d0e4e9778252ab00e6012"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-fla+bcf+sub.asm.txt",
+      "bytes": 47844,
+      "sha256": "74784feba5be488d78b8f7dcfdbe3a0338903e469a3b0459e82a1f1eeea47a34"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-fla+bcf.asm.txt",
+      "bytes": 44490,
+      "sha256": "2b32368a122e89e4f059b04f4e24eb76ecce0fa77ea73e8e36298a65bdbe3f64"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-fla+sub.asm.txt",
+      "bytes": 17253,
+      "sha256": "571e61f8bc4b0ae395ed1193130fb5c7d0cb54e9b7d3ac66e0a10660543e63cc"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-fla.asm.txt",
+      "bytes": 13492,
+      "sha256": "d711b3762a85e4a8acc173b5ed872c7dfbe183bc32e1f44ced24f95a0e2b0a39"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O2-sub.asm.txt",
+      "bytes": 5460,
+      "sha256": "bf4401ccffcb0758850723a768af91eb8972e46a70b7253d0b93803e52d00c16"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-bcf+sub.asm.txt",
+      "bytes": 9267,
+      "sha256": "8d23e95046445edfc27a5390e06192500cce1c598caa927c9fd2168eb59b83de"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-bcf.asm.txt",
+      "bytes": 6046,
+      "sha256": "4a3a7ba6fc8b9c126abd81ab261a5525f3d09026a80f7b85fdf6db148225e859"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-fla+bcf+sub.asm.txt",
+      "bytes": 47842,
+      "sha256": "0e8cc779baad3b1bd757a56e9ecaad85c4c46419a6c37e861dcb824742d13cf1"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-fla+bcf.asm.txt",
+      "bytes": 44488,
+      "sha256": "3d0d79b9e502dcaaed537bc4ff8880ff6688a4040859ad97bac4a2edfbaf7ce3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-fla+sub.asm.txt",
+      "bytes": 17251,
+      "sha256": "3944b265e930b44c056ce034b211e6271676e167bc2d0172a8a45e9618f1837d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-fla.asm.txt",
+      "bytes": 13490,
+      "sha256": "9e55515c2a83b8165963f72ee2f28a3162ea51dfce1e0e096453457bb996e4a3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/O3-sub.asm.txt",
+      "bytes": 5458,
+      "sha256": "ff79025810de6adec1c7563c54d521bbb824a84a6970ecf0e8c7cb3e2f1dd8ba"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/effect/tools.json",
+      "bytes": 2781,
+      "sha256": "89742f35fef351d6c14ae83283ca362c2fe3ba4953e262ebd5cc8e9db0f5ff44"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/host-identity.json",
+      "bytes": 3594,
+      "sha256": "2feeb927703f79a3abe296d8d7115ebd46b1fc592cd56cd6f917fef0b5254db2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/minimal/commands.json.gz",
+      "bytes": 40536,
+      "sha256": "fbfa4b69287f68163ef6ae67a82570b00bf01d6ab45b65affe6de4081a4e251b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/minimal/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/minimal/matrix.json",
+      "bytes": 40432,
+      "sha256": "055b91240fa94876e73de601408206343255ef23cec7664d1c267eb3524d97b1"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/minimal/tools.json",
+      "bytes": 2781,
+      "sha256": "89742f35fef351d6c14ae83283ca362c2fe3ba4953e262ebd5cc8e9db0f5ff44"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/native-libs.args.txt",
+      "bytes": 20,
+      "sha256": "c8e98b47b4bc42d782ea67bddb1ed3b21b9fd892c3c9e217158754f265267f9d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/native-libs.stderr.txt",
+      "bytes": 208,
+      "sha256": "1709356d976e7e435f03c3f0385092dbb9e8ed97361171f4ee9ccc44280c6ad5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/prepare.log",
+      "bytes": 64743,
+      "sha256": "1da4f9a082b0610d9f0ff437947b2536bc2db5448fbe1e81f3b513d7aef71cd6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real/control.xiao",
+      "bytes": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real/denied.xiao",
+      "bytes": 24,
+      "sha256": "25b5b556ee8ca0c4123b782c857fff403eea59df69158f2c7be8ec5cefa722a6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real/error.xiao",
+      "bytes": 29,
+      "sha256": "3b4a4164afeaecf19f0c35b713ffe1cb939208b037aa92b940e7c7c1f7e657cd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real/generation.json",
+      "bytes": 17822,
+      "sha256": "0984349ef6e92816d59f34ed70c9bfeacc907fe8383d184d5b3041fa3146c06f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real/xiao-identity.json",
+      "bytes": 356,
+      "sha256": "5993d5a520d42f9c49e5dea479f0a11a173a58953d284dbe218461e2c33f5e41"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real-matrix/commands.json.gz",
+      "bytes": 3067182,
+      "sha256": "cf4894ef0658cd4e88b9ba49674ef71e73d84fd39cf8d8905c226676bf7556d3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real-matrix/fail-closed.json",
+      "bytes": 123,
+      "sha256": "79f324c185d193cda6c60e846b349434d462692799ccbf6e626767baf3894cca"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real-matrix/matrix.json",
+      "bytes": 151196,
+      "sha256": "2483c788171e66313fb7d9835cebb4af20ca786aa75813b1afcd07057f4b071d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/real-matrix/tools.json",
+      "bytes": 2781,
+      "sha256": "89742f35fef351d6c14ae83283ca362c2fe3ba4953e262ebd5cc8e9db0f5ff44"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/run.json",
+      "bytes": 536,
+      "sha256": "29036276d77b1ec582dba5cea407e3439c41abfae817914fc39319d7febf2a2e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/sha256.json",
+      "bytes": 8964,
+      "sha256": "e167480f4db48f396e0dddde46882815a2fa637e671e2e2bf8dbf1575c0d3b6a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/source/applied.patch",
+      "bytes": 465,
+      "sha256": "96a89b101d25b4e43cf39702d83fa7b47ea95b3caad7f0d0fc8504df6110787e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/source/files.json",
+      "bytes": 65987,
+      "sha256": "8541193f0097545fb6ff6341b9eae9c36316765b4736f6a52517d727ac1ad435"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/source/identity.json",
+      "bytes": 247,
+      "sha256": "546674de2016d5d16675601c3c4b00d0402979db1a3eea3f678f4165e1d9d0d3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/source/licenses/LICENSE",
+      "bytes": 15420,
+      "sha256": "a9ed3eae930adbc631b83300b78ab5d228c9b1e4560d64ec4b4ea2bcf69f4569"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos/summary.json",
+      "bytes": 202,
+      "sha256": "7ce0aa93d3a8aae0254737451944f67a15ab2dad128a2a10972cfc505c37b129"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos-ci.md",
+      "bytes": 5557,
+      "sha256": "e035ab8e6003e92be09db1f1cdd1f1bdcda69e84b8b6fe0340ad913503f4fa34"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/macos-validation.json",
+      "bytes": 6137,
+      "sha256": "f9d21ad7d18b8ddb7b3148a3b57a3b9d2b8d905940af2011d888a320f05966b9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/native-libs.py",
+      "bytes": 828,
+      "sha256": "1a1ce4d447fc3034bb1c95982733649a02d9d8f0e188e9292dbe4f21b69d02d9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/prepare-macos.sh",
+      "bytes": 2220,
+      "sha256": "90542f1c83868f5f2e21524de11f1f919d8afacecaa0f9b116e8469705365ec8"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/provenance-gaps.py",
+      "bytes": 1536,
+      "sha256": "24411b358d4ae16374e73d39ca182691a0b3200875178990f609a9d20ae4a3b9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/README.md",
+      "bytes": 9852,
+      "sha256": "07d12c3222615b51f35ccacfb59e3ef64a44264c15ca2e9b01c4426b8e5fdd4c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/receipt-sha256.json",
+      "bytes": 59418,
+      "sha256": "6e41ff3fc6bce5051af895a81c436abe74a7f38187c211b9f6ec73f8acd00e7d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/report-extended-source.py",
+      "bytes": 5369,
+      "sha256": "8cb44c2a48356cac010173cdc389e0dd8e28a1a27312d96e25caeceebf69b878"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/run-host.sh",
+      "bytes": 1758,
+      "sha256": "2e090c8f8795c0fa59993ec8c56fcebdbdcdac86206151f49b94018de752e924"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/run-linux.sh",
+      "bytes": 465,
+      "sha256": "48c91604df263b346a77b8c966bffe7c68b2e22dde585c27d007a2a013495bbe"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/actual-working.patch",
+      "bytes": 465,
+      "sha256": "96a89b101d25b4e43cf39702d83fa7b47ea95b3caad7f0d0fc8504df6110787e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/baseline.json",
+      "bytes": 578,
+      "sha256": "a7121fe02c729da738ad3873dc402ae2160f9d7bbc304ef7c681c5753c0006a1"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/author-fork-head.json",
+      "bytes": 8929,
+      "sha256": "05d0b1fb2723d3080cc49b649a6d0272fe651961aa4c010b147711dbe1a4592a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/author-fork-path-commits.json",
+      "bytes": 44428,
+      "sha256": "f326b49f1fcd468dac798c04e38e80dcb3d1c54e420c8e0af52d9528960edf8e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/author-ollvm-meta.json",
+      "bytes": 17405,
+      "sha256": "2126a8aa3e20960777e62d58aa20daf52b1f08c8d96cf2d74db5d37bdbdbd488"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/author-repos.json",
+      "bytes": 135663,
+      "sha256": "d647ba832f7636d34db1e5a2add3e2fe5b860ab4e6cf3e6260dcb9ec3def3687"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/files-progress.json",
+      "bytes": 2520715,
+      "sha256": "02dbcb738f2a677ef31e6e19f8ae8bbe0b6f58020e0e9045c9190022c4f9fd00"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/files.json",
+      "bytes": 6986751,
+      "sha256": "99b99bb6787bc005087e9fd180e3b0c73727eff2eed8a578b34a9940ecd39983"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/files.tsv",
+      "bytes": 74453,
+      "sha256": "9979cf62773faad2aff54c921bd991173bd307e5647ff53aa1f030201c5eb8d7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ADec/Tech_CallTrampoline.cpp.diff.gz",
+      "bytes": 585,
+      "sha256": "b9998824cb07b50ad77e99fef5c6bd532519ae0df6cce17829310f3e666c78eb"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ADec/Tech_IndirectBr.cpp.diff.gz",
+      "bytes": 2331,
+      "sha256": "81e5c4b3e790d426c13f9b87e3dec92d39cdc95e43811195b7a88d0d373a8526"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ADec/Technique.cpp.diff.gz",
+      "bytes": 299,
+      "sha256": "cdc06bf90c6c700e7ef3e570d4963d8ba37caad6a2ee619456c08fd49828cfae"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/AntiDecompiler.cpp.diff.gz",
+      "bytes": 618,
+      "sha256": "fedaa74d4d40489d98c2c650e39e5562fb89d5ae1294872b5518bb0bb588daf5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/AntiOptimizationShield.cpp.diff.gz",
+      "bytes": 353,
+      "sha256": "8b5f593589c7a3c031d81fdaa434e854f2b00f8f0340a941f9e95814a720a410"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/BogusControlFlow.cpp.diff.gz",
+      "bytes": 640,
+      "sha256": "4fac688606fddad7fd997f763b4f28c7998ac730f53eee1b4459603827719f99"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/EHUtils.cpp.diff.gz",
+      "bytes": 1549,
+      "sha256": "e1e1222f0772d571c00e6c9872ed250d0c05eff7817806aaf60e2d71f2a69587"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/Flattening.cpp.diff.gz",
+      "bytes": 2543,
+      "sha256": "97155b678bd9eb4fe2a4dabbb53717be892456ad5c4298460a57bd5c22e8b3d3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/MBAObfuscation.cpp.diff.gz",
+      "bytes": 1456,
+      "sha256": "7bacae5d92d12ef1d686d0de0be1fb48ad40237aad4abc23e84276175d5a724d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/MBAUtils.cpp.diff.gz",
+      "bytes": 6396,
+      "sha256": "c6dd7748519d79f789b6d01893fdcdcbb110059175c3162f372ce816808c262b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ObfMetrics.cpp.diff.gz",
+      "bytes": 535,
+      "sha256": "7a463e562d06ffd9b080d68455097b5601055574d416c5e52646d0da2c9a348b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ObfuscationAnnotationAnalysis.cpp.diff.gz",
+      "bytes": 945,
+      "sha256": "af03088b9fa44aba744432c7dbe6699ad340c0c0fc4f2c6e403558480307f5f0"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ObfuscationConfig.cpp.diff.gz",
+      "bytes": 3835,
+      "sha256": "1b946f3f8f7d028a99b3bf8f48d0df3ee04a1300886ca90721ef072d2f2fcf92"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ObfuscationOptions.cpp.diff.gz",
+      "bytes": 390,
+      "sha256": "0d30f35a050826a2690298e4c9257b5adb76f37f9f50a8f2642b3bc9e9ecba32"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/ObfuscationPipeline.cpp.diff.gz",
+      "bytes": 1005,
+      "sha256": "f2ff3695f8fdeac7f2fd83a6775765bfcfe801a5e0ab231780b4dec0f60fc649"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/OpaqueUtils.cpp.diff.gz",
+      "bytes": 891,
+      "sha256": "24386a2a4e2c3aae1910b441e582062436a49701fb2d93946362a12a2ffd712a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/SplitBasicBlock.cpp.diff.gz",
+      "bytes": 614,
+      "sha256": "450cb334932ba9ccd18ab8ec829e9f0e998511987199f672df7a2af153509f69"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/StringEncryption.cpp.diff.gz",
+      "bytes": 10091,
+      "sha256": "1f96d96bb1bfb573ee0872e4063f66f183237946f7c3802367aae088467f54d7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/VMPass.cpp.diff.gz",
+      "bytes": 1983,
+      "sha256": "75b2614905f162ef402c14abced1b3ef9a264a228e38f1474161177c3af45e90"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/fork-patches/VMPass_Emitter.cpp.diff.gz",
+      "bytes": 6248,
+      "sha256": "760ceacf6548953b6596f4bdd21e24935a5dedf797a5e7e7d5b5914a81b7f554"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/historical-tags.json",
+      "bytes": 4305,
+      "sha256": "c3e0194d2b6028311ae2b781e3ba078d61378dd87e976321cdd4b9349ca2bfe6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/history-blob-hits.json.gz",
+      "bytes": 246925,
+      "sha256": "453533a14fa761a46878b285b97afd9c5f2a11aba46bb4d92a6c12b0ab8d7e8b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/repo-meta.json",
+      "bytes": 5567,
+      "sha256": "9569b4571b9e016a6f8a0e4c8320aff5af23978632ec4ce027dd56bc18267945"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/REPORT.md",
+      "bytes": 2706,
+      "sha256": "d948cbb6df9f88246c1cd71e0dd3b0dd322740085b34a2c8fab667c2d65ee0a5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/summary.json",
+      "bytes": 1626,
+      "sha256": "1d5e4c8bf1e462022c3ca3f47f2d86a0a4ea846e9587cb3c291120c823fd0703"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/validation.json",
+      "bytes": 186,
+      "sha256": "d29ac5827f0b538350ab86788de2e0c2470259dcd825e9be38ce97b36d5f3e73"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/files.json",
+      "bytes": 7156306,
+      "sha256": "d2b25ad6bea4f4722900ed4f396ac2ba96746c4679539eb7ff3a34a3acd8de0f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/files.tsv",
+      "bytes": 127821,
+      "sha256": "f3c7fd60e243d05ae96208cdc18889f454c3934200d46a03f6fd2b276efdb11a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-context.json",
+      "bytes": 6270,
+      "sha256": "b7234032397da211de614a023c1e9d725f9ff825f2a1885eb3b23846f38beb36"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/.github/workflows/build.yml.diff.gz",
+      "bytes": 5056,
+      "sha256": "2be8dd107297189e198ec10b968aed7adf6d5ecdd60988689c1ad257dda13e4e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/.github/workflows/release.yml.diff.gz",
+      "bytes": 3734,
+      "sha256": "0d5088d882668fa9e6bbf277833def2dc39d245b9a367e2ddaa970c16e61e74e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/.gitignore.diff.gz",
+      "bytes": 620,
+      "sha256": "c7ff38997b244c718abbe0d79f209cae371ffa1a7a694c1eb40e65356ddf8ffd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ADec/Tech_CallTrampoline.cpp.diff.gz",
+      "bytes": 576,
+      "sha256": "de5a9386de2e338bc7ec9c9a1c6ef77fdb29c0ae17235f3a6b4813e5008b360f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ADec/Tech_IndirectBr.cpp.diff.gz",
+      "bytes": 2069,
+      "sha256": "ecc147270c5de5fe1b072fc71ade6164f963d612476cbfdfb1c57eeb3f4e87fc"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ADec/Technique.cpp.diff.gz",
+      "bytes": 276,
+      "sha256": "fedfecf0612a6f9bb692c44398aa869fe79efab5dfc0c254bda63b9342b63230"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/aes_stub/aes_stub.c.diff.gz",
+      "bytes": 2446,
+      "sha256": "9cf21a1d98f13d213c751cde5d868b25ee5be430246876b4aa7ee2e584f956d5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/AntiDecompiler.cpp.diff.gz",
+      "bytes": 12422,
+      "sha256": "5965bd686293ffbc947037451971cad0af94fd77b900d0fdf07f76a029ec04cd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/AntiOptimizationShield.cpp.diff.gz",
+      "bytes": 1635,
+      "sha256": "8842fd148d9e22d5981d852913483cd67d369288fff29a1325ef1c89ec6c72a0"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/BogusControlFlow.cpp.diff.gz",
+      "bytes": 1833,
+      "sha256": "e2bd7c73fd9729770bfcc60a43474ed739518b1bfe045f50af7f9f28155b295b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/CMakeLists.txt.diff.gz",
+      "bytes": 3347,
+      "sha256": "b184669b7de40161f6685c910b26d67357e54e679dd81b22774d8c08762de8fc"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ConstantEncryption.cpp.diff.gz",
+      "bytes": 1795,
+      "sha256": "8329250bf5dcce9120fb5d0c97c94f28daa85b8f3959f9e15403637a7260de75"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/BUILD.md.diff.gz",
+      "bytes": 1049,
+      "sha256": "092b2a8725001af6b0455dcf2b77be770e43a6b54364d873f05cb6bed1164a05"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/DEV.md.diff.gz",
+      "bytes": 7242,
+      "sha256": "d5c9943c0d0382020b85183cf18792130528b2af8d093b7cc82f06fe69fbc5af"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/FMERGE.md.diff.gz",
+      "bytes": 1676,
+      "sha256": "fb8c075259972d433e727653c081abca30bbf9477e33d2f089455de566b44a52"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/global-strings.md.diff.gz",
+      "bytes": 710,
+      "sha256": "cb85e23b8967e05fa364efc2dbb9773a1a989476c93dd5ce8e1ff73d18705f98"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/img/cfg_pair_flattening.svg.diff.gz",
+      "bytes": 4908,
+      "sha256": "2c839654e42c5061df179070c49493ed1aae449bc2002374a149c7c65ad56544"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/img/vm_dispatch_loop.svg.diff.gz",
+      "bytes": 335,
+      "sha256": "885ed88ec8985e98fa792a12b5fe9f8a00a25d4cfa24788308a8f8911486c364"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/img/vm_hardening_layers.svg.diff.gz",
+      "bytes": 685,
+      "sha256": "878d751a9c3c5789ccd72d406e03cb59bbc61ca814b8f7d6c6b79719b485f1ae"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/img/vm_overview.svg.diff.gz",
+      "bytes": 419,
+      "sha256": "4b4735d49f1835a75095fed534838e991f4730a992ec2c4700d756619192e61a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/obf_annotations.h.diff.gz",
+      "bytes": 3009,
+      "sha256": "1d864447f3c9c8892ed5dca9779fdeaa59342c3aa9e918bab53b937543abe6d8"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/TESTS.md.diff.gz",
+      "bytes": 1318,
+      "sha256": "80447f5174e689ed721b879edc86ef9c961be600eee29ca810e6824c2b52b68c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/USER.md.diff.gz",
+      "bytes": 8354,
+      "sha256": "d5e2b2940eb30b886d006930521ce152021b1e0c6ec31fa6dc8e2d8017a69e19"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/docs/VM.md.diff.gz",
+      "bytes": 14750,
+      "sha256": "c57e18501e3fe129f7f5eb321cd78aa0a575ec6274cdc42504d8dd5d0d2fff3f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/EHUtils.cpp.diff.gz",
+      "bytes": 1525,
+      "sha256": "a6413772eb97e31041de1d1268520054865232c240de892247ed8a41ab8f4241"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/Flattening.cpp.diff.gz",
+      "bytes": 2845,
+      "sha256": "a5d46d02ee031db23b53403d3230a01fc8f533baad28ffd0035aeac8ed8d8309"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/FunctionMerging.cpp.diff.gz",
+      "bytes": 1992,
+      "sha256": "9ad8d4a79143602cc02b512e0012b6e947226c6387edf9a8249ba3a0f1c2cb6e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/ADec/Technique.h.diff.gz",
+      "bytes": 331,
+      "sha256": "d7c84e38b120cc87dcb77d0dae17c49fb0338e4f6ab94c94fcdfba574dccc497"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/ConstantEncryption.h.diff.gz",
+      "bytes": 354,
+      "sha256": "f1dcaa352fc25bebf8452102c74494777485e81f825bf229d11e8b89ad3109f4"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/EHUtils.h.diff.gz",
+      "bytes": 1449,
+      "sha256": "cd209d61fbfabb984916ac45fd43b5d218b781a0685d92ff0a125aa917107c82"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/FunctionMerging.h.diff.gz",
+      "bytes": 335,
+      "sha256": "7df636f50e62e42ce07d66c1e7637318265569c790ba4332fb080434b222bd0f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/FunctionObfContext.h.diff.gz",
+      "bytes": 674,
+      "sha256": "c99fde33bde47942f2c11e1f4f01b999acd73b598ee39e646f10233f92c1b3dc"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/IRBudget.h.diff.gz",
+      "bytes": 651,
+      "sha256": "ed08e5d70165775a58ee2278c57528e1e321951364883726e68eb28c3f2cf7eb"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/MBAUtils.h.diff.gz",
+      "bytes": 3444,
+      "sha256": "fab652e7b788016cbf740c0c347940074e87d3e7e88f550532ee81fb2471e034"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/ObfuscationAnnotationAnalysis.h.diff.gz",
+      "bytes": 487,
+      "sha256": "65d03495db737f0123724695510a40b72d9d4bc17b042560e06d373038c0c9ef"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/ObfuscationConfig.h.diff.gz",
+      "bytes": 4793,
+      "sha256": "90d7fe7f992b9f301e6dc5f8711def15dea1dc148e2aeacb8cccc6044178a692"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/ObfuscationOptions.h.diff.gz",
+      "bytes": 2021,
+      "sha256": "ee35ff0b2601ed619edba1cff4217275ae89a8a9aaca450420951bf28ba7916c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/ObfuscationPipeline.h.diff.gz",
+      "bytes": 762,
+      "sha256": "f7625228459b3372b531c9f96dd1fbe7821655675821697dcc1a6dad756e163b"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/OpaqueUtils.h.diff.gz",
+      "bytes": 417,
+      "sha256": "61b66f74b7fa8d896de70a86e4af25928bb0a85b6c09c8f618be3f87a4949504"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/PassIds.h.diff.gz",
+      "bytes": 533,
+      "sha256": "1d8a70b860c6090c044e6ba14010732478cff59c8bc04eecd7d9a477e18f1bf0"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/TargetCompat.h.diff.gz",
+      "bytes": 656,
+      "sha256": "0b0355351bac095bf96b750b2c2196824fa2a2765208288ba116ddd8436343f6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/Utils.h.diff.gz",
+      "bytes": 1934,
+      "sha256": "5e3dca8d03a9afe735c9dc37b2999e4d4d38ad190cf5ec66e28b12556d6e4afd"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/VMPass.h.diff.gz",
+      "bytes": 2452,
+      "sha256": "faeff33ffcca0c94542a8eaca9a22d8910fad74f991b7246dec7fc7d4c209e9a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/VMPass_Emitter.h.diff.gz",
+      "bytes": 3168,
+      "sha256": "5363622a76e0bdde60b322d14336f52ab10c1e46ea3b670edc16d1960ec90f4f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/VMPass_Impl.h.diff.gz",
+      "bytes": 11320,
+      "sha256": "42c953af0481a83042f7f367d4025668b3a70594362931b333b38e7876dbd628"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/VMPass_ISA.h.diff.gz",
+      "bytes": 3778,
+      "sha256": "1089586f70864a478e8496319fd57f6bcbe312ee775a64374967f56be5b81c7d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator/VMPass_Verifier.h.diff.gz",
+      "bytes": 386,
+      "sha256": "694f0c165c2a42c306da414573d4c32a76c974658a30c4af89789edf46c498e0"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/include/llvm/Transforms/Obfuscator.h.diff.gz",
+      "bytes": 3297,
+      "sha256": "e3e2d72cadcd07ffd22aa0c4043b082a976eea2a332981eaf785a97b2b333108"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/MBAObfuscation.cpp.diff.gz",
+      "bytes": 2746,
+      "sha256": "f5fa3728569df2120ce479c288fe66248b92e9453bb409a3158c0ba25c0390db"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/MBAUtils.cpp.diff.gz",
+      "bytes": 7168,
+      "sha256": "afe7c1723e56b008ce0652a8d2ea1e8d9ec01de39a1213020f1d8ed50efec527"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ObfDebug.cpp.diff.gz",
+      "bytes": 245,
+      "sha256": "fd340524d1602a3a9739a277104ef0308175e8272af8f3c1c6a4db4a33fe682e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ObfMetrics.cpp.diff.gz",
+      "bytes": 529,
+      "sha256": "8606e91ee57fe9b5efa26f78fdf3719076a257637254b95cdebab4289a4ba75a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ObfuscationAnnotationAnalysis.cpp.diff.gz",
+      "bytes": 941,
+      "sha256": "422eb3f7c63240b6acef5bf11a220021367443f5d8055c12fc5ae49d2625e167"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ObfuscationConfig.cpp.diff.gz",
+      "bytes": 5040,
+      "sha256": "9f4f2b079baea61d70c22b7ef7a3a9968300614ca12f9a1262f4c241dcbb1942"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ObfuscationOptions.cpp.diff.gz",
+      "bytes": 2117,
+      "sha256": "95c131f7e7d7be77b470fa7e759b8b669e542e042202911645a05d582b6a0e0e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/ObfuscationPipeline.cpp.diff.gz",
+      "bytes": 3241,
+      "sha256": "3a49aa57d62a63dda10d24f2e640771aaa0a297667682901ebd3c0cf660ad81d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/OpaqueUtils.cpp.diff.gz",
+      "bytes": 1122,
+      "sha256": "7b30b8a27553d6a917164ecb7eda24045bff7ae5d8685436311847fd8248ac91"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/README.md.diff.gz",
+      "bytes": 3131,
+      "sha256": "56c9675c9b015595c7a7d2132c82d273500d2ddca16c2cb3e2ac7f38b89a36b2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/registration/ObfPasses.inc.diff.gz",
+      "bytes": 656,
+      "sha256": "1977a5b785faf674b4ce271135072ee2287d6972b19482acfc2506e64c76b2d2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/registration/PluginEntry.cpp.diff.gz",
+      "bytes": 2358,
+      "sha256": "45330fd65818629cf4732bf8098965ed6022463b5bd2925dd88c70c2b1135613"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/SplitBasicBlock.cpp.diff.gz",
+      "bytes": 1158,
+      "sha256": "746a92feb21079dba081a1cac900bd2117c5737e8141ae2664311bea4d96c531"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/StringEncryption.cpp.diff.gz",
+      "bytes": 19404,
+      "sha256": "6be546f2a1317af130743638300b7a58596f95f5fcfe90339034162ccbe80a16"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/Substitution.cpp.diff.gz",
+      "bytes": 1642,
+      "sha256": "617a30940e961a0d5ca8cecef0a31b2de784c4051dc34f4bde459b99bcf1cc85"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/__init__.py.diff.gz",
+      "bytes": 382,
+      "sha256": "dacb3617509e1febd36d84c6f07c6ae1fab742ec5a84c662973892c5b21c5bd0"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/_common.py.diff.gz",
+      "bytes": 4443,
+      "sha256": "1eb02db8cc143bf55036958f1ee50f1f7edac82b751fdf95e9a2d85fe4bf8cfb"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/_runner.py.diff.gz",
+      "bytes": 1452,
+      "sha256": "de0bba5b07ceeb8c9d8dcfdb09b02cd335bd94a32dde5332af8f57f8d0c8fcd8"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/adec.py.diff.gz",
+      "bytes": 940,
+      "sha256": "a7a37f395bd254f3cf46b1e4f8a44e40be25f3b4207dfa66b43efbe84f10646a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/budget.py.diff.gz",
+      "bytes": 1775,
+      "sha256": "004f870255c352840c339cc5347dd3b451f06ee61bac2aac7f57675293731a3e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/constenc.py.diff.gz",
+      "bytes": 587,
+      "sha256": "8a261ede0942e1b069166b58473903d8c4e1675a310a592e668c004043d61c51"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/edge.py.diff.gz",
+      "bytes": 856,
+      "sha256": "9b587be8c506a89917cca795b213d9898c930fce6ab6bec5cf82129b9b771f70"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/eh.py.diff.gz",
+      "bytes": 582,
+      "sha256": "298c298001decb4c5031581b54885aab12423289922021b63d664661f343242a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/exhaustive.py.diff.gz",
+      "bytes": 869,
+      "sha256": "49e9c2058beb46da89af5e44a0efb8db71c06ccf35b72ad92dd73239b5949846"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/extended.py.diff.gz",
+      "bytes": 1306,
+      "sha256": "ffa805daa1ea33c0bed35055f9e20c23c5b4513e0423b3cd8923abf38bfa83a6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/features.py.diff.gz",
+      "bytes": 666,
+      "sha256": "290af811e8b55b9909ad952be936b931c3528b3d1f7168c2427afe33a00a2947"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/fmerge.py.diff.gz",
+      "bytes": 577,
+      "sha256": "0cc82d362b8ac5f426bfc515f59bb34a29c22574e036290e0cd62c4d135d3978"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/passes.py.diff.gz",
+      "bytes": 1334,
+      "sha256": "92f3d8b330f995e90152b08fbe77bf7ffaea24389ff02f31e0144ae30e2b781c"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/strenc.py.diff.gz",
+      "bytes": 1076,
+      "sha256": "fcae1dde8255512d7c80f3acb25dcfa55ff92470be41f91eb57b6cae1b3e9fd6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/cases/vm.py.diff.gz",
+      "bytes": 10438,
+      "sha256": "1367f846159ffdab09bbfdd59e86697a32426b8c70041c731637c1a4101e0b0a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/deobf_bench/attacks/__init__.py.diff.gz",
+      "bytes": 279,
+      "sha256": "42fa51f3856a2c6730856860fc6e09b440e3867dbc2c6a0b56df2891f4a6024e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/deobf_bench/cases.py.diff.gz",
+      "bytes": 1783,
+      "sha256": "7fcd474d34dc8349f7818f8a362373c23435bd27d0a9baa026c7ee978e0a91a5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/deobf_bench/cli.py.diff.gz",
+      "bytes": 256,
+      "sha256": "d42395763cee6168147d515b14df676513f959b48f28ae353f6ebc1e199e655e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/gates/__init__.py.diff.gz",
+      "bytes": 270,
+      "sha256": "e9b1579f2c3cb1e45430f52e065f637a9e5f08e822c7495120a2b2840b2173ed"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/gates/aes_stub.py.diff.gz",
+      "bytes": 1030,
+      "sha256": "fe9782bc73cc7c80ca919bf88a593bacbd7357d5c0c35484c145636f00eb3339"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/gates/fmerge.py.diff.gz",
+      "bytes": 449,
+      "sha256": "cbef12c57a0047f42005678b9f01d3c9a8cce59906bf51efb791b21b18e770c1"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/gates/strenc.py.diff.gz",
+      "bytes": 944,
+      "sha256": "558c8b6c888178d5d8941e8c64ed4028893894bf26e1f990e75d8369547eef49"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/gates/vm.py.diff.gz",
+      "bytes": 7061,
+      "sha256": "c04edb40b1009222c3c7a7fa5efab2501a684c5466096920dc14c21c8ad5591a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/gates/vm_hardened.py.diff.gz",
+      "bytes": 597,
+      "sha256": "7f95a7d14517d41c630493db324cce1cbde1f9cd5884c4417b0a7fa689791645"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/mba_correctness.py.diff.gz",
+      "bytes": 2194,
+      "sha256": "2c32e3fd185abd42ec550ebdfa34540ec7c7114d081156a176efc1129cf01257"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/mba_fold_check.py.diff.gz",
+      "bytes": 1862,
+      "sha256": "91c636b5d695a41676a1f8429d65a4f78e1710932873b1c2642c6bcfc3293548"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/obf_cross_test_wsl.py.diff.gz",
+      "bytes": 3623,
+      "sha256": "6440e56886017717cfb0326b0c2a84899d2961319bb15a71370dabc8725cfd9d"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/obf_runtime_tests.py.diff.gz",
+      "bytes": 34278,
+      "sha256": "d1b0dc963e5e47b35df9b2bfc031d4f89287ee969c925222f6b594f40ed69550"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/programs/budget/recursive_flatten.c.tmpl.diff.gz",
+      "bytes": 696,
+      "sha256": "805ce5e22c8b9bddffac01bd9f5593667eb8e1cde3669b4505d4346ce62df1e3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/programs/vm/shladd.c.tmpl.diff.gz",
+      "bytes": 416,
+      "sha256": "e11a65f32eca9a23b681075673b6bd57c437a0ed28eb002754cfbd4eba4a1b66"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/utils/runner/cli.py.diff.gz",
+      "bytes": 597,
+      "sha256": "d51306cc0e10e993007a0d5443950f38db5c005b09656e6cb90363c1d703dc67"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/Utils.cpp.diff.gz",
+      "bytes": 1011,
+      "sha256": "e7053c852668b2c985bbd357c150cb03eb678c0fc1e2456d2087a8e1b8632676"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VirtualCall.cpp.diff.gz",
+      "bytes": 5055,
+      "sha256": "6b5638f0371b61d5170b7150fc5dd678ed71b4a4b08b62ff18753b7464a3f995"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass.cpp.diff.gz",
+      "bytes": 2378,
+      "sha256": "40483a14268128e3059628463dec9754a7a98b9c0ab90458b1b2d6ae890a28e2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_AntiDebug.cpp.diff.gz",
+      "bytes": 1241,
+      "sha256": "5528ee18af126145ec37ab0b63dc30674165ef6a0574c703d063fe1a68816271"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Crypto.cpp.diff.gz",
+      "bytes": 549,
+      "sha256": "ab07fb95ee4d9ad2076260f36236cf283a45b5b0ab98145d4e0e4290a4e4d5c9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Decoys.cpp.diff.gz",
+      "bytes": 2502,
+      "sha256": "c68be6168fe8293dcd2d9cb86295616583049f63094e9a5d69f62b66c8f6dd16"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Dispatch.cpp.diff.gz",
+      "bytes": 5036,
+      "sha256": "2c43ee9296751ca81eb0d141f4a33ae9549f90f40479d851e597b774a29e7d94"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Emitter.cpp.diff.gz",
+      "bytes": 6815,
+      "sha256": "3c48dbb49970a4e0f1b9ddd97c0d3f29b97c45cc3b843fb5805073a915e3f19e"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Handlers.cpp.diff.gz",
+      "bytes": 1052,
+      "sha256": "80bfa59c7eba2d5580ef1d5dfd9bc436f98706563ef6ff39ec39d6be8f7fc14f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Harden.cpp.diff.gz",
+      "bytes": 3741,
+      "sha256": "57dcb19944a4a5a98030b6603930854efe869cc28470fbd8ec7becd939304d76"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Impl.cpp.diff.gz",
+      "bytes": 36130,
+      "sha256": "ffe23064186a5d9a22938100236e888341335b15626f9e7e4122e7071407a5f8"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Nested.cpp.diff.gz",
+      "bytes": 628,
+      "sha256": "c25e1d873dce25aa0c5b73c451803a7b700a9d2c1cddee5eb7446034bcdfc307"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Verifier.cpp.diff.gz",
+      "bytes": 1622,
+      "sha256": "3f2a8033ff5d40fcd2c5aaf63df3a86751534ecfb16349d8277c3a2cf705cbb4"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/history-patches/VMPass_Wrapper.cpp.diff.gz",
+      "bytes": 710,
+      "sha256": "d3db1c3182f5ece285d56bb6c03f770e5bb35427b822082de1196f0d8d1a63e2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/llvm-comparison-patches/.gitignore--.gitignore.diff.gz",
+      "bytes": 1583,
+      "sha256": "f250e01e6f67e9c003c2ed12f05e8b0bf944d5a17481fe78ddfa0ce72ac655b2"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/llvm-comparison-patches/.gitignore--llvm_.gitignore.diff.gz",
+      "bytes": 1364,
+      "sha256": "c0572ff69eb6fda8beeaa0c8169284e80b0178d8ced4b6a4cbaf3b33c689392f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/llvm-comparison-patches/CMakeLists.txt--llvm_CMakeLists.txt.diff.gz",
+      "bytes": 22638,
+      "sha256": "8646957b7f1398af136d3402a2a6548230cf16d2c91305681a45f8c70549d241"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/llvm-comparison-patches/README.md--README.md.diff.gz",
+      "bytes": 5372,
+      "sha256": "d4624d86cb6b6823b52d42132f660e9a54eb971360ff97fbd6cb3b2be361a771"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/local-patch-review.json",
+      "bytes": 659,
+      "sha256": "b08b043b810d20bf079565f3ce988820338d5d7265e5ee6e3b0318f02eef2c1a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/REPORT.md",
+      "bytes": 3793,
+      "sha256": "fd18049e8af7a8568cf0839f097672e89ee6c2b4bba242108041242d4b1686ba"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/summary.json",
+      "bytes": 1047,
+      "sha256": "3fc349b8f6fd2750ddd154591aea744f59d0cbacc29682f14103844d3c7eb13a"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/validation.json",
+      "bytes": 254,
+      "sha256": "aa3d873f685b630a228ad17433af89938e289c104df1a66d0acdeabd68c0a68f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/files.json",
+      "bytes": 65987,
+      "sha256": "8541193f0097545fb6ff6341b9eae9c36316765b4736f6a52517d727ac1ad435"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/flattening-history.txt",
+      "bytes": 1193,
+      "sha256": "dcc877478dc68c009c5415b839c9db68d22e31fcd42052d96dc893673b95a310"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/identity.json",
+      "bytes": 266,
+      "sha256": "1c4b069362e83e19f6f7016fbc41810714b9aaf2b6c3e627e1e6b104ee21bb64"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/licenses/LICENSE",
+      "bytes": 15420,
+      "sha256": "a9ed3eae930adbc631b83300b78ab5d228c9b1e4560d64ec4b4ea2bcf69f4569"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/unresolved-files.json",
+      "bytes": 167877,
+      "sha256": "ed18654cac9e0bb451801ec64a1b781644d4e9efc71de81c0335b50aeb8df975"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/unresolved-files.txt",
+      "bytes": 43169,
+      "sha256": "e9af9e3c1e08e981d9344fb04ca18ffe31c3b6ca67fd9b00a096d633961a0743"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-audit-llvm23.py",
+      "bytes": 8536,
+      "sha256": "0d2cf5bc5dc5f129010b2d7e9a21023218714380e7e9a548c610526e442adb35"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-audit-report.py",
+      "bytes": 6776,
+      "sha256": "6a44c3cc1b79e4b2ad6375f53852da52a53693ca419df066bc346e20b6d809ae"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-audit.py",
+      "bytes": 1990,
+      "sha256": "0fe532c10ea54187709789bd8fe58f531e0cc04cb606623e666bce1a23899585"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-risk-acceptance.json",
+      "bytes": 2396,
+      "sha256": "33fb06fbfa098f81114ef642750cf33a27408c4e7e9450ccf47cb48147f9caf3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/three-platform-validation.json",
+      "bytes": 973,
+      "sha256": "0a1826415a075b8dec2bf96c383566eecbcf2cd27020749bbdbfc077d10a7263"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/validate-rtti.py",
+      "bytes": 1680,
+      "sha256": "c4f807d67773e5b3448e3ed580d890e1ba2e777b6b91e7590096f35682128798"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/validate-source-audit.py",
+      "bytes": 1948,
+      "sha256": "c4c4e73ecb334b4dbb22e0dc2fdecb4b6ecf50b25d0ea9ed35883a4211ad77d3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/verify-receipt.py",
+      "bytes": 2388,
+      "sha256": "beb3486a8f43cb62079a8b78dd71aaf4d5165b3ddae77b33841c481244b68373"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/workflow-sha256.json",
+      "bytes": 132,
+      "sha256": "0ee4a6f53279ee080b5bb3c5641d7f89aca32134972f4bfc8ba821ba4720c9c5"
+    },
+    {
+      "path": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/xollvm-cmake.patch",
+      "bytes": 465,
+      "sha256": "96a89b101d25b4e43cf39702d83fa7b47ea95b3caad7f0d0fc8504df6110787e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10968,
+      "sha256": "6e5bfc46d410c8ae8bb9621832a4da34df246ec8baa105c7c47720c1e91d5f32"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1103,
+      "sha256": "0304186a9dfd82a471d8b2d7d489a8a15c2881feed656430ab1830a041fc9f1f"
+    },
+    {
+      "path": "docs/DevDocs/23c-ollvm-hardening-plan.md",
+      "bytes": 10132,
+      "sha256": "f475cb97532adbfcf4eb73b4f8e1ad60e6e01ccc3fcd3b29f606bc1d8482ae6f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/review/review.json",
+      "bytes": 116749,
+      "sha256": "db02b221f637d3d07d11652f36716ae8e676ced07685d568f22f62cc2ccf9662"
+    },
+    {
+      "path": "docs/DevDocs/assets/23c/entry-20261214/macos-49257872822/xollvm-observation.patch",
+      "sha256": "c7dc02f1089d23122abb1cbc1a9b28973b031b612bbb5f3953f54cd8512a62ef",
+      "lf_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    },
+    {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/macos-128-49457157655/xollvm-observation.patch",
+      "sha256": "c7dc02f1089d23122abb1cbc1a9b28973b031b612bbb5f3953f54cd8512a62ef",
+      "lf_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    },
+    {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/macos-http-49368495594/xollvm-observation.patch",
+      "sha256": "c7dc02f1089d23122abb1cbc1a9b28973b031b612bbb5f3953f54cd8512a62ef",
+      "lf_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    },
+    {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/macos-perf-49492151195/xollvm-observation.patch",
+      "sha256": "c7dc02f1089d23122abb1cbc1a9b28973b031b612bbb5f3953f54cd8512a62ef",
+      "lf_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    },
+    {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/macos-semantics-49413057871/xollvm-observation.patch",
+      "sha256": "c7dc02f1089d23122abb1cbc1a9b28973b031b612bbb5f3953f54cd8512a62ef",
+      "lf_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    }
+  ],
+  "verification_sha256": "e8c10b04b4347f1d277728b9c31d02833aa7a83fdcac1f67a4165b1b3d224a91",
+  "future_record": "星崽确认后另建 source-signoff/decisions/<scope>-<实际签署记录标识>.json；由本人填写姓名、实际日期、决定、范围与摘要，独立审阅者另行提交具名结论；本批不创建已签记录。",
+  "contact": "https://github.com/Programming-Language-Xiao/Xiao/issues"
+}

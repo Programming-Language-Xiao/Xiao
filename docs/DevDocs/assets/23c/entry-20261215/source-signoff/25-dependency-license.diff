@@ -1,0 +1,35 @@
+diff --git a/core/rust/Cargo.lock b/core/rust/Cargo.lock
+index f52dedc6..24283796 100644
+--- a/core/rust/Cargo.lock
++++ b/core/rust/Cargo.lock
+@@ -799,6 +799,7 @@ dependencies = [
+  "xiao-optimizer",
+  "xiao-runtime-abi",
+  "xiao-standard-library",
++ "xiao-syntax",
+  "xiao-types",
+ ]
+ 
+diff --git a/core/rust/crates/xiao-codegen-llvm/Cargo.toml b/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+index 3d97f00b..665dc549 100644
+--- a/core/rust/crates/xiao-codegen-llvm/Cargo.toml
++++ b/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+@@ -14,6 +14,7 @@ workspace = true
+ path = "src/lib.rs"
+ 
+ [dependencies]
++xiao-syntax = { path = "../xiao-syntax" }
+ getrandom = "0.2"
+ xiao-diagnostics = { path = "../xiao-diagnostics" }
+ xiao-intrinsics = { path = "../xiao-intrinsics" }
+diff --git a/tests/benchmarks/Cargo.lock b/tests/benchmarks/Cargo.lock
+index a1ed56ea..e33a84f4 100644
+--- a/tests/benchmarks/Cargo.lock
++++ b/tests/benchmarks/Cargo.lock
+@@ -798,6 +798,7 @@ dependencies = [
+  "xiao-optimizer",
+  "xiao-runtime-abi",
+  "xiao-standard-library",
++ "xiao-syntax",
+  "xiao-types",
+ ]
