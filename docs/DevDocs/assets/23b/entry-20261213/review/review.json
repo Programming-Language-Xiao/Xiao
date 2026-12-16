@@ -3,13 +3,13 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-17",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+  "reviewed_head": "87146549aa8cc78734be607ce15f7776da986e15",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "6ef29489 (parent a643582d) closes C13: cli/ts/src/ui/git.ts readGitStatus adds idempotent terminate() used by abort/timeout (onAbort) and 64KiB stdout/stderr cap; win32 spawns fixed args via env.ComSpec/process.env.ComSpec/cmd.exe [\"/d\",\"/s\",\"/c\", taskkill, \"/PID\", String(child.pid), \"/T\", \"/F\"] with taskkill = <SystemRoot>\\System32\\taskkill.exe (SystemRoot/windir from env then process.env, else PATH taskkill) (shell:false; numeric PID only; no user input or concatenation; stdio ignore), and child.kill() fallback on taskkill exit/error/spawn throw; non-win32 unchanged child.kill(); parse/diagnostic/250ms timeout/64KiB caps/exit-code contract unchanged. git.test.ts adds two Windows-only fake git.cmd -> Bun grandchild PID orphan regressions (3000ms timeout and 70KiB output cap) checked via cmd-wrapped tasklist; skipped on WSL. cli-suite evidence adds C13 logs plus README/summary C13 sections; old evidence byte-identical; old logs unchanged. Independent reruns: Windows git.test.ts 6 pass/0 fail/22 expect; full Windows CLI 267 pass/5 skip/0 fail/1353 expect (272 tests/37 files, 90.20s); WSL full CLI 264 pass/8 skip/0 fail/1343 expect (272 tests/37 files, 30.42s) and git.test.ts 4 pass/2 skip/0 fail/16 expect; tsc --noEmit Windows/WSL exit 0. Independent probes: old child.kill on cmd leaves PING.EXE alive 1.2s; fixed timeout path returned timeout in 1522ms with new PING gone; 70KiB stdout/stderr helper paths returned failed in ~200ms with helper gone. C13 closed; no new findings (non-blocking observations: taskkill failure/absence fallback only kills cmd, fake-SystemRoot probe left helper alive; taskkill path unquoted from trusted env; killer has no timeout). 6ef29489 is local commit only (branch ahead of origin/codex/23a-ollvm-probe by 1, not pushed), so no CI for it; a643582d workspace gates run 49910321638 now independently rechecked completed/success. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E blocked.",
+  "observation_delta": "0e81e79c adds .github/workflows/macos-cli-suite.yml (macos-15 arm64, 60min, Bun 1.4.5/frozen, full bun test cli/ts, tsc, parser/index focused tests, docs/usedocs/layout gates, always() bounded artifact + finalize/verify; temporary push trigger on codex/23a-ollvm-probe for the first run) and cli-suite/macos-v1/ template scripts. 87146549 imports run 49919449201 attempt 1 (HEAD 0e81e79c, event push, conclusion success) evidence into cli-suite/macos-v1/, removes the temporary push trigger (workflow now workflow_dispatch-only), and appends one pointer line to cli-suite/README.md. Results: bun test cli/ts 265 pass/7 skip/0 fail/1453 expect (272 tests/37 files, 2.62s); typecheck exit 0; focused 30 pass/0 fail/316 expect; docs/usedocs/layout exit 0. Independently verified authenticity: GitHub API run/job/artifact metadata (artifact id 17056140256, size 19042, digest sha256:29d2b44519e801d59d9c2747b8071784a6618c46df52100ae9a6d96cd44c282b) matches the downloaded artifact zip byte-for-byte; all 18 artifact files in the repo are byte-identical to the zip; the run log checkout SHA 0e81e79c, upload digest, finalize output and verify-macos-cli-suite OK output match committed evidence; all 7 ci.materials entries match 0e81e79c blobs. Skips and expect totals reconcile across platforms: 272 total, base 264 passes; Windows 267/5/1353 (2 Windows tree + PowerShell pass; zsh/fish x2/MSYS/smoke skip; +7+6-3 expects), WSL 264/8/1343 (2 Windows tree, PowerShell, zsh, fish x2, MSYS, smoke skip), macOS 265/7/1453 (zsh runs adding 110 expects; 2 Windows tree, PowerShell, fish x2, MSYS, smoke skip). No product/test files changed in either commit; old evidence logs byte-identical; no assertions weakened; no new findings (C13 remains closed). CI: 0e81e79c workspace gates 49919450493 success; 87146549 workspace gates 49922325279 was in_progress at review time (only Linux job started 22:35:20Z, checked ~22:38Z) and is not counted as pass; only one run exists for head 87146549. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E blocked.",
   "findings": [
     {
       "id": "R1",
@@ -196,8 +196,8 @@
     "macOS full CLI suite, typecheck and focused rerun on 6ef29489 (non-win32 path unchanged; WSL suite, git.test.ts skip and typecheck verified)",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/c13_process_tree_fix_reassessment",
-  "input_inventory": "review.json#/c13_process_tree_fix_reassessment",
+  "independent_checks": "review.json#/macos_cli_suite_reassessment",
+  "input_inventory": "review.json#/macos_cli_suite_reassessment",
   "report": "README.md",
   "history": [
     {
@@ -2500,6 +2500,52 @@
       "findings_closed": [
         "C13"
       ]
+    },
+    {
+      "reviewed_head": "87146549aa8cc78734be607ce15f7776da986e15",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed"
+      },
+      "basis": "macos_cli_suite_reassessment",
+      "independent_checks": "review.json#/macos_cli_suite_reassessment",
+      "input_inventory": "review.json#/macos_cli_suite_reassessment",
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R8",
+        "R5"
+      ],
+      "findings_closed": [],
+      "findings_opened": []
     }
   ],
   "reviewed_commits": [
@@ -2527,7 +2573,9 @@
     "47a90d5b",
     "b1c6df73",
     "a643582d",
-    "6ef29489"
+    "6ef29489",
+    "0e81e79c",
+    "87146549"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2828,7 +2876,7 @@
     }
   ],
   "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
-  "evidence_commit": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+  "evidence_commit": "87146549aa8cc78734be607ce15f7776da986e15",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2908,9 +2956,9 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; C13 low is closed and no new findings; scope unchanged",
+    "23D": "limited draft documentation only; C13 low closed; macOS arm64 full CLI suite evidence added (run 49919449201) with no new findings; scope unchanged",
     "23E": "blocked",
-    "23C": "continue targeted remediation/evidence: CLI suite Windows 267/5/0 and WSL 264/8/0 green with C13 Windows process-tree cleanup verified and C13 closed; macOS full CLI suite not run; remaining: Windows actual ir-growth-or-size, macOS 1B/material cache/fault, actual EH load, obfuscated internal resource zero, power-loss/FS crash, TAPI/system dylib, resource hard boundary, R2/R3/R5 source/license/signature/final review"
+    "23C": "continue targeted remediation/evidence: full CLI suite green on Windows 267/5/0, WSL 264/8/0 and macOS 265/7/0 (run 49919449201 attempt 1, HEAD 0e81e79c; typecheck/focused/docs/usedocs/layout green); remaining: Windows actual ir-growth-or-size, macOS 1B/material cache/fault, actual EH load, obfuscated internal resource zero, power-loss/FS crash, TAPI/system dylib, resource hard boundary, R2/R3/R5 source/license/signature/final review; 87146549 workspace gates 49922325279 in_progress at review time, not counted pass"
   },
   "final_23c_review": {
     "inputs": {
@@ -5020,6 +5068,359 @@
       ],
       "medium": [
         "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix, macOS full CLI suite",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [],
+      "stage_23e_allowed": false
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "macos_cli_suite_reassessment": {
+    "reviewed_head": "87146549aa8cc78734be607ce15f7776da986e15",
+    "date": "2026-12-17",
+    "base_reviewed_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "evidence_commit": "87146549aa8cc78734be607ce15f7776da986e15",
+    "reviewed_commits": [
+      "0e81e79c",
+      "87146549"
+    ],
+    "changed_files": [
+      ".github/workflows/macos-cli-suite.yml (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/README.md (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/ci.json (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/finalize-macos-cli-suite.py (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/index.json (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/cli-tests.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/docs.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/focused.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/install.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/layout.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/typecheck.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/logs/usedocs.log (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/cli-tests.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/docs.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/focused.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/install.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/layout.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/tool-versions.txt (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/typecheck.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/setup/usedocs.exit (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/summary.json (A)",
+      "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/verify-macos-cli-suite.py (A)"
+    ],
+    "changed_files_basis": "git diff --name-status 98511b0e..87146549: 23 files; 0e81e79c adds 4 files (967 insertions: workflow, macos-v1 template README, finalize/verify scripts), 87146549 changes 21 files: adds 18 artifact files (ci.json, index.json, summary.json, 7 logs, 8 setup files), replaces the template README with the 12-line evidence README, deletes the 2 push-trigger workflow lines, and appends one line to cli-suite/README.md. Only .github/workflows/macos-cli-suite.yml and docs/DevDocs/assets/23c/entry-20261215/cli-suite/** changed. No cli/ts, tests, package.json, bun.lock, tsconfig.json, core/rust, ABI/manifest/acceptance/freeze/registry change. 98511b0e (prior review closure commit) changed only review files plus cli-suite README:7 and summary.json worktree_state wording; old evidence logs remain byte-identical. Review-only edits to review.json/README.md this round, not committed/pushed.",
+    "product_files_modified": false,
+    "test_files_modified": false,
+    "product_code_changed_since_reviewed_code_head": false,
+    "workflow_review": {
+      "path": ".github/workflows/macos-cli-suite.yml",
+      "sha256_at_0e81e79c": "00b1bc1d90f7a6a198be5e32e5b2b57654d2527aa8871109c00f9e5070b98bda",
+      "bytes_at_0e81e79c": 7202,
+      "sha256_at_head": "f3cc02e75973787bf0766d498dad8c60bd07976f5eaf7c45a602564522fa8283",
+      "bytes_at_head": 7156,
+      "trigger_at_0e81e79c": "on: push branches [codex/23a-ollvm-probe] + workflow_dispatch (temporary push trigger for the first run)",
+      "trigger_at_head": "on: workflow_dispatch only (exact on key set {'workflow_dispatch'}); push block removed in 87146549, verified in current file and git diff",
+      "actionlint": "local .codex-tmp/actionlint.exe (v1.7.7) exits 0 on current workflow",
+      "job": "single job macos-cli-suite-arm64 on macos-15, timeout-minutes 60, permissions contents:read, concurrency group macos-cli-suite-${{ github.ref }} cancel-in-progress:false",
+      "steps": "checkout@v7; setup-bun@v2 bun-version 1.4.5; record host tools; bun install --frozen-lockfile; bun test cli/ts; bun x tsc --noEmit -p tsconfig.json; focused parser/index tests; check:docs/check:usedocs/check:layout; always() finalize; always() upload-artifact; always() verify --require-pass",
+      "gate_semantics": "six run steps use continue-on-error:true with set +e and record each exit/log; non-install steps wait on install success; finalize is always() and exits nonzero on problems; upload is always() with if-no-files-found:error; verify is always() and --require-pass fails the job on any failed/skipped suite",
+      "dispatch_note": "not on default branch, so manual workflow_dispatch is unavailable until merged; run 49919449201 legitimately ran via the temporary push trigger present at 0e81e79c; HEAD is dispatch-only"
+    },
+    "ci_run_verification": {
+      "run_id": "49919449201",
+      "run_attempt": "1",
+      "workflow": "Xiao macOS CLI suite",
+      "workflow_id": 457158258,
+      "head_sha": "0e81e79ceba8d4a69985f946f1061796798b6901",
+      "ref": "refs/heads/codex/23a-ollvm-probe",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T22:20:10Z",
+      "updated_at": "2026-12-16T22:21:42Z",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49919449201",
+      "job": {
+        "id": 153853840681,
+        "name": "macos-cli-suite-arm64",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_name": "GitHub Actions 1000003450",
+        "started_at": "2026-12-16T22:20:14Z",
+        "completed_at": "2026-12-16T22:21:41Z",
+        "conclusion": "success"
+      },
+      "runner_log": "run log Set up job shows Image: macos-15-arm64; Checkout fetch/rev-parse/checkout SHA 0e81e79ceba8d4a69985f946f1061796798b6901",
+      "artifact": {
+        "id": 17056140256,
+        "name": "macos-cli-suite-49919449201-1",
+        "size_in_bytes": 19042,
+        "digest_from_api": "sha256:29d2b44519e801d59d9c2747b8071784a6618c46df52100ae9a6d96cd44c282b",
+        "downloaded_zip_sha256": "29d2b44519e801d59d9c2747b8071784a6618c46df52100ae9a6d96cd44c282b",
+        "zip_digest_matches_api": true,
+        "zip_entries": 18,
+        "imported_files_compared": 18,
+        "byte_identical_to_committed": true,
+        "repo_extra_files": [
+          "README.md",
+          "finalize-macos-cli-suite.py",
+          "verify-macos-cli-suite.py"
+        ],
+        "omitted_files": 0
+      },
+      "run_log_checks": "gh run view 49919449201 --log (547 lines) shows bun install exit=0; bun test cli/ts exit=0 with 265 pass/7 skip/0 fail/1453 expect/Ran 272 tests across 37 files [2.62s]; typecheck exit=0; focused 30 pass/0 fail/316 expect; docs/usedocs/layout exit=0; finalize 17 files omitted 0 problems 0 overall passed; upload 19042 bytes with zip SHA256 29d2b445...; verify-macos-cli-suite: OK artifact=macos-cli-suite-49919449201-1 run=49919449201/1 overall=passed cli_tests=265/7/0 expect=1453 focused=30/0",
+      "authenticity_conclusion": "Non-fabricated and unmodified: GitHub API artifact zip digest equals the downloaded zip SHA256; all 18 artifact files in the repo match the downloaded zip byte-for-byte; run log checkout SHA 0e81e79c matches ci.json/summary.json/API head_sha; ci.materials match 0e81e79c blobs; timestamps and verify output are consistent."
+    },
+    "materials_verification": {
+      "basis": "independently recomputed sha256 and size for all 7 ci.materials entries against repo files and git blobs at 0e81e79c",
+      "all_match_at_0e81e79c": true,
+      "items": {
+        "workflow": {
+          "path": ".github/workflows/macos-cli-suite.yml",
+          "bytes": 7202,
+          "sha256": "00b1bc1d90f7a6a198be5e32e5b2b57654d2527aa8871109c00f9e5070b98bda"
+        },
+        "bun_lock": {
+          "path": "bun.lock",
+          "bytes": 2825,
+          "sha256": "57f584636b264e751ebb89411cf5a46eb2fd81de6190b6db5fe87237c5755a50"
+        },
+        "package_json": {
+          "path": "package.json",
+          "bytes": 1089,
+          "sha256": "dd45b11525b96086fb5e676f3562034df6e094f6633dd199cc2728155f0dfb0c"
+        },
+        "tsconfig": {
+          "path": "tsconfig.json",
+          "bytes": 419,
+          "sha256": "9d370d2c51417f2cc8dc454b0787ebb12096cefdf094764b1d044129516d5b2a"
+        },
+        "cli_package_json": {
+          "path": "cli/ts/package.json",
+          "bytes": 380,
+          "sha256": "15e8e20a13305158e0ec072c170ca7957bd5d373619d6b68f6c0ee72c6c9322f"
+        },
+        "finalize_script": {
+          "path": "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/finalize-macos-cli-suite.py",
+          "bytes": 13094,
+          "sha256": "ab4609544d9f0ce1bd175c9efcbd984e1f5f9bd777979f900555dc2813e3e21e"
+        },
+        "verify_script": {
+          "path": "docs/DevDocs/assets/23c/entry-20261215/cli-suite/macos-v1/verify-macos-cli-suite.py",
+          "bytes": 14216,
+          "sha256": "d9e9aef1b79e97dfd1eb1fcacc074036e292f537cce48321d8564de14d7398db"
+        }
+      },
+      "workflow_note": "materials.workflow (7202 bytes, 00b1bc...) equals 0e81e79c workflow (with push trigger), not current 87146549 workflow (7156 bytes, f3cc...), because 87146549 removed the push trigger after the run; expected and documented.",
+      "tsconfig_note": "tsconfig.json material (419 bytes, 9d370d...) equals HEAD git blob; Windows worktree has CRLF (core.autocrlf=true) giving a different local byte hash, but committed blob is LF and macOS checkout matched the recorded hash.",
+      "input_identity_note": "CLI code, tests, bun.lock, package.json, tsconfig, cli/ts/package.json are identical between 0e81e79c and 87146549 (and since 6ef29489); tested inputs equal current HEAD inputs."
+    },
+    "test_results": {
+      "cli_tests": {
+        "pass_count": 265,
+        "skip_count": 7,
+        "fail_count": 0,
+        "expect_calls": 1453,
+        "tests": 272,
+        "files": 37,
+        "seconds": 2.62,
+        "exit": 0,
+        "log": "logs/cli-tests.log",
+        "log_bytes": 26520,
+        "log_sha256": "c2b9dab8ff666942e5dfc38122e1b6924648c92d6ea7ba648a77c0c0338031c1",
+        "unique_fail_markers": 0,
+        "unique_skip_tests": 7,
+        "distinct_test_groups": 37
+      },
+      "focused": {
+        "pass_count": 30,
+        "skip_count": 0,
+        "fail_count": 0,
+        "expect_calls": 316,
+        "exit": 0,
+        "log_bytes": 3191,
+        "log_sha256": "987eaea668f947595ea0ade1cca9b3d6e8c0cc7cde667ae215a9aa5416ea0754"
+      },
+      "typecheck": {
+        "exit": 0,
+        "log_bytes": 78,
+        "log_sha256": "6a5b4383cc1e81f4a2314f1678dec4828eba6f2f8882cfdf189d4417e9d8de7a"
+      },
+      "install": {
+        "exit": 0,
+        "log_bytes": 107,
+        "log_sha256": "a2752c862c22fe0d03775659e201d5c7bcc4b16853b5071126d28d5a91d3d002"
+      },
+      "docs": {
+        "exit": 0,
+        "log_bytes": 77,
+        "log_sha256": "d01009491ce33d3b2929579fd20d42177e570a6a223f6a7baeaa0301b014a3a8"
+      },
+      "usedocs": {
+        "exit": 0,
+        "log_bytes": 80,
+        "log_sha256": "88d39520c2581e7595022d8397def4dbf51a11aa1564ed556128cc47749fe03c"
+      },
+      "layout": {
+        "exit": 0,
+        "log_bytes": 79,
+        "log_sha256": "2ab83eb0f64ad1f19e692678749e3675e58bbccf2d1904cd97b6246b4236541f"
+      },
+      "skips": [
+        {
+          "test": "Windows 探测超时经 cmd 代理时终止整棵进程树，不遗留孤儿",
+          "reason": "test.skipIf(process.platform !== 'win32') in cli/ts/src/ui/git.test.ts"
+        },
+        {
+          "test": "Windows 输出超过 64KiB 上限时终止整棵进程树，不遗留孤儿",
+          "reason": "test.skipIf(process.platform !== 'win32') in cli/ts/src/ui/git.test.ts"
+        },
+        {
+          "test": "fish 在安装时复用白名单并可取消激活",
+          "reason": "fish unavailable on runner (ci tools.fish=null; !windows && spawnSync('fish --version').status !== 0)"
+        },
+        {
+          "test": "fish 激活切换后恢复用户原函数，未激活取消无副作用",
+          "reason": "same fish availability gate in cli/ts/src/environments/activation.test.ts"
+        },
+        {
+          "test": "PowerShell 钩子失败时保留非零进程码，成功时不混入数字输出",
+          "reason": "test.skipIf(!windows) in activation.test.ts"
+        },
+        {
+          "test": "可选 MSYS Bash 在 Windows 同样按白名单激活和拒绝注入",
+          "reason": "test.skipIf(!windows || !process.env.XIAO_TEST_MSYS_BASH) in activation.test.ts"
+        },
+        {
+          "test": "主机工具链发现 > 环境门控：使用真实 clang 完成目标探测",
+          "reason": "test.skipIf(process.env.XIAO_TOOLCHAIN_SMOKE !== '1') in cli/ts/src/platform/toolchain.test.ts"
+        }
+      ],
+      "skip_summary": "7 skips = 2 Windows-only process-tree tests + 2 fish tests (fish not installed; ci tools.fish=null) + 1 Windows-only PowerShell hook + 1 Windows/MSYS-gated bash + 1 XIAO_TOOLCHAIN_SMOKE-gated real-clang smoke; zsh 5.9 installed, so zsh activation test actually ran and passed",
+      "cross_platform_reconciliation": {
+        "total": "272 tests/37 files on every platform; base 264 common passes",
+        "windows": {
+          "pass": 267,
+          "skip": 5,
+          "expect": 1353,
+          "reconciliation": "267 = 264 + 2 Windows process-tree + 1 PowerShell; skips = zsh + fish x2 + MSYS bash + smoke; 1353 = WSL 1343 + PowerShell 7 + Windows tree tests 2x3=6 - 3 non-Windows profile.test branch expects (bash/zsh install lines)"
+        },
+        "wsl": {
+          "pass": 264,
+          "skip": 8,
+          "expect": 1343,
+          "reconciliation": "264 = 264 common; skips = 2 Windows tree + zsh + fish x2 + PowerShell + MSYS + smoke"
+        },
+        "macos": {
+          "pass": 265,
+          "skip": 7,
+          "expect": 1453,
+          "reconciliation": "265 = 264 + zsh; skips = 2 Windows tree + fish x2 + PowerShell + MSYS + smoke; 1453 = WSL 1343 + 110 from the zsh activation test (9 vectors + deactivate = 10 checkActivation calls x 11 expects each)"
+        }
+      }
+    },
+    "script_review": {
+      "finalize": "finalize-macos-cli-suite.py scans receipt for key names/secrets/1MiB bound (truncates oversized logs head 256KiB + tail 512KiB with accounting; quarantines secret/oversize non-logs and records problems), parses Bun counts with ANSI strip and last-match, records outcomes/exits/log hashes/host/tools/materials/artifact metadata, writes summary.json/ci.json/omitted.json/index.json, exits nonzero on problems. This run: 17 indexed files, 0 omitted, 0 problems.",
+      "verify": "verify-macos-cli-suite.py checks schema, release_authorized=false, problems=[], runner macOS/ARM64 and host Darwin/arm64, workflow/run/attempt/artifact identity, summary hash in ci.json, index coverage and file hashes, <1MiB/secret patterns, exit files vs outcomes, log bytes/sha256 and parsed Bun counts, overall_passed/status consistency, and --require-pass. Independent rerun from repo root and with --receipt . --require-pass both OK.",
+      "limitations": "verify checks internal receipt consistency; it does not recompute ci.materials against a checkout, verify ci.sha against GitHub API, or bind the GitHub artifact digest. This review established authenticity externally via GitHub API run/artifact digest, downloaded zip byte comparison, and run log; local verify alone is not provenance proof. README only claims local verify passed, so no overclaim."
+    },
+    "old_evidence_and_scope": {
+      "product_code_changed": false,
+      "test_code_changed": false,
+      "assertions_weakened": false,
+      "old_evidence_preserved": "git diff 6ef29489..87146549 under docs/DevDocs/assets/23c/entry-20261215 shows only cli-suite/README.md (+1 appended pointer line) and cli-suite/summary.json (worktree_state wording in 98511b0e, prior review commit) plus the new macos-v1 directory; all existing cli-suite logs and other 23C evidence (macos-deep-cfg, ir-growth-64m, tls-cancel/crypto-cli/checks, etc.) are byte-identical. 0e81e79c and 87146549 themselves only add macos-v1 files/workflow and append README; 87146549 replaces the 0e81e79c template README (same-batch new file) and removes the push trigger.",
+      "assertion_basis": "No test or product file changed in either commit; the suite executed at 0e81e79c is identical to HEAD; skip set matches existing skipIf gates exactly; log has 0 fail markers and 265 pass/7 skip."
+    },
+    "readme_and_links": {
+      "macos_v1_readme": "12 lines; run/attempt/head/runner/artifact, success, counts, skips (fish null; zsh executed), typecheck/focused/docs gates, tools, log inventory (<1MiB, untruncated, no secret patterns), temporary push removal and dispatch note, and explicit non-coverage (real Rust/LLVM/xiao-core, full macOS 1B/material matrix, EH/TAPI/resource hard bounds, release). Numbers match logs/ci/summary.",
+      "parent_readme": "appends one line linking macos-v1/README.md and summarizing run 49919449201 counts/gates; link resolves.",
+      "links_checked": "macos-v1 README workflow link ../../../../../../../.github/workflows/macos-cli-suite.yml resolves; parent link macos-v1/README.md resolves.",
+      "minor_note": "cli-suite/README.md:4 still says 37 files / 270 tests, matching the 21cf343f-era baseline described on line 3; the current suite after C13's 2 added tests is 272 on all three platforms (new macos-v1 README states 272). Historical baseline wording, non-blocking."
+    },
+    "ci": {
+      "0e81e79c_workspace_gates": {
+        "run_id": "49919450493",
+        "workflow": "Xiao workspace gates",
+        "event": "push",
+        "head_sha": "0e81e79ceba8d4a69985f946f1061796798b6901",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-16T22:33:56Z",
+        "counted_as_pass": true
+      },
+      "87146549_workspace_gates": {
+        "run_id": "49922325279",
+        "workflow": "Xiao workspace gates",
+        "event": "push",
+        "head_sha": "87146549aa8cc78734be607ce15f7776da986e15",
+        "status_at_2026_12_16T22_38Z": "in_progress",
+        "conclusion": null,
+        "jobs": "only Linux workspace gates (started 22:35:20Z, in_progress at 22:38:29Z)",
+        "counted_as_pass": false,
+        "note": "status at review time; final state must be rechecked; in_progress not counted as pass"
+      },
+      "runs_for_87146549_head": 1,
+      "maintenance_triggered": false,
+      "maintenance_basis": "gh api actions/runs?head_sha=87146549... returns only workspace gates 49922325279; workspace-gates push.paths includes docs/**, while maintenance-regression paths do not match this batch's docs/23c + workflow file"
+    },
+    "observed_minor_notes": [
+      "7 skips = 2 Windows-only process-tree + 2 fish (not installed; fish null) + 1 Windows-only PowerShell + 1 Windows/MSYS-gated bash + 1 env-gated real-clang smoke; README says fish null causes related skips and lists 7, commit message abbreviates fish as skip cause, but the log list matches the code gates exactly.",
+      "Cross-platform expect counts reconcile exactly: WSL base 1343; macOS 1453 = 1343 + 110 zsh test (10 checkActivation x 11 expects); Windows 1353 = 1343 + PowerShell 7 + 2 Windows tree tests x3 - 3 non-Windows profile.test branch expects.",
+      "cli-suite/README.md:4 says 37 files / 270 tests (baseline 21cf343f-era scope); current suite is 272 after C13's 2 tests; historical wording, non-blocking.",
+      "verify-macos-cli-suite.py is consistency-only and does not check GitHub artifact digest/materials against checkout; authenticity was independently confirmed via API digest, downloaded zip comparison, and run log this round.",
+      "workflow is now dispatch-only and cannot be manually dispatched before reaching the default branch (README states this); run 49919449201 legitimately ran via the temporary push trigger at 0e81e79c.",
+      "actions/checkout@v7 and upload-artifact@v6 resolved in the run log; actionlint 1.7.7 exits 0; action tags are not SHA-pinned, consistent with existing repo workflow style.",
+      "87146549 workspace gates 49922325279 was still in_progress (Linux job started 22:35:20Z) at review time and is not counted as pass; only one run exists for this head; maintenance-regression not triggered."
+    ],
+    "new_findings": [],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix (Windows/WSL/macOS full CLI suite now 0 fail)",
+        "R7 limited TAPI schema and system dylib content closure",
+        "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
+      ],
+      "low": [],
+      "stage_23e_allowed": false
+    },
+    "conclusions": "0e81e79c/87146549 add and import macOS arm64 full CLI suite evidence from run 49919449201. Evidence is authentic (GitHub API zip digest matches downloaded zip; 18 artifact files byte-identical to committed files; run log checkout SHA 0e81e79c and verify output match), tested inputs equal HEAD inputs, old evidence logs are unchanged, no product/test changes or weakened assertions, and the workflow is now dispatch-only. 265 pass/7 skip/0 fail/1453 expect reconciles exactly with Windows 267/5/1353 and WSL 264/8/1343 via platform-gated tests. No new findings; C13 remains closed. 0e81e79c gates succeeded; 87146549 gates were in_progress at review time and are not counted as pass. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E blocked.",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "independent_checks": "review.json#/macos_cli_suite_reassessment",
+    "input_inventory": "review.json#/macos_cli_suite_reassessment"
+  },
+  "final_23c_review_87146549": {
+    "reviewed_head": "87146549aa8cc78734be607ce15f7776da986e15",
+    "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
+    "evidence_commit": "87146549aa8cc78734be607ce15f7776da986e15",
+    "assessments": "review.json#/macos_cli_suite_reassessment",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency/material closure and material-change cache matrix (incl. macOS 1B)",
+        "R3 trusted-local TOCTOU and non-pinned rustc provenance (written acceptance only)",
+        "R5 source provenance 236/282 unproven, licensing/signature trust root, named final review; scope B/C not granted"
+      ],
+      "medium": [
+        "R4 remaining evidence: Windows actual ir-growth-or-size at >64MiB (guard preempts), obfuscated internal resource zero, macOS 1B/cache/fault, actual EH load, power-loss/FS-crash, full lifecycle/fault matrix (Windows/WSL/macOS full CLI suite now 0 fail)",
         "R7 limited TAPI schema and system dylib content closure",
         "R8 whole-input Vec/cooperative deadline and hard compiler RSS upper-bound proof"
       ],
