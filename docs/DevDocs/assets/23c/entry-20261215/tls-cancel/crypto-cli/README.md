@@ -29,7 +29,7 @@ stdout 末六行重建字节并断言精确等于 `b"secure"`（hex `73656375726
 `expected_response_body_hex`、`peer_response_body_hex` 与 `response_body_exact=true`。
 FLA 与 plain 的 stdout/stderr/exit 逐字一致，FLA 计数 >0（23 次变换），HTTP 组件/归档
 摘要与 `23c-128x-64MiB-300s-1GiB-v1` 内嵌身份校验，缓存 miss→hit 且 EXE SHA 一致。
-v3 探针仅断言状态与长度，原结果及源码保留不改写。
+v3 探针仅断言状态与长度；`probe.py` 在 v4 已原地更新为逐字节断言，v3 旧探针源码快照保存为 [probe-v3.py](probe-v3.py)（取自 commit `426437f3`），v3 结果与生成源码未改写。
 
 信任失败：临时自签 RSA 证书，SAN 名称匹配，证书有效期 2026-01-01 至 2028-01-01，
 覆盖夹具固定墙钟；不加入信任根。预期 recoverable `HTTP_TLS_FAILED`、exit 3，
@@ -62,7 +62,7 @@ close/drain 证据仍保留在 [上批回执](../README.md)。
 - `default-omitted`：省略 `-o` 产出 `build/obfuscation-example.exe`，无扩展名裸名不存在。
 
 原始构建/运行 stdout/stderr、exit、输出存在性与产物 SHA 见该目录；
-[probe-example.py](probe-example.py) 与 [Windows 示例摘要](obfuscation-example-windows/summary.json) 可复现（本地 `.cmd` 包装因仓库 `.gitignore` 的 `*.cmd` 规则未入库）。
+[probe-example.py](probe-example.py) 与 [Windows 示例摘要](obfuscation-example-windows/summary.json) 可复现；完整复现命令见 [windows-v4-commands.txt](windows-v4-commands.txt)（本地 `.cmd` 包装因仓库 `.gitignore` 的 `*.cmd` 规则未入库）。
 初次本机尝试在构建前因 Git Bash PATH/工具链环境失败，原始记录保留在
 `obfuscation-example-windows-initial-gitbash-path/` 与
 `obfuscation-example-windows-initial-link-probe/`；最终结果在干净 Windows PATH + VsDevCmd
@@ -79,7 +79,7 @@ close/drain 证据仍保留在 [上批回执](../README.md)。
 v4 沿用同一材料摘要且未重建夹具；`https.xiao` 改为打印响应正文字节
 （Windows 收据 `8827b404c4c70359a683d628ddd60115808cad0069fc8a134d034c9a26c52399`，
 WSL LF 收据 `8c8667f7d17b2c443ae23e96a350e70262f5860e5756083afd7609efaff69d05`），
-v3 源码与结果保留原字节。
+v3 结果与生成的 `https.xiao` 保留原字节；旧 v3 探针源码见 [probe-v3.py](probe-v3.py)。
 
 [probe.py](probe.py) 使用实际 CLI argv、独立工作目录/缓存/XIAO_HOME；`--sources https`
 仅运行本批 TLS 集合。参数 `--repo --core --runtime --sdk --manifest --work --receipt`
@@ -88,7 +88,7 @@ v3 源码与结果保留原字节。
 `windows-capabilities-v4/`、`linux-capabilities-v4/`。逐次响应 JSON、构建/运行
 stdout/stderr、exit、内嵌身份与 SHA 位于上表目录；[verify-v4.py](verify-v4.py) 独立复核
 缓存、身份、正文逐字节与能力断言并写入 [checks/v4-verification.json](checks/v4-verification.json)。
-Windows 复现命令记录在 [windows-v4-command.log](windows-v4-command.log)（含 Git `usr\bin` 的 OpenSSL 路径；本地 `run-windows-v4.cmd` 包装因 `*.cmd` 忽略未入库）。所有网络连接只在本机回环。
+Windows 复现命令记录在 [windows-v4-commands.txt](windows-v4-commands.txt)（含 Git `usr\bin` 的 OpenSSL 路径；本地 `.cmd` 包装因 `*.cmd` 忽略未入库）；[windows-v4-command.log](windows-v4-command.log) 仅为执行包装的原始输出（VsDevCmd 横幅与 `vswhere.exe` 警告），不含命令本身。所有网络连接只在本机回环。
 夹具通过宿主内部测试变量安装固定根和时间，不依赖给 Xiao 程序 environment 能力。
 私钥仅在临时工作目录，未复制进本批证据。
 

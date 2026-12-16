@@ -1,0 +1,13 @@
+# 23C-C2 Windows 复现命令（从本机临时 .cmd 包装逐行抄录；不含密钥）
+# 前置：Visual Studio 2026 Developer Command Prompt (x64) 与 Git usr\bin 中的 OpenSSL 在 PATH 中。
+set CARGO_BUILD_JOBS=2
+set PATH=%PATH%;D:\Program Dev\Git\usr\bin
+
+# 1) 示例文档实测（4 构建/4 运行：plain.exe / obfuscated.exe / 显式无扩展名 / 省略 -o 默认名）
+python docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe-example.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c4a-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23c-c2-example-win --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/obfuscation-example-windows
+
+# 2) TLS v4（HTTPS 成功/不受信证书/取消 + 正文 b"secure" 逐字节断言）
+python docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe.py --sources https --repo D:/project/Xiao/Xiao --core D:/Temp/23c4a-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --sdk D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23ctls-cap-win-v4 --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-v4
+
+# 3) 能力正负例 v4（12 次实际 CLI）
+python docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe-capabilities.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c4a-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23ctls-cap-win-v4caps --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-capabilities-v4
