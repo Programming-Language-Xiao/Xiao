@@ -1,0 +1,5215 @@
+{
+  "scope": "23C-TXN-KILL actual Bun CLI process-tree kill/interruption and recovery; process kill only, NOT power-loss/filesystem-journal/hardware proof",
+  "platform": "linux",
+  "materials": {
+    "repo_head": "e2dee4a01ae92bafaa3721d718e9f93ffd523fc3",
+    "core_path": "/root/23c6-build/xiao-core",
+    "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+    "runtime_path": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+    "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+    "manifest_path": "/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json",
+    "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "sdk": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64",
+    "bun_path": "/root/23b2-tools/bun-linux-x64/bun",
+    "plugin_path": "/root/23b-observer-build/Obfuscator.so",
+    "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+    "opt_sha256": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26",
+    "clang_sha256": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e",
+    "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+    "source": "def choose(bool flag) -> int\n    if flag\n        return 1\n    return 0\n\nvalue = 0\nwhile value < 4\n    print(choose(value > 1))\n    value = value + 1\n",
+    "passes": [
+      "fla"
+    ],
+    "seed": "1",
+    "optimization": 0,
+    "kit_budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+    "target": "host",
+    "host": {
+      "python": "3.14.4",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "os_name": "posix"
+    },
+    "bun_version": "1.4.5",
+    "bun_version_exit": 0,
+    "manifest_roles": [
+      "opt",
+      "clang",
+      "sdk-tool",
+      "llvm-as",
+      "llc",
+      "plugin",
+      "sdk-config",
+      "dependency",
+      "dependency",
+      "dependency",
+      "dependency",
+      "dependency",
+      "dependency",
+      "linker"
+    ]
+  },
+  "reference": {
+    "plain": {
+      "work_dir": "/root/23c-txn-kill-linux/reference-plain",
+      "exe_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+      "exe_size": 7393624,
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": "",
+        "seconds": 0.003
+      },
+      "has_obfuscation_magic": 0,
+      "cache_dir_exists": false,
+      "build": {
+        "argv": [
+          "/root/23b2-tools/bun-linux-x64/bun",
+          "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+          "build",
+          "/root/23c-txn-kill-linux/reference-plain/control.xiao",
+          "-o",
+          "/root/23c-txn-kill-linux/reference-plain/out.exe",
+          "-O0",
+          "--json"
+        ],
+        "exit": 0,
+        "seconds": 1.812,
+        "response": {
+          "stdout_bytes": 2137,
+          "stdout_sha256": "f2d3f7801a5cc9f8cca666e1d9d680389a330f862c6145f370b0c13ffa2150f1",
+          "type": "result",
+          "exit_code": 0,
+          "exit_name": "success"
+        },
+        "stdout_log": "reference-plain.stdout.log",
+        "stderr_log": "reference-plain.stderr.log",
+        "stderr_size": 0
+      }
+    },
+    "obf": {
+      "work_dir": "/root/23c-txn-kill-linux/reference-obf",
+      "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+      "exe_size": 8123656,
+      "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+      "identity_summary": {
+        "domain": "xiao.obfuscation.v1",
+        "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+        "parameters_version": 1,
+        "config": {
+          "passes": [
+            "fla"
+          ],
+          "schema_version": 1,
+          "seed": "1"
+        },
+        "codegen": 33,
+        "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+        "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+        "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+        "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+        "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+        "optimization": 0,
+        "report_passes": [
+          {
+            "pass": "fla",
+            "changed_functions": 2,
+            "function_records": 2
+          }
+        ]
+      },
+      "identity_validation": {
+        "valid": true,
+        "checks": {
+          "domain": true,
+          "config": true,
+          "core_sha256": true,
+          "source_sha256": true,
+          "budget_policy": true,
+          "final_ir": true,
+          "fla_changed": true,
+          "runtime_sha_bound": true,
+          "payload_digest": true
+        }
+      },
+      "cache_key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+      "cache": {
+        "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "success_json_size": 291659,
+        "success_json_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+        "record_identity_keys": [
+          "budget_policy",
+          "codegen",
+          "config",
+          "core_sha256",
+          "domain",
+          "excluded_startup",
+          "final_ir_sha256",
+          "optimization",
+          "optimization_removed",
+          "parameters_version",
+          "pipeline",
+          "report",
+          "runtime_link_inputs",
+          "rustc_version",
+          "source_ir_sha256",
+          "source_sha256",
+          "startup_sha256",
+          "target",
+          "tools"
+        ],
+        "record_identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "record_identity_compact_equals_key": true,
+        "embedded_payload_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      },
+      "miss": {
+        "argv": [
+          "/root/23b2-tools/bun-linux-x64/bun",
+          "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+          "build",
+          "/root/23c-txn-kill-linux/reference-obf/control.xiao",
+          "-o",
+          "/root/23c-txn-kill-linux/reference-obf/out.exe",
+          "-O0",
+          "--json",
+          "-fla",
+          "--obf-seed",
+          "1"
+        ],
+        "exit": 0,
+        "seconds": 32.378,
+        "response": {
+          "stdout_bytes": 514,
+          "stdout_sha256": "062863b11745511e48f7bc42684399a5cfe6e317677ffeff3f007c892332465d",
+          "type": "result",
+          "exit_code": 0,
+          "exit_name": "success",
+          "obfuscation": {
+            "cache_hit": false,
+            "domain": "xiao.obfuscation.v1",
+            "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "parameters_version": 1,
+            "passes": [
+              "fla"
+            ],
+            "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+            "published": true
+          }
+        },
+        "stdout_log": "reference-obf-miss.stdout.log",
+        "stderr_log": "reference-obf-miss.stderr.log",
+        "stderr_size": 0
+      },
+      "hit": {
+        "argv": [
+          "/root/23b2-tools/bun-linux-x64/bun",
+          "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+          "build",
+          "/root/23c-txn-kill-linux/reference-obf/control.xiao",
+          "-o",
+          "/root/23c-txn-kill-linux/reference-obf/out.exe",
+          "-O0",
+          "--json",
+          "-fla",
+          "--obf-seed",
+          "1"
+        ],
+        "exit": 0,
+        "seconds": 28.957,
+        "response": {
+          "stdout_bytes": 513,
+          "stdout_sha256": "6db752678ff5b6daa4ff1cad35066a3c161ce4c5ea3855bf92c5664465391a36",
+          "type": "result",
+          "exit_code": 0,
+          "exit_name": "success",
+          "obfuscation": {
+            "cache_hit": true,
+            "domain": "xiao.obfuscation.v1",
+            "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "parameters_version": 1,
+            "passes": [
+              "fla"
+            ],
+            "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+            "published": true
+          }
+        },
+        "stdout_log": "reference-obf-hit.stdout.log",
+        "stderr_log": "reference-obf-hit.stderr.log",
+        "stderr_size": 0
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": "",
+        "seconds": 0.003
+      },
+      "run_repeat": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": "",
+        "seconds": 0.002
+      },
+      "identity_file": "reference-obf.identity.json"
+    },
+    "expected_old_exe_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+    "expected_new_exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+    "expected_identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+    "expected_cache_key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+  },
+  "cases": [
+    {
+      "case": "pre-staging",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill while xiao-core running before any staging dir exists (pre-staging/frontend/preflight)",
+      "trigger": "pre_staging",
+      "kill_style": "tree",
+      "kill_method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "core_alive": true,
+        "descendants": [
+          {
+            "pid": 1509,
+            "ppid": 1452,
+            "name": "xiao-core",
+            "role": "core",
+            "pgrp": 1452,
+            "state": "S"
+          }
+        ]
+      },
+      "actual_phase": "pre-publish-pre-staging",
+      "timeline_file": "case-pre-staging.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 0.913,
+        "pre_kill": {
+          "t": 0.899,
+          "trigger_meta": {
+            "core_alive": true,
+            "descendants": [
+              {
+                "pid": 1509,
+                "ppid": 1452,
+                "name": "xiao-core",
+                "role": "core",
+                "pgrp": 1452,
+                "state": "S"
+              }
+            ]
+          },
+          "state": {
+            "output": {
+              "exists": true,
+              "size": 7393624,
+              "mtime_ns": 1797442874784725368,
+              "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+            },
+            "staging": [],
+            "cache": [],
+            "cache_root_exists": false
+          },
+          "procs": [
+            {
+              "pid": 1509,
+              "ppid": 1452,
+              "name": "xiao-core",
+              "role": "core",
+              "pgrp": 1452,
+              "state": "S",
+              "cmdline": "/root/23c6-build/xiao-core",
+              "cwd": "/root/23c-txn-kill-linux/cases/pre-staging"
+            }
+          ]
+        },
+        "kill_command": {
+          "method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+          "targets": [
+            {
+              "pid": 1452,
+              "name": "bun",
+              "pgrp": null,
+              "signal": "SIGKILL"
+            },
+            {
+              "pid": 1509,
+              "name": "xiao-core",
+              "pgrp": 1452,
+              "signal": "SIGKILL"
+            }
+          ],
+          "survivors": [],
+          "seconds": 0.0138
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-pre-staging.killed.stdout.log",
+        "killed_stderr_log": "case-pre-staging.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "output_size": 7393624,
+        "output_equals_old_plain": true,
+        "output_equals_expected_new": false,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "new_exe_run": null,
+        "identity_valid": null,
+        "identity_validation": {
+          "valid": null,
+          "reason": "old plain EXE has no embedded identity (expected)"
+        },
+        "identity_sha256": null,
+        "identity_summary": null,
+        "identity_file": null,
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/pre-staging.exe",
+        "snapshot_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "staging": [],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/pre-staging/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/pre-staging/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 32.194,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "f5325bc25c8cde81ef4a688ffcd9c771968730aa9d169247d55ece9096a9862a",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-pre-staging.recovery.stdout.log",
+          "stderr_log": "case-pre-staging.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-pre-staging.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/pre-staging/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/pre-staging/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/pre-staging/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.827,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "060c45d3be83db08c363e53405a434dd455d9f1e46831cc4b017f37f9b51829c",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-pre-staging.repeat.stdout.log",
+          "stderr_log": "case-pre-staging.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [],
+        "after_recovery": [],
+        "unchanged_check": [],
+        "note": "no stale staging before recovery"
+      }
+    },
+    {
+      "case": "staging-early",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill after staging/input.ll exists and before optimized.ll / artifact",
+      "trigger": "staging_early",
+      "kill_style": "tree",
+      "kill_method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "files": {
+          "input.ll": 20967
+        },
+        "descendants": [
+          {
+            "pid": 1770,
+            "ppid": 1711,
+            "name": "xiao-core",
+            "role": "core",
+            "pgrp": 1711,
+            "state": "S"
+          }
+        ]
+      },
+      "actual_phase": "pre-publish-staging-early",
+      "timeline_file": "case-staging-early.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 3.753,
+        "pre_kill": {
+          "t": 3.728,
+          "trigger_meta": {
+            "files": {
+              "input.ll": 20967
+            },
+            "descendants": [
+              {
+                "pid": 1770,
+                "ppid": 1711,
+                "name": "xiao-core",
+                "role": "core",
+                "pgrp": 1711,
+                "state": "S"
+              }
+            ]
+          },
+          "state": {
+            "output": {
+              "exists": true,
+              "size": 7393624,
+              "mtime_ns": 1797442937470275757,
+              "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+            },
+            "staging": [
+              {
+                "name": ".xiao-obf-1770-0",
+                "files": [
+                  {
+                    "path": "input.ll",
+                    "size": 20967
+                  }
+                ]
+              }
+            ],
+            "cache": [],
+            "cache_root_exists": false
+          },
+          "procs": [
+            {
+              "pid": 1770,
+              "ppid": 1711,
+              "name": "xiao-core",
+              "role": "core",
+              "pgrp": 1711,
+              "state": "S",
+              "cmdline": "/root/23c6-build/xiao-core",
+              "cwd": "/root/23c-txn-kill-linux/cases/staging-early"
+            }
+          ]
+        },
+        "kill_command": {
+          "method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+          "targets": [
+            {
+              "pid": 1711,
+              "name": "bun",
+              "pgrp": null,
+              "signal": "SIGKILL"
+            },
+            {
+              "pid": 1770,
+              "name": "xiao-core",
+              "pgrp": 1711,
+              "signal": "SIGKILL"
+            }
+          ],
+          "survivors": [],
+          "seconds": 0.0029
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-staging-early.killed.stdout.log",
+        "killed_stderr_log": "case-staging-early.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "output_size": 7393624,
+        "output_equals_old_plain": true,
+        "output_equals_expected_new": false,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        },
+        "new_exe_run": null,
+        "identity_valid": null,
+        "identity_validation": {
+          "valid": null,
+          "reason": "old plain EXE has no embedded identity (expected)"
+        },
+        "identity_sha256": null,
+        "identity_summary": null,
+        "identity_file": null,
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/staging-early.exe",
+        "snapshot_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "staging": [
+          {
+            "dir": ".xiao-obf-1770-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staging-early/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staging-early/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.983,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "da47618dfad7e79d412ece2837da43dfdf768a02a6c453c31da53cae00e6c948",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staging-early.recovery.stdout.log",
+          "stderr_log": "case-staging-early.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-staging-early.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/staging-early/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staging-early/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staging-early/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 29.124,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "a6a04f0a0c60fe2b51755542688c9b490cbdbf45e0563faf4b6037e01eaaa8d0",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staging-early.repeat.stdout.log",
+          "stderr_log": "case-staging-early.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-1770-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-1770-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-1770-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "staging-obf-opt",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill while optimized.ll exists, obfuscated.ll not yet complete (obfuscation opt/link-identity stage)",
+      "trigger": "staging_obf_opt",
+      "kill_style": "tree",
+      "kill_method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "files": {
+          "input.ll": 20967,
+          "optimized.ll": 25999
+        },
+        "live_tools": [],
+        "matched_wait": 0.502
+      },
+      "actual_phase": "pre-publish-staging-obf-opt",
+      "timeline_file": "case-staging-obf-opt.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 9.503,
+        "pre_kill": {
+          "t": 9.489,
+          "trigger_meta": {
+            "files": {
+              "input.ll": 20967,
+              "optimized.ll": 25999
+            },
+            "live_tools": [],
+            "matched_wait": 0.502
+          },
+          "state": {
+            "output": {
+              "exists": true,
+              "size": 7393624,
+              "mtime_ns": 1797443003071958328,
+              "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+            },
+            "staging": [
+              {
+                "name": ".xiao-obf-2045-0",
+                "files": [
+                  {
+                    "path": "input.ll",
+                    "size": 20967
+                  },
+                  {
+                    "path": "optimized.ll",
+                    "size": 25999
+                  }
+                ]
+              }
+            ],
+            "cache": [],
+            "cache_root_exists": false
+          },
+          "procs": [
+            {
+              "pid": 2045,
+              "ppid": 1986,
+              "name": "xiao-core",
+              "role": "core",
+              "pgrp": 1986,
+              "state": "S",
+              "cmdline": "/root/23c6-build/xiao-core",
+              "cwd": "/root/23c-txn-kill-linux/cases/staging-obf-opt"
+            }
+          ]
+        },
+        "kill_command": {
+          "method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+          "targets": [
+            {
+              "pid": 1986,
+              "name": "bun",
+              "pgrp": null,
+              "signal": "SIGKILL"
+            },
+            {
+              "pid": 2045,
+              "name": "xiao-core",
+              "pgrp": 1986,
+              "signal": "SIGKILL"
+            }
+          ],
+          "survivors": [],
+          "seconds": 0.0028
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-staging-obf-opt.killed.stdout.log",
+        "killed_stderr_log": "case-staging-obf-opt.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "output_size": 7393624,
+        "output_equals_old_plain": true,
+        "output_equals_expected_new": false,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "new_exe_run": null,
+        "identity_valid": null,
+        "identity_validation": {
+          "valid": null,
+          "reason": "old plain EXE has no embedded identity (expected)"
+        },
+        "identity_sha256": null,
+        "identity_summary": null,
+        "identity_file": null,
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/staging-obf-opt.exe",
+        "snapshot_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "staging": [
+          {
+            "dir": ".xiao-obf-2045-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staging-obf-opt/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staging-obf-opt/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.96,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "df1eb87c069ac570406f0cfd05946f531dd118daff0ef6f975a0bc1bc5d768fb",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staging-obf-opt.recovery.stdout.log",
+          "stderr_log": "case-staging-obf-opt.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-staging-obf-opt.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/staging-obf-opt/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staging-obf-opt/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staging-obf-opt/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.988,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "37171cf454738302ac7a4bb8dfe9c14013319ec54447a8ce13d0edb509264f6c",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staging-obf-opt.repeat.stdout.log",
+          "stderr_log": "case-staging-obf-opt.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-2045-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-2045-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-2045-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "staging-embedded",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill after embedded.ll exists before link artifact",
+      "trigger": "staging_embedded",
+      "kill_style": "tree",
+      "kill_method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "files": {
+          "embedded.ll": 1095911,
+          "input.ll": 20967,
+          "obfuscated.ll": 221162,
+          "optimized.ll": 25999,
+          "report.json": 2972
+        },
+        "descendants": [
+          {
+            "pid": 2317,
+            "ppid": 2260,
+            "name": "xiao-core",
+            "role": "core",
+            "pgrp": 2260,
+            "state": "S"
+          }
+        ]
+      },
+      "actual_phase": "pre-publish-staging-embedded",
+      "timeline_file": "case-staging-embedded.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 20.186,
+        "pre_kill": {
+          "t": 20.162,
+          "trigger_meta": {
+            "files": {
+              "embedded.ll": 1095911,
+              "input.ll": 20967,
+              "obfuscated.ll": 221162,
+              "optimized.ll": 25999,
+              "report.json": 2972
+            },
+            "descendants": [
+              {
+                "pid": 2317,
+                "ppid": 2260,
+                "name": "xiao-core",
+                "role": "core",
+                "pgrp": 2260,
+                "state": "S"
+              }
+            ]
+          },
+          "state": {
+            "output": {
+              "exists": true,
+              "size": 7393624,
+              "mtime_ns": 1797443074260893640,
+              "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+            },
+            "staging": [
+              {
+                "name": ".xiao-obf-2317-0",
+                "files": [
+                  {
+                    "path": "embedded.ll",
+                    "size": 1095911
+                  },
+                  {
+                    "path": "input.ll",
+                    "size": 20967
+                  },
+                  {
+                    "path": "obfuscated.ll",
+                    "size": 221162
+                  },
+                  {
+                    "path": "optimized.ll",
+                    "size": 25999
+                  },
+                  {
+                    "path": "report.json",
+                    "size": 2972
+                  }
+                ]
+              }
+            ],
+            "cache": [],
+            "cache_root_exists": false
+          },
+          "procs": [
+            {
+              "pid": 2317,
+              "ppid": 2260,
+              "name": "xiao-core",
+              "role": "core",
+              "pgrp": 2260,
+              "state": "S",
+              "cmdline": "/root/23c6-build/xiao-core",
+              "cwd": "/root/23c-txn-kill-linux/cases/staging-embedded"
+            }
+          ]
+        },
+        "kill_command": {
+          "method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+          "targets": [
+            {
+              "pid": 2260,
+              "name": "bun",
+              "pgrp": null,
+              "signal": "SIGKILL"
+            },
+            {
+              "pid": 2317,
+              "name": "xiao-core",
+              "pgrp": 2260,
+              "signal": "SIGKILL"
+            }
+          ],
+          "survivors": [],
+          "seconds": 0.0029
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-staging-embedded.killed.stdout.log",
+        "killed_stderr_log": "case-staging-embedded.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "output_size": 7393624,
+        "output_equals_old_plain": true,
+        "output_equals_expected_new": false,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "new_exe_run": null,
+        "identity_valid": null,
+        "identity_validation": {
+          "valid": null,
+          "reason": "old plain EXE has no embedded identity (expected)"
+        },
+        "identity_sha256": null,
+        "identity_summary": null,
+        "identity_file": null,
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/staging-embedded.exe",
+        "snapshot_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "staging": [
+          {
+            "dir": ".xiao-obf-2317-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staging-embedded/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staging-embedded/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 32.21,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "a537155995285e95d71459ec97c2c34784d014468630645c34405291a820aa1e",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staging-embedded.recovery.stdout.log",
+          "stderr_log": "case-staging-embedded.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-staging-embedded.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/staging-embedded/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staging-embedded/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staging-embedded/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.859,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "8bc59bf048589d56134ce730b0e876be64b5708e025cf3647de12ffa66252b5f",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staging-embedded.repeat.stdout.log",
+          "stderr_log": "case-staging-embedded.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-2317-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-2317-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-2317-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "staged-artifact-pre-publish",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill after final staged artifact exists, before atomic rename replaces old EXE",
+      "trigger": "staged_artifact",
+      "kill_style": "tree",
+      "kill_method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "files": {
+          "artifact": 8123656,
+          "embedded.ll": 1095911,
+          "input.ll": 20967,
+          "obfuscated.ll": 221162,
+          "optimized.ll": 25999,
+          "report.json": 2972,
+          "xiao-build-2591-1797443179964624420-0.ll": 1095911,
+          "xiao-obfuscated-2591-1797443179965636627-1.o": 312360
+        },
+        "artifact_name": "artifact",
+        "staged_for": 0.15
+      },
+      "actual_phase": "pre-publish-final-artifact-staged",
+      "timeline_file": "case-staged-artifact-pre-publish.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 26.561,
+        "pre_kill": {
+          "t": 26.516,
+          "trigger_meta": {
+            "files": {
+              "artifact": 8123656,
+              "embedded.ll": 1095911,
+              "input.ll": 20967,
+              "obfuscated.ll": 221162,
+              "optimized.ll": 25999,
+              "report.json": 2972,
+              "xiao-build-2591-1797443179964624420-0.ll": 1095911,
+              "xiao-obfuscated-2591-1797443179965636627-1.o": 312360
+            },
+            "artifact_name": "artifact",
+            "staged_for": 0.15
+          },
+          "state": {
+            "output": {
+              "exists": true,
+              "size": 7393624,
+              "mtime_ns": 1797443156250269066,
+              "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+            },
+            "staging": [
+              {
+                "name": ".xiao-obf-2591-0",
+                "files": [
+                  {
+                    "path": "artifact",
+                    "size": 8123656
+                  },
+                  {
+                    "path": "embedded.ll",
+                    "size": 1095911
+                  },
+                  {
+                    "path": "input.ll",
+                    "size": 20967
+                  },
+                  {
+                    "path": "obfuscated.ll",
+                    "size": 221162
+                  },
+                  {
+                    "path": "optimized.ll",
+                    "size": 25999
+                  },
+                  {
+                    "path": "report.json",
+                    "size": 2972
+                  },
+                  {
+                    "path": "xiao-build-2591-1797443179964624420-0.ll",
+                    "size": 1095911
+                  },
+                  {
+                    "path": "xiao-obfuscated-2591-1797443179965636627-1.o",
+                    "size": 312360
+                  }
+                ]
+              }
+            ],
+            "cache": [],
+            "cache_root_exists": false
+          },
+          "procs": [
+            {
+              "pid": 2591,
+              "ppid": 2535,
+              "name": "xiao-core",
+              "role": "core",
+              "pgrp": 2535,
+              "state": "S",
+              "cmdline": "/root/23c6-build/xiao-core",
+              "cwd": "/root/23c-txn-kill-linux/cases/staged-artifact-pre-publish"
+            }
+          ],
+          "staged_artifact": {
+            "exists": true,
+            "size": 8123656,
+            "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "matches_expected_new": true,
+            "identity_valid": true,
+            "identity_reason": null
+          }
+        },
+        "kill_command": {
+          "method": "SIGKILL to enumerated process-tree pids (root + descendants)",
+          "targets": [
+            {
+              "pid": 2535,
+              "name": "bun",
+              "pgrp": null,
+              "signal": "SIGKILL"
+            },
+            {
+              "pid": 2591,
+              "name": "xiao-core",
+              "pgrp": 2535,
+              "signal": "SIGKILL"
+            }
+          ],
+          "survivors": [],
+          "seconds": 0.0027
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-staged-artifact-pre-publish.killed.stdout.log",
+        "killed_stderr_log": "case-staged-artifact-pre-publish.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "output_size": 7393624,
+        "output_equals_old_plain": true,
+        "output_equals_expected_new": false,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        },
+        "new_exe_run": null,
+        "identity_valid": null,
+        "identity_validation": {
+          "valid": null,
+          "reason": "old plain EXE has no embedded identity (expected)"
+        },
+        "identity_sha256": null,
+        "identity_summary": null,
+        "identity_file": null,
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/staged-artifact-pre-publish.exe",
+        "snapshot_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "staging": [
+          {
+            "dir": ".xiao-obf-2591-0",
+            "files": [
+              {
+                "path": "artifact",
+                "size": 8123656,
+                "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+              },
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              },
+              {
+                "path": "xiao-build-2591-1797443179964624420-0.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "xiao-obfuscated-2591-1797443179965636627-1.o",
+                "size": 312360,
+                "sha256": "35b09200805d7399a42bdde75f3f600937dd01626da54c7ab7e847f53775f338"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staged-artifact-pre-publish/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staged-artifact-pre-publish/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.99,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "26287132b572619a4554ddc05dffc1ea05e8e4e2090f411d89d2720b49713598",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staged-artifact-pre-publish.recovery.stdout.log",
+          "stderr_log": "case-staged-artifact-pre-publish.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-staged-artifact-pre-publish.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/staged-artifact-pre-publish/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/staged-artifact-pre-publish/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/staged-artifact-pre-publish/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 29.381,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "c33f3618445905439e0d3e4966c123650bfdce2cb02a744e07d0766df7fac701",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-staged-artifact-pre-publish.repeat.stdout.log",
+          "stderr_log": "case-staged-artifact-pre-publish.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-2591-0",
+            "files": [
+              {
+                "path": "artifact",
+                "size": 8123656,
+                "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+              },
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              },
+              {
+                "path": "xiao-build-2591-1797443179964624420-0.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "xiao-obfuscated-2591-1797443179965636627-1.o",
+                "size": 312360,
+                "sha256": "35b09200805d7399a42bdde75f3f600937dd01626da54c7ab7e847f53775f338"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-2591-0",
+            "files": [
+              {
+                "path": "artifact",
+                "size": 8123656,
+                "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+              },
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              },
+              {
+                "path": "xiao-build-2591-1797443179964624420-0.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "xiao-obfuscated-2591-1797443179965636627-1.o",
+                "size": 312360,
+                "sha256": "35b09200805d7399a42bdde75f3f600937dd01626da54c7ab7e847f53775f338"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-2591-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "publish-window-1",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill immediately when output changes (post-rename window; taskkill latency)",
+      "trigger": "output_changed",
+      "kill_style": "tree",
+      "kill_method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "tight_trigger": "output_changed",
+        "observed": "output-changed",
+        "pre_kill_quick": {
+          "t": 32.180678,
+          "observed": "output-changed",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797443271536677645
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": false,
+          "cache_entry_exists": false,
+          "cache_success_exists": false,
+          "descendants": [],
+          "t_kill_planned": 32.180759
+        }
+      },
+      "actual_phase": "post-publish-pre-cache",
+      "timeline_file": "case-publish-window-1.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 32.181,
+        "pre_kill": {
+          "t": 32.180678,
+          "observed": "output-changed",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797443271536677645
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": false,
+          "cache_entry_exists": false,
+          "cache_success_exists": false,
+          "descendants": [],
+          "t_kill_planned": 32.180759
+        },
+        "kill_command": {
+          "method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+          "pgid": 2846,
+          "delivered": true,
+          "error": null,
+          "seconds": 0.0014
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-publish-window-1.killed.stdout.log",
+        "killed_stderr_log": "case-publish-window-1.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "output_size": 8123656,
+        "output_equals_old_plain": false,
+        "output_equals_expected_new": true,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": null,
+        "new_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "identity_valid": true,
+        "identity_validation": {
+          "valid": true,
+          "checks": {
+            "domain": true,
+            "config": true,
+            "core_sha256": true,
+            "source_sha256": true,
+            "budget_policy": true,
+            "final_ir": true,
+            "fla_changed": true,
+            "runtime_sha_bound": true,
+            "payload_digest": true
+          }
+        },
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-publish-window-1.post-kill.identity.json",
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/publish-window-1.exe",
+        "snapshot_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "staging": [
+          {
+            "dir": ".xiao-obf-2904-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/publish-window-1/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/publish-window-1/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 32.166,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "13a79d694d7c3b70295c01b620fd1c41d3ac5364143e34e56b9225ea26e33e12",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-publish-window-1.recovery.stdout.log",
+          "stderr_log": "case-publish-window-1.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-publish-window-1.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/publish-window-1/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/publish-window-1/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/publish-window-1/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 29.038,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "07ef2f7c14cfc1bf5166448c50555f9beb16a24b0ba5764d56f62c64ad4129ca",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-publish-window-1.repeat.stdout.log",
+          "stderr_log": "case-publish-window-1.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-2904-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-2904-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-2904-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "publish-window-2",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill immediately when output changes using in-process tree termination to target post-rename/pre-cache window",
+      "trigger": "output_changed",
+      "kill_style": "fast",
+      "kill_method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "tight_trigger": "output_changed",
+        "observed": "output-changed",
+        "pre_kill_quick": {
+          "t": 33.514033,
+          "observed": "output-changed",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797444419662157128
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": false,
+          "cache_entry_exists": false,
+          "cache_success_exists": false,
+          "descendants": [],
+          "t_kill_planned": 33.514104
+        }
+      },
+      "actual_phase": "post-publish-pre-cache",
+      "timeline_file": "case-publish-window-2.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 33.514,
+        "pre_kill": {
+          "t": 33.514033,
+          "observed": "output-changed",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797444419662157128
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": false,
+          "cache_entry_exists": false,
+          "cache_success_exists": false,
+          "descendants": [],
+          "t_kill_planned": 33.514104
+        },
+        "kill_command": {
+          "method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+          "pgid": 516,
+          "delivered": true,
+          "error": null,
+          "seconds": 0.0015
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-publish-window-2.killed.stdout.log",
+        "killed_stderr_log": "case-publish-window-2.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "output_size": 8123656,
+        "output_equals_old_plain": false,
+        "output_equals_expected_new": true,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": null,
+        "new_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "identity_valid": true,
+        "identity_validation": {
+          "valid": true,
+          "checks": {
+            "domain": true,
+            "config": true,
+            "core_sha256": true,
+            "source_sha256": true,
+            "budget_policy": true,
+            "final_ir": true,
+            "fla_changed": true,
+            "runtime_sha_bound": true,
+            "payload_digest": true
+          }
+        },
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-publish-window-2.post-kill.identity.json",
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/publish-window-2.exe",
+        "snapshot_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "staging": [
+          {
+            "dir": ".xiao-obf-580-0",
+            "subdirs": [],
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/publish-window-2/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/publish-window-2/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 26.638,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "7cb15d32f7d679166c32fd2fc6e62ee8bad0db05f727a9ebd5e5bb7d2ad1cec6",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-publish-window-2.recovery.stdout.log",
+          "stderr_log": "case-publish-window-2.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-publish-window-2.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/publish-window-2/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/publish-window-2/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/publish-window-2/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 26.856,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "0529fa45063e72a6b05d182dfe63878ce5455a6c0880c0e47675d3faffc6a065",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-publish-window-2.repeat.stdout.log",
+          "stderr_log": "case-publish-window-2.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-580-0",
+            "subdirs": [],
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-580-0",
+            "subdirs": [],
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-580-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "publish-window-3",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill on first of output change / staging cache-entry / cache key publication",
+      "trigger": "cache_entry_or_output",
+      "kill_style": "fast",
+      "kill_method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "tight_trigger": "cache_entry_or_output",
+        "observed": "cache-entry",
+        "pre_kill_quick": {
+          "t": 32.620783,
+          "observed": "cache-entry",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797444506740796233
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": false,
+          "cache_entry_exists": true,
+          "cache_success_exists": false,
+          "descendants": [],
+          "t_kill_planned": 32.620903
+        }
+      },
+      "actual_phase": "post-publish-cache-staging",
+      "timeline_file": "case-publish-window-3.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 32.621,
+        "pre_kill": {
+          "t": 32.620783,
+          "observed": "cache-entry",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797444506740796233
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": false,
+          "cache_entry_exists": true,
+          "cache_success_exists": false,
+          "descendants": [],
+          "t_kill_planned": 32.620903
+        },
+        "kill_command": {
+          "method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+          "pgid": 842,
+          "delivered": true,
+          "error": null,
+          "seconds": 0.0013
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-publish-window-3.killed.stdout.log",
+        "killed_stderr_log": "case-publish-window-3.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "output_size": 8123656,
+        "output_equals_old_plain": false,
+        "output_equals_expected_new": true,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": null,
+        "new_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "identity_valid": true,
+        "identity_validation": {
+          "valid": true,
+          "checks": {
+            "domain": true,
+            "config": true,
+            "core_sha256": true,
+            "source_sha256": true,
+            "budget_policy": true,
+            "final_ir": true,
+            "fla_changed": true,
+            "runtime_sha_bound": true,
+            "payload_digest": true
+          }
+        },
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-publish-window-3.post-kill.identity.json",
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/publish-window-3.exe",
+        "snapshot_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "staging": [
+          {
+            "dir": ".xiao-obf-896-0",
+            "subdirs": [
+              "cache-entry"
+            ],
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/publish-window-3/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/publish-window-3/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 33.046,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "a03c7b67da98efc1ce90b283d839135e2b635f10719a4413a32d84fe65397ae0",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-publish-window-3.recovery.stdout.log",
+          "stderr_log": "case-publish-window-3.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-publish-window-3.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/publish-window-3/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/publish-window-3/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/publish-window-3/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 29.494,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "58dd2dfdfa6f28a1397ef7a2a2ec6f7a8c8b6c11f0b7535c0b851d34504b8e06",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-publish-window-3.repeat.stdout.log",
+          "stderr_log": "case-publish-window-3.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-896-0",
+            "subdirs": [
+              "cache-entry"
+            ],
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-896-0",
+            "subdirs": [
+              "cache-entry"
+            ],
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-896-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "post-cache-commit",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "kill on cache key publication (post-cache-commit vs process-exit race)",
+      "trigger": "cache_key_published",
+      "kill_style": "fast",
+      "kill_method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "tight_trigger": "cache_key_published",
+        "observed": "cache-key",
+        "pre_kill_quick": {
+          "t": 32.183779,
+          "observed": "cache-key",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797443553209263341
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": true,
+          "cache_entry_exists": false,
+          "cache_success_exists": true,
+          "descendants": [],
+          "t_kill_planned": 32.183843
+        }
+      },
+      "actual_phase": "post-cache-commit",
+      "timeline_file": "case-post-cache-commit.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 32.184,
+        "pre_kill": {
+          "t": 32.183779,
+          "observed": "cache-key",
+          "output_stat": {
+            "size": 8123656,
+            "mtime_ns": 1797443553209263341
+          },
+          "output_changed_from_old": true,
+          "cache_key_exists": true,
+          "cache_entry_exists": false,
+          "cache_success_exists": true,
+          "descendants": [],
+          "t_kill_planned": 32.183843
+        },
+        "kill_command": {
+          "method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+          "pgid": 3776,
+          "delivered": true,
+          "error": null,
+          "seconds": 0.0015
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-post-cache-commit.killed.stdout.log",
+        "killed_stderr_log": "case-post-cache-commit.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "output_size": 8123656,
+        "output_equals_old_plain": false,
+        "output_equals_expected_new": true,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": null,
+        "new_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "identity_valid": true,
+        "identity_validation": {
+          "valid": true,
+          "checks": {
+            "domain": true,
+            "config": true,
+            "core_sha256": true,
+            "source_sha256": true,
+            "budget_policy": true,
+            "final_ir": true,
+            "fla_changed": true,
+            "runtime_sha_bound": true,
+            "payload_digest": true
+          }
+        },
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-post-cache-commit.post-kill.identity.json",
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/post-cache-commit.exe",
+        "snapshot_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "staging": [
+          {
+            "dir": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/post-cache-commit/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/post-cache-commit/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/post-cache-commit/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 29.101,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "4d0fa3dc3d0b70480029f8c27f9063250f4940be6098516f1ee3e7086049c72b",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-post-cache-commit.recovery.stdout.log",
+          "stderr_log": "case-post-cache-commit.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-post-cache-commit.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/post-cache-commit/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "skipped": "cache was already complete and valid at kill; recovery hit"
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911,
+                "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+              },
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162,
+                "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999,
+                "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+              },
+              {
+                "path": "report.json",
+                "size": 2972,
+                "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-3834-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "parent-pgroup-orphan",
+      "kind": "kill",
+      "status": "success",
+      "planned_target": "SIGKILL Bun process group while opt runs; tool children are in separate pgroups and may survive; record/cleanup",
+      "trigger": "staging_opt_live",
+      "kill_style": "pgkill_orphan",
+      "kill_method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+      "kill_performed": true,
+      "process_exited_before_kill": false,
+      "trigger_meta": {
+        "live_tools": [
+          {
+            "pid": 4041,
+            "ppid": 4031,
+            "name": "opt",
+            "role": "tool",
+            "pgrp": 4041,
+            "state": "R"
+          }
+        ]
+      },
+      "actual_phase": "pre-publish-staging-early",
+      "timeline_file": "case-parent-pgroup-orphan.timeline.json",
+      "kill_observed": {
+        "elapsed_sec": 5.512,
+        "pre_kill": {
+          "t": 5.51,
+          "trigger_meta": {
+            "live_tools": [
+              {
+                "pid": 4041,
+                "ppid": 4031,
+                "name": "opt",
+                "role": "tool",
+                "pgrp": 4041,
+                "state": "R"
+              }
+            ]
+          },
+          "state": {
+            "output": {
+              "exists": true,
+              "size": 7393624,
+              "mtime_ns": 1797443588586160265
+            },
+            "staging": [
+              {
+                "name": ".xiao-obf-4031-0",
+                "files": [
+                  {
+                    "path": "input.ll",
+                    "size": 20967
+                  }
+                ]
+              }
+            ],
+            "cache": [],
+            "cache_root_exists": false
+          },
+          "procs": [
+            {
+              "pid": 4031,
+              "ppid": 3972,
+              "name": "xiao-core",
+              "role": "core",
+              "pgrp": 3972,
+              "state": "S"
+            },
+            {
+              "pid": 4041,
+              "ppid": 4031,
+              "name": "opt",
+              "role": "tool",
+              "pgrp": 4041,
+              "state": "R"
+            }
+          ]
+        },
+        "kill_command": {
+          "method": "os.killpg(SIGKILL) on Bun process group (Linux has no parent-death Job)",
+          "pgid": 3972,
+          "delivered": true,
+          "error": null,
+          "seconds": 0.0016
+        },
+        "root_exit": -9,
+        "killed_stdout_log": "case-parent-pgroup-orphan.killed.stdout.log",
+        "killed_stderr_log": "case-parent-pgroup-orphan.killed.stderr.log",
+        "killed_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "killed_response": {
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "json_error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "post_kill": {
+        "output_exists": true,
+        "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "output_size": 7393624,
+        "output_equals_old_plain": true,
+        "output_equals_expected_new": false,
+        "half_written_or_unknown_exe": false,
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        },
+        "new_exe_run": null,
+        "identity_valid": null,
+        "identity_validation": {
+          "valid": null,
+          "reason": "old plain EXE has no embedded identity (expected)"
+        },
+        "identity_sha256": null,
+        "identity_summary": null,
+        "identity_file": null,
+        "snapshot_path": "/root/23c-txn-kill-linux/snapshots/parent-pgroup-orphan.exe",
+        "snapshot_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3",
+        "staging": [
+          {
+            "dir": ".xiao-obf-4031-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              }
+            ]
+          }
+        ],
+        "cache": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "orphan_processes_observed": [],
+        "orphan_sample_timeline": [
+          {
+            "after_sec": 0.0,
+            "alive_descendants": [
+              {
+                "pid": 4041,
+                "ppid": 1142,
+                "name": "opt",
+                "role": "tool",
+                "pgrp": 4041,
+                "state": "R",
+                "cmdline": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt -passes=verify -disable-output input.ll",
+                "cwd": "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/.xiao-obf-4031-0"
+              }
+            ],
+            "alive_tools_or_core": [
+              {
+                "pid": 4041,
+                "ppid": 1142,
+                "name": "opt",
+                "role": "tool",
+                "pgrp": 4041,
+                "state": "R",
+                "cmdline": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt -passes=verify -disable-output input.ll",
+                "cwd": "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/.xiao-obf-4031-0"
+              }
+            ],
+            "bun_alive": true
+          },
+          {
+            "after_sec": 0.001,
+            "alive_descendants": [
+              {
+                "pid": 4041,
+                "ppid": 1142,
+                "name": "opt",
+                "role": "tool",
+                "pgrp": 4041,
+                "state": "R",
+                "cmdline": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt -passes=verify -disable-output input.ll",
+                "cwd": "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/.xiao-obf-4031-0"
+              }
+            ],
+            "alive_tools_or_core": [
+              {
+                "pid": 4041,
+                "ppid": 1142,
+                "name": "opt",
+                "role": "tool",
+                "pgrp": 4041,
+                "state": "R",
+                "cmdline": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt -passes=verify -disable-output input.ll",
+                "cwd": "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/.xiao-obf-4031-0"
+              }
+            ],
+            "bun_alive": true
+          },
+          {
+            "after_sec": 0.02,
+            "alive_descendants": [],
+            "alive_tools_or_core": [],
+            "bun_alive": false
+          },
+          {
+            "after_sec": 0.05,
+            "alive_descendants": [],
+            "alive_tools_or_core": [],
+            "bun_alive": false
+          },
+          {
+            "after_sec": 0.2,
+            "alive_descendants": [],
+            "alive_tools_or_core": [],
+            "bun_alive": false
+          },
+          {
+            "after_sec": 0.6,
+            "alive_descendants": [],
+            "alive_tools_or_core": [],
+            "bun_alive": false
+          }
+        ],
+        "orphan_cleanup_actions": [],
+        "orphan_remaining_after_cleanup": [],
+        "orphan_post_cleanup_snapshot": []
+      },
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.936,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "bc2921969aeae3a44ba9e57bb73574db561d98f16697d6543eb6e34e6ae8683b",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-parent-pgroup-orphan.recovery.stdout.log",
+          "stderr_log": "case-parent-pgroup-orphan.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "matches_reference_new": true,
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_summary": {
+          "domain": "xiao.obfuscation.v1",
+          "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+          "parameters_version": 1,
+          "config": {
+            "passes": [
+              "fla"
+            ],
+            "schema_version": 1,
+            "seed": "1"
+          },
+          "codegen": 33,
+          "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+          "final_ir_sha256": "e612f6c1ef474bc16ad9e33d66cf0b2c7f538b8f77182364bb8577cdd3dcc03d",
+          "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+          "target": "triple=x86_64-unknown-linux-gnu;pointer_width=64;endian=Little;format=Elf",
+          "optimization": 0,
+          "report_passes": [
+            {
+              "pass": "fla",
+              "changed_functions": 2,
+              "function_records": 2
+            }
+          ]
+        },
+        "identity_file": "case-parent-pgroup-orphan.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        },
+        "cache_after": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": true,
+          "artifact_exists": true,
+          "artifact_size": 8123656,
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_exists": true,
+          "success_size": 291659,
+          "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+          "record": {
+            "domain": "xiao.obfuscation.v1",
+            "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+            "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+            "success": true,
+            "map_sha256": null,
+            "identity_domain": "xiao.obfuscation.v1"
+          },
+          "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "identity_matches_reference": true,
+          "identity_compact_equals_key": true,
+          "complete_valid": true,
+          "identity_path": "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/parent-pgroup-orphan/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.769,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "7e71ac55336e2b7dcbb32ec99842f654aa98f5931652ee8a106e0fa627903e76",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-parent-pgroup-orphan.repeat.stdout.log",
+          "stderr_log": "case-parent-pgroup-orphan.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "stale_staging": {
+        "before_recovery": [
+          {
+            "dir": ".xiao-obf-4031-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              }
+            ]
+          }
+        ],
+        "after_recovery": [
+          {
+            "dir": ".xiao-obf-4031-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967,
+                "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+              }
+            ]
+          }
+        ],
+        "unchanged_check": [
+          {
+            "dir": ".xiao-obf-4031-0",
+            "unchanged": true
+          }
+        ],
+        "note": null
+      }
+    },
+    {
+      "case": "cache-corrupt-artifact",
+      "kind": "fault",
+      "planned_target": "cache fault: corrupt_artifact",
+      "fault_type": "corrupt_artifact",
+      "actual_phase": "cache-rejection",
+      "extra": {
+        "seeded_cache": {
+          "source": "/root/23c-txn-kill-linux/reference-obf/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "target": "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_json_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+        },
+        "corrupt_artifact_sha256": "e92b842edfb653df689886de80f956ecf0af5025e24336f6c5834ef7f8217bd7",
+        "rejection": {
+          "code": "X11-CLI-OBF-010",
+          "phase": "cache-identity",
+          "old_preserved": true
+        },
+        "corrupt_cache_entry_removed": true
+      },
+      "records": [
+        {
+          "stage": "first",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 2,
+            "seconds": 23.571,
+            "response": {
+              "stdout_bytes": 332,
+              "stdout_sha256": "7b5d9b3f04973dd5cfcc4b806401d78809ce12c4c685602cf895f1704a1ea4f8",
+              "type": "error",
+              "exit_code": 2,
+              "exit_name": null,
+              "error": {
+                "code": "X11-CLI-OBF-010",
+                "phase": "cache-identity",
+                "message_id": "x11.driver.native_build",
+                "details": {}
+              }
+            },
+            "stdout_log": "case-cache-corrupt-artifact.first.stdout.log",
+            "stderr_log": "case-cache-corrupt-artifact.first.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        {
+          "stage": "recovery",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 31.678,
+            "response": {
+              "stdout_bytes": 514,
+              "stdout_sha256": "c5c358cc0070ffa2cd721f02d37667507526a5c2f80715516d15ce10dafb064b",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": false,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-corrupt-artifact.recovery.stdout.log",
+            "stderr_log": "case-cache-corrupt-artifact.recovery.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": false
+        },
+        {
+          "stage": "repeat",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 28.657,
+            "response": {
+              "stdout_bytes": 513,
+              "stdout_sha256": "945f4a788afa5d43811dbda8138cc0237564048286b5e22d5409f4ee28ed7748",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": true,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-corrupt-artifact.repeat.stdout.log",
+            "stderr_log": "case-cache-corrupt-artifact.repeat.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": true
+        }
+      ],
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.678,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "c5c358cc0070ffa2cd721f02d37667507526a5c2f80715516d15ce10dafb064b",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-cache-corrupt-artifact.recovery.stdout.log",
+          "stderr_log": "case-cache-corrupt-artifact.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_file": "case-cache-corrupt-artifact.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.657,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "945f4a788afa5d43811dbda8138cc0237564048286b5e22d5409f4ee28ed7748",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-cache-corrupt-artifact.repeat.stdout.log",
+          "stderr_log": "case-cache-corrupt-artifact.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "cache_final": {
+        "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "key_dir_exists": true,
+        "artifact_exists": true,
+        "artifact_size": 8123656,
+        "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "success_exists": true,
+        "success_size": 291659,
+        "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+        "record": {
+          "domain": "xiao.obfuscation.v1",
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success": true,
+          "map_sha256": null,
+          "identity_domain": "xiao.obfuscation.v1"
+        },
+        "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_matches_reference": true,
+        "identity_compact_equals_key": true,
+        "complete_valid": true,
+        "identity_path": "/root/23c-txn-kill-linux/cases/cache-corrupt-artifact/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+      },
+      "status": "success"
+    },
+    {
+      "case": "cache-corrupt-record",
+      "kind": "fault",
+      "planned_target": "cache fault: corrupt_record",
+      "fault_type": "corrupt_record",
+      "actual_phase": "cache-rejection",
+      "extra": {
+        "seeded_cache": {
+          "source": "/root/23c-txn-kill-linux/reference-obf/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "target": "/root/23c-txn-kill-linux/cases/cache-corrupt-record/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success_json_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+        },
+        "corrupt_record_sha256": "f1dec6e9ee608550bd1c39ff2b90134059bac5d02e4e78f6410aed2fbd870bd0",
+        "rejection": {
+          "code": "X11-CLI-OBF-010",
+          "phase": "cache-record",
+          "old_preserved": true
+        },
+        "corrupt_cache_entry_removed": true
+      },
+      "records": [
+        {
+          "stage": "first",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-record/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-record/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 2,
+            "seconds": 23.438,
+            "response": {
+              "stdout_bytes": 330,
+              "stdout_sha256": "6b5e6727f23afd9df19cbaa98e94baa139f9d70e8100ef83cfcbdced43efecf5",
+              "type": "error",
+              "exit_code": 2,
+              "exit_name": null,
+              "error": {
+                "code": "X11-CLI-OBF-010",
+                "phase": "cache-record",
+                "message_id": "x11.driver.native_build",
+                "details": {}
+              }
+            },
+            "stdout_log": "case-cache-corrupt-record.first.stdout.log",
+            "stderr_log": "case-cache-corrupt-record.first.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        {
+          "stage": "recovery",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-record/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-record/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 31.606,
+            "response": {
+              "stdout_bytes": 514,
+              "stdout_sha256": "1e80a664250a11e07d16569a5e4e278353292ca62970f12ca57b9a812f21e7ed",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": false,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-corrupt-record.recovery.stdout.log",
+            "stderr_log": "case-cache-corrupt-record.recovery.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": false
+        },
+        {
+          "stage": "repeat",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-record/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-corrupt-record/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 28.766,
+            "response": {
+              "stdout_bytes": 513,
+              "stdout_sha256": "848afc8ab0b006cb9d3fbce96fb3b763415723f94e183e879affffaeb0cb9b71",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": true,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-corrupt-record.repeat.stdout.log",
+            "stderr_log": "case-cache-corrupt-record.repeat.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": true
+        }
+      ],
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-record/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-record/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.606,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "1e80a664250a11e07d16569a5e4e278353292ca62970f12ca57b9a812f21e7ed",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-cache-corrupt-record.recovery.stdout.log",
+          "stderr_log": "case-cache-corrupt-record.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_file": "case-cache-corrupt-record.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-record/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/cache-corrupt-record/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.766,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "848afc8ab0b006cb9d3fbce96fb3b763415723f94e183e879affffaeb0cb9b71",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-cache-corrupt-record.repeat.stdout.log",
+          "stderr_log": "case-cache-corrupt-record.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "cache_final": {
+        "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "key_dir_exists": true,
+        "artifact_exists": true,
+        "artifact_size": 8123656,
+        "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "success_exists": true,
+        "success_size": 291659,
+        "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+        "record": {
+          "domain": "xiao.obfuscation.v1",
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success": true,
+          "map_sha256": null,
+          "identity_domain": "xiao.obfuscation.v1"
+        },
+        "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_matches_reference": true,
+        "identity_compact_equals_key": true,
+        "complete_valid": true,
+        "identity_path": "/root/23c-txn-kill-linux/cases/cache-corrupt-record/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+      },
+      "status": "success"
+    },
+    {
+      "case": "cache-commit-blocker",
+      "kind": "fault",
+      "planned_target": "cache fault: commit_blocker",
+      "fault_type": "commit_blocker",
+      "actual_phase": "post-publish-cache-commit-failure",
+      "extra": {
+        "blocker_path": "/root/23c-txn-kill-linux/cases/cache-commit-blocker/.xiao-cache/xiao.obfuscation.v1",
+        "blocker_sha256": "77945702f53c5b504a4167088c45b7a1653bb3bc7c41cef1b986025bf028a254",
+        "cache_population_failure_ignored": true,
+        "cache_state_after_first": {
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "key_dir_exists": false
+        },
+        "blocker_removed": true
+      },
+      "records": [
+        {
+          "stage": "first",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-commit-blocker/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-commit-blocker/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 31.711,
+            "response": {
+              "stdout_bytes": 514,
+              "stdout_sha256": "be35f89f13c9f6c977ed478e8a8ac92ad5513625294a3eb5512f3840d48cbe77",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": false,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-commit-blocker.first.stdout.log",
+            "stderr_log": "case-cache-commit-blocker.first.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+        },
+        {
+          "stage": "recovery",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-commit-blocker/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-commit-blocker/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 31.883,
+            "response": {
+              "stdout_bytes": 514,
+              "stdout_sha256": "6121df61746584e8fd56ec0570a21aae236f19f37a8f1b8c0fb304f2ad3b0dc7",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": false,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-commit-blocker.recovery.stdout.log",
+            "stderr_log": "case-cache-commit-blocker.recovery.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": false
+        },
+        {
+          "stage": "repeat",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/cache-commit-blocker/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/cache-commit-blocker/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 28.777,
+            "response": {
+              "stdout_bytes": 513,
+              "stdout_sha256": "36dfd44bb99a3948d2e9c8feb8489a6119994350e6e9bf250f36d2897812014d",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": true,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-cache-commit-blocker.repeat.stdout.log",
+            "stderr_log": "case-cache-commit-blocker.repeat.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": true
+        }
+      ],
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/cache-commit-blocker/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/cache-commit-blocker/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 31.883,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "6121df61746584e8fd56ec0570a21aae236f19f37a8f1b8c0fb304f2ad3b0dc7",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-cache-commit-blocker.recovery.stdout.log",
+          "stderr_log": "case-cache-commit-blocker.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_file": "case-cache-commit-blocker.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/cache-commit-blocker/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/cache-commit-blocker/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 28.777,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "36dfd44bb99a3948d2e9c8feb8489a6119994350e6e9bf250f36d2897812014d",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-cache-commit-blocker.repeat.stdout.log",
+          "stderr_log": "case-cache-commit-blocker.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "cache_final": {
+        "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "key_dir_exists": true,
+        "artifact_exists": true,
+        "artifact_size": 8123656,
+        "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "success_exists": true,
+        "success_size": 291659,
+        "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+        "record": {
+          "domain": "xiao.obfuscation.v1",
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success": true,
+          "map_sha256": null,
+          "identity_domain": "xiao.obfuscation.v1"
+        },
+        "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_matches_reference": true,
+        "identity_compact_equals_key": true,
+        "complete_valid": true,
+        "identity_path": "/root/23c-txn-kill-linux/cases/cache-commit-blocker/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+      },
+      "status": "success"
+    },
+    {
+      "case": "disk-full-tmpfs",
+      "kind": "fault",
+      "planned_target": "real Linux ENOSPC on 12MiB tmpfs during actual CLI build (old EXE preserved, no cache), then normal-FS recovery miss->hit",
+      "fault_type": "disk_full_tmpfs",
+      "actual_phase": "pre-publish-staging-or-link-enospc",
+      "extra": {
+        "mount_argv": [
+          "mount",
+          "-t",
+          "tmpfs",
+          "-o",
+          "size=12M",
+          "tmpfs",
+          "/root/23c-txn-kill-linux/cases/disk-full-tmpfs"
+        ],
+        "tmpfs_size": "12M",
+        "mountpoint": "/root/23c-txn-kill-linux/cases/disk-full-tmpfs",
+        "source_present_on_tmpfs": true,
+        "failure_exit": 2,
+        "failure_error": {
+          "code": "X11-PROTOCOL-007",
+          "phase": "build",
+          "message_id": "x11.driver.native_build",
+          "details": {}
+        },
+        "failure_seconds": 21.02,
+        "stderr_tail": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "old_preserved": true,
+        "cache_key_visible": false,
+        "staging_after_failure": [],
+        "df_after_failure": "tmpfs           12582912 7401472   5181440  59% /root/23c-txn-kill-linux/cases/disk-full-tmpfs",
+        "umount_exit": 0,
+        "umount_stderr": ""
+      },
+      "records": [
+        {
+          "stage": "first",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 2,
+            "seconds": 21.02,
+            "response": {
+              "stdout_bytes": 324,
+              "stdout_sha256": "8bed535b5f034c014e1642a459e6a47e0a0e36313e9ec7460a3991670c308870",
+              "type": "error",
+              "exit_code": 2,
+              "exit_name": null,
+              "error": {
+                "code": "X11-PROTOCOL-007",
+                "phase": "build",
+                "message_id": "x11.driver.native_build",
+                "details": {}
+              }
+            },
+            "stdout_log": "case-disk-full-tmpfs.first.stdout.log",
+            "stderr_log": "case-disk-full-tmpfs.first.stderr.log"
+          },
+          "output_sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        {
+          "stage": "recovery",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 33.413,
+            "response": {
+              "stdout_bytes": 514,
+              "stdout_sha256": "e6b0d20113c72b550e2ff55b8f09cc6cd8ad1cf12ae11874121a980ddd76bb67",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": false,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-disk-full-tmpfs.recovery.stdout.log",
+            "stderr_log": "case-disk-full-tmpfs.recovery.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": false
+        },
+        {
+          "stage": "repeat",
+          "build": {
+            "argv": [
+              "/root/23b2-tools/bun-linux-x64/bun",
+              "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+              "build",
+              "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/control.xiao",
+              "-o",
+              "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/out.exe",
+              "-O0",
+              "--json",
+              "-fla",
+              "--obf-seed",
+              "1"
+            ],
+            "exit": 0,
+            "seconds": 27.75,
+            "response": {
+              "stdout_bytes": 513,
+              "stdout_sha256": "f497d69906c81670527c5fa65dd0c2dfe5db112d79241a29ce394f60f0d6ea04",
+              "type": "result",
+              "exit_code": 0,
+              "exit_name": "success",
+              "obfuscation": {
+                "cache_hit": true,
+                "domain": "xiao.obfuscation.v1",
+                "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+                "parameters_version": 1,
+                "passes": [
+                  "fla"
+                ],
+                "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+                "published": true
+              }
+            },
+            "stdout_log": "case-disk-full-tmpfs.repeat.stdout.log",
+            "stderr_log": "case-disk-full-tmpfs.repeat.stderr.log",
+            "stderr_size": 0
+          },
+          "output_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "cache_hit": true
+        }
+      ],
+      "recovery": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 33.413,
+          "response": {
+            "stdout_bytes": 514,
+            "stdout_sha256": "e6b0d20113c72b550e2ff55b8f09cc6cd8ad1cf12ae11874121a980ddd76bb67",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": false,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-disk-full-tmpfs.recovery.stdout.log",
+          "stderr_log": "case-disk-full-tmpfs.recovery.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": false,
+        "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_valid": true,
+        "identity_file": "case-disk-full-tmpfs.recovery.identity.json",
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.002
+        }
+      },
+      "recovery_repeat": {
+        "build": {
+          "argv": [
+            "/root/23b2-tools/bun-linux-x64/bun",
+            "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+            "build",
+            "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/control.xiao",
+            "-o",
+            "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/out.exe",
+            "-O0",
+            "--json",
+            "-fla",
+            "--obf-seed",
+            "1"
+          ],
+          "exit": 0,
+          "seconds": 27.75,
+          "response": {
+            "stdout_bytes": 513,
+            "stdout_sha256": "f497d69906c81670527c5fa65dd0c2dfe5db112d79241a29ce394f60f0d6ea04",
+            "type": "result",
+            "exit_code": 0,
+            "exit_name": "success",
+            "obfuscation": {
+              "cache_hit": true,
+              "domain": "xiao.obfuscation.v1",
+              "identity_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+              "parameters_version": 1,
+              "passes": [
+                "fla"
+              ],
+              "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+              "published": true
+            }
+          },
+          "stdout_log": "case-disk-full-tmpfs.repeat.stdout.log",
+          "stderr_log": "case-disk-full-tmpfs.repeat.stderr.log",
+          "stderr_size": 0
+        },
+        "cache_hit": true,
+        "run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": "",
+          "seconds": 0.003
+        }
+      },
+      "cache_final": {
+        "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "key_dir_exists": true,
+        "artifact_exists": true,
+        "artifact_size": 8123656,
+        "artifact_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+        "success_exists": true,
+        "success_size": 291659,
+        "success_sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d",
+        "record": {
+          "domain": "xiao.obfuscation.v1",
+          "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+          "exe_sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20",
+          "success": true,
+          "map_sha256": null,
+          "identity_domain": "xiao.obfuscation.v1"
+        },
+        "identity_compact_sha256": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "identity_matches_reference": true,
+        "identity_compact_equals_key": true,
+        "complete_valid": true,
+        "identity_path": "/root/23c-txn-kill-linux/cases/disk-full-tmpfs/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json"
+      },
+      "status": "success"
+    }
+  ],
+  "complete": true,
+  "release_authorized": false,
+  "r4_closed": false,
+  "summary_stats": {
+    "kill_cases": 10,
+    "fault_cases": 4,
+    "kill_performed": 10,
+    "kill_missed_process_exited_before_kill": 0,
+    "phase_hits": {
+      "pre-publish-pre-staging": 1,
+      "pre-publish-staging-early": 2,
+      "pre-publish-staging-obf-opt": 1,
+      "pre-publish-staging-embedded": 1,
+      "pre-publish-final-artifact-staged": 1,
+      "post-publish-pre-cache": 2,
+      "post-publish-cache-staging": 1,
+      "post-cache-commit": 1
+    },
+    "pre_publish_old_preserved": 6,
+    "post_publish_new_complete": 4,
+    "half_written_or_unknown": 0,
+    "orphans_observed": 0,
+    "orphans_cleaned": 0,
+    "orphans_remaining_after_cleanup": 0
+  },
+  "not_run": [
+    {
+      "item": "real power loss / unexpected reboot / write-cache loss",
+      "reason": "only process-tree kills; no VM power cut, block-device flush failure or filesystem journal replay"
+    },
+    {
+      "item": "filesystem corruption / torn metadata / NTFS-ext4 journal effects",
+      "reason": "filesystem remained mounted and healthy; atomic rename semantics assumed as implemented by host FS"
+    },
+    {
+      "item": "hardware fault / bit-flip / disk controller reset",
+      "reason": "not simulated"
+    },
+    {
+      "item": "concurrent publishers racing the same output during kill",
+      "reason": "serial single-publisher kill scenarios; existing r4 two-CLI cache path evidence is separate"
+    },
+    {
+      "item": "R4 closure / release sign-off",
+      "reason": "this batch is bounded process-kill/recovery evidence and does not close R4 or authorize release"
+    }
+  ]
+}

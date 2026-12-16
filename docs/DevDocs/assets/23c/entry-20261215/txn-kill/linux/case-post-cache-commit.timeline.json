@@ -1,0 +1,678 @@
+{
+  "case": "post-cache-commit",
+  "trigger": "cache_key_published",
+  "planned_target": "kill on cache key publication (post-cache-commit vs process-exit race)",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 3.947,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 3.964,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 9.172,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 12.686,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        },
+        {
+          "pid": 3851,
+          "ppid": 3834,
+          "name": "opt",
+          "role": "tool",
+          "pgrp": 3851,
+          "state": "R"
+        }
+      ]
+    },
+    {
+      "t": 12.699,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 20.433,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 23.93,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              },
+              {
+                "path": "xiao-build-3834-1797443550524065339-0.ll",
+                "size": 1095911
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 23.942,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              },
+              {
+                "path": "xiao-build-3834-1797443550524065339-0.ll",
+                "size": 1095911
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 24.491,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              },
+              {
+                "path": "xiao-build-3834-1797443550524065339-0.ll",
+                "size": 1095911
+              },
+              {
+                "path": "xiao-obfuscated-3834-1797443550525879909-1-0811acb2.o.tmp",
+                "size": 0
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        },
+        {
+          "pid": 3863,
+          "ppid": 3834,
+          "name": "clang-23",
+          "role": "tool",
+          "pgrp": 3863,
+          "state": "R"
+        }
+      ]
+    },
+    {
+      "t": 24.517,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              },
+              {
+                "path": "xiao-build-3834-1797443550524065339-0.ll",
+                "size": 1095911
+              },
+              {
+                "path": "xiao-obfuscated-3834-1797443550525879909-1.o",
+                "size": 312360
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 26.6,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "artifact.tmp9713973",
+                "size": 8123656
+              },
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              },
+              {
+                "path": "xiao-build-3834-1797443550524065339-0.ll",
+                "size": 1095911
+              },
+              {
+                "path": "xiao-obfuscated-3834-1797443550525879909-1.o",
+                "size": 312360
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        },
+        {
+          "pid": 3869,
+          "ppid": 3834,
+          "name": "ld.lld",
+          "role": "tool",
+          "pgrp": 3869,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 26.62,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443526570977334,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-3834-0",
+            "files": [
+              {
+                "path": "artifact",
+                "size": 8123656
+              },
+              {
+                "path": "embedded.ll",
+                "size": 1095911
+              },
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 221162
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              },
+              {
+                "path": "report.json",
+                "size": 2972
+              },
+              {
+                "path": "xiao-build-3834-1797443550524065339-0.ll",
+                "size": 1095911
+              },
+              {
+                "path": "xiao-obfuscated-3834-1797443550525879909-1.o",
+                "size": 312360
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 3834,
+          "ppid": 3776,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3776,
+          "state": "S"
+        },
+        {
+          "pid": 3869,
+          "ppid": 3834,
+          "name": "ld.lld",
+          "role": "tool",
+          "pgrp": 3869,
+          "state": "Z"
+        }
+      ]
+    }
+  ],
+  "pre_kill": {
+    "t": 32.183779,
+    "observed": "cache-key",
+    "output_stat": {
+      "size": 8123656,
+      "mtime_ns": 1797443553209263341
+    },
+    "output_changed_from_old": true,
+    "cache_key_exists": true,
+    "cache_entry_exists": false,
+    "cache_success_exists": true,
+    "descendants": [],
+    "t_kill_planned": 32.183843
+  },
+  "pre_kill_quick": {
+    "t": 32.183779,
+    "observed": "cache-key",
+    "output_stat": {
+      "size": 8123656,
+      "mtime_ns": 1797443553209263341
+    },
+    "output_changed_from_old": true,
+    "cache_key_exists": true,
+    "cache_entry_exists": false,
+    "cache_success_exists": true,
+    "descendants": [],
+    "t_kill_planned": 32.183843
+  }
+}

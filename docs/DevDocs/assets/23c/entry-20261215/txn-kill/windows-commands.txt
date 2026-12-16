@@ -1,0 +1,17 @@
+# 23C-TXN-KILL Windows command record (Git Bash shell / Windows Python; no .cmd wrapper)
+cd /d/project/Xiao/Xiao
+PYTHONPYCACHEPREFIX=D:/Temp/23c-pycache python -m py_compile docs/DevDocs/assets/23c/entry-20261215/txn-kill/probe-txn-kill.py docs/DevDocs/assets/23c/entry-20261215/txn-kill/verify-txn-kill.py docs/DevDocs/assets/23c/entry-20261215/txn-kill/cleanup-txn-kill.py
+# Initial full probe (ran 13 cases; crashed in probe-only classify_cache on the share=0 locked cache artifact, see README)
+python docs/DevDocs/assets/23c/entry-20261215/txn-kill/probe-txn-kill.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c6-build/xiao-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --sdk D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23c-txn-kill-win --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/windows --bun C:/Users/xiaoc/.bun/bin/bun.EXE
+# Probe fixed for unreadable locked cache + subdir evidence; reused verified reference/work root to rerun affected cases
+python docs/DevDocs/assets/23c/entry-20261215/txn-kill/probe-txn-kill.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c6-build/xiao-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --sdk D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23c-txn-kill-win --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/windows --bun C:/Users/xiaoc/.bun/bin/bun.EXE --cases cache-artifact-locked --reuse-reference
+python docs/DevDocs/assets/23c/entry-20261215/txn-kill/probe-txn-kill.py --repo D:/project/Xiao/Xiao --core D:/Temp/23c6-build/xiao-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --sdk D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc --manifest D:/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --work D:/Temp/23c-txn-kill-win --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/windows --bun C:/Users/xiaoc/.bun/bin/bun.EXE --cases publish-window-2,publish-window-3 --reuse-reference
+# Live independent verification (re-hash materials/EXE snapshots, re-execute all post-kill snapshots and recovered EXEs)
+python docs/DevDocs/assets/23c/entry-20261215/txn-kill/verify-txn-kill.py --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/windows --platform windows --work-root D:/Temp/23c-txn-kill-win --out D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/verify-windows-live.json
+# Record SHA-256/size of temp work files, check orphan tool processes, remove work root
+python docs/DevDocs/assets/23c/entry-20261215/txn-kill/cleanup-txn-kill.py --platform windows --work-root D:/Temp/23c-txn-kill-win --out D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/cleanup-windows.json
+# Summary-only re-verification after cleanup
+python docs/DevDocs/assets/23c/entry-20261215/txn-kill/verify-txn-kill.py --receipt D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/windows --platform windows --out D:/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/verify-windows-final.json
+bun tools/repo-check/src/cli.ts layout
+bun tools/repo-check/src/cli.ts docs
+bun tools/repo-check/src/cli.ts usedocs

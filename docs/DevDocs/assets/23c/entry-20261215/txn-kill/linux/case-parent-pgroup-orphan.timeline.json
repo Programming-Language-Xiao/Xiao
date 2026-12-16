@@ -1,0 +1,152 @@
+{
+  "case": "parent-pgroup-orphan",
+  "trigger": "staging_opt_live",
+  "planned_target": "SIGKILL Bun process group while opt runs; tool children are in separate pgroups and may survive; record/cleanup",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443588586160265,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 3.71,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443588586160265,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-4031-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 4031,
+          "ppid": 3972,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3972,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 5.51,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443588586160265
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-4031-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 4031,
+          "ppid": 3972,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 3972,
+          "state": "S"
+        },
+        {
+          "pid": 4041,
+          "ppid": 4031,
+          "name": "opt",
+          "role": "tool",
+          "pgrp": 4041,
+          "state": "R"
+        }
+      ],
+      "note": "trigger"
+    }
+  ],
+  "pre_kill": {
+    "t": 5.51,
+    "trigger_meta": {
+      "live_tools": [
+        {
+          "pid": 4041,
+          "ppid": 4031,
+          "name": "opt",
+          "role": "tool",
+          "pgrp": 4041,
+          "state": "R"
+        }
+      ]
+    },
+    "state": {
+      "output": {
+        "exists": true,
+        "size": 7393624,
+        "mtime_ns": 1797443588586160265
+      },
+      "staging": [
+        {
+          "name": ".xiao-obf-4031-0",
+          "files": [
+            {
+              "path": "input.ll",
+              "size": 20967
+            }
+          ]
+        }
+      ],
+      "cache": [],
+      "cache_root_exists": false
+    },
+    "procs": [
+      {
+        "pid": 4031,
+        "ppid": 3972,
+        "name": "xiao-core",
+        "role": "core",
+        "pgrp": 3972,
+        "state": "S"
+      },
+      {
+        "pid": 4041,
+        "ppid": 4031,
+        "name": "opt",
+        "role": "tool",
+        "pgrp": 4041,
+        "state": "R"
+      }
+    ]
+  },
+  "pre_kill_quick": null
+}

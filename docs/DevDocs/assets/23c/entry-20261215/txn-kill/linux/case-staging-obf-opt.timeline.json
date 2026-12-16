@@ -1,0 +1,184 @@
+{
+  "case": "staging-obf-opt",
+  "trigger": "staging_obf_opt",
+  "planned_target": "kill while optimized.ll exists, obfuscated.ll not yet complete (obfuscation opt/link-identity stage)",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443003071958328,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 3.708,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443003071958328,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-2045-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 2045,
+          "ppid": 1986,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1986,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 8.987,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443003071958328,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-2045-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 2045,
+          "ppid": 1986,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1986,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 9.489,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797443003071958328,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-2045-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              },
+              {
+                "path": "optimized.ll",
+                "size": 25999
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 2045,
+          "ppid": 1986,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1986,
+          "state": "S",
+          "cmdline": "/root/23c6-build/xiao-core",
+          "cwd": "/root/23c-txn-kill-linux/cases/staging-obf-opt"
+        }
+      ],
+      "note": "trigger"
+    }
+  ],
+  "pre_kill": {
+    "t": 9.489,
+    "trigger_meta": {
+      "files": {
+        "input.ll": 20967,
+        "optimized.ll": 25999
+      },
+      "live_tools": [],
+      "matched_wait": 0.502
+    },
+    "state": {
+      "output": {
+        "exists": true,
+        "size": 7393624,
+        "mtime_ns": 1797443003071958328,
+        "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+      },
+      "staging": [
+        {
+          "name": ".xiao-obf-2045-0",
+          "files": [
+            {
+              "path": "input.ll",
+              "size": 20967
+            },
+            {
+              "path": "optimized.ll",
+              "size": 25999
+            }
+          ]
+        }
+      ],
+      "cache": [],
+      "cache_root_exists": false
+    },
+    "procs": [
+      {
+        "pid": 2045,
+        "ppid": 1986,
+        "name": "xiao-core",
+        "role": "core",
+        "pgrp": 1986,
+        "state": "S",
+        "cmdline": "/root/23c6-build/xiao-core",
+        "cwd": "/root/23c-txn-kill-linux/cases/staging-obf-opt"
+      }
+    ]
+  },
+  "pre_kill_quick": null
+}

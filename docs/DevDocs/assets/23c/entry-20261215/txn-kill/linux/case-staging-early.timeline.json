@@ -1,0 +1,179 @@
+{
+  "case": "staging-early",
+  "trigger": "staging_early",
+  "planned_target": "kill after staging/input.ll exists and before optimized.ll / artifact",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797442937470275757,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 3.715,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797442937470275757,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-1770-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 1770,
+          "ppid": 1711,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1711,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 3.728,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797442937470275757,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-1770-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 1770,
+          "ppid": 1711,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1711,
+          "state": "S"
+        }
+      ]
+    },
+    {
+      "t": 3.728,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797442937470275757,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-1770-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 20967
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 1770,
+          "ppid": 1711,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1711,
+          "state": "S",
+          "cmdline": "/root/23c6-build/xiao-core",
+          "cwd": "/root/23c-txn-kill-linux/cases/staging-early"
+        }
+      ],
+      "note": "trigger"
+    }
+  ],
+  "pre_kill": {
+    "t": 3.728,
+    "trigger_meta": {
+      "files": {
+        "input.ll": 20967
+      },
+      "descendants": [
+        {
+          "pid": 1770,
+          "ppid": 1711,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1711,
+          "state": "S"
+        }
+      ]
+    },
+    "state": {
+      "output": {
+        "exists": true,
+        "size": 7393624,
+        "mtime_ns": 1797442937470275757,
+        "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+      },
+      "staging": [
+        {
+          "name": ".xiao-obf-1770-0",
+          "files": [
+            {
+              "path": "input.ll",
+              "size": 20967
+            }
+          ]
+        }
+      ],
+      "cache": [],
+      "cache_root_exists": false
+    },
+    "procs": [
+      {
+        "pid": 1770,
+        "ppid": 1711,
+        "name": "xiao-core",
+        "role": "core",
+        "pgrp": 1711,
+        "state": "S",
+        "cmdline": "/root/23c6-build/xiao-core",
+        "cwd": "/root/23c-txn-kill-linux/cases/staging-early"
+      }
+    ]
+  },
+  "pre_kill_quick": null
+}

@@ -1,0 +1,44 @@
+[01:40:11] materials core=764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860 runtime=1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9 manifest=d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c
+[01:40:13] reference plain ok sha=94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3 size=7393624
+[01:41:14] reference obf ok sha=c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20 identity=a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c key=a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c
+[01:41:14] case pre-staging: start trigger=pre_staging style=tree
+[01:41:16] case pre-staging: killed=True phase=pre-publish-pre-staging output=old orphans_observed=0
+[01:42:17] case pre-staging: done phase=pre-publish-pre-staging recovery_hit=False
+[01:42:17] case staging-early: start trigger=staging_early style=tree
+[01:42:21] case staging-early: killed=True phase=pre-publish-staging-early output=old orphans_observed=0
+[01:43:23] case staging-early: done phase=pre-publish-staging-early recovery_hit=False
+[01:43:23] case staging-obf-opt: start trigger=staging_obf_opt style=tree
+[01:43:33] case staging-obf-opt: killed=True phase=pre-publish-staging-obf-opt output=old orphans_observed=0
+[01:44:34] case staging-obf-opt: done phase=pre-publish-staging-obf-opt recovery_hit=False
+[01:44:34] case staging-embedded: start trigger=staging_embedded style=tree
+[01:44:54] case staging-embedded: killed=True phase=pre-publish-staging-embedded output=old orphans_observed=0
+[01:45:56] case staging-embedded: done phase=pre-publish-staging-embedded recovery_hit=False
+[01:45:56] case staged-artifact-pre-publish: start trigger=staged_artifact style=tree
+[01:46:23] case staged-artifact-pre-publish: killed=True phase=pre-publish-final-artifact-staged output=old orphans_observed=0
+[01:47:24] case staged-artifact-pre-publish: done phase=pre-publish-final-artifact-staged recovery_hit=False
+[01:47:24] case publish-window-1: start trigger=output_changed style=tree
+[01:47:57] case publish-window-1: killed=True phase=post-publish-pre-cache output=new orphans_observed=0
+[01:48:59] case publish-window-1: done phase=post-publish-pre-cache recovery_hit=False
+[01:48:59] case publish-window-2: start trigger=output_changed style=fast
+[01:49:31] case publish-window-2: killed=True phase=post-publish-pre-cache output=new orphans_observed=0
+[01:50:33] case publish-window-2: done phase=post-publish-pre-cache recovery_hit=False
+[01:50:33] case publish-window-3: start trigger=cache_entry_or_output style=fast
+[01:51:05] case publish-window-3: killed=True phase=post-publish-cache-staging output=new orphans_observed=0
+[01:52:06] case publish-window-3: done phase=post-publish-cache-staging recovery_hit=False
+[01:52:06] case post-cache-commit: start trigger=cache_key_published style=fast
+[01:52:39] case post-cache-commit: killed=True phase=post-cache-commit output=new orphans_observed=0
+[01:53:08] case post-cache-commit: done phase=post-cache-commit recovery_hit=True
+[01:53:08] case parent-pgroup-orphan: start trigger=staging_opt_live style=pgkill_orphan
+[01:53:15] case parent-pgroup-orphan: killed=True phase=pre-publish-staging-early output=old orphans_observed=0
+[01:54:16] case parent-pgroup-orphan: done phase=pre-publish-staging-early recovery_hit=False
+[01:59:37] summary complete=True cases=14 phase_hits={'pre-publish-pre-staging': 1, 'pre-publish-staging-early': 2, 'pre-publish-staging-obf-opt': 1, 'pre-publish-staging-embedded': 1, 'pre-publish-final-artifact-staged': 1, 'post-publish-pre-cache': 2, 'post-publish-cache-staging': 1, 'post-cache-commit': 1}
+[02:03:12] reused reference plain=94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3 new=c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20 identity=a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c key=a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c
+[02:04:34] summary complete=True cases=14 phase_hits={'pre-publish-pre-staging': 1, 'pre-publish-staging-early': 2, 'pre-publish-staging-obf-opt': 1, 'pre-publish-staging-embedded': 1, 'pre-publish-final-artifact-staged': 1, 'post-publish-pre-cache': 2, 'post-publish-cache-staging': 1, 'post-cache-commit': 1}
+[02:06:31] reused reference plain=94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3 new=c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20 identity=a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c key=a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c
+[02:06:31] case publish-window-2: start trigger=output_changed style=fast
+[02:07:06] case publish-window-2: killed=True phase=post-publish-pre-cache output=new orphans_observed=0
+[02:07:59] case publish-window-2: done phase=post-publish-pre-cache recovery_hit=False
+[02:07:59] case publish-window-3: start trigger=cache_entry_or_output style=fast
+[02:08:32] case publish-window-3: killed=True phase=post-publish-cache-staging output=new orphans_observed=0
+[02:09:35] case publish-window-3: done phase=post-publish-cache-staging recovery_hit=False
+[02:09:35] summary complete=True cases=14 phase_hits={'pre-publish-pre-staging': 1, 'pre-publish-staging-early': 2, 'pre-publish-staging-obf-opt': 1, 'pre-publish-staging-embedded': 1, 'pre-publish-final-artifact-staged': 1, 'post-publish-pre-cache': 2, 'post-publish-cache-staging': 1, 'post-cache-commit': 1}

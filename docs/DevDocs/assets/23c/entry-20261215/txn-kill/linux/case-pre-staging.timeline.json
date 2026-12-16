@@ -1,0 +1,89 @@
+{
+  "case": "pre-staging",
+  "trigger": "pre_staging",
+  "planned_target": "kill while xiao-core running before any staging dir exists (pre-staging/frontend/preflight)",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797442874784725368,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 0.899,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 7393624,
+          "mtime_ns": 1797442874784725368,
+          "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 1509,
+          "ppid": 1452,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1452,
+          "state": "S",
+          "cmdline": "/root/23c6-build/xiao-core",
+          "cwd": "/root/23c-txn-kill-linux/cases/pre-staging"
+        }
+      ],
+      "note": "trigger"
+    }
+  ],
+  "pre_kill": {
+    "t": 0.899,
+    "trigger_meta": {
+      "core_alive": true,
+      "descendants": [
+        {
+          "pid": 1509,
+          "ppid": 1452,
+          "name": "xiao-core",
+          "role": "core",
+          "pgrp": 1452,
+          "state": "S"
+        }
+      ]
+    },
+    "state": {
+      "output": {
+        "exists": true,
+        "size": 7393624,
+        "mtime_ns": 1797442874784725368,
+        "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+      },
+      "staging": [],
+      "cache": [],
+      "cache_root_exists": false
+    },
+    "procs": [
+      {
+        "pid": 1509,
+        "ppid": 1452,
+        "name": "xiao-core",
+        "role": "core",
+        "pgrp": 1452,
+        "state": "S",
+        "cmdline": "/root/23c6-build/xiao-core",
+        "cwd": "/root/23c-txn-kill-linux/cases/pre-staging"
+      }
+    ]
+  },
+  "pre_kill_quick": null
+}

@@ -1,0 +1,158 @@
+{
+  "case": "job-reap-parent-kill",
+  "trigger": "staging_opt_live",
+  "planned_target": "kill only xiao-core.exe while opt runs; product Job KILL_ON_JOB_CLOSE should reap tool children",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797443698052859400,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 8.385,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797443698052859400,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-28996-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 22692
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 28996,
+          "ppid": 22096,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 71340,
+          "ppid": 28996,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 9.643,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797443698052859400
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-28996-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 22692
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 28996,
+          "ppid": 22096,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 80872,
+          "ppid": 28996,
+          "name": "opt.exe",
+          "role": "tool"
+        },
+        {
+          "pid": 71340,
+          "ppid": 28996,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ],
+      "note": "trigger"
+    }
+  ],
+  "pre_kill": {
+    "t": 9.643,
+    "trigger_meta": {
+      "live_tools": [
+        {
+          "pid": 80872,
+          "ppid": 28996,
+          "name": "opt.exe",
+          "role": "tool"
+        }
+      ]
+    },
+    "state": {
+      "output": {
+        "exists": true,
+        "size": 1422848,
+        "mtime_ns": 1797443698052859400
+      },
+      "staging": [
+        {
+          "name": ".xiao-obf-28996-0",
+          "files": [
+            {
+              "path": "input.ll",
+              "size": 22692
+            }
+          ]
+        }
+      ],
+      "cache": [],
+      "cache_root_exists": false
+    },
+    "procs": [
+      {
+        "pid": 28996,
+        "ppid": 22096,
+        "name": "xiao-core.exe",
+        "role": "core"
+      },
+      {
+        "pid": 80872,
+        "ppid": 28996,
+        "name": "opt.exe",
+        "role": "tool"
+      },
+      {
+        "pid": 71340,
+        "ppid": 28996,
+        "name": "conhost.exe",
+        "role": "other"
+      }
+    ]
+  },
+  "pre_kill_quick": null
+}

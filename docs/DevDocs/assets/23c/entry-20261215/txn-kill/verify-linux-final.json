@@ -1,0 +1,4576 @@
+{
+  "verifier": "verify-txn-kill.py",
+  "platform": "linux",
+  "receipt": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/txn-kill/linux",
+  "work_root": null,
+  "host_platform": "linux",
+  "live_work_checked": false,
+  "live_exec_checked": false,
+  "passed": true,
+  "failures": [],
+  "checks_count": 1000,
+  "files_checked": 243,
+  "materials_live": {
+    "core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+    "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+    "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a"
+  },
+  "live_checks": [],
+  "summary_sha256": "3597e52b0bbad5a231e92393a6b25ef14e3ebb3d3ebf493b20e1d64f11b8fa6f",
+  "checks": [
+    {
+      "check": "summary platform matches",
+      "ok": true
+    },
+    {
+      "check": "summary scope states kill-based evidence",
+      "ok": true
+    },
+    {
+      "check": "summary scope disclaims power-loss proof",
+      "ok": true
+    },
+    {
+      "check": "summary complete=true",
+      "ok": true
+    },
+    {
+      "check": "summary release_authorized=false",
+      "ok": true
+    },
+    {
+      "check": "summary r4_closed=false",
+      "ok": true
+    },
+    {
+      "check": "not_run: explicitly excludes power loss",
+      "ok": true
+    },
+    {
+      "check": "not_run: explicitly excludes filesystem",
+      "ok": true
+    },
+    {
+      "check": "not_run: explicitly excludes hardware",
+      "ok": true
+    },
+    {
+      "check": "not_run: explicitly excludes r4",
+      "ok": true
+    },
+    {
+      "check": "materials: source sha self-consistent",
+      "ok": true
+    },
+    {
+      "check": "materials: core_sha256 format",
+      "ok": true
+    },
+    {
+      "check": "materials: runtime_sha256 format",
+      "ok": true
+    },
+    {
+      "check": "materials: manifest_sha256 format",
+      "ok": true
+    },
+    {
+      "check": "materials: plugin_sha256 format",
+      "ok": true
+    },
+    {
+      "check": "materials: opt_sha256 format",
+      "ok": true
+    },
+    {
+      "check": "materials: clang_sha256 format",
+      "ok": true
+    },
+    {
+      "check": "materials: 128x budget policy recorded",
+      "ok": true
+    },
+    {
+      "check": "materials: bun version recorded",
+      "ok": true
+    },
+    {
+      "check": "materials live: core_sha256 matches file",
+      "ok": true,
+      "detail": {
+        "path": "/root/23c6-build/xiao-core",
+        "expected": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+        "actual": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860"
+      }
+    },
+    {
+      "check": "materials live: runtime_sha256 matches file",
+      "ok": true,
+      "detail": {
+        "path": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+        "expected": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+        "actual": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9"
+      }
+    },
+    {
+      "check": "materials live: manifest_sha256 matches file",
+      "ok": true,
+      "detail": {
+        "path": "/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json",
+        "expected": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+        "actual": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c"
+      }
+    },
+    {
+      "check": "materials live: plugin_sha256 matches file",
+      "ok": true,
+      "detail": {
+        "path": "/root/23b-observer-build/Obfuscator.so",
+        "expected": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+        "actual": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a"
+      }
+    },
+    {
+      "check": "materials live: manifest roles include fixed tools",
+      "ok": true
+    },
+    {
+      "check": "reference: expected old EXE sha present",
+      "ok": true
+    },
+    {
+      "check": "reference: expected new EXE sha present",
+      "ok": true
+    },
+    {
+      "check": "reference: old plain EXE and new obfuscated EXE bytes differ",
+      "ok": true
+    },
+    {
+      "check": "reference: cache key equals embedded identity payload sha",
+      "ok": true,
+      "detail": {
+        "identity": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "key": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "reference plain: exe sha equals expected old sha",
+      "ok": true
+    },
+    {
+      "check": "reference plain: exe size positive",
+      "ok": true
+    },
+    {
+      "check": "reference plain: no obfuscation magic",
+      "ok": true
+    },
+    {
+      "check": "reference plain: no obfuscation cache directory",
+      "ok": true
+    },
+    {
+      "check": "reference plain: build exit 0",
+      "ok": true
+    },
+    {
+      "check": "reference plain: build log names present",
+      "ok": true
+    },
+    {
+      "check": "reference plain: log exists reference-plain.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "reference plain: log sha matches summary reference-plain.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "f2d3f7801a5cc9f8cca666e1d9d680389a330f862c6145f370b0c13ffa2150f1",
+        "actual": "f2d3f7801a5cc9f8cca666e1d9d680389a330f862c6145f370b0c13ffa2150f1"
+      }
+    },
+    {
+      "check": "reference plain: log exists reference-plain.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "reference plain: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference plain: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference plain: golden stdout/stderr/exit",
+      "ok": true
+    },
+    {
+      "check": "reference plain: run stdout log archived",
+      "ok": true
+    },
+    {
+      "check": "reference plain: run stderr log archived",
+      "ok": true
+    },
+    {
+      "check": "reference obf: exe sha equals expected new sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity sha matches expected",
+      "ok": true
+    },
+    {
+      "check": "reference obf: cache key matches expected",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: exit 0",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: cache_hit=false",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: published=true",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: response identity sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: build log names present",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: log exists reference-obf-miss.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: log sha matches summary reference-obf-miss.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "062863b11745511e48f7bc42684399a5cfe6e317677ffeff3f007c892332465d",
+        "actual": "062863b11745511e48f7bc42684399a5cfe6e317677ffeff3f007c892332465d"
+      }
+    },
+    {
+      "check": "reference obf miss: log exists reference-obf-miss.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference obf miss: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: exit 0",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: response identity sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: build log names present",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: log exists reference-obf-hit.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: log sha matches summary reference-obf-hit.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "6db752678ff5b6daa4ff1cad35066a3c161ce4c5ea3855bf92c5664465391a36",
+        "actual": "6db752678ff5b6daa4ff1cad35066a3c161ce4c5ea3855bf92c5664465391a36"
+      }
+    },
+    {
+      "check": "reference obf hit: log exists reference-obf-hit.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "reference obf: golden run",
+      "ok": true
+    },
+    {
+      "check": "reference obf hit: golden run",
+      "ok": true
+    },
+    {
+      "check": "reference cache: artifact sha equals new EXE sha",
+      "ok": true
+    },
+    {
+      "check": "reference cache: record identity compact sha equals key",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity file exists reference-obf.identity.json",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "reference obf: identity domain",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "reference obf: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "reference obf: identity summary core sha",
+      "ok": true
+    },
+    {
+      "check": "reference obf: run stdout log archived",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: status success",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging killed stdout: log exists case-pre-staging.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging killed stdout: log sha matches summary case-pre-staging.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case pre-staging killed stderr: log exists case-pre-staging.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging killed stderr: log sha matches summary case-pre-staging.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case pre-staging: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: post-kill output equals old plain EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: phase is pre-publish for old preserved EXE",
+      "ok": true,
+      "detail": {
+        "phase": "pre-publish-pre-staging"
+      }
+    },
+    {
+      "check": "case pre-staging: old plain EXE has no identity required",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: old EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: no new EXE run for pre-publish case",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: no success cache visible for pre-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: no post-kill identity file for old EXE",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: pre-kill output size matches post-kill",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: pre-kill cache visibility matches phase",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case pre-staging: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: log exists case-pre-staging.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: log sha matches summary case-pre-staging.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "f5325bc25c8cde81ef4a688ffcd9c771968730aa9d169247d55ece9096a9862a",
+        "actual": "f5325bc25c8cde81ef4a688ffcd9c771968730aa9d169247d55ece9096a9862a"
+      }
+    },
+    {
+      "check": "case pre-staging recovery: log exists case-pre-staging.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case pre-staging: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity file exists case-pre-staging.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case pre-staging recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging repeat: log exists case-pre-staging.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging repeat: log sha matches summary case-pre-staging.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "060c45d3be83db08c363e53405a434dd455d9f1e46831cc4b017f37f9b51829c",
+        "actual": "060c45d3be83db08c363e53405a434dd455d9f1e46831cc4b017f37f9b51829c"
+      }
+    },
+    {
+      "check": "case pre-staging repeat: log exists case-pre-staging.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case pre-staging: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: status success",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case staging-early killed stdout: log exists case-staging-early.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-early killed stdout: log sha matches summary case-staging-early.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staging-early killed stderr: log exists case-staging-early.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-early killed stderr: log sha matches summary case-staging-early.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staging-early: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: post-kill output equals old plain EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: phase is pre-publish for old preserved EXE",
+      "ok": true,
+      "detail": {
+        "phase": "pre-publish-staging-early"
+      }
+    },
+    {
+      "check": "case staging-early: old plain EXE has no identity required",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: old EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: no new EXE run for pre-publish case",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: no success cache visible for pre-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: no post-kill identity file for old EXE",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: pre-kill output size matches post-kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: pre-kill cache visibility matches phase",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case staging-early: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: log exists case-staging-early.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: log sha matches summary case-staging-early.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "da47618dfad7e79d412ece2837da43dfdf768a02a6c453c31da53cae00e6c948",
+        "actual": "da47618dfad7e79d412ece2837da43dfdf768a02a6c453c31da53cae00e6c948"
+      }
+    },
+    {
+      "check": "case staging-early recovery: log exists case-staging-early.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case staging-early: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity file exists case-staging-early.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case staging-early recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-early recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staging-early repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staging-early repeat: log exists case-staging-early.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-early repeat: log sha matches summary case-staging-early.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "a6a04f0a0c60fe2b51755542688c9b490cbdbf45e0563faf4b6037e01eaaa8d0",
+        "actual": "a6a04f0a0c60fe2b51755542688c9b490cbdbf45e0563faf4b6037e01eaaa8d0"
+      }
+    },
+    {
+      "check": "case staging-early repeat: log exists case-staging-early.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-early repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-early repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-early repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case staging-early: stale staging unchanged by recovery (.xiao-obf-1770-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-1770-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case staging-early: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: status success",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt killed stdout: log exists case-staging-obf-opt.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt killed stdout: log sha matches summary case-staging-obf-opt.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staging-obf-opt killed stderr: log exists case-staging-obf-opt.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt killed stderr: log sha matches summary case-staging-obf-opt.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staging-obf-opt: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: post-kill output equals old plain EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: phase is pre-publish for old preserved EXE",
+      "ok": true,
+      "detail": {
+        "phase": "pre-publish-staging-obf-opt"
+      }
+    },
+    {
+      "check": "case staging-obf-opt: old plain EXE has no identity required",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: old EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: no new EXE run for pre-publish case",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: no success cache visible for pre-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: no post-kill identity file for old EXE",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: pre-kill output size matches post-kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: pre-kill cache visibility matches phase",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case staging-obf-opt: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: log exists case-staging-obf-opt.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: log sha matches summary case-staging-obf-opt.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "df1eb87c069ac570406f0cfd05946f531dd118daff0ef6f975a0bc1bc5d768fb",
+        "actual": "df1eb87c069ac570406f0cfd05946f531dd118daff0ef6f975a0bc1bc5d768fb"
+      }
+    },
+    {
+      "check": "case staging-obf-opt recovery: log exists case-staging-obf-opt.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case staging-obf-opt: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity file exists case-staging-obf-opt.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt repeat: log exists case-staging-obf-opt.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt repeat: log sha matches summary case-staging-obf-opt.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "37171cf454738302ac7a4bb8dfe9c14013319ec54447a8ce13d0edb509264f6c",
+        "actual": "37171cf454738302ac7a4bb8dfe9c14013319ec54447a8ce13d0edb509264f6c"
+      }
+    },
+    {
+      "check": "case staging-obf-opt repeat: log exists case-staging-obf-opt.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case staging-obf-opt: stale staging unchanged by recovery (.xiao-obf-2045-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-2045-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case staging-obf-opt: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: status success",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded killed stdout: log exists case-staging-embedded.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded killed stdout: log sha matches summary case-staging-embedded.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staging-embedded killed stderr: log exists case-staging-embedded.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded killed stderr: log sha matches summary case-staging-embedded.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staging-embedded: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: post-kill output equals old plain EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: phase is pre-publish for old preserved EXE",
+      "ok": true,
+      "detail": {
+        "phase": "pre-publish-staging-embedded"
+      }
+    },
+    {
+      "check": "case staging-embedded: old plain EXE has no identity required",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: old EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: no new EXE run for pre-publish case",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: no success cache visible for pre-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: no post-kill identity file for old EXE",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: pre-kill output size matches post-kill",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: pre-kill cache visibility matches phase",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case staging-embedded: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: log exists case-staging-embedded.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: log sha matches summary case-staging-embedded.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "a537155995285e95d71459ec97c2c34784d014468630645c34405291a820aa1e",
+        "actual": "a537155995285e95d71459ec97c2c34784d014468630645c34405291a820aa1e"
+      }
+    },
+    {
+      "check": "case staging-embedded recovery: log exists case-staging-embedded.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case staging-embedded: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity file exists case-staging-embedded.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case staging-embedded recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded repeat: log exists case-staging-embedded.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded repeat: log sha matches summary case-staging-embedded.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "8bc59bf048589d56134ce730b0e876be64b5708e025cf3647de12ffa66252b5f",
+        "actual": "8bc59bf048589d56134ce730b0e876be64b5708e025cf3647de12ffa66252b5f"
+      }
+    },
+    {
+      "check": "case staging-embedded repeat: log exists case-staging-embedded.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case staging-embedded: stale staging unchanged by recovery (.xiao-obf-2317-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-2317-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case staging-embedded: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: status success",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish killed stdout: log exists case-staged-artifact-pre-publish.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish killed stdout: log sha matches summary case-staged-artifact-pre-publish.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish killed stderr: log exists case-staged-artifact-pre-publish.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish killed stderr: log sha matches summary case-staged-artifact-pre-publish.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: post-kill output equals old plain EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: phase is pre-publish for old preserved EXE",
+      "ok": true,
+      "detail": {
+        "phase": "pre-publish-final-artifact-staged"
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish: old plain EXE has no identity required",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: old EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: no new EXE run for pre-publish case",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: no success cache visible for pre-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: no post-kill identity file for old EXE",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: pre-kill output size matches post-kill",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: pre-kill cache visibility matches phase",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: staged artifact pre-kill observation recorded",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: staged artifact existed at kill",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: staged artifact sha equals expected new EXE",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: staged artifact matches expected new EXE",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: staged artifact identity valid",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: log exists case-staged-artifact-pre-publish.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: log sha matches summary case-staged-artifact-pre-publish.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "26287132b572619a4554ddc05dffc1ea05e8e4e2090f411d89d2720b49713598",
+        "actual": "26287132b572619a4554ddc05dffc1ea05e8e4e2090f411d89d2720b49713598"
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: log exists case-staged-artifact-pre-publish.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity file exists case-staged-artifact-pre-publish.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: log exists case-staged-artifact-pre-publish.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: log sha matches summary case-staged-artifact-pre-publish.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "c33f3618445905439e0d3e4966c123650bfdce2cb02a744e07d0766df7fac701",
+        "actual": "c33f3618445905439e0d3e4966c123650bfdce2cb02a744e07d0766df7fac701"
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: log exists case-staged-artifact-pre-publish.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case staged-artifact-pre-publish: stale staging unchanged by recovery (.xiao-obf-2591-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-2591-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case staged-artifact-pre-publish: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: status success",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 killed stdout: log exists case-publish-window-1.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 killed stdout: log sha matches summary case-publish-window-1.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case publish-window-1 killed stderr: log exists case-publish-window-1.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 killed stderr: log sha matches summary case-publish-window-1.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case publish-window-1: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: post-kill output equals expected new EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: phase is post-publish for new complete EXE",
+      "ok": true,
+      "detail": {
+        "phase": "post-publish-pre-cache"
+      }
+    },
+    {
+      "check": "case publish-window-1: new EXE identity valid after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: new EXE identity sha matches expected",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: post-kill identity archived",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity file exists case-publish-window-1.post-kill.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 post-kill: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: new EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: no old run for post-publish case",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: cache key not visible for pre-commit post-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: tight trigger observation recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case publish-window-1: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: log exists case-publish-window-1.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: log sha matches summary case-publish-window-1.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "13a79d694d7c3b70295c01b620fd1c41d3ac5364143e34e56b9225ea26e33e12",
+        "actual": "13a79d694d7c3b70295c01b620fd1c41d3ac5364143e34e56b9225ea26e33e12"
+      }
+    },
+    {
+      "check": "case publish-window-1 recovery: log exists case-publish-window-1.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case publish-window-1: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity file exists case-publish-window-1.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case publish-window-1 recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 repeat: log exists case-publish-window-1.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 repeat: log sha matches summary case-publish-window-1.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "07ef2f7c14cfc1bf5166448c50555f9beb16a24b0ba5764d56f62c64ad4129ca",
+        "actual": "07ef2f7c14cfc1bf5166448c50555f9beb16a24b0ba5764d56f62c64ad4129ca"
+      }
+    },
+    {
+      "check": "case publish-window-1 repeat: log exists case-publish-window-1.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1 repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-1: stale staging unchanged by recovery (.xiao-obf-2904-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-2904-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case publish-window-1: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: status success",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 killed stdout: log exists case-publish-window-2.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 killed stdout: log sha matches summary case-publish-window-2.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case publish-window-2 killed stderr: log exists case-publish-window-2.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 killed stderr: log sha matches summary case-publish-window-2.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case publish-window-2: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: post-kill output equals expected new EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: phase is post-publish for new complete EXE",
+      "ok": true,
+      "detail": {
+        "phase": "post-publish-pre-cache"
+      }
+    },
+    {
+      "check": "case publish-window-2: new EXE identity valid after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: new EXE identity sha matches expected",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: post-kill identity archived",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity file exists case-publish-window-2.post-kill.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 post-kill: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: new EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: no old run for post-publish case",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: cache key not visible for pre-commit post-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: tight trigger observation recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case publish-window-2: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: log exists case-publish-window-2.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: log sha matches summary case-publish-window-2.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "7cb15d32f7d679166c32fd2fc6e62ee8bad0db05f727a9ebd5e5bb7d2ad1cec6",
+        "actual": "7cb15d32f7d679166c32fd2fc6e62ee8bad0db05f727a9ebd5e5bb7d2ad1cec6"
+      }
+    },
+    {
+      "check": "case publish-window-2 recovery: log exists case-publish-window-2.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case publish-window-2: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity file exists case-publish-window-2.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case publish-window-2 recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 repeat: log exists case-publish-window-2.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 repeat: log sha matches summary case-publish-window-2.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "0529fa45063e72a6b05d182dfe63878ce5455a6c0880c0e47675d3faffc6a065",
+        "actual": "0529fa45063e72a6b05d182dfe63878ce5455a6c0880c0e47675d3faffc6a065"
+      }
+    },
+    {
+      "check": "case publish-window-2 repeat: log exists case-publish-window-2.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2 repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-2: stale staging unchanged by recovery (.xiao-obf-580-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-580-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case publish-window-2: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: status success",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 killed stdout: log exists case-publish-window-3.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 killed stdout: log sha matches summary case-publish-window-3.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case publish-window-3 killed stderr: log exists case-publish-window-3.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 killed stderr: log sha matches summary case-publish-window-3.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case publish-window-3: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: post-kill output equals expected new EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: phase is post-publish for new complete EXE",
+      "ok": true,
+      "detail": {
+        "phase": "post-publish-cache-staging"
+      }
+    },
+    {
+      "check": "case publish-window-3: new EXE identity valid after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: new EXE identity sha matches expected",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: post-kill identity archived",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity file exists case-publish-window-3.post-kill.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 post-kill: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: new EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: no old run for post-publish case",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: cache key not visible for pre-commit post-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: pending cache-entry directory/file observed in stale staging",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: tight trigger observation recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case publish-window-3: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: log exists case-publish-window-3.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: log sha matches summary case-publish-window-3.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "a03c7b67da98efc1ce90b283d839135e2b635f10719a4413a32d84fe65397ae0",
+        "actual": "a03c7b67da98efc1ce90b283d839135e2b635f10719a4413a32d84fe65397ae0"
+      }
+    },
+    {
+      "check": "case publish-window-3 recovery: log exists case-publish-window-3.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case publish-window-3: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity file exists case-publish-window-3.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case publish-window-3 recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 repeat: log exists case-publish-window-3.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 repeat: log sha matches summary case-publish-window-3.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "58dd2dfdfa6f28a1397ef7a2a2ec6f7a8c8b6c11f0b7535c0b851d34504b8e06",
+        "actual": "58dd2dfdfa6f28a1397ef7a2a2ec6f7a8c8b6c11f0b7535c0b851d34504b8e06"
+      }
+    },
+    {
+      "check": "case publish-window-3 repeat: log exists case-publish-window-3.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3 repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case publish-window-3: stale staging unchanged by recovery (.xiao-obf-896-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-896-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case publish-window-3: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: status success",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit killed stdout: log exists case-post-cache-commit.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit killed stdout: log sha matches summary case-post-cache-commit.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case post-cache-commit killed stderr: log exists case-post-cache-commit.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit killed stderr: log sha matches summary case-post-cache-commit.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case post-cache-commit: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: post-kill output equals expected new EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: phase is post-publish for new complete EXE",
+      "ok": true,
+      "detail": {
+        "phase": "post-cache-commit"
+      }
+    },
+    {
+      "check": "case post-cache-commit: new EXE identity valid after kill",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: new EXE identity sha matches expected",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: post-kill identity archived",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity file exists case-post-cache-commit.post-kill.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit post-kill: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: new EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: no old run for post-publish case",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: post-cache-commit has complete valid cache",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: tight trigger observation recorded",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: no orphan tool/child processes observed for tree-kill case",
+      "ok": true,
+      "detail": {
+        "orphans": [],
+        "other": []
+      }
+    },
+    {
+      "check": "case post-cache-commit: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: log exists case-post-cache-commit.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: log sha matches summary case-post-cache-commit.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "4d0fa3dc3d0b70480029f8c27f9063250f4940be6098516f1ee3e7086049c72b",
+        "actual": "4d0fa3dc3d0b70480029f8c27f9063250f4940be6098516f1ee3e7086049c72b"
+      }
+    },
+    {
+      "check": "case post-cache-commit recovery: log exists case-post-cache-commit.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": true,
+        "expected": true
+      }
+    },
+    {
+      "check": "case post-cache-commit: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity file exists case-post-cache-commit.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case post-cache-commit recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: repeat skipped because recovery was cache hit",
+      "ok": true
+    },
+    {
+      "check": "case post-cache-commit: stale staging unchanged by recovery (.xiao-obf-3834-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-3834-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case post-cache-commit: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: status success",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: kind kill",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: timeline exists",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: timeline nonempty",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: timeline starts at t=0",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: timeline starts with old EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: kill method recorded",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: kill command record present",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: Linux kill method SIGKILL",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan killed stdout: log exists case-parent-pgroup-orphan.killed.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan killed stdout: log sha matches summary case-parent-pgroup-orphan.killed.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan killed stderr: log exists case-parent-pgroup-orphan.killed.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan killed stderr: log sha matches summary case-parent-pgroup-orphan.killed.stderr.log",
+      "ok": true,
+      "detail": {
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan: output exists after kill",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: output not half-written/unknown",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: post-kill snapshot sha equals output sha",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: post-kill output equals old plain EXE sha",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: phase is pre-publish for old preserved EXE",
+      "ok": true,
+      "detail": {
+        "phase": "pre-publish-staging-early"
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan: old plain EXE has no identity required",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: old EXE runs golden after kill",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: no new EXE run for pre-publish case",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: no success cache visible for pre-publish kill",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: no post-kill identity file for old EXE",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: pre-kill output size matches post-kill",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: pre-kill cache visibility matches phase",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: no orphans after cleanup",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: post-cleanup orphan snapshot empty",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: orphan cleanup covers observed processes",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: pgkill survival samples recorded",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: pgkill orphan observation recorded",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: tool process live at kill trigger recorded",
+      "ok": true,
+      "detail": {
+        "live_tools": [
+          {
+            "pid": 4041,
+            "ppid": 4031,
+            "name": "opt",
+            "role": "tool",
+            "pgrp": 4041,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan: pgkill samples consistent with orphan list",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: recovery build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: log exists case-parent-pgroup-orphan.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: log sha matches summary case-parent-pgroup-orphan.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "bc2921969aeae3a44ba9e57bb73574db561d98f16697d6543eb6e34e6ae8683b",
+        "actual": "bc2921969aeae3a44ba9e57bb73574db561d98f16697d6543eb6e34e6ae8683b"
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: log exists case-parent-pgroup-orphan.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: recovery cache_hit matches post-kill cache state",
+      "ok": true,
+      "detail": {
+        "hit": false,
+        "expected": false
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan: recovery EXE sha equals expected new",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: recovery identity matches expected",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity file exists case-parent-pgroup-orphan.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: recovery EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: cache valid after recovery",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: repeat build exit 0",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: log exists case-parent-pgroup-orphan.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: log sha matches summary case-parent-pgroup-orphan.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "7e71ac55336e2b7dcbb32ec99842f654aa98f5931652ee8a106e0fa627903e76",
+        "actual": "7e71ac55336e2b7dcbb32ec99842f654aa98f5931652ee8a106e0fa627903e76"
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: log exists case-parent-pgroup-orphan.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: repeat cache_hit=true",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: repeat EXE sha unchanged",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: repeat EXE runs golden",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: recovery miss -> repeat hit",
+      "ok": true
+    },
+    {
+      "check": "case parent-pgroup-orphan: stale staging unchanged by recovery (.xiao-obf-4031-0)",
+      "ok": true,
+      "detail": {
+        "dir": ".xiao-obf-4031-0",
+        "unchanged": true
+      }
+    },
+    {
+      "check": "case parent-pgroup-orphan: cache key matches reference key",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: first build recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: log exists case-cache-corrupt-artifact.first.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: log sha matches summary case-cache-corrupt-artifact.first.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "7b5d9b3f04973dd5cfcc4b806401d78809ce12c4c685602cf895f1704a1ea4f8",
+        "actual": "7b5d9b3f04973dd5cfcc4b806401d78809ce12c4c685602cf895f1704a1ea4f8"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: log exists case-cache-corrupt-artifact.first.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: stdout log error code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact first: stdout log error phase matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: corrupt/locked cache rejected",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: error response type",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: rejection code",
+      "ok": true,
+      "detail": {
+        "expected": "X11-CLI-OBF-010",
+        "actual": "X11-CLI-OBF-010"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact: rejection phase",
+      "ok": true,
+      "detail": {
+        "expected": "cache-identity",
+        "actual": "cache-identity"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact: old EXE bytes preserved on cache rejection",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: rejection old_preserved flag",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: corrupt cache entry removed before recovery",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: recovery exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: log exists case-cache-corrupt-artifact.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: log sha matches summary case-cache-corrupt-artifact.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "c5c358cc0070ffa2cd721f02d37667507526a5c2f80715516d15ce10dafb064b",
+        "actual": "c5c358cc0070ffa2cd721f02d37667507526a5c2f80715516d15ce10dafb064b"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: log exists case-cache-corrupt-artifact.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: recovery cache_hit expected",
+      "ok": true,
+      "detail": {
+        "expected": false,
+        "actual": false
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact: recovery EXE matches expected new",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: recovery identity valid",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity file exists case-cache-corrupt-artifact.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: recovery runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: repeat exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: log exists case-cache-corrupt-artifact.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: log sha matches summary case-cache-corrupt-artifact.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "945f4a788afa5d43811dbda8138cc0237564048286b5e22d5409f4ee28ed7748",
+        "actual": "945f4a788afa5d43811dbda8138cc0237564048286b5e22d5409f4ee28ed7748"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: log exists case-cache-corrupt-artifact.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: repeat cache_hit true",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: repeat runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-artifact: final cache complete valid",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: first build recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: log exists case-cache-corrupt-record.first.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: log sha matches summary case-cache-corrupt-record.first.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "6b5e6727f23afd9df19cbaa98e94baa139f9d70e8100ef83cfcbdced43efecf5",
+        "actual": "6b5e6727f23afd9df19cbaa98e94baa139f9d70e8100ef83cfcbdced43efecf5"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record first: log exists case-cache-corrupt-record.first.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: stdout log error code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record first: stdout log error phase matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: corrupt/locked cache rejected",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: error response type",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: rejection code",
+      "ok": true,
+      "detail": {
+        "expected": "X11-CLI-OBF-010",
+        "actual": "X11-CLI-OBF-010"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record: rejection phase",
+      "ok": true,
+      "detail": {
+        "expected": "cache-record",
+        "actual": "cache-record"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record: old EXE bytes preserved on cache rejection",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: rejection old_preserved flag",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: corrupt cache entry removed before recovery",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: recovery exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: log exists case-cache-corrupt-record.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: log sha matches summary case-cache-corrupt-record.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "1e80a664250a11e07d16569a5e4e278353292ca62970f12ca57b9a812f21e7ed",
+        "actual": "1e80a664250a11e07d16569a5e4e278353292ca62970f12ca57b9a812f21e7ed"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: log exists case-cache-corrupt-record.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: recovery cache_hit expected",
+      "ok": true,
+      "detail": {
+        "expected": false,
+        "actual": false
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record: recovery EXE matches expected new",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: recovery identity valid",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity file exists case-cache-corrupt-record.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: recovery runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: repeat exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: log exists case-cache-corrupt-record.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: log sha matches summary case-cache-corrupt-record.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "848afc8ab0b006cb9d3fbce96fb3b763415723f94e183e879affffaeb0cb9b71",
+        "actual": "848afc8ab0b006cb9d3fbce96fb3b763415723f94e183e879affffaeb0cb9b71"
+      }
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: log exists case-cache-corrupt-record.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: repeat cache_hit true",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: repeat runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault cache-corrupt-record: final cache complete valid",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: first build recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker first: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker first: log exists case-cache-commit-blocker.first.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker first: log sha matches summary case-cache-commit-blocker.first.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "be35f89f13c9f6c977ed478e8a8ac92ad5513625294a3eb5512f3840d48cbe77",
+        "actual": "be35f89f13c9f6c977ed478e8a8ac92ad5513625294a3eb5512f3840d48cbe77"
+      }
+    },
+    {
+      "check": "fault cache-commit-blocker first: log exists case-cache-commit-blocker.first.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker first: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker first: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker first: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: EXE commit succeeds despite cache blocker",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: first is miss",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: blocked-cache build still produced expected new EXE",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: cache failure ignored flag",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: cache key absent while blocked",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: blocker removed",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: recovery exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: log exists case-cache-commit-blocker.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: log sha matches summary case-cache-commit-blocker.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "6121df61746584e8fd56ec0570a21aae236f19f37a8f1b8c0fb304f2ad3b0dc7",
+        "actual": "6121df61746584e8fd56ec0570a21aae236f19f37a8f1b8c0fb304f2ad3b0dc7"
+      }
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: log exists case-cache-commit-blocker.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: recovery cache_hit expected",
+      "ok": true,
+      "detail": {
+        "expected": false,
+        "actual": false
+      }
+    },
+    {
+      "check": "fault cache-commit-blocker: recovery EXE matches expected new",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: recovery identity valid",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity file exists case-cache-commit-blocker.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: recovery runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: repeat exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: log exists case-cache-commit-blocker.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: log sha matches summary case-cache-commit-blocker.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "36dfd44bb99a3948d2e9c8feb8489a6119994350e6e9bf250f36d2897812014d",
+        "actual": "36dfd44bb99a3948d2e9c8feb8489a6119994350e6e9bf250f36d2897812014d"
+      }
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: log exists case-cache-commit-blocker.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: repeat cache_hit true",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: repeat runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault cache-commit-blocker: final cache complete valid",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: first build recorded",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: log exists case-disk-full-tmpfs.first.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: log sha matches summary case-disk-full-tmpfs.first.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "8bed535b5f034c014e1642a459e6a47e0a0e36313e9ec7460a3991670c308870",
+        "actual": "8bed535b5f034c014e1642a459e6a47e0a0e36313e9ec7460a3991670c308870"
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs first: log exists case-disk-full-tmpfs.first.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: stdout log error code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs first: stdout log error phase matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: disk-full build fails with nonzero exit",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: disk-full failure reported as error or non-JSON crash",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: build reached toolchain rather than missing-source error",
+      "ok": true,
+      "detail": {
+        "error": {
+          "code": "X11-PROTOCOL-007",
+          "phase": "build",
+          "message_id": "x11.driver.native_build",
+          "details": {}
+        }
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs: source present on tmpfs",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: build made progress before ENOSPC",
+      "ok": true,
+      "detail": {
+        "seconds": 21.02
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs: old EXE bytes preserved under ENOSPC",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: old_preserved flag",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: no success cache key visible under ENOSPC",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: tmpfs unmounted",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: real tmpfs mount recorded",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: recovery exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: log exists case-disk-full-tmpfs.recovery.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: log sha matches summary case-disk-full-tmpfs.recovery.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "e6b0d20113c72b550e2ff55b8f09cc6cd8ad1cf12ae11874121a980ddd76bb67",
+        "actual": "e6b0d20113c72b550e2ff55b8f09cc6cd8ad1cf12ae11874121a980ddd76bb67"
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: log exists case-disk-full-tmpfs.recovery.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: recovery cache_hit expected",
+      "ok": true,
+      "detail": {
+        "expected": false,
+        "actual": false
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs: recovery EXE matches expected new",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: recovery identity valid",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity file exists case-disk-full-tmpfs.recovery.identity.json",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity payload sha matches expected",
+      "ok": true,
+      "detail": {
+        "expected": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c",
+        "actual": "a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c"
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity domain",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity config passes/seed",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity budget policy",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity core sha",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity source sha",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: identity binds runtime sha",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: FLA changed functions recorded",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs recovery: final IR sha recorded",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: recovery runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: repeat exit 0",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: build log names present",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: log exists case-disk-full-tmpfs.repeat.stdout.log",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: log sha matches summary case-disk-full-tmpfs.repeat.stdout.log",
+      "ok": true,
+      "detail": {
+        "expected": "f497d69906c81670527c5fa65dd0c2dfe5db112d79241a29ce394f60f0d6ea04",
+        "actual": "f497d69906c81670527c5fa65dd0c2dfe5db112d79241a29ce394f60f0d6ea04"
+      }
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: log exists case-disk-full-tmpfs.repeat.stderr.log",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: stdout log type matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: stdout log exit_code matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs repeat: stdout log obfuscation payload matches summary",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: repeat cache_hit true",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: repeat runs golden",
+      "ok": true
+    },
+    {
+      "check": "fault disk-full-tmpfs: final cache complete valid",
+      "ok": true
+    },
+    {
+      "check": "stats: kill case count",
+      "ok": true
+    },
+    {
+      "check": "stats: fault case count",
+      "ok": true
+    },
+    {
+      "check": "stats: phase_hits matches cases",
+      "ok": true,
+      "detail": {
+        "summary": {
+          "pre-publish-pre-staging": 1,
+          "pre-publish-staging-early": 2,
+          "pre-publish-staging-obf-opt": 1,
+          "pre-publish-staging-embedded": 1,
+          "pre-publish-final-artifact-staged": 1,
+          "post-publish-pre-cache": 2,
+          "post-publish-cache-staging": 1,
+          "post-cache-commit": 1
+        },
+        "recomputed": {
+          "pre-publish-pre-staging": 1,
+          "pre-publish-staging-early": 2,
+          "pre-publish-staging-obf-opt": 1,
+          "pre-publish-staging-embedded": 1,
+          "pre-publish-final-artifact-staged": 1,
+          "post-publish-pre-cache": 2,
+          "post-publish-cache-staging": 1,
+          "post-cache-commit": 1
+        }
+      }
+    },
+    {
+      "check": "stats: kill_performed count",
+      "ok": true
+    },
+    {
+      "check": "stats: missed kill count",
+      "ok": true
+    },
+    {
+      "check": "stats: no half-written/unknown EXE observed",
+      "ok": true
+    },
+    {
+      "check": "stats: no orphan processes remain after cleanup",
+      "ok": true
+    },
+    {
+      "check": "stats: pre-publish old preserved count",
+      "ok": true
+    },
+    {
+      "check": "stats: post-publish new complete count",
+      "ok": true
+    },
+    {
+      "check": "stats: orphans observed count",
+      "ok": true
+    },
+    {
+      "check": "stats: orphans cleaned count",
+      "ok": true
+    },
+    {
+      "check": "coverage: required kill cases present",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "check": "coverage: required cache fault cases present",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "check": "coverage: pre-staging kill phase observed",
+      "ok": true
+    },
+    {
+      "check": "coverage: complete staged artifact pre-publish phase observed",
+      "ok": true
+    },
+    {
+      "check": "coverage: multiple pre-publish staging phases observed",
+      "ok": true,
+      "detail": {
+        "phases": [
+          "pre-publish-staging-early",
+          "pre-publish-staging-embedded",
+          "pre-publish-staging-obf-opt"
+        ]
+      }
+    },
+    {
+      "check": "coverage: post-publish kill produced complete new EXE",
+      "ok": true
+    },
+    {
+      "check": "coverage: post-publish phase classified",
+      "ok": true
+    },
+    {
+      "check": "coverage: pre-staging performed an actual kill",
+      "ok": true
+    },
+    {
+      "check": "coverage: staging-early performed an actual kill",
+      "ok": true
+    },
+    {
+      "check": "coverage: staging-obf-opt performed an actual kill",
+      "ok": true
+    },
+    {
+      "check": "coverage: staging-embedded performed an actual kill",
+      "ok": true
+    },
+    {
+      "check": "coverage: staged-artifact-pre-publish performed an actual kill",
+      "ok": true
+    },
+    {
+      "check": "files: every receipt file <1MiB",
+      "ok": true,
+      "detail": {
+        "largest": 291429
+      }
+    }
+  ],
+  "release_authorized": false,
+  "r4_closed": false
+}

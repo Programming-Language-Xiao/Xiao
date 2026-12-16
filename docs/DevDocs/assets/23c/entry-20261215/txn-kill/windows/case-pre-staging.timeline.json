@@ -1,0 +1,79 @@
+{
+  "case": "pre-staging",
+  "trigger": "pre_staging",
+  "planned_target": "kill while xiao-core running before any staging dir exists (pre-staging/frontend/preflight)",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797442937848628600,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 13.179,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797442937848628600,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 45272,
+          "ppid": 13348,
+          "name": "xiao-core.exe",
+          "role": "core"
+        }
+      ],
+      "note": "trigger"
+    }
+  ],
+  "pre_kill": {
+    "t": 13.179,
+    "trigger_meta": {
+      "core_alive": true,
+      "descendants": [
+        {
+          "pid": 45272,
+          "ppid": 13348,
+          "name": "xiao-core.exe",
+          "role": "core"
+        }
+      ]
+    },
+    "state": {
+      "output": {
+        "exists": true,
+        "size": 1422848,
+        "mtime_ns": 1797442937848628600,
+        "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+      },
+      "staging": [],
+      "cache": [],
+      "cache_root_exists": false
+    },
+    "procs": [
+      {
+        "pid": 45272,
+        "ppid": 13348,
+        "name": "xiao-core.exe",
+        "role": "core"
+      }
+    ]
+  },
+  "pre_kill_quick": null
+}

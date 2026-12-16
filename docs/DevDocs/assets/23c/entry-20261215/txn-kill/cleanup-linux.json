@@ -1,0 +1,562 @@
+{
+  "platform": "linux",
+  "work_root": "/root/23c-txn-kill-linux",
+  "host": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "removed_at_local": "2026-12-17T02:10:30+0800",
+  "removed_files": [
+    {
+      "path": "cases/cache-commit-blocker/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/cache-commit-blocker/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/cache-commit-blocker/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/cache-commit-blocker/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/cache-corrupt-artifact/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/cache-corrupt-artifact/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/cache-corrupt-artifact/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/cache-corrupt-artifact/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/cache-corrupt-record/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/cache-corrupt-record/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/cache-corrupt-record/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/cache-corrupt-record/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/disk-full-tmpfs/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/disk-full-tmpfs/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/disk-full-tmpfs/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/disk-full-tmpfs/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/parent-pgroup-orphan/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/parent-pgroup-orphan/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/parent-pgroup-orphan/.xiao-obf-4031-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/parent-pgroup-orphan/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/parent-pgroup-orphan/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-obf-3834-0/embedded.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-obf-3834-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-obf-3834-0/obfuscated.ll",
+      "size": 221162,
+      "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-obf-3834-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/post-cache-commit/.xiao-obf-3834-0/report.json",
+      "size": 2972,
+      "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+    },
+    {
+      "path": "cases/post-cache-commit/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/post-cache-commit/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/pre-staging/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/pre-staging/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/pre-staging/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/pre-staging/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-obf-2904-0/embedded.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-obf-2904-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-obf-2904-0/obfuscated.ll",
+      "size": 221162,
+      "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-obf-2904-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/publish-window-1/.xiao-obf-2904-0/report.json",
+      "size": 2972,
+      "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+    },
+    {
+      "path": "cases/publish-window-1/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/publish-window-1/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-obf-580-0/embedded.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-obf-580-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-obf-580-0/obfuscated.ll",
+      "size": 221162,
+      "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-obf-580-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/publish-window-2/.xiao-obf-580-0/report.json",
+      "size": 2972,
+      "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+    },
+    {
+      "path": "cases/publish-window-2/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/publish-window-2/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-obf-896-0/embedded.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-obf-896-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-obf-896-0/obfuscated.ll",
+      "size": 221162,
+      "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-obf-896-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/publish-window-3/.xiao-obf-896-0/report.json",
+      "size": 2972,
+      "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+    },
+    {
+      "path": "cases/publish-window-3/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/publish-window-3/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/embedded.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/obfuscated.ll",
+      "size": 221162,
+      "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/report.json",
+      "size": 2972,
+      "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/xiao-build-2591-1797443179964624420-0.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/.xiao-obf-2591-0/xiao-obfuscated-2591-1797443179965636627-1.o",
+      "size": 312360,
+      "sha256": "35b09200805d7399a42bdde75f3f600937dd01626da54c7ab7e847f53775f338"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/staged-artifact-pre-publish/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staging-early/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staging-early/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/staging-early/.xiao-obf-1770-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/staging-early/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/staging-early/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-obf-2317-0/embedded.ll",
+      "size": 1095911,
+      "sha256": "11d21ead248e6ce5beba2b17e33c324b5f7a261f2cd01a3da1efd2c53d4577ea"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-obf-2317-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-obf-2317-0/obfuscated.ll",
+      "size": 221162,
+      "sha256": "13bb4e8c0111e3035c92b0c34336cc75812f534434b7bd23c3e1830ac5190b13"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-obf-2317-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/staging-embedded/.xiao-obf-2317-0/report.json",
+      "size": 2972,
+      "sha256": "a489e59b51c607a6f1eb1b37fcd97fb43b4eac9b98778b31ffa3e8ddd4a449da"
+    },
+    {
+      "path": "cases/staging-embedded/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/staging-embedded/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staging-obf-opt/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "cases/staging-obf-opt/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "cases/staging-obf-opt/.xiao-obf-2045-0/input.ll",
+      "size": 20967,
+      "sha256": "397ce25cb7b0e0a0d57d68dca83597da4b7c61e4434471fba4c1d85762353d92"
+    },
+    {
+      "path": "cases/staging-obf-opt/.xiao-obf-2045-0/optimized.ll",
+      "size": 25999,
+      "sha256": "6d866c821e04a1b371758e95ae70c56c41a32b76f905d20887ea14b64fdb65f7"
+    },
+    {
+      "path": "cases/staging-obf-opt/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "cases/staging-obf-opt/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "reference-obf/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/artifact",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "reference-obf/.xiao-cache/xiao.obfuscation.v1/a555a97abdc520445a3fefa38c73a1d224521a5903de38c12c904ee17552e43c/success.json",
+      "size": 291659,
+      "sha256": "ba383f4860f4762797a85c706a5cb2b02f031dbd552c47a64bdfd063a353f55d"
+    },
+    {
+      "path": "reference-obf/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "reference-obf/out.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "reference-plain/control.xiao",
+      "size": 149,
+      "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+    },
+    {
+      "path": "reference-plain/out.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    },
+    {
+      "path": "snapshots/parent-pgroup-orphan.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    },
+    {
+      "path": "snapshots/post-cache-commit.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "snapshots/pre-staging.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    },
+    {
+      "path": "snapshots/publish-window-1.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "snapshots/publish-window-2.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "snapshots/publish-window-3.exe",
+      "size": 8123656,
+      "sha256": "c78708548f0d7a6d441308c7c002992ddfed7eb263d41b55587e116f93fe0f20"
+    },
+    {
+      "path": "snapshots/staged-artifact-pre-publish.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    },
+    {
+      "path": "snapshots/staging-early.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    },
+    {
+      "path": "snapshots/staging-embedded.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    },
+    {
+      "path": "snapshots/staging-obf-opt.exe",
+      "size": 7393624,
+      "sha256": "94e62a07b7ea5cdff45d30e31cd29be0ea54d73cc970ecdea009773d10769ab3"
+    }
+  ],
+  "removed_file_count": 109,
+  "removed_bytes": 350159834,
+  "orphan_tool_processes_before": [],
+  "orphan_tool_processes_killed_by_cleanup": [],
+  "orphan_tool_processes_after": [],
+  "work_root_removed": true,
+  "note": "Temporary build/cache/EXE snapshots removed; archived logs, summaries and identity files retained in receipt; stale .xiao-obf-* staging is listed per case and removed here.",
+  "release_authorized": false,
+  "r4_closed": false
+}

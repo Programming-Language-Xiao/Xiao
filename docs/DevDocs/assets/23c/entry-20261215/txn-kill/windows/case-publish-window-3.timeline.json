@@ -1,0 +1,630 @@
+{
+  "case": "publish-window-3",
+  "trigger": "cache_entry_or_output",
+  "planned_target": "kill on first of output change / staging cache-entry / cache key publication",
+  "entries": [
+    {
+      "t": 0.0,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": []
+    },
+    {
+      "t": 8.918,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 22692
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 8.987,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 22692
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 13.077,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 15.861,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 22.087,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 488747
+              },
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 24.871,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 488747
+              },
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              },
+              {
+                "path": "xiao-build-18296-1797444516493658900-0.ll",
+                "size": 488747
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 25.435,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 488747
+              },
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              },
+              {
+                "path": "xiao-build-18296-1797444516493658900-0.ll",
+                "size": 488747
+              },
+              {
+                "path": "xiao-obfuscated-18296-1797444516495535300-1-4e13e5f1.o.tmp",
+                "size": 0
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 78348,
+          "ppid": 18296,
+          "name": "clang.exe",
+          "role": "tool"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 25.493,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 488747
+              },
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              },
+              {
+                "path": "xiao-build-18296-1797444516493658900-0.ll",
+                "size": 488747
+              },
+              {
+                "path": "xiao-obfuscated-18296-1797444516495535300-1.o",
+                "size": 109066
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 78348,
+          "ppid": 18296,
+          "name": "clang.exe",
+          "role": "tool"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 27.298,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "embedded.ll",
+                "size": 488747
+              },
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              },
+              {
+                "path": "xiao-build-18296-1797444516493658900-0.ll",
+                "size": 488747
+              },
+              {
+                "path": "xiao-obfuscated-18296-1797444516495535300-1.o",
+                "size": 109066
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 13464,
+          "ppid": 18296,
+          "name": "lld-link.exe",
+          "role": "tool"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "t": 27.379,
+      "state": {
+        "output": {
+          "exists": true,
+          "size": 1422848,
+          "mtime_ns": 1797444491543572700,
+          "sha256": "dc4cc7a35cd1d57f7f1b20f3b1d17e06a87b8dc2a30eb122a9f1cecea7205d2f"
+        },
+        "staging": [
+          {
+            "name": ".xiao-obf-18296-0",
+            "files": [
+              {
+                "path": "artifact.exe",
+                "size": 1525760
+              },
+              {
+                "path": "artifact.lib",
+                "size": 1992
+              },
+              {
+                "path": "embedded.ll",
+                "size": 488747
+              },
+              {
+                "path": "input.ll",
+                "size": 22692
+              },
+              {
+                "path": "obfuscated.ll",
+                "size": 227392
+              },
+              {
+                "path": "optimized.ll",
+                "size": 28694
+              },
+              {
+                "path": "report.json",
+                "size": 2971
+              },
+              {
+                "path": "xiao-build-18296-1797444516493658900-0.ll",
+                "size": 488747
+              },
+              {
+                "path": "xiao-obfuscated-18296-1797444516495535300-1.o",
+                "size": 109066
+              }
+            ]
+          }
+        ],
+        "cache": [],
+        "cache_root_exists": false
+      },
+      "descendants": [
+        {
+          "pid": 18296,
+          "ppid": 71400,
+          "name": "xiao-core.exe",
+          "role": "core"
+        },
+        {
+          "pid": 52272,
+          "ppid": 18296,
+          "name": "conhost.exe",
+          "role": "other"
+        }
+      ]
+    }
+  ],
+  "pre_kill": {
+    "t": 31.137964,
+    "observed": "cache-entry",
+    "output_stat": {
+      "size": 1525760,
+      "mtime_ns": 1797444518958108400
+    },
+    "output_changed_from_old": true,
+    "cache_key_exists": false,
+    "cache_entry_exists": true,
+    "cache_success_exists": false,
+    "descendants": [
+      {
+        "pid": 18296,
+        "ppid": 71400,
+        "name": "xiao-core.exe",
+        "role": "core"
+      },
+      {
+        "pid": 52272,
+        "ppid": 18296,
+        "name": "conhost.exe",
+        "role": "other"
+      }
+    ],
+    "t_kill_planned": 31.138223
+  },
+  "pre_kill_quick": {
+    "t": 31.137964,
+    "observed": "cache-entry",
+    "output_stat": {
+      "size": 1525760,
+      "mtime_ns": 1797444518958108400
+    },
+    "output_changed_from_old": true,
+    "cache_key_exists": false,
+    "cache_entry_exists": true,
+    "cache_success_exists": false,
+    "descendants": [
+      {
+        "pid": 18296,
+        "ppid": 71400,
+        "name": "xiao-core.exe",
+        "role": "core"
+      },
+      {
+        "pid": 52272,
+        "ppid": 18296,
+        "name": "conhost.exe",
+        "role": "other"
+      }
+    ],
+    "t_kill_planned": 31.138223
+  }
+}
