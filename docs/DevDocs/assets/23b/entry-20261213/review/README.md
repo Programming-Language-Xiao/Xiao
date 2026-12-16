@@ -291,3 +291,29 @@ R1/R6/R9/R10保持closed。R2部分关闭，HTTP及三平台成功/库存/材料
 历史run49457157655语义原摘要SHA重算为`941e13929bc75cc9ba6fead024b24c0d06416de2a544dd0af76527c4e8bb0e5f`，与c1-validation一致；56行逐项重新比对新expected_code，52success/4control含SUB的008 zero-changed，满足32首次（28成功/4拒绝）+24repeat。README的新数量/期望与代码一致。旧合同结果保留历史含义；新contracts是本地合成回归，macos_executed=false，不是重新dispatch。历史证据支持收紧的已知基线，不能称f3453eea已在Apple runner运行。
 
 R1/R6/R9/R10 closed；R2/R3/R4/R7/R8 partially_closed；R5 remains；本轮只把C1由remains改closed，其余状态不变。剩余阻断仍为实际CLI TLS/证书/SAN与TLS取消、真实>64MiB、macOS对抗深CFG/1B、EH实际加载与完整ABI/CRT、精确publish kill/断电、全物料cache/fault/生命周期、来源许可签名及具名发布签收。可继续23C补证并准备限域23D文档，不能完整签收23B/23C、不能23E发布；verdict和false授权字段不变。
+
+## 23C-FINAL-REVIEW · 2026-12-16 · 426437f3
+
+**仍不可进入 23E。** `restricted_23c_continuation_23d_documentation_only`；完整 23B、23C 签收和发布授权均为 false。比较 `f3453eea..426437f3`，含上轮报告 `82742431`、文档 `153542d2`、未签请求 `b379d2df` 与 CLI/证据/决定 `426437f3`。以下更新取代前文对“CLI 无授权入口”和“仅 23B 接受”的现状描述。C1 相关探针、合同未变，沿用关闭结论，无新 Apple 运行。
+
+**C2 · 中 · 开放，阻断 Windows 教程照抄复现。** [示例第 31 行](../../../../../UseDocs/tooling/cli/obfuscation-example.md#已验证的同一源码)承诺自动补 `.exe`。在 Windows 用 `parseArguments` 实测示例两条命令，显式 `-o plain`、`-o obfuscated` 得到的名称均无扩展名；省略 `-o` 才有 `build/<stem>.exe`。见 `cli/ts/src/commands/parser.ts:419`、`index.ts:461`、`protocol/client.ts:460`、`xiao-driver/src/protocol/build.rs:261`，混淆最终按 `obfuscation.rs:573` 的 `request.output` 发布。不能据暂存 EXE 推断最终名称。建议 Windows 两条命令显式指定 `plain.exe` 和 `obfuscated.exe`，23D-1 逐字运行文档命令并核对产物；本轮为解析实测及发布路径静查，未另跑编译。
+
+**CLI 与核心。** 本机 `bun test ./cli/ts/src/commands/parser.test.ts ./cli/ts/src/commands/index.test.ts` 得 30 pass、0 fail、316 assertions。`parser.ts:69` 先切 `--`，后段重复选项只作应用参数；前段精确匹配，重复、`--allow-crypto=yes`、test 及 `build -xar` 携带开关拒绝。帮助中英提示默认关闭、归档运行时授权。`commands/index.ts:246` 及 286/339/381/457 覆盖源码含快捷、.xiaoc、归档运行、原生构建；`protocol/client.ts:339/363/387/458` 未授权省略字段，默认 0x7f，仅环境 0xff，仅 crypto 0x17f，合用 0x1ff。未见默认请求新增权限或自动授予环境。授权覆盖既有 crypto 能力（含 CSPRNG），不是仅针对某一 HTTPS 主机。
+
+`xiao-intrinsics/src/lib.rs:266,363` 已识别位 8 并校验掩码；driver 的 `protocol/run.rs:130,334`、`protocol/build.rs:179`、codegen 的 `lib.rs:328`、`build.rs:245` 与 `native_metadata.rs:283` 保留运行/构建所需位校验。此次未改 Rust、Runtime、工具清单或信任根。专项绿不能排除所有回归：[归档全集](../../../23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md) Windows 264/5/1、WSL 255/6/9（通过/跳过/失败），分别涉及 Git 冷启动、main/REPL 多行；未证明由本次引入或已解决。建议同环境对基准提交复跑。
+
+**TLS 原始证据。** 对 [Windows](../../../23c/entry-20261215/tls-cancel/crypto-cli/windows-v3/summary.json) 与 [WSL](../../../23c/entry-20261215/tls-cancel/crypto-cli/linux-v3/summary.json) 各核 3 构建、9 运行，另各 12 次能力调用。逐项核对 CLI stdout JSON、运行 stdout/stderr 原字节与摘要 hex、同场景 plain/FLA/repeat 和退出码记录。两端均 complete；O0、seed 1，FLA 各 23 次变换，128× 域、core/Runtime/HTTP 摘要一致，首次 miss、repeat hit，身份相等、记录 EXE SHA 相同。plain 无混淆缓存断言。此次未重建或重新从二进制提取身份。
+
+- TLS 1.3、ALPN http/1.1，对端发送 200/`secure`，程序输出 `0\n0\n1\n1\n200\n6\n`、空 stderr、exit 0。`probe.py:31,80,104` 只证明客户端状态与长度，等长正文差异无法检出。
+- 自签同名证书在握手期失败，无 HTTP 请求，`HTTP_TLS_FAILED`/3。取消在对端收到请求后经内部控制文件触发，`X09-DRIVER-001`/2；进程及对端线程结束不代表内部资源归零。失败初跑与数字 IP 用例未计入。
+- 能力实录含 source 四组合、快捷、缓存 .xiaoc、归档制作与授权正反例，默认及仅环境的源码均拒绝。`probe-capabilities.py:34` 两次原生拒绝实际均无授权，布尔量切换 plain/FLA，不是原生仅环境测试。均为 `X06-RUNTIME-026`，脚本断言旧文件内容、无新 IR、混淆缓存文件名清单未变；不证明缓存原字节全检或已热缓存下撤权。
+
+`xiao-runtime-http/Cargo.toml:17` 与 `src/http/fixture.rs:15,46,104` 对应测试 feature、固定名称/墙钟和独立根；两端 root/server DER 重算匹配。探针指定 core、fixture 归档、独立 home/缓存及 manifest 工具路径，`--sdk` 参数本身未用于额外验真。自签临时证书依生成脚本与摘要，未重验已清理原件。证据仅支持测试根回环，不能外推生产根、macOS TLS、受信错误 SAN、BCF/三 pass TLS、内部归零及 close/drain 竞争。
+
+**23D 与来源。** 示例为 draft；build 页原有 verified 元数据未变，混淆章节显式未 verified，未改 registry。示例与 threshold-128 Windows/Linux 及 macos-perf 三份 sub-iterator 字节一致。128×、64 MiB、300 s、单进程 1 GiB、拒绝及未覆盖披露与历史口径一致。根 README:45–47 保留 12-13 仅 23B 的历史口径、236/282、鸣谢和 Issues，未同步后续接受与实现进度；建议保留原文并另链增量决定。
+
+[A 决定](../../../23c/entry-20261215/source-signoff/decisions/scope-A-20261216.json) 与本会话转达的星崽 12-16 选择一致；只核记录，不认证对话或代签。三份固定清单各 282 条路径/SHA 一致，扩展内容对应 46，236 不可证，原始授权签收 0。请求 352 项引用及 verification SHA 均匹配当前文件；这不消除旧 receipt 的换行及 README 漂移，也不等同重获上游源码。原 23B 接受与未签请求未改。只限固定 23B/23C 受信本地隔离开发验证；独立供应链/许可审阅者仍为空，B/C、合 main、实验分发、发布均未授权。
+
+**CI 与后续。** GitHub 同 SHA：workspace `49720556239` 首轮成功；maintenance `49720556234` 首轮 Linux `153162824752` 失败步骤为 B8 native tutorials/ABI/pressure（cancel-4 细项据中枢），第二轮汇总 6/6 success。未据此消除间歇性失败或替代专项矩阵。
+
+R1/R6/R9/R10/C1 closed；R2/R3/R4/R7/R8 partially_closed；R5 remains。优先补 R2 全物料依赖/缓存、R3 受信路径时序与 rustc 身份、R5 逐文件许可/NOTICE/签名信任根及具名终审。还缺 macOS 1B/TLS/对抗深 CFG、真实 >64 MiB、EH 装载与完整 ABI/CRT、故障与生命周期矩阵、精确发布 kill/断电、TAPI 完整解析与系统 dylib 身份、资源硬边界。允许继续 23C 补证及 23D 限域文档修正。

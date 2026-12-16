@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "batch": "23B/23C-REVIEW",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "f3453eeaed88d6aca10961c72aefd630d57280d1",
+  "reviewed_head": "426437f3c729b6651b1ed165e71104e3e8469709",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Substantial real paired-material/cache, accepted-manifest plugin faults, WSL RTTI and isolated dual ABI load failures, finite HTTP cancel/close and macOS performance now evidenced. EH actual loading, macOS 1B, precise publish kill/power loss, TLS actual CLI and full matrices still missing.",
+      "assessment": "Prior material, fault, HTTP and performance evidence supplemented by Windows/WSL O0 plain and FLA fixture HTTPS success, untrusted certificate and post-request cancellation. No macOS TLS/1B, trusted wrong SAN, full lifecycle/cache/fault matrix, actual EH load or precise publish kill/power loss proof.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -89,7 +89,7 @@
       "unproven_files": 236,
       "total_files": 282,
       "provenance_signoffs": 0,
-      "acceptance_scope": "fixed 23B isolated candidate only",
+      "acceptance_scope": "Original 23B only; separate 2026-12-16 owner decision A extends risk acceptance to the fixed trusted-local 23B/23C isolated candidate only. Independent reviewer pending; B/C not granted.",
       "blocks": "release_pending_final_source_review",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "remains",
@@ -184,7 +184,7 @@
     }
   },
   "not_covered": [
-    "Actual public CLI TLS success, certificate/SAN/untrusted-chain failures and TLS cancellation races",
+    "macOS CLI TLS, trusted wrong SAN, TLS close/drain races and internal resource accounting, BCF/triple TLS, client body byte equality",
     "Real >64MiB CLI failure (unit boundary exists)",
     "macOS adversarial/deep CFG performance",
     "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
@@ -195,8 +195,8 @@
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Named legal/release signoffs; this review is not those approvals"
   ],
-  "independent_checks": "logs/c1-verification.json",
-  "input_inventory": "logs/c1-verification.json#source_sha256",
+  "independent_checks": "review.json#/final_23c_review",
+  "input_inventory": "review.json#/final_23c_review/inputs",
   "report": "README.md",
   "history": [
     {
@@ -2094,10 +2094,22 @@
         "23E": "blocked",
         "23C": "continue targeted remediation and missing evidence"
       }
+    },
+    {
+      "reviewed_head": "f3453eeaed88d6aca10961c72aefd630d57280d1",
+      "date": "2026-12-15",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {"R1":"closed","R2":"partially_closed","R3":"partially_closed","R4":"partially_closed","R5":"remains","R6":"closed","R7":"partially_closed","R8":"partially_closed","R9":"closed","R10":"closed","C1":"closed"},
+      "basis": "C1 closed; TLS actual CLI missing, source acceptance 23B only. Full prior report in 82742431; c1_reassessment preserved below.",
+      "independent_checks": "logs/c1-verification.json",
+      "input_inventory": "logs/c1-verification.json#source_sha256"
     }
   ],
   "reviewed_commits": [
-    "f3453eeaed88d6aca10961c72aefd630d57280d1"
+    "82742431", "153542d2", "b379d2df", "426437f3"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2208,10 +2220,19 @@
       "recommendation": "Freeze expected outcome per source/pass/policy or require explicit successful triple coverage separately; keep budget refusal as refusal.",
       "assessment": "Budget allowance removed; exactly four control+SUB 008/zero-changed cells; 28 required successes. Independent 96 mutation and 9 finalizer fixtures match archived contracts; synthetic main OBF-007 writes failed/complete=false. No new macOS execution claimed.",
       "current_blocks": []
+    },
+    {
+      "id": "C2", "severity": "medium", "status": "remains",
+      "type": "windows_example_output_name",
+      "location": "docs/UseDocs/tooling/cli/obfuscation-example.md:31; cli/ts/src/commands/parser.ts:422; obfuscation.rs:573",
+      "minimal_repro": "On Windows parse the two example commands with -o plain and -o obfuscated. Their output fields are plain and obfuscated; only omitted -o gets build/<stem>.exe.",
+      "impact": "The documented .exe paths do not follow from those explicit names. The obfuscated publisher targets request.output verbatim.",
+      "current_blocks": ["Windows tutorial reproducibility"],
+      "recommendation": "Use explicit .exe names on Windows and gate the exact documented commands."
     }
   ],
-  "reviewed_code_head": "2b1408ac (product policy unchanged); f3453eea (semantic probe)",
-  "evidence_commit": "historical 23C records unchanged by f3453eea",
+  "reviewed_code_head": "426437f3c729b6651b1ed165e71104e3e8469709",
+  "evidence_commit": "426437f3",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2223,7 +2244,8 @@
     "R8": "partially_closed",
     "R9": "closed",
     "R10": "closed",
-    "C1": "closed"
+    "C1": "closed",
+    "C2": "remains"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2279,9 +2301,30 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "documentation/example preparation in verified scope may proceed while 23C gaps remain; not full stage acceptance",
+    "23D": "limited draft documentation only; correct C2 before claiming Windows tutorial reproducibility",
     "23E": "blocked",
     "23C": "continue targeted remediation and missing evidence"
+  },
+  "final_23c_review": {
+    "inputs": {
+      "base": "docs/DevDocs/assets/23c/entry-20261215/",
+      "tls": "tls-cancel/crypto-cli/{windows,linux}-{v3,capabilities}/",
+      "decision": "source-signoff/decisions/scope-A-20261216.json",
+      "decision_sha256": "4faf2b46e40f8e40029db904b2d66c541b0aff3e3dabf8559972a815b50d3f6d",
+      "example_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8"
+    },
+    "local_bun_parser_index": {"passed":30,"failed":0,"assertions":316},
+    "wire_masks": {"default":"omitted (core 0x7f)","environment":"0xff","crypto":"0x17f","both":"0x1ff"},
+    "archived_cli_full_suite_failures": {"windows":1,"wsl":9,"attribution":"unresolved"},
+    "tls": {
+      "method": "reconciled raw logs, identities and summaries; no binary rebuild or TLS rerun",
+      "per_platform": {"builds":3,"runs":9,"success_exit_0":3,"untrusted_exit_3":3,"cancel_exit_2":3,"capability_cases":12,"fla_transformations":23,"fla_cache_hits":[false,true]},
+      "platforms": ["Windows","WSL"], "macos":"not_run",
+      "limits": "Client asserts status and length only; post-request cancellation via internal control; native denial is no grant, not environment-only. No production roots tested."
+    },
+    "source": {"scope":"A","owner_decision_consistent_with_relay":true,"references_matched":352,"manifest_maps_equal":true,"files":282,"content_correspondence":46,"unproven":236,"provenance_signoffs":0,"independent_reviewer":null,"merge_to_main_authorized":false,"experimental_distribution_authorized":false,"release_authorized":false},
+    "ci": {"workspace":{"run":49720556239,"attempt":1,"conclusion":"success"},"maintenance":{"run":49720556234,"attempt":2,"conclusion":"success","jobs_success":6,"initial_failure":"Linux job 153162824752 B8 native tutorials, ABI probes and pressure; cancel-4 detail supplied by coordinator"}},
+    "open_high": ["R2","R3","R5"], "stage_23e_allowed":false
   },
   "c1_reassessment": {
     "head": "f3453eeaed88d6aca10961c72aefd630d57280d1",
