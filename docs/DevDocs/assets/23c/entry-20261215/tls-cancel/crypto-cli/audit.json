@@ -1,0 +1,63 @@
+{
+  "windows-v3": {
+    "complete": true,
+    "builds": 3,
+    "runs": 9,
+    "cache_hits": [
+      null,
+      false,
+      true
+    ],
+    "semantic_comparison": true,
+    "materials": {
+      "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "http_sha256": "92e772f1f5c90a7b927dc241b5002bb199d3f2bd2c78d55ee4ee67557f70369a",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    }
+  },
+  "linux-v3": {
+    "complete": true,
+    "builds": 3,
+    "runs": 9,
+    "cache_hits": [
+      null,
+      false,
+      true
+    ],
+    "semantic_comparison": true,
+    "materials": {
+      "core_sha256": "0ce4ec10444ab437ebe908bd7e2c19a04f2959707590f80bc5cc26fc0c34751d",
+      "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "http_sha256": "80f9d2409f128651d6654a0ecc95351b364dbd79a99f62e8615dc6b2e6e1519e",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "cert_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "root_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    }
+  },
+  "windows-capabilities": {
+    "complete": true,
+    "cli_calls": 12,
+    "bytecode_actual": true,
+    "authorized_stdout": "8\n",
+    "native_denial_preserves_exe_ir_cache": true
+  },
+  "linux-capabilities": {
+    "complete": true,
+    "cli_calls": 12,
+    "bytecode_actual": true,
+    "authorized_stdout": "8\n",
+    "native_denial_preserves_exe_ir_cache": true
+  },
+  "windows_archive_members": [
+    "META-INF/xiao/index.pb",
+    "objects/xiaoc/sha256/9e/9e271ef7157b29aae521e2a1fa1e7caf0f122ce5f2a5c68196dad6944d397a7c.xiaoc"
+  ],
+  "cli_sha256": {
+    "cli/ts/src/commands/parser.ts": "b73afb1a923bf493b220ac39a41b39fe78b3a3da2c3ca2f002deb5405ab142d4",
+    "cli/ts/src/commands/index.ts": "c875299ae1860aa62c999d3d19a57d680d383394d8d1043a38c786255e813c59",
+    "cli/ts/src/protocol/messages.ts": "e71e16834e9ef9a249f7f63850d8cc96dc54115a688dac8d61df920c735c2bad"
+  }
+}

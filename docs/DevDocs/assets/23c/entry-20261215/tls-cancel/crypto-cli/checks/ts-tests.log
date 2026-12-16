@@ -1,0 +1,23 @@
+bun test v1.4.5 (a7733435c)
+
+cli\ts\src\ui\git.test.ts:
+70 |     const deadline = setTimeout(() => child.kill(), spawnBudgetMs);
+71 |     try {
+72 |       const [exitCode, output, errors] = await Promise.all([
+73 |         child.exited, new Response(child.stdout).text(), new Response(child.stderr).text(),
+74 |       ]);
+75 |       expect(exitCode).toBe(0);
+                            ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 143
+
+      at <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\ui\git.test.ts:75:24)
+(fail) 冷进程首次探测及时返回真实无上游分支 [2280.89ms]
+
+ 264 pass
+ 5 skip
+ 1 fail
+ 1341 expect() calls
+Ran 270 tests across 37 files. [88.08s]

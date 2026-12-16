@@ -51,4 +51,4 @@ Windows输出名自动补`.exe`，运行`plain.exe`和`obfuscated.exe`；Linux/m
 
 本页保持draft，不进入registry/verified自动注册。23D-0只复用既有实际证据并运行文档/链接/源码一致性检查，没有为新文档再执行三平台编译，也没有新增VM/教程自动gate。后续23D-1应给文档示例接入可复现门禁：普通/VM基线按既有能力，混淆仅原生路径；固定环境下断言输出、exit、效果身份与缓存，不允许混淆VM来凑覆盖。
 
-23C仍需补TLS实际CLI能力入口后的握手/证书负例、精确close/drain竞争和混淆内部资源归零、>64MiB真实拒绝、macOS1B/深CFG、EH加载、事务kill/断电等；独立复审与来源/签名/23E最终签收仍未完成。此页不授予发布，不将教程输出正确等同于供应链安全或完整验收。
+Windows/WSL已完成显式crypto授权后的TLS1.3成功、不受信证书失败和受控取消plain/FLA对照，见[增量证据](../../../DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md)。23C仍需补macOS TLS实际CLI、受信错误名称、精确close/drain竞争和混淆内部资源归零、>64MiB真实拒绝、macOS1B/深CFG、EH加载、事务kill/断电等；独立复审与来源/签名/23E最终签收仍未完成。此页不授予发布，不将教程输出正确等同于供应链安全或完整验收。

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe.py", line 135, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe.py", line 133, in main
+    for scenario in scenarios:run_case(out,scenario,label if variant=='plain' else name+'-'+variant)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\tls-cancel\crypto-cli\probe.py", line 100, in run_case
+    assert not info['errors'] and info['peer_thread_finished'],info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'scenario': 'tls-name', 'case': 'https-plain', 'peer_events': [], 'errors': ["TimeoutError('timed out')"], 'exit': 3, 'stdout_hex': '300a300a310a310a', 'stderr_hex': '7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f494e56414c49445f494e505554206d6573736167655f69643d72756e74696d652e687474705f696e76616c69645f696e70757420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f494e56414c49445f494e5055545d3a204854545020e8be93e585a5e697a0e695880a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a', 'seconds': 8.014999999955762, 'peer': {}, 'process_reaped': True, 'peer_thread_finished': True, 'status': 'failed', 'error': 'AssertionError({\'scenario\': \'tls-name\', \'case\': \'https-plain\', \'peer_events\': [], \'errors\': ["TimeoutError(\'timed out\')"], \'exit\': 3, \'stdout_hex\': \'300a300a310a310a\', \'stderr_hex\': \'7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f494e56414c49445f494e505554206d6573736167655f69643d72756e74696d652e687474705f696e76616c69645f696e70757420706172616d733d7b7d207370616e3d3337372e2e34343120657869745f636f64653d330a6572726f72205b485454505f494e56414c49445f494e5055545d3a204854545020e8be93e585a5e697a0e695880a6174206279746573203337372e2e3434310a6174207374646c69622e687474703a3a726571756573745f746c73202855736572290a\', \'seconds\': 8.014999999955762, \'peer\': {}, \'process_reaped\': True, \'peer_thread_finished\': True})'}

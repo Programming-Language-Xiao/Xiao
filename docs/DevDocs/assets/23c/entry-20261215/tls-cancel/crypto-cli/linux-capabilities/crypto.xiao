@@ -1,0 +1,4 @@
+import std.csprng as csprng
+secret = csprng.read(8)
+print(csprng.size(secret))
+csprng.destroy(secret)

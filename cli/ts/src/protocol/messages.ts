@@ -68,11 +68,14 @@ export const DEFAULT_CAPABILITY_MASK = 0x7f;
 /** 授权访问单次运行的环境快照。 */
 export const CAPABILITY_ENVIRONMENT = 1 << 7;
 
+/** 显式授权 crypto/TLS；不包含环境访问权限。 */
+export const CAPABILITY_CRYPTO = 1 << 8;
+
 /** VM 请求的冻结运行选项。 */
 export interface RunOptions {
   /** 可选运行参数快照。 */
   arguments?: RunArguments;
-  /** 省略时使用 `0x7F`。环境访问需要显式授予位 7。 */
+  /** 省略时使用 `0x7F`。环境访问、crypto 分别需要显式授予位 7、8。 */
   capabilities?: number;
   max_call_depth: number;
   event_capacity: number;

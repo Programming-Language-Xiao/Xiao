@@ -1,0 +1,60 @@
+{
+  "scope": "23C-TLS-CAP; no release",
+  "tls": {
+    "windows": {
+      "builds": 3,
+      "runs": 9,
+      "complete": true
+    },
+    "wsl": {
+      "builds": 3,
+      "runs": 9,
+      "complete": true
+    }
+  },
+  "capabilities": {
+    "windows_cli_calls": 12,
+    "wsl_cli_calls": 12,
+    "complete": true
+  },
+  "checks": {
+    "windows_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "wsl_focused": {
+      "passed": 30,
+      "failed": 0
+    },
+    "windows_full": {
+      "passed": 264,
+      "skipped": 5,
+      "failed": 1
+    },
+    "wsl_full": {
+      "passed": 255,
+      "skipped": 6,
+      "failed": 9
+    },
+    "rust": {
+      "intrinsics": 1,
+      "native_metadata": 5,
+      "vm": 39,
+      "failed": 0
+    },
+    "typecheck": true,
+    "python_syntax": true,
+    "docs": true,
+    "usedocs": true,
+    "layout": true
+  },
+  "not_run": [
+    "macOS TLS actual CLI",
+    "trusted chain with wrong DNS SAN",
+    "internal resources zero under obfuscation",
+    "TLS server drain/close races",
+    "TLS BCF/three-pass differential"
+  ],
+  "runtime_abi_registry_manifest_budgets_changed": false,
+  "commit_push_release": false
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "ts-typecheck",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bunx.EXE",
+      "tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "exit": 1,
+    "seconds": 0.0779999999795109
+  },
+  {
+    "name": "ts-tests",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "test",
+      "cli/ts"
+    ],
+    "exit": 1,
+    "seconds": 88.17200000002049
+  },
+  {
+    "name": "docs",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:docs"
+    ],
+    "exit": 0,
+    "seconds": 5.14100000000326
+  },
+  {
+    "name": "usedocs",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:usedocs"
+    ],
+    "exit": 1,
+    "seconds": 1.4369999999762513
+  },
+  {
+    "name": "layout",
+    "argv": [
+      "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+      "run",
+      "check:layout"
+    ],
+    "exit": 0,
+    "seconds": 11.14100000000326
+  }
+]

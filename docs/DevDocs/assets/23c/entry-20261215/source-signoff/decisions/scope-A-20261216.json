@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "batch": "23C-SRC",
+  "recorded_on": "2026-12-16",
+  "scope": "A",
+  "decision": "accept_unproven_source_risk_for_23c_isolated_candidate",
+  "accepted_by": "星崽（23 发布责任人）",
+  "recorded_by": "调度中枢（Claude 会话）",
+  "channel": "AskUserQuestion 明确选择“签 A：扩展至23C隔离候选（推荐）”",
+  "request_reference": {
+    "path": "docs/DevDocs/assets/23c/entry-20261215/source-signoff/source-signoff-request.json",
+    "baseline_head": "153542d23a19d598a6200fd19edf502f85e4c62b",
+    "scope": "A"
+  },
+  "accepted_facts": {
+    "fixed_xollvm_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "fixed_xollvm_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+    "total_files": 282,
+    "content_correspondence_closed": 46,
+    "unproven_content_correspondence": 236,
+    "independent_original_authorization_signoffs": "0/282",
+    "license_record": "Apache-2.0 WITH LLVM-exception（原许可文本与补丁摘要归档；逐文件作者授权/NOTICE/分发闭包仍未闭合）",
+    "prior_23b_acceptance": "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-risk-acceptance.json（仅限固定 23B，不自动扩大）"
+  },
+  "scope_boundaries": [
+    "仅限固定 xollvm 282 文件及固定 23B/23C 隔离候选继续开发与验证（本地受信构建）",
+    "不授权合入 main、实验功能分发或公开发布；不扩展到 25 批或其它版本/来源",
+    "不得自动升级、拉取上游新提交或替换来源；任何清单/补丁/工具/依赖变化需重新审计与复审",
+    "保持根 README 第三方与来源披露（236/282 不可证、鸣谢 xollvm 作者与贡献者、Issues 联系方式）不弱化",
+    "独立供应链/许可审阅者仍需另行具名确认固定身份、差异与失败关闭边界；本记录不代替独立审阅或法律意见"
+  ],
+  "conditions": [
+    "23B/23C 失败关闭、默认关闭、固定种子/身份/缓存与独立域约束保持",
+    "未授权分发、R3 受信本地假设不推广至远程/多租户/不可信环境",
+    "后续候选变更/上游公告/供应链公告触发差异复审",
+    "既有 23B 风险接受原记录不改；本记录仅为本会话转达的扩展决定"
+  ],
+  "residual_risk": "high：236/282 来源不可证，存在未发现许可/供应链风险；内容对应不等于原始作者/授权证明",
+  "independent_reviewer": null,
+  "product_release_authorized": false,
+  "merge_to_main_authorized": false,
+  "release_authorized": false
+}

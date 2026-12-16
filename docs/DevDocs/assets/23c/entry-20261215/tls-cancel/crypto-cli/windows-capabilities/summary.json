@@ -1,0 +1,2632 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "case": "source-none",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+        "--json"
+      ],
+      "exit": 3,
+      "response": {
+        "type": "result",
+        "request_id": "run-mxph16vu-k4kodytb",
+        "operation": "run",
+        "exit_code": 3,
+        "exit_name": "runtime_error",
+        "diagnostics": [],
+        "report": {
+          "class": "recoverable",
+          "code": "X06-RUNTIME-026",
+          "error_id": 1,
+          "message_id": "runtime.capability_unavailable",
+          "params": {},
+          "message": "\u5f53\u524d\u80fd\u529b\u4e0a\u4e0b\u6587\u4e0d\u5141\u8bb8\u6b64\u5916\u90e8\u64cd\u4f5c",
+          "text": "\u5f53\u524d\u80fd\u529b\u4e0a\u4e0b\u6587\u4e0d\u5141\u8bb8\u6b64\u5916\u90e8\u64cd\u4f5c",
+          "location": {
+            "start": 41,
+            "end": 59
+          },
+          "context": {
+            "capability": {
+              "type": "text",
+              "value": "crypto"
+            }
+          },
+          "stack": [
+            {
+              "module": "stdlib.csprng",
+              "function": "read",
+              "source": "\\\\?\\D:\\Temp\\23c1a-candidates\\snapshot\\stdlib\\csprng.xiao",
+              "span": {
+                "start": 41,
+                "end": 59
+              },
+              "backend": {
+                "bytecode_offset": 6,
+                "native_address": null,
+                "inline_depth": null
+              },
+              "kind": "user"
+            },
+            {
+              "module": "crypto",
+              "function": "",
+              "source": "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+              "span": {
+                "start": 38,
+                "end": 52
+              },
+              "backend": {
+                "bytecode_offset": 47,
+                "native_address": null,
+                "inline_depth": null
+              },
+              "kind": "user"
+            }
+          ],
+          "cause": null,
+          "suppressed": []
+        },
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "crypto"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "error_raised",
+            "data": {
+              "code": "X06-RUNTIME-026",
+              "message_id": "runtime.capability_unavailable"
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 18,
+              "max_call_depth": 2,
+              "max_stack_depth": 3,
+              "releases": 0,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 18,
+          "peak_live_bytes": 0,
+          "max_call_depth": 2,
+          "max_stack_depth": 3,
+          "releases": 0,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "written",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": true,
+          "recompile_reason": "cache_miss",
+          "reason": "cache_miss",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "source-environment",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+        "--allow-environment",
+        "--json"
+      ],
+      "exit": 3,
+      "response": {
+        "type": "result",
+        "request_id": "run-mxph1f3i-s1zbovzy",
+        "operation": "run",
+        "exit_code": 3,
+        "exit_name": "runtime_error",
+        "diagnostics": [],
+        "report": {
+          "class": "recoverable",
+          "code": "X06-RUNTIME-026",
+          "error_id": 1,
+          "message_id": "runtime.capability_unavailable",
+          "params": {},
+          "message": "\u5f53\u524d\u80fd\u529b\u4e0a\u4e0b\u6587\u4e0d\u5141\u8bb8\u6b64\u5916\u90e8\u64cd\u4f5c",
+          "text": "\u5f53\u524d\u80fd\u529b\u4e0a\u4e0b\u6587\u4e0d\u5141\u8bb8\u6b64\u5916\u90e8\u64cd\u4f5c",
+          "location": {
+            "start": 41,
+            "end": 59
+          },
+          "context": {
+            "capability": {
+              "type": "text",
+              "value": "crypto"
+            }
+          },
+          "stack": [
+            {
+              "module": "stdlib.csprng",
+              "function": "read",
+              "source": "\\\\?\\D:\\Temp\\23c1a-candidates\\snapshot\\stdlib\\csprng.xiao",
+              "span": {
+                "start": 41,
+                "end": 59
+              },
+              "backend": {
+                "bytecode_offset": 6,
+                "native_address": null,
+                "inline_depth": null
+              },
+              "kind": "user"
+            },
+            {
+              "module": "crypto",
+              "function": "",
+              "source": "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+              "span": {
+                "start": 38,
+                "end": 52
+              },
+              "backend": {
+                "bytecode_offset": 47,
+                "native_address": null,
+                "inline_depth": null
+              },
+              "kind": "user"
+            }
+          ],
+          "cause": null,
+          "suppressed": []
+        },
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "crypto"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "error_raised",
+            "data": {
+              "code": "X06-RUNTIME-026",
+              "message_id": "runtime.capability_unavailable"
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 18,
+              "max_call_depth": 2,
+              "max_stack_depth": 3,
+              "releases": 0,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 18,
+          "peak_live_bytes": 0,
+          "max_call_depth": 2,
+          "max_stack_depth": 3,
+          "releases": 0,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "hit",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": false,
+          "reason": "cache_hit_verified",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "source-crypto",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+        "--allow-crypto",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "run-mxph1nan-4ppmidvl",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "crypto"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "size",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 2
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 2,
+              "value": 4
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "8\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "destroy",
+              "return_to": 8
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 3
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 3,
+              "value": 6
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 3
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 0,
+              "value": 2
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 46,
+              "max_call_depth": 2,
+              "max_stack_depth": 7,
+              "releases": 6,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 46,
+          "peak_live_bytes": 208,
+          "max_call_depth": 2,
+          "max_stack_depth": 7,
+          "releases": 6,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "hit",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": false,
+          "reason": "cache_hit_verified",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      },
+      "status": "success"
+    },
+    {
+      "case": "source-both",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+        "--allow-crypto",
+        "--allow-environment",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "run-mxph1vh7-1zaldda3",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "crypto"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "size",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 2
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 2,
+              "value": 4
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "8\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "destroy",
+              "return_to": 8
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 3
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 3,
+              "value": 6
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 3
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 0,
+              "value": 2
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 46,
+              "max_call_depth": 2,
+              "max_stack_depth": 7,
+              "releases": 6,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 46,
+          "peak_live_bytes": 208,
+          "max_call_depth": 2,
+          "max_stack_depth": 7,
+          "releases": 6,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "hit",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": false,
+          "reason": "cache_hit_verified",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      },
+      "status": "success"
+    },
+    {
+      "case": "shortcut",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+        "--allow-crypto",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "run-mxph23mj-4koaqqw7",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "crypto"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "size",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 2
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 2,
+              "value": 4
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "8\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "destroy",
+              "return_to": 8
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 3
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 3,
+              "value": 6
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 3
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 0,
+              "value": 2
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 46,
+              "max_call_depth": 2,
+              "max_stack_depth": 7,
+              "releases": 6,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 46,
+          "peak_live_bytes": 208,
+          "max_call_depth": 2,
+          "max_stack_depth": 7,
+          "releases": 6,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "hit",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": false,
+          "reason": "cache_hit_verified",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-71d0c1555853ce17",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      },
+      "status": "success"
+    },
+    {
+      "case": "xiaoc-False",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "D:\\Temp\\23ctls-cap-wincaps\\selected.xiaoc",
+        "--json"
+      ],
+      "exit": 3,
+      "response": {
+        "type": "result",
+        "request_id": "run-xiaoc-mxph2brh-hs9cpdef",
+        "operation": "run_xiaoc",
+        "exit_code": 3,
+        "exit_name": "runtime_error",
+        "diagnostics": [],
+        "report": {
+          "class": "recoverable",
+          "code": "X06-RUNTIME-026",
+          "error_id": 1,
+          "message_id": "runtime.capability_unavailable",
+          "params": {},
+          "message": "\u5f53\u524d\u80fd\u529b\u4e0a\u4e0b\u6587\u4e0d\u5141\u8bb8\u6b64\u5916\u90e8\u64cd\u4f5c",
+          "text": "\u5f53\u524d\u80fd\u529b\u4e0a\u4e0b\u6587\u4e0d\u5141\u8bb8\u6b64\u5916\u90e8\u64cd\u4f5c",
+          "location": {
+            "start": 41,
+            "end": 59
+          },
+          "context": {
+            "capability": {
+              "type": "text",
+              "value": "crypto"
+            }
+          },
+          "stack": [
+            {
+              "module": "stdlib.csprng",
+              "function": "read",
+              "source": "\\\\?\\D:\\Temp\\23c1a-candidates\\snapshot\\stdlib\\csprng.xiao",
+              "span": {
+                "start": 41,
+                "end": 59
+              },
+              "backend": {
+                "bytecode_offset": 6,
+                "native_address": null,
+                "inline_depth": null
+              },
+              "kind": "user"
+            },
+            {
+              "module": "x86_64-pc-windows-msvc",
+              "function": "",
+              "source": "<unknown>",
+              "span": {
+                "start": 38,
+                "end": 52
+              },
+              "backend": {
+                "bytecode_offset": 47,
+                "native_address": null,
+                "inline_depth": null
+              },
+              "kind": "user"
+            }
+          ],
+          "cause": null,
+          "suppressed": []
+        },
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "x86_64-pc-windows-msvc"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "handler_unmatched",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "error_raised",
+            "data": {
+              "code": "X06-RUNTIME-026",
+              "message_id": "runtime.capability_unavailable"
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 18,
+              "max_call_depth": 2,
+              "max_stack_depth": 3,
+              "releases": 0,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 18,
+          "peak_live_bytes": 0,
+          "max_call_depth": 2,
+          "max_stack_depth": 3,
+          "releases": 0,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "hit",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": false,
+          "reason": "artifact_verified"
+        }
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "xiaoc-True",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "D:\\Temp\\23ctls-cap-wincaps\\selected.xiaoc",
+        "--allow-crypto",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "run-xiaoc-mxph2dcp-0aq1wuty",
+        "operation": "run_xiaoc",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "x86_64-pc-windows-msvc"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "size",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 2
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 2,
+              "value": 4
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "8\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "destroy",
+              "return_to": 8
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 3
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 3,
+              "value": 6
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 3
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 0,
+              "value": 2
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 46,
+              "max_call_depth": 2,
+              "max_stack_depth": 7,
+              "releases": 6,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 46,
+          "peak_live_bytes": 208,
+          "max_call_depth": 2,
+          "max_stack_depth": 7,
+          "releases": 6,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "hit",
+          "object_kind": "xiaoc",
+          "digest": "7ad8d8e7bedc5c114fc1eecd99f4fdbadea44240cd9f166d7495c8e57f3a1eeb",
+          "verified": true,
+          "recompiled": false,
+          "reason": "artifact_verified"
+        }
+      },
+      "status": "success"
+    },
+    {
+      "case": "archive-build",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xiao",
+        "-xar",
+        "-o",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xar",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build_archive-mxph2ldi-jjww7zu1",
+        "operation": "build_archive",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "archive_build",
+          "value": "{\"digest\":\"176064da11b0bf5d7633f11c3a3023e6d386b0387395ca6ace83c4b349847dcf\",\"modules\":[{\"digest\":\"9e271ef7157b29aae521e2a1fa1e7caf0f122ce5f2a5c68196dad6944d397a7c\",\"module\":\"entry\",\"object_kind\":\"xiaoc\",\"reason\":\"cache_miss\",\"recompile_reason\":\"cache_miss\",\"recompiled\":true,\"status\":\"written\",\"verified\":true}],\"optimization_level\":0,\"output\":\"D:\\\\Temp\\\\23ctls-cap-wincaps\\\\crypto.xar\",\"required_capabilities\":288,\"stdlib_modules\":[\"stdlib.csprng\"],\"verified\":true}"
+        },
+        "artifact": null
+      },
+      "status": "success"
+    },
+    {
+      "case": "archive-False",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "-xar",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xar",
+        "--json"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "run-archive-mxph2tl5-yikcxopb",
+        "error": {
+          "code": "X06-RUNTIME-026",
+          "message_id": "x17.xar.archive_capability_unavailable",
+          "message": "\u5f52\u6863\u7f3a\u5c11\u80fd\u529b\uff1acrypto",
+          "text": "\u5f52\u6863\u7f3a\u5c11\u80fd\u529b\uff1acrypto",
+          "phase": "archive_validation",
+          "next_step": "\u68c0\u67e5\u5f52\u6863\u3001Runtime \u548c\u76ee\u6807\u5e73\u53f0\u540e\u91cd\u8bd5",
+          "details": {
+            "audit": {
+              "archive_digest": "176064da11b0bf5d7633f11c3a3023e6d386b0387395ca6ace83c4b349847dcf",
+              "archive_platform": "portable",
+              "debug_activation": false,
+              "host_platform": "x86_64-pc-windows-msvc",
+              "index_schema_major": 1,
+              "index_schema_minor": 1,
+              "language_effective": "zh-CN",
+              "language_fallback": false,
+              "language_requested": "zh-CN",
+              "platform_compatible": true,
+              "runtime_abi_compatible": true,
+              "verified_member_count": 1
+            },
+            "path": "D:\\Temp\\23ctls-cap-wincaps\\crypto.xar"
+          }
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "archive-True",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "run",
+        "-xar",
+        "D:\\Temp\\23ctls-cap-wincaps\\crypto.xar",
+        "--allow-crypto",
+        "--json"
+      ],
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "run-archive-mxph31j1-0cn7sxfv",
+        "operation": "run_archive",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "portable"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.csprng"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "read",
+              "return_to": 2
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "read"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "size",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 2
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 2,
+              "value": 4
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "size"
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "8\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "destroy",
+              "return_to": 8
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 3
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 3,
+              "value": 6
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 3
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "destroy"
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "normal",
+              "kind": "strong",
+              "scope": 0,
+              "value": 2
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 46,
+              "max_call_depth": 2,
+              "max_stack_depth": 7,
+              "releases": 6,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 46,
+          "peak_live_bytes": 208,
+          "max_call_depth": 2,
+          "max_stack_depth": 7,
+          "releases": 6,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "audit": {
+          "archive_digest": "176064da11b0bf5d7633f11c3a3023e6d386b0387395ca6ace83c4b349847dcf",
+          "index_schema_major": 1,
+          "index_schema_minor": 1,
+          "verified_member_count": 2,
+          "archive_platform": "portable",
+          "host_platform": "x86_64-pc-windows-msvc",
+          "runtime_abi_compatible": true,
+          "platform_compatible": true,
+          "debug_activation": false,
+          "language_requested": "zh-CN",
+          "language_effective": "zh-CN",
+          "language_fallback": false
+        }
+      },
+      "status": "success"
+    },
+    {
+      "case": "native-tls-denied-False",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23ctls-cap-wincaps\\tls.xiao",
+        "-o",
+        "D:\\Temp\\23ctls-cap-wincaps\\old-plain",
+        "--json"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxph3f3x-nr07qr4b",
+        "error": {
+          "code": "X06-RUNTIME-026",
+          "message_id": "x11.driver.native_build",
+          "message": "X06-RUNTIME-026: \u539f\u751f\u4ea7\u7269\u7f3a\u5c11\u80fd\u529b crypto",
+          "text": "X06-RUNTIME-026: \u539f\u751f\u4ea7\u7269\u7f3a\u5c11\u80fd\u529b crypto",
+          "phase": "build",
+          "next_step": "\u68c0\u67e5\u76ee\u6807\u63cf\u8ff0\u3001\u8f93\u51fa\u8def\u5f84\u548c\u5916\u90e8 LLVM \u5de5\u5177\u94fe",
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "status": "rejected",
+      "old_exe_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "native-tls-denied-True",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23ctls-cap-wincaps\\tls.xiao",
+        "-o",
+        "D:\\Temp\\23ctls-cap-wincaps\\old-obf",
+        "-fla",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxph3xes-04091zqi",
+        "error": {
+          "code": "X06-RUNTIME-026",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "build",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "status": "rejected",
+      "old_exe_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    }
+  ],
+  "xiaoc_actual": true,
+  "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda"
+}

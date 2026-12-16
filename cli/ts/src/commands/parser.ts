@@ -7,6 +7,7 @@ import { parseOptimizationLevel, type OptimizationLevel } from "../config/optimi
 import type { ObfuscationConfig } from "../protocol/messages.ts";
 
 const ALLOW_ENVIRONMENT = "--allow-environment";
+const ALLOW_CRYPTO = "--allow-crypto";
 
 /** 全局 CLI 选项。 */
 export interface GlobalCliOptions {
@@ -29,14 +30,14 @@ export type ShellName = "bash" | "zsh" | "fish" | "powershell" | "cmd";
 export type ParsedCommand =
   | { kind: "help"; options: GlobalCliOptions }
   | { kind: "version"; options: GlobalCliOptions }
-  | { kind: "run"; file: string; applicationArguments?: readonly string[]; allowEnvironment: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; options: GlobalCliOptions }
-  | { kind: "xar"; file: string; applicationArguments?: readonly string[]; allowEnvironment: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; options: GlobalCliOptions }
+  | { kind: "run"; file: string; applicationArguments?: readonly string[]; allowEnvironment: boolean; allowCrypto: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; options: GlobalCliOptions }
+  | { kind: "xar"; file: string; applicationArguments?: readonly string[]; allowEnvironment: boolean; allowCrypto: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; options: GlobalCliOptions }
   | { kind: "config"; key: string; value: string; global: boolean; options: GlobalCliOptions }
   | { kind: "verify"; file: string; detail: boolean; options: GlobalCliOptions }
   | { kind: "cache"; action: "list" | "verify" | "rebuild" | "clean"; apply: boolean; projectPath?: string; archivePaths: string[]; references: string[]; options: GlobalCliOptions }
   | { kind: "association"; action: "install" | "check" | "uninstall"; platform?: "win32" | "linux" | "darwin"; executable?: string; options: GlobalCliOptions }
   | { kind: "test"; project?: string; timeoutMs?: number; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; options: GlobalCliOptions }
-  | { kind: "build"; file: string; output: string; llvmIrOutput: string | null; obfuscation?: ObfuscationConfig; xar: boolean; allowEnvironment: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; args: readonly string[]; options: GlobalCliOptions }
+  | { kind: "build"; file: string; output: string; llvmIrOutput: string | null; obfuscation?: ObfuscationConfig; xar: boolean; allowEnvironment: boolean; allowCrypto: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; args: readonly string[]; options: GlobalCliOptions }
   | { kind: "venv"; name?: string; options: GlobalCliOptions }
   | { kind: "sync"; keepExtra: boolean; locked: boolean; frozen: boolean; options: GlobalCliOptions }
   | { kind: "install"; project?: string; options: GlobalCliOptions }
@@ -82,6 +83,7 @@ export function parseArguments(argv: readonly string[]): ParsedCommand {
 /** 解析启动器自身的参数。 */
 function parseCommand(argv: readonly string[]): ParsedCommand {
   const { options, positional } = parseGlobalOptions(argv);
+  if (positional.filter((arg) => arg === ALLOW_CRYPTO).length > 1) throw new CliArgumentError("--allow-crypto 不可重复");
   if (argv.some((argument) => argument === "--help" || argument === "-h")) return { kind: "help", options };
   if (argv.some((argument, index) => (argument === "-v" || argument === "--version") &&
     ((positional[0] !== "add" && positional[0] !== "remove") || index < argv.indexOf(positional[0])))) return { kind: "version", options };
@@ -145,6 +147,7 @@ function parseCommand(argv: readonly string[]): ParsedCommand {
     let optimizationLevel: OptimizationLevel = 0;
     let optimizationExplicit = false;
     const allowEnvironment = rest.includes(ALLOW_ENVIRONMENT);
+    const allowCrypto = rest.includes(ALLOW_CRYPTO);
     let archive = false;
     for (const argument of rest) {
       if (argument === "-xar") {
@@ -153,13 +156,13 @@ function parseCommand(argv: readonly string[]): ParsedCommand {
       } else if (argument.startsWith("-O")) {
         optimizationLevel = parseOptimizationLevel(argument);
         optimizationExplicit = true;
-      } else if (argument !== ALLOW_ENVIRONMENT) {
-        throw new CliArgumentError("源码快捷运行接受一个 .xiao 文件、优化级别和 --allow-environment");
+      } else if (argument !== ALLOW_ENVIRONMENT && argument !== ALLOW_CRYPTO) {
+        throw new CliArgumentError("源码快捷运行接受一个 .xiao 文件、优化级别和 --allow-environment/--allow-crypto");
       }
     }
     return archive
-      ? { kind: "xar", file: command, allowEnvironment, optimizationLevel, optimizationExplicit, options }
-      : { kind: "run", file: command, allowEnvironment, optimizationLevel, optimizationExplicit, options };
+      ? { kind: "xar", file: command, allowEnvironment, allowCrypto, optimizationLevel, optimizationExplicit, options }
+      : { kind: "run", file: command, allowEnvironment, allowCrypto, optimizationLevel, optimizationExplicit, options };
   }
   if (command.startsWith("-")) throw new CliArgumentError(`未知选项：${command}`);
   throw new CliArgumentError(`未知命令：${command}`);
@@ -170,7 +173,7 @@ function parseArchive(args: readonly string[], options: GlobalCliOptions): Parse
   let optimizationLevel: OptimizationLevel = 0;
   let optimizationExplicit = false;
   const values = args.filter((argument) => {
-    if (argument === "-xar" || argument === "run" || argument === ALLOW_ENVIRONMENT) return false;
+    if (argument === "-xar" || argument === "run" || argument === ALLOW_ENVIRONMENT || argument === ALLOW_CRYPTO) return false;
     if (argument.startsWith("-O")) {
       optimizationLevel = parseOptimizationLevel(argument);
       optimizationExplicit = true;
@@ -184,12 +187,12 @@ function parseArchive(args: readonly string[], options: GlobalCliOptions): Parse
   if (!values[0].toLowerCase().endsWith(".xar")) {
     throw new CliArgumentError("-xar 的输入必须是 .xar 归档");
   }
-  return { kind: "xar", file: values[0], allowEnvironment: args.includes(ALLOW_ENVIRONMENT), optimizationLevel, optimizationExplicit, options };
+  return { kind: "xar", file: values[0], allowEnvironment: args.includes(ALLOW_ENVIRONMENT), allowCrypto: args.includes(ALLOW_CRYPTO), optimizationLevel, optimizationExplicit, options };
 }
 
 /** 返回稳定帮助文本。 */
 export function helpText(locale: SupportedLocale = "zh-CN"): string {
-  return cliMessage("xiao.cli.help", locale) + (locale === "en-US" ? "\nNative build only: -sub -bcf -fla [--obf-seed <nonzero uint64 decimal>]; disabled by default.\n" : "\n仅原生 build：-sub -bcf -fla [--obf-seed <非零 uint64 十进制>]；默认关闭。\n");
+  return cliMessage("xiao.cli.help", locale) + (locale === "en-US" ? "\nrun/native build: --allow-crypto explicitly grants crypto/TLS only; disabled by default. For archives use run -xar.\n" : "\nrun/原生 build：--allow-crypto 显式授予 crypto/TLS，不含环境访问；默认关闭。归档请使用 run -xar。\n") + (locale === "en-US" ? "\nNative build only: -sub -bcf -fla [--obf-seed <nonzero uint64 decimal>]; disabled by default.\n" : "\n仅原生 build：-sub -bcf -fla [--obf-seed <非零 uint64 十进制>]；默认关闭。\n");
 }
 
 /** 解析环境创建命令；名称为空时使用冻结的默认环境。 */
@@ -307,7 +310,7 @@ function parseRun(args: readonly string[], options: GlobalCliOptions): ParsedCom
   let optimizationLevel: OptimizationLevel = 0;
   let optimizationExplicit = false;
   const positional = args.filter((argument) => {
-    if (argument === ALLOW_ENVIRONMENT) return false;
+    if (argument === ALLOW_ENVIRONMENT || argument === ALLOW_CRYPTO) return false;
     if (argument.startsWith("-O")) {
       optimizationLevel = parseOptimizationLevel(argument);
       optimizationExplicit = true;
@@ -320,7 +323,7 @@ function parseRun(args: readonly string[], options: GlobalCliOptions): ParsedCom
   if (!lower.endsWith(".xiao") && !lower.endsWith(".xiaoc")) {
     throw new CliArgumentError("run 的输入必须是 .xiao 或 .xiaoc 文件");
   }
-  return { kind: "run", file: positional[0], allowEnvironment: args.includes(ALLOW_ENVIRONMENT), optimizationLevel, optimizationExplicit, options };
+  return { kind: "run", file: positional[0], allowEnvironment: args.includes(ALLOW_ENVIRONMENT), allowCrypto: args.includes(ALLOW_CRYPTO), optimizationLevel, optimizationExplicit, options };
 }
 
 /** 识别启动器混淆选项，不检查 -- 后的应用参数。 */
@@ -336,6 +339,7 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
   let seed: string | undefined;
   let xar = false;
   let allowEnvironment = false;
+  let allowCrypto = false;
   let optimizationLevel: OptimizationLevel = 0;
   let optimizationExplicit = false;
   const positional: string[] = [];
@@ -349,6 +353,10 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
         throw new CliArgumentError("混淆 seed 必须是不可重复的非零 uint64 十进制字符串", "X11-CLI-OBF-001");
       }
       seed = canonical;
+      continue;
+    }
+    if (argument === ALLOW_CRYPTO) {
+      allowCrypto = true;
       continue;
     }
     if (argument === ALLOW_ENVIRONMENT) {
@@ -405,6 +413,7 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
   const file = positional[0];
   if (!file.toLowerCase().endsWith(".xiao")) throw new CliArgumentError("build 的输入必须是 .xiao 文件");
   if (xar && llvmIrOutput !== null) throw new CliArgumentError("build -xar 不支持 --emit-llvm");
+  if (xar && allowCrypto) throw new CliArgumentError("归档的 --allow-crypto 应用于 xiao run -xar");
   if (xar && allowEnvironment) throw new CliArgumentError("归档的 --allow-environment 应用于 xiao run -xar");
   const stem = file.replaceAll("\\", "/").slice(file.replaceAll("\\", "/").lastIndexOf("/") + 1).replace(/\.xiao$/iu, "") || "main";
   const defaultName = process.platform === "win32" ? `${stem}.exe` : stem;
@@ -416,6 +425,7 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
     ...(passes.size === 0 ? {} : { obfuscation: { schema_version: 1 as const, passes: (["sub", "bcf", "fla"] as const).filter((pass) => passes.has(pass)), seed: seed ?? "1" } }),
     xar,
     allowEnvironment,
+    allowCrypto,
     optimizationLevel,
     optimizationExplicit,
     args,

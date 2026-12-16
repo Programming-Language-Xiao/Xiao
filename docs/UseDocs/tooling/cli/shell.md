@@ -51,3 +51,17 @@ CLI 自身错误才使用 usage/infrastructure 退出码。人类输出写标准
 
 本批在 Windows 原生开发树完成端到端回环，并在 Docker Linux 容器完成构建与仓库外回环；
 Linux 原生、WSL 和 macOS 仍是待复现清单。WSL/容器数字不能替代原生平台验证。
+
+
+## 显式 crypto 授权
+
+`xiao run main.xiao --allow-crypto`（也支持 `.xiaoc`）、`xiao main.xiao --allow-crypto`
+与 `xiao run -xar app.xar --allow-crypto` 仅额外授予 crypto 位 `0x100`。
+默认掩码仍为 `0x7f`；单独授予 crypto 为 `0x17f`，单独 `--allow-environment` 为
+`0xff`，两者并用为 `0x1ff`。crypto 不附带环境读取权限，也不替代 TLS 的证书、名称验证。
+只授权受信程序；密码操作和 HTTPS 可以取熵并使用现有网络能力。
+
+`--` 之后的同名字符串只是应用参数，不授予能力。选项不可重复；`test` 等未提供
+能力授权的命令不接受它。归档保留能力要求，运行时仍须显式授权；构建归档不授予权限。
+缺 crypto 时仍由核心以 `X06-RUNTIME-026` 拒绝需要该能力的操作。
+原生构建入口见 [build](build.md)。

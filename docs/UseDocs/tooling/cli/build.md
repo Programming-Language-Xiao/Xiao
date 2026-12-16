@@ -91,7 +91,7 @@ xiao build input.xiao -o output -O0 -fla -bcf -sub --obf-seed 1
 
 Windows/WSL该样本EXE分别1,546,240/8,136,960字节，后端对象261,707/459,472字节；不是相对plain的大小比例。用户入口机器指令在4A诊断对照中Windows227→27474、WSL209→27446。数据、采样漏峰/共享页重复/页缓存及观察IO误差见[本地五次基线](../../../DevDocs/assets/23c/entry-20261215/perf-128-revalidation/README.md)、[macOS五次回执](../../../DevDocs/assets/23c/entry-20261215/macos-perf-49492151195/README.md)和[机器码回执](../../../DevDocs/assets/23c/entry-20261215/threshold-128/README.md)。树RSS不是单编译器瞬时RSS证明。
 
-Windows/WSL已做O0–O3×8子集×5语料实际CLI矩阵；macOS有control/denied/error矩阵、4类新语料O0×8子集、三pass与HTTP归档闭环及30次性能记录。成功与OBF-007/008拒绝分开，不声称每格成功。三平台HTTP证据含离线回环/超时，不等于HTTPS/TLS已测：公开CLI缺crypto授权入口，TLS实际CLI构建被能力检查阻断；Windows/WSL只完成HTTP/取消/关闭外部行为差分，内部资源计数测试未混淆。详见[HTTP/TLS范围](../../../DevDocs/assets/23c/entry-20261215/tls-cancel/README.md)。
+Windows/WSL已做O0–O3×8子集×5语料实际CLI矩阵；macOS有control/denied/error矩阵、4类新语料O0×8子集、三pass与HTTP归档闭环及30次性能记录。成功与OBF-007/008拒绝分开，不声称每格成功。三平台HTTP证据含离线回环/超时。新增显式 `--allow-crypto` 后，Windows/WSL已完成隔离测试根下的TLS1.3成功、不受信证书失败与受控取消 plain/FLA 对照；macOS TLS实际CLI仍待测。内部资源归零和TLS close/drain竞争未完成，详见[HTTP/TLS增量范围](../../../DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md)。
 
 未完成：>64MiB真实拒绝（已有长度单测）、全面对抗/深CFG与macOS深CFG、macOS1B材料/加载、EH实际加载负例、精确发布前后kill/断电、供应链签名/来源和独立最终签收。RTTI/stdlib ABI只覆盖已构造类别，不能泛化为全部ABI。复审R2/R3/R4仍部分关闭、R5仍开放，C1已关闭；只允许限域23D文档，不进入23E签收/发布，不升级registry或混淆verified。详见[独立复审](../../../DevDocs/assets/23b/entry-20261213/review/README.md)。
 
@@ -205,3 +205,20 @@ Windows 原生已完成真实 Xiao 源码的 build、脱离 CLI 直接运行、�
 
 项目测试由[`xiao test`](test.md)负责。归档首版只支持本地模块、显式资源和宿主标准库，
 第三方包打包留待后续。构建不改变 Xiao 的语言、退出码或诊断协议语义。
+
+
+## 原生 crypto / HTTPS 能力
+
+```text
+xiao build client.xiao -o client --allow-crypto
+xiao build client.xiao -o client -O0 -fla --allow-crypto
+```
+
+`--allow-crypto` 仅增加 `0x100`，不授予环境访问；可与 `--allow-environment` 独立组合。
+默认权限保持不变。原生构建经既有能力掩码路径嵌入授权，并校验程序的 required capabilities；
+需要 crypto 却未授权时仍拒绝（`X06-RUNTIME-026`）。本选项不关闭证书或主机名校验，
+不增加生产信任根，不改变 Runtime ABI。
+
+`build -xar --allow-crypto` 明确拒绝；应使用
+`xiao run -xar app.xar --allow-crypto`。HTTPS 调用见 [HTTP](../../library/http.md)，
+能力边界见 [运行入口](shell.md#显式-crypto-授权)。

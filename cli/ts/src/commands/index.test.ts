@@ -151,7 +151,7 @@ function environmentContext() {
   };
 }
 
-test("三种运行请求只在显式授权时发送位 7，并保留应用参数", async () => {
+test("三种运行请求独立授予 environment/crypto 并保留默认值与应用参数", async () => {
   const directory = await mkdtemp(join(tmpdir(), "xiao-cli-allow-environment-"));
   try {
     await writeFile(join(directory, "main.xiao"), "print(1)\n");
@@ -160,10 +160,9 @@ test("三种运行请求只在显式授权时发送位 7，并保留应用参数
       { launch: ["run", "main.xiaoc"], file: "main.xiaoc", type: "run_xiaoc" },
       { launch: ["run", "-xar", "main.xar"], file: "main.xar", type: "run_archive" },
     ]) {
-      for (const authorized of [false, true]) {
+      for (const [flags, mask] of [[[], undefined], [["--allow-environment"], 0xff], [["--allow-crypto"], 0x17f], [["--allow-environment", "--allow-crypto"], 0x1ff]] as const) {
         const context = environmentContext();
         const argv = ["--allow-environment", "two words"];
-        const flags = authorized ? ["--allow-environment"] : [];
         const command = parseArguments([...launch, ...flags, "--", ...argv]);
         const result = await executeCommand(command, {
           ...context, cwd: directory, env: { ...process.env, XIAO_HOME: join(directory, "home") },
@@ -172,8 +171,8 @@ test("三种运行请求只在显式授权时发送位 7，并保留应用参数
         const request = context.fake.requests.find((value) => value.type === type);
         expect(request?.options).toMatchObject({ arguments: { program_name: file, argv } });
         expect(request?.options).not.toHaveProperty("environment");
-        if (authorized) {
-          expect(request?.options).toHaveProperty("capabilities", 0xff);
+        if (mask !== undefined) {
+          expect(request?.options).toHaveProperty("capabilities", mask);
         } else {
           expect(request?.options).not.toHaveProperty("capabilities");
         }

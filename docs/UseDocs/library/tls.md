@@ -37,3 +37,13 @@ tls.destroy(session)
 handshaking
 true
 ```
+
+
+## CLI crypto 授权
+
+运行包含 TLS 操作的源码：`xiao run main.xiao --allow-crypto`；原生 HTTPS 程序：
+`xiao build main.xiao -o client --allow-crypto`，再按示例传入 URL。
+该选项显式增加 crypto 位 `0x100`，不包含环境访问；未授权仍拒绝。
+证书信任、DNS 名称和 TLS 版本规则保持不变。测试根只存在于隔离夹具，不进入生产默认根。
+见 [CLI 能力边界](../tooling/cli/shell.md#显式-crypto-授权) 与
+[原生构建](../tooling/cli/build.md)。

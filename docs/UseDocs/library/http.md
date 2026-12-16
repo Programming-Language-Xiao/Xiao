@@ -113,3 +113,13 @@ served /hello
 | `HTTP_LIMIT_EXCEEDED`、`HTTP_RATE_LIMITED` | 头连起始行至多 16 KiB，每条正文至多 256 KiB。等待额度归还，缩小单次请求，检查每源及全局连接配额。 |
 
 后续版本如新增协议、流式交付或改动错误身份，沿标准库兼容策略登记。三份源码及黄金将进入三平台的 VM、受控原生 O0/O3 门禁。当前草案供 B8-0 签收。 [版本与完整错误表](../../DevDocs/20o-b8-0-freeze.md)
+
+
+## CLI crypto 授权
+
+运行包含 TLS 操作的源码：`xiao run main.xiao --allow-crypto`；原生 HTTPS 程序：
+`xiao build main.xiao -o client --allow-crypto`，再按示例传入 URL。
+该选项显式增加 crypto 位 `0x100`，不包含环境访问；未授权仍拒绝。
+证书信任、DNS 名称和 TLS 版本规则保持不变。测试根只存在于隔离夹具，不进入生产默认根。
+见 [CLI 能力边界](../tooling/cli/shell.md#显式-crypto-授权) 与
+[原生构建](../tooling/cli/build.md)。

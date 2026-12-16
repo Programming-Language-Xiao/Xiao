@@ -1,0 +1,8 @@
+$ bun tools/repo-check/src/cli.ts usedocs
+[error] A0-DOCS-001 docs/UseDocs/library/http.md docs/UseDocs/library/http.md
+  链接锚点不存在：../tooling/cli/build.md#原生-crypto--https-能力
+  修复：更新文档索引、页面元数据或模块登记后重新运行检查。
+[error] A0-DOCS-001 docs/UseDocs/library/tls.md docs/UseDocs/library/tls.md
+  链接锚点不存在：../tooling/cli/build.md#原生-crypto--https-能力
+  修复：更新文档索引、页面元数据或模块登记后重新运行检查。
+error: script "check:usedocs" exited with code 1

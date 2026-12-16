@@ -1,0 +1,46 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.87s
+     Running unittests src/lib.rs (/root/23fix2-target/debug/deps/xiao_vm-7f4c58acd1dc79a8)
+
+running 39 tests
+test machine::register::tests::pins_release_plan_values_in_frame_slots ... ok
+test machine::hybrid::tests::separates_named_window_and_anonymous_eval_stack ... ok
+test machine::register::tests::gives_poly_and_none_dedicated_paths ... ok
+test machine::hybrid::tests::spills_named_values_after_window_is_full ... ok
+test machine::register::tests::reuses_non_overlapping_registers_deterministically ... ok
+test ops::tests::array_index_out_of_bounds_is_stable ... ok
+test ops::tests::array_index_supports_negative_positions ... ok
+test ops::tests::broadcast_is_transactional_and_supports_nested_paths ... ok
+test ops::tests::dict_column_supports_key_and_position ... ok
+test ops::tests::dict_key_lookup_is_stable ... ok
+test ops::tests::dynamic_nested_range_preserves_boundary_shape ... ok
+test ops::tests::dynamic_random_boundaries_are_stable ... ok
+test ops::tests::dynamic_range_applies_static_step ... ok
+test ops::tests::dynamic_step_boundaries_are_stable ... ok
+test ops::tests::len_and_dynamic_index_cover_iterables ... ok
+test ops::tests::nested_path_rejects_non_container_leaf ... ok
+test ops::tests::selector_keeps_dictionary_duplicate_order ... ok
+test ops::tests::selector_projects_dictionary_key_path ... ok
+test ops::tests::selector_projects_nested_arrays ... ok
+test ops::tests::set_hashability_error_identity ... ok
+test ops::tests::set_membership_uses_left_member_and_right_set_direction ... ok
+test ops::tests::set_operation_and_comparison_error_identities_are_stable ... ok
+test ops::tests::static_random_is_reproducible ... ok
+test ops::tests::string_index_returns_single_character ... ok
+test ops::tests::tuple_and_set_index_and_unsupported_source ... ok
+test semantics::constants::numeric_identity_tests::numeric_constants_reject_invalid_payloads_with_frozen_codes ... ok
+test semantics::constants::numeric_identity_tests::numeric_constants_restore_checked_runtime_values ... ok
+test semantics::exec::concurrent::tests::bounded_sink_does_not_replace_boundary_cleanup_with_detached_failure ... ok
+test semantics::exec::concurrent::tests::child_event_buffer_counts_drop_when_all_slots_are_priority ... ok
+test semantics::exec::concurrent::tests::child_event_drops_are_reported_by_parent_sink ... ok
+test semantics::exec::concurrent::tests::detached_child_event_is_preserved_when_buffer_is_full ... ok
+test semantics::exec::concurrent::tests::dropped_queued_boundary_copies_follow_cleanup_order ... ok
+test semantics::exec::concurrent::tests::detached_child_event_overflow_returns_report_to_runtime_channel ... ok
+test semantics::exec::concurrent::tests::vm_close_reports_non_owner_and_direct_ownership_is_not_transitive ... ok
+test semantics::exec::concurrent::tests::vm_exit_closes_owned_runtime_after_restoring_owner_context ... ok
+test semantics::exec::log_intrinsics::tests::vm_reports_a_closed_pipe_as_output_failure ... ok
+test semantics::exec::log_intrinsics::tests::vm_reports_admission_write_and_flush_failures_at_the_call_site ... ok
+test semantics::exec::log_intrinsics::tests::vm_task_cancellation_from_output_is_delivered_by_join ... ok
+test semantics::exec::log_intrinsics::tests::vm_run_controls_leave_written_bytes_and_finish_cleanup ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+

@@ -216,3 +216,21 @@ describe("23B obfuscation parser", () => {
     expect(helpText("en-US")).toContain("--obf-seed");
   });
 });
+
+
+test("crypto 授权限定入口、不可重复且不吞应用参数", () => {
+  for (const launch of [["run", "main.xiao"], ["run", "main.xiaoc"], ["main.xiao"], ["run", "-xar", "main.xar"], ["-xar", "main.xar"], ["build", "main.xiao"]]) {
+    expect(parseArguments(launch)).toMatchObject({ allowEnvironment: false, allowCrypto: false });
+    expect(parseArguments([...launch, "--allow-crypto"])).toMatchObject({ allowEnvironment: false, allowCrypto: true });
+    expect(parseArguments([...launch, "--allow-crypto", "--allow-environment"])).toMatchObject({ allowEnvironment: true, allowCrypto: true });
+    expect(() => parseArguments([...launch, "--allow-crypto", "--allow-crypto"])).toThrow(CliArgumentError);
+    expect(() => parseArguments([...launch, "--allow-crypto=yes"])).toThrow(CliArgumentError);
+  }
+  expect(() => parseArguments(["build", "-xar", "main.xiao", "--allow-crypto"])).toThrow("xiao run -xar");
+  for (const args of [["test"], ["verify", "main.xiaoc"], ["lock"], ["config", "key", "value"]]) {
+    expect(() => parseArguments([...args, "--allow-crypto"])).toThrow(CliArgumentError);
+  }
+  expect(parseArguments(["run", "main.xiao", "--", "--allow-crypto", "--allow-crypto"])).toMatchObject({ allowCrypto: false, applicationArguments: ["--allow-crypto", "--allow-crypto"] });
+  expect(helpText()).toContain("--allow-crypto");
+  expect(helpText("en-US")).toContain("--allow-crypto");
+});

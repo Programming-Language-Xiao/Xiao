@@ -43,3 +43,10 @@ HTTP成功回环收到200和2字节body；HTTP_TIMEOUT/HTTP_PROTOCOL为recoverab
 本批完成：有限HTTP实际CLI/FLA/cache差分、运行级取消、close/exit-cleanup外部行为，及普通内部计数补充。未完成：实际CLI HTTPS/证书/SAN差分、TLS取消/close_notify竞争、精确并发close/drain矩阵、混淆内部计数归零、macOS本批真机、完整生命周期/宿主副作用负例。macOS只给设计，不改workflow、不dispatch；独立复审与发布未授权。
 
 Python编译、逐项字节/身份/缓存/精确测试审计和文档检查均通过；清理清单windows-cleanup.json/linux-cleanup.json保存约370MB逐文件摘要，linux-generated-target-cleanup.json另记录删除本批新建target的468.1MiB。没有清理此前已存在的Windows共享target；保留独立fixture归档与原始Cargo回执便于复核。
+
+
+## 23C-TLS-CAP 增量
+
+新增显式 CLI crypto 能力入口后，Windows/WSL 离线 TLS 1.3 成功、信任失败与受控取消对照已完成；
+旧的“无入口”调查和 not_run 原始记录保持历史原字节。
+最新范围、材料、初跑失败与剩余项见 [crypto-cli 回执](crypto-cli/README.md)。

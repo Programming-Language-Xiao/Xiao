@@ -1,0 +1,26 @@
+[
+  {
+    "name": "linux-capabilities",
+    "command": "python3 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-capabilities.py --repo /mnt/d/project/Xiao/Xiao --core /root/23c4a-core --runtime /root/23c2b-fixture-linux/libxiao_runtime.a --manifest core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json --work /root/23ctls-cap-linuxcaps --receipt /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/linux-capabilities",
+    "exit": 0,
+    "seconds": 20.75
+  },
+  {
+    "name": "rust-intrinsics",
+    "command": "cargo test --offline --locked --manifest-path core/rust/Cargo.toml -p xiao-intrinsics --lib -j 2 capability",
+    "exit": 0,
+    "seconds": 3.89000000001397
+  },
+  {
+    "name": "rust-native-metadata",
+    "command": "cargo test --offline --locked --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2 native_metadata",
+    "exit": 0,
+    "seconds": 25.25
+  },
+  {
+    "name": "rust-vm-capabilities",
+    "command": "cargo test --offline --locked --manifest-path core/rust/Cargo.toml -p xiao-vm --lib -j 2 capability",
+    "exit": 0,
+    "seconds": 58.28099999995902
+  }
+]

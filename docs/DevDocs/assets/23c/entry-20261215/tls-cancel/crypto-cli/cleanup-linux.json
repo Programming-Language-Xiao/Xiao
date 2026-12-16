@@ -1,0 +1,77 @@
+[
+  {
+    "work": "/root/23ctls-cap-linux",
+    "retained_binaries": [
+      {
+        "path": "/root/23ctls-cap-linux/https-plain",
+        "bytes": 10081944,
+        "sha256": "db1f16f64ceb670aa499fc0604a9f5e14745442b3728c88edfec8377bc767e62"
+      }
+    ],
+    "removed": [
+      {
+        "path": "/root/23ctls-cap-linux/server-key.pem",
+        "private_key": true
+      },
+      {
+        "path": "/root/23ctls-cap-linux/untrusted-key.pem",
+        "private_key": true
+      }
+    ]
+  },
+  {
+    "work": "/root/23ctls-cap-linux-v3",
+    "retained_binaries": [
+      {
+        "path": "/root/23ctls-cap-linux-v3/https-repeat",
+        "bytes": 11013416,
+        "sha256": "459ef7dbcd92532df92489517f0eec7dafc6a677fe887fcd95be2c47db42e3c7"
+      },
+      {
+        "path": "/root/23ctls-cap-linux-v3/https-fla",
+        "bytes": 11013416,
+        "sha256": "459ef7dbcd92532df92489517f0eec7dafc6a677fe887fcd95be2c47db42e3c7"
+      },
+      {
+        "path": "/root/23ctls-cap-linux-v3/https-plain",
+        "bytes": 10081944,
+        "sha256": "e33c057b5c5efa64681b857f12fce2cefe66517c5cd74855a5de3464d150b77d"
+      }
+    ],
+    "removed": [
+      {
+        "path": "/root/23ctls-cap-linux-v3/.xiao-cache",
+        "bytes": 11308096
+      },
+      {
+        "path": "/root/23ctls-cap-linux-v3/server-key.pem",
+        "private_key": true
+      },
+      {
+        "path": "/root/23ctls-cap-linux-v3/untrusted-key.pem",
+        "private_key": true
+      }
+    ]
+  },
+  {
+    "work": "/root/23ctls-cap-linuxcaps",
+    "retained_binaries": [
+      {
+        "path": "/root/23ctls-cap-linuxcaps/crypto.xar",
+        "bytes": 1690,
+        "sha256": "392f937de4c334ec017fc30bd1aceb55f3410b94625725ab870b4803aa75b017"
+      },
+      {
+        "path": "/root/23ctls-cap-linuxcaps/selected.xiaoc",
+        "bytes": 2132,
+        "sha256": "3e4e6dd81d4fc438219a59005f85d0bffad2db516163b2be11937d392ca40973"
+      }
+    ],
+    "removed": [
+      {
+        "path": "/root/23ctls-cap-linuxcaps/home/cache",
+        "bytes": 4474
+      }
+    ]
+  }
+]
