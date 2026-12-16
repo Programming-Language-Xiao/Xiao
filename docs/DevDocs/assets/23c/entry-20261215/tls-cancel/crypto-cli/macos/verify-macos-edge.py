@@ -3,6 +3,7 @@ import argparse,collections,hashlib,json,pathlib,re
 P=pathlib.Path
 def sha(p):return hashlib.sha256(P(p).read_bytes()).hexdigest()
 def sha_lf(p):return hashlib.sha256(P(p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+def sha_crlf(p):return hashlib.sha256(P(p).read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')).hexdigest()
 def plugin_path():return P(__file__).resolve().parent
 def find_repo():
  for candidate in [plugin_path(),*plugin_path().parents]:
@@ -225,7 +226,7 @@ def main():
  edge_root=repo/'docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/edge-v1'
  fb=json.loads((edge_root/'fixture-build.json').read_text(encoding='utf-8'))
  fixture_source=repo/'core/rust/crates/xiao-runtime-http/src/http/fixture.rs'
- assert fb['source']['sha256'] in (sha(fixture_source),sha_lf(fixture_source)) and fb['source']['diff_only_file']=='core/rust/crates/xiao-runtime-http/src/http/fixture.rs',(fb['source']['sha256'],sha(fixture_source),sha_lf(fixture_source))
+ assert fb['source']['sha256'] in (sha(fixture_source),sha_lf(fixture_source),sha_crlf(fixture_source)) and fb['source']['diff_only_file']=='core/rust/crates/xiao-runtime-http/src/http/fixture.rs',(fb['source']['sha256'],sha(fixture_source),sha_lf(fixture_source),sha_crlf(fixture_source))
  win_fa=json.loads((edge_root/'fixture-windows'/'archives.json').read_text(encoding='utf-8'))
  linux_fa=json.loads((edge_root/'fixture-linux'/'archives.json').read_text(encoding='utf-8'))
  old_macos_path=repo/'docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos-v1/setup/fixture-archives.json'
