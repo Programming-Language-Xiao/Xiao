@@ -3,7 +3,7 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-16",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "426437f3c729b6651b1ed165e71104e3e8469709",
+  "reviewed_head": "69adf63facc1e9ae69c04e461ddb1112e5273783",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Prior material, fault, HTTP and performance evidence supplemented by Windows/WSL O0 plain and FLA fixture HTTPS success, untrusted certificate and post-request cancellation. No macOS TLS/1B, trusted wrong SAN, full lifecycle/cache/fault matrix, actual EH load or precise publish kill/power loss proof.",
+      "assessment": "Prior material, fault, HTTP/performance evidence supplemented by Windows/WSL v4 O0 plain and FLA fixture HTTPS success with byte-exact body assertion, untrusted certificate and post-request cancellation. No macOS TLS/1B, trusted wrong SAN, full lifecycle/cache/fault matrix, actual EH load or precise publish kill/power loss proof.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -184,7 +184,7 @@
     }
   },
   "not_covered": [
-    "macOS CLI TLS, trusted wrong SAN, TLS close/drain races and internal resource accounting, BCF/triple TLS, client body byte equality",
+    "macOS CLI TLS, trusted wrong SAN, TLS close/drain races and internal resource accounting, BCF/triple TLS (Windows/WSL O0 FLA success body byte equality is now evidenced)",
     "Real >64MiB CLI failure (unit boundary exists)",
     "macOS adversarial/deep CFG performance",
     "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
@@ -2106,10 +2106,34 @@
       "basis": "C1 closed; TLS actual CLI missing, source acceptance 23B only. Full prior report in 82742431; c1_reassessment preserved below.",
       "independent_checks": "logs/c1-verification.json",
       "input_inventory": "logs/c1-verification.json#source_sha256"
+    },
+    {
+      "reviewed_head": "426437f3c729b6651b1ed165e71104e3e8469709",
+      "date": "2026-12-16",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {"R1":"closed","R2":"partially_closed","R3":"partially_closed","R4":"partially_closed","R5":"remains","R6":"closed","R7":"partially_closed","R8":"partially_closed","R9":"closed","R10":"closed","C1":"closed","C2":"remains"},
+      "basis": "C2 open (Windows example explicit -o names and TLS length-only body assertion); source scope A recorded; full report in 7324a7ad and prior README section.",
+      "independent_checks": "review.json (426437f3 snapshot superseded by 8bf6e0d3 C2 re-review)",
+      "input_inventory": "final_23c_review/inputs (426437f3 snapshot)"
+    },
+    {
+      "reviewed_head": "8bf6e0d37464ef6bae5d3a656e937838425ab833",
+      "date": "2026-12-16",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {"R1":"closed","R2":"partially_closed","R3":"partially_closed","R4":"partially_closed","R5":"remains","R6":"closed","R7":"partially_closed","R8":"partially_closed","R9":"closed","R10":"closed","C1":"closed","C2":"closed","C3":"remains"},
+      "basis": "C2 closed; C3 low evidence README wording residuals open; full report in c2_reassessment and prior README section 23C-C2.",
+      "independent_checks": "c2_reassessment",
+      "input_inventory": "final_23c_review/inputs (v4 evidence snapshot)"
     }
   ],
   "reviewed_commits": [
-    "82742431", "153542d2", "b379d2df", "426437f3"
+    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2222,17 +2246,32 @@
       "current_blocks": []
     },
     {
-      "id": "C2", "severity": "medium", "status": "remains",
-      "type": "windows_example_output_name",
-      "location": "docs/UseDocs/tooling/cli/obfuscation-example.md:31; cli/ts/src/commands/parser.ts:422; obfuscation.rs:573",
-      "minimal_repro": "On Windows parse the two example commands with -o plain and -o obfuscated. Their output fields are plain and obfuscated; only omitted -o gets build/<stem>.exe.",
-      "impact": "The documented .exe paths do not follow from those explicit names. The obfuscated publisher targets request.output verbatim.",
-      "current_blocks": ["Windows tutorial reproducibility"],
-      "recommendation": "Use explicit .exe names on Windows and gate the exact documented commands."
+      "id": "C2", "severity": "medium", "status": "closed",
+      "type": "windows_example_output_name_and_tls_length_only_assertion",
+      "location": "docs/UseDocs/tooling/cli/obfuscation-example.md:24-38; docs/UseDocs/tooling/cli/build.md:29-31; cli/ts/src/commands/parser.ts:422-430; tls-cancel/crypto-cli/probe.py:105-112",
+      "minimal_repro": "On Windows parse the two example commands with -o plain and -o obfuscated. Their output fields are plain and obfuscated; only omitted -o gets build/<stem>.exe. Old v3 TLS probe printed status and body length only.",
+      "impact": "Previously the documented .exe paths did not follow from explicit -o names and an equal-length but different TLS response body was not detectable.",
+      "current_blocks": [],
+      "recommendation": "Use explicit .exe names on Windows and gate the exact documented commands plus byte-exact TLS response body assertions.",
+      "closed_at_head": "8bf6e0d37464ef6bae5d3a656e937838425ab833",
+      "assessment": "Example/build docs now match parser and publisher behavior: explicit -o is used verbatim, only the omitted -o default build/<stem> gets .exe on win32. Windows probe-example 4 builds/4 runs (doc-plain, doc-obfuscated, explicit-noext, default-omitted) independently reconciled with raw logs and source SHA; doc commands produce plain.exe/obfuscated.exe and run stdout hex 310a. v4 probe.py prints every response-body byte and asserts exact stdout b\"0\\n0\\n1\\n1\\n200\\n6\\n115\\n101\\n99\\n117\\n114\\n101\\n\", reconstructed body == b\"secure\" (hex 736563757265), and peer-sent body hex; Windows/WSL v4 each 3 builds/9 runs complete with raw logs matching summaries, 23 FLA transformations, 128x policy/core/Runtime/HTTP identity, cache miss->hit and identical EXE SHA; v3 evidence dirs, materials and old cleanup records unchanged; v4 cleanup records match retained binaries and keys/caches removed. README command-log wording residuals recorded as C3."
+    },
+    {
+      "id": "C3", "severity": "low", "status": "closed",
+      "type": "evidence_readme_overstates_reproduction_artifacts",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md:32,65,82,91; windows-v4-command.log; crypto-cli/probe.py",
+      "condition": "README says windows-v4-command.log records Windows reproduction commands including the Git usr\\bin OpenSSL path, and that v3 probe source is preserved unmodified.",
+      "minimal_repro": "Read tracked windows-v4-command.log: 750 bytes/12 lines, only PowerShell vswhere warning and Visual Studio 2026 VsDevCmd banner; no command, probe invocation or OpenSSL path. git diff 426437f3..HEAD shows crypto-cli/probe.py modified in place; only v3 results, generated https.xiao and old cleanup records are byte-preserved, old probe source exists only in git history 426437f3; the actual command wrapper run-windows-v4.cmd is local and gitignored by *.cmd.",
+      "impact": "Reader cannot recover the claimed v4 reproduction command from the linked tracked log; documentation accuracy defect only, no change to example naming, TLS byte-body evidence, CI links or product conclusions.",
+      "blocks": [],
+      "recommendation": "Correct README wording or add a tracked command record; state v3 generated source/results preserved while probe.py was updated and old probe source is at 426437f3.",
+      "current_blocks": [],
+      "closed_at_head": "69adf63facc1e9ae69c04e461ddb1112e5273783",
+      "assessment": "69adf63f adds tracked windows-v4-commands.txt (13 lines: Git usr\\bin OpenSSL PATH and all three probe invocations matching local wrappers) and tracked probe-v3.py whose git blob 432e07399a5b943aa82d809682f74d353d80869d and sha256 29c7fb4cea6715c25a7558c9064c341f14ca358d7839a5e965c6d5d9d87ac84d are byte-identical to 426437f3:.../probe.py. README lines 32/82 now state probe.py was updated in place to v4 byte assertions and only the old v3 probe source snapshot is added; v3 results, generated https.xiao and old cleanup records are unchanged between 426437f3 and 69adf63f. Lines 65/91 point to windows-v4-commands.txt and accurately describe windows-v4-command.log as wrapper output only (vswhere warning + VsDevCmd banner, 750 bytes/12 lines). All 28 relative README links resolve and are tracked at 69adf63f."
     }
   ],
   "reviewed_code_head": "426437f3c729b6651b1ed165e71104e3e8469709",
-  "evidence_commit": "426437f3",
+  "evidence_commit": "69adf63f",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2245,7 +2284,8 @@
     "R9": "closed",
     "R10": "closed",
     "C1": "closed",
-    "C2": "remains"
+    "C2": "closed",
+    "C3": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2301,30 +2341,115 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; correct C2 before claiming Windows tutorial reproducibility",
+    "23D": "limited draft documentation only; C2 and C3 closed (Windows example naming, TLS byte-exact assertion, tracked windows-v4-commands.txt and probe-v3.py snapshot)",
     "23E": "blocked",
-    "23C": "continue targeted remediation and missing evidence"
+    "23C": "continue targeted remediation and missing evidence; Windows/WSL v4 O0 FLA TLS body bytes now evidenced; macOS TLS/wrong SAN/close-drain/resource-zero still open; R2/R3/R5 high residuals unchanged"
   },
   "final_23c_review": {
     "inputs": {
       "base": "docs/DevDocs/assets/23c/entry-20261215/",
-      "tls": "tls-cancel/crypto-cli/{windows,linux}-{v3,capabilities}/",
+      "tls": "tls-cancel/crypto-cli/{windows,linux}-v4/ and {windows,linux}-capabilities-v4/ (v3/capabilities historical preserved)",
+      "example": "tls-cancel/crypto-cli/obfuscation-example-windows/; docs/UseDocs/tooling/cli/{obfuscation-example,build}.md; docs/UseDocs/tooling/cli/obfuscation-example.xiao",
       "decision": "source-signoff/decisions/scope-A-20261216.json",
       "decision_sha256": "4faf2b46e40f8e40029db904b2d66c541b0aff3e3dabf8559972a815b50d3f6d",
       "example_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8"
     },
-    "local_bun_parser_index": {"passed":30,"failed":0,"assertions":316},
+    "local_bun_parser_index": {"passed":30,"failed":0,"assertions":316,"rerun_this_review":true},
     "wire_masks": {"default":"omitted (core 0x7f)","environment":"0xff","crypto":"0x17f","both":"0x1ff"},
     "archived_cli_full_suite_failures": {"windows":1,"wsl":9,"attribution":"unresolved"},
     "tls": {
-      "method": "reconciled raw logs, identities and summaries; no binary rebuild or TLS rerun",
-      "per_platform": {"builds":3,"runs":9,"success_exit_0":3,"untrusted_exit_3":3,"cancel_exit_2":3,"capability_cases":12,"fla_transformations":23,"fla_cache_hits":[false,true]},
+      "method": "reconciled v4 raw run/build logs, summaries and identities; byte-exact success response body asserted from program stdout and peer bytes; old v3 dirs/materials preserved; no binary rebuild or TLS rerun",
+      "per_platform": {"builds":3,"runs":9,"success_exit_0":3,"untrusted_exit_3":3,"cancel_exit_2":3,"capability_cases":12,"fla_transformations":23,"fla_cache_hits":[false,true],"body_exact_hex":"736563757265","response_body_exact_all_success":true},
       "platforms": ["Windows","WSL"], "macos":"not_run",
-      "limits": "Client asserts status and length only; post-request cancellation via internal control; native denial is no grant, not environment-only. No production roots tested."
+      "limits": "Client prints every response-body byte; probe asserts exact b\"secure\" (hex 736563757265) and peer-sent bytes for O0 FLA success only on Windows/WSL. No macOS TLS, trusted wrong SAN, BCF/triple TLS, TLS close/drain races or internal resource accounting. Post-request cancellation via internal control; native denial is no grant, not environment-only. No production roots tested."
     },
     "source": {"scope":"A","owner_decision_consistent_with_relay":true,"references_matched":352,"manifest_maps_equal":true,"files":282,"content_correspondence":46,"unproven":236,"provenance_signoffs":0,"independent_reviewer":null,"merge_to_main_authorized":false,"experimental_distribution_authorized":false,"release_authorized":false},
-    "ci": {"workspace":{"run":49720556239,"attempt":1,"conclusion":"success"},"maintenance":{"run":49720556234,"attempt":2,"conclusion":"success","jobs_success":6,"initial_failure":"Linux job 153162824752 B8 native tutorials, ABI probes and pressure; cancel-4 detail supplied by coordinator"}},
+    "ci": {"workspace":{"run":49742191508,"attempt":1,"conclusion":"success","head":"8bf6e0d3"},"workspace_previous":{"run":49741694421,"attempt":1,"conclusion":"failure","head":"5472d77c","failure_only":"A0-DOCS-001 broken README link to gitignored .cmd"},"workspace_c3_fix":{"run":49746177616,"attempt":1,"head":"69adf63f","status":"in_progress","observed_at":"2026-12-16T07:44Z","job":"Linux workspace gates","step":"Run workspace gates"},"maintenance":{"triggered_for_these_docs_only_pushes":false,"prior_run":49720556234,"prior_run_conclusion":"success"}},
     "open_high": ["R2","R3","R5"], "stage_23e_allowed":false
+  },
+  "c3_reassessment": {
+    "reviewed_head": "69adf63facc1e9ae69c04e461ddb1112e5273783",
+    "commits": ["69adf63f"],
+    "changed_files": ["docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md (M)", "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-v3.py (A)", "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-v4-commands.txt (A)"],
+    "c3_status": "closed",
+    "readme_links": {"relative_links": 28, "all_targets_exist": true, "all_targets_tracked_at_head": true, "new_links": ["probe-v3.py", "windows-v4-commands.txt"]},
+    "probe_v3_snapshot": {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/probe-v3.py",
+      "source_commit": "426437f3c729b6651b1ed165e71104e3e8469709",
+      "git_blob": "432e07399a5b943aa82d809682f74d353d80869d",
+      "sha256": "29c7fb4cea6715c25a7558c9064c341f14ca358d7839a5e965c6d5d9d87ac84d",
+      "byte_identical_to_426437f3_probe_py": true,
+      "py_compile_ok": true,
+      "readme_wording_accurate": "README lines 32/82 now state probe.py was updated in place to v4 byte assertions, old v3 probe source snapshot is taken from 426437f3, and v3 results/generated source are unchanged"
+    },
+    "windows_v4_commands": {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-v4-commands.txt",
+      "git_blob": "f784058dda118dbefa128cb19c2c3b9838738d06",
+      "sha256": "f983302f5cc0beb0e5871e0d8f6a311aa1c3eaed7fe2f41619fbbebc6374c0ab",
+      "lines": 13,
+      "tracked": true,
+      "contains_git_usr_bin_openssl_path": true,
+      "probe_commands": ["probe-example.py", "probe.py --sources https", "probe-capabilities.py"],
+      "all_three_match_local_gitignored_wrappers": true,
+      "minor_observation": "omits the wrapper's `cd /d D:\\project\\Xiao\\Xiao`; relative python script paths assume repo-root cwd though --repo and receipt paths are absolute. Header states Dev Command Prompt and OpenSSL PATH prerequisites. Non-blocking; no tracked data misdescribed."
+    },
+    "windows_v4_command_log": {
+      "path": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/windows-v4-command.log",
+      "git_blob": "b897590248ee6df5b206d87d5dd23478d1962e8f",
+      "sha256": "1798b2f6f9fcf4dedf0ec6db57c8ad4fb1fbb3850cdb4511271714d3ce308991",
+      "bytes": 750,
+      "lines": 12,
+      "content": "PowerShell vswhere.exe warning + Visual Studio 2026 Developer Command Prompt v18.0 banner only; no command, probe invocation or OpenSSL path",
+      "readme_description_matches": true
+    },
+    "v3_preserved": "git diff 426437f3..69adf63f is empty for windows-v3/, linux-v3/, windows-capabilities/, linux-capabilities/, cleanup-windows.json and cleanup-linux.json; windows-v3/https.xiao, linux-v3/https.xiao and both v3 summary blobs equal 426437f3",
+    "ci": {
+      "push_triggered": "workspace gates only (docs-only path; no maintenance run for 69adf63f)",
+      "run_49746177616": {"workflow": "Xiao workspace gates", "head": "69adf63f", "attempt": 1, "status": "in_progress", "observed_at": "2026-12-16T07:44Z", "job": "Linux workspace gates", "step": "Run workspace gates", "created_at": "2026-12-16T07:42:25Z"},
+      "prior_8bf6e0d3": {"run": 49742191508, "conclusion": "success"}
+    },
+    "new_findings": []
+  },
+  "c2_reassessment": {
+    "reviewed_head": "8bf6e0d37464ef6bae5d3a656e937838425ab833",
+    "commits": ["5472d77c", "8bf6e0d3"],
+    "c2_status": "closed",
+    "docs": {
+      "obfuscation_example_windows_commands": "explicit -o plain.exe/obfuscated.exe; Linux/macOS -o plain/obfuscated; states explicit -o used verbatim and only omitted -o default build/<stem> gets .exe on Windows",
+      "build_md": "same explicit -o vs default naming clarification",
+      "parser_basis": "cli/ts/src/commands/parser.ts:422-430 defaultName appends .exe only when process.platform === 'win32'; explicit output unchanged; cli/ts/src/commands/index.ts:461 passes resolve(cwd, command.output); obfuscation.rs:573 publishes request.output verbatim",
+      "other_same_class_claims": "none found in UseDocs; grep for automatic .exe only matched corrected build.md and example page"
+    },
+    "windows_example": {
+      "complete": true,
+      "builds": 4,
+      "cases": {
+        "doc-plain": {"exit": 0, "output": "plain.exe", "output_exists": true, "run_exit": 0, "run_stdout_hex": "310a"},
+        "doc-obfuscated": {"exit": 0, "output": "obfuscated.exe", "output_exists": true, "run_exit": 0, "run_stdout_hex": "310a"},
+        "explicit-noext": {"exit": 0, "output": "plain-noext", "output_exists": true, "plain-noext.exe_exists": false},
+        "default-omitted": {"exit": 0, "output": "build/obfuscation-example.exe", "output_exists": true, "bare_name_exists": false}
+      },
+      "raw_logs_match_summary": true,
+      "source_sha256_matches_doc_example": true,
+      "initial_failures_retained": true
+    },
+    "tls_v4": {
+      "probe_assertion": "probe.py prints `body = http.response_body(response)`, status, len(body), then each value byte; asserts exact expected stdout, reconstructs bytes(lines[6:]) == b'secure', asserts peer response_body_hex == 736563757265, records observed/expected/peer hex and response_body_exact=true",
+      "windows": {"complete": true, "builds": 3, "runs": 9, "cache_hits": [null, false, true], "fla_transformations": 23, "raw_logs_match_summary": true, "success_body_exact": true, "untrusted_exit_3": true, "cancel_exit_2": true, "peer_close_notify_and_eof": true},
+      "linux": {"complete": true, "builds": 3, "runs": 9, "cache_hits": [null, false, true], "fla_transformations": 23, "raw_logs_match_summary": true, "success_body_exact": true, "untrusted_exit_3": true, "cancel_exit_2": true, "peer_close_notify_and_eof": true},
+      "capabilities_windows": {"complete": true, "cli_calls": 12, "native_denial_code": "X06-RUNTIME-026", "old_exe_preserved": true, "no_new_ir": true, "no_success_cache": true},
+      "capabilities_linux": {"complete": true, "cli_calls": 12, "native_denial_code": "X06-RUNTIME-026", "old_exe_preserved": true, "no_new_ir": true, "no_success_cache": true},
+      "v3_preserved": "windows-v3, linux-v3, windows-capabilities, linux-capabilities, cleanup-windows.json, cleanup-linux.json unchanged between 426437f3 and 8bf6e0d3; v3 materials equal v4 materials",
+      "cleanup": "cleanup-windows-v4.json and cleanup-linux-v4.json retained binary SHA matches current D:/Temp files; private keys and caches absent",
+      "limits_retained": ["macOS TLS not_run", "trusted wrong SAN not_run", "TLS close/drain races not covered", "internal resource accounting zero not proven", "O0 FLA only, not BCF/triple TLS", "loopback fixed fixture root only"]
+    },
+    "ci": {
+      "5472d77c": {"run": 49741694421, "conclusion": "failure", "only_error": "A0-DOCS-001 on crypto-cli/README.md (link to gitignored .cmd)"},
+      "8bf6e0d3": {"run": 49742191508, "conclusion": "success", "workflow": "Xiao workspace gates", "maintenance_triggered": false},
+      "link_fix": "README links now point to tracked obfuscation-example-windows/summary.json and windows-v4-command.log; *.cmd wrappers remain gitignored"
+    },
+    "c3_status": "remains",
+    "c3_summary": "tracked windows-v4-command.log contains only vswhere/VsDevCmd banner, not commands/OpenSSL path despite README claim; v3 probe.py modified in place while README says v3 probe source preserved unmodified (v3 results/generated https.xiao preserved; old probe recoverable only from 426437f3)"
   },
   "c1_reassessment": {
     "head": "f3453eeaed88d6aca10961c72aefd630d57280d1",
