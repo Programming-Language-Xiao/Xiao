@@ -3,7 +3,7 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-16",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "e0b9f24ea4c4808bf65aab8a469c044579ebdbce",
+  "reviewed_head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
@@ -2156,10 +2156,38 @@
       "basis": "C3 closed; no new blocking finding; v4 TLS evidence in scope. Full report in c3_reassessment and prior README section 23C-C3.",
       "independent_checks": "c3_reassessment",
       "input_inventory": "c3_reassessment; final_23c_review/inputs (v4 evidence snapshot)"
+    },
+    {
+      "reviewed_head": "e0b9f24ea4c4808bf65aab8a469c044579ebdbce",
+      "date": "2026-12-16",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "remains",
+        "C5": "remains"
+      },
+      "basis": "v6 product fix reviewed, no new blocking finding; C4/C5 low wording/evidence precision items opened. Full report in c4_reassessment and prior README section 23C-v6.",
+      "independent_checks": "c4_reassessment",
+      "input_inventory": "c4_reassessment; final_23c_review/inputs (v5/v6 evidence snapshot)"
     }
   ],
   "reviewed_commits": [
-    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f", "6d90a9e3", "e0b9f24e"
+    "426437f3", "5472d77c", "8bf6e0d3", "69adf63f", "6d90a9e3", "e0b9f24e", "338a7699"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2298,7 +2326,8 @@
     {
       "id": "C4",
       "severity": "low",
-      "status": "remains",
+      "status": "closed",
+      "closed_at_head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
       "type": "budget_record_doc_and_missing_key_precision",
       "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs:220-232; core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md:21-26; docs/UseDocs/tooling/cli/build.md:83",
       "condition": "changed_report accepts zero-candidate budget_limited only when budget_limited is literally true; non-boolean budget_limited fails via the separate type check, and an absent budget_limited key is not rejected.",
@@ -2306,12 +2335,14 @@
       "impact": "Documentation says missing/type-mismatched fields fail with X11-CLI-OBF-007 and implies all missing fields are rejected, while one type mismatch returns 008 and one missing key (budget_limited) is accepted by the pre-existing ran path. The frozen plugin serializer always emits a boolean budget_limited, so this is a schema-hardening/documentation precision gap, not a production budget-limit bypass or counted-change false credit.",
       "blocks": [],
       "recommendation": "Align wording with actual codes (007 vs 008) and state that missing budget_limited is not rejected, or require the key to be a boolean for ran records; add a mutation test for absent budget_limited if hardened.",
+      "assessment": "338a7699 updates all three docs (obfuscation/README.md, UseDocs build.md, crypto-cli README) to match code: non-boolean budget_limited -> X11-CLI-OBF-008/inconsistent-transformation-record; absent key follows the existing ran path (frozen plugin always emits a boolean); candidate/transform/other-reason/non-ran budget_limited=true still OBF-007; other required fields on the zero-candidate/budget path still fail closed. Independent code read (obfuscation.rs:225-233) and tests (string/1/null -> 008; 12 malformed-row mutations -> 007) confirm. As the recommendation allowed wording alignment without hardening, no absent-key mutation test is required; non-budget pre-existing ran validation of eligible_sites is unchanged and the frozen plugin always emits it. C4 closed.",
       "current_blocks": []
     },
     {
       "id": "C5",
       "severity": "low",
-      "status": "remains",
+      "status": "closed",
+      "closed_at_head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
       "type": "v6_evidence_claim_precision",
       "location": "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md:43; verify-v6.py:40,85; README.md:259",
       "condition": "v6 checks README says verify-v6 asserted per-pass 23 zero-candidate budget_limited records, while archived v6 identity reports omit budget_limited and verify-v6 only asserts zero_candidate_records['sub'] >= 1 and sets zero_candidate_sub_accepted=True as a constant.",
@@ -2319,11 +2350,12 @@
       "impact": "v6 artifacts do not directly preserve or re-verify the raw budget_limited=true flag for accepted zero-candidate records; acceptance is supported indirectly by the v5 sub-budget-diagnostic, the fixed plugin code, and successful v6 builds. checks README '每 pass 23 个' is inexact for BCF/FLA in the triple-pass build. No product result or pass count claim is contradicted.",
       "blocks": [],
       "recommendation": "Preserve raw plugin report or a diagnostic excerpt carrying budget_limited, have verify-v6 derive acceptance from actual fields, and narrow the wording to SUB pass counts (23 each in -sub and triple; BCF 1; FLA 0).",
+      "assessment": "338a7699 removes the zero_candidate_sub_accepted constant; verify-v6.py derives zero-candidate counts per function from the embedded identity report (eligible=false, transformations=0, reason=no_eligible_sites, changed=false), asserts equality with summary zero_candidate_records, and asserts exact counts (sub 23; triple sub 23/bcf 1/fla 0) for both platforms. Independent rerun passes and rewrites checks/v6-verification.json byte-identically; tracked checks/verify-v6.log line equals rerun output (log was already byte-identical since 6d90a9e3, so 338a7699 has no log diff despite commit-message wording). Identity reports contain no budget_limited field, and README/checks wording now states acceptance is supported by v5 diagnostic + product fix + v6 build success. No stale per-pass-23 claim remains. C5 closed.",
       "current_blocks": []
     }
   ],
   "reviewed_code_head": "6d90a9e3cfc58a05f0a8f00151d70415b763b139",
-  "evidence_commit": "e0b9f24ea4c4808bf65aab8a469c044579ebdbce",
+  "evidence_commit": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2338,8 +2370,8 @@
     "C1": "closed",
     "C2": "closed",
     "C3": "closed",
-    "C4": "remains",
-    "C5": "remains"
+    "C4": "closed",
+    "C5": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2395,7 +2427,7 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; C2/C3 closed; C4/C5 low wording/evidence precision items remain non-blocking",
+    "23D": "limited draft documentation only; C2/C3/C4/C5 closed; 23D remains limited draft in verified scope",
     "23E": "blocked",
     "23C": "continue targeted remediation and missing evidence; Windows/WSL v6 multi-pass TLS (plain/FLA/BCF/SUB/triple) and 40 close/drain runs evidenced; zero-candidate budget_limited and flattening too-many-blocks fix independently reviewed; macOS TLS/wrong SAN/internal-resource-zero/wider close-drain/other pass combos still open; R2/R3/R5 high residuals unchanged"
   },
@@ -2628,5 +2660,80 @@
       "check-contracts.py": "a0caffe8d487de119d63e094b27f44f4372680375b939e178a8479f89efaf13a",
       "contracts.json": "d7d1e2114855b06c2ef31581dec0c81999de424fdba488768af168ef43e41c97"
     }
+  },
+  "c4_c5_reassessment": {
+    "reviewed_head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+    "reviewed_code_head": "6d90a9e3cfc58a05f0a8f00151d70415b763b139",
+    "evidence_commit": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+    "changed_files": [
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md (M)",
+      "docs/UseDocs/tooling/cli/build.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/README.md (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/verify-v6.py (M)",
+      "docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/checks/v6-verification.json (M)",
+      "docs/DevDocs/assets/23b/entry-20261213/review/review.json (M)",
+      "docs/DevDocs/assets/23b/entry-20261213/review/README.md (M)"
+    ],
+    "product_code_changed_since_reviewed_code_head": false,
+    "c4_status": "closed",
+    "c4_verification": {
+      "documentation": "three docs now state non-boolean budget_limited -> X11-CLI-OBF-008/inconsistent-transformation-record, absent key follows the existing ran path (frozen plugin always emits a boolean), remaining candidate/transform/other-reason/non-ran budget_limited=true cases -> OBF-007, and other required fields on the zero-candidate/budget path still fail closed",
+      "code_basis": "obfuscation.rs:225-233: entry[\"budget_limited\"]==true && !zero_candidate -> failure(7, pass-budget-throttled); get(\"budget_limited\").is_some_and(as_bool().is_none()) -> failure(8, inconsistent-transformation-record); absent key skips both gates and follows status-based branch",
+      "tests_basis": "tests.rs:339-350 asserts string/1/null budget_limited -> OBF-008/inconsistent-transformation-record; tests.rs:257-336 mutation matrix (12 malformed/other-combination rows) asserts OBF-007/pass-budget-throttled",
+      "absent_key_mutation_test_added": false,
+      "precision_note": "wording targets the ran zero-candidate context; a skipped record with absent key still follows the existing skip branch, and its pre-existing non-budget ran validation of eligible_sites is unchanged; frozen plugin always emits boolean budget_limited and numeric eligible_sites, so no production bypass or counted-change false credit. Wording alignment was the recommendation alternative; no hardening required.",
+      "status": "closed"
+    },
+    "c5_status": "closed",
+    "c5_verification": {
+      "script": "verify-v6.py:39-43 derives zero_by_pass per function from the embedded identity report (eligible is False, transformations==0, reason=='no_eligible_sites', changed is False), asserts equality with summary zero_candidate_records, and asserts exact sub 23 / triple {sub:23,bcf:1,fla:0} for both platforms; line 86 stores derived zero_candidate_records instead of constant zero_candidate_sub_accepted",
+      "rerun": "python docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/verify-v6.py printed 'verify-v6: OK [linux-capabilities-v6, linux-v6, windows-capabilities-v6, windows-v6]' and rewrote checks/v6-verification.json byte-identically; git working tree unchanged after run",
+      "identity_reports": "independently recomputed Windows/Linux -sub and triple identities: sub 23, triple sub 23/bcf 1/fla 0; xiao_application_main is among SUB zero-candidate records; function keys are function/eligible/changed/transformations/reason (plus skipped for flattening), no budget_limited field",
+      "log_note": "tracked checks/verify-v6.log is the exact rerun output line and is byte-identical to 6d90a9e3; 338a7699 has no diff for it despite commit-message wording 'updated verification and log'",
+      "documentation": "checks README and crypto-cli README narrow counts to -sub SUB 23 and triple SUB 23/BCF 1/FLA 0, state embedded identity omits budget_limited, and attribute acceptance to v5 diagnostic + product fix + v6 build success; no stale 'per-pass 23' claim remains",
+      "status": "closed"
+    },
+    "new_findings": [],
+    "ci": {
+      "workspace_338a7699": {
+        "workflow": "Xiao workspace gates",
+        "run": 49797365847,
+        "attempt": 1,
+        "head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+        "conclusion": "success",
+        "job": "Linux workspace gates",
+        "job_id": 153420221953
+      },
+      "maintenance_338a7699": {
+        "workflow": "Xiao maintenance regression",
+        "run": 49797366002,
+        "head": "338a769908ccc8bf9a0f9e51888ef0fdbce33bab",
+        "attempt_1": {
+          "conclusion": "failure",
+          "cancelled_jobs": ["Native differential regression (macOS)"],
+          "observation": "macOS job started 2026-12-16T12:32:23Z and cancelled 12:47:24Z; other five jobs success"
+        },
+        "attempt_2": {
+          "conclusion": "success",
+          "jobs": [
+            "Native differential regression (macOS)",
+            "Native differential regression (Windows)",
+            "Native differential regression (Linux)",
+            "Rust workspace default tests (Linux)",
+            "Deterministic artifact size regression (Windows baseline)",
+            "Deterministic parser and artifact security regression"
+          ],
+          "all_jobs_success": true
+        }
+      }
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "open_high": ["R2", "R3", "R5"],
+    "stage_23e_allowed": false,
+    "independent_checks_summary": "diff reviewed; changed_report code/tests and docs reconciled; verify-v6.py independently rerun and output matched archived v6-verification.json and verify-v6.log; Windows/Linux identity zero-candidate counts independently recomputed; gh verified workspace and maintenance runs and attempts."
   }
 }
