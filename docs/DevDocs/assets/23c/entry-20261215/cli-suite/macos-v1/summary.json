@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "batch": "23C-MACOS-CLI-SUITE",
+  "created_at": "2026-12-16T22:21:36.663872+00:00",
+  "workflow": "Xiao macOS CLI suite",
+  "run_id": "49919449201",
+  "run_attempt": "1",
+  "sha": "0e81e79ceba8d4a69985f946f1061796798b6901",
+  "ref": "refs/heads/codex/23a-ollvm-probe",
+  "event": "push",
+  "host": {
+    "platform": "darwin",
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "24.6.0",
+    "python": "3.15.2",
+    "uname": "Darwin sat12-dp153-f684549c-23f1-442b-a5c9-0ca56e8402e2-2A029DC4FD4E.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64",
+    "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241",
+    "mac_ver": [
+      "15.8.3",
+      [
+        "",
+        "",
+        ""
+      ],
+      "arm64"
+    ]
+  },
+  "tools": {
+    "bun": "1.4.5",
+    "python3": "Python 3.15.2",
+    "git": "git version 2.56.1",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin24)\nCopyright (C) 2007 Free Software Foundation, Inc.",
+    "zsh": "zsh 5.9 (arm64-apple-darwin24.0)",
+    "fish": null,
+    "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "outcomes": {
+    "install": "success",
+    "cli_tests": "success",
+    "typecheck": "success",
+    "focused": "success",
+    "docs": "success",
+    "usedocs": "success",
+    "layout": "success"
+  },
+  "results": {
+    "install": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/install.log",
+      "log_bytes": 107,
+      "log_sha256": "a2752c862c22fe0d03775659e201d5c7bcc4b16853b5071126d28d5a91d3d002",
+      "log_truncated": false,
+      "passed": true
+    },
+    "cli_tests": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/cli-tests.log",
+      "log_bytes": 26520,
+      "log_sha256": "c2b9dab8ff666942e5dfc38122e1b6924648c92d6ea7ba648a77c0c0338031c1",
+      "log_truncated": false,
+      "pass_count": 265,
+      "skip_count": 7,
+      "fail_count": 0,
+      "expect_calls": 1453,
+      "tests": 272,
+      "files": 37,
+      "seconds": 2.62,
+      "passed": true
+    },
+    "typecheck": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/typecheck.log",
+      "log_bytes": 78,
+      "log_sha256": "6a5b4383cc1e81f4a2314f1678dec4828eba6f2f8882cfdf189d4417e9d8de7a",
+      "log_truncated": false,
+      "passed": true
+    },
+    "focused": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/focused.log",
+      "log_bytes": 3191,
+      "log_sha256": "987eaea668f947595ea0ade1cca9b3d6e8c0cc7cde667ae215a9aa5416ea0754",
+      "log_truncated": false,
+      "pass_count": 30,
+      "skip_count": 0,
+      "fail_count": 0,
+      "expect_calls": 316,
+      "passed": true
+    },
+    "docs": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/docs.log",
+      "log_bytes": 77,
+      "log_sha256": "d01009491ce33d3b2929579fd20d42177e570a6a223f6a7baeaa0301b014a3a8",
+      "log_truncated": false,
+      "passed": true
+    },
+    "usedocs": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/usedocs.log",
+      "log_bytes": 80,
+      "log_sha256": "88d39520c2581e7595022d8397def4dbf51a11aa1564ed556128cc47749fe03c",
+      "log_truncated": false,
+      "passed": true
+    },
+    "layout": {
+      "outcome": "success",
+      "exit": 0,
+      "log": "logs/layout.log",
+      "log_bytes": 79,
+      "log_sha256": "2ab83eb0f64ad1f19e692678749e3675e58bbccf2d1904cd97b6246b4236541f",
+      "log_truncated": false,
+      "passed": true
+    }
+  },
+  "overall_passed": true,
+  "status": "passed",
+  "omitted": [],
+  "problems": [],
+  "release_authorized": false
+}

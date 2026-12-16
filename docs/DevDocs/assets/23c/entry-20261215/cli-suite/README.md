@@ -158,3 +158,4 @@ pwsh -NoProfile -Command 'Set-Location D:\project\Xiao\Xiao; bun D:\project\Xiao
 - 本批未修改协议/ABI/冻结接口；`git.ts` 的 Windows 启动方式变更保持原诊断码与解析输出。
 - WSL 的 `check:layout` 仍以 Windows 结果为准（历史上 WSL `/mnt/d` 全仓扫描不等待完成）。
 - 未在 macOS 执行本批检查；未改动任何旧证据文件。
+- 后续 23C-MACOS-CLI-SUITE 已在 macos-15 arm64 真机补跑（run `49919449201`，HEAD `0e81e79c`）：265 pass/7 skip/0 fail/1453 expect、typecheck/专项/docs/usedocs/layout 均 success，见 [macos-v1/README.md](macos-v1/README.md)。
