@@ -1,0 +1,12 @@
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+閫氳繃锛氭湭鍙戠幇 A0 瑙勫垯闂銆?
+exit=0
+$ bun run check:usedocs
+$ bun tools/repo-check/src/cli.ts usedocs
+閫氳繃锛氭湭鍙戠幇 A0 瑙勫垯闂銆?
+exit=0
+$ bun run check:layout
+$ bun tools/repo-check/src/cli.ts layout
+閫氳繃锛氭湭鍙戠幇 A0 瑙勫垯闂銆?
+exit=0

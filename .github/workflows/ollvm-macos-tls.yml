@@ -2,6 +2,9 @@ name: OLLVM 23 isolated macOS arm64 TLS probe
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/23a-ollvm-probe
 
 permissions:
   contents: read
@@ -23,8 +26,10 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/23c-macos-tls-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          mkdir -p "$root/receipt/setup" "$root/prepare-receipt" "$root/work"
+          edge_root="$RUNNER_TEMP/23c-macos-edge-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$root/receipt/setup" "$root/prepare-receipt" "$root/work" "$edge_root/receipt/setup" "$edge_root/work"
           printf 'TLS_ROOT=%s\nTLS_WORK=%s\nTLS_TARGET=%s\nTLS_RECEIPT=%s\n' "$root" "$root/work" "$root/target" "$root/receipt" >> "$GITHUB_ENV"
+          printf 'EDGE_ROOT=%s\nEDGE_WORK=%s\nEDGE_RECEIPT=%s\n' "$edge_root" "$edge_root/work" "$edge_root/receipt" >> "$GITHUB_ENV"
           printf 'OBF_WORK=%s\nOBF_RECEIPT=%s\nFIXTURE_TARGET=%s\nFIXTURE_OUT=%s\n' "$root/prepare-work" "$root/prepare-receipt" "$root/fixture-target" "$root/fixture" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.96.0
@@ -136,6 +141,50 @@ jobs:
             exit "$code"
           fi
           cat "$TLS_RECEIPT/verify.stdout.log"
+      - name: Run actual Bun CLI macOS arm64 TLS edge probe
+        id: edge_probe
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' && steps.build.outcome == 'success' && steps.fixture.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/probe-macos-edge.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --core "$TLS_TARGET/debug/xiao-core" \
+            --runtime "$FIXTURE_OUT/libxiao_runtime.a" \
+            --http "$FIXTURE_OUT/http/libxiao_runtime_http.a" \
+            --sdk "$OBF_SDK" \
+            --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" \
+            --work "$EDGE_WORK" \
+            --receipt "$EDGE_RECEIPT/probe" \
+            > "$EDGE_RECEIPT/probe.stdout.log" 2> "$EDGE_RECEIPT/probe.stderr.log"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            tail -n 150 "$EDGE_RECEIPT/probe.stderr.log" || true
+            exit "$code"
+          fi
+      - name: Independently verify edge probe receipt
+        id: edge_verify
+        if: ${{ !cancelled() && steps.edge_probe.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/verify-macos-edge.py \
+            --receipt "$EDGE_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" \
+            --fixture-archives "$FIXTURE_OUT/archives.json" \
+            --output "$EDGE_RECEIPT/verification.json" \
+            > "$EDGE_RECEIPT/verify.stdout.log" 2> "$EDGE_RECEIPT/verify.stderr.log"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            tail -n 150 "$EDGE_RECEIPT/verify.stderr.log" || true
+            exit "$code"
+          fi
+          cat "$EDGE_RECEIPT/verify.stdout.log"
       - name: Collect bounded receipt and reject secrets or oversize files
         if: always()
         shell: bash
@@ -163,5 +212,35 @@ jobs:
         with:
           name: ollvm-macos-tls-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.TLS_RECEIPT }}
+          if-no-files-found: error
+          retention-days: 30
+      - name: Collect bounded edge receipt and reject secrets or oversize files
+        if: always()
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          FIXTURE_OUTCOME: ${{ steps.fixture.outcome }}
+          EDGE_PROBE_OUTCOME: ${{ steps.edge_probe.outcome }}
+          EDGE_VERIFY_OUTCOME: ${{ steps.edge_verify.outcome }}
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23c/entry-20261215/tls-cancel/crypto-cli/macos/finalize-macos-tls.py \
+            --receipt "$EDGE_RECEIPT" \
+            --repo "$GITHUB_WORKSPACE" \
+            --prepare-receipt "$OBF_RECEIPT" \
+            --fixture-output "$FIXTURE_OUT" \
+            --core "$TLS_TARGET/debug/xiao-core" \
+            --artifact-name "ollvm-macos-edge-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --prepare-outcome "$PREPARE_OUTCOME" \
+            --build-outcome "$BUILD_OUTCOME" \
+            --fixture-outcome "$FIXTURE_OUTCOME" \
+            --probe-outcome "$EDGE_PROBE_OUTCOME" \
+            --verify-outcome "$EDGE_VERIFY_OUTCOME"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ollvm-macos-edge-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EDGE_RECEIPT }}
           if-no-files-found: error
           retention-days: 30

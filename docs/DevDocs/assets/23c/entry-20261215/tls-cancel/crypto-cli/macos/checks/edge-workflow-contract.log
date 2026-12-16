@@ -1,0 +1,6 @@
+on {'workflow_dispatch': None, 'push': {'branches': ['codex/23a-ollvm-probe']}}
+runs-on macos-15 timeout 120 steps 16
+uploads ['ollvm-macos-tls-${{ github.run_id }}-${{ github.run_attempt }}', 'ollvm-macos-edge-${{ github.run_id }}-${{ github.run_attempt }}']
+referenced paths exist 11
+workflow contract ok
+exit=0
