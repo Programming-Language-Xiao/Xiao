@@ -44,7 +44,8 @@ EXE SHA-256、运行输出一致，且 hit 未改动已有缓存文件。完整�
 
 ### RSS 口径与下界
 
-耗时包含 CLI 发现/预检、优化、身份计算直至发布或失败点的整个外部调用。RSS 为 25 ms 间隔轮询
+耗时包含 CLI 发现/预检、优化、身份计算直至发布或失败点的整个外部调用。RSS 为每轮扫描后休眠 25 ms 的
+轮询（`interval_ms=25` 是休眠而非有效周期；按记录折算有效样本周期 Windows 约 55–58 ms、WSL 约 26.6–26.7 ms），
 进程树常驻内存之和（Windows：Toolhelp 遍历进程树 + `GetProcessMemoryInfo` 的 `WorkingSetSize`；
 Linux：`/proc/<pid>/status` 的 `VmRSS`），每次构建采样数百至上千次。该数值是峰值内存的**下界**：
 会漏掉两次采样之间的尖峰与短命子进程，且不含未驻留页、文件缓存/内核内存，Windows 共享页还会按

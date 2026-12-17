@@ -19,7 +19,7 @@ MAX_SCRIPT_TOKENS = 16384
 MAX_SCRIPT_REFERENCES = 4096
 LOOKUP_PROBES = 65536
 TEXT_BYTES = 1024 * 1024
-RSS_INTERVAL_SECONDS = 0.025
+RSS_INTERVAL_SECONDS = 0.025  # sleep after each scan; effective sample period is longer (Windows ~55-58 ms, WSL ~26.6 ms)
 INVENTORY_SEARCH_ROOTS = 64
 INVENTORY_ENTRIES = 20000
 INVENTORY_DEPTH = 16
@@ -310,9 +310,10 @@ def main():
             interval_ms=int(RSS_INTERVAL_SECONDS * 1000),
             lower_bound=True,
             note=(
-                "Polled tree working set/RSS is a lower bound on peak memory: spikes between samples, "
-                "short-lived helper processes, non-resident pages, shared pages counted per process, "
-                "and kernel/page-cache memory are not included."
+                "interval_ms is the sleep after each scan, not the effective sample period (observed ~55-58 ms on "
+                "Windows and ~26.6-26.7 ms on WSL); polled tree working set/RSS is a lower bound on peak memory: "
+                "spikes between samples, short-lived helper processes, non-resident pages, shared pages counted "
+                "per process, and kernel/page-cache memory are not included."
             ),
         ),
         inventory=dict(
