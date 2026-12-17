@@ -910,3 +910,38 @@ R4 为 `partially_closed`。Windows/macOS EH 装载负例、跨模块异常传�
 完整 `check-contracts.py` 退出 0。仓库合同的不同 run ID 用例检查索引。独立复测使用当前 SHA、独立合成 run ID 和匹配的工作目录，经 finalize 生成 `workflow_dispatch` 回执，`--artifact` 退出 0，报告 `evidence_valid=true`、`complete=true`。该合成回执的 `schedule` 对照退出 1，报告 `evidence_valid=false`。[合同用例](../../../23c/entry-20261215/macos-eh/check-contracts.py#L412)
 
 首跑入库目录的 90 份文件与 `a68f4a29` 的 Git blob 逐字节一致。直接复核退出 1，报告 `evidence_valid=true`、`complete=false`，DWARF 为 `success`，SJLJ 装载为 `not_run`。`5613a88d`、`b88e1b20`、`c2c9fed5`、`f7f51a77` 相对远端 `a68f4a29` 本地领先四笔，按 SHA 查询尚无 Actions run，待推送后核对。R4 仍为 `partially_closed`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-13 · 2026-12-18 · 0f91e222
+
+**采纳 Windows 固定基线和两个 SEH 正例。Windows EH 装载负例为 `not_run`，R4 为 `partially_closed`。** 候选 core 从 `7d77764c` 归档构建，固定基线沿用 `87bbf683` 的 R8 core。复算源码归档、固定 282 个源文件、清单内 95 个文件、11 项候选编译及链接物料、基线 core 与 Runtime 的 SHA。产品、工作流及旧 `rtti-eh`、`eh-probe`、`macos-eh` 路径的 Git 内容一致。[构建回执](../../../23c/entry-20261215/win-eh/windows/build.json) · [CLI 回执](../../../23c/entry-20261215/win-eh/windows-cli/summary.json)
+
+四个候选各有 51 条 C++ 编译命令。有效选项包含 libstdc++、RTTI、EH 和 C++11 ABI=1，`seh-static` 的最终 DLL 链接命令含 `-static-libgcc`。SJLJ 和 DWARF 的异常源文件编译均成功，Ninja 到达最终链接并退出 1。SJLJ 缺 `__gxx_personality_sj0` 和三个 `_Unwind_SjLj_*` 符号，DWARF 缺 `__gxx_personality_v0`。两项回执均记录 DLL 缺失，装载与 CLI 为 `not_run`。三种 EH 模型的 `ObfuscationConfig.cpp` 已独立重编，未定义 EH 符号与归档一致。[SJLJ 链接](../../../23c/entry-20261215/win-eh/windows/sjlj-shared-build.stdout.log) · [DWARF 链接](../../../23c/entry-20261215/win-eh/windows/dwarf-shared-build.stdout.log)
+
+两份 x64 SEH DLL 均导出 `llvmGetPassPluginInfo`，独立 `opt` 均退出 0，候选清单仅改插件路径和摘要。`seh-shared` 直接导入 `libgcc_s_seh-1.dll`，`seh-static` 经 `libstdc++-6.dll` 间接依赖该运行库。后者已用本机物料复核。归档的八次 CLI 构建和八次执行均成功，执行 stdout 逐字节为 `0\n0\n1\n1\n`，stderr 为空。两个 SEH 候选的 O0 FLA 均有两次变换，各自 miss→hit，身份和 EXE 摘要一致。已重算内嵌身份及三份成功缓存记录的 SHA。独立实跑另覆盖固定基线，完整候选 DLL 和候选 CLI 以原始回执为据。[静态候选 PE](../../../23c/entry-20261215/win-eh/windows/seh-static-plugin-pe.stdout.log) · [libstdc++ 导入](../../../23c/entry-20261215/win-eh/windows/fixed-stdcxx-imports.stdout.log) · [证据汇总](../../../23c/entry-20261215/win-eh/summary.json)
+
+本批 133 个 Git blob 共 3,737,480 B，最大 961,869 B。50 份构建流和 42 份 CLI 流的长度及 SHA 均与回执相符，文档链接可解析。现场确认原工作路径已移除，未见该路径下的匹配进程。清理记录显示约 834 MiB 移入回收站。成功后的无 IR、BC 和 staging 来自批次汇总，CLI 原始回执未单独登记扫描结果。拒绝场景的旧 EXE 与缓存保护为 `not_run`。workspace gates `50125499383` 已通过。[清理记录](../../../23c/entry-20261215/win-eh/checks/cleanup.json) · [workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50125499383)
+
+- **C36 · 低，开放。** 在隔离目录中让四次 CMake configure 返回 1，构建探针仍退出 0。随后真实固定基线的 plain 与 FLA 成功，CLI 探针也退出 0，写出 `complete=true`，四个候选均为 `not_run`。当前判定只检查产出 DLL 的候选，空集合也通过。复现命令的退出码不足以确认本批矩阵已重现。[构建探针](../../../23c/entry-20261215/win-eh/probe-build.py#L254) · [CLI 完成判定](../../../23c/entry-20261215/win-eh/probe-cli.py#L276)
+- **C37 · 低，开放。** CLI 读取 R8 Windows 基线回执中的 core 与 Runtime SHA。用隔离 Git 树仅改该回执的 `core_sha256`，现有源码守卫退出 0，显式纳入路径后退出 1。归档和留存基线的摘要匹配。复现可将此回执纳入守卫，或从指定提交读取。[源码守卫](../../../23c/entry-20261215/win-eh/probe-build.py#L47) · [基线摘要读取](../../../23c/entry-20261215/win-eh/probe-cli.py#L57)
+
+R4 仍缺 Windows/macOS 实际 EH 装载负例、成功装载后的跨模块异常传播、macOS 1B、完整 CRT/ABI 和故障生命周期矩阵。真实 EH 拒绝已有 WSL 固定宿主用例。R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名和具名终审仍为高残余阻断。R7 的 TAPI/系统 dylib 及 R8 的库存和查找边界、阻塞 I/O、整构建 RSS 缺口继续保留。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收和发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-13b · 2026-12-18 · 88dce9e4
+
+**C36 已关闭，C37 仍开放，严重度为低。本轮未发现独立新问题。** `88dce9e4` 修改复现说明与构建探针。批次其余 131 份文件与 `0f91e222` 的 Git blob 一致，Windows EH 结果继续以原始回执为据。[结构化复审](review.json)
+
+- **C36 · `closed`。** 在隔离目录驱动实际探针，只让四个 CMake configure 子进程返回 1。构建探针在新断言处退出 1，保存 `complete=false` 和四项配置失败。直接用该回执调用 CLI 探针也退出 1，固定基线尚未启动。原始两项候选构建成功的回执通过新判定，空候选集合被拒绝。[构建探针](../../../23c/entry-20261215/win-eh/probe-build.py#L254) · [CLI 回执准入](../../../23c/entry-20261215/win-eh/probe-cli.py#L49)
+- **C37 · `remains`。** 文档新增 R8 基线回执路径后，`git diff --name-only 87bbf683 7d77764c` 列出该文件并退出 0。它比较两笔固定提交。隔离复测只改工作树中这份回执的 `core_sha256`，文档输出和退出码相同，CLI 调用的 `verify_checkout()` 仍退出 0。将该路径加入实际守卫后退出 1。当前工作树中的基线回执与 `7d77764c` 相同。关闭 C37 需要让实际守卫覆盖该路径，或让 CLI 从固定提交读取基线回执。[复现命令](../../../23c/entry-20261215/win-eh/commands.md) · [实际守卫](../../../23c/entry-20261215/win-eh/probe-build.py#L47) · [基线读取](../../../23c/entry-20261215/win-eh/probe-cli.py#L57)
+
+`88dce9e4` 相对远端 `0f91e222` 本地领先一笔，按新 SHA 查询尚无 Actions run，待推送后核对。R4 为 `partially_closed`，Windows EH 装载负例继续为 `not_run`。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[原证据 workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50125499383)
+
+## 23C-REVIEW-13c · 2026-12-18 · b7e8cb39
+
+**C37 已关闭，C36 保持关闭，本轮未发现新增问题。** 当前提交只给 `verify_checkout()` 增加一条路径。复现说明和运行时守卫覆盖 CLI 实际读取的 R8 基线回执。与 `0f91e222` 相比，除复现说明与构建探针外，批次其余 131 个 Git blob 一致，原始回执字节也一致。[结构化复审](review.json)
+
+- **C37 · `closed`。** 当前工作树的基线回执与 `7d77764c` 一致，实际守卫通过。隔离复测中，单改 `core_sha256`、暂存该改动或删除回执，`88dce9e4` 均退出 0，`b7e8cb39` 均退出 1。恢复回执后通过，修改样本仍被拒绝。用修改后的回执触发 CLI 入口，源码检查在创建 CLI 回执前失败。[实际守卫](../../../23c/entry-20261215/win-eh/probe-build.py#L47) · [基线回执读取](../../../23c/entry-20261215/win-eh/probe-cli.py#L57)
+- **C36 · `closed`。** 受控复测让四个 configure 子进程退出 1，构建探针退出 1 并保存 `complete=false` 和四项失败。CLI 读取该回执后退出 1，固定基线未启动。归档中含成功候选的状态通过构建完成判定。[构建判定](../../../23c/entry-20261215/win-eh/probe-build.py#L255) · [CLI 回执准入](../../../23c/entry-20261215/win-eh/probe-cli.py#L49)
+
+远端分支指向 `0f91e222`。`88dce9e4`、`b7e8cb39` 本地领先两笔，按 SHA 查询尚无 Actions run。R4 为 `partially_closed`，Windows EH 装载负例为 `not_run`。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。

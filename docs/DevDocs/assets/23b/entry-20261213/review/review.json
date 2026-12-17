@@ -3,13 +3,13 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-18",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
+  "reviewed_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "macOS run 50091427118 supplies a verified fixed baseline and DWARF positive. SJLJ failed during plugin compilation and the EH loader rejection remains not_run on macOS. The original partial artifact matches the import byte for byte.",
+  "observation_delta": "0f91e222 adds two Windows SEH plugin-load and CLI successes. Windows SJLJ and DWARF stop at DLL linking. The Windows EH loader-negative and rejection-protection cases remain not_run.",
   "findings": [
     {
       "id": "R1",
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "The fixed-host WSL SJLJ load rejection and DWARF control remain evidenced. macOS arm64 run 50091427118 verifies its fixed baseline and DWARF candidate, including FLA execution, identity and cache. Its SJLJ candidate stopped at clang plugin build, so macOS EH loader rejection, negative-case protections and cross-module unwind remain open. Outstanding scope also includes Windows EH loader negatives, full CRT/platform ABI coverage, macOS 1B and >64 MiB, Windows final-size branch isolation, internal resource counters, fault/cache/lifecycle matrices and power loss.",
+      "assessment": "The fixed-host WSL SJLJ load rejection and DWARF control are evidenced. macOS fixed and DWARF CLI positives are recorded, and SJLJ stopped during clang plugin build. Windows adds two SEH plugins with successful opt and CLI runs. Its SJLJ and DWARF cases stopped at DLL linking, leaving EH load negatives and rejection protection not_run. Windows and macOS EH loader negatives, cross-module unwind, full CRT/platform ABI, macOS 1B and remaining IR size, internal resource, material/cache/fault/lifecycle and power-loss cases remain open.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -197,8 +197,8 @@
     "R8 actual CLI exhaustion of 64 roots, 20,000 inventory entries, depth 16, 2 GiB inventory content and 65,536 lookups. Separate script-reference exhaustion and standalone >512 MiB input remain untested. The final-code CLI probes used fixed manifests. The cumulative 512 MiB, node and token quota cases are evidenced on the earlier build.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/macos_eh_v1_c34_c35_closure",
-  "input_inventory": "review.json#/macos_eh_v1_c34_c35_closure/inputs",
+  "independent_checks": "review.json#/windows_eh_candidate_c37_closure",
+  "input_inventory": "review.json#/windows_eh_candidate_c37_closure/inputs",
   "report": "README.md",
   "history": [
     {
@@ -3714,6 +3714,243 @@
       ],
       "remaining_medium": [],
       "remaining_low": []
+    },
+    {
+      "reviewed_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
+      "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "windows_eh_candidate_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "remains",
+        "C37": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": [
+        "C36",
+        "C37"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C36",
+        "C37"
+      ]
+    },
+    {
+      "reviewed_head": "88dce9e472d0e0ffa6a7dd26ce7bdddaa6f4ad3d",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "windows_eh_candidate_c36_c37_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "remains"
+      },
+      "findings_closed": [
+        "C36"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C37"
+      ]
+    },
+    {
+      "reviewed_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "88dce9e472d0e0ffa6a7dd26ce7bdddaa6f4ad3d",
+      "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "windows_eh_candidate_c37_closure",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed"
+      },
+      "findings_closed": [
+        "C37"
+      ],
+      "findings_reconfirmed_closed": [
+        "C36"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": []
     }
   ],
   "reviewed_commits": [
@@ -3780,7 +4017,11 @@
     "5613a88d",
     "b88e1b20",
     "c2c9fed5",
-    "f7f51a77"
+    "f7f51a77",
+    "7d77764c",
+    "0f91e222",
+    "88dce9e4",
+    "b7e8cb39"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -4403,10 +4644,40 @@
       "blocks_acceptance": false,
       "discovered_at_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
       "closed_at_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0"
+    },
+    {
+      "id": "C36",
+      "severity": "low",
+      "status": "closed",
+      "type": "windows_eh_baseline_only_reports_complete",
+      "location": "win-eh/probe-build.py:213-218, :254 and win-eh/probe-cli.py:89, :276-286",
+      "condition": "Reproduce the batch when all four CMake configurations fail and the fixed CLI baseline succeeds.",
+      "minimal_repro": "In an isolated replay, make four cmake -S processes exit 1. The build probe exits 0 and reports complete=true. Running the CLI probe with that receipt and the real fixed baseline also exits 0 with complete=true and all four candidate CLIs not_run.",
+      "impact": "The documented exit-code checks accept a baseline-only run as complete. The archived matrix contains measured outcomes for all four candidates.",
+      "assessment": "A controlled replay replaces all four configure calls with exit-1 processes. The current build probe exits 1, records complete=false, and preserves all four failure rows. Running the CLI probe with that receipt exits 1 before the fixed baseline starts. The archived build outcomes satisfy the new predicate.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "closed_at_head": "88dce9e472d0e0ffa6a7dd26ce7bdddaa6f4ad3d"
+    },
+    {
+      "id": "C37",
+      "severity": "low",
+      "status": "closed",
+      "type": "windows_eh_baseline_receipt_outside_source_comparison",
+      "location": "win-eh/commands.md:8, win-eh/probe-build.py:47-53, and win-eh/probe-cli.py:30, :57-58",
+      "condition": "The working-tree R8 Windows baseline receipt differs from the producing revision.",
+      "minimal_repro": "In an isolated Git tree, change only core_sha256 in r8-revalidate-v2/windows-cli-retry/summary.json. The documented probe checkout check exits 0. Adding this path makes it exit 1.",
+      "impact": "The CLI uses the live receipt to select the expected core and Runtime digests. The current archive and retained binaries match.",
+      "assessment": "The checkout guard covers the exact baseline receipt read by the CLI. The current checkout passes. Isolated receipt modification, staged modification and deletion each exit 1. Restoring the receipt passes. A changed fixture prevents the CLI from creating a receipt.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "closed_at_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
-  "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+  "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -4452,7 +4723,9 @@
     "C32": "closed",
     "C33": "closed",
     "C34": "closed",
-    "C35": "closed"
+    "C35": "closed",
+    "C36": "closed",
+    "C37": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -4510,7 +4783,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Continue actual Windows/macOS EH loader negatives and cross-module unwind, macOS 1B, CLI inventory and lookup exhaustion, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. The macOS EH receipt covers fixed and DWARF positives. Its SJLJ loader case remains not_run. The fixed-host WSL EH rejection, R8 platform probes and Windows real 128x rejection remain evidenced."
+    "23C": "Continue Windows and macOS EH loader negatives and cross-module unwind, macOS 1B, CLI inventory and lookup exhaustion, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. Windows SEH and macOS DWARF CLI positives are evidenced. The fixed-host WSL EH rejection remains the actual EH loader-negative result."
   },
   "final_23c_review": {
     "inputs": {
@@ -9818,6 +10091,526 @@
     "remaining_low": [],
     "macos_new_run": "not_run",
     "r4_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "windows_eh_candidate_reassessment": {
+    "reviewed_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
+    "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+    "producing_snapshot_head": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+    "fixed_baseline_core_source": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/README.md": "0028e453474389365dab7f37b7723f7db6e1399f7a0a9e94667dc501fac97c94",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/commands.md": "dacae3e258f67e9555a8265ea8ca053fc44bb3bf139ece67fb5e02053ee0938c",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/.gitattributes": "2da832d75f51120f66ca3c2ac26a47781262c00185f3545f227369c976fc3eaa",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-build.py": "530a963593ffe920e38fc8929f886fe8ef8dde1e21c2b53875799962249b1138",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-cli.py": "7ba74f7ae3a958fc8911bdbc9d2f1bcf5b5e8704873b50c16efd923d37142a44",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/summary.json": "fec8a982b49e574b96a7c014c9915ebdc32e081c688a572f2b2d8185e2e445ed",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/build.json": "c5491b4b52715674eebe6607114467c45911dce1d3361bbeb664ccce50a9d344",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows-cli/summary.json": "efe6fc59bdbb2c1ed3eb16c2c89beecce29c2cb34c2a0797f09d6a732688c3a5",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/sjlj-shared-build.stdout.log": "8ae37f1621f66062ffcaadecc99164bcd8b5ade7071ad0028db18e22ec3f0682",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/dwarf-shared-build.stdout.log": "e0b7982a31fb9855216526c03f8ed99cd67c5d09071559df80fa0b753ac84f91",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/seh-shared-plugin-pe.stdout.log": "5f6b554f385ce35859e235db6de66da8e0ed0ad23375b5d10ced7f2f72ef91be",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/seh-static-plugin-pe.stdout.log": "18e70d2b5fa473a6b916530070867d12e72335de8d2e1dfd73a3e30f250a6235",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/fixed-stdcxx-imports.stdout.log": "8609b2e595ff991698cd9e531e5435c0a5c2ce362500cf6219f78ae4526ea01f",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows-cli/seh-shared-manifest.json": "1180a80e7e99519c06b84c640bce91787ef510d7f6aaf0380f48e7caabbcb841",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows-cli/seh-static-manifest.json": "75f409ef09b792bab096e3c84c15537f5109e7c4cea190ec3dbdaee8d334aaf5",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/checks/cleanup.json": "78ea7e93fa614ef0d5e96476d972c0ad2c9f3340d558ae2397a1ccc013c09bdd",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json": "7ff3573d33846b842b35514166fb3635a922c861d830f3a6b8e3fe39b3e6a9dd"
+      },
+      "product_paths_changed": [],
+      "previous_eh_evidence_and_workflows_unchanged": true,
+      "source_archive_sha256": "479eb18428a1c431d87893201999267c90f8786e33897d72e1f4dcdc059660db",
+      "source_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+      "source_inventory_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+      "evidence_blobs": 133,
+      "git_bytes": 3737480,
+      "largest_file_bytes": 961869,
+      "fixed_manifest_files": 95,
+      "added_sdk_files": 11,
+      "actual_source_files_rehashed": 282,
+      "mat_bytes_match": true,
+      "original_work_path_absent": true
+    },
+    "archived_build": {
+      "compile_builds": {
+        "seh-shared": {
+          "compile_commands": 51,
+          "build_steps_after_object_probe": 51,
+          "build_exit": 0,
+          "undefined_symbols": [],
+          "load_status": "success",
+          "build_stdout_truncated": false
+        },
+        "seh-static": {
+          "compile_commands": 51,
+          "build_steps_after_object_probe": 51,
+          "build_exit": 0,
+          "undefined_symbols": [],
+          "load_status": "success",
+          "build_stdout_truncated": false
+        },
+        "dwarf-shared": {
+          "compile_commands": 51,
+          "build_steps_after_object_probe": 51,
+          "build_exit": 1,
+          "undefined_symbols": [
+            "__gxx_personality_v0"
+          ],
+          "load_status": "not_run",
+          "build_stdout_truncated": false
+        },
+        "sjlj-shared": {
+          "compile_commands": 51,
+          "build_steps_after_object_probe": 51,
+          "build_exit": 1,
+          "undefined_symbols": [
+            "_Unwind_SjLj_Register",
+            "_Unwind_SjLj_Resume",
+            "_Unwind_SjLj_Unregister",
+            "__gxx_personality_sj0"
+          ],
+          "load_status": "not_run",
+          "build_stdout_truncated": false
+        }
+      },
+      "compile_commands_differ_by_model_and_build_path_only": true,
+      "build_raw_streams": 50,
+      "cli_raw_streams": 42,
+      "fixed_stdcxx_has_transitive_seh": true
+    },
+    "archived_cli": {
+      "cli_executable_runs": 8,
+      "identities": {
+        "fixed-initial": {
+          "fla_transformations": 2,
+          "cache_hit": false,
+          "identity_sha256": "db4e5d26b4a4585b5c0f0d9ef7a33a6c1626ff701751e4d342ea315e2be786ab",
+          "exe_sha256": "04cf0c4d3bfe7f3783bfb825a4a705e1431e251675ef6ff2e84d41dde217f096"
+        },
+        "seh-shared-initial": {
+          "fla_transformations": 2,
+          "cache_hit": false,
+          "identity_sha256": "46789167210a9d30caad8b5d2fc8c57d4c7f677fe33c3b84d7b0612645bb3a06",
+          "exe_sha256": "90bbe2b3d8000c94ae726d79262e57aad69490b57b1c1dd21ef5683673ccd49f"
+        },
+        "seh-shared-repeat": {
+          "fla_transformations": 2,
+          "cache_hit": true,
+          "identity_sha256": "46789167210a9d30caad8b5d2fc8c57d4c7f677fe33c3b84d7b0612645bb3a06",
+          "exe_sha256": "90bbe2b3d8000c94ae726d79262e57aad69490b57b1c1dd21ef5683673ccd49f"
+        },
+        "seh-static-initial": {
+          "fla_transformations": 2,
+          "cache_hit": false,
+          "identity_sha256": "340c1b56051407cd5a92617ef511b593568b21289ccfe5678046e9f1ff139d7e",
+          "exe_sha256": "8c811402dd0a6b2f5384126a34845b009ce13208d096ecc57eb99846ffdb429d"
+        },
+        "seh-static-repeat": {
+          "fla_transformations": 2,
+          "cache_hit": true,
+          "identity_sha256": "340c1b56051407cd5a92617ef511b593568b21289ccfe5678046e9f1ff139d7e",
+          "exe_sha256": "8c811402dd0a6b2f5384126a34845b009ce13208d096ecc57eb99846ffdb429d"
+        }
+      },
+      "recomputed_cache_entry_records": 3,
+      "rejection_protection": "not_run",
+      "source_archive_recomputed": true,
+      "candidate_opt_exit": {
+        "seh-shared": 0,
+        "seh-static": 0
+      },
+      "candidate_manifests_only_replace_plugin_path_and_digest": true,
+      "windows_eh_loader_negative": "not_run",
+      "successful_execution_stdout_hex": "300a300a310a310a",
+      "no_ir_bc_or_staging_after_success_reported_in_batch_summary": true,
+      "no_separate_raw_receipt_for_success_residue_scan": true
+    },
+    "independent_windows_replay": {
+      "live_eh_translation_units": {
+        "seh-shared": {
+          "compile_exit": 0,
+          "defined_part_scope": "undefined symbols of ObfuscationConfig.cpp object",
+          "eh_undefined_symbols": [
+            "_Unwind_Resume",
+            "__gxx_personality_seh0"
+          ],
+          "matches_archived_eh_symbols": true
+        },
+        "sjlj-shared": {
+          "compile_exit": 0,
+          "defined_part_scope": "undefined symbols of ObfuscationConfig.cpp object",
+          "eh_undefined_symbols": [
+            "_Unwind_SjLj_Register",
+            "_Unwind_SjLj_Resume",
+            "_Unwind_SjLj_Unregister",
+            "__gxx_personality_sj0"
+          ],
+          "matches_archived_eh_symbols": true
+        },
+        "dwarf-shared": {
+          "compile_exit": 0,
+          "defined_part_scope": "undefined symbols of ObfuscationConfig.cpp object",
+          "eh_undefined_symbols": [
+            "_Unwind_Resume",
+            "__gxx_personality_v0"
+          ],
+          "matches_archived_eh_symbols": true
+        }
+      },
+      "live_libstdcxx_direct_imports_match": true,
+      "scratch_removed": true,
+      "fixed_baseline_cli_exercised": true,
+      "full_candidate_builds_rerun": false,
+      "candidate_cli_runs_rerun": false
+    },
+    "cleanup": {
+      "original_work_path_absent": true,
+      "matching_original_work_processes": 0,
+      "recorded_recycle_bin_retention": true,
+      "probe_scratch_removed": true
+    },
+    "findings_repro": {
+      "C36": {
+        "build": {
+          "mode": "injected_configure_failure_with_live_build_inputs",
+          "build_probe_exit": 0,
+          "build_complete": true,
+          "candidates": {
+            "seh-shared": [
+              "configure",
+              "failed"
+            ],
+            "sjlj-shared": [
+              "configure",
+              "failed"
+            ],
+            "dwarf-shared": [
+              "configure",
+              "failed"
+            ],
+            "seh-static": [
+              "configure",
+              "failed"
+            ]
+          }
+        },
+        "cli": {
+          "mode": "live_baseline_with_no_candidate_dlls",
+          "cli_probe_exit": 0,
+          "cli_complete": true,
+          "baseline": "success",
+          "baseline_fla_count": 2,
+          "baseline_cache_hit": false,
+          "candidate_statuses": {
+            "seh-shared": "not_run",
+            "sjlj-shared": "not_run",
+            "dwarf-shared": "not_run",
+            "seh-static": "not_run"
+          },
+          "raw_cli_records": 4
+        }
+      },
+      "C37": {
+        "probe_reads_historical_receipt": "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json",
+        "actual_checkout_guard_exit": 0,
+        "isolated_path_edits": {
+          "historical_core_runtime_receipt": {
+            "guard_exit": 0,
+            "explicit_path_exit": 1
+          },
+          "control": {
+            "guard_exit": 1,
+            "explicit_path_exit": 1
+          },
+          "identity_reader": {
+            "guard_exit": 1,
+            "explicit_path_exit": 1
+          },
+          "manifest": {
+            "guard_exit": 1,
+            "explicit_path_exit": 1
+          },
+          "core_lock": {
+            "guard_exit": 1,
+            "explicit_path_exit": 1
+          },
+          "root_cargo_config": {
+            "guard_exit": 1,
+            "explicit_path_exit": 1
+          }
+        }
+      }
+    },
+    "ci": {
+      "workspace_gates_run": 50125499383,
+      "head_sha": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "checked_at_utc": "2026-12-17T18:44:05Z",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50125499383",
+      "completed_at_utc": "2026-12-17T18:39:59Z"
+    },
+    "r4_status": "partially_closed",
+    "findings_closed": [],
+    "new_findings": [
+      "C36",
+      "C37"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C36",
+      "C37"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "windows_eh_candidate_c36_c37_reassessment": {
+    "reviewed_head": "88dce9e472d0e0ffa6a7dd26ce7bdddaa6f4ad3d",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+    "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+    "producing_snapshot_head": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/commands.md": "a3a6ad4fe9bba43d46df13074714865d29c48acfdc6c09cba147ca3e001abe1c",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-build.py": "76d79703a367c13c7c02e4dff0e848d1a65d3981251fc2dc2355e98e2f29295f",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-cli.py": "7ba74f7ae3a958fc8911bdbc9d2f1bcf5b5e8704873b50c16efd923d37142a44",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/build.json": "c5491b4b52715674eebe6607114467c45911dce1d3361bbeb664ccce50a9d344",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows-cli/summary.json": "efe6fc59bdbb2c1ed3eb16c2c89beecce29c2cb34c2a0797f09d6a732688c3a5",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json": "7ff3573d33846b842b35514166fb3635a922c861d830f3a6b8e3fe39b3e6a9dd"
+      },
+      "changed_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/commands.md",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-build.py"
+      ],
+      "other_batch_files_identical": 131
+    },
+    "C36": {
+      "status": "closed",
+      "isolated_configure_failure": {
+        "build_exit": 1,
+        "build_complete": false,
+        "fixed_inputs_unchanged": true,
+        "candidate_configure_exits": {
+          "dwarf-shared": 1,
+          "seh-shared": 1,
+          "seh-static": 1,
+          "sjlj-shared": 1
+        },
+        "candidate_build_states": {
+          "seh-shared": "failed",
+          "sjlj-shared": "failed",
+          "dwarf-shared": "failed",
+          "seh-static": "failed"
+        },
+        "direct_cli_exit": 1,
+        "direct_cli_baseline_started": false
+      },
+      "archived_candidates_pass_predicate": true,
+      "empty_candidates_rejected": true
+    },
+    "C37": {
+      "status": "remains",
+      "historical_diff_exit": 0,
+      "historical_diff_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json"
+      ],
+      "live_receipt_matches_producing_head": true,
+      "edited_receipt_doc_diff_exit_still": 0,
+      "edited_receipt_doc_diff_output_unchanged": true,
+      "edited_receipt_runtime_guard_exit": 0,
+      "edited_receipt_explicit_path_guard_exit": 1,
+      "baseline_receipt": "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json"
+    },
+    "ci": {
+      "remote_branch_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "ahead": 1,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "88dce9e4": 0
+      },
+      "checked_at_utc": "2026-12-17T18:47:57Z",
+      "status": "pending_after_coordinator_push",
+      "evidence_head_workspace_gates": {
+        "run": 50125499383,
+        "conclusion": "success"
+      }
+    },
+    "windows_eh_loader_negative": "not_run",
+    "r4_status": "partially_closed",
+    "findings_closed": [
+      "C36"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C37"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "windows_eh_candidate_c37_closure": {
+    "reviewed_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "88dce9e472d0e0ffa6a7dd26ce7bdddaa6f4ad3d",
+    "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+    "producing_snapshot_head": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-build.py": "95da722eef39a7e55f078a2da1a26be63ef95e9e49d5aca94952529764d17025",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json": "7ff3573d33846b842b35514166fb3635a922c861d830f3a6b8e3fe39b3e6a9dd",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-cli.py": "7ba74f7ae3a958fc8911bdbc9d2f1bcf5b5e8704873b50c16efd923d37142a44",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/commands.md": "a3a6ad4fe9bba43d46df13074714865d29c48acfdc6c09cba147ca3e001abe1c",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows/build.json": "c5491b4b52715674eebe6607114467c45911dce1d3361bbeb664ccce50a9d344",
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/windows-cli/summary.json": "efe6fc59bdbb2c1ed3eb16c2c89beecce29c2cb34c2a0797f09d6a732688c3a5"
+      },
+      "changed_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/win-eh/probe-build.py"
+      ],
+      "other_batch_files_identical": 131
+    },
+    "C36": {
+      "status": "closed",
+      "isolated_configure_failure": {
+        "build_exit": 1,
+        "build_complete": false,
+        "fixed_inputs_unchanged": true,
+        "candidate_configure_exits": {
+          "dwarf-shared": 1,
+          "seh-shared": 1,
+          "seh-static": 1,
+          "sjlj-shared": 1
+        },
+        "candidate_build_states": {
+          "seh-shared": "failed",
+          "sjlj-shared": "failed",
+          "dwarf-shared": "failed",
+          "seh-static": "failed"
+        },
+        "direct_cli_exit": 1,
+        "direct_cli_baseline_started": false,
+        "archived_candidate_states_pass_predicate": true
+      }
+    },
+    "C37": {
+      "status": "closed",
+      "current_checkout_guard_exit": 0,
+      "baseline_receipt_matches_producing_revision": true,
+      "guard_fixture_exits": {
+        "unchanged": {
+          "88dce9e4": 0,
+          "b7e8cb39": 0
+        },
+        "receipt_changed": {
+          "88dce9e4": 0,
+          "b7e8cb39": 1
+        },
+        "receipt_change_staged": {
+          "88dce9e4": 0,
+          "b7e8cb39": 1
+        },
+        "receipt_deleted": {
+          "88dce9e4": 0,
+          "b7e8cb39": 1
+        },
+        "receipt_restored": {
+          "88dce9e4": 0,
+          "b7e8cb39": 0
+        },
+        "control_changed": {
+          "88dce9e4": 1,
+          "b7e8cb39": 1
+        }
+      },
+      "cli_stops_before_receipt_creation_on_modified_baseline": true,
+      "guard_path_matches_cli_and_documentation": true
+    },
+    "ci": {
+      "remote_branch_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+      "ahead": 2,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "88dce9e4": 0,
+        "b7e8cb39": 0
+      },
+      "checked_at_utc": "2026-12-17T18:54:00Z",
+      "status": "pending_after_coordinator_push"
+    },
+    "windows_eh_loader_negative": "not_run",
+    "r4_status": "partially_closed",
+    "findings_closed": [
+      "C37"
+    ],
+    "findings_reconfirmed_closed": [
+      "C36"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [],
     "open_high": [
       "R2",
       "R3",
