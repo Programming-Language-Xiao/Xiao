@@ -23,7 +23,7 @@ pub(super) const OUTSIDE_ROOTS: &str = "link-input-outside-manifest-roots";
 /// Canonical manifest directories in their original search order.
 pub(super) struct SearchRoots {
     directories: Vec<PathBuf>,
-    alias_targets: RefCell<BTreeSet<PathBuf>>,
+    alias_targets: RefCell<Vec<BTreeSet<PathBuf>>>,
 }
 
 impl SearchRoots {
@@ -43,9 +43,10 @@ impl SearchRoots {
             );
         }
         budget.check()?;
+        let alias_targets = RefCell::new(vec![BTreeSet::new(); roots.len()]);
         Ok(Self {
             directories: roots,
-            alias_targets: RefCell::new(BTreeSet::new()),
+            alias_targets,
         })
     }
 
@@ -59,14 +60,33 @@ impl SearchRoots {
         self.directories
             .iter()
             .any(|root| canonical.starts_with(root))
-            || self.alias_targets.borrow().contains(canonical)
+            || self
+                .alias_targets
+                .borrow()
+                .iter()
+                .any(|targets| targets.contains(canonical))
     }
 
-    /// 记录搜索根内文件符号链接的规范目标（例如 macOS SDK 同根系统文件）。
-    pub(super) fn record_alias_target(&self, canonical: &Path) {
-        self.alias_targets
-            .borrow_mut()
-            .insert(canonical.to_path_buf());
+    /// 判断路径是否属于指定搜索根或其自身登记的同根符号链接别名。
+    pub(super) fn contains_for_root(&self, root: &Path, canonical: &Path) -> bool {
+        if canonical.starts_with(root) {
+            return true;
+        }
+        self.directories
+            .iter()
+            .position(|candidate| candidate == root)
+            .is_some_and(|index| self.alias_targets.borrow()[index].contains(canonical))
+    }
+
+    /// 记录指定搜索根内文件符号链接的规范目标（例如 macOS SDK 同根系统文件）。
+    pub(super) fn record_alias_target(&self, root: &Path, canonical: &Path) {
+        if let Some(index) = self
+            .directories
+            .iter()
+            .position(|candidate| candidate == root)
+        {
+            self.alias_targets.borrow_mut()[index].insert(canonical.to_path_buf());
+        }
     }
 }
 
@@ -183,10 +203,12 @@ fn resolve_formats(
                 budget.lookup()?;
                 if path.is_file() {
                     budget.check()?;
-                    found.insert(
-                        std::fs::canonicalize(path)
-                            .map_err(|_| failure(3, "link-library-resolve"))?,
-                    );
+                    let canonical = std::fs::canonicalize(path)
+                        .map_err(|_| failure(3, "link-library-resolve"))?;
+                    if !roots.contains_for_root(directory, &canonical) {
+                        return Err(failure(3, OUTSIDE_ROOTS));
+                    }
+                    found.insert(canonical);
                 }
                 budget.check()?;
             }
@@ -194,11 +216,7 @@ fn resolve_formats(
                 return Err(failure(3, "unresolved-or-ambiguous-link-library"));
             }
             if let Some(path) = found.into_iter().next() {
-                return if roots.contains(&path) {
-                    Ok(path)
-                } else {
-                    Err(failure(3, OUTSIDE_ROOTS))
-                };
+                return Ok(path);
             }
         }
     }
@@ -295,9 +313,9 @@ fn collect_directory(
             continue;
         }
         budget.check()?;
-        if !roots.contains(&target) && !fixed_gcc_inventory_alias(&path, &target) {
+        if !target.starts_with(root) && !fixed_gcc_inventory_alias(&path, &target) {
             if sdk_root(root).is_some_and(|sdk| target.starts_with(&sdk)) {
-                roots.record_alias_target(&target);
+                roots.record_alias_target(root, &target);
             } else {
                 return Err(failure(3, OUTSIDE_ROOTS));
             }
@@ -717,15 +735,21 @@ mod tests {
         let root = std::env::temp_dir().join(format!("xiao-sdk-alias-{}", std::process::id()));
         std::fs::create_dir_all(&root).unwrap();
         let budget = Budget::new(deadline(), 10, 1024);
-        let roots = SearchRoots::new(std::slice::from_ref(&root), &budget).unwrap();
+        let second = std::env::temp_dir().join(format!("xiao-sdk-alias-b-{}", std::process::id()));
+        std::fs::create_dir_all(&second).unwrap();
+        let roots = SearchRoots::new(&[root.clone(), second.clone()], &budget).unwrap();
         let canonical_root = std::fs::canonicalize(&root).unwrap();
+        let canonical_second = std::fs::canonicalize(&second).unwrap();
         let outside = canonical_root
             .parent()
             .unwrap()
             .join("MacOSX.sdk/System/Library/Frameworks/libX.tbd");
         assert!(!roots.contains(&outside));
-        roots.record_alias_target(&outside);
+        roots.record_alias_target(&canonical_root, &outside);
         assert!(roots.contains(&outside));
+        assert!(roots.contains_for_root(&canonical_root, &outside));
+        assert!(!roots.contains_for_root(&canonical_second, &outside));
         std::fs::remove_dir_all(root).unwrap();
+        std::fs::remove_dir_all(second).unwrap();
     }
 }

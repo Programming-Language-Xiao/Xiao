@@ -263,9 +263,12 @@ fn resolve_filename(name: &str, roots: &SearchRoots, budget: &mut Budget) -> Res
         budget.lookup()?;
         if path.is_file() {
             budget.check()?;
-            found.insert(
-                std::fs::canonicalize(path).map_err(|_| failure(3, "link-script-resolve"))?,
-            );
+            let canonical =
+                std::fs::canonicalize(path).map_err(|_| failure(3, "link-script-resolve"))?;
+            if !roots.contains_for_root(directory, &canonical) {
+                return Err(failure(3, OUTSIDE_ROOTS));
+            }
+            found.insert(canonical);
         }
         budget.check()?;
     }
