@@ -7,8 +7,11 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+/// Maximum script expansion depth shared per identity resolution.
 const MAX_DEPTH: usize = 32;
+/// Maximum tokens accepted in one linker script or TAPI document.
 const MAX_TOKENS: usize = 16_384;
+/// Maximum references accepted in one linker script or TAPI document.
 const MAX_REFERENCES: usize = 4096;
 
 #[cfg(test)]
@@ -29,6 +32,7 @@ pub(super) fn bind_budget(path: &Path, roots: &SearchRoots, budget: &mut Budget)
     visit(path, roots, &mut BTreeSet::new(), 0, budget)
 }
 
+/// Expand a script or native input while charging the shared graph budget.
 fn visit(
     path: &Path,
     roots: &SearchRoots,
@@ -106,6 +110,7 @@ fn visit(
     Ok(identity)
 }
 
+/// Reject explicit link inputs whose canonical path escapes allowed roots.
 fn check_explicit_path(
     path: &Path,
     canonical: &Path,
@@ -148,6 +153,7 @@ pub(super) fn native_magic(bytes: &[u8]) -> bool {
     .any(|m| bytes.starts_with(m))
 }
 
+/// Validate every TAPI document in the bounded text.
 fn validate_tapi(bytes: &[u8], budget: &Budget) -> Result<()> {
     budget.check()?;
     if bytes.len() > TEXT_BYTES || bytes.contains(&0) {
@@ -178,6 +184,7 @@ fn validate_tapi(bytes: &[u8], budget: &Budget) -> Result<()> {
     budget.check()
 }
 
+/// Validate one TAPI document schema, targets and install-name.
 fn validate_tapi_document(text: &str, budget: &Budget) -> Result<()> {
     budget.check()?;
     // Limited top-level SDK schema; no arbitrary YAML interpretation.
@@ -248,6 +255,7 @@ fn validate_tapi_document(text: &str, budget: &Budget) -> Result<()> {
     Ok(())
 }
 
+/// Resolve a script filename inside protected search roots.
 fn resolve_filename(name: &str, roots: &SearchRoots, budget: &mut Budget) -> Result<PathBuf> {
     let mut found = BTreeSet::new();
     for directory in roots.directories() {
@@ -270,6 +278,7 @@ fn resolve_filename(name: &str, roots: &SearchRoots, budget: &mut Budget) -> Res
         .ok_or_else(|| failure(3, "link-script-resolve"))
 }
 
+/// Extract bounded linker-script references without executing commands.
 fn script_references(text: &str, budget: &Budget) -> Result<Vec<String>> {
     // Borrow tokens directly from the bounded text; no clean/spaced copies.
     let mut tokens = Vec::new();
@@ -391,10 +400,12 @@ mod tests {
         Budget::new(Instant::now() + Duration::from_secs(30), nodes, bytes)
     }
 
+    /// Validate every TAPI document in the bounded text.
     fn validate_tapi(bytes: &[u8]) -> Result<()> {
         super::validate_tapi(bytes, &fixture_budget(1, TEXT_BYTES as u64))
     }
 
+    /// Extract bounded linker-script references without executing commands.
     fn script_references(text: &str) -> Result<Vec<String>> {
         super::script_references(text, &fixture_budget(1, TEXT_BYTES as u64))
     }

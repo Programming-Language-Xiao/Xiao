@@ -8,16 +8,22 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+/// Maximum directory inventory recursion depth (root is zero).
 const INVENTORY_DEPTH: usize = 16;
+/// Maximum entries visited during one directory inventory.
 const INVENTORY_ENTRIES: usize = 20_000;
+/// Maximum cumulative bytes hashed for one inventory.
 const INVENTORY_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+/// Maximum explicit search roots accepted for one resolution.
 const SEARCH_ROOTS_MAX: usize = 64;
+/// OBF-003 stage reported when a resolved path escapes its allowed roots.
 pub(super) const OUTSIDE_ROOTS: &str = "link-input-outside-manifest-roots";
 
 /// Canonical manifest directories in their original search order.
 pub(super) struct SearchRoots(Vec<PathBuf>);
 
 impl SearchRoots {
+    /// 校验并规范化最多 64 个显式搜索根。
     pub fn new(directories: &[PathBuf], budget: &Budget) -> Result<Self> {
         budget.check()?;
         if directories.len() > SEARCH_ROOTS_MAX {
@@ -36,10 +42,12 @@ impl SearchRoots {
         Ok(Self(roots))
     }
 
+    /// 返回原始搜索顺序的规范化目录。
     pub fn directories(&self) -> &[PathBuf] {
         &self.0
     }
 
+    /// 判断规范化路径是否位于允许的搜索根内。
     pub fn contains(&self, canonical: &Path) -> bool {
         self.0.iter().any(|root| canonical.starts_with(root))
     }
@@ -130,6 +138,7 @@ pub(super) fn resolve_library(
     resolve_formats(roots, &tiers, budget)
 }
 
+/// Resolve a named library across formats inside explicit protected roots.
 fn resolve_formats(
     roots: &SearchRoots,
     tiers: &[Vec<String>],
@@ -192,6 +201,7 @@ pub(super) fn directory_identity(
     Ok((roots, identity))
 }
 
+/// Enumerate a directory within depth, entry, byte and deadline budgets.
 fn collect_directory(
     root: &Path,
     directory: &Path,
@@ -263,6 +273,7 @@ fn collect_directory(
     budget.check()
 }
 
+/// Exact frozen WSL GCC companion alias permitted for inventory hashing.
 fn fixed_gcc_inventory_alias(path: &Path, canonical: &Path) -> bool {
     // The fixed WSL GCC inventory already binds this companion file. It does not
     // add a search root or admit the LTO plugin as a link input.
@@ -305,6 +316,7 @@ mod tests {
         super::resolve_library(name, &roots, &mut budget)
     }
 
+    /// Resolve a named library across formats inside explicit protected roots.
     fn resolve_formats(dirs: &[PathBuf], tiers: &[Vec<String>]) -> Result<PathBuf> {
         let mut budget = Budget::link_inputs(deadline());
         let roots = SearchRoots::new(dirs, &budget)?;

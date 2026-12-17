@@ -4,8 +4,11 @@ use crate::Result;
 use sha2::{Digest, Sha256};
 use std::{fs::File, io::Read, path::Path, time::Instant};
 
+/// OBF-007 stage name for identity resource limits.
 const RESOURCE_STAGE: &str = "identity-resource-budget";
+/// Chunk size for bounded streaming file hashing.
 const BLOCK_BYTES: usize = 64 * 1024;
+/// Maximum filesystem probes for one identity budget.
 const MAX_LOOKUPS: usize = 65_536;
 
 /// Cumulative count/read limits for one inventory or complete link-input identity.
@@ -23,6 +26,7 @@ pub(super) struct Budget {
     lookups: usize,
 }
 impl Budget {
+    /// 建立共享截止时间、节点数与字节上限的预算。
     pub fn new(deadline: Instant, max_nodes: usize, max_bytes: u64) -> Self {
         Self {
             deadline,
@@ -34,6 +38,7 @@ impl Budget {
         }
     }
 
+    /// 建立链接输入/脚本图共享的默认预算（4096 节点/512MiB）。
     pub fn link_inputs(deadline: Instant) -> Self {
         Self::new(deadline, 4096, 512 * 1024 * 1024)
     }
