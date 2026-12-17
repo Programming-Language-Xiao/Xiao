@@ -5,7 +5,7 @@
 ```powershell
 git branch --show-current
 git rev-parse HEAD
-git diff --name-only 87bbf683 7d77764c -- core/rust .cargo/config.toml stdlib cli/ts
+git diff --name-only 87bbf683 7d77764c -- core/rust .cargo/config.toml stdlib cli/ts docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json
 
 $ev = 'docs/DevDocs/assets/23c/entry-20261215/win-eh'
 $work = 'D:/Temp/23c-win-eh-7d77764c-repro'

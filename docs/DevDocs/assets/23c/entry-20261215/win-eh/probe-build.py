@@ -251,6 +251,7 @@ def main():
             case.update(plugin_build="success", dll=str(plugin), dll_bytes=plugin.stat().st_size, dll_sha256=sha(plugin),
                         pe_imports=re.findall(r"(?m)^  Name: ([^\r\n]+\.dll)\r?$", raw, flags=re.IGNORECASE))
             save()
+        assert any(case.get("plugin_build") == "success" for case in data["candidates"].values()), data["candidates"]
         data["complete"] = True
     finally:
         verify_source(source, files)
