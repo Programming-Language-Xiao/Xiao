@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "workflow": "OLLVM 23 isolated macOS arm64 EH probe",
+  "repository": "Programming-Language-Xiao/Xiao",
+  "run_id": "50091427118",
+  "run_attempt": "1",
+  "sha": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+  "ref": "refs/heads/codex/23a-ollvm-probe",
+  "event": "push",
+  "runner": {
+    "os": "macOS",
+    "arch": "ARM64"
+  },
+  "image": {
+    "os": "macos15",
+    "version": "20261215.0602.1"
+  },
+  "outcomes": {
+    "prepare": "success",
+    "build": "success",
+    "probe": "failure",
+    "verify": "failure"
+  },
+  "complete": false,
+  "omitted_count": 0,
+  "eh_loader_negative_observed": false,
+  "release_authorized": false
+}

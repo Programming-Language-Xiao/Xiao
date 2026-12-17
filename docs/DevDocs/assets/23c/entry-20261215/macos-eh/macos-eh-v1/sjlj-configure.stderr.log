@@ -1,0 +1,24 @@
+CMake Warning (policy) at /opt/homebrew/Cellar/llvm/23.1.7_1/lib/cmake/llvm/HandleLLVMOptions.cmake:945 (CHECK_C_SOURCE_COMPILES):
+  Policy CMP0219 is not set: Macro invocations preserve backslashes in
+  arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Command "CHECK_C_SOURCE_COMPILES" called with arguments containing
+  backslashes.
+
+  Since the policy is not set, backslashes in the arguments:
+
+   "// \\\n//\nint main(void) {return 0;}"
+
+  will be interpreted as escape sequences for compatibility.
+
+  Set the policy to NEW to instead pass
+
+   "// \\\\\\n//\\nint main(void) {return 0;}"
+
+  so that argument parsing will preserve the original values.
+Call Stack (most recent call first):
+  /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/CMakeLists.txt:36 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+

@@ -1,7 +1,6 @@
 # 23C-MACOS-EH · macOS arm64 装载探针
 
-状态为 `not_run`。本批交付独立 CI 入口和本地合同检查。真实 EH 装载负例来自另一次 WSL
-运行。两份证据各自记录平台与源码版本。[WSL EH 回执](../eh-probe/README.md)
+首跑已执行（run `50091427118`，HEAD `2fd3e01f`，macos-15 arm64）：固定基线 success，`-fdwarf-exceptions` 候选构建+实际 CLI success；`-fsjlj-exceptions` 在 Darwin arm64 的 clang-23 插件构建崩溃，`not_run`，未形成 EH 装载负例；probe 因 SJLJ 非 success/rejected 输出 `complete=false`、`evidence_valid=true`，workflow 门禁失败但 bounded 证据已保存至 [macos-eh-v1/README.md](macos-eh-v1/README.md)。真实 EH 装载负例仍来自 WSL [eh-probe](../eh-probe/README.md)；Windows EH 负例与跨模块传播仍待。临时 push 触发已移除，workflow 仅 `workflow_dispatch`。
 
 工作流在 `macos-15` 上要求 Darwin arm64，总时限 120 分钟，CMake/Ninja/Cargo 串行，
 构建用 `-j 2`。它把运行提交所需的文件从 Git 归档解到 Runner 临时目录，再调用现有

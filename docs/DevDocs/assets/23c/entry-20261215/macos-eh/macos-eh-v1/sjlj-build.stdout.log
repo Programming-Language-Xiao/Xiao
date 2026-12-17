@@ -1,0 +1,148 @@
+Change Dir: '/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build'
+
+Run Build Command(s): /opt/homebrew/bin/ninja -v -j 2 Obfuscator
+[1/54] cd /Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub && /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang -O2 -emit-llvm -c -ffreestanding -fno-builtin-memcpy -fno-builtin-memset -fvisibility=hidden -target arm64-apple-darwin24.6.0 -fno-pic -g0 /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/aes_stub/aes_stub.c -o /Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub/aes_stub.bc
+[2/54] cd /Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub && /opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15 /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/aes_stub/aes_bin2c.py /Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub/aes_stub.bc /Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub/aes_stub_bc.inc
+[3/54] /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/include -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub -isystem /opt/homebrew/Cellar/llvm/23.1.7_1/include -fPIC -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -Xclang -fno-pch-timestamp -O3 -DNDEBUG -arch arm64 -fPIC -stdlib=libc++ -fexceptions -fsjlj-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -c /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/OpaqueUtils.cpp
+FAILED: [code=1] fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o 
+/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/include -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub -isystem /opt/homebrew/Cellar/llvm/23.1.7_1/include -fPIC -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -Xclang -fno-pch-timestamp -O3 -DNDEBUG -arch arm64 -fPIC -stdlib=libc++ -fexceptions -fsjlj-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -c /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/OpaqueUtils.cpp
+fatal error: error in backend: Cannot select: 0x130829a70: ch = EH_SJLJ_SETUP_DISPATCH 0x1308295a0
+In function: _ZN4llvm3obf11OpaqueUtils26getOrCreateVolatileI32SlotERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+PLEASE submit a bug report to https://github.com/Homebrew/homebrew-core/issues and include the crash backtrace and dumped files.
+Stack dump:
+0.	Program arguments: /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/include -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub -isystem /opt/homebrew/Cellar/llvm/23.1.7_1/include -fPIC -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -Xclang -fno-pch-timestamp -O3 -DNDEBUG -arch arm64 -fPIC -stdlib=libc++ -fexceptions -fsjlj-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -c /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/OpaqueUtils.cpp
+1.	<eof> parser at end of file
+2.	Code generation
+3.	Running pass 'Function Pass Manager' on module '/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/OpaqueUtils.cpp'.
+4.	Running pass 'AArch64 Instruction Selection' on function '@_ZN4llvm3obf11OpaqueUtils26getOrCreateVolatileI32SlotERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE'
+ #0 0x0000000114fd20f8 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x1520f8)
+ #1 0x0000000114fd0de8 llvm::sys::CleanupOnSignal(unsigned long) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x150de8)
+ #2 0x000000011921a234 (anonymous namespace)::CrashRecoveryContextImpl::HandleCrash(int, unsigned long) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x439a234)
+ #3 0x000000011921a1cc llvm::CrashRecoveryContext::HandleExit(int) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x439a1cc)
+ #4 0x0000000114fcd2d0 llvm::sys::Process::Exit(int, bool) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x14d2d0)
+ #5 0x0000000102160a68 llvm::SmallVectorTemplateBase<std::__1::unique_ptr<clang::PCHContainerReader, std::__1::default_delete<clang::PCHContainerReader>>, false>::grow(unsigned long) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x10000ca68)
+ #6 0x0000000114f111b0 llvm::report_fatal_error(llvm::Twine const&, bool) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x911b0)
+ #7 0x00000001193ddd18 llvm::SelectionDAGISel::CannotYetSelect(llvm::SDNode*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x455dd18)
+ #8 0x00000001159a8aac llvm::SelectionDAGISel::SelectCodeCommon(llvm::SDNode*, unsigned char const*, unsigned int, unsigned char const*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb28aac)
+ #9 0x0000000117243320 (anonymous namespace)::AArch64DAGToDAGISel::Select(llvm::SDNode*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x23c3320)
+#10 0x000000011599417c llvm::SelectionDAGISel::CodeGenAndEmitDAG() (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb1417c)
+#11 0x00000001159903c4 llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb103c4)
+#12 0x000000011598ebf0 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb0ebf0)
+#13 0x000000011598c9d4 llvm::SelectionDAGISelLegacy::runOnMachineFunction(llvm::MachineFunction&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb0c9d4)
+#14 0x000000011549066c llvm::MachineFunctionPass::runOnFunction(llvm::Function&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x61066c)
+#15 0x00000001151b7c94 llvm::FPPassManager::runOnFunction(llvm::Function&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x337c94)
+#16 0x00000001151c4a7c llvm::FPPassManager::runOnModule(llvm::Module&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x344a7c)
+#17 0x00000001151bb5c8 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x33b5c8)
+#18 0x0000000107bbfc8c (anonymous namespace)::EmitAssemblyHelper::TimeCodegenPasses(llvm::function_ref<void ()>) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1387c8c)
+#19 0x0000000107bb1920 clang::emitBackendOutput(clang::CompilerInstance&, clang::CodeGenOptions&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::__1::unique_ptr<llvm::raw_pwrite_stream, std::__1::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1379920)
+#20 0x0000000107e234a8 clang::BackendConsumer::HandleTranslationUnit(clang::ASTContext&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x15eb4a8)
+#21 0x0000000106a2f3d4 clang::ParseAST(clang::Sema&, bool, bool) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1f73d4)
+#22 0x00000001084ae4b8 clang::FrontendAction::Execute() (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1c764b8)
+#23 0x00000001084527d8 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1c1a7d8)
+#24 0x000000010850644c clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1cce44c)
+#25 0x00000001021593c4 cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x1000053c4)
+#26 0x00000001021574b8 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x1000034b8)
+#27 0x0000000102158cc4 int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x100004cc4)
+#28 0x0000000108132568 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::__1::optional<llvm::StringRef>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*, bool*) const::$_0>(long) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18fa568)
+#29 0x0000000114f03b5c llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x83b5c)
+#30 0x0000000108132008 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::__1::optional<llvm::StringRef>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*, bool*) const (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18fa008)
+#31 0x00000001080fb744 clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18c3744)
+#32 0x00000001080fbb4c clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::__1::pair<int, clang::driver::Command const*>>&, bool) const (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18c3b4c)
+#33 0x0000000108118d14 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::__1::pair<int, clang::driver::Command const*>>&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18e0d14)
+#34 0x00000001021563f8 clang_main(int, char**, llvm::ToolContext const&) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x1000023f8)
+#35 0x0000000102160940 main (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x10000c940)
+#36 0x0000000184c52b98
+clang++: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+Homebrew clang version 23.1.7
+Target: arm64-apple-darwin24.6.0
+Thread model: posix
+InstalledDir: /opt/homebrew/Cellar/llvm/23.1.7_1/bin
+clang++: note: diagnostic msg: 
+********************
+
+PLEASE ATTACH THE FOLLOWING CRASH REPRODUCER FILES TO THE BUG REPORT:
+clang++: note: diagnostic msg: /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/OpaqueUtils-026c11.cpp
+clang++: note: diagnostic msg: /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/OpaqueUtils-026c11.sh
+clang++: note: diagnostic msg: Crash backtrace is located in
+clang++: note: diagnostic msg: /Users/runner/Library/Logs/DiagnosticReports/clang-23_<YYYY-MM-DD-HHMMSS>_<hostname>.crash
+clang++: note: diagnostic msg: (choose the .crash file that corresponds to your crash)
+clang++: note: diagnostic msg: 
+
+********************
+[4/54] /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/include -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub -isystem /opt/homebrew/Cellar/llvm/23.1.7_1/include -fPIC -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -Xclang -fno-pch-timestamp -O3 -DNDEBUG -arch arm64 -fPIC -stdlib=libc++ -fexceptions -fsjlj-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -c /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/Utils.cpp
+FAILED: [code=1] fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o 
+/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/include -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub -isystem /opt/homebrew/Cellar/llvm/23.1.7_1/include -fPIC -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -Xclang -fno-pch-timestamp -O3 -DNDEBUG -arch arm64 -fPIC -stdlib=libc++ -fexceptions -fsjlj-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -c /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/Utils.cpp
+/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/Utils.cpp:120:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  120 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/IR/Instruction.h:277:12: note: 'moveBefore' has been explicitly marked deprecated here
+  277 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/opt/homebrew/Cellar/llvm/23.1.7_1/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+fatal error: error in backend: Cannot select: 0x148f3b8d0: ch = EH_SJLJ_SETUP_DISPATCH 0x148f3c040
+In function: _ZN4llvm3obf15readAnnotationsEPNS_8FunctionE
+PLEASE submit a bug report to https://github.com/Homebrew/homebrew-core/issues and include the crash backtrace and dumped files.
+Stack dump:
+0.	Program arguments: /opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/include -I/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build/fixed-source/aes_stub -isystem /opt/homebrew/Cellar/llvm/23.1.7_1/include -fPIC -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -Xclang -fno-pch-timestamp -O3 -DNDEBUG -arch arm64 -fPIC -stdlib=libc++ -fexceptions -fsjlj-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -c /Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/Utils.cpp
+1.	<eof> parser at end of file
+2.	Code generation
+3.	Running pass 'Function Pass Manager' on module '/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/observed-source/Utils.cpp'.
+4.	Running pass 'AArch64 Instruction Selection' on function '@_ZN4llvm3obf15readAnnotationsEPNS_8FunctionE'
+ #0 0x00000001159960f8 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x1520f8)
+ #1 0x0000000115994de8 llvm::sys::CleanupOnSignal(unsigned long) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x150de8)
+ #2 0x0000000119bde234 (anonymous namespace)::CrashRecoveryContextImpl::HandleCrash(int, unsigned long) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x439a234)
+ #3 0x0000000119bde1cc llvm::CrashRecoveryContext::HandleExit(int) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x439a1cc)
+ #4 0x00000001159912d0 llvm::sys::Process::Exit(int, bool) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x14d2d0)
+ #5 0x00000001028bca68 llvm::SmallVectorTemplateBase<std::__1::unique_ptr<clang::PCHContainerReader, std::__1::default_delete<clang::PCHContainerReader>>, false>::grow(unsigned long) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x10000ca68)
+ #6 0x00000001158d51b0 llvm::report_fatal_error(llvm::Twine const&, bool) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x911b0)
+ #7 0x0000000119da1d18 llvm::SelectionDAGISel::CannotYetSelect(llvm::SDNode*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x455dd18)
+ #8 0x000000011636caac llvm::SelectionDAGISel::SelectCodeCommon(llvm::SDNode*, unsigned char const*, unsigned int, unsigned char const*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb28aac)
+ #9 0x0000000117c07320 (anonymous namespace)::AArch64DAGToDAGISel::Select(llvm::SDNode*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x23c3320)
+#10 0x000000011635817c llvm::SelectionDAGISel::CodeGenAndEmitDAG() (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb1417c)
+#11 0x00000001163543c4 llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb103c4)
+#12 0x0000000116352bf0 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb0ebf0)
+#13 0x00000001163509d4 llvm::SelectionDAGISelLegacy::runOnMachineFunction(llvm::MachineFunction&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0xb0c9d4)
+#14 0x0000000115e5466c llvm::MachineFunctionPass::runOnFunction(llvm::Function&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x61066c)
+#15 0x0000000115b7bc94 llvm::FPPassManager::runOnFunction(llvm::Function&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x337c94)
+#16 0x0000000115b88a7c llvm::FPPassManager::runOnModule(llvm::Module&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x344a7c)
+#17 0x0000000115b7f5c8 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x33b5c8)
+#18 0x0000000108583c8c (anonymous namespace)::EmitAssemblyHelper::TimeCodegenPasses(llvm::function_ref<void ()>) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1387c8c)
+#19 0x0000000108575920 clang::emitBackendOutput(clang::CompilerInstance&, clang::CodeGenOptions&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::__1::unique_ptr<llvm::raw_pwrite_stream, std::__1::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1379920)
+#20 0x00000001087e74a8 clang::BackendConsumer::HandleTranslationUnit(clang::ASTContext&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x15eb4a8)
+#21 0x00000001073f33d4 clang::ParseAST(clang::Sema&, bool, bool) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1f73d4)
+#22 0x0000000108e724b8 clang::FrontendAction::Execute() (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1c764b8)
+#23 0x0000000108e167d8 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1c1a7d8)
+#24 0x0000000108eca44c clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x1cce44c)
+#25 0x00000001028b53c4 cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x1000053c4)
+#26 0x00000001028b34b8 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x1000034b8)
+#27 0x00000001028b4cc4 int llvm::function_ref<int (llvm::SmallVectorImpl<char const*>&)>::callback_fn<clang_main(int, char**, llvm::ToolContext const&)::$_0>(long, llvm::SmallVectorImpl<char const*>&) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x100004cc4)
+#28 0x0000000108af6568 void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::__1::optional<llvm::StringRef>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*, bool*) const::$_0>(long) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18fa568)
+#29 0x00000001158c7b5c llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib+0x83b5c)
+#30 0x0000000108af6008 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::__1::optional<llvm::StringRef>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*, bool*) const (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18fa008)
+#31 0x0000000108abf744 clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18c3744)
+#32 0x0000000108abfb4c clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::__1::pair<int, clang::driver::Command const*>>&, bool) const (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18c3b4c)
+#33 0x0000000108adcd14 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::__1::pair<int, clang::driver::Command const*>>&) (/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib+0x18e0d14)
+#34 0x00000001028b23f8 clang_main(int, char**, llvm::ToolContext const&) (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x1000023f8)
+#35 0x00000001028bc940 main (/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23+0x10000c940)
+#36 0x0000000184c52b98
+clang++: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+Homebrew clang version 23.1.7
+Target: arm64-apple-darwin24.6.0
+Thread model: posix
+InstalledDir: /opt/homebrew/Cellar/llvm/23.1.7_1/bin
+clang++: note: diagnostic msg: 
+********************
+
+PLEASE ATTACH THE FOLLOWING CRASH REPRODUCER FILES TO THE BUG REPORT:
+clang++: note: diagnostic msg: /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/Utils-7152ac.cpp
+clang++: note: diagnostic msg: /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/Utils-7152ac.sh
+clang++: note: diagnostic msg: Crash backtrace is located in
+clang++: note: diagnostic msg: /Users/runner/Library/Logs/DiagnosticReports/clang-23_<YYYY-MM-DD-HHMMSS>_<hostname>.crash
+clang++: note: diagnostic msg: (choose the .crash file that corresponds to your crash)
+clang++: note: diagnostic msg: 
+
+********************
+ninja: build stopped: subcommand failed.
+

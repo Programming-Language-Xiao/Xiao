@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "batch": "23C-MACOS-EH",
+  "host": {
+    "system": "Darwin",
+    "arch": "arm64"
+  },
+  "commit": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+  "policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "release_authorized": false,
+  "sample_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+  "template_manifest_sha256": "fe2aa997c38234f7154c3d6572e82ab22090e675219bdc912fb9dbed356ab749",
+  "source_archive_sha256": "b75a8eee22392cc16ef197bf1623820bba38dfedf99a2fdb96ec3632b2926a78",
+  "fixed_manifest_sha256": "94ff907b7f956d05818fd872fe90c1af03e00744e0e25ecd62a97cb4b3da4f74",
+  "source_inventory_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+  "source_identity": {
+    "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "baseline_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+    "files": 282,
+    "patch_order": [
+      "23A xollvm-cmake.patch",
+      "23B xollvm-observation.patch"
+    ],
+    "observation_patch_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+    "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+    "manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+    "independent_review": "pending",
+    "source_risk_acceptance": "23A entry-20261213-fix2/source-risk-acceptance.json; 236 unproven; not extended provenance proof"
+  },
+  "verified_source_files": 282,
+  "fixed_materials": {
+    "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/raw/setup/prepare/fixed-runtime-formula-closure.json": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt": "4457cf2c70a8dfacb58138ef788b84d030c410e5965ee0829763c50cd23cc9b3",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23": "e82266fa320dcc28f8e13b2a5966458c57116ff27a4bc12f1c1d1318c5c6049f",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-config": "502aa3197ea25766bbfae299a576d6dffe8f696cacc588eeaa271c9a9ee127cd",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as": "312cedf6f975c674d921351ce9d06993220a8091e13d37510c4ab66daf6f7e46",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc": "90ec0a200eae02f5b5e3f9af2f09d6c9023ac605858a4a7ec965bb4fc3afcccc",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/cmake/llvm/LLVMConfig.cmake": "746ef973470a5f8aa182d37019bc0c336b217d0908418b379524f4aec72f2218",
+    "/opt/homebrew/Cellar/lld/23.1.7/bin/ld64.lld": "28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd",
+    "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/prepare-work/plugin-build/Obfuscator.dylib": "8fe9d30bd13b661aa1965eee5cec6149c6c0d0f09dc77f980736f514fb155016",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libLLVM.23.1.dylib": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074",
+    "/opt/homebrew/Cellar/z3/5.5.0/lib/libz3.5.5.0.0.dylib": "702e32394543a340f937864f6c5071690f8de61f0a33aa16563d5c84efbc5fa1",
+    "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59",
+    "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldELF.23.1.dylib": "c9c6a2c6f4b8fce23f1cda386ade33c6a8c1585dda9a394568ae1b6fb2a60601",
+    "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMachO.23.1.dylib": "648ca06450d5fe9acc9599c8635dd7bfef8eba2a46cd329dfee0732f236ab451",
+    "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldMinGW.23.1.dylib": "100ae92e3d37463d7efe9a5707a26de08a488302f0d25bd731f29a54e73a0e16",
+    "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldWasm.23.1.dylib": "778bcad631a6bb8a4e652a3ca03ab2a5e5be15d3aba387e24b454e642ea778dc",
+    "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCOFF.23.1.dylib": "cb2f32e2408fcb6c261a6b24c100677290a3e47db2311926f283f7c858693853",
+    "/opt/homebrew/Cellar/lld/23.1.7/lib/liblldCommon.23.1.dylib": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c",
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/libclang-cpp.23.1.dylib": "c5a2cd34fdda7de3262c4b1a79aae42a018d6128fecfce8384bb39d7f4cf8292",
+    "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8"
+  },
+  "runtime": {
+    "path": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a",
+    "sha256": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8",
+    "bytes": 35613080
+  },
+  "baseline": {
+    "status": "success",
+    "core_sha256": "3f8139362ea68e8351c87ece6a449b8734810dd5eb65aa45a91914463b1458ec"
+  },
+  "candidates": {
+    "dwarf": {
+      "flag": "-fdwarf-exceptions",
+      "status": "success",
+      "cpp_commands": 51,
+      "plugin": {
+        "path": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build/fixed-source/Obfuscator.dylib",
+        "sha256": "96def4da4a82cf10086451cdfe1b54298e48cca01104faa5cbc9b440f52895e4",
+        "bytes": 1668352,
+        "arch": "arm64",
+        "undefined_eh_symbols": [
+          "__Unwind_Resume",
+          "___cxa_allocate_exception",
+          "___cxa_begin_catch",
+          "___cxa_end_catch",
+          "___cxa_free_exception",
+          "___cxa_throw",
+          "___gxx_personality_v0"
+        ],
+        "dependencies": [
+          "/opt/homebrew/opt/llvm/lib/libLLVM.23.1.dylib",
+          "/usr/lib/libc++.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dependencies_match_fixed": true
+      },
+      "independent_opt": "dwarf-opt",
+      "manifest_sha256": "11f8d9471a3d3f87fcac6c5be8e1d4e04dc981c2dbc4db727b450b88ba97f6f0",
+      "core_sha256": "6c210544b9e631482d127d3cd35119f0332990b13ca7a188cb033cddf557f52d"
+    },
+    "sjlj": {
+      "flag": "-fsjlj-exceptions",
+      "status": "not_run",
+      "cpp_commands": 51,
+      "stopped_at": "plugin_build"
+    }
+  },
+  "complete": false,
+  "eh_loader_negative_observed": false,
+  "commands": {
+    "llvm-config": {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-config",
+        "--version",
+        "--has-rtti",
+        "--cxxflags"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 30,
+      "stdout": "llvm-config.stdout.log",
+      "stderr": "llvm-config.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.009
+    },
+    "fixed-core": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--config",
+        "profile.dev.package.sha2.opt-level=3",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao",
+      "timeout_seconds": 360,
+      "stdout": "fixed-core.stdout.log",
+      "stderr": "fixed-core.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 68.075
+    },
+    "fixed-plain": {
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/fixed-plain",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 330,
+      "stdout": "fixed-plain.stdout.log",
+      "stderr": "fixed-plain.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.951,
+      "code": null,
+      "stage": null,
+      "core_sha256": "3f8139362ea68e8351c87ece6a449b8734810dd5eb65aa45a91914463b1458ec",
+      "overrides": {
+        "XIAO_HOME": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home",
+        "XIAO_CORE_PATH": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a",
+        "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao/stdlib",
+        "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home/config.xiao",
+        "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+        "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt"
+      },
+      "exe_sha256": "922e55f7abdca842f7f257de2f40774573616f851e58a69b55c69b3b38fedf54"
+    },
+    "fixed-plain-run": {
+      "argv": [
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/fixed-plain"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 15,
+      "stdout": "fixed-plain-run.stdout.log",
+      "stderr": "fixed-plain-run.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.004
+    },
+    "fixed-initial": {
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/obfuscated",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 330,
+      "stdout": "fixed-initial.stdout.log",
+      "stderr": "fixed-initial.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 15.859,
+      "code": null,
+      "stage": null,
+      "core_sha256": "3f8139362ea68e8351c87ece6a449b8734810dd5eb65aa45a91914463b1458ec",
+      "overrides": {
+        "XIAO_HOME": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home",
+        "XIAO_CORE_PATH": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a",
+        "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao/stdlib",
+        "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home/config.xiao",
+        "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+        "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt"
+      },
+      "exe_sha256": "ba8453eaf507fcb6876624d5abf13a7fafd5a1d502293abccaa3ac710693f1f2",
+      "cache_hit": false,
+      "identity_sha256": "3edc276a46b7fc2e2d72c3ad9aa8a7ac99fedf3ec6ec6a4a2541037ea9964852"
+    },
+    "fixed-initial-run": {
+      "argv": [
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/obfuscated"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 15,
+      "stdout": "fixed-initial-run.stdout.log",
+      "stderr": "fixed-initial-run.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.005
+    },
+    "dwarf-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-wrapper",
+        "-B",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/opt/homebrew/Cellar/llvm/23.1.7_1/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++",
+        "-D_AES_CLANG_EXE=/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates",
+      "timeout_seconds": 90,
+      "stdout": "dwarf-configure.stdout.log",
+      "stderr": "dwarf-configure.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 8.004
+    },
+    "dwarf-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates",
+      "timeout_seconds": 480,
+      "stdout": "dwarf-build.stdout.log",
+      "stderr": "dwarf-build.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 39.696
+    },
+    "dwarf-arch": {
+      "argv": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build/fixed-source/Obfuscator.dylib"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 30,
+      "stdout": "dwarf-arch.stdout.log",
+      "stderr": "dwarf-arch.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.902
+    },
+    "dwarf-symbols": {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-nm",
+        "--extern-only",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build/fixed-source/Obfuscator.dylib"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 30,
+      "stdout": "dwarf-symbols.stdout.log",
+      "stderr": "dwarf-symbols.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.023
+    },
+    "dwarf-dependencies": {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build/fixed-source/Obfuscator.dylib"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 30,
+      "stdout": "dwarf-dependencies.stdout.log",
+      "stderr": "dwarf-dependencies.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.021
+    },
+    "dwarf-opt": {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt",
+        "-load-pass-plugin=/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/dwarf-build/fixed-source/Obfuscator.dylib",
+        "-passes=verify",
+        "-disable-output",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/opt-diagnostics/loader-control.ll"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/opt-diagnostics",
+      "timeout_seconds": 60,
+      "stdout": "dwarf-opt.stdout.log",
+      "stderr": "dwarf-opt.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.019,
+      "missing_symbol": null
+    },
+    "dwarf-core": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--config",
+        "profile.dev.package.sha2.opt-level=3",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao",
+      "timeout_seconds": 360,
+      "stdout": "dwarf-core.stdout.log",
+      "stderr": "dwarf-core.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 10.499
+    },
+    "dwarf-plain": {
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/dwarf-plain",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 330,
+      "stdout": "dwarf-plain.stdout.log",
+      "stderr": "dwarf-plain.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.794,
+      "code": null,
+      "stage": null,
+      "core_sha256": "6c210544b9e631482d127d3cd35119f0332990b13ca7a188cb033cddf557f52d",
+      "overrides": {
+        "XIAO_HOME": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home",
+        "XIAO_CORE_PATH": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a",
+        "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao/stdlib",
+        "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home/config.xiao",
+        "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+        "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt"
+      },
+      "exe_sha256": "0e653cd20b8d13111a62f59655f3d8676270cf268087b42eaf5ccf7b22490238"
+    },
+    "dwarf-plain-run": {
+      "argv": [
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/dwarf-plain"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 15,
+      "stdout": "dwarf-plain-run.stdout.log",
+      "stderr": "dwarf-plain-run.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.004
+    },
+    "dwarf-initial": {
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/obfuscated",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 330,
+      "stdout": "dwarf-initial.stdout.log",
+      "stderr": "dwarf-initial.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 15.604,
+      "code": null,
+      "stage": null,
+      "core_sha256": "6c210544b9e631482d127d3cd35119f0332990b13ca7a188cb033cddf557f52d",
+      "overrides": {
+        "XIAO_HOME": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home",
+        "XIAO_CORE_PATH": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a",
+        "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao/stdlib",
+        "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home/config.xiao",
+        "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+        "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt"
+      },
+      "exe_sha256": "e9a9e1feea33447ba7b09ceca771de05a1629c1035192ee974e52f622f36d5b4",
+      "cache_hit": false,
+      "identity_sha256": "24e0e9714d24525bc588f78e355e9da5329402716666e4def58347ee15b42050"
+    },
+    "dwarf-initial-run": {
+      "argv": [
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/obfuscated"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 15,
+      "stdout": "dwarf-initial-run.stdout.log",
+      "stderr": "dwarf-initial-run.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.005
+    },
+    "dwarf-repeat": {
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/obfuscated",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 330,
+      "stdout": "dwarf-repeat.stdout.log",
+      "stderr": "dwarf-repeat.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 15.041,
+      "code": null,
+      "stage": null,
+      "core_sha256": "6c210544b9e631482d127d3cd35119f0332990b13ca7a188cb033cddf557f52d",
+      "overrides": {
+        "XIAO_HOME": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home",
+        "XIAO_CORE_PATH": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/target/release/libxiao_runtime.a",
+        "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/xiao/stdlib",
+        "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/home/config.xiao",
+        "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+        "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt"
+      },
+      "exe_sha256": "e9a9e1feea33447ba7b09ceca771de05a1629c1035192ee974e52f622f36d5b4",
+      "cache_hit": true,
+      "identity_sha256": "24e0e9714d24525bc588f78e355e9da5329402716666e4def58347ee15b42050"
+    },
+    "dwarf-repeat-run": {
+      "argv": [
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work/obfuscated"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/probe-work",
+      "timeout_seconds": 15,
+      "stdout": "dwarf-repeat-run.stdout.log",
+      "stderr": "dwarf-repeat-run.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.006
+    },
+    "sjlj-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-wrapper",
+        "-B",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/opt/homebrew/Cellar/llvm/23.1.7_1/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang++",
+        "-D_AES_CLANG_EXE=/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates",
+      "timeout_seconds": 90,
+      "stdout": "sjlj-configure.stdout.log",
+      "stderr": "sjlj-configure.stderr.log",
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 7.627
+    },
+    "sjlj-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates/sjlj-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "/Users/runner/work/_temp/23c-macos-eh-50091427118-1/candidates",
+      "timeout_seconds": 480,
+      "stdout": "sjlj-build.stdout.log",
+      "stderr": "sjlj-build.stderr.log",
+      "exit": 1,
+      "timed_out": false,
+      "seconds": 2.197
+    }
+  },
+  "fixed_sources_and_materials_match_before_after": true
+}
