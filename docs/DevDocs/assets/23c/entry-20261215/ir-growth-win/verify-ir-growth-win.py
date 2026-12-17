@@ -571,7 +571,7 @@ def main():
         "windows_crlf_conclusion": probe.get("windows_crlf_conclusion"),
         "uncovered": [
             "本批仅运行 Windows；WSL/macOS 未在本批重跑（WSL 之前的 ir-growth-64m 结果仍为 final>64MiB 的 size 分支证据）",
-            "Windows 固定 opt 输出 CRLF，任何 final>64MiB 样本必然 raw>64MiB 并先触发 process.rs 的 .ll 大小守卫 time-or-memory-budget；本批只主张 raw/canonical/final 均 <64MiB 时的 128× 分支命中，不声称 Windows 触发了 size 分支",
+            "本批固定 Windows opt 输出 CRLF/样本观察：final>64MiB 通常伴随 raw>64MiB 并可能先触发 process.rs 的 .ll 大小守卫 time-or-memory-budget（不外推其它工具链/行尾/时序）；本批只主张 raw/canonical/final 均 <64MiB 时的 128× 分支命中，不声称 Windows 触发了 size 分支",
             "源码为确定性合成的 26 个小型分支函数（未从顶层调用的函数仍被编译并施加全部 pass），用于放大固定 pass 膨胀；不是伪造 IR/绕过测量，生成器与实际 CLI/独立诊断全量记录 SHA 与参数",
             "每平台单次实际 CLI 运行；RSS 为 50ms 轮询的进程树下界（Windows WorkingSetSize），短命子进程可能漏采，不是瞬时硬峰值证明",
             "独立 opt 诊断只用于测量与校准（校准样本已确认产品 identity 摘要逐字节一致）；产品拒绝不写出成功 identity/IR，主样本 final/ratio 为诊断值",

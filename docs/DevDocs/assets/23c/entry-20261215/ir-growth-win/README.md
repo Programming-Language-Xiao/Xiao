@@ -147,3 +147,7 @@ bun tools/repo-check/src/cli.ts layout
 - 单次实际 CLI 运行；RSS 为 50 ms 请求轮询的进程树下界（Windows WorkingSetSize），短命子进程可能漏采，不是瞬时硬峰值证明；产品内部 Job 内存/超时限制仍独立生效。
 - 独立 opt 诊断只用于测量与校准；产品拒绝不写成功 identity/IR，主样本 final/ratio 为诊断值（校准样本的 source_ir/startup/final 摘要已与产品 identity 逐字节一致）。
 - 未做独立复审、发布签收或性能基准；未改产品限额/插件/清单/SDK/Runtime/ABI/权限/根 README。
+
+## 勘误
+
+早期原始摘要/诊断 JSON 中保留的“任何 final>64MiB 必然先触 raw 守卫”全称表述超出实测范围，已收窄；见 [ERRATA.md](ERRATA.md) 与脚本生成文案更新（原始 JSON 作为历史记录不改写）。

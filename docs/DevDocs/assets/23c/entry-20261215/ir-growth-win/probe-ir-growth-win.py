@@ -759,7 +759,7 @@ def run_independent_opt(args, label, plain_ir, case_dir, receipt_dir, tmp_dir, t
         "final_le_64mib": bool(raw) and len(final_bytes) <= IR_BYTES,
         "lineending_window_note": (
             "Windows 上 raw 含 CRLF，final = raw - raw_minus_canonical + startup；"
-            "因此若 final>64MiB 则 raw 必然更大（raw>64MiB），会先触发 process.rs 的 .ll 大小守卫"
+            "因此在本批固定工具链与足够行数样本中，若 final>64MiB 则 raw 通常更大（常超 64MiB），可能先触发 process.rs 的 .ll 大小守卫（不外推其它工具链/行尾/时序）"
             "（time-or-memory-budget）。本批目标是 reverse：raw/canonical/final 均 <64MiB，"
             "仅由 final > input*128 触发 check_ir_size 的 128× 分支。"
         ),
@@ -1311,7 +1311,7 @@ def main():
     summary["failed_assertions"] = failed
     summary["windows_crlf_conclusion"] = (
         "Windows 固定 opt 输出 CRLF，canonical 去 CR 后比 raw 小约每行 1 字节；"
-        "任何 final>64MiB 的样本必然 raw>64MiB，会先被 process.rs 的 .ll 大小扫描守卫"
+        "本批固定工具链下 final>64MiB 的样本通常 raw>64MiB，可能先被 process.rs 的 .ll 大小扫描守卫（不外推其它工具链/行尾/时序）"
         "以 time-or-memory-budget 提前拒绝。本批只主张 raw/canonical/final 均 <64MiB 时"
         "由 final > input*128 触发的 ir-growth-or-size（128× 分支）。"
     )
