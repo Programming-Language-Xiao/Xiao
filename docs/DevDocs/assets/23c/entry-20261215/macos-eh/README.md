@@ -1,6 +1,9 @@
 # 23C-MACOS-EH · macOS arm64 装载探针
 
-首跑已执行（run `50091427118`，HEAD `2fd3e01f`，macos-15 arm64）：固定基线 success，`-fdwarf-exceptions` 候选构建+实际 CLI success；`-fsjlj-exceptions` 在 Darwin arm64 的 clang-23 插件构建崩溃，`not_run`，未形成 EH 装载负例；probe 因 SJLJ 非 success/rejected 输出 `complete=false`、`evidence_valid=true`，workflow 门禁失败但 bounded 证据已保存至 [macos-eh-v1/README.md](macos-eh-v1/README.md)。真实 EH 装载负例仍来自 WSL [eh-probe](../eh-probe/README.md)；Windows EH 负例与跨模块传播仍待。临时 push 触发已移除，workflow 仅 `workflow_dispatch`。
+首跑 `50091427118`（`2fd3e01f`，macos-15 arm64）通过固定基线和 DWARF 候选的实际 CLI。
+SJLJ 候选在 Clang 23 插件构建阶段崩溃，装载为 `not_run`。probe 报告 `complete=false`，核验报告
+`evidence_valid=true`。工作流未通过完整验收，原始收据已归档。[macOS 首跑](macos-eh-v1/README.md) ·
+[WSL 装载负例](../eh-probe/README.md)
 
 工作流在 `macos-15` 上要求 Darwin arm64，总时限 120 分钟，CMake/Ninja/Cargo 串行，
 构建用 `-j 2`。它把运行提交所需的文件从 Git 归档解到 Runner 临时目录，再调用现有
@@ -29,16 +32,18 @@ prepare。prepare 按固定 bottle、LLD 和依赖闭包获取 LLVM 23.1.7，检
 仅有 prepare、编译失败、预检拒绝或通用 `OBF-004/005` 的收据无法确立 EH 负例。
 [核验脚本](macos/verify-macos-eh.py)
 
-中枢可推送到 `codex/23a-ollvm-probe` 触发临时分支规则，GitHub 可用时也可手动 dispatch。
+后续由中枢使用 `workflow_dispatch` 手动触发。历史首跑由已移除的临时 push 规则触发。
 每次上传 `ollvm-macos-eh-<run>-<attempt>`，保留 30 天。收尾和上传在失败时也运行。
 上传目录只接收已扫描的 UTF-8 证据，单文件小于 1 MiB，最多 256 个文件，合计不超过 16 MiB。
 私钥、符号链接、二进制、过大文件等仅记入 `omitted.json`，会使整轮保持 incomplete。
 构建树、候选插件、core 和 EXE 留在临时 Runner 上。若 Runner 未启动或整个 job 已被强制终止，
-可能只有 CI 状态或首步占位记录。导入收据后移除临时 `push` 规则并更新对应合同，保留手动入口。
+可能只有 CI 状态或首步占位记录。
 [收尾脚本](macos/finalize-macos-eh.py) · [导入模板](import-template.md)
 
-待真机确认的条件包括固定源 commit 和 Homebrew bottle 能否取到、Runner 镜像与 SDK 是否保持兼容，
-以及固定 Clang 是否接受两种 exception model。WSL 的 SJLJ 缺符号结果不预设 Darwin 的结果。
-runner 排队、构建超时、磁盘不足或上传失败均保留其自身状态。R4 部分关闭，
-Windows EH 和已装载插件的跨模块异常传播仍待验证。
+本地可直接复核入库首跑。核验重算 Git 归档和索引 SHA，交叉核对 runner 日志、
+固定物料、候选身份及保存判定。首跑镜像以 `a68f4a29` 的原始 `ci.json` 为准，后续探针另在 stdout
+记录镜像。仅根目录未索引的 `README.md` 作为导入说明跳过哈希对照。
+预期退出 1，`evidence_valid=true`、`complete=false`，SJLJ 装载状态仍为 `not_run`。[复核命令](commands.md)
+
+R4 维持部分关闭。Windows/macOS EH 装载负例、跨模块异常传播、macOS 1B 及剩余物料矩阵仍待验证。
 [本地合同和门禁](checks/README.md)

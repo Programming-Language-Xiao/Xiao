@@ -1,6 +1,6 @@
 # 23C-MACOS-EH 导入模板
 
-当前 macOS 实际结果为 `not_run`。按真实 run 填写以下字段，模板没有预填运行编号、SHA 或结论。
+以下字段用于下一次实际运行的导入。历史首跑的结果见 [macos-eh-v1](macos-eh-v1/README.md)。
 
 | 项目 | 导入时的值 |
 | --- | --- |
@@ -26,7 +26,8 @@ python3 "$eh/macos/verify-macos-eh.py" --repo "$PWD" \
   --receipt "$downloaded_receipt" --artifact --output "$separate_verification"
 ```
 
-通过后，在本证据目录另建以真实 run 与 attempt 命名的子目录，原样导入 indexed receipt，
-并把独立复核输出和说明放在索引目录之外。`complete=false` 或校验失败时保留原结果和原因，
-尚未验证的格子使用 `not_run`，成功装载的 SJLJ 不写为负例。
-完成导入后由中枢移除临时 `push` 规则，再校验 dispatch-only 合同及其他工作流的差异。
+`evidence_valid=true` 时，在本证据目录另建以真实 run 与 attempt 命名的子目录并原样导入收据。
+可以在子目录根补一份未索引的 `README.md`，独立核验输出放在索引目录之外。
+有效 partial 仍返回 1 和 `complete=false`。校验失败时保留原结果和原因，等待复核。
+尚未达到装载阶段的格子记为 `not_run`，实际成功的 SJLJ 保留 `success`。
+首跑的临时 push 规则已移除，当前入口为 `workflow_dispatch`。

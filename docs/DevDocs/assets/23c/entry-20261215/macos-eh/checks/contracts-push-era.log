@@ -1,0 +1,20 @@
+rejected {'workflow_dispatch': ''}
+rejected {'push': {'branches': ['main']}}
+rejected {'pull_request': ''}
+workflow: macos-15 arm64 guard, branch trigger, isolated prepare, bounded always upload
+non-Darwin probe guard
+optimized Python cannot disable contracts
+synthetic success: {'complete': True, 'candidate_statuses': {'dwarf': 'success', 'sjlj': 'success'}, 'eh_loader_negative_observed': False}
+synthetic rejected: {'complete': True, 'candidate_statuses': {'dwarf': 'success', 'sjlj': 'rejected'}, 'eh_loader_negative_observed': True}
+synthetic not_run: {'complete': False, 'candidate_statuses': {'dwarf': 'success', 'sjlj': 'not_run'}, 'eh_loader_negative_observed': False}
+rejected old EXE changed
+rejected empty cache
+rejected wrong stage
+rejected negative flag removed
+rejected wrong core identity
+rejected candidate build inside CLI work
+rejected unrelated loader symbol
+rejected not_run cannot complete
+rejected changed indexed file
+always collection: partial artifacts indexed; private, binary and exact-1MiB inputs omitted
+PASS local contracts. macOS execution: not_run

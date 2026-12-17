@@ -1,12 +1,49 @@
-rejected {'workflow_dispatch': ''}
-rejected {'push': {'branches': ['main']}}
-rejected {'pull_request': ''}
-workflow: macos-15 arm64 guard, branch trigger, isolated prepare, bounded always upload
+rejected missing workflow_dispatch
+rejected temporary push trigger
+rejected push-only trigger
+rejected extra pull_request trigger
+workflow: macos-15 arm64 guard, dispatch-only, isolated prepare, bounded always upload
 non-Darwin probe guard
 optimized Python cannot disable contracts
 synthetic success: {'complete': True, 'candidate_statuses': {'dwarf': 'success', 'sjlj': 'success'}, 'eh_loader_negative_observed': False}
 synthetic rejected: {'complete': True, 'candidate_statuses': {'dwarf': 'success', 'sjlj': 'rejected'}, 'eh_loader_negative_observed': True}
 synthetic not_run: {'complete': False, 'candidate_statuses': {'dwarf': 'success', 'sjlj': 'not_run'}, 'eh_loader_negative_observed': False}
+archived partial: root README accepted, original receipt valid and incomplete
+rejected unindexed extra Markdown
+rejected private marker in excluded README
+rejected reindexed partial ci.json/sha
+rejected reindexed partial ci.json/runner.os
+rejected reindexed partial ci.json/runner.arch
+rejected reindexed partial ci.json/image.os
+rejected reindexed partial ci.json/image.version
+rejected reindexed partial ci.json/outcomes.probe
+rejected reindexed partial ci.json/outcomes.verify
+rejected reindexed partial ci.json/complete
+rejected reindexed partial ci.json/eh_loader_negative_observed
+rejected reindexed partial verification.json/candidate_statuses.sjlj
+rejected reindexed partial verification.json/evidence_valid
+rejected reindexed partial verification.json/complete
+rejected reindexed partial verification.json/eh_loader_negative_observed
+rejected reindexed partial summary.json/baseline.core_sha256
+rejected reindexed partial summary.json/candidates.dwarf.core_sha256
+rejected reindexed partial summary.json/candidates.dwarf.plugin.sha256
+rejected reindexed partial summary.json/source_inventory_sha256
+rejected reindexed partial summary.json/fixed_manifest_sha256
+rejected reindexed partial summary.json/source_archive_sha256
+rejected reindexed partial summary.json/complete
+rejected reindexed partial summary.json/evidence_valid
+rejected reindexed partial summary.json/eh_loader_negative_observed
+rejected reindexed partial setup/prepare/host.json/uname
+rejected reindexed partial setup/prepare/dependencies.json/0.sha256
+rejected reindexed partial setup/prepare/brew-dependency-formulae.json/lld.info.formulae.0.installed.0.poured_from_bottle
+rejected reindexed runner Git HEAD
+rejected reindexed coordinated archive hash change
+rejected reindexed fixed plugin with changed prepare manifest
+rejected reindexed partial missing saved verification
+manual commands complete: ran probe, verify and finalize; exit 0
+manual commands partial: ran probe, verify and finalize; exit 1
+manual commands verify-failure: ran probe, verify and finalize; exit 7
+manual commands finalize-failure: ran probe, verify and finalize; exit 3
 rejected old EXE changed
 rejected empty cache
 rejected wrong stage
@@ -16,5 +53,7 @@ rejected candidate build inside CLI work
 rejected unrelated loader symbol
 rejected not_run cannot complete
 rejected changed indexed file
+rejected missing summary cannot establish valid evidence
 always collection: partial artifacts indexed; private, binary and exact-1MiB inputs omitted
-PASS local contracts. macOS execution: not_run
+PASS local contracts. Archived macOS partial replayed; no new macOS run.
+exit=0

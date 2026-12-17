@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 import sys
 
-from eh_evidence import MAX_FILE, MAX_FILES, MAX_TOTAL, TEXT_SUFFIXES, load, private_name, text_evidence_error, write
+from eh_evidence import (MAX_FILE, MAX_FILES, MAX_TOTAL, TEXT_SUFFIXES, load, private_name, runner_context,
+                         text_evidence_error, write)
 
 CONTROL_FILES = {"ci.json", "index.json", "omitted.json"}
 OUTCOMES = ("prepare", "build", "probe", "verify")
@@ -90,9 +91,9 @@ def stage(raw, upload, env):
                     verification = data
             except (OSError, ValueError, AssertionError):
                 omit(filename, "invalid-json")
-    runner = {"os": env.get("RUNNER_OS"), "arch": env.get("RUNNER_ARCH")}
-    commit = env.get("GITHUB_SHA", "")
-    runner_matches = runner == {"os": "macOS", "arch": "ARM64"}
+    context = runner_context(env)
+    commit = context["sha"]
+    runner_matches = context["runner"] == {"os": "macOS", "arch": "ARM64"}
     commit_matches = bool(summary and re.fullmatch(r"[a-f0-9]{40}", commit)
                           and summary.get("commit") == commit)
     complete = (omitted_count == 0 and all(value == "success" for value in outcomes.values())
@@ -101,9 +102,8 @@ def stage(raw, upload, env):
                 and verification.get("eh_loader_negative_observed") is summary.get("eh_loader_negative_observed")
                 and summary.get("complete") is True)
     ci = {"schema_version": 1, "workflow": env.get("GITHUB_WORKFLOW"), "repository": env.get("GITHUB_REPOSITORY"),
-          "run_id": env.get("GITHUB_RUN_ID"), "run_attempt": env.get("GITHUB_RUN_ATTEMPT"), "sha": commit,
-          "ref": env.get("GITHUB_REF"), "event": env.get("GITHUB_EVENT_NAME"), "runner": runner,
-          "image": {"os": env.get("ImageOS"), "version": env.get("ImageVersion")},
+          "run_id": env.get("GITHUB_RUN_ID"), "run_attempt": env.get("GITHUB_RUN_ATTEMPT"),
+          "ref": env.get("GITHUB_REF"), "event": env.get("GITHUB_EVENT_NAME"), **context,
           "outcomes": outcomes, "complete": complete, "omitted_count": omitted_count,
           "eh_loader_negative_observed": bool(verification and verification.get("evidence_valid") is True
                                               and verification.get("eh_loader_negative_observed") is True

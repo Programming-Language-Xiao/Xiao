@@ -1,12 +1,12 @@
 """Local workflow and receipt contracts. Fixtures below are synthetic, never CI evidence."""
 
 import copy
-import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
-import shlex
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,7 +19,7 @@ MAC = HERE / "macos"
 sys.path.insert(0, str(MAC))
 sys.dont_write_bytecode = True
 
-from eh_evidence import CANDIDATES, MANIFEST, RECIPE, SAMPLE, MAX_FILE, POLICY, STDOUT, load, sha, with_plugin, write
+from eh_evidence import CANDIDATES, MAX_FILE, load, runner_context, sha, with_plugin, write
 
 
 def module(filename):
@@ -32,16 +32,12 @@ def module(filename):
 verify = module("verify-macos-eh")
 finalize = module("finalize-macos-eh")
 workflow_path = REPO / ".github/workflows/ollvm-macos-eh.yml"
-COMMIT = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
-
-
-def tracked_sha(path):
-    return hashlib.sha256(verify.git_blob(REPO, COMMIT, path)).hexdigest()
+ARCHIVED = HERE / "macos-eh-v1"
 
 
 def validate_workflow(workflow):
     triggers = workflow["on"]
-    assert triggers == {"workflow_dispatch": "", "push": {"branches": ["codex/23a-ollvm-probe"]}}
+    assert triggers == {"workflow_dispatch": ""}
     assert workflow["permissions"] == {"contents": "read"}
     assert workflow["concurrency"] == {"group": "ollvm-macos-eh-${{ github.ref }}", "cancel-in-progress": "false"}
     job, = workflow["jobs"].values()
@@ -56,6 +52,8 @@ def validate_workflow(workflow):
                   '"$EH_ROOT/xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json"'):
         assert token in prepare, token
     assert "-p xiao-runtime --lib -j 2" in steps["build"]["run"]
+    assert '"$recipe/prepare-macos-product.py"' in prepare
+    assert "control.xiao" in prepare
     assert 'cd "$EH_ROOT/xiao"' in steps["build"]["run"]
     assert "probe-macos-eh.py" in steps["probe"]["run"]
     assert "verify-macos-eh.py" in steps["verify"]["run"]
@@ -74,152 +72,262 @@ def validate_workflow(workflow):
 def reject(fn, label):
     try:
         fn()
-    except (AssertionError, KeyError, ValueError):
+    except (AssertionError, KeyError, OSError, ValueError):
         print(f"rejected {label}")
     else:
         raise AssertionError(label)
 
 
 def fixture(receipt, sjlj_status):
-    receipt.mkdir()
+    # Keep genuine prepare records as anchors, synthesize only successful/rejected candidate CLI branches.
+    shutil.copytree(ARCHIVED, receipt)
+    if sjlj_status == "not_run":
+        return
     setup = receipt / "setup/prepare"
-    setup.mkdir(parents=True)
-    (receipt / "setup/source-tar.sha256").write_text("0" * 64 + "  source.tar\n", encoding="utf-8")
-    identity = load(REPO / RECIPE / "source-identity.json")
-    write(setup / "source-identity.json", identity)
-    manifest = load(REPO / MANIFEST)
-    path = "/tool/bin/opt"
-    fixed_plugin = "/work/prepare-work/plugin-build/Obfuscator.dylib"
-    fixed_sha, runtime_sha = "a" * 64, "b" * 64
-    manifest.update(build_state="ready", link_directories=["/sdk/MacOSX.sdk/usr/lib"],
-                    files=[{"role": role, "path": "/tool/bin/" + name, "sha256": "1" * 64}
-                           for role, name in (("opt", "opt"), ("clang", "clang-23"),
-                                              ("llvm-as", "llvm-as"), ("llc", "llc"))]
-                    + [{"role": "plugin", "sha256": fixed_sha, "path": fixed_plugin}])
-    write(setup / "compiled-macos-manifest.json", manifest)
-    deps = "\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0)\n"
-    write(setup / "dependencies.json", [{"path": fixed_plugin, "otool": fixed_plugin + ":\n" + deps}])
-    runtime = "/work/target/release/libxiao_runtime.a"
-    core = "/work/target/debug/xiao-core"
-    cases, commands = {}, {}
-    data = {"schema_version": 1, "batch": "23C-MACOS-EH", "host": {"system": "Darwin", "arch": "arm64"},
-            "commit": COMMIT, "policy": POLICY, "release_authorized": False,
-            "template_manifest_sha256": tracked_sha(MANIFEST), "sample_sha256": tracked_sha(SAMPLE),
-            "source_inventory_sha256": tracked_sha(RECIPE / "source-files.json"),
-            "source_archive_sha256": "0" * 64,
-            "source_identity": identity, "verified_source_files": 282,
-            "fixed_manifest_sha256": sha(setup / "compiled-macos-manifest.json"),
-            "runtime": {"path": runtime, "sha256": runtime_sha, "bytes": 10},
-            "fixed_materials": {row["path"]: row["sha256"] for row in manifest["files"]} | {runtime: runtime_sha},
-            "baseline": {"status": "success", "core_sha256": "4" * 64},
-            "candidates": cases, "commands": commands, "fixed_sources_and_materials_match_before_after": True,
-            "complete": sjlj_status in {"success", "rejected"},
-            "eh_loader_negative_observed": sjlj_status == "rejected"}
+    manifest = load(setup / "compiled-macos-manifest.json")
+    data = load(receipt / "summary.json")
+    data.update(complete=True, eh_loader_negative_observed=sjlj_status == "rejected")
+    commands = data["commands"]
+    dwarf = data["candidates"]["dwarf"]
+    plugin = {**dwarf["plugin"], "sha256": "7" * 64,
+              "path": dwarf["plugin"]["path"].replace("/dwarf-build/", "/sjlj-build/")}
+    sjlj = {**dwarf, "flag": CANDIDATES["sjlj"], "status": sjlj_status, "plugin": plugin,
+            "core_sha256": "9" * 64, "independent_opt": "sjlj-opt"}
+    data["candidates"]["sjlj"] = sjlj
+    manifest_file = receipt / "sjlj-manifest.json"
+    write(manifest_file, with_plugin(manifest, plugin))
+    sjlj["manifest_sha256"] = sha(manifest_file)
 
-    def cmd(label, argv, exit=0, stdout=b"", stderr=b"", cwd="/work/probe-work"):
-        row = {"argv": argv, "stdout": label + ".stdout.log", "stderr": label + ".stderr.log",
-               "cwd": cwd, "timed_out": False, "exit": exit, "seconds": .1}
-        (receipt / row["stdout"]).write_bytes(stdout)
-        (receipt / row["stderr"]).write_bytes(stderr)
+    def clone(phase, **changes):
+        source = "dwarf-" + phase
+        label = "sjlj-" + phase
+        row = copy.deepcopy(commands[source])
+        row["argv"] = [arg.replace("/dwarf-build", "/sjlj-build").replace("dwarf-plain", "sjlj-plain")
+                       for arg in row["argv"]]
+        for stream in ("stdout", "stderr"):
+            row[stream] = label + "." + stream + ".log"
+            original = (receipt / commands[source][stream]).read_bytes()
+            (receipt / row[stream]).write_bytes(original.replace(b"/dwarf-build", b"/sjlj-build"))
+        row.update(changes)
         commands[label] = row
         return row
 
-    def cli(label, core_sha, *, obf=True, ok=True, plugin_sha=None, hit=False):
-        output = "/work/probe-work/obfuscated" if obf else "/work/probe-work/" + label
-        argv = ["/bin/bun", "/repo/cli/ts/src/main.ts", "build", "/work/probe-work/control.xiao", "-o",
-                output, "-O0", "--json"] + (["-fla", "--obf-seed", "1"] if obf else [])
-        if ok:
-            response = {"type": "result", "operation": "build", "exit_code": 0}
-        else:
-            response = {"type": "error", "exit_code": 2,
-                        "error": {"code": "X11-CLI-OBF-004", "phase": "obfuscation"}}
-        fields = {"core_sha256": core_sha, "exe_sha256": "5" * 64,
-                  "overrides": {"XIAO_CORE_PATH": core, "XIAO_RUNTIME_LIBRARY": runtime, "XIAO_OPT": path,
-                                "XIAO_CLANG": "/tool/bin/clang-23", "XIAO_LLVM_AS": "/tool/bin/llvm-as",
-                                "XIAO_LLC": "/tool/bin/llc"}}
-        if obf and ok:
-            identity = {"core_sha256": core_sha, "budget_policy": POLICY, "config": {"passes": ["fla"], "seed": "1"},
-                        "source_sha256": data["sample_sha256"],
-                        "tools": {"files": [{"role": "plugin", "sha256": plugin_sha}]},
-                        "runtime_link_inputs": {"archives": [{"sha256": runtime_sha}]},
-                        "report": {"passes": [{"pass": "fla", "functions": [{"transformations": 2}]}]}}
-            fields.update(cache_hit=hit, identity_sha256=verify.digest(identity))
-            response["value"] = {"value": json.dumps({"published": True, "cache_hit": hit,
-                                                     "identity_sha256": fields["identity_sha256"]})}
-            write(receipt / f"{label}.identity.json", identity)
-        if not ok:
-            fields.update(code=response["error"]["code"], stage=response["error"]["phase"])
-        row = cmd(label, argv, response["exit_code"], json.dumps(response).encode())
-        row.update(fields)
-        if ok:
-            cmd(label + "-run", [output], stdout=STDOUT)
-        return row
-
-    cmd("fixed-core", ["cargo", "build"])
-    cli("fixed-plain", "4" * 64, obf=False)
-    fixed = cli("fixed-initial", "4" * 64, plugin_sha=fixed_sha)
-    for model, flag in CANDIDATES.items():
-        status = "success" if model == "dwarf" else sjlj_status
-        case = cases[model] = {"flag": flag, "status": status}
-        build = f"/work/candidates/{model}-build"
-        cmd(model + "-configure", ["cmake", "-S", f"/work/candidates/{model}-wrapper",
-                                   "-B", build, "-DCMAKE_OSX_ARCHITECTURES=arm64"], cwd="/work/candidates")
-        if status == "not_run":
-            case["stopped_at"] = "plugin_build"
-        cmd(model + "-build", ["cmake", "--build", build, "--target", "Obfuscator", "--verbose", "-j", "2"],
-            int(status == "not_run"), cwd="/work/candidates")
-        source = "/work/observed-source/"
-        translation_units = ["ObfuscationConfig.cpp", "PluginEntry.cpp"] + [f"fixture{i}.cpp" for i in range(49)]
-        write(receipt / f"{model}-compile-commands.json",
-              [{"file": source + filename, "command": shlex.join(
-                  ["/tool/bin/clang++", "-stdlib=libc++", "-fexceptions", flag, "-c", source + filename])}
-               for filename in translation_units])
-        case["cpp_commands"] = 51
-        if status == "not_run":
-            continue
-        plugin = case["plugin"] = {
-            "path": f"{build}/fixed-source/Obfuscator.dylib", "bytes": 10,
-            "sha256": ("6" if model == "dwarf" else "7") * 64,
-            "arch": "arm64", "undefined_eh_symbols": ["___gxx_personality_sj0"],
-            "dependencies": ["/usr/lib/libc++.1.dylib"], "dependencies_match_fixed": True}
-        compiled = receipt / f"{model}-manifest.json"
-        write(compiled, with_plugin(manifest, plugin))
-        case.update(manifest_sha256=sha(compiled), core_sha256=("8" if model == "dwarf" else "9") * 64,
-                    independent_opt=model + "-opt")
-        cmd(model + "-arch", ["/usr/bin/lipo", "-archs", plugin["path"]], stdout=b"arm64\n")
-        cmd(model + "-symbols", ["/tool/bin/llvm-nm", "--extern-only", plugin["path"]],
-            stdout=b"0000 T _llvmGetPassPluginInfo\n U ___gxx_personality_sj0\n")
-        cmd(model + "-dependencies", ["/usr/bin/otool", "-L", plugin["path"]],
-            stdout=(plugin["path"] + ":\n" + deps).encode())
-        cmd(model + "-core", ["cargo", "build"])
-        rejected = status == "rejected"
-        stderr = (f"LLVM ERROR: Could not load library '{plugin['path']}': dlopen: "
-                  "symbol not found in flat namespace '___gxx_personality_sj0'").encode() if rejected else b""
-        opt = cmd(model + "-opt", [path, "-load-pass-plugin=" + plugin["path"], "-passes=verify",
-                  "-disable-output", "/work/opt-diagnostics/loader-control.ll"], int(rejected), stderr=stderr,
-                  cwd="/work/opt-diagnostics")
-        opt["missing_symbol"] = "___gxx_personality_sj0" if rejected else None
-        plain = cli(model + "-plain", case["core_sha256"], obf=False)
-        initial = cli(model + "-initial", case["core_sha256"], ok=not rejected, plugin_sha=plugin["sha256"])
-        if rejected:
-            cache = {fixed["identity_sha256"] + "/artifact": fixed["exe_sha256"],
-                     fixed["identity_sha256"] + "/success.json": "e" * 64}
-            case["protection"] = {"old_exe_sha256_before": plain["exe_sha256"],
-                                  "old_exe_sha256_after": plain["exe_sha256"], "cache_before_files": cache,
-                                  "cache_after_files": cache, "no_new_ir_or_bc": True, "no_staging": True}
-            cmd(model + "-preserved-run", [initial["argv"][5]], stdout=STDOUT)
-        else:
-            cli(model + "-repeat", case["core_sha256"], plugin_sha=plugin["sha256"], hit=True)
+    for phase in ("build", "arch", "symbols", "dependencies", "core", "plain-run"):
+        clone(phase)
+    plain = clone("plain", core_sha256=sjlj["core_sha256"])
+    opt = clone("opt")
+    if sjlj_status == "rejected":
+        symbol = "___gxx_personality_sj0"
+        plugin["undefined_eh_symbols"] = [symbol]
+        (receipt / "sjlj-symbols.stdout.log").write_bytes(f"0000 T _llvmGetPassPluginInfo\n U {symbol}\n".encode())
+        opt.update(exit=1, missing_symbol=symbol)
+        (receipt / opt["stderr"]).write_bytes(
+            f"LLVM ERROR: Could not load library '{plugin['path']}': symbol not found: {symbol}\n".encode())
+        initial = clone("initial", core_sha256=sjlj["core_sha256"], exit=2, code="X11-CLI-OBF-004", stage="obfuscation")
+        write(receipt / initial["stdout"], {"type": "error", "exit_code": 2,
+                                          "error": {"code": initial["code"], "phase": initial["stage"]}})
+        fixed = commands["fixed-initial"]
+        cache = {fixed["identity_sha256"] + "/artifact": fixed["exe_sha256"],
+                 fixed["identity_sha256"] + "/success.json": "e" * 64}
+        sjlj["protection"] = {"old_exe_sha256_before": plain["exe_sha256"],
+                              "old_exe_sha256_after": plain["exe_sha256"], "cache_before_files": cache,
+                              "cache_after_files": cache, "no_new_ir_or_bc": True, "no_staging": True}
+        preserved = clone("initial-run")
+        commands["sjlj-preserved-run"] = commands.pop("sjlj-initial-run")
+        for stream in ("stdout", "stderr"):
+            (receipt / preserved[stream]).rename(receipt / f"sjlj-preserved-run.{stream}.log")
+            preserved[stream] = f"sjlj-preserved-run.{stream}.log"
+    else:
+        for phase in ("initial", "repeat"):
+            row = clone(phase, core_sha256=sjlj["core_sha256"])
+            identity = load(receipt / f"dwarf-{phase}.identity.json")
+            identity["core_sha256"] = sjlj["core_sha256"]
+            next(entry for entry in identity["tools"]["files"] if entry["role"] == "plugin")["sha256"] = plugin["sha256"]
+            row["identity_sha256"] = verify.digest(identity)
+            response = load(receipt / row["stdout"])
+            published = json.loads(response["value"]["value"])
+            published["identity_sha256"] = row["identity_sha256"]
+            response["value"]["value"] = json.dumps(published)
+            write(receipt / row["stdout"], response)
+            write(receipt / f"sjlj-{phase}.identity.json", identity)
+            clone(phase + "-run")
     write(receipt / "summary.json", data)
-    return data
+
+
+def workflow_contract():
+    workflow = yaml.load(workflow_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    validate_workflow(workflow)
+    for label, wrong in (
+        ("missing workflow_dispatch", {}),
+        ("temporary push trigger", {"workflow_dispatch": "", "push": {"branches": ["codex/23a-ollvm-probe"]}}),
+        ("push-only trigger", {"push": {"branches": ["codex/23a-ollvm-probe"]}}),
+        ("extra pull_request trigger", {"workflow_dispatch": "", "pull_request": ""}),
+    ):
+        reject(lambda: validate_workflow({**workflow, "on": wrong}), label)
+    print("workflow: macos-15 arm64 guard, dispatch-only, isolated prepare, bounded always upload")
+
+
+def reindex(receipt):
+    rows = []
+    for path in sorted(receipt.rglob("*"), key=lambda item: item.relative_to(receipt).as_posix()):
+        rel = path.relative_to(receipt).as_posix()
+        if path.is_file() and rel not in {"index.json", "README.md"}:
+            rows.append({"path": rel, "bytes": path.stat().st_size, "sha256": sha(path)})
+    write(receipt / "index.json", {"schema_version": 1, "files": rows})
+
+
+def offline_partial_contract(root):
+    receipt = root / "partial"
+    shutil.copytree(ARCHIVED, receipt)
+    result = verify.verify_artifact(receipt, REPO)
+    assert result == {"complete": False, "candidate_statuses": {"dwarf": "success", "sjlj": "not_run"},
+                      "eh_loader_negative_observed": False}
+    print("archived partial: root README accepted, original receipt valid and incomplete")
+    (receipt / "extra.md").write_text("extra", encoding="utf-8")
+    reject(lambda: verify.verify_index(receipt), "unindexed extra Markdown")
+    (receipt / "extra.md").unlink()
+    (receipt / "README.md").write_bytes(b"-----BEGIN PRIVATE KEY-----\nsynthetic\n")
+    reject(lambda: verify.verify_index(receipt), "private marker in excluded README")
+    shutil.copyfile(ARCHIVED / "README.md", receipt / "README.md")
+
+    def restore(name):
+        shutil.copyfile(ARCHIVED / name, receipt / name)
+        shutil.copyfile(ARCHIVED / "index.json", receipt / "index.json")
+
+    def alter(name, keys, value):
+        item = load(receipt / name)
+        parent = item
+        for key in keys[:-1]:
+            parent = parent[key]
+        parent[keys[-1]] = value
+        write(receipt / name, item)
+        reindex(receipt)
+        verify.verify_index(receipt)
+        reject(lambda: verify.verify_artifact(receipt, REPO), f"reindexed partial {name}/{'.'.join(map(str, keys))}")
+        restore(name)
+
+    for name, keys, value in (
+        ("ci.json", ("sha",), "f" * 40),
+        ("ci.json", ("runner", "os"), "Linux"),
+        ("ci.json", ("runner", "arch"), "X64"),
+        ("ci.json", ("image", "os"), "macos14"),
+        ("ci.json", ("image", "version"), "20261216.0602.2"),
+        ("ci.json", ("outcomes", "probe"), "success"),
+        ("ci.json", ("outcomes", "verify"), "success"),
+        ("ci.json", ("complete",), True),
+        ("ci.json", ("eh_loader_negative_observed",), True),
+        ("verification.json", ("candidate_statuses", "sjlj"), "success"),
+        ("verification.json", ("evidence_valid",), False),
+        ("verification.json", ("complete",), True),
+        ("verification.json", ("eh_loader_negative_observed",), True),
+        ("summary.json", ("baseline", "core_sha256"), "e" * 64),
+        ("summary.json", ("candidates", "dwarf", "core_sha256"), "e" * 64),
+        ("summary.json", ("candidates", "dwarf", "plugin", "sha256"), "e" * 64),
+        ("summary.json", ("source_inventory_sha256",), "e" * 64),
+        ("summary.json", ("fixed_manifest_sha256",), "e" * 64),
+        ("summary.json", ("source_archive_sha256",), "e" * 64),
+        ("summary.json", ("complete",), True),
+        ("summary.json", ("evidence_valid",), False),
+        ("summary.json", ("eh_loader_negative_observed",), True),
+        ("setup/prepare/host.json", ("uname",), "Darwin synthetic x86_64"),
+        ("setup/prepare/dependencies.json", (0, "sha256"), "e" * 64),
+        ("setup/prepare/brew-dependency-formulae.json", ("lld", "info", "formulae", 0, "installed", 0,
+                                                     "poured_from_bottle"), False),
+    ):
+        alter(name, keys, value)
+    name = "setup/tools.log"
+    log = (receipt / name).read_bytes()
+    commit, _, tail = log.partition(b"\n")
+    assert len(commit) == 40
+    (receipt / name).write_bytes(b"e" * 40 + b"\n" + tail)
+    reindex(receipt)
+    verify.verify_index(receipt)
+    reject(lambda: verify.verify_artifact(receipt, REPO), "reindexed runner Git HEAD")
+    restore(name)
+
+    # Replacing both claimed archive digests cannot change the archive at the recorded commit.
+    name = "setup/source-tar.sha256"
+    (receipt / name).write_bytes(b"a" * 64 + (receipt / name).read_bytes()[64:])
+    summary = load(receipt / "summary.json")
+    summary["source_archive_sha256"] = "a" * 64
+    write(receipt / "summary.json", summary)
+    reindex(receipt)
+    verify.verify_index(receipt)
+    reject(lambda: verify.verify_artifact(receipt, REPO), "reindexed coordinated archive hash change")
+    restore(name)
+    restore("summary.json")
+
+    # Keep summary and fixed manifest internally consistent, but change a pinned entry.
+    name = "setup/prepare/compiled-macos-manifest.json"
+    manifest = load(receipt / name)
+    entry = next(entry for entry in manifest["files"] if entry["role"] == "plugin")
+    entry["sha256"] = "e" * 64
+    write(receipt / name, manifest)
+    summary = load(receipt / "summary.json")
+    summary["fixed_materials"][entry["path"]] = entry["sha256"]
+    summary["fixed_manifest_sha256"] = sha(receipt / name)
+    write(receipt / "summary.json", summary)
+    host_name = "setup/prepare/host.json"
+    host = load(receipt / host_name)
+    host["manifest_sha256"] = summary["fixed_manifest_sha256"]
+    write(receipt / host_name, host)
+    reindex(receipt)
+    verify.verify_index(receipt)
+    reject(lambda: verify.verify_artifact(receipt, REPO), "reindexed fixed plugin with changed prepare manifest")
+    restore(name)
+    restore("summary.json")
+    restore(host_name)
+    (receipt / "verification.json").unlink()
+    reindex(receipt)
+    verify.verify_index(receipt)
+    reject(lambda: verify.verify_artifact(receipt, REPO), "reindexed partial missing saved verification")
+
+
+def manual_command_contract(root):
+    command = re.search(r"(?ms)^```bash\n(.*?)^```$", (HERE / "commands.md").read_text(encoding="utf-8"))[1]
+    harness = r"""
+export EH_ROOT="$(pwd)/eh"
+export GITHUB_WORKSPACE="$PWD" OBF_SDK="$PWD/sdk"
+mkdir -p "$EH_ROOT/raw"
+python3() {
+  case "$1" in
+    */probe-macos-eh.py) printf 'probe\n' >> "$EH_ROOT/calls"; return "$TEST_PROBE" ;;
+    */verify-macos-eh.py)
+      printf 'verify\n' >> "$EH_ROOT/calls"
+      printf 'synthetic\n' > "$EH_ROOT/raw/verification.json"
+      return "$TEST_VERIFY" ;;
+    */finalize-macos-eh.py)
+      printf 'finalize\n' >> "$EH_ROOT/calls"
+      printf '%s %s %s %s\n' "$PREPARE_OUTCOME" "$BUILD_OUTCOME" "$PROBE_OUTCOME" "$VERIFY_OUTCOME" > "$EH_ROOT/outcomes"
+      return "$TEST_FINALIZE" ;;
+  esac
+  return 127
+}
+"""
+    for name, codes, expected_exit, outcomes in (
+        ("complete", (0, 0, 0), 0, "success success success success"),
+        ("partial", (1, 1, 1), 1, "success success failure failure"),
+        ("verify-failure", (0, 7, 1), 7, "success success success failure"),
+        ("finalize-failure", (0, 0, 3), 3, "success success success success"),
+    ):
+        work = root / ("shell-" + name)
+        work.mkdir()
+        env = dict(os.environ, TEST_PROBE=str(codes[0]), TEST_VERIFY=str(codes[1]), TEST_FINALIZE=str(codes[2]))
+        result = subprocess.run(["bash", "--noprofile", "--norc"], input=harness + command, cwd=work,
+                                env=env, text=True, capture_output=True, timeout=20)
+        assert result.returncode == expected_exit, (name, result)
+        assert (work / "eh/calls").read_text().splitlines() == ["probe", "verify", "finalize"]
+        assert (work / "eh/outcomes").read_text().strip() == outcomes
+        assert (work / "eh/raw/verification.json").is_file()
+        assert result.stdout.strip() == f"probe={codes[0]} verify={codes[1]} finalize={codes[2]}"
+        print(f"manual commands {name}: ran probe, verify and finalize; exit {expected_exit}")
 
 
 def main():
-    workflow = yaml.load(workflow_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    validate_workflow(workflow)
-    for wrong in ({"workflow_dispatch": ""}, {"push": {"branches": ["main"]}}, {"pull_request": ""}):
-        reject(lambda: validate_workflow({**workflow, "on": wrong}), str(wrong))
-    print("workflow: macos-15 arm64 guard, branch trigger, isolated prepare, bounded always upload")
+    workflow_contract()
+    if sys.argv[1:] == ["--workflow-only"]:
+        return
+    assert not sys.argv[1:]
 
     with tempfile.TemporaryDirectory(prefix="xiao-macos-eh-contracts-") as directory:
         root = Path(directory)
@@ -238,11 +346,13 @@ def main():
 
         for status in ("success", "rejected", "not_run"):
             receipt = root / status
-            data = fixture(receipt, status)
+            fixture(receipt, status)
             result = verify.verify_pipeline(receipt, REPO)
             assert result["complete"] is (status != "not_run")
             assert result["eh_loader_negative_observed"] is (status == "rejected")
             print(f"synthetic {status}: {result}")
+        offline_partial_contract(root)
+        manual_command_contract(root)
 
         receipt = root / "rejected"
         data = load(receipt / "summary.json")
@@ -253,7 +363,7 @@ def main():
             ("negative flag removed", lambda item: item.update(eh_loader_negative_observed=False)),
             ("wrong core identity", lambda item: item["commands"]["sjlj-initial"].update(core_sha256="0" * 64)),
             ("candidate build inside CLI work", lambda item: item["commands"]["sjlj-configure"].update(
-                cwd="/work/probe-work")),
+                cwd=item["commands"]["fixed-initial"]["cwd"])),
         ):
             changed = copy.deepcopy(data)
             mutate(changed)
@@ -274,13 +384,23 @@ def main():
         data["complete"] = False
         write(partial / "summary.json", data)
 
+        original_ci = load(ARCHIVED / "ci.json")
         env = {name.upper() + "_OUTCOME": "success" for name in finalize.OUTCOMES}
-        env.update(RUNNER_OS="macOS", RUNNER_ARCH="ARM64", GITHUB_SHA=COMMIT, GITHUB_RUN_ID="1",
-                   GITHUB_RUN_ATTEMPT="2")
+        env.update(RUNNER_OS="macOS", RUNNER_ARCH="ARM64", GITHUB_SHA=original_ci["sha"],
+                   GITHUB_RUN_ID=original_ci["run_id"], GITHUB_RUN_ATTEMPT=original_ci["run_attempt"],
+                   ImageOS=original_ci["image"]["os"], ImageVersion=original_ci["image"]["version"])
         verified = verify.verify_pipeline(receipt, REPO)
-        write(receipt / "verification.json", dict(verified, evidence_valid=True))
+        saved = dict(verified, schema_version=1, evidence_valid=True, release_authorized=False)
+        write(receipt / "verification.json", saved)
+        write(receipt / "verify.stdout.log", saved)
+        commands = load(receipt / "summary.json")["commands"]
+        log_lines = [json.dumps({"ci_context": runner_context(env)})]
+        log_lines.extend(f"{label} {row['exit']} {row['seconds']}" for label, row in commands.items())
+        (receipt / "probe.stdout.log").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
         upload = root / "upload"
-        assert finalize.stage(receipt, upload, env)["complete"]
+        raw = root / "synthetic-raw"
+        shutil.copytree(receipt, raw, ignore=shutil.ignore_patterns("ci.json", "index.json", "omitted.json", "README.md"))
+        assert finalize.stage(raw, upload, env)["complete"]
         assert verify.verify_index(upload)["eh_loader_negative_observed"] is True
         imported = subprocess.run([sys.executable, str(MAC / "verify-macos-eh.py"), "--receipt", str(upload),
                                   "--repo", str(REPO), "--artifact"], capture_output=True, text=True, timeout=20)
@@ -293,15 +413,18 @@ def main():
         (partial / "private.key").write_bytes(b"fake")
         (partial / "plugin.dylib").write_bytes(b"fake")
         bad = root / "bounded-partial"
-        ci = finalize.stage(partial, bad, {**env, "PROBE_OUTCOME": "failure", "VERIFY_OUTCOME": "failure"})
+        raw = root / "partial-raw"
+        shutil.copytree(partial, raw, ignore=shutil.ignore_patterns("ci.json", "index.json", "omitted.json", "README.md"))
+        ci = finalize.stage(raw, bad, {**env, "PROBE_OUTCOME": "failure", "VERIFY_OUTCOME": "failure"})
         assert not ci["complete"] and ci["omitted_count"] == 4
         assert all(not (bad / name).exists() for name in ("large.log", "opaque.log", "private.key", "plugin.dylib"))
         assert verify.verify_index(bad)["complete"] is False
         empty = root / "empty-build-receipt"
         ci = finalize.stage(root / "missing-raw", empty, {**env, "PREPARE_OUTCOME": "failure"})
         assert not ci["complete"] and verify.verify_index(empty)["complete"] is False
+        reject(lambda: verify.verify_artifact(empty, REPO), "missing summary cannot establish valid evidence")
         print("always collection: partial artifacts indexed; private, binary and exact-1MiB inputs omitted")
-    print("PASS local contracts. macOS execution: not_run")
+    print("PASS local contracts. Archived macOS partial replayed; no new macOS run.")
 
 
 if __name__ == "__main__":

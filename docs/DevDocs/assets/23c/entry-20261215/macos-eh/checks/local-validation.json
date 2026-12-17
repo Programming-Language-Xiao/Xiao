@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "batch": "23C-MACOS-EH-FIX",
+  "head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+  "host": "Windows",
+  "repaired_findings": [
+    "C30",
+    "C31",
+    "C32",
+    "C33"
+  ],
+  "macos_new_run": "not_run",
+  "archived_receipt": "macos-eh-v1",
+  "archived_run": "50091427118",
+  "archive_original_bytes_preserved": true,
+  "history": [
+    "contracts-push-era.log",
+    "actionlint-push-era.log",
+    "validation.json"
+  ],
+  "release_authorized": false,
+  "checks": {
+    "py_compile": {
+      "files": 5,
+      "exit": 0,
+      "log": "py-compile.log"
+    },
+    "actionlint": {
+      "version": "1.7.7",
+      "exit": 0,
+      "log": "actionlint.log"
+    },
+    "workflow_contract": {
+      "trigger": "workflow_dispatch",
+      "exit": 0,
+      "log": "workflow-contract.log"
+    },
+    "contracts": {
+      "exit": 0,
+      "scope": "archived replay plus temporary fixtures",
+      "log": "contracts.log"
+    },
+    "artifact_replay": {
+      "complete": false,
+      "exit": 0,
+      "eh_loader_negative_observed": false,
+      "verifier_exit": 1,
+      "evidence_valid": true,
+      "candidate_statuses": {
+        "sjlj": "not_run",
+        "dwarf": "success"
+      },
+      "log": "artifact-verify.log"
+    },
+    "check:docs": {
+      "log": "check-docs.log",
+      "exit": 0
+    },
+    "check:usedocs": {
+      "log": "check-usedocs.log",
+      "exit": 0
+    },
+    "check:layout": {
+      "log": "check-layout.log",
+      "exit": 0
+    },
+    "git_diff_check": {
+      "exit": 0
+    },
+    "protected_tracked_paths": {
+      "exit": 0
+    }
+  },
+  "largest_file_bytes": 190563,
+  "all_files_under_1mib": true
+}

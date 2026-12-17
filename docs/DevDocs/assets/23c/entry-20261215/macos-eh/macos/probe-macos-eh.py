@@ -14,7 +14,7 @@ import sys
 import time
 
 from eh_evidence import (CANDIDATES, MANIFEST, RECIPE, SAMPLE, MAX_FILE, POLICY, STDOUT,
-                         cache_snapshot, eh_symbol, is_eh_rejection, load, missing_symbol, sha,
+                         cache_snapshot, eh_symbol, is_eh_rejection, load, missing_symbol, runner_context, sha,
                          with_plugin, write)
 
 
@@ -57,6 +57,7 @@ def main():
     fixed = load(compiled)
     checkout = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True, timeout=20).strip()
     assert checkout == os.environ["GITHUB_SHA"], "prepare and CLI checkout must identify the same commit"
+    print(json.dumps({"ci_context": runner_context(os.environ)}), flush=True)
     original_manifest_sha = sha(repo / MANIFEST)
     assert sha(snapshot / MANIFEST) == sha(compiled)
     assert fixed["llvm"] == "23.1.7" and fixed["host"] == "macos-aarch64" and fixed["build_state"] == "ready"

@@ -43,6 +43,14 @@ def write(path, data):
     temporary.replace(path)
 
 
+def runner_context(env):
+    return {
+        "sha": env.get("GITHUB_SHA", ""),
+        "runner": {"os": env.get("RUNNER_OS"), "arch": env.get("RUNNER_ARCH")},
+        "image": {"os": env.get("ImageOS"), "version": env.get("ImageVersion")},
+    }
+
+
 def with_plugin(manifest, plugin):
     return {**manifest, "files": [
         {**entry, "path": plugin["path"], "sha256": plugin["sha256"]} if entry["role"] == "plugin" else entry
