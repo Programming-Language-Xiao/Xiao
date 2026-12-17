@@ -713,3 +713,53 @@ R8 仍缺真实 CLI 的 64 根、20,000 条目、16 层、2 GiB 库存配额以�
 本地 `3e7db3f4`、`30f5f5b5`、`d55d0a4e` 相对远端跟踪引用 `26d527f5` 领先三笔。按提交查询均无 CI 运行，待中枢推送后核对。前轮六项 CLI 配额拒绝证据有效。R8 仍为 `partially_closed`，真实 CLI 库存与查找上限、macOS SDK/HTTP 与整构建资源硬边界仍待补证。R2、R3、R5 仍是高残余阻断，R4、R7 的剩余证据要求沿用 REVIEW-8。
 
 结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-9 · 2026-12-17 · d8ec352f
+
+**接受本轮 macOS arm64 SDK 库存与 HTTP/TLS 正向复验证据。R8 仍为 `partially_closed`。** 受审及证据提交为 `d8ec352f037b8af079c114dc00ac4449d45a48f2`，真机运行代码为 `d79697f1aa3a0c62c982fa079119ba28d4103050`。前轮 `d55d0a4e` 的复审由 `67014fd4` 收录，以下为本轮增量。[结构化复审](review.json)
+
+首次 TLS run `50015478817` 的两份 ZIP 摘要均匹配 GitHub。两套探针首个 FLA 构建均 exit 2、`X11-CLI-OBF-003/link-input-outside-manifest-roots`，均未完成。TLS v1 在拒绝前留有 11 条运行记录，edge 为 0。临时诊断 run `50018686561` 报告 136 个链接，其中 34 个文件别名的规范目标离开 `usr/lib`，仍落在同一 SDK 的 `System/Library`，另有 3 个目录别名。34 个文件别名的相对名全部出现在修复后的两份库存中，包括 `libblas.tbd`、`libtcl.tbd`、`libkrb5.tbd` 和 `libtkstub8.5.a`。[首次 TLS 运行](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50015478817) · [SDK 诊断运行](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50018686561)
+
+修复后的 run `50019163439` attempt 1 在 `macos-15` arm64、Xcode 16.4 上成功。TLS 和 edge artifact 的 ZIP SHA 与 GitHub API 及上传日志一致，解包的 184 和 227 份文件均与导入的 Git blob 逐字节相同，两个 index 的 409 条长度及 SHA 也逐项匹配。最大单文件为 207,099 B，未发现私钥文件名或 PEM 私钥标记。超过 1 MiB 的两个 fixture 归档在 `omitted.json` 中保留长度和摘要。[成功运行](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50019163439) · [证据目录](../../../23c/entry-20261215/r8-bounds/macos-r8-v1/README.md)
+
+两套回执的准备、构建、fixture、探针及核验均成功，`complete=true`。本地离线重跑两份核验脚本均退出 0。v1 为 9 次构建、55 条运行和 2 条能力拒绝，覆盖 plain、FLA、BCF、SUB 与三 pass。edge 为 5 次构建、85 条运行和 2 条能力拒绝，覆盖错误 SAN、8 类 close/drain 场景和三组四并发，其中 24 条只断言与 plain 一致。每个混淆变体有 miss→hit 回执。12 份嵌入身份的 SHA 重算与 CLI 回执一致，均绑定 HTTP 组件、Runtime/HTTP 归档和单个 1,030 文件的 SDK 搜索库存。该覆盖限于固定 fixture 与样本。[TLS 核验](../../../23c/entry-20261215/r8-bounds/macos-r8-v1/tls/verification.json) · [edge 核验](../../../23c/entry-20261215/r8-bounds/macos-r8-v1/edge/verification.json)
+
+- **C20 · 中，开放。** `SearchRoots::contains` 在 macOS 上对原搜索根及各根最近的 `.sdk` 祖先做路径组件判断。该判断也用于直接输入和递归脚本。独立提取谓词并在 WSL 的临时符号链接树中强制 macOS 分支，确认可匹配 SDK 内非库存别名的路径，例如 `usr/include` 下的规范文件。两 SDK 均配置时，从第一 SDK 指向第二 SDK 的文件别名也会匹配。未配置的兄弟 SDK、同前缀目录及最终规范目标在准入区外的目录别名被拒绝。固定 manifest 只有一个 SDK，链接器搜索目录与库存递归仍限定在原 `usr/lib`，选中的输入仍做摘要和格式检查。建议明确准入应覆盖整个 SDK 还是仅覆盖库存文件别名，并补 macOS 真机负例。现有真机回执验证的是正向路径，谓词复测未运行 macOS 产品 CLI。[路径判定](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L52) · [输入绑定](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs#L36)
+- **C21 · 低，开放。** maintenance 首跑失败的是 `b8_2_http_server`。其原始 artifact 记录 exit 101，accepted socket 的收发缓冲合计 653,696 B，超过 524,288 B 断言。该 job 于 09:24:01 UTC 结束，TLS job 于 09:24:17 UTC 开始。首跑与这次 TLS job 无重叠，README 的并行资源争用归因缺少依据。原样保留首跑失败及第二轮通过，记为一次间歇性失败，原因待查。[首跑 job](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50019163554/job/154187904443) · [复验 job](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50019163554/job/154201087110)
+
+非 macOS 的 `.sdk` 补充条件恒不成立。独立重跑库存和链接文本专项，Windows 16 项通过、1 项忽略，WSL 19 项通过、2 项忽略。`d79697f1` 的 gates `50019163506` 成功，maintenance `50019163554` 第二轮六个作业均成功。`d8ec352f` 的 gates `50023367108` 成功。临时 SDK 诊断 workflow 已删除，TLS workflow 当前仅 `workflow_dispatch`，文件内容与 `d55d0a4e` 一致。旧 R8 原始证据一致，父 README 增加了本轮链接。[代码 gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50019163506) · [证据 gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50023367108)
+
+R8 仍缺实际 CLI 的 64 根、20,000 条目、16 层、2 GiB 库存和 65,536 次查找上限拒绝，另缺独立脚本引用及单文件尺寸边界、阻塞 I/O 可抢占性和整构建 RSS 硬上界。R2 全依赖与材料变化缓存矩阵、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名及具名终审仍是高残余阻断。R4 的 macOS 1B、EH 装载和完整故障与生命周期、断电证据，以及 R7 的 TAPI/系统 dylib 闭包继续保留。结论维持 `restricted_23c_continuation_23d_documentation_only`。23E 仍阻断，完整 23B、23C 签收和发布授权均为 `false`。
+
+## 23C-REVIEW-9b · 2026-12-17 · a105b721
+
+**C21 关闭。C20 仍为中等严重度，剩余问题是跨 SDK 别名的准入依赖库存扫描顺序。** 受审代码为 `a105b7215a50f3193743e00184429ee8008b7ed0`。本轮相对 `d8ec352f` 仅修改 `inputs.rs`、实现说明和 macOS 证据 README。R8 目录中 478 个文件的 Git blob 一致，包含此前导入的全部 411 个 artifact 文件。两份离线核验重跑均退出 0，其真机运行仍对应 `d79697f1`。[结构化复审](review.json)
+
+- **C20 · remains。** `contains` 现在只匹配搜索根或精确登记的规范目标。用受审库存、预算与绑定代码在 WSL 临时链接树中强制启用 macOS SDK 判定，验证了同 SDK 别名登记后可绑定摘要，未登记的 `.tbd` 在显式输入和脚本引用中均被拒绝。库存跳过目录符号链接。已登记目标可按规范路径绑定，既有显式本地原生输入规则也仍可用。新增单测直接登记并检查成员，未覆盖库存实扫。[路径判定](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L58) · [新增单测](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L716)
+- 配置两个临时 SDK 根时，第二个 SDK 的本地别名可先把目标登记进共享集合。随后第一个 SDK 指向该目标的别名会命中 `contains`，跳过当前根的 SDK 检查。交换根顺序即返回 `OBF-003/link-input-outside-manifest-roots`。两种顺序均已用真实临时符号链接复测，已放行的文件仍做摘要绑定。当前真机清单只有一个 SDK，此反例以多个配置根为前提。建议在使用已登记目标前，逐条验证搜索根外的别名目标是否与当前根同属一个 SDK，并补两种顺序的库存测试。本轮按原 C20 跟踪，无新增编号。[库存检查](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L298)
+- **C21 · closed。** README 已按原始回执记录 B8 首跑 accepted socket 缓冲 653,696 B 超过 512 KiB 断言，首跑 job 结束早于 TLS job 启动，失败原因待查，第二轮六个作业均通过。相关日志和历史记录保留。[证据说明](../../../23c/entry-20261215/r8-bounds/macos-r8-v1/README.md) · [首跑 job](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50019163554/job/154187904443)
+
+库存和链接文本两组 Rust 专项合计 Windows 17 项通过、1 项忽略，WSL 20 项通过、2 项忽略。WSL 临时测试覆盖了库存和绑定逻辑，当前代码的 macOS 真机 CLI 复验仍待补做。远端跟踪引用仍指向 `d8ec352f`，本地领先 `a105b721` 一笔。按该 SHA 查得 0 个 CI 运行，待中枢推送后核对。
+
+R8 维持 `partially_closed`，仍缺实际 CLI 库存与查找限额拒绝、独立引用数及单文件边界、阻塞 I/O 和整构建 RSS 硬上界。R2 依赖及缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名信任根及具名终审仍是高残余阻断。R4、R7 维持部分关闭，剩余证据沿用 REVIEW-9。结论维持 `restricted_23c_continuation_23d_documentation_only`。23E 继续阻断，`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。
+
+## 23C-REVIEW-9c · 2026-12-17 · 2e620d96
+
+**C20 已关闭。新增 C22，严重度为中等，阻断固定 WSL 混淆构建。** 本轮受审代码为 `2e620d96eda67ad84ffadf9f42f412ade4ad9a1c`。相对 `a105b721` 的差异为两份 Rust 源码和实现 README。479 个 R8 证据文件的 Git blob 一致。上次 macOS 真机证据仍对应 `d79697f1`。[结构化复审](review.json)
+
+- **C20 · closed。** 显式搜索根分别保存别名目标。库存遇到根外文件时按当前根所属 SDK 判断，库名查找与脚本文件名查找也逐根验准。使用两版受审代码在 WSL 临时链接树中选中 macOS 分支。旧版在目标 SDK 先扫描时接受跨 SDK 别名，新版在两种顺序下均返回 `OBF-003/link-input-outside-manifest-roots`。单独核对解析阶段时，跨 SDK 的库名和脚本内文件名、`-l` 均被拒绝，同 SDK 别名仍可绑定。未登记的 `.tbd` 在显式输入与脚本引用中均被拒绝，已登记的规范路径和原有显式原生输入规则可用。新增仓库单测验证集合成员关系，临时树验证了库存扫描和绑定。macOS 真机 CLI 复验待补。[库存判定](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L316) · [脚本查找](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs#L259)
+- **C22 · 中，开放。** 逐根限制也作用于 Linux。WSL 默认混淆单测中，`inventory_links_keep_in_root_aliases_skip_directories_and_reject_escape` 在第 633 行因本应允许的已配置根间别名返回 `OBF-003/link-input-outside-manifest-roots` 而失败。独立单项重跑仍失败。固定 WSL 清单实地查得 12 个这样的文件别名，包含 `libatomic.so` 和 `libasan.so`。用两版原库存逻辑和相同 300 秒截止时间只读验证固定清单，旧版成功并记录 2,328 和 226 个文件，新版拒绝。这一检查先于链接和缓存查询，即使构建未选择这些别名也会拒绝。Windows 固定根扫描未查得同类文件别名。应保留非 macOS 的已配置根间规则，同时覆盖库存、库名和脚本查找，再重跑 WSL 混淆 CLI 与 Linux 工作区测试。[库存检查](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L316) · [失败断言](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L633)
+
+混淆 Rust 专项在 Windows 44 项通过、3 项忽略，WSL 46 项通过、1 项失败、4 项忽略。格式及文档覆盖率检查通过，公共 API 为 6,742/6,742，总体为 15,073/16,743。上述复测覆盖库存和绑定，产物构建沿用历史证据。C21 保持关闭。远端跟踪引用为 `d8ec352f`，本地 `a105b721`、`2e620d96` 均未查到 CI 运行，待中枢推送后核对。
+
+R8 仍为 `partially_closed`。除 C22 和当前代码的 macOS 实际 CLI 外，还缺库存与查找限额实际拒绝、独立引用数与单文件边界、阻塞 I/O 和整构建 RSS 硬上界。R2 依赖及缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名信任根及具名终审仍是高残余阻断。R4、R7 保持部分关闭。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。
+
+## 23C-REVIEW-9d · 2026-12-17 · b3677152
+
+**C22 已关闭，无新增发现。** `git rev-parse HEAD` 确认为 `b36771523552b31199c7770fb9ab3a1fb7d9c27a`。提交只改 `inputs.rs` 和实现 README，固定清单、工作流及 479 份 R8 证据文件的 Git blob 一致。非 macOS 恢复对任一已配置搜索根内规范目标的准入，库存、库名和脚本文件名查找共用这一判断。macOS 继续按来源根核对别名登记。实现说明与代码一致。[准入判断](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L72) · [实现说明](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md)
+
+用受审 Rust 代码在 WSL 只读复验固定清单，两根分别记录 2,328 和 226 个文件，完整库存与 `2de36230` 的实际 CLI 身份记录逐项一致。12 个跨已配置根的文件别名均匹配目标内容摘要，按库名、脚本文件名和 `-l` 的 36 项检查都通过。GCC 的 `liblto_plugin.so` 继续只作为库存例外。临时链接树选用 macOS 分支，同 SDK 别名可登记和绑定，两种扫描顺序均拒绝跨 SDK 的库存与按名引用，未登记的显式 TBD 也被拒绝。C20、C21 保持关闭。[库存校验](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L323) · [脚本查找](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs#L259)
+
+Windows 混淆专项 44 项通过、3 项忽略，WSL 47 项通过、4 项忽略，上一轮失败的库存单测已通过。格式与覆盖率检查通过，公共 API 为 6,742/6,742，总体为 15,073/16,743。本轮验证覆盖库存和绑定。当前提交的 WSL 端到端构建和 macOS 真机 CLI 待补测，历史 macOS 真机回执仍对应 `d79697f1`。远端跟踪引用仍为 `d8ec352f`，`a105b721`、`2e620d96` 和 `b3677152` 三个本地提交的 CI 均待推送后核对。
+
+R8 仍为 `partially_closed`，库存与查找限额的实际 CLI 拒绝、独立引用数和单文件边界、阻塞 I/O 与整构建 RSS 硬上界仍待补证。R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名及具名终审仍是高残余阻断。R4、R7 保持部分关闭。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。[结构化复审](review.json)

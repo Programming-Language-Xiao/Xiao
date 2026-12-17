@@ -3,13 +3,13 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-17",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "d55d0a4e3e5184903797e29df3690248edf8b9e0",
+  "reviewed_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "d55d0a4e closes C17. Windows and WSL reproduction commands create only the work parent, and the probe creates each receipt child. Both archived platform receipts pass. C18 and C19 remain closed. R8 is partially closed.",
+  "observation_delta": "b3677152 closes C22. The fixed WSL inventory accepts all 12 configured-root file aliases and matches the historical CLI identity. The macOS branch retains per-root SDK admission in both scan orders. C20 and C21 are closed. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -141,7 +141,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "Windows and WSL actual CLI receipts now support fail-closed enforcement of cumulative 512 MiB input reads, 4,096 expanded nodes, and 16,384 tokens. C16 covers EOF on exact-quota reads. SDK inventory caps (64 roots, 20,000 entries, 16 depth, 2 GiB), 65,536 lookups, and the separate per-script reference cap still lack product CLI exhaustion evidence. Current macOS SDK and HTTP coverage, blocking I/O, native input buffers and whole-core RSS remain open.",
+      "assessment": "Historical Windows and WSL CLI receipts cover cumulative 512 MiB input reads, 4,096 expanded nodes and 16,384 tokens. C16 covers exact-quota EOF. macOS arm64 SDK inventory and B8 fixture HTTP/TLS success were observed on d79697f1. b3677152 preserves macOS per-root alias checks and restores fixed WSL inventory and named resolution, closing C22. Current-head WSL and macOS product CLI reruns, actual CLI inventory and lookup exhaustion, separate reference and single-file boundaries, blocking I/O, native input buffers and whole-core RSS remain open.",
       "current_blocks": ["resource_boundary_acceptance", "full_23b_acceptance", "full_23c_acceptance"]
     },
     {
@@ -194,11 +194,11 @@
     "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "R8 current-revision macOS SDK CLI and HTTP cases, actual CLI exhaustion of inventory and lookup limits, separate script-reference exhaustion and standalone >512 MiB input",
+    "R8 actual CLI exhaustion of inventory and lookup limits, separate script-reference exhaustion and standalone >512 MiB input. Run 50019163439 covers SDK inventory and HTTP/TLS on d79697f1. Product WSL and macOS CLI reruns for b3677152 remain pending. Current fixed WSL inventory and alias lookup checks pass.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_cli_quota_c17_reproduction_reassessment",
-  "input_inventory": "review.json#/r8_cli_quota_c17_reproduction_reassessment/inputs",
+  "independent_checks": "review.json#/r8_configured_root_c22_reassessment",
+  "input_inventory": "review.json#/r8_configured_root_c22_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -2743,6 +2743,102 @@
       "findings_opened": [],
       "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
       "remaining_low": []
+    },
+    {
+      "reviewed_head": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+      "previous_reviewed_head": "d55d0a4e3e5184903797e29df3690248edf8b9e0",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_macos_sdk_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "closed", "C16": "closed", "C17": "closed", "C18": "closed", "C19": "closed",
+        "C20": "remains", "C21": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": ["C20", "C21"],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_medium": ["C20"],
+      "remaining_low": ["C21"]
+    },
+    {
+      "reviewed_head": "a105b7215a50f3193743e00184429ee8008b7ed0",
+      "previous_reviewed_head": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_macos_sdk_c20_c21_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "closed", "C16": "closed", "C17": "closed", "C18": "closed", "C19": "closed",
+        "C20": "remains", "C21": "closed"
+      },
+      "findings_closed": ["C21"],
+      "findings_opened": [],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_medium": ["C20"],
+      "remaining_low": []
+    },
+    {
+      "reviewed_head": "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c",
+      "previous_reviewed_head": "a105b7215a50f3193743e00184429ee8008b7ed0",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_macos_sdk_c20_per_root_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "closed", "C16": "closed", "C17": "closed", "C18": "closed", "C19": "closed",
+        "C20": "closed", "C21": "closed", "C22": "remains"
+      },
+      "findings_closed": ["C20"],
+      "findings_opened": ["C22"],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_medium": ["C22"],
+      "remaining_low": []
+    },
+    {
+      "reviewed_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_configured_root_c22_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "closed", "C16": "closed", "C17": "closed", "C18": "closed", "C19": "closed",
+        "C20": "closed", "C21": "closed", "C22": "closed"
+      },
+      "findings_closed": ["C22"],
+      "findings_opened": [],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_medium": [],
+      "remaining_low": []
     }
   ],
   "reviewed_commits": [
@@ -2784,7 +2880,15 @@
     "26d527f5",
     "3e7db3f4",
     "30f5f5b5",
-    "d55d0a4e"
+    "d55d0a4e",
+    "67014fd4",
+    "d5b86419",
+    "6c82ccd4",
+    "d79697f1",
+    "d8ec352f",
+    "a105b721",
+    "2e620d96",
+    "b3677152"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -3173,10 +3277,50 @@
       "current_blocks": [],
       "closed_at_head": "30f5f5b5fe3502beb39f3bf9280c24ba1dd9205d",
       "assessment": "The alternate index now raises CalledProcessError with exit 128 and emits no success receipt. Nonancestor and dirty status cases reject. A simulated status timeout still records the documented skip. The ancestry exception handler is separate from git status."
+    },
+    {
+      "id": "C20",
+      "severity": "medium",
+      "status": "closed",
+      "type": "macos_sdk_admission_broader_than_inventory_aliases",
+      "location": "obfuscation/inputs.rs:71, :208, :316; obfuscation/link_text.rs:50, :268",
+      "condition": "Before 2e620d96, a macOS manifest configures two SDK roots and the source SDK has a file alias to a companion file inventoried through an alias in the target SDK.",
+      "minimal_repro": "In a temporary two-SDK inventory fixture, give the second SDK a local alias to its companion file and point an alias in the first SDK at that same canonical target. Scanning first then second returns OBF-003/link-input-outside-manifest-roots. Scanning second then first succeeds and both aliases bind to the same SHA-256.",
+      "impact": "The former shared alias set made cross-SDK acceptance depend on inventory order. File aliases in the macOS branch now use their source root for validation and registration.",
+      "current_blocks": [],
+      "unregistered_tbd_admission_status": "closed",
+      "closed_at_head": "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c",
+      "assessment": "A temporary WSL symlink fixture with the macOS policy selected rejects cross-SDK inventory in both root orders and rejects cross-SDK named library and script candidates. Same-SDK aliases bind successfully. Unregistered direct and recursive TBD inputs reject. Absolute paths to already registered targets and the existing explicit native-file rule remain valid. The repository test checks membership only. Current-head macOS CLI verification is still pending. The Linux compatibility regression is tracked as C22."
+    },
+    {
+      "id": "C21",
+      "severity": "low",
+      "status": "closed",
+      "type": "macos_b8_failure_attribution",
+      "location": "r8-bounds/macos-r8-v1/README.md:7",
+      "condition": "Before a105b721 the evidence README attributed the first maintenance failure to parallel TLS resource or time contention.",
+      "minimal_repro": "GitHub job 154187904443 ended at 09:24:01Z. TLS job 154187904377 started at 09:24:17Z. The digest-checked attempt-one B8 artifact records b8_2_http_server exit 101 and an accepted socket buffer of 653696 bytes above its 524288-byte assertion. Attempt two passes the same case.",
+      "impact": "The previous attribution was unsupported. The B8 server failure reproduced in the original log and the successful retry remain in the records.",
+      "current_blocks": [],
+      "closed_at_head": "a105b7215a50f3193743e00184429ee8008b7ed0",
+      "assessment": "The revised README matches the archived socket-buffer assertion and job timing. It describes the failure as intermittent with its cause open and records all six jobs passing on attempt two."
+    },
+    {
+      "id": "C22",
+      "severity": "medium",
+      "status": "closed",
+      "type": "non_macos_configured_root_alias_regression",
+      "location": "obfuscation/inputs.rs:72, :215, :323, :624, :741; obfuscation/link_text.rs:268",
+      "condition": "On 2e620d96, a non-macOS file alias targets another configured search root.",
+      "minimal_repro": "On 2e620d96, the existing WSL inventory test fails at inputs.rs:633 with X11-CLI-OBF-003/link-input-outside-manifest-roots. The fixed Linux manifest also fails in directory_identity because it contains 12 such aliases.",
+      "impact": "The previous revision rejected supported WSL inputs before linking and cache lookup.",
+      "current_blocks": [],
+      "closed_at_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "assessment": "The non-macOS check accepts canonical paths under any configured search root. The fixed WSL inventory matches the historical CLI identity entry by entry, including all 12 cross-root alias digests. All 36 named-library, script-filename and script -l checks pass. The inventory test passes again. The isolated macOS branch still rejects cross-SDK candidates in both scan orders. Current-head product CLI and workspace CI verification remain pending."
     }
   ],
-  "reviewed_code_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
-  "evidence_commit": "d55d0a4e3e5184903797e29df3690248edf8b9e0",
+  "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+  "evidence_commit": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -3206,7 +3350,10 @@
     "C16": "closed",
     "C17": "closed",
     "C18": "closed",
-    "C19": "closed"
+    "C19": "closed",
+    "C20": "closed",
+    "C21": "closed",
+    "C22": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -3264,7 +3411,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "continue targeted work on macOS SDK/HTTP and 1B, inventory and lookup CLI boundaries, whole-core resource limits, full dependency/cache/fault matrix, EH, power-loss evidence, and named source/licensing/signature review. Windows 128x rejection is evidenced and the Windows final-size arm remains unverified."
+    "23C": "verify full WSL and macOS CLI operation on the corrected code. Continue macOS 1B, inventory and lookup exhaustion, whole-core resource limits, dependency/cache/fault matrices, EH, power-loss evidence, and named source/licensing/signature review. Earlier macOS inventory and HTTP/TLS positives and Windows 128x rejection remain evidenced. The Windows final-size arm remains unverified."
   },
   "final_23c_review": {
     "inputs": {
@@ -6221,6 +6368,323 @@
     "new_findings": [],
     "open_high": ["R2", "R3", "R5"],
     "residual_blockers_basis": "review.json#/r8_cli_quota_reassessment/residual_blockers",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_macos_sdk_reassessment": {
+    "reviewed_head": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+    "reviewed_code_head": "d79697f1aa3a0c62c982fa079119ba28d4103050",
+    "evidence_commit": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+    "inputs": {
+      "artifact_path": "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/macos-r8-v1/",
+      "sha256_commit_blobs": {
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "1165959df0af2170ffc3effd607dd1d52efeacaa2f99b5d5bad77f0f3ad67bf7",
+        ".github/workflows/ollvm-macos-tls.yml": "74f1e2933bf18ec1a9ca6271d98b058f18e7ac9b6f428f4fa29b9f1969f3df9b",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/macos-r8-v1/README.md": "d3ddae4a4be16c88fd47a84666c329a05641f3d7844360c96ae79c22cdc726b0"
+      },
+      "archive_comparison": "Downloaded both CI ZIPs, matched published SHA-256, then compared every decompressed file with imported files and commit blobs. All index entries rehashed. Runtime and HTTP archives above 1 MiB are recorded as omitted. Key file and PEM marker scans are clear.",
+      "artifacts": {
+        "tls": {
+          "id": 17100142731,
+          "zip_sha256": "d3e29d9ca3e90a39f6d82138ef59b7217435255fa4c41269092049388a2436a3",
+          "files_equal": 184,
+          "indexed_files": 183,
+          "index_sha256": "a31b419ccddeaac4e3147fcc23ded4f032d6e8d514187b94360d1b07ddc82507",
+          "uncompressed_bytes": 2177508
+        },
+        "edge": {
+          "id": 17100033340,
+          "zip_sha256": "de8c512352d98ac64169f7477feb7ab5e1f498914771a530bdf824149dda6d46",
+          "files_equal": 227,
+          "indexed_files": 226,
+          "index_sha256": "d74e50defb80bccf575527f033c73e0977ad991839a23972bdad015af4c7d2fe",
+          "uncompressed_bytes": 1454256
+        }
+      },
+      "max_single_file_bytes": 207099,
+      "prior_r8_raw_evidence_unchanged": true
+    },
+    "checks": {
+      "implementation": "SearchRoots::contains takes the component-wise union of configured canonical roots and their nearest enclosing .sdk directories on macOS. The same predicate serves inventory files and link input admission. Directory recursion stays within the original root. Explicit search paths, Unix GCC alias and the non-macOS predicate remain unchanged.",
+      "predicate_harness": "Compiled the extracted predicate with each platform branch forced. In WSL a synthetic symlink tree exercised real canonicalize, including same-SDK, unlisted SDK, prefix sibling, two configured SDKs and directory alias cases. This harness is not a product macOS negative CLI run.",
+      "rust_tests": {
+        "windows_inputs": {"passed": 6, "failed": 0, "ignored": 0},
+        "windows_link_text": {"passed": 10, "failed": 0, "ignored": 1},
+        "wsl_inputs": {"passed": 8, "failed": 0, "ignored": 1},
+        "wsl_link_text": {"passed": 11, "failed": 0, "ignored": 1}
+      },
+      "macos_probe": {
+        "run": 50019163439,
+        "attempt": 1,
+        "job": 154187904377,
+        "runner": "macos-15 arm64",
+        "xcode": "16.4",
+        "manifest_roots": 1,
+        "sdk_inventory_files_per_root": [1030],
+        "compiled_manifest_sha256": "360fe7ad30fd2d3c695de398f8372833da9ba15c6d5c2e7bec881c9d45dfad03",
+        "linked_http_component_and_digest_verified": true,
+        "v1": {"builds": 9, "runs": 55, "capability_denials": 2, "complete": true, "local_verify_exit": 0},
+        "edge": {"builds": 5, "runs": 85, "capability_denials": 2, "concurrency_groups_of_four": 3, "differential_only_runs": 24, "complete": true, "local_verify_exit": 0},
+        "scope": "Fixed B8 fixture HTTP/TLS with SDK inventory and content-bound links. Both receipts verify actual output streams, successful build identities, semantic controls and cache miss/hit. No macOS quota exhaustion, path-escape negative case, 1B or whole-core resource bound."
+      },
+      "sdk_diagnostic": {"run": 50018686561, "head": "6c82ccd4", "symlinks": 136, "directory_aliases": 3, "file_aliases_outside_usr_lib_but_inside_sdk": 34, "all_34_present_in_each_fixed_inventory": true},
+      "workflow_at_reviewed_head": {"tls_dispatch_only": true, "temporary_diagnostic_deleted": true, "tls_blob_equal_to_previous_reviewed_head": true}
+    },
+    "ci": {
+      "pre_fix_tls": {
+        "head": "d5b86419",
+        "run": 50015478817,
+        "conclusion": "failure",
+        "both_probe_rejections": [2, "X11-CLI-OBF-003", "link-input-outside-manifest-roots"],
+        "tls_runs_before_rejection": 11,
+        "edge_runs_before_rejection": 0,
+        "both_incomplete": true
+      },
+      "code_gates": {"head": "d79697f1", "run": 50019163506, "conclusion": "success"},
+      "fixed_tls": {"head": "d79697f1", "run": 50019163439, "conclusion": "success"},
+      "maintenance": {
+        "head": "d79697f1",
+        "run": 50019163554,
+        "attempt_1_macos_job": 154187904443,
+        "attempt_1_macos_conclusion": "failure",
+        "attempt_1_artifact": 17098333459,
+        "attempt_1_artifact_sha256": "2e0b35af0e3182c777003ab21f46269001cc307fd67289fcbfee035abe874f3a",
+        "failed_test": "http::server::tests::b8_2_http_server",
+        "test_exit": 101,
+        "accepted_socket_bytes": {"rcvbuf": 588160, "sndbuf": 65536, "total": 653696, "limit": 524288},
+        "attempt_1_macos_completed_utc": "2026-12-17T09:24:01Z",
+        "tls_job_started_utc": "2026-12-17T09:24:17Z",
+        "parallel_tls_contention_supported": false,
+        "attempt_2_macos_job": 154201087110,
+        "attempt_2_conclusion": "success",
+        "attempt_2_jobs_passed": 6
+      },
+      "evidence_gates": {"head": "d8ec352f", "run": 50023367108, "conclusion": "success"},
+      "evidence_head_other_runs_found": 0
+    },
+    "r8_status": "partially_closed",
+    "new_findings": ["C20", "C21"],
+    "remaining_medium": ["C20"],
+    "remaining_low": ["C21"],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers": {
+      "high": [
+        "R2 full dependency and material closure and change-driven cache matrix, including macOS 1B",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 source 236/282 unproven, 0/282 original authorization signoffs, licensing, signature trust roots and named final review. Scope B/C not granted."
+      ],
+      "medium": [
+        "R4 macOS 1B and >64 MiB, actual EH loading, internal resources, complete fault/cache/lifecycle and power-loss evidence. Windows final-size arm remains unverified.",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and direct-file size cases, and whole-core RSS, native-buffer and interruptible I/O limits. C20 SDK admission and negative coverage remain open."
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_macos_sdk_c20_c21_reassessment": {
+    "reviewed_head": "a105b7215a50f3193743e00184429ee8008b7ed0",
+    "reviewed_code_head": "a105b7215a50f3193743e00184429ee8008b7ed0",
+    "evidence_commit": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+    "macos_product_test_head": "d79697f1aa3a0c62c982fa079119ba28d4103050",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "5ec9a1478fb86afb984c9de73791e2faa855af4d027b64231f8e0e97fbaf21f1",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md": "39019e3f22d069383443ca2c9d514de61fc7db35b14c387628245cd0f3473535",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/macos-r8-v1/README.md": "1274f42259f280c7703cbc6bf092831391497560b48e408d43b8953d23ee9576"
+      },
+      "unchanged_r8_evidence_paths": 478,
+      "unchanged_imported_artifact_files": 411
+    },
+    "checks": {
+      "rust_tests": {
+        "windows_inputs": {"passed": 7, "failed": 0, "ignored": 0},
+        "windows_link_text": {"passed": 10, "failed": 0, "ignored": 1},
+        "wsl_inputs": {"passed": 9, "failed": 0, "ignored": 1},
+        "wsl_link_text": {"passed": 11, "failed": 0, "ignored": 1}
+      },
+      "sdk_inventory_and_binding": {
+        "method": "Temporary WSL harness with committed inventory, budget and binder source, the original native-format check, synthetic filesystem symlinks and the macOS SDK helper branch forced. No linker or macOS CLI ran.",
+        "same_sdk_inventory_alias_bound": true,
+        "registered_tbd_direct_and_recursive_bind": true,
+        "unregistered_tbd_direct_and_recursive_reject": true,
+        "directory_symlink_skipped_in_inventory": true,
+        "ordinary_explicit_native_input_preserved": true,
+        "alias_to_unconfigured_sdk_rejects": true,
+        "two_configured_sdks_source_first": "OBF-003/link-input-outside-manifest-roots",
+        "two_configured_sdks_target_first": "accepted with the registered target digest"
+      },
+      "prior_macos_receipt_verifiers": {"tls": 0, "edge": 0, "run": 50019163439, "execution_head": "d79697f1aa3a0c62c982fa079119ba28d4103050"},
+      "c21_documentation": {"first_attempt_socket_bytes": 653696, "assertion_bytes": 524288, "attempt_2_jobs_passed": 6, "parallel_tls_attribution_removed": true}
+    },
+    "ci": {
+      "remote_tracking_head": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+      "local_only_at_review": ["a105b721"],
+      "runs_found": 0,
+      "checked_at_utc": "2026-12-17T10:38:43Z",
+      "status": "pending_after_coordinator_push",
+      "current_head_macos_product_run": "pending"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": ["C21"],
+    "new_findings": [],
+    "remaining_medium": ["C20"],
+    "remaining_low": [],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers_basis": "review.json#/r8_macos_sdk_reassessment/residual_blockers",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_macos_sdk_c20_per_root_reassessment": {
+    "reviewed_head": "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c",
+    "reviewed_code_head": "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c",
+    "evidence_commit": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+    "macos_product_test_head": "d79697f1aa3a0c62c982fa079119ba28d4103050",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "1a483988ed36e01cd3ecd20a41042b9f8b0c88ebe240c20d52b24e73afbe18ce",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs": "50ea59899ebdf9641bab88ab14dd79dad44b975d807aeda66b7fa41a8f544cff",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md": "2f02f0958c46791aaca6b9be59075c8d3d5fb6b9f34c5b0cd0d15504bacd5498"
+      },
+      "unchanged_r8_evidence_paths": 479
+    },
+    "checks": {
+      "rust_obfuscation_tests": {
+        "windows": {"passed": 44, "failed": 0, "ignored": 3},
+        "wsl": {"passed": 46, "failed": 1, "ignored": 4, "exit": 101},
+        "wsl_failing_test_exact_rerun_exit": 101
+      },
+      "rustfmt": "passed",
+      "doc_coverage": {"overall": {"covered": 15073, "total": 16743}, "public_api": {"covered": 6742, "total": 6742}, "exit": 0},
+      "sdk_inventory_and_binding": {
+        "method": "Temporary WSL symlink tree using both revisions' inventory, budget, binder and native format checks, with the macOS SDK and resolver branches selected.",
+        "a105b721_cross_sdk_inventory": {"source_first": "rejected", "target_first": "accepted"},
+        "2e620d96_cross_sdk_inventory": {"source_first": "rejected", "target_first": "rejected"},
+        "cross_sdk_named_library_and_both_script_name_forms_rejected": true,
+        "same_sdk_alias_and_registered_absolute_target_bind": true,
+        "unregistered_direct_and_recursive_tbd_reject": true,
+        "existing_explicit_native_file_rule_preserved": true
+      },
+      "fixed_wsl_inventory": {
+        "method": "Read-only Rust directory_identity comparison with the actual fixed Linux manifest and the Linux branch unmodified.",
+        "cross_configured_root_file_aliases": 12,
+        "example_aliases": ["libatomic.so", "libasan.so"],
+        "a105b721": {"accepted": true, "files_per_root": [2328, 226], "elapsed_seconds": 61.36},
+        "2e620d96": {"accepted": false, "code": "X11-CLI-OBF-003", "stage": "link-input-outside-manifest-roots", "elapsed_seconds": 58.12},
+        "deadline_seconds_each": 300
+      },
+      "windows_fixed_roots_cross_root_file_aliases_found": 0,
+      "product_cli_or_linker_run_this_review": false
+    },
+    "ci": {
+      "remote_tracking_head": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+      "local_only_at_review": ["a105b721", "2e620d96"],
+      "runs_found_by_commit": {"a105b721": 0, "2e620d96": 0},
+      "checked_at_utc": "2026-12-17T10:58:42Z",
+      "status": "pending_after_coordinator_push",
+      "current_head_macos_product_run": "pending"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": ["C20"],
+    "new_findings": ["C22"],
+    "remaining_medium": ["C22"],
+    "remaining_low": [],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency and material closure and the material-change cache matrix including macOS 1B",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 source provenance, licenses, signatures and named final review remain unresolved"
+      ],
+      "medium": [
+        "C22 fixed WSL inventory admission and Linux default workspace tests",
+        "R4 macOS 1B and greater-than-64-MiB cases, actual EH load, internal resource counters, full fault/cache/lifecycle and power-loss evidence",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual macOS CLI on current code, inventory and lookup exhaustion, separate reference and direct-file limits, blocking I/O and whole-core resource bounds"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_configured_root_c22_reassessment": {
+    "reviewed_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+    "macos_product_test_head": "d79697f1aa3a0c62c982fa079119ba28d4103050",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs": "50ea59899ebdf9641bab88ab14dd79dad44b975d807aeda66b7fa41a8f544cff",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/README.md": "7bc1397a3c4ca966656f58dc7ea0c64a74eb3764da1ae961a20be9d3d123a6fa",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json": "7c44e6817c9704fcdcd00b0c36ad979f74544609db4549668eb65c1bc7f7938c"
+      },
+      "unchanged_r8_evidence_paths": 479
+    },
+    "checks": {
+      "fixed_wsl_inventory": {
+        "method": "Read-only fixed Linux manifest scan with the reviewed inventory, budget and binding source in a temporary WSL harness. The Linux platform branch was unmodified.",
+        "inventory_files_per_root": [2328, 226],
+        "historical_cli_identity_build_head": "2de362305763df19662ba2cabe1a72983e55537d",
+        "inventory_matches_historical_cli_identity": true,
+        "cross_root_alias_digests_verified": 12,
+        "lookup_checks_passed": {"named_library": 12, "script_filename": 12, "script_l_flag": 12},
+        "gcc_exception_inventory_only": true,
+        "inventory_and_binding_elapsed_seconds": 63.41
+      },
+      "macos_policy_fixture": {
+        "method": "Temporary WSL symlink trees with the reviewed macOS SDK and resolver branches selected.",
+        "same_sdk_alias_inventory_and_binding": "accepted",
+        "cross_sdk_inventory_both_root_orders": "rejected",
+        "cross_sdk_named_library_and_script_lookups": "rejected",
+        "unregistered_explicit_tbd": "rejected"
+      },
+      "rust_obfuscation_tests": {
+        "windows": {"passed": 44, "failed": 0, "ignored": 3},
+        "wsl": {"passed": 47, "failed": 0, "ignored": 4},
+        "previous_wsl_failing_inventory_test": "passed"
+      },
+      "rustfmt": "passed",
+      "doc_coverage": {"overall": {"covered": 15073, "total": 16743}, "public_api": {"covered": 6742, "total": 6742}, "exit": 0},
+      "current_head_product_cli_reruns": {"wsl": "pending", "macos": "pending"}
+    },
+    "ci": {
+      "remote_tracking_head": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+      "local_only_at_review": ["a105b721", "2e620d96", "b3677152"],
+      "runs_found_by_commit": {"a105b721": 0, "2e620d96": 0, "b3677152": 0},
+      "checked_at_utc": "2026-12-17T11:24:33Z",
+      "status": "pending_after_coordinator_push"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": ["C22"],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers": {
+      "high": [
+        "R2 complete dependency and material closure and the material-change cache matrix including macOS 1B",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 source provenance, licenses, signatures and named final review remain unresolved"
+      ],
+      "medium": [
+        "R4 macOS 1B and greater-than-64-MiB cases, actual EH load, internal resource counters, full fault/cache/lifecycle and power-loss evidence",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 current-head WSL and macOS product CLI, inventory and lookup exhaustion, separate reference and direct-file limits, blocking I/O and whole-core resource bounds"
+      ]
+    },
     "verdict": "restricted_23c_continuation_23d_documentation_only",
     "full_23b_acceptance": false,
     "full_23c_acceptance": false,
