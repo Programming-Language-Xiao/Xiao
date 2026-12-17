@@ -82,6 +82,8 @@ def check_platform(root, name, platform_dir):
             assert path.stat().st_size < EVIDENCE_LIMIT, path
         assert (platform_dir / f"{case}.stderr.log").read_bytes() == b"", (case, "non-empty CLI stderr log")
         row = rows[case]
+        if "run" in row and "old_exe_run" in row:
+            assert row["run"] == row["old_exe_run"], (case, "run/old_exe_run mismatch", row["run"], row["old_exe_run"])
         run = row.get("run") or row.get("old_exe_run")
         assert run is not None, case
         assert (platform_dir / f"{case}.run.stdout.log").read_bytes() == bytes.fromhex(run["stdout_hex"]), case
@@ -248,13 +250,16 @@ def main():
                     check=True,
                     timeout=timeout,
                 ).stdout
-            except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            except subprocess.TimeoutExpired:
                 return None
 
         head = run_git(["rev-parse", "HEAD"])
         assert head is not None, head
         current = head.strip()
-        ancestor = run_git(["merge-base", "--is-ancestor", HEAD, current])
+        try:
+            ancestor = run_git(["merge-base", "--is-ancestor", HEAD, current])
+        except subprocess.CalledProcessError:
+            ancestor = None
         assert current == HEAD or ancestor is not None, (current, HEAD)
         tracked = run_git(["status", "--porcelain", "--untracked-files=no"])
         if tracked is None:

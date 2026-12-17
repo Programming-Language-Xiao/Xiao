@@ -37,7 +37,7 @@
     "method": "sum of process-tree resident set (Windows WorkingSetSize via Toolhelp/psapi, Linux VmRSS via /proc)",
     "interval_ms": 25,
     "lower_bound": true,
-    "note": "Polled tree working set/RSS is a lower bound on peak memory: spikes between samples, short-lived helper processes, non-resident pages, shared pages counted per process, and kernel/page-cache memory are not included. interval_ms=25 is the sleep after each scan, not the effective sample period; observed effective cadence ~55-58 ms on Windows and ~26.6-26.7 ms on WSL. Polled tree working set/RSS is a lower bound on peak memory.",
+    "note": "Polled tree working set/RSS is a lower bound on peak memory: spikes between samples, short-lived helper processes, non-resident pages, and kernel/page-cache memory are not included; shared pages may be counted more than once across processes. interval_ms=25 is the sleep after each scan, not the effective sample period; observed effective cadence ~55-58 ms on Windows and ~26.6-26.7 ms on WSL. Polled tree working set/RSS is a lower bound on peak memory.",
     "interval_ms_meaning": "sleep_after_each_scan_not_effective_period",
     "effective_interval_note": "observed ~55-58 ms/effective sample on Windows, ~26.6-26.7 ms on WSL"
   },

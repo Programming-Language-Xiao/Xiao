@@ -312,8 +312,8 @@ def main():
             note=(
                 "interval_ms is the sleep after each scan, not the effective sample period (observed ~55-58 ms on "
                 "Windows and ~26.6-26.7 ms on WSL); polled tree working set/RSS is a lower bound on peak memory: "
-                "spikes between samples, short-lived helper processes, non-resident pages, shared pages counted "
-                "per process, and kernel/page-cache memory are not included."
+                "spikes between samples, short-lived helper processes, non-resident pages and kernel/page-cache "
+                "memory are not included; shared pages may be counted more than once across processes."
             ),
         ),
         inventory=dict(
