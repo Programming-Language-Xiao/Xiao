@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-BOUNDS",
+  "base_head": "4475b14ded6b0bdaff0fb40e82d96b209466e3aa",
+  "source_sha256": {
+    "identity_budget.rs": "ffa906a6c8d896198ab76197bb3e598abfd07244777486e44bc36153289d1c25",
+    "inputs.rs": "62fe6b5082261237db5b20ead692335ddd003e7dd6c9aecd1c8b5ad8b61395cf",
+    "link_text.rs": "69707ffec87556406ed2907c9ca1ebc4f93832cdfb57476d2ae4420d3364b929",
+    "tools.rs": "851df5aebd77061c61b369621c073d395e332eb93500da70a3e1c0e9843361c2"
+  },
+  "limits": {
+    "inventory_search_roots": 64,
+    "inventory_entries": 20000,
+    "inventory_depth_root_zero": 16,
+    "inventory_bytes": 2147483648,
+    "link_input_nodes": 4096,
+    "link_input_depth_including_root": 32,
+    "link_input_bytes": 536870912,
+    "lookup_probes": 65536,
+    "text_bytes": 1048576,
+    "script_tokens": 16384,
+    "script_references": 4096,
+    "build_budget_policy": "23c-128x-64MiB-300s-1GiB-v1"
+  },
+  "platforms": {
+    "windows": {
+      "probe": "windows-cli/summary.json",
+      "core_sha256": "05eef67913f93c221ed7da8910d53aa3c856142f20d7028807b26ea1422057f8",
+      "baseline_core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+      "inventory_files_per_root": [
+        162,
+        8,
+        480,
+        15
+      ],
+      "cache_hits": [
+        false,
+        false,
+        true
+      ],
+      "rejected": [
+        {
+          "case": "text-size",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "link-text-size",
+          "no_ir": true,
+          "cache_unchanged": true,
+          "staging_clean": true
+        },
+        {
+          "case": "symlink-escape",
+          "exit": 2,
+          "code": "X11-CLI-OBF-003",
+          "stage": "link-input-outside-manifest-roots",
+          "no_ir": true,
+          "cache_unchanged": true,
+          "staging_clean": true
+        }
+      ],
+      "temporary_directory_removed": true
+    },
+    "wsl": {
+      "probe": "wsl-cli/summary.json",
+      "core_sha256": "209d64fc228a68d04238666c00f2c5de83e5dd9c0d5a033840100b6f21bf226a",
+      "baseline_core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+      "inventory_files_per_root": [
+        2328,
+        226
+      ],
+      "cache_hits": [
+        false,
+        false,
+        true
+      ],
+      "rejected": [
+        {
+          "case": "text-size",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "link-text-size",
+          "no_ir": true,
+          "cache_unchanged": true,
+          "staging_clean": true
+        },
+        {
+          "case": "symlink-escape",
+          "exit": 2,
+          "code": "X11-CLI-OBF-003",
+          "stage": "link-input-outside-manifest-roots",
+          "no_ir": true,
+          "cache_unchanged": true,
+          "staging_clean": true
+        }
+      ],
+      "temporary_directory_removed": true
+    }
+  },
+  "checks": {
+    "windows_obfuscation": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2 obfuscation",
+      "exit": 0,
+      "ignored": 3,
+      "log": "windows-obfuscation.log",
+      "pass": 42
+    },
+    "wsl_obfuscation": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2 obfuscation",
+      "exit": 0,
+      "ignored": 4,
+      "log": "wsl-obfuscation.log",
+      "pass": 45
+    },
+    "wsl_fixed_lld": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2 pinned_lld_trace_matches_first_directory_archive_selection -- --ignored",
+      "exit": 0,
+      "log": "wsl-fixed-lld.log",
+      "pass": 1
+    },
+    "windows_clippy": {
+      "command": "cargo clippy --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --all-targets -j 2 -- -D warnings",
+      "exit": 0,
+      "log": "windows-clippy.log"
+    },
+    "wsl_clippy": {
+      "command": "cargo clippy --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --all-targets -j 2 -- -D warnings",
+      "exit": 0,
+      "log": "wsl-clippy.log"
+    },
+    "windows_cli_tests": {
+      "command": "bun test cli/ts/src/commands/parser.test.ts cli/ts/src/commands/index.test.ts cli/ts/src/platform/toolchain.test.ts",
+      "exit": 0,
+      "skip": 1,
+      "log": "windows-cli-tests.log",
+      "pass": 38
+    },
+    "wsl_cli_tests": {
+      "command": "bun test cli/ts/src/commands/parser.test.ts cli/ts/src/commands/index.test.ts cli/ts/src/platform/toolchain.test.ts",
+      "exit": 0,
+      "skip": 1,
+      "log": "wsl-cli-tests.log",
+      "pass": 38
+    },
+    "windows_core_build": {
+      "command": "cargo build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2",
+      "exit": 0,
+      "log": "windows-core-build.log",
+      "env": {
+        "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+        "CARGO_TARGET_DIR": "D:/Temp/23c6-build/target-win"
+      }
+    },
+    "wsl_core_build": {
+      "command": "cargo build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2",
+      "exit": 0,
+      "log": "wsl-core-build.log",
+      "env": {
+        "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+        "CARGO_TARGET_DIR": "/root/23c6-build/target"
+      }
+    },
+    "fmt": {
+      "command": "cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check",
+      "exit": 0,
+      "log": "fmt.log"
+    },
+    "python_syntax": {
+      "command": "python -m py_compile docs/DevDocs/assets/23c/entry-20261215/r8-bounds/probe-cli.py",
+      "exit": 0
+    },
+    "check-docs": {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "log": "check-docs.log"
+    },
+    "check-usedocs": {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "log": "check-usedocs.log"
+    },
+    "check-layout": {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "log": "check-layout.log"
+    },
+    "diff_check": {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit": 0,
+      "log": "diff-check.log"
+    }
+  },
+  "cleanup": {
+    "probe_temporary_directories_removed": true,
+    "largest_evidence_file_bytes": 421574,
+    "windows_extra_temp_directory": "D:/Temp/23c-r8-bounds",
+    "windows_duplicate_core_bytes": 23018496,
+    "windows_python_cache_bytes": 842677,
+    "windows_extra_temp_cleanup": "blocked by policy"
+  },
+  "not_run": [
+    "macOS CLI and SDK inventory on this revision",
+    "compiler RSS hard-bound proof",
+    "preemption of blocking filesystem calls",
+    "fully streaming native archive validation"
+  ],
+  "independent_review": "pending",
+  "release_authorized": false
+}

@@ -1,8 +1,15 @@
 //! Strict system linker-script/TAPI content identity, without search directives.
 use super::failure;
+use super::identity_budget::Budget;
+use super::inputs::{OUTSIDE_ROOTS, SearchRoots};
 use crate::Result;
 use serde_json::{Value, json};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
+
+const MAX_DEPTH: usize = 32;
+const MAX_TOKENS: usize = 16_384;
+const MAX_REFERENCES: usize = 4096;
 
 #[cfg(test)]
 /// Test convenience entry point using the same production recursive limits.
@@ -11,74 +18,66 @@ pub(super) fn bind(
     directories: &[PathBuf],
     deadline: std::time::Instant,
 ) -> Result<Value> {
-    let mut budget = super::identity_budget::Budget {
-        deadline,
-        nodes: 0,
-        bytes: 0,
-        max_nodes: 4096,
-        max_bytes: 512 * 1024 * 1024,
-    };
-    bind_budget(path, directories, &mut budget)
+    let mut budget = Budget::link_inputs(deadline);
+    let roots = SearchRoots::new(directories, &budget)?;
+    bind_budget(path, &roots, &mut budget)
 }
 
 /// Bind one actual input while sharing the complete link identity's cumulative budget.
-pub(super) fn bind_budget(
-    path: &Path,
-    directories: &[PathBuf],
-    budget: &mut super::identity_budget::Budget,
-) -> Result<Value> {
-    visit(
-        path,
-        directories,
-        &mut std::collections::BTreeSet::new(),
-        0,
-        budget,
-    )
+pub(super) fn bind_budget(path: &Path, roots: &SearchRoots, budget: &mut Budget) -> Result<Value> {
+    budget.node()?;
+    visit(path, roots, &mut BTreeSet::new(), 0, budget)
 }
+
 fn visit(
     path: &Path,
-    directories: &[PathBuf],
-    active: &mut std::collections::BTreeSet<PathBuf>,
+    roots: &SearchRoots,
+    active: &mut BTreeSet<PathBuf>,
     depth: usize,
-    budget: &mut super::identity_budget::Budget,
+    budget: &mut Budget,
 ) -> Result<Value> {
-    budget.node()?;
-    if depth >= 32 {
-        return Err(failure(3, "link-script-depth"));
-    }
+    budget.check()?;
     if !path.is_absolute() {
         return Err(failure(3, "relative-link-input"));
     }
     let canonical = std::fs::canonicalize(path).map_err(|_| failure(3, "link-input-read"))?;
+    budget.check()?;
+    let tbd_hint = path.extension().is_some_and(|e| e == "tbd");
+    let inside = roots.contains(&canonical);
+    if !inside {
+        if tbd_hint {
+            return Err(failure(3, "tapi-outside-manifest-roots"));
+        }
+        if depth != 0 {
+            return Err(failure(3, OUTSIDE_ROOTS));
+        }
+        check_explicit_path(path, &canonical, roots, budget)?;
+    }
     super::inputs::require_immutable(path)?;
     if !active.insert(canonical.clone()) {
         return Err(failure(3, "link-script-cycle"));
     }
-    let bytes = budget.read(path)?;
-    let sha256 = super::digest(&bytes);
+    let (bytes, sha256) = budget.read(&canonical, tbd_hint)?;
     let mut residual = None;
-    let is_tbd = path.extension().is_some_and(|e| e == "tbd")
+    let is_tbd = tbd_hint
         || bytes
             .iter()
             .position(|b| !b.is_ascii_whitespace())
             .is_some_and(|at| bytes[at..].starts_with(b"--- !tapi-tbd"));
     let paths = if is_tbd {
-        if !directories
-            .iter()
-            .any(|root| std::fs::canonicalize(root).is_ok_and(|root| canonical.starts_with(root)))
-        {
+        if !inside {
             return Err(failure(3, "tapi-outside-manifest-roots"));
         }
-        validate_tapi(&bytes)?;
+        validate_tapi(&bytes, budget)?;
         residual = Some(
             "TAPI install-name system dylib not hashed; relies on OS and trusted local assumption",
         );
         Vec::new()
     } else if native_magic(&bytes) {
-        super::tools::reject_native(&bytes)?;
+        super::tools::reject_native(&bytes, budget)?;
         Vec::new()
     } else if let Ok(text) = std::str::from_utf8(&bytes) {
-        script_references(text)?
+        script_references(text, budget)?
     } else {
         return Err(failure(3, "link-input-unknown-format"));
     };
@@ -86,17 +85,45 @@ fn visit(
     drop(bytes);
     let mut references = Vec::new();
     for reference in paths {
+        // Expand repeated edges in order for identity compatibility, but charge
+        // each occurrence before resolving it or allocating its identity.
+        budget.node()?;
+        if depth + 1 >= MAX_DEPTH {
+            return Err(failure(3, "link-script-depth"));
+        }
         let target = if let Some(name) = reference.strip_prefix("-l") {
-            super::inputs::resolve_library(name, directories)?
+            super::inputs::resolve_library(name, roots, budget)?
         } else if reference.starts_with('/') {
             PathBuf::from(&reference)
         } else {
-            resolve_filename(&reference, directories)?
+            resolve_filename(&reference, roots, budget)?
         };
-        references.push(visit(&target, directories, active, depth + 1, budget)?);
+        references.push(visit(&target, roots, active, depth + 1, budget)?);
     }
     active.remove(&canonical);
-    Ok(json!({"sha256":sha256,"references":references,"residual":residual}))
+    let identity = json!({"sha256":sha256,"references":references,"residual":residual});
+    budget.check()?;
+    Ok(identity)
+}
+
+fn check_explicit_path(
+    path: &Path,
+    canonical: &Path,
+    roots: &SearchRoots,
+    budget: &mut Budget,
+) -> Result<()> {
+    // Runtime/HTTP archives and explicit native inputs may live outside SDK/CRT
+    // roots. Allow their own directory, but reject a redirect from a search root.
+    for (index, ancestor) in path.ancestors().skip(1).enumerate() {
+        budget.lookup()?;
+        let ancestor =
+            std::fs::canonicalize(ancestor).map_err(|_| failure(3, "link-input-read"))?;
+        budget.check()?;
+        if roots.contains(&ancestor) || (index == 0 && !canonical.starts_with(ancestor)) {
+            return Err(failure(3, OUTSIDE_ROOTS));
+        }
+    }
+    Ok(())
 }
 
 /// Text input cap, independent of the cumulative native input budget.
@@ -121,7 +148,8 @@ pub(super) fn native_magic(bytes: &[u8]) -> bool {
     .any(|m| bytes.starts_with(m))
 }
 
-fn validate_tapi(bytes: &[u8]) -> Result<()> {
+fn validate_tapi(bytes: &[u8], budget: &Budget) -> Result<()> {
+    budget.check()?;
     if bytes.len() > TEXT_BYTES || bytes.contains(&0) {
         return Err(failure(3, "tapi-text-size-or-nul"));
     }
@@ -136,17 +164,22 @@ fn validate_tapi(bytes: &[u8]) -> Result<()> {
         Some((offset, line.trim_end_matches(['\r', '\n'])))
     }) {
         if line == "--- !tapi-tbd" {
+            budget.check()?;
             if let Some(start) = start {
-                validate_tapi_document(&text[start..offset])?;
+                validate_tapi_document(&text[start..offset], budget)?;
             }
             start = Some(offset);
         }
     }
-    validate_tapi_document(&text[start.ok_or_else(|| failure(3, "tapi-schema"))?..])?;
-    Ok(())
+    validate_tapi_document(
+        &text[start.ok_or_else(|| failure(3, "tapi-schema"))?..],
+        budget,
+    )?;
+    budget.check()
 }
 
-fn validate_tapi_document(text: &str) -> Result<()> {
+fn validate_tapi_document(text: &str, budget: &Budget) -> Result<()> {
+    budget.check()?;
     // Limited top-level SDK schema; no arbitrary YAML interpretation.
     let field = |name: &str, stage: &'static str| -> Result<&str> {
         let mut fields = text.lines().filter_map(|line| line.strip_prefix(name));
@@ -196,6 +229,7 @@ fn validate_tapi_document(text: &str) -> Result<()> {
     };
     let mut matches_host = false;
     for target in tail[1..end].split(',') {
+        budget.check()?;
         let target = target.trim();
         if target.is_empty()
             || !target
@@ -214,15 +248,18 @@ fn validate_tapi_document(text: &str) -> Result<()> {
     Ok(())
 }
 
-fn resolve_filename(name: &str, directories: &[PathBuf]) -> Result<PathBuf> {
-    let mut found = std::collections::BTreeSet::new();
-    for directory in directories {
+fn resolve_filename(name: &str, roots: &SearchRoots, budget: &mut Budget) -> Result<PathBuf> {
+    let mut found = BTreeSet::new();
+    for directory in roots.directories() {
         let path = directory.join(name);
+        budget.lookup()?;
         if path.is_file() {
+            budget.check()?;
             found.insert(
                 std::fs::canonicalize(path).map_err(|_| failure(3, "link-script-resolve"))?,
             );
         }
+        budget.check()?;
     }
     if found.len() != 1 {
         return Err(failure(3, "link-script-missing-or-ambiguous"));
@@ -233,11 +270,12 @@ fn resolve_filename(name: &str, directories: &[PathBuf]) -> Result<PathBuf> {
         .ok_or_else(|| failure(3, "link-script-resolve"))
 }
 
-fn script_references(text: &str) -> Result<Vec<String>> {
+fn script_references(text: &str, budget: &Budget) -> Result<Vec<String>> {
     // Borrow tokens directly from the bounded text; no clean/spaced copies.
     let mut tokens = Vec::new();
     let mut rest = text;
     while !rest.is_empty() {
+        budget.check()?;
         rest = rest.trim_start();
         if rest.is_empty() {
             break;
@@ -257,7 +295,7 @@ fn script_references(text: &str) -> Result<Vec<String>> {
                 .map_or(rest.len(), |(i, _)| i)
         };
         tokens.push(&rest[..end]);
-        if tokens.len() > 16384 {
+        if tokens.len() > MAX_TOKENS {
             return Err(failure(7, "link-script-token-budget"));
         }
         rest = &rest[end..];
@@ -270,7 +308,14 @@ fn script_references(text: &str) -> Result<Vec<String>> {
         }
         at = 4;
     }
-    fn group(tokens: &[&str], at: &mut usize, paths: &mut Vec<String>, nested: bool) -> Result<()> {
+    fn group(
+        tokens: &[&str],
+        at: &mut usize,
+        paths: &mut Vec<String>,
+        nested: bool,
+        budget: &Budget,
+    ) -> Result<()> {
+        budget.check()?;
         let keyword = *tokens
             .get(*at)
             .ok_or_else(|| failure(3, "link-script-grammar"))?;
@@ -285,6 +330,7 @@ fn script_references(text: &str) -> Result<Vec<String>> {
         }
         *at += 1;
         while tokens.get(*at) != Some(&")") {
+            budget.check()?;
             let token = *tokens
                 .get(*at)
                 .ok_or_else(|| failure(3, "link-script-grammar"))?;
@@ -292,10 +338,10 @@ fn script_references(text: &str) -> Result<Vec<String>> {
                 if nested {
                     return Err(failure(3, "link-script-nesting"));
                 }
-                if paths.len() > 4096 {
+                if paths.len() > MAX_REFERENCES {
                     return Err(failure(3, "link-script-depth"));
                 }
-                group(tokens, at, paths, true)?;
+                group(tokens, at, paths, true, budget)?;
             } else {
                 let valid = if let Some(name) = token.strip_prefix("-l") {
                     !name.is_empty()
@@ -317,7 +363,7 @@ fn script_references(text: &str) -> Result<Vec<String>> {
                 if !valid {
                     return Err(failure(3, "link-script-relative-or-unknown"));
                 }
-                if paths.len() >= 4096 {
+                if paths.len() >= MAX_REFERENCES {
                     return Err(failure(7, "identity-resource-budget"));
                 }
                 paths.push(token.to_owned());
@@ -328,7 +374,8 @@ fn script_references(text: &str) -> Result<Vec<String>> {
         Ok(())
     }
     let mut paths = Vec::new();
-    group(&tokens, &mut at, &mut paths, false)?;
+    group(&tokens, &mut at, &mut paths, false, budget)?;
+    budget.check()?;
     if at != tokens.len() || paths.is_empty() {
         return Err(failure(3, "link-script-trailing-or-empty"));
     }
@@ -338,30 +385,98 @@ fn script_references(text: &str) -> Result<Vec<String>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::time::{Duration, Instant};
+
+    fn fixture_budget(nodes: usize, bytes: u64) -> Budget {
+        Budget::new(Instant::now() + Duration::from_secs(30), nodes, bytes)
+    }
+
+    fn validate_tapi(bytes: &[u8]) -> Result<()> {
+        super::validate_tapi(bytes, &fixture_budget(1, TEXT_BYTES as u64))
+    }
+
+    fn script_references(text: &str) -> Result<Vec<String>> {
+        super::script_references(text, &fixture_budget(1, TEXT_BYTES as u64))
+    }
+
     #[test]
     fn recursive_identity_obeys_global_node_byte_and_deadline_budgets() {
-        let root =
-            std::env::temp_dir().join(format!("xiao-script-global-budget-{}", std::process::id()));
-        std::fs::create_dir_all(&root).unwrap();
+        let stage =
+            super::super::Staging::new(&std::env::temp_dir().join("script-budget.exe")).unwrap();
+        let root = &stage.0;
         std::fs::write(root.join("shared.so"), b"\x7fELF\xff").unwrap();
         let script = root.join("group.so");
-        std::fs::write(&script, "GROUP ( shared.so shared.so shared.so )").unwrap();
-        let budget = || super::super::identity_budget::Budget {
-            deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
-            nodes: 0,
-            bytes: 0,
-            max_nodes: 3,
-            max_bytes: 1000,
-        };
-        assert!(bind_budget(&script, std::slice::from_ref(&root), &mut budget()).is_err());
-        let mut small = budget();
-        small.max_nodes = 100;
-        small.max_bytes = 4;
-        assert!(bind_budget(&script, std::slice::from_ref(&root), &mut small).is_err());
-        let mut expired = budget();
-        expired.deadline = std::time::Instant::now();
-        assert!(bind_budget(&script, std::slice::from_ref(&root), &mut expired).is_err());
-        std::fs::remove_dir_all(root).unwrap();
+        let source = b"GROUP ( shared.so shared.so shared.so )";
+        std::fs::write(&script, source).unwrap();
+        let mut budget = fixture_budget(4, source.len() as u64 + 15);
+        let roots = SearchRoots::new(std::slice::from_ref(root), &budget).unwrap();
+        let bound = bind_budget(&script, &roots, &mut budget).unwrap();
+        let references = bound["references"].as_array().unwrap();
+        assert_eq!(references.len(), 3);
+        assert!(
+            references
+                .iter()
+                .all(|entry| entry["sha256"] == super::super::digest(b"\x7fELF\xff"))
+        );
+        assert_eq!((budget.nodes, budget.bytes), (4, source.len() as u64 + 15));
+        assert!(matches!(
+            bind_budget(&script, &roots, &mut budget),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "identity-resource-budget"
+            })
+        ));
+
+        let mut expired = fixture_budget(4, 1_000);
+        expired.deadline = Instant::now();
+        for mut limited in [
+            fixture_budget(3, 1_000),
+            fixture_budget(4, source.len() as u64 + 14),
+            expired,
+        ] {
+            assert!(matches!(
+                bind_budget(&script, &roots, &mut limited),
+                Err(crate::CodegenError::Obfuscation {
+                    code: "X11-CLI-OBF-007",
+                    stage: "identity-resource-budget"
+                })
+            ));
+        }
+
+        // An over-budget edge must not reach the resolver even if its target is missing.
+        std::fs::write(&script, "GROUP ( shared.so shared.so missing.so )").unwrap();
+        assert!(matches!(
+            bind_budget(&script, &roots, &mut fixture_budget(3, 1_000)),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "identity-resource-budget"
+            })
+        ));
+
+        // A fan-out graph represented by few files still charges each expanded occurrence.
+        for depth in 0..12 {
+            let next = if depth == 11 {
+                "shared.so".to_owned()
+            } else {
+                format!("d{}", depth + 1)
+            };
+            std::fs::write(
+                root.join(format!("d{depth}")),
+                format!("GROUP ( {next} {next} )"),
+            )
+            .unwrap();
+        }
+        assert!(matches!(
+            bind_budget(
+                &root.join("d0"),
+                &roots,
+                &mut Budget::link_inputs(Instant::now() + Duration::from_secs(30))
+            ),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "identity-resource-budget"
+            })
+        ));
     }
     #[test]
     fn tapi_schema_is_bounded_and_rejects_prefix_only_or_binary_stubs() {
@@ -589,17 +704,28 @@ mod tests {
                 ..
             })
         ));
-        assert!(script_references(&"( ".repeat(17000)).is_err());
+        assert!(matches!(
+            script_references(&"( ".repeat(MAX_TOKENS + 1)),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "link-script-token-budget"
+            })
+        ));
+        assert!(matches!(
+            script_references(&format!(
+                "INPUT ( {} )",
+                "lib.so ".repeat(MAX_REFERENCES + 1)
+            )),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "identity-resource-budget"
+            })
+        ));
         let data = b"\x7fELF\xff";
         std::fs::write(&path, data).unwrap();
-        let mut budget = super::super::identity_budget::Budget {
-            deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
-            nodes: 0,
-            bytes: 0,
-            max_nodes: 10,
-            max_bytes: data.len() as u64,
-        };
-        bind_budget(&path, &[], &mut budget).unwrap();
+        let mut budget = fixture_budget(10, data.len() as u64);
+        let roots = SearchRoots::new(&[], &budget).unwrap();
+        bind_budget(&path, &roots, &mut budget).unwrap();
         assert_eq!(budget.bytes, data.len() as u64);
         std::fs::remove_dir_all(root).unwrap();
     }
@@ -657,7 +783,13 @@ mod tests {
         std::fs::remove_file(&elf).unwrap();
         assert!(bind(&script, &dirs).is_err());
         std::fs::write(&script, "GROUP ( libgcc_s.so )").unwrap();
-        assert!(bind(&script, &dirs).is_err());
+        assert!(matches!(
+            bind(&script, &dirs),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-003",
+                stage: "link-script-cycle"
+            })
+        ));
         for n in 0..34 {
             std::fs::write(
                 root.join(format!("depth{n}")),
@@ -672,6 +804,7 @@ mod tests {
         assert!(matches!(
             bind(&root.join("depth0"), &dirs),
             Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-003",
                 stage: "link-script-depth",
                 ..
             })
@@ -692,6 +825,56 @@ mod tests {
             assert!(script_references(text).is_err(), "{text}");
         }
         std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn link_references_and_explicit_aliases_cannot_escape_roots() {
+        use std::os::unix::fs::symlink;
+        let stage =
+            super::super::Staging::new(&std::env::temp_dir().join("script-escape.exe")).unwrap();
+        let sdk = stage.0.join("sdk");
+        let external = stage.0.join("sdk-outside");
+        std::fs::create_dir(&sdk).unwrap();
+        std::fs::create_dir(&external).unwrap();
+        let native = external.join("native.so");
+        std::fs::write(&native, b"\x7fELF\xff").unwrap();
+        symlink(&native, sdk.join("libescape.so")).unwrap();
+        symlink(&external, sdk.join("escaped-dir")).unwrap();
+        let dirs = std::slice::from_ref(&sdk);
+        // Explicit native input outside the SDK remains supported.
+        assert!(bind(&native, dirs).is_ok());
+        symlink("native.so", external.join("local-alias.so")).unwrap();
+        assert!(bind(&external.join("local-alias.so"), dirs).is_ok());
+        let escapes = |result| {
+            assert!(matches!(
+                result,
+                Err(crate::CodegenError::Obfuscation {
+                    code: "X11-CLI-OBF-003",
+                    stage: OUTSIDE_ROOTS
+                })
+            ));
+        };
+        escapes(bind(&sdk.join("libescape.so"), dirs));
+        escapes(bind(&sdk.join("escaped-dir/native.so"), dirs));
+        let script = sdk.join("script.so");
+        for token in [
+            "libescape.so",
+            "-lescape",
+            &native.to_string_lossy(),
+            &sdk.join("escaped-dir/native.so").to_string_lossy(),
+        ] {
+            std::fs::write(&script, format!("GROUP ( {token} )")).unwrap();
+            escapes(bind(&script, dirs));
+        }
+        let in_root = sdk.join("inside.so");
+        std::fs::write(&in_root, b"\x7fELF\xff").unwrap();
+        symlink("inside.so", sdk.join("alias.so")).unwrap();
+        std::fs::write(&script, "GROUP ( alias.so )").unwrap();
+        assert_eq!(
+            bind(&script, dirs).unwrap()["references"][0],
+            bind(&in_root, dirs).unwrap()
+        );
     }
     #[test]
     fn strict_scripts_and_tapi_bind_actual_reference_contents() {

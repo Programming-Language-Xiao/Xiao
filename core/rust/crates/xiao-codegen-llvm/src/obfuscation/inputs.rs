@@ -2,9 +2,48 @@
 use super::failure;
 #[cfg(test)]
 use super::file_digest;
+use super::identity_budget::Budget;
 use crate::Result;
 use serde_json::{Value, json};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
+
+const INVENTORY_DEPTH: usize = 16;
+const INVENTORY_ENTRIES: usize = 20_000;
+const INVENTORY_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+const SEARCH_ROOTS_MAX: usize = 64;
+pub(super) const OUTSIDE_ROOTS: &str = "link-input-outside-manifest-roots";
+
+/// Canonical manifest directories in their original search order.
+pub(super) struct SearchRoots(Vec<PathBuf>);
+
+impl SearchRoots {
+    pub fn new(directories: &[PathBuf], budget: &Budget) -> Result<Self> {
+        budget.check()?;
+        if directories.len() > SEARCH_ROOTS_MAX {
+            return Err(failure(7, "identity-resource-budget"));
+        }
+        let mut roots = Vec::new();
+        for directory in directories {
+            budget.check()?;
+            require_immutable(directory)?;
+            budget.check()?;
+            roots.push(
+                std::fs::canonicalize(directory).map_err(|_| failure(3, "link-directory-read"))?,
+            );
+        }
+        budget.check()?;
+        Ok(Self(roots))
+    }
+
+    pub fn directories(&self) -> &[PathBuf] {
+        &self.0
+    }
+
+    pub fn contains(&self, canonical: &Path) -> bool {
+        self.0.iter().any(|root| canonical.starts_with(root))
+    }
+}
 
 /// Inspect protected-package ownership without weakening missing-path failures.
 /// Proof limitations are accepted only under the recorded trusted local 23B assumption.
@@ -65,8 +104,12 @@ pub(super) fn protection_status(path: &Path) -> &'static str {
 }
 
 /// Resolve a named library only inside the explicit, protected search directories.
-/// Ambiguous matches and linker scripts cannot be treated as content-bound inputs.
-pub(super) fn resolve_library(name: &str, directories: &[PathBuf]) -> Result<PathBuf> {
+/// Preserve directory/format precedence and reject ambiguous or escaping matches.
+pub(super) fn resolve_library(
+    name: &str,
+    roots: &SearchRoots,
+    budget: &mut Budget,
+) -> Result<PathBuf> {
     if name.is_empty()
         || !name
             .bytes()
@@ -84,27 +127,38 @@ pub(super) fn resolve_library(name: &str, directories: &[PathBuf]) -> Result<Pat
     } else {
         vec![vec![format!("lib{name}.so")], vec![format!("lib{name}.a")]]
     };
-    resolve_formats(directories, &tiers)
+    resolve_formats(roots, &tiers, budget)
 }
 
-fn resolve_formats(directories: &[PathBuf], tiers: &[Vec<String>]) -> Result<PathBuf> {
-    for directory in directories {
+fn resolve_formats(
+    roots: &SearchRoots,
+    tiers: &[Vec<String>],
+    budget: &mut Budget,
+) -> Result<PathBuf> {
+    for directory in roots.directories() {
         for filenames in tiers {
-            let mut found = std::collections::BTreeSet::new();
+            let mut found = BTreeSet::new();
             for filename in filenames {
                 let path = directory.join(filename);
+                budget.lookup()?;
                 if path.is_file() {
+                    budget.check()?;
                     found.insert(
                         std::fs::canonicalize(path)
                             .map_err(|_| failure(3, "link-library-resolve"))?,
                     );
                 }
+                budget.check()?;
             }
             if found.len() > 1 {
                 return Err(failure(3, "unresolved-or-ambiguous-link-library"));
             }
             if let Some(path) = found.into_iter().next() {
-                return Ok(path);
+                return if roots.contains(&path) {
+                    Ok(path)
+                } else {
+                    Err(failure(3, OUTSIDE_ROOTS))
+                };
             }
         }
     }
@@ -115,64 +169,106 @@ fn resolve_formats(directories: &[PathBuf], tiers: &[Vec<String>]) -> Result<Pat
 pub(super) fn directory_identity(
     directories: &[PathBuf],
     deadline: std::time::Instant,
-) -> Result<Value> {
-    let mut budget = super::identity_budget::Budget {
-        deadline,
-        nodes: 0,
-        bytes: 0,
-        max_nodes: 20000,
-        max_bytes: 2 * 1024 * 1024 * 1024,
-    };
-    let mut seen = std::collections::BTreeSet::new();
+) -> Result<(SearchRoots, Value)> {
+    let mut budget = Budget::new(deadline, INVENTORY_ENTRIES, INVENTORY_BYTES);
+    let roots = SearchRoots::new(directories, &budget)?;
+    let mut seen = BTreeSet::new();
     let mut result = Vec::new();
-    for directory in directories {
-        require_immutable(directory)?;
+    for directory in roots.directories() {
         let mut files = Vec::new();
-        collect_directory(directory, directory, &mut files, &mut budget, &mut seen, 0)?;
+        collect_directory(
+            directory,
+            directory,
+            &roots,
+            &mut files,
+            &mut budget,
+            &mut seen,
+            0,
+        )?;
         result.push(json!({"files":files}));
     }
-    Ok(json!(result))
+    let identity = json!(result);
+    budget.check()?;
+    Ok((roots, identity))
 }
 
 fn collect_directory(
     root: &Path,
     directory: &Path,
+    roots: &SearchRoots,
     files: &mut Vec<Value>,
-    budget: &mut super::identity_budget::Budget,
-    seen: &mut std::collections::BTreeSet<PathBuf>,
+    budget: &mut Budget,
+    seen: &mut BTreeSet<PathBuf>,
     depth: usize,
 ) -> Result<()> {
     budget.check()?;
-    if depth > 16 {
+    if depth > INVENTORY_DEPTH {
         return Err(failure(7, "identity-directory-depth"));
     }
-    if !seen
-        .insert(std::fs::canonicalize(directory).map_err(|_| failure(3, "link-directory-read"))?)
-    {
+    let canonical =
+        std::fs::canonicalize(directory).map_err(|_| failure(3, "link-directory-read"))?;
+    budget.check()?;
+    if !canonical.starts_with(root) {
+        return Err(failure(3, OUTSIDE_ROOTS));
+    }
+    if !seen.insert(canonical.clone()) {
         return Err(failure(3, "identity-directory-cycle"));
     }
+    let mut entries_iter =
+        std::fs::read_dir(&canonical).map_err(|_| failure(3, "link-directory-read"))?;
     let mut entries = Vec::new();
-    for entry in std::fs::read_dir(directory).map_err(|_| failure(3, "link-directory-read"))? {
+    loop {
+        budget.check()?;
+        let Some(entry) = entries_iter.next() else {
+            break;
+        };
         let entry = entry.map_err(|_| failure(3, "link-directory-read"))?;
+        // Each entry charges the shared counter, including directories and aliases.
         budget.node()?;
-        entries.push(entry.path());
+        entries.push(directory.join(entry.file_name()));
     }
+    budget.check()?;
     entries.sort();
     for path in entries {
+        budget.check()?;
         let meta =
             std::fs::symlink_metadata(&path).map_err(|_| failure(3, "link-directory-read"))?;
+        budget.check()?;
         if meta.is_dir() {
-            collect_directory(root, &path, files, budget, seen, depth + 1)?;
-        } else if path.is_file() {
-            require_immutable(&path)?;
-            files.push(json!({"name":path.strip_prefix(root).map_err(|_|failure(3,"link-file-name"))?.to_string_lossy(),"sha256":budget.digest(&path)?}));
-        } else if !meta.file_type().is_symlink() {
+            collect_directory(root, &path, roots, files, budget, seen, depth + 1)?;
+            continue;
+        }
+        let symlink = meta.file_type().is_symlink();
+        if !meta.is_file() && !symlink {
             return Err(failure(3, "link-special-file"));
         }
-        // Symlink directories are not implicit library search roots; resolved library
-        // files are independently hashed. Do not recursively follow directory cycles.
+        let target = std::fs::canonicalize(&path);
+        budget.check()?;
+        let target = match target {
+            Ok(target) => target,
+            // Retain the inventory's skip for dangling aliases and aliases to directories.
+            Err(_) if symlink => continue,
+            Err(_) => return Err(failure(3, "link-directory-read")),
+        };
+        if symlink && !target.is_file() {
+            continue;
+        }
+        budget.check()?;
+        if !roots.contains(&target) && !fixed_gcc_inventory_alias(&path, &target) {
+            return Err(failure(3, OUTSIDE_ROOTS));
+        }
+        require_immutable(&path)?;
+        files.push(json!({"name":path.strip_prefix(root).map_err(|_|failure(3,"link-file-name"))?.to_string_lossy(),"sha256":budget.digest(&target)?}));
     }
-    Ok(())
+    budget.check()
+}
+
+fn fixed_gcc_inventory_alias(path: &Path, canonical: &Path) -> bool {
+    // The fixed WSL GCC inventory already binds this companion file. It does not
+    // add a search root or admit the LTO plugin as a link input.
+    cfg!(target_os = "linux")
+        && path == Path::new("/usr/lib/gcc/x86_64-linux-gnu/15/liblto_plugin.so")
+        && canonical == Path::new("/usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so")
 }
 
 /// Normalize only the frozen Unix and MSVC library token forms.
@@ -197,6 +293,24 @@ pub(super) fn library_name(argument: &str) -> Result<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::time::{Duration, Instant};
+
+    fn deadline() -> Instant {
+        Instant::now() + Duration::from_secs(30)
+    }
+
+    fn resolve_library(name: &str, dirs: &[PathBuf]) -> Result<PathBuf> {
+        let mut budget = Budget::link_inputs(deadline());
+        let roots = SearchRoots::new(dirs, &budget)?;
+        super::resolve_library(name, &roots, &mut budget)
+    }
+
+    fn resolve_formats(dirs: &[PathBuf], tiers: &[Vec<String>]) -> Result<PathBuf> {
+        let mut budget = Budget::link_inputs(deadline());
+        let roots = SearchRoots::new(dirs, &budget)?;
+        super::resolve_formats(&roots, tiers, &mut budget)
+    }
+
     #[test]
     fn per_directory_archive_shadows_later_shared_and_same_tier_conflict_rejects() {
         let root =
@@ -363,28 +477,25 @@ mod tests {
     }
     #[test]
     fn inventory_enumeration_preserves_budget_diagnostic() {
-        let root =
-            std::env::temp_dir().join(format!("xiao-inventory-diagnostic-{}", std::process::id()));
-        std::fs::create_dir_all(&root).unwrap();
+        let stage =
+            super::super::Staging::new(&std::env::temp_dir().join("inventory.exe")).unwrap();
+        let root = &stage.0;
         std::fs::write(root.join("entry"), b"input").unwrap();
-        for expired in [false, true] {
-            let mut budget = super::super::identity_budget::Budget {
-                deadline: if expired {
-                    std::time::Instant::now()
-                } else {
-                    std::time::Instant::now() + std::time::Duration::from_secs(5)
-                },
-                nodes: 0,
-                bytes: 0,
-                max_nodes: 0,
-                max_bytes: 100,
-            };
+        let roots =
+            SearchRoots::new(std::slice::from_ref(root), &Budget::new(deadline(), 1, 5)).unwrap();
+        for (deadline, nodes, bytes) in [
+            (Instant::now(), 1, 5),
+            (deadline(), 0, 5),
+            (deadline(), 1, 4),
+        ] {
+            let mut files = Vec::new();
             let error = collect_directory(
-                &root,
-                &root,
-                &mut vec![],
-                &mut budget,
-                &mut std::collections::BTreeSet::new(),
+                root,
+                root,
+                &roots,
+                &mut files,
+                &mut Budget::new(deadline, nodes, bytes),
+                &mut BTreeSet::new(),
                 0,
             )
             .unwrap_err();
@@ -399,90 +510,88 @@ mod tests {
                 ),
                 "{error:?}"
             );
+            assert!(files.is_empty());
         }
-        std::fs::remove_dir_all(root).unwrap();
     }
+
     #[test]
-    fn inventory_small_limits_depth_timeout_and_symlink_directory_skip() {
-        let root =
-            std::env::temp_dir().join(format!("xiao-inventory-bounds-{}", std::process::id()));
-        std::fs::create_dir_all(&root).unwrap();
-        std::fs::write(root.join("file"), b"123").unwrap();
-        let budget = || super::super::identity_budget::Budget {
-            deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
-            nodes: 0,
-            bytes: 0,
-            max_nodes: 1,
-            max_bytes: 2,
-        };
-        assert!(
-            collect_directory(
-                &root,
-                &root,
-                &mut vec![],
-                &mut budget(),
-                &mut std::collections::BTreeSet::new(),
-                0
-            )
-            .is_err()
-        );
-        let mut expired = budget();
-        expired.deadline = std::time::Instant::now();
-        assert!(
-            collect_directory(
-                &root,
-                &root,
-                &mut vec![],
-                &mut expired,
-                &mut std::collections::BTreeSet::new(),
-                0
-            )
-            .is_err()
-        );
-        assert!(
-            collect_directory(
-                &root,
-                &root,
-                &mut vec![],
-                &mut budget(),
-                &mut std::collections::BTreeSet::new(),
-                17
-            )
-            .is_err()
-        );
-        #[cfg(unix)]
-        {
-            std::os::unix::fs::symlink(&root, root.join("loop")).unwrap();
-            let mut b = budget();
-            b.max_nodes = 10;
-            b.max_bytes = 100;
-            let mut files = vec![];
-            collect_directory(
-                &root,
-                &root,
-                &mut files,
-                &mut b,
-                &mut std::collections::BTreeSet::new(),
-                0,
-            )
-            .unwrap();
-            assert_eq!(files.len(), 1);
-            let fifo = root.join("fifo");
-            let name = std::ffi::CString::new(fifo.to_str().unwrap()).unwrap();
-            assert_eq!(unsafe { libc::mkfifo(name.as_ptr(), 0o600) }, 0);
-            assert!(
-                collect_directory(
-                    &root,
-                    &root,
-                    &mut vec![],
-                    &mut b,
-                    &mut std::collections::BTreeSet::new(),
-                    0
-                )
-                .is_err()
-            );
+    fn inventory_order_and_real_depth_boundary() {
+        let stage =
+            super::super::Staging::new(&std::env::temp_dir().join("inventory.exe")).unwrap();
+        let root = &stage.0;
+        let mut deepest = root.clone();
+        for _ in 0..INVENTORY_DEPTH {
+            deepest.push("d");
         }
-        std::fs::remove_dir_all(root).unwrap();
+        std::fs::create_dir_all(&deepest).unwrap();
+        std::fs::write(root.join("z"), b"last").unwrap();
+        std::fs::write(deepest.join("item"), b"deep").unwrap();
+        std::fs::write(root.join("a"), b"first").unwrap();
+        let dirs = std::slice::from_ref(root);
+        let (_, identity) = directory_identity(dirs, deadline()).unwrap();
+        assert_eq!(
+            identity,
+            json!([{"files":[
+                {"name":"a","sha256":super::super::digest(b"first")},
+                {"name":deepest.join("item").strip_prefix(root).unwrap().to_string_lossy(),"sha256":super::super::digest(b"deep")},
+                {"name":"z","sha256":super::super::digest(b"last")}
+            ]}])
+        );
+        std::fs::create_dir(deepest.join("d")).unwrap();
+        assert!(matches!(
+            directory_identity(dirs, deadline()),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "identity-directory-depth"
+            })
+        ));
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn inventory_links_keep_in_root_aliases_skip_directories_and_reject_escape() {
+        use std::os::unix::{ffi::OsStrExt, fs::symlink};
+        let stage =
+            super::super::Staging::new(&std::env::temp_dir().join("inventory.exe")).unwrap();
+        let sdk = stage.0.join("sdk");
+        let crt = stage.0.join("crt");
+        let sibling = stage.0.join("sdk-outside");
+        for path in [&sdk, &crt, &sibling] {
+            std::fs::create_dir(path).unwrap();
+        }
+        let native = crt.join("native");
+        std::fs::write(&native, b"native").unwrap();
+        symlink(&native, sdk.join("alias")).unwrap();
+        symlink(&sdk, sdk.join("loop")).unwrap();
+        symlink(&sibling, sdk.join("outside-dir")).unwrap();
+        let dirs = [sdk.clone(), crt];
+        let (_, identity) = directory_identity(&dirs, deadline()).unwrap();
+        assert_eq!(
+            identity[0]["files"],
+            json!([{"name":"alias","sha256":super::super::digest(b"native")} ])
+        );
+        let external = sibling.join("external");
+        std::fs::write(&external, b"outside").unwrap();
+        let escape = sdk.join("escape");
+        symlink(external, &escape).unwrap();
+        assert!(matches!(
+            directory_identity(&dirs, deadline()),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-003",
+                stage: OUTSIDE_ROOTS
+            })
+        ));
+        std::fs::remove_file(escape).unwrap();
+        let fifo = sdk.join("fifo");
+        let fifo = std::ffi::CString::new(fifo.as_os_str().as_bytes()).unwrap();
+        assert_eq!(unsafe { libc::mkfifo(fifo.as_ptr(), 0o600) }, 0);
+        assert!(matches!(
+            directory_identity(&dirs, deadline()),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-003",
+                stage: "link-special-file"
+            })
+        ));
     }
     #[test]
     fn msvc_directives_and_unix_names_normalize_without_accepting_unknown_flags() {

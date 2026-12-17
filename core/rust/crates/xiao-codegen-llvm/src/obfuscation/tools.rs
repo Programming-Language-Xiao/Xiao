@@ -1,4 +1,5 @@
 //! Compiled observer-v1 manifests derived from fixed 23A tools and observed source.
+use super::identity_budget::Budget;
 use super::{ObfuscationBuild, failure, file_digest};
 use crate::{BuildRequest, LlvmModule, Result};
 use serde::Deserialize;
@@ -234,16 +235,11 @@ pub(super) fn link_identity(
     if directories.is_empty() {
         return Err(failure(3, "implicit-sdk-search-unbound"));
     }
-    let search_identity = super::inputs::directory_identity(directories, deadline)?;
-    let mut script_budget = super::identity_budget::Budget {
-        deadline,
-        nodes: 0,
-        bytes: 0,
-        max_nodes: 4096,
-        max_bytes: 512 * 1024 * 1024,
-    };
+    let (roots, search_identity) = super::inputs::directory_identity(directories, deadline)?;
+    let mut script_budget = Budget::link_inputs(deadline);
     let mut archives = Vec::new();
     if module.uses_runtime {
+        script_budget.check()?;
         let path = request
             .toolchain
             .runtime_library
@@ -254,6 +250,7 @@ pub(super) fn link_identity(
         }
         super::inputs::require_immutable(path)?;
         if module.runtime_components.iter().any(|p| p == "http") {
+            script_budget.check()?;
             let http = request
                 .toolchain
                 .http_library_path(path, request.options.target.object_format);
@@ -261,55 +258,60 @@ pub(super) fn link_identity(
 
             archives.push(super::link_text::bind_budget(
                 &http,
-                directories,
+                &roots,
                 &mut script_budget,
             )?);
         }
 
         archives.push(super::link_text::bind_budget(
             path,
-            directories,
+            &roots,
             &mut script_budget,
         )?);
     }
     let mut native = Vec::new();
     let mut resolved_args = Vec::new();
     for arg in &request.toolchain.native_static_libraries {
+        script_budget.check()?;
         let path = Path::new(arg);
         if path.is_absolute() || path.is_file() {
             if !path.is_absolute() {
                 return Err(failure(3, "relative-link-input"));
             }
             super::inputs::require_immutable(path)?;
-            native.push(json!({"input":super::link_text::bind_budget(path,directories,&mut script_budget)?}));
+            native.push(
+                json!({"input":super::link_text::bind_budget(path,&roots,&mut script_budget)?}),
+            );
             resolved_args.push(path.to_string_lossy().into_owned());
         } else {
             let name = super::inputs::library_name(arg)?;
-            let resolved = super::inputs::resolve_library(name, directories)?;
+            let resolved = super::inputs::resolve_library(name, &roots, &mut script_budget)?;
             super::inputs::require_immutable(&resolved)?;
             native.push(
-                json!({"argument":arg,"input":super::link_text::bind_budget(&resolved,directories,&mut script_budget)?}),
+                json!({"argument":arg,"input":super::link_text::bind_budget(&resolved,&roots,&mut script_budget)?}),
             );
             resolved_args.push(resolved.to_string_lossy().into_owned());
         }
     }
     for path in &tools.link_inputs {
+        script_budget.check()?;
         super::inputs::require_immutable(path)?;
         native.push(
-            json!({"explicit_plan_input":super::link_text::bind_budget(path,directories,&mut script_budget)?}),
+            json!({"explicit_plan_input":super::link_text::bind_budget(path,&roots,&mut script_budget)?}),
         );
         resolved_args.push(path.to_string_lossy().into_owned());
     }
     let mut http_inputs = Vec::new();
     if module.runtime_components.iter().any(|p| p == "http") {
         for path in &tools.http_link_inputs {
+            script_budget.check()?;
             if !path.is_absolute() {
                 return Err(failure(3, "relative-link-input"));
             }
             super::inputs::require_immutable(path)?;
             http_inputs.push(super::link_text::bind_budget(
                 path,
-                directories,
+                &roots,
                 &mut script_budget,
             )?);
             resolved_args.push(path.to_string_lossy().into_owned());
@@ -318,17 +320,18 @@ pub(super) fn link_identity(
     let before_identity = tools
         .link_inputs_before
         .iter()
-        .map(|p| super::link_text::bind_budget(p, directories, &mut script_budget))
+        .map(|p| super::link_text::bind_budget(p, &roots, &mut script_budget))
         .collect::<Result<Vec<_>>>()?;
     let after_identity = tools
         .link_inputs_after
         .iter()
-        .map(|p| super::link_text::bind_budget(p, directories, &mut script_budget))
+        .map(|p| super::link_text::bind_budget(p, &roots, &mut script_budget))
         .collect::<Result<Vec<_>>>()?;
     let mut identity = json!({"before":before_identity,"after":after_identity,"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components});
     if module.runtime_components.iter().any(|p| p == "http") {
         identity["http_inputs"] = json!(http_inputs);
     }
+    script_budget.check()?;
     Ok((identity, resolved_args))
 }
 
@@ -342,7 +345,8 @@ fn reject_lto(path: &Path) -> Result<()> {
     .map(|_| ())
 }
 
-pub(super) fn reject_native(bytes: &[u8]) -> Result<()> {
+pub(super) fn reject_native(bytes: &[u8], budget: &Budget) -> Result<()> {
+    budget.check()?;
     let bitcode =
         |b: &[u8]| b.starts_with(b"BC\xc0\xde") || b.starts_with(&[0xde, 0xc0, 0x17, 0x0b]);
     if bitcode(bytes) {
@@ -371,6 +375,7 @@ pub(super) fn reject_native(bytes: &[u8]) -> Result<()> {
     }
     let mut at = 8usize;
     while at < bytes.len() {
+        budget.check()?;
         let header = bytes
             .get(at..at + 60)
             .ok_or_else(|| failure(3, "archive-header"))?;
