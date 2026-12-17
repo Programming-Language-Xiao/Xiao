@@ -68,7 +68,14 @@ impl SearchRoots {
     }
 
     /// 判断路径是否属于指定搜索根或其自身登记的同根符号链接别名。
+    /// 非 macOS 保留既有规则：任一已配置搜索根内的目标均可被别名引用。
     pub(super) fn contains_for_root(&self, root: &Path, canonical: &Path) -> bool {
+        if !cfg!(target_os = "macos") {
+            return self
+                .directories
+                .iter()
+                .any(|candidate| canonical.starts_with(candidate));
+        }
         if canonical.starts_with(root) {
             return true;
         }
@@ -313,7 +320,7 @@ fn collect_directory(
             continue;
         }
         budget.check()?;
-        if !target.starts_with(root) && !fixed_gcc_inventory_alias(&path, &target) {
+        if !roots.contains_for_root(root, &target) && !fixed_gcc_inventory_alias(&path, &target) {
             if sdk_root(root).is_some_and(|sdk| target.starts_with(&sdk)) {
                 roots.record_alias_target(root, &target);
             } else {
@@ -747,8 +754,15 @@ mod tests {
         assert!(!roots.contains(&outside));
         roots.record_alias_target(&canonical_root, &outside);
         assert!(roots.contains(&outside));
-        assert!(roots.contains_for_root(&canonical_root, &outside));
+        assert_eq!(
+            roots.contains_for_root(&canonical_root, &outside),
+            cfg!(target_os = "macos")
+        );
         assert!(!roots.contains_for_root(&canonical_second, &outside));
+        assert_eq!(
+            roots.contains_for_root(&canonical_second, &canonical_root.join("libx.a")),
+            cfg!(not(target_os = "macos"))
+        );
         std::fs::remove_dir_all(root).unwrap();
         std::fs::remove_dir_all(second).unwrap();
     }
