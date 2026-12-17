@@ -1,0 +1,641 @@
+{
+  "batch": "23C-EH-PROBE",
+  "requested_xiao_head": "462f44d6b2f7af3c9298cfaa8543f1651db499f0",
+  "platform": "WSL Linux x86_64",
+  "fixed_source": {
+    "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "baseline_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+    "files": 282,
+    "patch_order": [
+      "23A xollvm-cmake.patch",
+      "23B xollvm-observation.patch"
+    ],
+    "observation_patch_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+    "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+    "manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+    "independent_review": "pending",
+    "source_risk_acceptance": "23A entry-20261213-fix2/source-risk-acceptance.json; 236 unproven; not extended provenance proof"
+  },
+  "source_inventory_sha256": "be1988fc49479983c9d8599d82083df16c7be83c398548ff5e5aec09ad7767f5",
+  "original_source": "/root/23c1e-linux/source",
+  "verified_files": 282,
+  "runtime_and_manifest_files_sha256": {
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-config": "03f550cd18271470e1f2cc4f0e18820fabb037aae79cefef868a1e7323efa770",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as": "d311c0e27a5cd7def5b6f7d547f38689fb0276525ae66b34fb8d8e5657bb6cf8",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc": "8a31d39cfa7747aad4ebaae0a91c8b9ce11f6d573b530418cfdf5c09a93204e1",
+    "/root/23b-observer-build/Obfuscator.so": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/LLVMConfig.cmake": "bc67652e12f43f61f19f1ec06d97a4aa39bf7d60c3716e714c7c399bfcfb7886",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0",
+    "/usr/lib/x86_64-linux-gnu/libz.so.1": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476",
+    "/lib64/ld-linux-x86-64.so.2": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld": "ea939b4ca95599ad991cb6fe976ec3c63815ef719ac1956681cb7eda5ebfe668",
+    "/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "/root/23c2b-fixture-linux/libxiao_runtime.a": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9"
+  },
+  "sample_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+  "complete": true,
+  "cases": {
+    "dwarf": {
+      "compile_options": [
+        "-fno-rtti",
+        "-fexceptions",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-fdwarf-exceptions"
+      ],
+      "link_options": [],
+      "build": "success",
+      "cli": "success",
+      "eh_translation_unit_compile_command": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include  -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfuscationConfig.cpp",
+      "plugin": "/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/Obfuscator.so",
+      "plugin_bytes": 1820184,
+      "plugin_sha256": "63545a714ef884d9f8f7cf22be07217e91af8467723612685d2757907cb1cf43",
+      "symbols": {
+        "argv": [
+          "readelf",
+          "--wide",
+          "--dyn-syms",
+          "/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/Obfuscator.so"
+        ],
+        "selected_filter": "__gxx_personality_(?:v0|sj0)|_Unwind_\\w+|llvmGetPassPluginInfo",
+        "defined": [
+          "llvmGetPassPluginInfo"
+        ],
+        "undefined": [
+          "__gxx_personality_v0",
+          "_Unwind_Resume"
+        ]
+      },
+      "independent_opt": {
+        "exit": 0,
+        "timed_out": false,
+        "missing_symbol": null,
+        "scope": "loader diagnostic with environment cleared like product opt"
+      },
+      "candidate_manifest_sha256": "b923d8e1c4da9f7e69942ca6f7970788380f03f0550db3b51ed79113ab74053a",
+      "core_sha256": "8191bf18a5378ef06ec012c85286dc647bcec714f6e88beab4aa4b16aea7597f",
+      "eh_loader_rejection_observed": false
+    },
+    "sjlj": {
+      "compile_options": [
+        "-fno-rtti",
+        "-fexceptions",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-fsjlj-exceptions"
+      ],
+      "link_options": [],
+      "build": "success",
+      "cli": "rejected",
+      "eh_translation_unit_compile_command": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/sjlj-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include  -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fsjlj-exceptions -o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfuscationConfig.cpp",
+      "plugin": "/root/xiao-23c-eh-m6et0lce/sjlj-build/fixed-source/Obfuscator.so",
+      "plugin_bytes": 2123200,
+      "plugin_sha256": "7c987c0222356cae0899608b605a0df8597e1a0d709ff292ce596da44530bb55",
+      "symbols": {
+        "argv": [
+          "readelf",
+          "--wide",
+          "--dyn-syms",
+          "/root/xiao-23c-eh-m6et0lce/sjlj-build/fixed-source/Obfuscator.so"
+        ],
+        "selected_filter": "__gxx_personality_(?:v0|sj0)|_Unwind_\\w+|llvmGetPassPluginInfo",
+        "defined": [
+          "llvmGetPassPluginInfo"
+        ],
+        "undefined": [
+          "_Unwind_SjLj_Resume",
+          "__gxx_personality_sj0",
+          "_Unwind_SjLj_Unregister",
+          "_Unwind_SjLj_Register"
+        ]
+      },
+      "independent_opt": {
+        "exit": 1,
+        "timed_out": false,
+        "missing_symbol": "__gxx_personality_sj0",
+        "scope": "loader diagnostic with environment cleared like product opt"
+      },
+      "candidate_manifest_sha256": "c71711b358f1adbca86c0b1c8496d25501f9761321d76330486a3e76e283931d",
+      "core_sha256": "3467252e9c78bbbfb8d4b541ea32df8256a064879fc4c29da54b5037e5455bd4",
+      "protection": {
+        "old_exe_sha256_before": "095c8c4b5f40ab3cb0ac366144b4bdee30e52d72e2b339d1df8883a2cf71b26f",
+        "old_exe_sha256_after": "095c8c4b5f40ab3cb0ac366144b4bdee30e52d72e2b339d1df8883a2cf71b26f",
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": ""
+        },
+        "cache_before_files": {
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/success.json": "f696d74320cf1ac9a381fa2c29e023ccdc843d6f3031c96f42cc194ccb873c5a",
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/artifact": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea"
+        },
+        "cache_after_files": {
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/success.json": "f696d74320cf1ac9a381fa2c29e023ccdc843d6f3031c96f42cc194ccb873c5a",
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/artifact": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea"
+        },
+        "no_new_ir_or_bc": true,
+        "no_staging": true
+      },
+      "eh_loader_rejection_observed": true
+    }
+  },
+  "commands": [
+    {
+      "case": "xiao-archive",
+      "argv": [
+        "git",
+        "archive",
+        "--format=tar",
+        "--output=/root/xiao-23c-eh-m6et0lce/xiao.tar",
+        "462f44d6b2f7af3c9298cfaa8543f1651db499f0",
+        "--",
+        ".cargo/config.toml",
+        "core/rust",
+        "stdlib"
+      ],
+      "cwd": "/mnt/d/project/Xiao/Xiao",
+      "timeout_seconds": 120,
+      "stdout": "xiao-archive.stdout.log",
+      "stderr": "xiao-archive.stderr.log",
+      "exit": 0,
+      "seconds": 22.462
+    },
+    {
+      "case": "llvm-config",
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-config",
+        "--version",
+        "--has-rtti",
+        "--cxxflags"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 30,
+      "stdout": "llvm-config.stdout.log",
+      "stderr": "llvm-config.stderr.log",
+      "exit": 0,
+      "seconds": 0.023
+    },
+    {
+      "case": "dwarf-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/root/xiao-23c-eh-m6et0lce/dwarf-wrapper",
+        "-B",
+        "/root/xiao-23c-eh-m6et0lce/dwarf-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++",
+        "-D_AES_CLANG_EXE=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 120,
+      "stdout": "dwarf-configure.stdout.log",
+      "stderr": "dwarf-configure.stderr.log",
+      "exit": 0,
+      "seconds": 36.167
+    },
+    {
+      "case": "dwarf-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/root/xiao-23c-eh-m6et0lce/dwarf-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 900,
+      "stdout": "dwarf-build.stdout.log",
+      "stderr": "dwarf-build.stderr.log",
+      "exit": 0,
+      "seconds": 76.043
+    },
+    {
+      "case": "dwarf-elf",
+      "argv": [
+        "readelf",
+        "-h",
+        "-d",
+        "/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/Obfuscator.so"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 30,
+      "stdout": "dwarf-elf.stdout.log",
+      "stderr": "dwarf-elf.stderr.log",
+      "exit": 0,
+      "seconds": 0.015
+    },
+    {
+      "case": "dwarf-opt",
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "-load-pass-plugin=/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/Obfuscator.so",
+        "-passes=verify",
+        "-disable-output",
+        "/root/xiao-23c-eh-m6et0lce/loader-control.ll"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 60,
+      "stdout": "dwarf-opt.stdout.log",
+      "stderr": "dwarf-opt.stderr.log",
+      "exit": 0,
+      "seconds": 0.024
+    },
+    {
+      "case": "dwarf-core-build",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/xiao",
+      "timeout_seconds": 1200,
+      "stdout": "dwarf-core-build.stdout.log",
+      "stderr": "dwarf-core-build.stderr.log",
+      "exit": 0,
+      "seconds": 363.129
+    },
+    {
+      "case": "dwarf-plain",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-23c-eh-m6et0lce/cli/control.xiao",
+        "-o",
+        "/root/xiao-23c-eh-m6et0lce/cli/dwarf-plain",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 380,
+      "stdout": "dwarf-plain.stdout.log",
+      "stderr": "dwarf-plain.stderr.log",
+      "exit": 0,
+      "seconds": 1.931,
+      "code": null,
+      "stage": null
+    },
+    {
+      "case": "dwarf-plain-run",
+      "argv": [
+        "/root/xiao-23c-eh-m6et0lce/cli/dwarf-plain"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 15,
+      "stdout": "dwarf-plain-run.stdout.log",
+      "stderr": "dwarf-plain-run.stderr.log",
+      "exit": 0,
+      "seconds": 0.016
+    },
+    {
+      "case": "dwarf-initial",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-23c-eh-m6et0lce/cli/control.xiao",
+        "-o",
+        "/root/xiao-23c-eh-m6et0lce/cli/dwarf-obfuscated",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 380,
+      "stdout": "dwarf-initial.stdout.log",
+      "stderr": "dwarf-initial.stderr.log",
+      "exit": 0,
+      "seconds": 34.77,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "exe_sha256": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea",
+      "identity_sha256": "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87",
+      "transformations": {
+        "fla": 2
+      }
+    },
+    {
+      "case": "dwarf-initial-run",
+      "argv": [
+        "/root/xiao-23c-eh-m6et0lce/cli/dwarf-obfuscated"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 15,
+      "stdout": "dwarf-initial-run.stdout.log",
+      "stderr": "dwarf-initial-run.stderr.log",
+      "exit": 0,
+      "seconds": 0.015
+    },
+    {
+      "case": "dwarf-repeat",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-23c-eh-m6et0lce/cli/control.xiao",
+        "-o",
+        "/root/xiao-23c-eh-m6et0lce/cli/dwarf-obfuscated",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 380,
+      "stdout": "dwarf-repeat.stdout.log",
+      "stderr": "dwarf-repeat.stderr.log",
+      "exit": 0,
+      "seconds": 30.559,
+      "code": null,
+      "stage": null,
+      "cache_hit": true,
+      "exe_sha256": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea",
+      "identity_sha256": "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87",
+      "transformations": {
+        "fla": 2
+      }
+    },
+    {
+      "case": "dwarf-repeat-run",
+      "argv": [
+        "/root/xiao-23c-eh-m6et0lce/cli/dwarf-obfuscated"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 15,
+      "stdout": "dwarf-repeat-run.stdout.log",
+      "stderr": "dwarf-repeat-run.stderr.log",
+      "exit": 0,
+      "seconds": 0.017
+    },
+    {
+      "case": "sjlj-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/root/xiao-23c-eh-m6et0lce/sjlj-wrapper",
+        "-B",
+        "/root/xiao-23c-eh-m6et0lce/sjlj-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm",
+        "-DCMAKE_C_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++",
+        "-D_AES_CLANG_EXE=/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 120,
+      "stdout": "sjlj-configure.stdout.log",
+      "stderr": "sjlj-configure.stderr.log",
+      "exit": 0,
+      "seconds": 37.68
+    },
+    {
+      "case": "sjlj-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/root/xiao-23c-eh-m6et0lce/sjlj-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 900,
+      "stdout": "sjlj-build.stdout.log",
+      "stderr": "sjlj-build.stderr.log",
+      "exit": 0,
+      "seconds": 77.245
+    },
+    {
+      "case": "sjlj-elf",
+      "argv": [
+        "readelf",
+        "-h",
+        "-d",
+        "/root/xiao-23c-eh-m6et0lce/sjlj-build/fixed-source/Obfuscator.so"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 30,
+      "stdout": "sjlj-elf.stdout.log",
+      "stderr": "sjlj-elf.stderr.log",
+      "exit": 0,
+      "seconds": 0.016
+    },
+    {
+      "case": "sjlj-opt",
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "-load-pass-plugin=/root/xiao-23c-eh-m6et0lce/sjlj-build/fixed-source/Obfuscator.so",
+        "-passes=verify",
+        "-disable-output",
+        "/root/xiao-23c-eh-m6et0lce/loader-control.ll"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce",
+      "timeout_seconds": 60,
+      "stdout": "sjlj-opt.stdout.log",
+      "stderr": "sjlj-opt.stderr.log",
+      "exit": 1,
+      "seconds": 0.034
+    },
+    {
+      "case": "sjlj-core-build",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/xiao",
+      "timeout_seconds": 1200,
+      "stdout": "sjlj-core-build.stdout.log",
+      "stderr": "sjlj-core-build.stderr.log",
+      "exit": 0,
+      "seconds": 70.321
+    },
+    {
+      "case": "sjlj-plain",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-23c-eh-m6et0lce/cli/control.xiao",
+        "-o",
+        "/root/xiao-23c-eh-m6et0lce/cli/sjlj-plain",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 380,
+      "stdout": "sjlj-plain.stdout.log",
+      "stderr": "sjlj-plain.stderr.log",
+      "exit": 0,
+      "seconds": 1.93,
+      "code": null,
+      "stage": null
+    },
+    {
+      "case": "sjlj-plain-run",
+      "argv": [
+        "/root/xiao-23c-eh-m6et0lce/cli/sjlj-plain"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 15,
+      "stdout": "sjlj-plain-run.stdout.log",
+      "stderr": "sjlj-plain-run.stderr.log",
+      "exit": 0,
+      "seconds": 0.016
+    },
+    {
+      "case": "sjlj-initial",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-23c-eh-m6et0lce/cli/control.xiao",
+        "-o",
+        "/root/xiao-23c-eh-m6et0lce/cli/sjlj-obfuscated",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 380,
+      "stdout": "sjlj-initial.stdout.log",
+      "stderr": "sjlj-initial.stderr.log",
+      "exit": 2,
+      "seconds": 14.586,
+      "code": "X11-CLI-OBF-004",
+      "stage": "obfuscation"
+    },
+    {
+      "case": "sjlj-preserved-run",
+      "argv": [
+        "/root/xiao-23c-eh-m6et0lce/cli/sjlj-obfuscated"
+      ],
+      "cwd": "/root/xiao-23c-eh-m6et0lce/cli",
+      "timeout_seconds": 15,
+      "stdout": "sjlj-preserved-run.stdout.log",
+      "stderr": "sjlj-preserved-run.stderr.log",
+      "exit": 0,
+      "seconds": 0.026
+    }
+  ],
+  "xiao_git_archive_sha256": "8a9e8b7b7154c86b322a324d6d39bf7a0658e6295a00b056a552eeac3321b1e4",
+  "fixed_symbols": {
+    "opt": {
+      "argv": [
+        "readelf",
+        "--wide",
+        "--dyn-syms",
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+      ],
+      "selected_filter": "__gxx_personality_(?:v0|sj0)|_Unwind_\\w+|llvmGetPassPluginInfo",
+      "defined": [],
+      "undefined": [
+        "_Unwind_Backtrace",
+        "_Unwind_GetIP"
+      ]
+    },
+    "gcc-unwind": {
+      "argv": [
+        "readelf",
+        "--wide",
+        "--dyn-syms",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+      ],
+      "selected_filter": "__gxx_personality_(?:v0|sj0)|_Unwind_\\w+|llvmGetPassPluginInfo",
+      "defined": [
+        "_Unwind_GetLanguageSpecificData",
+        "_Unwind_GetIPInfo",
+        "_Unwind_GetRegionStart",
+        "_Unwind_GetGR",
+        "_Unwind_SetIP",
+        "_Unwind_DeleteException",
+        "_Unwind_ForcedUnwind",
+        "_Unwind_GetIP",
+        "_Unwind_Find_FDE",
+        "_Unwind_Resume",
+        "_Unwind_Backtrace",
+        "_Unwind_GetTextRelBase",
+        "_Unwind_Resume_or_Rethrow",
+        "_Unwind_GetDataRelBase",
+        "_Unwind_FindEnclosingFunction",
+        "_Unwind_GetCFA",
+        "_Unwind_RaiseException",
+        "_Unwind_SetGR"
+      ],
+      "undefined": []
+    },
+    "libstdcxx": {
+      "argv": [
+        "readelf",
+        "--wide",
+        "--dyn-syms",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6"
+      ],
+      "selected_filter": "__gxx_personality_(?:v0|sj0)|_Unwind_\\w+|llvmGetPassPluginInfo",
+      "defined": [
+        "__gxx_personality_v0"
+      ],
+      "undefined": [
+        "_Unwind_GetRegionStart",
+        "_Unwind_SetGR",
+        "_Unwind_GetDataRelBase",
+        "_Unwind_DeleteException",
+        "_Unwind_GetLanguageSpecificData",
+        "_Unwind_Resume_or_Rethrow",
+        "_Unwind_RaiseException",
+        "_Unwind_GetIPInfo",
+        "_Unwind_GetTextRelBase",
+        "_Unwind_Resume",
+        "_Unwind_SetIP"
+      ]
+    }
+  },
+  "fixed_sources_and_materials_match_before_after": true,
+  "cleanup": {
+    "work": "/root/xiao-23c-eh-m6et0lce",
+    "removed": true
+  }
+}

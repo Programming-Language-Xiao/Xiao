@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "batch": "23C-EH-PROBE",
+  "xiao_head": "462f44d6b2f7af3c9298cfaa8543f1651db499f0",
+  "fixed_xollvm_source": {
+    "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "baseline_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+    "files": 282,
+    "patch_order": [
+      "23A xollvm-cmake.patch",
+      "23B xollvm-observation.patch"
+    ],
+    "observation_patch_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+    "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+    "manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+    "independent_review": "pending",
+    "source_risk_acceptance": "23A entry-20261213-fix2/source-risk-acceptance.json; 236 unproven; not extended provenance proof"
+  },
+  "source_files_verified": 282,
+  "xiao_git_archive_sha256": "8a9e8b7b7154c86b322a324d6d39bf7a0658e6295a00b056a552eeac3321b1e4",
+  "fixed_materials_match_before_after": true,
+  "candidate_receipt": "wsl/summary.json",
+  "provider": "WSL Ubuntu-26.04, Linux x86_64",
+  "eh_loader_negative_observed": true,
+  "cases": {
+    "dwarf": {
+      "build": "success",
+      "actual_cli": "success",
+      "compile_options": [
+        "-fno-rtti",
+        "-fexceptions",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-fdwarf-exceptions"
+      ],
+      "extra_link_options": [],
+      "configure_seconds": 36.167,
+      "plugin_build_seconds": 76.043,
+      "core_build_seconds": 363.129,
+      "plugin_bytes": 1820184,
+      "plugin_sha256": "63545a714ef884d9f8f7cf22be07217e91af8467723612685d2757907cb1cf43",
+      "manifest_sha256": "b923d8e1c4da9f7e69942ca6f7970788380f03f0550db3b51ed79113ab74053a",
+      "core_sha256": "8191bf18a5378ef06ec012c85286dc647bcec714f6e88beab4aa4b16aea7597f",
+      "plain": "dwarf-plain.stdout.log",
+      "obfuscated": "dwarf-initial.stdout.log",
+      "opt_diagnostic": "dwarf-opt.stderr.log",
+      "opt_exit": 0,
+      "missing_eh_symbol": null,
+      "cache_hits": [
+        false,
+        true
+      ],
+      "fla_transformations": 2,
+      "exe_sha256": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea",
+      "identity_sha256": "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87"
+    },
+    "sjlj": {
+      "build": "success",
+      "actual_cli": "rejected",
+      "compile_options": [
+        "-fno-rtti",
+        "-fexceptions",
+        "-D_GLIBCXX_USE_CXX11_ABI=1",
+        "-fsjlj-exceptions"
+      ],
+      "extra_link_options": [],
+      "configure_seconds": 37.68,
+      "plugin_build_seconds": 77.245,
+      "core_build_seconds": 70.321,
+      "plugin_bytes": 2123200,
+      "plugin_sha256": "7c987c0222356cae0899608b605a0df8597e1a0d709ff292ce596da44530bb55",
+      "manifest_sha256": "c71711b358f1adbca86c0b1c8496d25501f9761321d76330486a3e76e283931d",
+      "core_sha256": "3467252e9c78bbbfb8d4b541ea32df8256a064879fc4c29da54b5037e5455bd4",
+      "plain": "sjlj-plain.stdout.log",
+      "obfuscated": "sjlj-initial.stdout.log",
+      "opt_diagnostic": "sjlj-opt.stderr.log",
+      "opt_exit": 1,
+      "missing_eh_symbol": "__gxx_personality_sj0",
+      "cli_rejection": {
+        "stage": "obfuscation",
+        "exit": 2,
+        "seconds": 14.586,
+        "code": "X11-CLI-OBF-004"
+      },
+      "protection": {
+        "old_exe_sha256_before": "095c8c4b5f40ab3cb0ac366144b4bdee30e52d72e2b339d1df8883a2cf71b26f",
+        "old_exe_sha256_after": "095c8c4b5f40ab3cb0ac366144b4bdee30e52d72e2b339d1df8883a2cf71b26f",
+        "old_exe_run": {
+          "exit": 0,
+          "stdout_hex": "300a300a310a310a",
+          "stderr_hex": ""
+        },
+        "cache_before_files": {
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/success.json": "f696d74320cf1ac9a381fa2c29e023ccdc843d6f3031c96f42cc194ccb873c5a",
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/artifact": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea"
+        },
+        "cache_after_files": {
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/success.json": "f696d74320cf1ac9a381fa2c29e023ccdc843d6f3031c96f42cc194ccb873c5a",
+          "6dd18f74a1cd12144d174a38fecc81bb98a63417ab13b534422703aa5a29db87/artifact": "7b4d132677534a0727c672adb87de4240c99d82d32aafd7e9f682b0b52dd07ea"
+        },
+        "no_new_ir_or_bc": true,
+        "no_staging": true
+      }
+    }
+  },
+  "windows_sdk": {
+    "status": "fixed-materials-verified",
+    "fixed_files_verified": 95,
+    "llvm": "23.1.7",
+    "rtti": "YES",
+    "fixed_plugin_personality": "__gxx_personality_seh0",
+    "candidate_load": "not_run",
+    "old_eh_off_compile_exit": 1,
+    "old_eh_off_compile_seconds": 4.472,
+    "log": "windows-fixed-sdk.log"
+  },
+  "cleanup": "cleanup.json",
+  "source_provenance_signoff": "pending",
+  "release_authorized": false,
+  "remaining_scope": [
+    "Cross-module C++ unwind after successful plugin load",
+    "Actual EH loader negatives on Windows and macOS",
+    "Independent R4 review"
+  ],
+  "checks": {
+    "archived_flags_identity_cli": {
+      "log": "archive-check.log",
+      "exit": 0
+    },
+    "python_syntax_and_wsl_cleanup": {
+      "log": "wsl-cleanup-check.log",
+      "exit": 0
+    },
+    "check-docs": {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "log": "check-docs.log"
+    },
+    "check-usedocs": {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "log": "check-usedocs.log"
+    },
+    "check-layout": {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "log": "check-layout.log"
+    },
+    "git-diff-check": {
+      "log": "diff-check.log",
+      "exit": 0
+    }
+  },
+  "largest_evidence_file_bytes": 421787.0,
+  "evidence_files_less_than_1_mib": true
+}

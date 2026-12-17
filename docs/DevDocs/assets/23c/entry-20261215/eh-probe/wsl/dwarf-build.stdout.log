@@ -1,0 +1,642 @@
+Change Dir: '/root/xiao-23c-eh-m6et0lce/dwarf-build'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2 Obfuscator
+[1/54] cd /root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub && /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang -O2 -emit-llvm -c -ffreestanding -fno-builtin-memcpy -fno-builtin-memset -fvisibility=hidden -target x86_64-unknown-linux-gnu -fno-pic -g0 /root/xiao-23c-eh-m6et0lce/source/aes_stub/aes_stub.c -o /root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub/aes_stub.bc
+[2/54] cd /root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub && /usr/bin/python3 /root/xiao-23c-eh-m6et0lce/source/aes_stub/aes_bin2c.py /root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub/aes_stub.bc /root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub/aes_stub_bc.inc
+[3/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/OpaqueUtils.cpp
+[4/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/Utils.cpp
+/root/xiao-23c-eh-m6et0lce/source/Utils.cpp:120:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  120 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:277:12: note: 'moveBefore' has been explicitly marked deprecated here
+  277 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[5/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfDebug.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfDebug.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfDebug.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfDebug.cpp
+[6/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfMetrics.cpp
+/root/xiao-23c-eh-m6et0lce/source/ObfMetrics.cpp:98:17: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   98 |                         else if (isa<BranchInst>(T))
+      |                                      ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[7/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfReport.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfReport.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfReport.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfReport.cpp
+/root/xiao-23c-eh-m6et0lce/source/ObfReport.cpp:95:34: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   95 |                         if (const auto* Br = dyn_cast<BranchInst>(BB.getTerminator()))
+      |                                                       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ObfReport.cpp:96:13: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+   96 |                                 if (Br->isConditional())
+      |                                         ^~~~~~~~~~~~~
+      |                                         isa<CondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/ObfReport.cpp:16:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+3 warnings generated.
+[8/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfuscationPipeline.cpp
+[9/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/Substitution.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/Substitution.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/Substitution.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/Substitution.cpp
+/root/xiao-23c-eh-m6et0lce/source/Substitution.cpp:153:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  153 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:277:12: note: 'moveBefore' has been explicitly marked deprecated here
+  277 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/Substitution.cpp:8:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+2 warnings generated.
+[10/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/BogusControlFlow.cpp
+/root/xiao-23c-eh-m6et0lce/source/BogusControlFlow.cpp:169:34: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  169 |                 Instruction* firstNonPHI = BB->getFirstNonPHI();
+      |                                                ^~~~~~~~~~~~~~
+      |                                                getFirstNonPHIIt
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/BasicBlock.h:295:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  295 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/BogusControlFlow.cpp:15:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+2 warnings generated.
+[11/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/SplitBasicBlock.cpp
+/root/xiao-23c-eh-m6et0lce/source/SplitBasicBlock.cpp:192:37: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  192 |                         Instruction* FirstNonPHI = curr->getFirstNonPHI();
+      |                                                          ^~~~~~~~~~~~~~
+      |                                                          getFirstNonPHIIt
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/BasicBlock.h:295:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  295 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[12/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/MBAUtils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/MBAUtils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/MBAUtils.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/MBAUtils.cpp
+/root/xiao-23c-eh-m6et0lce/source/MBAUtils.cpp:289:11: warning: unused variable 'BW' [-Wunused-variable]
+  289 |         unsigned BW = T->getScalarSizeInBits();
+      |                  ^~
+In file included from /root/xiao-23c-eh-m6et0lce/source/MBAUtils.cpp:10:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/MBAUtils.h:264:11: warning: private field 'M' is not used [-Wunused-private-field]
+  264 |                 Module& M;
+      |                         ^
+2 warnings generated.
+[13/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/Flattening.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/Flattening.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/Flattening.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/Flattening.cpp
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:174:4: warning: field 'FakeRng' will be initialized after field 'IdRng' [-Wreorder-ctor]
+  173 |                         OpaqueRng(R.fork("opaque")),
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         IdRng(R.fork("ids"))
+  174 |                         FakeRng(R.fork("fake")),
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                         OpaqueRng(R.fork("opaque"))
+  175 |                         IdRng(R.fork("ids")),
+      |                         ~~~~~~~~~~~~~~~~~~~~
+      |                         FakeRng(R.fork("fake"))
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1129:24: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1129 |                         auto* Br = dyn_cast<BranchInst>(BB.getTerminator());
+      |                                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1363:23: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1363 |                 auto* Br = dyn_cast<BranchInst>(TI);
+      |                                     ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1367:11: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+ 1367 |                 if (Br->isUnconditional()) {
+      |                         ^~~~~~~~~~~~~~~
+      |                         isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1378:22: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+ 1378 |                         Value* Cond = Br->getCondition();
+      |                                           ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1442:24: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1442 |                         auto* Br = dyn_cast<BranchInst>(TI);
+      |                                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1450:12: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+ 1450 |                         if (Br->isUnconditional()) {
+      |                                 ^~~~~~~~~~~~~~~
+      |                                 isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/Flattening.cpp:1462:23: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+ 1462 |                                 Value* Cond = Br->getCondition();
+      |                                                   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+8 warnings generated.
+[14/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/MBAObfuscation.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/MBAObfuscation.cpp:13:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[15/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ConstantEncryption.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/ConstantEncryption.cpp:14:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[16/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/SemanticDiffusion.cpp
+[17/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/FunctionMerging.cpp
+[18/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VirtualCall.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VirtualCall.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VirtualCall.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VirtualCall.cpp
+/root/xiao-23c-eh-m6et0lce/source/VirtualCall.cpp:478:21: warning: unused variable 'kMergedMDKey' [-Wunused-variable]
+  478 |         static const char* kMergedMDKey = "obf.vcall.merged.info";
+      |                            ^~~~~~~~~~~~
+1 warning generated.
+[19/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/StringEncryption.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/StringEncryption.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/StringEncryption.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/StringEncryption.cpp
+/root/xiao-23c-eh-m6et0lce/source/StringEncryption.cpp:1040:25: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1040 |                     NI->insertBefore(Pred->getTerminator());
+      |                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/StringEncryption.cpp:1046:21: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1046 |                 NI->insertBefore(I);
+      |                     ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/StringEncryption.cpp:1844:29: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1844 |                         NI->insertBefore(Pred->getTerminator());
+      |                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/StringEncryption.cpp:1850:25: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1850 |                     NI->insertBefore(I);
+      |                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:248:12: note: 'insertBefore' has been explicitly marked deprecated here
+  248 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+4 warnings generated.
+[20/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/ArchBackend.cpp
+[21/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/AntiDecompiler.cpp
+[22/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Arch_X86_64.cpp
+[23/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Arch_AArch64.cpp
+[24/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Technique.cpp
+[25/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/GadgetPool.cpp
+[26/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_AsmGadgets.cpp
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_AsmGadgets.cpp:71:22: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+   71 |                         for (auto It = BB.getFirstNonPHI()->getIterator(),
+      |                                           ^~~~~~~~~~~~~~
+      |                                           getFirstNonPHIIt
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/BasicBlock.h:295:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  295 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_AsmGadgets.cpp:107:39: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  107 |                         llvm::CallInst::Create(IA, {}, "", IP);
+      |                                                            ^~
+      |                                                            BasicBlock::iterator
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:57:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   57 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+2 warnings generated.
+[27/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:19:36: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   19 | static bool canConvertBranch(llvm::BranchInst* BI) {
+      |                                    ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:20:18: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+   20 |         if (!BI || !BI->isUnconditional())
+      |                         ^~~~~~~~~~~~~~~
+      |                         isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:47:27: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   47 |                 llvm::SmallVector<llvm::BranchInst*, 32> Cands;
+      |                                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:49:36: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   49 |                         auto* BI = llvm::dyn_cast<llvm::BranchInst>(BB.getTerminator());
+      |                                                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:57:54: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   57 |                 Ctx.ShuffleRng.shuffle(llvm::MutableArrayRef<llvm::BranchInst*>(
+      |                                                                    ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:83:14: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   83 |                 for (llvm::BranchInst* BI : Cands) {
+      |                            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_IndirectBr.cpp:152:52: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  152 |                         auto* IBr = llvm::IndirectBrInst::Create(Ld, 2, BI);
+      |                                                                         ^~
+      |                                                                         BasicBlock::iterator
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:57:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   57 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+7 warnings generated.
+[28/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_DeadDecoy.cpp
+[29/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_StackPollution.cpp
+[30/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_AliasConfusion.cpp
+[31/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_CallTrampoline.cpp
+[32/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_FakeLoop.cpp
+[33/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ADec/Tech_ConstLaunder.cpp
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_ConstLaunder.cpp:47:38: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   47 |         if (auto* BR = llvm::dyn_cast<llvm::BranchInst>(User)) {
+      |                                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/ADec/Tech_ConstLaunder.cpp:48:11: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+   48 |                 if (BR->isConditional() && OpIdx == 0)
+      |                         ^~~~~~~~~~~~~
+      |                         isa<CondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+2 warnings generated.
+[34/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/AntiOptimizationShield.cpp
+/root/xiao-23c-eh-m6et0lce/source/AntiOptimizationShield.cpp:170:15: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  170 |                                                 if (isa<BranchInst>(U) || isa<SwitchInst>(U) || isa<SelectInst>(U))
+      |                                                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/AntiOptimizationShield.cpp:382:15: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  382 |                 SmallVector<BranchInst*, 32> UncondBranches;
+      |                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/AntiOptimizationShield.cpp:384:24: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  384 |                         auto* BI = dyn_cast<BranchInst>(BB.getTerminator());
+      |                                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/AntiOptimizationShield.cpp:385:19: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+  385 |                         if (!BI || BI->isConditional())
+      |                                        ^~~~~~~~~~~~~
+      |                                        isa<CondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/AntiOptimizationShield.cpp:404:8: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  404 |                 for (BranchInst* BI : UncondBranches) {
+      |                      ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+5 warnings generated.
+[35/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass.cpp
+[36/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Emitter.cpp
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Emitter.cpp:264:15: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  264 |                 return cast<BranchInst>(I)->isUnconditional() ? 5 : 10;
+      |                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Emitter.cpp:264:31: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  264 |                 return cast<BranchInst>(I)->isUnconditional() ? 5 : 10;
+      |                                             ^~~~~~~~~~~~~~~
+      |                                             isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Emitter.cpp:991:19: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  991 |                 auto* BI = cast<BranchInst>(I);
+      |                                 ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Emitter.cpp:992:11: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  992 |                 if (BI->isUnconditional()) {
+      |                         ^~~~~~~~~~~~~~~
+      |                         isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Emitter.cpp:996:36: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+  996 |                         bop(OP_JMPC); b8(xorSalt(vr(BI->getCondition())));
+      |                                                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+5 warnings generated.
+[37/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Verifier.cpp
+[38/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Impl.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Impl.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[39/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_AntiDebug.cpp
+/root/xiao-23c-eh-m6et0lce/source/VMPass_AntiDebug.cpp:269:28: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  269 |         auto* DispTerm = dyn_cast<BranchInst>(SS->Dispatch->getTerminator());
+      |                                   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_AntiDebug.cpp:270:30: warning: 'isConditional' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+  270 |         if (!DispTerm || !DispTerm->isConditional()) return;
+      |                                     ^~~~~~~~~~~~~
+      |                                     isa<CondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3147:3: note: 'isConditional' has been explicitly marked deprecated here
+ 3147 |   LLVM_DEPRECATED("Use isa<CondBrInst> instead", "isa<CondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_AntiDebug.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+3 warnings generated.
+[40/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Crypto.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Crypto.cpp:26:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[41/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Dispatch.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Dispatch.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Dispatch.cpp:399:28: warning: unused variable 'kParamNames' [-Wunused-const-variable]
+  399 |                 static const char* const kParamNames[kNumParams] = {
+      |                                          ^~~~~~~~~~~
+2 warnings generated.
+[42/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Harden.cpp
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Harden.cpp:244:29: warning: comparison of integers of different signs: 'uint32_t' (aka 'unsigned int') and 'int' [-Wsign-compare]
+  244 |                         if (HardenRng.range(100) >= (int)Cfg.adHandlerProb) continue;
+      |                             ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Harden.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[43/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Handlers.cpp
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Handlers.cpp:911:4: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  911 |                         &*HFn->getEntryBlock().getFirstInsertionPt());
+      |                         ^
+      |                         BasicBlock::iterator
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instruction.h:57:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   57 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Handlers.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[44/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Nested.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Nested.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[45/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:777:19: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  777 |                 auto* BI = cast<BranchInst>(Term);
+      |                                 ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:776:21: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  776 |                 if (!Term || !isa<BranchInst>(Term)) return;
+      |                                   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:778:12: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  778 |                 if (!BI->isUnconditional()) return;
+      |                          ^~~~~~~~~~~~~~~
+      |                          isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:846:26: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  846 |         if (auto* BI = dyn_cast<BranchInst>(EntryBB->getTerminator())) {
+      |                                 ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:880:27: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  880 |                 if (auto* BI = dyn_cast<BranchInst>(Term)) {
+      |                                         ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:884:12: warning: 'isUnconditional' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  884 |                         if (BI->isUnconditional()) {
+      |                                 ^~~~~~~~~~~~~~~
+      |                                 isa<UncondBrInst>
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3145:3: note: 'isUnconditional' has been explicitly marked deprecated here
+ 3145 |   LLVM_DEPRECATED("Use isa<UncondBrInst> instead", "isa<UncondBrInst>")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:902:23: warning: 'getCondition' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+  902 |                                 Value* Cond = BI->getCondition();
+      |                                                   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3150:3: note: 'getCondition' has been explicitly marked deprecated here
+ 3150 |   LLVM_DEPRECATED("Cast to CondBrInst", "")
+      |   ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:957:11: warning: variable 'Sites' set but not used [-Wunused-but-set-variable]
+  957 |         unsigned Sites = 0;
+      |                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Wrapper.cpp:23:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+9 warnings generated.
+[46/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/EHUtils.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/EHUtils.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/EHUtils.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/EHUtils.cpp
+[47/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/VMPass_Decoys.cpp
+/root/xiao-23c-eh-m6et0lce/source/VMPass_Decoys.cpp:221:31: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  221 |                 auto* Br = dyn_cast_or_null<BranchInst>(Term);
+      |                                             ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/IR/Instructions.h:3125:7: note: 'BranchInst' has been explicitly marked deprecated here
+ 3125 | class LLVM_DEPRECATED("Use UncondBrInst/CondBrInst/Instruction instead", "")
+      |       ^
+/root/23fix-sdk/LLVM-23.1.7-Linux-X64/include/llvm/Support/Compiler.h:252:50: note: expanded from macro 'LLVM_DEPRECATED'
+  252 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /root/xiao-23c-eh-m6et0lce/source/VMPass_Decoys.cpp:14:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[48/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/TargetCompat.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/TargetCompat.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/TargetCompat.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/TargetCompat.cpp
+[49/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfuscationAnnotationAnalysis.cpp
+[50/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/FunctionObfContextAnalysis.cpp
+[51/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfuscationOptions.cpp
+[52/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/ObfuscationConfig.cpp
+[53/54] /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -DOBF_ENABLE_RDTSC_STRETCH=0 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/root/xiao-23c-eh-m6et0lce/source/include -I/root/xiao-23c-eh-m6et0lce/dwarf-build/fixed-source/aes_stub -isystem /root/23fix-sdk/LLVM-23.1.7-Linux-X64/include -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -fPIC -fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1 -fdwarf-exceptions -MD -MT fixed-source/CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.o -MF fixed-source/CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.o.d -o fixed-source/CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.o -c /root/xiao-23c-eh-m6et0lce/source/registration/PluginEntry.cpp
+In file included from /root/xiao-23c-eh-m6et0lce/source/registration/PluginEntry.cpp:35:
+In file included from /root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator.h:16:
+/root/xiao-23c-eh-m6et0lce/source/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[54/54] : && /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang++ -fPIC -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG  -shared  -Wl,-z,nodelete  -Wl,--gc-sections  -Xlinker --dependency-file=fixed-source/CMakeFiles/Obfuscator.dir/link.d  -o fixed-source/Obfuscator.so fixed-source/CMakeFiles/Obfuscator.dir/Utils.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfDebug.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfReport.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/Substitution.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/Flattening.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/MBAUtils.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/StringEncryption.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VirtualCall.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/EHUtils.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/TargetCompat.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o fixed-source/CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.o  -Wl,-rpath,"\$ORIGIN/../lib:/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib:" && :
+
