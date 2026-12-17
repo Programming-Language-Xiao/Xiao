@@ -327,6 +327,10 @@ def main():
         verify_sources(original, entries)
         verify_sources(source, entries)
         assert all(sha(Path(name)) == digest for name, digest in materials.items())
+        assert all(
+            case.get("build") == "success" and case.get("cli") in ("success", "rejected")
+            for case in summary["cases"].values()
+        ), summary["cases"]
         summary.update(complete=True, fixed_sources_and_materials_match_before_after=True)
     finally:
         temp.cleanup()
