@@ -3,7 +3,7 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-17",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+  "reviewed_head": "2cbc239d5a4f29fe029a35e4c7e74ce2ace697fd",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
@@ -141,7 +141,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "Historical Windows and WSL CLI receipts cover cumulative 512 MiB input reads, 4,096 expanded nodes and 16,384 tokens. C16 covers exact-quota EOF. macOS arm64 SDK inventory and B8 fixture HTTP/TLS success were observed on d79697f1. b3677152 preserves macOS per-root alias checks and restores fixed WSL inventory and named resolution, closing C22. Current-head WSL and macOS product CLI reruns, actual CLI inventory and lookup exhaustion, separate reference and single-file boundaries, blocking I/O, native input buffers and whole-core RSS remain open.",
+      "assessment": "Windows and WSL final-code CLI cover baseline, miss and hit builds plus link-text-size and root escape rejections with old EXE and cache preservation. The macOS arm64 TLS and edge probes passed on b29bac96 with the same R8 product code and 1,030 SDK inventory files. The cumulative 512 MiB, 4,096-node and 16,384-token CLI rejection evidence predates this rerun. C16 covers exact-quota EOF. Actual CLI inventory and lookup exhaustion, separate script-reference and single-file boundaries, blocking I/O, native input buffers and whole-build hard RSS remain open.",
       "current_blocks": ["resource_boundary_acceptance", "full_23b_acceptance", "full_23c_acceptance"]
     },
     {
@@ -194,11 +194,11 @@
     "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "R8 actual CLI exhaustion of inventory and lookup limits, separate script-reference exhaustion and standalone >512 MiB input. Run 50019163439 covers SDK inventory and HTTP/TLS on d79697f1. Product WSL and macOS CLI reruns for b3677152 remain pending. Current fixed WSL inventory and alias lookup checks pass.",
+    "R8 actual CLI exhaustion of 64 roots, 20,000 inventory entries, depth 16, 2 GiB inventory content and 65,536 lookups. Separate script-reference exhaustion and standalone >512 MiB input remain untested. The final-code CLI probes used fixed manifests. The cumulative 512 MiB, node and token quota cases are evidenced on the earlier build.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_configured_root_c22_reassessment",
-  "input_inventory": "review.json#/r8_configured_root_c22_reassessment/inputs",
+  "independent_checks": "review.json#/r8_final_code_v2_c26_guard_reassessment",
+  "input_inventory": "review.json#/r8_final_code_v2_c26_guard_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -2839,6 +2839,273 @@
       "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
       "remaining_medium": [],
       "remaining_low": []
+    },
+    {
+      "reviewed_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_final_code_v2_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "remains",
+        "C24": "remains",
+        "C25": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": [
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C23",
+        "C24",
+        "C25"
+      ]
+    },
+    {
+      "reviewed_head": "39fab652d3aa01320bc24e8a9969afbf3e483efe",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_final_code_v2_c23_c25_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "remains",
+        "C24": "closed",
+        "C25": "closed"
+      },
+      "findings_closed": [
+        "C24",
+        "C25"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C23"
+      ]
+    },
+    {
+      "reviewed_head": "9c652e642bb9667a44737561c902b570c813ec82",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "39fab652d3aa01320bc24e8a9969afbf3e483efe",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_final_code_v2_c23_guard_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "remains"
+      },
+      "findings_closed": [
+        "C23"
+      ],
+      "findings_opened": [
+        "C26"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C26"
+      ]
+    },
+    {
+      "reviewed_head": "2cbc239d5a4f29fe029a35e4c7e74ce2ace697fd",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "9c652e642bb9667a44737561c902b570c813ec82",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_final_code_v2_c26_guard_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed"
+      },
+      "findings_closed": [
+        "C26"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": []
     }
   ],
   "reviewed_commits": [
@@ -2888,7 +3155,14 @@
     "d8ec352f",
     "a105b721",
     "2e620d96",
-    "b3677152"
+    "b3677152",
+    "87bbf683",
+    "b29bac96",
+    "2335a6c3",
+    "42ba4bed",
+    "39fab652",
+    "9c652e64",
+    "2cbc239d"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -3317,10 +3591,67 @@
       "current_blocks": [],
       "closed_at_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
       "assessment": "The non-macOS check accepts canonical paths under any configured search root. The fixed WSL inventory matches the historical CLI identity entry by entry, including all 12 cross-root alias digests. All 36 named-library, script-filename and script -l checks pass. The inventory test passes again. The isolated macOS branch still rejects cross-SDK candidates in both scan orders. Current-head product CLI and workspace CI verification remain pending."
+    },
+    {
+      "id": "C23",
+      "type": "reproduction_source_guard",
+      "location": "r8-revalidate-v2/commands.md:8",
+      "condition": "Run the documented Windows reproduction on the evidence commit.",
+      "minimal_repro": "At 42ba4bed, git diff --quiet 87bbf683 HEAD -- . ':(exclude).github/workflows/ollvm-macos-tls.yml' returns 1 for 487 documentation or evidence paths. A tracked compiler, CLI, lock and probe input comparison returns 0.",
+      "impact": "The documented command stops before Cargo and the CLI probe.",
+      "current_blocks": [],
+      "assessment": "The current guard accepts the evidence checkout and ignores receipt-only edits. It rejects independent changes to the executed 23B identity reader, package.json, bun.lock and tsconfig.json. The root Cargo configuration omission is recorded under C26.",
+      "severity": "low",
+      "status": "closed",
+      "blocks_acceptance": false,
+      "closed_at_head": "9c652e642bb9667a44737561c902b570c813ec82"
+    },
+    {
+      "id": "C24",
+      "type": "cli_stderr_missing_from_archive_verification",
+      "location": "r8-revalidate-v2/verify.py:59, :182",
+      "condition": "A raw CLI stderr file is absent during offline verification.",
+      "minimal_repro": "Mask both text-size.stderr.log files or the initial Windows baseline.stderr.log in the verifier file API. Verification returns success and never opens or checks those paths.",
+      "impact": "Verifier success does not establish CLI stderr completeness. Independent checks read all 11 original CLI stderr files and found them present and empty.",
+      "current_blocks": [],
+      "assessment": "The current verifier checks each raw CLI stderr file and the initial Windows baseline stderr for existence and empty bytes. All 22 single-file missing and nonempty variants failed at the changed path. Windows and WSL verification outputs for the original records match their archives.",
+      "severity": "low",
+      "status": "closed",
+      "blocks_acceptance": false,
+      "closed_at_head": "39fab652d3aa01320bc24e8a9969afbf3e483efe"
+    },
+    {
+      "id": "C25",
+      "type": "macos_receipt_attribution",
+      "location": "r8-bounds/macos-r8-v2/README.md:3, :6",
+      "condition": "Use the v2 README as the provenance for the retry and SDK alias counts.",
+      "minimal_repro": "Run 50044828607 attempt 1 has run conclusion failure and job conclusion cancelled without a runner. Attempt 2 succeeded. The metadata supplies no automatic rerun attribution. Diagnostic run 50018686561 counted 136 links and 34 escaping file links. The v2 identities record 1,030 SDK inventory files and do not list a symlink census.",
+      "impact": "The README overstates the retry attribution and presents historical diagnostic counts as part of the v2 proof.",
+      "current_blocks": [],
+      "assessment": "The README distinguishes the cancelled attempt-one job from the failed attempt-one run and records the successful second attempt. Manual rerun attribution follows the coordinator account. Actions corroborates the attempt and job states. The historical diagnostic supplies the 136 and 34 counts, and all 12 v2 identities record 1,030 SDK inventory files.",
+      "severity": "low",
+      "status": "closed",
+      "blocks_acceptance": false,
+      "closed_at_head": "39fab652d3aa01320bc24e8a9969afbf3e483efe"
+    },
+    {
+      "id": "C26",
+      "type": "reproduction_guard_omits_root_cargo_configuration",
+      "location": "r8-revalidate-v2/commands.md:8, :18, :34 and .cargo/config.toml:8",
+      "condition": "Run the documented Cargo build from the repository root after changing the tracked root Cargo configuration.",
+      "minimal_repro": "In an isolated Git tree, change only .cargo/config.toml from build.incremental=false to true. The documented 9c652e64 guard returns 0. Adding .cargo/config.toml to the pathspec returns 1. A temporary Cargo project using the same root build invocation confirms that the configuration change adds the rustc incremental flag.",
+      "impact": "The source comparison can pass with different effective Cargo build settings. The tracked configuration blob at 9c652e64 matches 87bbf683.",
+      "current_blocks": [],
+      "assessment": "The documented guard now includes the tracked root Cargo config. The current checkout matches 87bbf683. Isolated working-tree change, staged change and staged deletion each return 1, versus 0 at 9c652e64. Restoring the config and changing only an archived receipt each return 0. The previously guarded inputs still register changes.",
+      "severity": "low",
+      "status": "closed",
+      "blocks_acceptance": false,
+      "discovered_at_head": "9c652e642bb9667a44737561c902b570c813ec82",
+      "closed_at_head": "2cbc239d5a4f29fe029a35e4c7e74ce2ace697fd"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
-  "evidence_commit": "d8ec352f037b8af079c114dc00ac4449d45a48f2",
+  "evidence_commit": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -3353,7 +3684,11 @@
     "C19": "closed",
     "C20": "closed",
     "C21": "closed",
-    "C22": "closed"
+    "C22": "closed",
+    "C23": "closed",
+    "C24": "closed",
+    "C25": "closed",
+    "C26": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -3411,7 +3746,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "verify full WSL and macOS CLI operation on the corrected code. Continue macOS 1B, inventory and lookup exhaustion, whole-core resource limits, dependency/cache/fault matrices, EH, power-loss evidence, and named source/licensing/signature review. Earlier macOS inventory and HTTP/TLS positives and Windows 128x rejection remain evidenced. The Windows final-size arm remains unverified."
+    "23C": "Continue macOS 1B, CLI inventory and lookup exhaustion, whole-build resource limits, dependency/cache/fault matrices, EH, power-loss evidence and named source/licensing/signature review. Final-code Windows and WSL CLI positives and two rejection cases and macOS arm64 SDK and HTTP/TLS positive evidence are recorded. The Windows final-size arm remains unverified."
   },
   "final_23c_review": {
     "inputs": {
@@ -6683,6 +7018,633 @@
         "R4 macOS 1B and greater-than-64-MiB cases, actual EH load, internal resource counters, full fault/cache/lifecycle and power-loss evidence",
         "R7 full TAPI validation and system dylib content closure",
         "R8 current-head WSL and macOS product CLI, inventory and lookup exhaustion, separate reference and direct-file limits, blocking I/O and whole-core resource bounds"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_final_code_v2_reassessment": {
+    "reviewed_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+    "macos_dispatch_head": "b29bac96dd5fedb967dc4146dad05196aceb8380",
+    "macos_evidence_commit": "2335a6c38081707c7ac3e5c229ed2dcb1a937faa",
+    "windows_wsl_requested_source": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+    "windows_wsl_checkout_at_build": "b29bac96dd5fedb967dc4146dad05196aceb8380",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+        ".github/workflows/ollvm-macos-tls.yml": "74f1e2933bf18ec1a9ca6271d98b058f18e7ac9b6f428f4fa29b9f1969f3df9b",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/commands.md": "e09ea5bb062d9aafbbef0b74c2f1e8405a3015d1f4369eb08c5721e7b2370083",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/verify.py": "06a149c6dfde8d3cb6f3102d9e3345fe4a36907d40afe14ad39f1f0c3b1cbb9a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/summary.json": "4414bf6d178118a9185b2f24e032b1bc7bd1845a2cb1384b319d0c29666f0fc1",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli/summary.json": "859d365ffd270f00f9c3e83f34eeeed00ce0b656cd8f32ef281e5ec211c55a69",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json": "7ff3573d33846b842b35514166fb3635a922c861d830f3a6b8e3fe39b3e6a9dd",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/wsl-cli/summary.json": "57a3a115c89951ee2224f70e2f0a929e7d66cb82392c4a3d46dbb6f3f2acccf9",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/wsl-package-inventory.log": "1130e45c78bbb2196c3b4df2c03aa12f656a5f6b8f12439ddff90d1fdcf6c91b",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/macos-r8-v2/tls/index.json": "415e47822f2d45de7ccc9afa936018e349eedfd3adbcc1398c7d994d3d16a0c4",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/macos-r8-v2/edge/index.json": "1957992d0899d4a7627597f51151b152af455f6e6bab54ac2190be515a27ae26"
+      },
+      "compiler_cli_and_probe_inputs_match_requested_source": true,
+      "old_r8_bounds_files_unchanged": 478,
+      "old_r8_bounds_changed_paths": [
+        "r8-bounds/README.md"
+      ],
+      "old_r8_cli_quota_files_unchanged": 63,
+      "old_macos_v1_files_unchanged": true,
+      "windows_wsl_imported_evidence_files": 74
+    },
+    "windows_wsl": {
+      "platforms": {
+        "windows": {
+          "receipt": "windows-cli-retry/summary.json",
+          "core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+          "baseline_core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+          "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+          "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+          "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+          "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+          "inventory_files_per_root": [
+            162,
+            8,
+            480,
+            15
+          ],
+          "inventory_sha256": "898bcf62feeb18c70aa8ee094ee6a83550695f04d5b336d0a80b78e6a60e3127",
+          "runtime_link_inputs_sha256": "507a01f0b00e5406aca01d941367d52ad2c80678e3d7041922bc161d4feb4e69",
+          "candidate_identity_sha256": "5ae6a47b1c475eef05f828fcb89c71fe80ccffc60452815fafe3a773896c788e",
+          "candidate_exe_sha256": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+          "cache_hits": [
+            false,
+            true
+          ],
+          "elapsed_seconds": {
+            "baseline": 49.016,
+            "candidate": 46.094,
+            "repeat": 27.938,
+            "text-size": 21.375,
+            "symlink-escape": 21.281
+          },
+          "rejections": {
+            "text-size": {
+              "exit": 2,
+              "code": "X11-CLI-OBF-007",
+              "stage": "link-text-size",
+              "old_exe_cache_and_run_preserved": true,
+              "no_new_ir_or_bc": true,
+              "staging_clean": true
+            },
+            "symlink-escape": {
+              "exit": 2,
+              "code": "X11-CLI-OBF-003",
+              "stage": "link-input-outside-manifest-roots",
+              "old_exe_cache_and_run_preserved": true,
+              "no_new_ir_or_bc": true,
+              "staging_clean": true
+            }
+          },
+          "records": 5,
+          "successes": 3,
+          "expected_rejections": 2,
+          "runtime_link_inputs_old_new_exact_match": true,
+          "runtime_link_inputs_matches_r8_cli_quota": true,
+          "live_core_runtime_plugin_manifest_sample_hashes_match": true
+        },
+        "wsl": {
+          "receipt": "wsl-cli/summary.json",
+          "core_sha256": "f3d96a3950a4ef4ce4c195ee42f3c1d582649972f9d0efab0056a03ea0b2ed38",
+          "baseline_core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+          "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+          "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+          "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+          "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+          "inventory_files_per_root": [
+            2328,
+            226
+          ],
+          "inventory_sha256": "737118fd08b7e80108b38ff273bf91aa8411bfcad85529886c2a3dbd2e82172a",
+          "runtime_link_inputs_sha256": "f82f23a3acafed693ed86a3d4a53bee102af280728db035fb0220c418358955f",
+          "candidate_identity_sha256": "6d0301f78d15c7ba0c965e86beebe41ec21d808aa3d5d50c24054d8c5561148a",
+          "candidate_exe_sha256": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+          "cache_hits": [
+            false,
+            true
+          ],
+          "elapsed_seconds": {
+            "baseline": 37.034,
+            "candidate": 34.912,
+            "repeat": 31.314,
+            "text-size": 21.203,
+            "symlink-escape": 19.884
+          },
+          "rejections": {
+            "text-size": {
+              "exit": 2,
+              "code": "X11-CLI-OBF-007",
+              "stage": "link-text-size",
+              "old_exe_cache_and_run_preserved": true,
+              "no_new_ir_or_bc": true,
+              "staging_clean": true
+            },
+            "symlink-escape": {
+              "exit": 2,
+              "code": "X11-CLI-OBF-003",
+              "stage": "link-input-outside-manifest-roots",
+              "old_exe_cache_and_run_preserved": true,
+              "no_new_ir_or_bc": true,
+              "staging_clean": true
+            }
+          },
+          "records": 5,
+          "successes": 3,
+          "expected_rejections": 2,
+          "runtime_link_inputs_old_new_exact_match": true,
+          "runtime_link_inputs_matches_r8_cli_quota": true,
+          "live_core_runtime_plugin_manifest_sample_hashes_match": true
+        }
+      },
+      "original_cli_and_executable_streams_checked": 42,
+      "candidate_exe_output_hex": "310a",
+      "oversize_link_text_bytes": 1048577,
+      "rejections_preserved_old_exe_and_nonempty_cache_and_left_no_new_ir_bc_or_staging": true,
+      "offline_verifier_outputs_match_archived_json": true,
+      "temporary_products_and_caches_cleaned": true,
+      "independent_method": "Rechecked committed streams and identity digests, reran both offline verifiers and hashed retained local core, Runtime, plugin, manifest and sample inputs. The archived probes supply build, cache snapshot and executable-run evidence.",
+      "windows_initial_attempt": {
+        "receipt": "windows-cli/summary.json",
+        "exit": 70,
+        "code": "X11-CLI-OBF-003",
+        "stage": null,
+        "elapsed_seconds": 11.016,
+        "status": "failed",
+        "details": {},
+        "later_standalone_tool_and_rustc_preflights": "passed",
+        "root_cause": "undetermined"
+      },
+      "wsl_initial_attempt": "Git comparison blocked before Cargo or CLI execution. Windows supplied the tracked-source comparison.",
+      "wsl_material_delta": {
+        "earlier_comparison": "r8-bounds/wsl-cli/candidate.identity.json",
+        "changed_first_root_file_digests": 22,
+        "current_digests_rehashed_on_disk": 22,
+        "names_order_other_roots_and_other_inputs_match": true,
+        "dpkg_package_owners_checked": 9,
+        "all_owners_upgraded_2026_12_17": true,
+        "supplemental_live_dpkg_entry": "2026-12-17 13:55:59 upgrade binutils-x86-64-linux-gnu:amd64 2.46-3ubuntu2.1 2.46-3ubuntu2.2",
+        "cross_configured_root_alias_digests_rehashed": 12,
+        "gcc_inventory_only_alias_digest_rehashed": 1
+      },
+      "not_repeated_on_final_code": [
+        "cumulative 512 MiB input read quota",
+        "4,096 expanded graph nodes",
+        "16,384 script tokens"
+      ]
+    },
+    "macos_arm64": {
+      "run": 50044828607,
+      "runner": "macos-15 arm64",
+      "attempt_1": {
+        "run_conclusion": "failure",
+        "job_conclusion": "cancelled",
+        "job_id": 154276045938,
+        "runner_assigned": false
+      },
+      "attempt_2": {
+        "run_conclusion": "success",
+        "job_conclusion": "success",
+        "job_id": 154285349357
+      },
+      "rerun_trigger_mechanism": "unverified",
+      "variants": {
+        "tls": {
+          "artifact_id": 17116665572,
+          "zip_sha256": "4341b3840942d43d98332ed717551ebea0509c53377aae45c29fa31448d5e76a",
+          "imported_files_byte_identical": 184,
+          "indexed_files_verified": 183,
+          "offline_verifier_exit": 0,
+          "verification_complete": true,
+          "on_host_outcomes": {
+            "prepare": "success",
+            "build": "success",
+            "fixture": "success",
+            "probe": "success",
+            "verify": "success"
+          },
+          "builds": 9,
+          "runs": 55,
+          "supported_variants": [
+            "plain",
+            "fla",
+            "bcf",
+            "sub",
+            "fla-bcf-sub"
+          ],
+          "sdk_inventory_files": 1030,
+          "oversize_runtime_fixture_archives_omitted": 2
+        },
+        "edge": {
+          "artifact_id": 17114107390,
+          "zip_sha256": "9e33fab05336c37a329e58188a64136290e605030d534bd088b5fc3537c2a82e",
+          "imported_files_byte_identical": 227,
+          "indexed_files_verified": 226,
+          "offline_verifier_exit": 0,
+          "verification_complete": true,
+          "on_host_outcomes": {
+            "prepare": "success",
+            "build": "success",
+            "fixture": "success",
+            "probe": "success",
+            "verify": "success"
+          },
+          "builds": 5,
+          "runs": 85,
+          "supported_variants": [
+            "plain",
+            "fla",
+            "fla-bcf-sub"
+          ],
+          "sdk_inventory_files": 1030,
+          "oversize_runtime_fixture_archives_omitted": 2
+        }
+      },
+      "historical_sdk_diagnostic": {
+        "run": 50018686561,
+        "symlinks": 136,
+        "escaping_file_symlinks": 34
+      },
+      "max_imported_artifact_file_bytes": 207099,
+      "private_key_scan": "clean",
+      "compiled_manifest_fixture_hashes_and_identity_digests_consistent": true,
+      "workflow_triggers_after_import": [
+        "workflow_dispatch"
+      ]
+    },
+    "ci": {
+      "checked_at_utc": "2026-12-17T12:40:22Z",
+      "2335a6c3_workspace_gates": {
+        "run": 50051009140,
+        "conclusion": "cancelled"
+      },
+      "42ba4bed_workspace_gates": {
+        "run": 50052189284,
+        "conclusion": "success"
+      },
+      "42ba4bed_maintenance": "no run for this evidence-only commit"
+    },
+    "r8_status": "partially_closed",
+    "findings_reconfirmed_closed": [
+      "C20",
+      "C21",
+      "C22"
+    ],
+    "new_findings": [
+      "C23",
+      "C24",
+      "C25"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "remaining_low": [
+      "C23",
+      "C24",
+      "C25"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 macOS 1B, actual EH load, final IR size gaps, internal resource counters, fault and lifecycle matrices and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, interruptible blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_final_code_v2_c23_c25_reassessment": {
+    "reviewed_head": "39fab652d3aa01320bc24e8a9969afbf3e483efe",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+    "previous_reviewed_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/macos-r8-v2/README.md": "e5775fa883111fbc651cd881c9e219c782da9dd754aa714d7880d6ff970aee8e",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/commands.md": "bb1cecbe8b20c538ff22bdc08e67490fa7604407c19fe1a4d23b621a445664cb",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/verify.py": "ca67aefb84a2f6662063368f34551b4174ce88afa2f203072d517805d5abbab6",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/probe-cli.py": "cb8e6e33c509c635beab2fa0b4b6b63024d3ae5856ebbb52def90c2387c87038",
+        "docs/DevDocs/assets/23b/entry-20261213/probe-cli.py": "1cd4cf730bedf0696d6436a404dffb049ab281397c6f266114fb10e1c078b8eb",
+        "package.json": "dd45b11525b96086fb5e676f3562034df6e094f6633dd199cc2728155f0dfb0c",
+        "bun.lock": "57f584636b264e751ebb89411cf5a46eb2fd81de6190b6db5fe87237c5755a50"
+      },
+      "raw_evidence_paths_changed": [],
+      "product_paths_changed": []
+    },
+    "C23": {
+      "status": "remains",
+      "original_docs_only_false_rejection_fixed": true,
+      "guard_at_reviewed_head_exit": 0,
+      "previous_guard_at_reviewed_head_exit": 1,
+      "guard_exit_for_individual_isolated_path_edits": {
+        "core": 1,
+        "cli": 1,
+        "r8_probe": 1,
+        "sample": 1,
+        "receipt": 0,
+        "executed_identity_reader": 0,
+        "root_package_json": 0,
+        "bun_lock": 0
+      },
+      "omitted_identity_reader": "docs/DevDocs/assets/23b/entry-20261213/probe-cli.py",
+      "actual_reproduction_inputs_match_requested_source": true,
+      "severity": "low"
+    },
+    "C24": {
+      "status": "closed",
+      "raw_cli_stderr_files_read": 11,
+      "includes_initial_windows_failure": true,
+      "missing_file_variants_rejected": 11,
+      "nonempty_file_variants_rejected": 11,
+      "previous_verifier_accepted_those_variants": 22,
+      "windows_and_wsl_live_sdk_verification_json_matches_archives": true
+    },
+    "C25": {
+      "status": "closed",
+      "product_run": 50044828607,
+      "attempt_1": {
+        "job_conclusion": "cancelled",
+        "run_conclusion": "failure",
+        "runner_assigned": false
+      },
+      "attempt_2": {
+        "job_conclusion": "success",
+        "run_conclusion": "success"
+      },
+      "manual_rerun_attribution": "coordinator account, with Actions metadata corroborating the attempt and job states",
+      "diagnostic_run": 50018686561,
+      "diagnostic_links": 136,
+      "diagnostic_escaping_file_links": 34,
+      "v2_identities_checked": {
+        "tls": 8,
+        "edge": 4
+      },
+      "sdk_inventory_files_per_v2_identity": 1030
+    },
+    "ci": {
+      "checked_at_utc": "2026-12-17T12:50:55Z",
+      "remote_tracking_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+      "ahead": 1,
+      "behind": 0,
+      "runs_found_by_commit": 0,
+      "status": "pending_after_coordinator_push"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": [
+      "C24",
+      "C25"
+    ],
+    "new_findings": [],
+    "remaining_low": [
+      "C23"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 macOS 1B, actual EH load, final IR size gaps, internal resource counters, fault and lifecycle matrices and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, interruptible blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_final_code_v2_c23_guard_reassessment": {
+    "reviewed_head": "9c652e642bb9667a44737561c902b570c813ec82",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+    "previous_reviewed_head": "39fab652d3aa01320bc24e8a9969afbf3e483efe",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/commands.md": "8a46a04b8103131c87f090c9c0a4ae1cfbb64822bd7e0656f7cbab5f63ab3652",
+        ".cargo/config.toml": "b4d5008510b89327c36282231bb9c11620c2469508ab1d7192cf106ed6b2025f",
+        "package.json": "dd45b11525b96086fb5e676f3562034df6e094f6633dd199cc2728155f0dfb0c",
+        "bun.lock": "57f584636b264e751ebb89411cf5a46eb2fd81de6190b6db5fe87237c5755a50",
+        "tsconfig.json": "9d370d2c51417f2cc8dc454b0787ebb12096cefdf094764b1d044129516d5b2a",
+        "docs/DevDocs/assets/23b/entry-20261213/probe-cli.py": "1cd4cf730bedf0696d6436a404dffb049ab281397c6f266114fb10e1c078b8eb",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-bounds/probe-cli.py": "cb8e6e33c509c635beab2fa0b4b6b63024d3ae5856ebbb52def90c2387c87038"
+      },
+      "raw_evidence_paths_changed": [],
+      "product_paths_changed": []
+    },
+    "C23": {
+      "status": "closed",
+      "severity": "low",
+      "comparison_base": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+      "guard_at_reviewed_head_exit": 0,
+      "added_paths_guard_exit_old_new": {
+        "docs/DevDocs/assets/23b/entry-20261213/probe-cli.py": [
+          0,
+          1
+        ],
+        "package.json": [
+          0,
+          1
+        ],
+        "bun.lock": [
+          0,
+          1
+        ],
+        "tsconfig.json": [
+          0,
+          1
+        ]
+      },
+      "tracked_compiler_cli_manifests_probe_and_sample_edits_rejected": true,
+      "archive_only_edit_exit": 0,
+      "input_review": {
+        "cli_modules_scanned": 43,
+        "cli_repo_imports_outside_cli": [],
+        "cargo_workspace_manifests": 25,
+        "cargo_local_dependency_paths": 23,
+        "cargo_manifests_and_local_dependency_paths_under_core_rust": true
+      }
+    },
+    "C26": {
+      "status": "remains",
+      "severity": "low",
+      "path": ".cargo/config.toml",
+      "compared_blob_matches_requested_source": true,
+      "guard_exit_for_isolated_config_edit": 0,
+      "guard_with_cargo_config_path_exit_for_same_edit": 1,
+      "isolated_root_cargo_build_rustc_incremental_flag": {
+        "false": false,
+        "true": true
+      }
+    },
+    "ci": {
+      "checked_at_utc": "2026-12-17T12:56:49Z",
+      "remote_tracking_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+      "ahead": 2,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "39fab652": 0,
+        "9c652e64": 0
+      },
+      "status": "pending_after_coordinator_push"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": [
+      "C23"
+    ],
+    "new_findings": [
+      "C26"
+    ],
+    "remaining_low": [
+      "C26"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 macOS 1B, actual EH load, final IR size gaps, internal resource counters, fault and lifecycle matrices and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, interruptible blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_final_code_v2_c26_guard_reassessment": {
+    "reviewed_head": "2cbc239d5a4f29fe029a35e4c7e74ce2ace697fd",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+    "previous_reviewed_head": "9c652e642bb9667a44737561c902b570c813ec82",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/commands.md": "40909c7038728a9fec740396c94f5490087f029b8b391b6075955f961c868005",
+        ".cargo/config.toml": "b4d5008510b89327c36282231bb9c11620c2469508ab1d7192cf106ed6b2025f"
+      },
+      "changed_path_in_reviewed_commit": "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/commands.md",
+      "raw_evidence_paths_changed": [],
+      "product_paths_changed": []
+    },
+    "C26": {
+      "status": "closed",
+      "comparison_base": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+      "previous_guard_head": "9c652e642bb9667a44737561c902b570c813ec82",
+      "guard_at_reviewed_head_exit": 0,
+      "root_cargo_config_matches_comparison_base": true,
+      "isolated_guard_exit_old_new": {
+        "baseline": [
+          0,
+          0
+        ],
+        "changed_cargo_config": [
+          0,
+          1
+        ],
+        "staged_cargo_config": [
+          0,
+          1
+        ],
+        "deleted_cargo_config": [
+          0,
+          1
+        ],
+        "restored_cargo_config": [
+          0,
+          0
+        ],
+        "core_manifest": [
+          1,
+          1
+        ],
+        "cli_entry": [
+          1,
+          1
+        ],
+        "package_manifest": [
+          1,
+          1
+        ],
+        "bun_lock": [
+          1,
+          1
+        ],
+        "tsconfig": [
+          1,
+          1
+        ],
+        "identity_reader": [
+          1,
+          1
+        ],
+        "probe": [
+          1,
+          1
+        ],
+        "sample": [
+          1,
+          1
+        ],
+        "receipt": [
+          0,
+          0
+        ]
+      }
+    },
+    "ci": {
+      "checked_at_utc": "2026-12-17T13:20:39Z",
+      "remote_branch_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+      "remote_tracking_head": "42ba4bede93dcccf699f2169ec16c8c7933f84bd",
+      "ahead": 3,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "39fab652": 0,
+        "9c652e64": 0,
+        "2cbc239d": 0
+      },
+      "status": "pending_after_coordinator_push"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": [
+      "C26"
+    ],
+    "new_findings": [],
+    "remaining_low": [],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 macOS 1B, actual EH load, final IR size gaps, internal resource counters, fault and lifecycle matrices and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, interruptible blocking I/O and whole-build hard RSS"
       ]
     },
     "verdict": "restricted_23c_continuation_23d_documentation_only",

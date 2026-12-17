@@ -763,3 +763,55 @@ R8 仍为 `partially_closed`。除 C22 和当前代码的 macOS 实际 CLI 外�
 Windows 混淆专项 44 项通过、3 项忽略，WSL 47 项通过、4 项忽略，上一轮失败的库存单测已通过。格式与覆盖率检查通过，公共 API 为 6,742/6,742，总体为 15,073/16,743。本轮验证覆盖库存和绑定。当前提交的 WSL 端到端构建和 macOS 真机 CLI 待补测，历史 macOS 真机回执仍对应 `d79697f1`。远端跟踪引用仍为 `d8ec352f`，`a105b721`、`2e620d96` 和 `b3677152` 三个本地提交的 CI 均待推送后核对。
 
 R8 仍为 `partially_closed`，库存与查找限额的实际 CLI 拒绝、独立引用数和单文件边界、阻塞 I/O 与整构建 RSS 硬上界仍待补证。R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名及具名终审仍是高残余阻断。R4、R7 保持部分关闭。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-10 · 2026-12-17 · 42ba4bed
+
+**最终 R8 代码的三平台 CLI 复验证据成立，R8 仍为 `partially_closed`。** 证据 HEAD 为 `42ba4bed`，最后一笔产品改动为 `b3677152`。Windows 和 WSL 以 `87bbf683` 为指定源码，构建时的 `b29bac96` 只多了临时 macOS TLS push 触发。macOS 真机运行对应 `b29bac96`，由 `2335a6c3` 导入。复审确认编译器、CLI、固定清单、锁文件及探针输入一致。现有 478 份 R8 历史文件的 Git blob 一致，包括 v1 全部 411 份 artifact 文件。另 63 份配额证据也一致。新版回执加入后，TLS 工作流只保留 `workflow_dispatch`。[Windows/WSL 源码对照](../../../23c/entry-20261215/r8-revalidate-v2/source-check.log) · [macOS v2](../../../23c/entry-20261215/r8-bounds/macos-r8-v2/README.md)
+
+**Windows 和 WSL 各 5 条完成记录。** 每端旧 core 基线、新 core 首次构建和重复构建都执行产物并输出 `1\n`。新 core 重复构建 miss→hit，完整身份和 EXE SHA 一致。同端新旧 core 的 `runtime_link_inputs` 逐项相同，库存分别为 162/8/480/15、2,328/226。重算现存新旧 core、Runtime、插件、清单、样本和归档身份的 SHA，两端核验器的重跑结果与归档一致。42 份 CLI 和产物运行流逐项核对。原探针的临时 EXE 和缓存按回执清理，本轮重算使用留存物料，并以原始回执核对实际构建和运行。[原始回执与摘要](../../../23c/entry-20261215/r8-revalidate-v2/summary.json) · [探针断言](../../../23c/entry-20261215/r8-bounds/probe-cli.py#L131)
+
+两个平台的 1,048,577 B 文本和根外符号链接均退出 2，分别命中 `OBF-007/link-text-size`、`OBF-003/link-input-outside-manifest-roots`。原探针先取得非空成功缓存，再逐文件比较前后 SHA，并核对旧 EXE SHA 和运行输出。四条拒绝回执均无发布成功值，且记录无新 IR/BC 或 staging。Windows 首次旧 core 基线单独保留为 exit 70、`X11-CLI-OBF-003`，phase 为空且 details 为空。后续工具发现与 rustc 预检单独通过，原因仍待定。WSL 首次卡在共享盘 Git 检查，发生于 Cargo 和 CLI 启动前。[Windows 初次回执](../../../23c/entry-20261215/r8-revalidate-v2/windows-cli/summary.json) · [WSL 初次 Git 检查](../../../23c/entry-20261215/r8-revalidate-v2/wsl-initial-source-check.log)
+
+两端完整链接输入身份均与较新的 `r8-cli-quota` 一致。较早的 `r8-bounds` 中，只有 WSL 第一根 22 项内容摘要发生变化，文件名、顺序、数量、第二根及其余字段一致。复审读取现存 22 项内容，核对 9 个包归属及当天升级记录。归档漏录的 `binutils-x86-64-linux-gnu:amd64` 升级行已从本机 dpkg 日志核实，见结构化记录。12 个跨已配置根的别名均重算规范目标摘要，另有一个固定 GCC `liblto_plugin.so` 库存例外。C20–C22 保持关闭。[WSL 包记录](../../../23c/entry-20261215/r8-revalidate-v2/wsl-package-inventory.log) · [结构化复审](review.json)
+
+**macOS v2。** `50044828607` 首轮未获 hosted runner，job 为 cancelled，run attempt 为 failure。第二轮 macOS 15 arm64 job success。两个下载 ZIP 的 SHA 与 GitHub 元数据相符，入库 TLS 184 份、edge 227 份逐文件与 ZIP 相符，两份索引及离线核验均通过。两份回执均为 complete，prepare、build、fixture、probe 和 verify 全部 success。TLS 为 9 次构建、55 次运行，edge 为 5 次构建、85 次运行。复验覆盖对应的 HTTP/TLS、错误 SAN、close/drain、并发和能力用例。混淆身份均登记 1,030 项 SDK 库存，两份超过 1 MiB 的 fixture archive 以摘要留档。入库最大文件为 207,099 B，私钥扫描通过。[macOS 真机 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50044828607/attempts/2) · [TLS 核验回执](../../../23c/entry-20261215/r8-bounds/macos-r8-v2/tls/verification.json) · [edge 核验回执](../../../23c/entry-20261215/r8-bounds/macos-r8-v2/edge/verification.json)
+
+新增三项低严重度发现，状态均为 `remains`。本批原件及实跑结论可采纳。
+
+- **C23 · Windows 复现命令。** 在证据 HEAD 执行第 8 行的 Git 比较，487 条文档和证据差异使命令退出 1，随后在启动 Cargo 前中止。按实际编译和探针输入比较则退出 0。复现说明应指定产生证据的检出版本，或仅比较构建及探针输入。[复现命令](../../../23c/entry-20261215/r8-revalidate-v2/commands.md)
+- **C24 · CLI stderr 核验。** 分别在核验器的文件接口模拟两端 `text-size.stderr.log` 和 Windows 初次 `baseline.stderr.log` 缺失，脚本均返回成功。实际 11 份 CLI stderr 文件均存在且为空。核验器应覆盖缺失和非预期内容。[核验器](../../../23c/entry-20261215/r8-revalidate-v2/verify.py#L59)
+- **C25 · macOS v2 说明的归因。** Actions 元数据支持第二轮通过，重试触发方式未核实。136 个链接和其中 34 个跨 `usr/lib` 的同 SDK 文件别名来自早期诊断 run。v2 回执证明本轮含 1,030 项 SDK 库存的实际链接成功。README 应注明计数来源，并采用 Actions 记录的两轮状态。[v2 说明](../../../23c/entry-20261215/r8-bounds/macos-r8-v2/README.md) · [SDK 诊断 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50018686561)
+
+`2335a6c3` 的 workspace gates `50051009140` 已取消。`42ba4bed` 的 workspace gates `50052189284` 已通过，该证据提交没有 maintenance run。[导入提交 gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50051009140) · [当前 HEAD gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50052189284)
+
+累计 512 MiB 输入、节点和令牌三项 CLI 拒绝沿用此前归档。R8 仍缺实际 CLI 的 64 根、20,000 条目、16 层、2 GiB 库存及 65,536 次查找耗尽、独立脚本引用和单文件尺寸边界、阻塞 I/O 可抢占性及整构建 RSS 硬上界。R2 全依赖与材料变化缓存矩阵、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名与具名终审继续构成高残余阻断。R4 的 macOS 1B、实际 EH 装载、剩余 IR 尺寸路径、内部资源计数归零和完整故障、生命周期、断电证据，以及 R7 的 TAPI/系统 dylib 闭包仍待补证。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，可继续 23C 补证和 23D 限域文档。23E 仍阻断。`full_23b_acceptance=false`、`full_23c_acceptance=false`、`release_authorized=false`。
+
+## 23C-REVIEW-10b · 2026-12-17 · 39fab652
+
+**C24、C25 关闭。C23 的证据提交误拒已修正，源输入检查仍有一处低严重度缺口。** 本轮代码 HEAD 仍为 `b3677152`，原始证据提交仍为 `42ba4bed`。`39fab652` 的三处变更对应复现命令、核验器和 macOS v2 说明。原始回执、日志和 artifact 的 Git blob 一致。[结构化复审](review.json)
+
+- **C23 · remains。** 在当前 HEAD 执行新文档的 Git 检查，退出 0，旧写法退出 1。临时 Git 树逐项改动 core、CLI、主探针或样本，均退出 1，单改归档回执则退出 0。单改 `23b/entry-20261213/probe-cli.py` 时仍退出 0，虽然 R8 探针通过 `exec_module` 加载该文件并调用其中的 `embedded` 校验 EXE 身份。根 `package.json` 和 `bun.lock` 也未纳入检查。把实际调用的身份读取脚本及 workspace 依赖文件纳入路径清单可补齐这处缺口。该问题沿用 C23，本轮记录的构建输入一致。[复现命令](../../../23c/entry-20261215/r8-revalidate-v2/commands.md) · [探针加载身份读取脚本](../../../23c/entry-20261215/r8-bounds/probe-cli.py#L40)
+- **C24 · closed。** 11 条 CLI 记录都检查了 stderr 文件存在且为空，包含 Windows 首次失败。逐份模拟缺失和非空，共 22 项，旧核验器均接受，新版均在该文件处失败。Windows 与 WSL 的原件核验通过，输出与归档 JSON 一致。[核验器](../../../23c/entry-20261215/r8-revalidate-v2/verify.py)
+- **C25 · closed。** GitHub 记录首轮 job 未获 hosted runner 且被取消，run attempt 为 failure，第二轮成功。手动重跑的归因按中枢说明记录，Actions 核对覆盖作业状态。诊断 run 的原始日志记录 136 个链接和 34 个逃出 `usr/lib` 的文件别名。v2 的 TLS 8 份、edge 4 份身份均记录 1,030 个 SDK 库存文件，README 已注明两组计数各自的来源。[macOS v2](../../../23c/entry-20261215/r8-bounds/macos-r8-v2/README.md) · [复验 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50044828607) · [SDK 诊断 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50018686561)
+
+`39fab652` 相对远端跟踪引用 `42ba4bed` 本地领先一笔，按新 SHA 查询尚无 Actions run，待中枢推送后核对 CI。本轮无新增独立 finding。R8 仍为 `partially_closed`，库存和查找限额实际拒绝、独立输入限额、阻塞 I/O 和整构建 RSS 硬上界仍待补证，其他阻断见 REVIEW-10。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 继续阻断。`full_23b_acceptance`、`full_23c_acceptance`、`release_authorized` 均为 `false`。
+
+## 23C-REVIEW-10c · 2026-12-17 · 9c652e64
+
+**C23 已关闭，新增低严重度 C26。** `9c652e64` 只修改复现命令的 Git 路径范围。按文档与 `87bbf683` 比较，守卫退出 0。隔离 Git 树逐一修改身份读取脚本、`package.json`、`bun.lock` 和 `tsconfig.json`，四项均从旧版退出 0 改为新版退出 1。core、CLI、Windows 和 Linux 清单、主探针及样本的变化也会被拒绝，归档回执的变化继续放行。[复现命令](../../../23c/entry-20261215/r8-revalidate-v2/commands.md)
+
+R8 主探针动态加载 23B 探针并调用 `embedded`，读取的仓库样本及两平台清单都在新路径范围内。Bun 扫描从 CLI 入口可达的 43 份源码，仓库内模块均位于 `cli/`。Cargo metadata 中的 25 份工作区清单、23 个本地依赖路径都位于 `core/rust/`。基线二进制、Runtime 和插件沿用探针的物料摘要记录。[探针加载路径](../../../23c/entry-20261215/r8-bounds/probe-cli.py#L40)
+
+**C26 · `remains`。** 守卫漏检仓库根 `.cargo/config.toml`。 文档从仓库根执行 Cargo。隔离夹具用同形构建命令，只切换该文件的 `build.incremental`，确认 Rust 编译命令随之出现或省略 `-C incremental`。仅变更该文件时，最新版守卫仍退出 0，把它补入 pathspec 后退出 1。这会让使用不同 Cargo 构建设置的复现通过源码检查。该文件当前与基线一致。将它纳入比较可覆盖这项输入。[Cargo 配置](../../../../../../.cargo/config.toml) · [结构化复审](review.json)
+
+`39fab652`、`9c652e64` 比远端跟踪引用 `42ba4bed` 本地领先两笔，按两个 SHA 查询均无 Actions run，待推送后核对。C24、C25 保持关闭，R8 仍为 `partially_closed`。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 继续阻断。完整 23B、23C 签收及发布授权均为 `false`。
+
+## 23C-REVIEW-10d · 2026-12-17 · 2cbc239d
+
+**C26 已关闭，未发现新增问题。** `2cbc239d` 将仓库根 `.cargo/config.toml` 加入复现命令的比较路径。按文档与 `87bbf683` 比较，当前工作树退出 0，Cargo 配置的 Git blob 相同。[复现命令](../../../23c/entry-20261215/r8-revalidate-v2/commands.md)
+
+隔离复测中，仅修改 `build.incremental`、暂存该改动或暂存删除配置，`9c652e64` 均退出 0，`2cbc239d` 均退出 1。恢复原配置后退出 0。只改归档回执也退出 0。core、CLI、根依赖及类型配置、身份读取脚本、主探针和样本的改动继续被拒绝。[结构化复审](review.json)
+
+远端分支指向 `42ba4bed`。`39fab652`、`9c652e64`、`2cbc239d` 均待推送，按三个 SHA 查询尚无 Actions run。R8 仍为 `partially_closed`，R2、R3、R4、R5、R7、R8 的验收阻断见 REVIEW-10。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收和发布授权均为 `false`。
