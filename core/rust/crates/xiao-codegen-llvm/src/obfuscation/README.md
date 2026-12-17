@@ -42,7 +42,9 @@ GNU 脚本保持每份 16,384 个令牌、4,096 个引用的上界。
 
 库存不递归进入目录符号链接，文件别名按原名绑定规范路径的内容。脚本引用及按名选出的库必须解析到
 显式搜索根内。显式 Runtime/HTTP 和其他原生文件可来自独立目录，别名须留在其所属目录或搜索根内。
-固定 WSL GCC 的 `liblto_plugin.so` 仅保留其对应 `/usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so`
+macOS 系统 SDK 的 `usr/lib` 内文件符号链接可指向同一 `.sdk` 根（如 `System/Library/Frameworks`），
+路径准入同时允许位于该 `.sdk` 根内的规范目标（不扩大到 `.sdk` 之外）。固定 WSL GCC 的
+`liblto_plugin.so` 仅保留其对应 `/usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so`
 的库存散列，仍受同一字节预算。该精确配对不增加链接搜索目录或脚本准入路径。
 
 目录枚举、查找、读取、散列、脚本文本解析及归档成员检查使用同一构建 deadline。资源拒绝沿用

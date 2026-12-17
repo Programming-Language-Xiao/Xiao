@@ -47,10 +47,28 @@ impl SearchRoots {
         &self.0
     }
 
-    /// 判断规范化路径是否位于允许的搜索根内。
+    /// 判断规范化路径是否位于允许的搜索根内；macOS SDK 的 usr/lib 符号链接
+    /// 可指向同一 `.sdk` 根内的 System/Library，因此同时允许该 SDK 根。
     pub fn contains(&self, canonical: &Path) -> bool {
-        self.0.iter().any(|root| canonical.starts_with(root))
+        self.0.iter().any(|root| {
+            canonical.starts_with(root)
+                || sdk_root(root).is_some_and(|sdk| canonical.starts_with(sdk))
+        })
     }
+}
+
+/// On macOS, return the enclosing `.sdk` root for a canonical search directory.
+fn sdk_root(root: &Path) -> Option<PathBuf> {
+    if !cfg!(target_os = "macos") {
+        return None;
+    }
+    root.ancestors()
+        .find(|path| {
+            path.file_name()
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| name.ends_with(".sdk"))
+        })
+        .map(Path::to_path_buf)
 }
 
 /// Inspect protected-package ownership without weakening missing-path failures.
