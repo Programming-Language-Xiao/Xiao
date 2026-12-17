@@ -815,3 +815,42 @@ R8 主探针动态加载 23B 探针并调用 `embedded`，读取的仓库样本�
 隔离复测中，仅修改 `build.incremental`、暂存该改动或暂存删除配置，`9c652e64` 均退出 0，`2cbc239d` 均退出 1。恢复原配置后退出 0。只改归档回执也退出 0。core、CLI、根依赖及类型配置、身份读取脚本、主探针和样本的改动继续被拒绝。[结构化复审](review.json)
 
 远端分支指向 `42ba4bed`。`39fab652`、`9c652e64`、`2cbc239d` 均待推送，按三个 SHA 查询尚无 Actions run。R8 仍为 `partially_closed`，R2、R3、R4、R5、R7、R8 的验收阻断见 REVIEW-10。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收和发布授权均为 `false`。
+
+## 23C-REVIEW-11 · 2026-12-17 · 244c0ece
+
+**新增 WSL 固定宿主的真实 EH 装载拒绝证据，R4 仍为 `partially_closed`。** `244c0ece` 仅增加 73 份证据。独立重算 `462f44d6` 的候选 core Git 归档、282 路径内容树、WSL 的 16 项物料摘要及实际源文件字节。两份候选清单相对生产清单仅替换插件路径和 SHA，core 构建及 CLI 输出位于隔离目录。旧 `rtti-eh` 全部 Git blob 一致。来源与许可仍按既有签收范围评估。[原始回执](../../../23c/entry-20261215/eh-probe/wsl/summary.json)
+
+两份 ELF64 x86-64 插件各完成 54 步构建。每份 51 条 C++ 命令和 Ninja 日志逐项相符，均保留 `-fno-rtti -fexceptions -D_GLIBCXX_USE_CXX11_ABI=1`。归一构建目录后，有效编译参数只在 EH 模型上不同。两个插件均导出 `llvmGetPassPluginInfo`，动态依赖相同。独立重建两份插件并运行固定 LLVM 23.1.7 `opt`，DWARF 退出 0，SJLJ 退出 1 且缺 `__gxx_personality_sj0`。重建插件的 SHA 与归档不同，独立实跑复现了装载行为。实际 CLI 与发布保护依据原始回执。[DWARF 编译命令](../../../23c/entry-20261215/eh-probe/wsl/dwarf-compile-commands.json) · [SJLJ 装载日志](../../../23c/entry-20261215/eh-probe/wsl/sjlj-opt.stderr.log)
+
+归档的 Bun CLI 使用匹配清单重编的候选 core。两个 plain 均成功，DWARF 的 O0 FLA 共两次变换，首次 miss、重复 hit，EXE 摘要及内嵌身份一致。五次产物执行均退出 0，stdout 逐字节为 `0\n0\n1\n1\n`，stderr 为空。SJLJ 的 O0 FLA 在 14.586 s 返回 exit 2、`X11-CLI-OBF-004/obfuscation`，无发布成功回执。结合产品的阶段映射与独立装载诊断，支持插件装载失败的归因。拒绝前后的旧 EXE SHA 与成功缓存两文件 SHA 一致，旧 EXE 仍运行，无新增 IR/BC 或 staging。已用归档身份重算缓存键和 `success.json` 的 SHA，并确认原隔离目录与复审临时目录已清理。[汇总](../../../23c/entry-20261215/eh-probe/summary.json) · [SJLJ CLI 错误](../../../23c/entry-20261215/eh-probe/wsl/sjlj-initial.stdout.log)
+
+Windows 现场重算 95 个固定清单文件，复核固定 PE 插件导入 `__gxx_personality_seh0` 和 `_Unwind_Resume`。旧 EH-off 单 TU 编译约 4.47 s 后拒绝，旧回执记为 4.469 s，新汇总记为 4.472 s。Windows 新 EH 候选装载为 `not_run`，macOS 装载负例及成功装载后的跨模块异常传播均待验证。[Windows 固定物料](../../../23c/entry-20261215/eh-probe/windows-fixed-sdk.log) · [历史 Windows 构建回执](../../../23c/entry-20261215/rtti-eh/windows-build.json)
+
+- **C27 · 低，开放。** 在 `244c0ece` 执行复现文档第 8 行与 `462f44d6` 整树比较，73 个新增证据路径使检查退出 1。限定到实际 core、CLI、锁、标准库、样本和辅助脚本的比较退出 0。复现文档应限定比较输入，并在其变化时停止执行。[复现命令](../../../23c/entry-20261215/eh-probe/commands.md)
+- **C28 · 低，开放。** 隔离复验让两个 CMake configure 进程返回 1，探针仍退出 0、写出 `complete=true`，两个 CLI 均为 `not_run`。检查 `complete` 或进程退出码无法判断是否复现预期矩阵。用于验收时需逐项核对 DWARF 成功、SJLJ 实际装载拒绝及保护断言。[探针](../../../23c/entry-20261215/eh-probe/probe.py#L215)
+
+73 个 Git blob 合计 1,367,190 B，最大 421,787 B。证据及清理链接可解析。提交区间的 `git diff --check` 报出 11 处原始 CMake、Ninja、readelf 或 opt 输出空白，评审改动另行检查。查询时 workspace gates `50072223695` 仍在运行 Linux workspace gates。[workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50072223695)
+
+R4 剩余 Windows/macOS 的实际 EH 装载负例、跨模块 unwind、macOS 1B、资源归零、完整故障和生命周期矩阵及断电证据。R2 依赖和缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可与具名终审仍为高残余阻断。R7 保留 TAPI 和系统 dylib 边界。R8 保留实际库存与查找耗尽、阻塞 I/O 和整构建 RSS 硬边界等缺口。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。`full_23b_acceptance`、`full_23c_acceptance`、`release_authorized` 均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-11b · 2026-12-17 · 179c3bf5
+
+**C27、C28 各修正了原复现的一部分，仍为 `remains`。新增低严重度 C29。** 本提交改动 `commands.md` 与 `probe.py`，其余 71 份证据的 Git blob 一致。原始 WSL EH 回执对应 `244c0ece`。[结构化复审](review.json)
+
+- **C27 · remains。** 新命令从当前工作树对 `462f44d6` 比较退出 0。隔离 Git 树验证了 Cargo 配置、core、CLI、根依赖配置和四个源与辅助文件均会触发退出 1，归档变化可通过。探针还从当前工作树读取并复制 `semantics/sources/control.xiao`。单改这个样本仍退出 0，把路径加入比较后退出 1。本次样本字节与 `462f44d6` 一致。[复现命令](../../../23c/entry-20261215/eh-probe/commands.md) · [样本读取](../../../23c/entry-20261215/eh-probe/probe.py#L167)
+- **C28 · remains。** WSL 隔离复测让两个 configure 均退出 1，修正版退出 1，保存 `complete=false`，两项 CLI 为 `not_run`，临时工作目录已清理。单独执行新版最终判定段时，归档的 DWARF 成功及 SJLJ 拒绝通过。把 SJLJ 状态改成成功且未观测拒绝，判定仍写 `complete=true`。预期矩阵需要分别要求 DWARF 成功与 SJLJ 装载拒绝。[最终判定](../../../23c/entry-20261215/eh-probe/probe.py#L330)
+- **C29 · 低，开放。** 第 20 行的 WSL 复现命令只剩 `python3` 及后续参数，缺少脚本路径。提取该命令在 WSL 执行，解释器收到 `--source` 后以 `Unknown option: --source` 退出 2，探针未启动。恢复 `eh-probe/probe.py` 参数即可进入探针。[复现命令](../../../23c/entry-20261215/eh-probe/commands.md)
+
+`244c0ece` 的 workspace gates 已通过。`179c3bf5` 相对远端领先一笔，按新 SHA 查询尚无 Actions run，待推送后查 CI。R4 仍为 `partially_closed`，Windows/macOS 的 EH 装载负例及跨模块异常传播待补。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收与发布授权均为 `false`。[原证据 workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50072223695)
+
+## 23C-REVIEW-11c · 2026-12-17 · 518f52ab
+
+**C27、C28、C29 均已关闭，本轮未发现新增问题。** 两次修复共涉及复现命令与探针两份文件。原始 WSL EH 回执对应 `244c0ece`，其余 71 份证据的 Git blob 一致。[结构化复审](review.json)
+
+- **C27 · closed。** 当前守卫对 `462f44d6` 退出 0。隔离 Git 树中，单改探针读取的 `control.xiao` 使旧版退出 0、新版退出 1。其他已检查输入的变化仍触发退出 1，归档回执单独变化时退出 0。[复现命令](../../../23c/entry-20261215/eh-probe/commands.md)
+- **C28 · closed。** 复测最终判定段时，归档的 DWARF 成功与 SJLJ 装载拒绝通过。双配置失败、DWARF 意外拒绝、SJLJ 意外成功、SJLJ 缺 EH 拒绝标志或标志为非布尔值的五种结果均保留 `complete=false`。WSL 受控触发双配置失败时，探针进程退出 1，两个 CLI 记为 `not_run`，临时目录清理完成。[最终判定](../../../23c/entry-20261215/eh-probe/probe.py#L330)
+- **C29 · closed。** 从文档提取的 WSL 命令指向 `eh-probe/probe.py`。实际运行其 `--help` 退出 0，列出 `--source`、`--sdk`、`--runtime`、`--receipt` 四项参数。双配置失败路径复测也使用同一组文档入参。[WSL 复现命令](../../../23c/entry-20261215/eh-probe/commands.md)
+
+远端分支仍指向 `244c0ece`，本地 `179c3bf5`、`518f52ab` 按 SHA 查询均无 Actions run，待推送后核对 CI。R4 仍为 `partially_closed`，剩余 Windows/macOS 装载负例、跨模块异常传播等覆盖见 REVIEW-11。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。
