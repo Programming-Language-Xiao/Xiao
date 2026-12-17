@@ -5,6 +5,7 @@ use super::file_digest;
 use super::identity_budget::Budget;
 use crate::Result;
 use serde_json::{Value, json};
+use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
@@ -20,7 +21,10 @@ const SEARCH_ROOTS_MAX: usize = 64;
 pub(super) const OUTSIDE_ROOTS: &str = "link-input-outside-manifest-roots";
 
 /// Canonical manifest directories in their original search order.
-pub(super) struct SearchRoots(Vec<PathBuf>);
+pub(super) struct SearchRoots {
+    directories: Vec<PathBuf>,
+    alias_targets: RefCell<BTreeSet<PathBuf>>,
+}
 
 impl SearchRoots {
     /// 校验并规范化最多 64 个显式搜索根。
@@ -39,21 +43,30 @@ impl SearchRoots {
             );
         }
         budget.check()?;
-        Ok(Self(roots))
+        Ok(Self {
+            directories: roots,
+            alias_targets: RefCell::new(BTreeSet::new()),
+        })
     }
 
     /// 返回原始搜索顺序的规范化目录。
     pub fn directories(&self) -> &[PathBuf] {
-        &self.0
+        &self.directories
     }
 
-    /// 判断规范化路径是否位于允许的搜索根内；macOS SDK 的 usr/lib 符号链接
-    /// 可指向同一 `.sdk` 根内的 System/Library，因此同时允许该 SDK 根。
+    /// 判断规范化路径是否位于搜索根内或为库存中已绑定的符号链接目标。
     pub fn contains(&self, canonical: &Path) -> bool {
-        self.0.iter().any(|root| {
-            canonical.starts_with(root)
-                || sdk_root(root).is_some_and(|sdk| canonical.starts_with(sdk))
-        })
+        self.directories
+            .iter()
+            .any(|root| canonical.starts_with(root))
+            || self.alias_targets.borrow().contains(canonical)
+    }
+
+    /// 记录搜索根内文件符号链接的规范目标（例如 macOS SDK 同根系统文件）。
+    pub(super) fn record_alias_target(&self, canonical: &Path) {
+        self.alias_targets
+            .borrow_mut()
+            .insert(canonical.to_path_buf());
     }
 }
 
@@ -283,7 +296,11 @@ fn collect_directory(
         }
         budget.check()?;
         if !roots.contains(&target) && !fixed_gcc_inventory_alias(&path, &target) {
-            return Err(failure(3, OUTSIDE_ROOTS));
+            if sdk_root(root).is_some_and(|sdk| target.starts_with(&sdk)) {
+                roots.record_alias_target(&target);
+            } else {
+                return Err(failure(3, OUTSIDE_ROOTS));
+            }
         }
         require_immutable(&path)?;
         files.push(json!({"name":path.strip_prefix(root).map_err(|_|failure(3,"link-file-name"))?.to_string_lossy(),"sha256":budget.digest(&target)?}));
@@ -693,5 +710,22 @@ mod tests {
         assert!(
             require_immutable(&std::env::temp_dir().join("missing-23b-trusted-input")).is_err()
         );
+    }
+    /// Verify only explicitly registered inventory alias targets gain access.
+    #[test]
+    fn sdk_alias_targets_require_inventory_registration() {
+        let root = std::env::temp_dir().join(format!("xiao-sdk-alias-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let budget = Budget::new(deadline(), 10, 1024);
+        let roots = SearchRoots::new(std::slice::from_ref(&root), &budget).unwrap();
+        let canonical_root = std::fs::canonicalize(&root).unwrap();
+        let outside = canonical_root
+            .parent()
+            .unwrap()
+            .join("MacOSX.sdk/System/Library/Frameworks/libX.tbd");
+        assert!(!roots.contains(&outside));
+        roots.record_alias_target(&outside);
+        assert!(roots.contains(&outside));
+        std::fs::remove_dir_all(root).unwrap();
     }
 }
