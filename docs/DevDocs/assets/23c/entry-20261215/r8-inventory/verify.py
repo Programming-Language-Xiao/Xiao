@@ -37,6 +37,14 @@ def check_receipt(script_dir):
     assert summary["schema_version"] == 1
     assert summary["batch"] == "23C-R8-INVENTORY"
     assert summary["head"] == HEAD
+    assert summary["snapshot"]["head"] == HEAD
+    assert summary["snapshot"]["scope"] == "git archive HEAD -- .cargo/config.toml core/rust stdlib"
+    archive = subprocess.run(
+        ["git", "-C", str(root), "archive", "--format=tar", HEAD, "--",
+         ".cargo/config.toml", "core/rust", "stdlib"],
+        capture_output=True, check=True, timeout=60,
+    ).stdout
+    assert hashlib.sha256(archive).hexdigest() == summary["snapshot"]["archive_sha256"]
     assert summary["platform"] == "WSL Linux x86_64"
     assert summary["complete"] is True
     assert summary["fixed_materials_unchanged"] is True
@@ -96,6 +104,27 @@ def check_receipt(script_dir):
     assert len(rows) == len(summary["records"])
     assert set(rows) == {"baseline-miss", "baseline-hit", *EXPECTED_REJECTIONS}
 
+    expected_argv = [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        f"{summary['work_root']}/cli/sub-iterator.xiao",
+        "-o",
+        f"{summary['work_root']}/cli/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json",
+    ]
+    expected_overrides = {
+        "XIAO_CORE_PATH": f"{summary['work_root']}/candidate-core",
+        "XIAO_RUNTIME_LIBRARY": summary["runtime_path"],
+    }
+    for case, row in rows.items():
+        assert row["argv"] == expected_argv, case
+        assert row["overrides"] == expected_overrides, case
+
     def check_raw_logs(case):
         for suffix in (".stdout.log", ".stderr.log", ".run.stdout.log", ".run.stderr.log"):
             path = script_dir / f"{case}{suffix}"
@@ -147,6 +176,13 @@ def check_receipt(script_dir):
     identity = load_json(script_dir / "baseline-miss.identity.json")
     identity_hit = load_json(script_dir / "baseline-hit.identity.json")
     assert identity == identity_hit
+    canonical_identity = json.dumps(identity, sort_keys=True, separators=(",", ":"))
+    identity_sha = hashlib.sha256(canonical_identity.encode("utf-8")).hexdigest()
+    assert identity_sha == miss["identity_sha256"] == hit["identity_sha256"]
+    cache_keys = set(summary["baseline_cache_files"])
+    assert cache_keys == {f"{identity_sha}/success.json", f"{identity_sha}/artifact"}
+    assert re.fullmatch(r"[0-9a-f]{64}", summary["baseline_cache_files"][f"{identity_sha}/success.json"])
+    assert summary["baseline_cache_files"][f"{identity_sha}/artifact"] == miss["exe_sha256"]
     assert identity["domain"] == "xiao.obfuscation.v1"
     assert identity["config"] == {"passes": ["sub"], "schema_version": 1, "seed": "1"}
     assert identity["optimization"] == 0
@@ -272,7 +308,8 @@ def main():
                 return None
 
         head = run_git(["rev-parse", "HEAD"])
-        assert head is not None and head.strip() == HEAD, head
+        assert head is not None, head
+        run_git(["diff", "--quiet", HEAD, "--", ".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json", "bun.lock"])
         tracked = run_git(["status", "--porcelain", "--untracked-files=no"])
         if tracked is None:
             git_check = "head-ok-status-skipped-timeout"

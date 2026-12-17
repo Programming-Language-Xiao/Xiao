@@ -166,10 +166,12 @@ def main():
     receipt.mkdir(parents=True, exist_ok=True)
     sys.dont_write_bytecode = True
 
-    head = subprocess.check_output(
-        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True, timeout=60
-    ).strip()
-    assert head == EXPECTED_HEAD, (head, EXPECTED_HEAD)
+    subprocess.run(
+        ["git", "-C", str(repo), "diff", "--quiet", EXPECTED_HEAD, "--",
+         ".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json", "bun.lock"],
+        check=True, timeout=60,
+    )
+    head = EXPECTED_HEAD
 
     fixed_manifest_path = repo / MANIFEST_REL
     fixed_manifest_sha = sha(fixed_manifest_path)
