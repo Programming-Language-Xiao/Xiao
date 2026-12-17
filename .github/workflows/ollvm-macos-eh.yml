@@ -1,0 +1,139 @@
+name: OLLVM 23 isolated macOS arm64 EH probe
+
+on:
+  workflow_dispatch:
+  # Temporary trigger for the evidence run. Remove after the receipt is imported.
+  push:
+    branches: [codex/23a-ollvm-probe]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollvm-macos-eh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-eh-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_INCREMENTAL: 0
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - name: Initialize isolated paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/23c-macos-eh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$root/xiao" "$root/raw/setup/prepare" "$root/upload"
+          printf 'EH_ROOT=%s\nOBF_WORK=%s\nOBF_RECEIPT=%s\n' "$root" "$root/prepare-work" "$root/raw/setup/prepare" >> "$GITHUB_ENV"
+          printf 'Read ci.json and verification.json when present. Missing files mean a partial receipt.\n' > "$root/upload/run.txt"
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Prepare frozen LLVM and fixed source in an isolated checkout
+        id: prepare
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)/$(uname -m)" = Darwin/arm64
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          recipe=docs/DevDocs/assets/23b/entry-20261213
+          upstream=docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2
+          git archive --format=tar "$GITHUB_SHA" -- .cargo/config.toml core/rust stdlib \
+            docs/DevDocs/assets/23c/entry-20261214/semantics/sources/control.xiao \
+            "$recipe/prepare-macos-product.py" "$recipe/prepare-observer.py" \
+            "$recipe/source-identity.json" "$recipe/source-files.json" "$recipe/xollvm-observation.patch" \
+            "$recipe/macos-formula-closure.json" "$recipe/macos-lld-source.json" \
+            "$recipe/manifest-history/macos-before-fix3.json" \
+            "$upstream/macos/brew-llvm.json" "$upstream/source/files.json" "$upstream/xollvm-cmake.patch" \
+            > "$EH_ROOT/source.tar"
+          shasum -a 256 "$EH_ROOT/source.tar" > "$EH_ROOT/raw/setup/source-tar.sha256"
+          tar -xf "$EH_ROOT/source.tar" -C "$EH_ROOT/xiao"
+          {
+            git rev-parse HEAD
+            uname -a
+            sw_vers
+            xcodebuild -version
+            xcrun --show-sdk-path
+            rustc --version
+            cargo --version
+            bun --version
+            python3 --version
+          } > "$EH_ROOT/raw/setup/tools.log"
+          if ! GITHUB_WORKSPACE="$EH_ROOT/xiao" python3 "$EH_ROOT/xiao/$recipe/prepare-macos-product.py" \
+            > "$OBF_RECEIPT/prepare.log" 2>&1; then
+            tail -n 100 "$OBF_RECEIPT/prepare.log"
+            exit 1
+          fi
+          cmp "$OBF_RECEIPT/compiled-macos-manifest.json" \
+            "$EH_ROOT/xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json"
+      - name: Prepare CLI and build the ordinary native Runtime
+        id: build
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! bun install --frozen-lockfile > "$EH_ROOT/raw/setup/bun-install.log" 2>&1; then
+            tail -n 100 "$EH_ROOT/raw/setup/bun-install.log"
+            exit 1
+          fi
+          cd "$EH_ROOT/xiao"
+          export CARGO_TARGET_DIR="$EH_ROOT/target"
+          if ! cargo build --locked --release --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib -j 2 \
+            > "$EH_ROOT/raw/setup/runtime-build.log" 2>&1; then
+            tail -n 100 "$EH_ROOT/raw/setup/runtime-build.log"
+            exit 1
+          fi
+          test -f "$CARGO_TARGET_DIR/release/libxiao_runtime.a"
+      - name: Build EH candidates and run actual Bun CLI
+        id: probe
+        timeout-minutes: 60
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          if ! python3 docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/probe-macos-eh.py \
+            --repo "$GITHUB_WORKSPACE" --root "$EH_ROOT" --sdk "$OBF_SDK" \
+            > "$EH_ROOT/raw/probe.stdout.log" 2> "$EH_ROOT/raw/probe.stderr.log"; then
+            tail -n 100 "$EH_ROOT/raw/probe.stderr.log"
+            exit 1
+          fi
+      - name: Verify the raw EH receipt
+        id: verify
+        if: ${{ !cancelled() && (steps.probe.outcome == 'success' || steps.probe.outcome == 'failure') }}
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD -- .cargo core/rust cli/ts stdlib bun.lock package.json
+          python3 docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py \
+            --repo "$GITHUB_WORKSPACE" --receipt "$EH_ROOT/raw" --output "$EH_ROOT/raw/verification.json" \
+            > "$EH_ROOT/raw/verify.stdout.log" 2> "$EH_ROOT/raw/verify.stderr.log"
+      - name: Stage bounded evidence for upload
+        if: always()
+        timeout-minutes: 3
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/finalize-macos-eh.py \
+            --raw "$EH_ROOT/raw" --upload "$EH_ROOT/upload"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ollvm-macos-eh-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/23c-macos-eh-${{ github.run_id }}-${{ github.run_attempt }}/upload
+          if-no-files-found: error
+          retention-days: 30
