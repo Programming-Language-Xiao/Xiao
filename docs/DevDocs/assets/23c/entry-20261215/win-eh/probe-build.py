@@ -48,7 +48,8 @@ def verify_checkout():
     argv = ["git", "-C", str(REPO), "-c", "core.safecrlf=false", "diff", "--quiet", HEAD, "--",
             ".cargo", "core/rust", "cli/ts", "stdlib", "package.json", "bun.lock", "tsconfig.json",
             str(RECIPE / "probe-cli.py"), str(RECIPE / "source-files.json"),
-            str(RECIPE / "source-identity.json"), str(CONTROL)]
+            str(RECIPE / "source-identity.json"), str(CONTROL),
+            "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/summary.json"]
     subprocess.run(argv, check=True, timeout=30)
     return subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True, timeout=20).strip()
 
