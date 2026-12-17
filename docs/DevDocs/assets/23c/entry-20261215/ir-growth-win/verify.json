@@ -1,0 +1,632 @@
+{
+  "schema": "23c-ir-growth-win-verify-v1",
+  "target": "Windows actual Bun CLI -O0 -fla -bcf -sub --obf-seed 1 hits exit2 X11-CLI-OBF-007 stage ir-growth-or-size via final > input*128 with raw/canonical/final <=64MiB",
+  "ir_limit_bytes": 67108864,
+  "growth_max": 128,
+  "checks": [
+    {
+      "check": "generator_reproduces_tuned_source",
+      "passed": true,
+      "detail": {
+        "bytes": 1927,
+        "sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594"
+      }
+    },
+    {
+      "check": "probe_json_exists",
+      "passed": true,
+      "detail": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\ir-growth-win\\windows\\probe.json"
+    },
+    {
+      "check": "platform_windows",
+      "passed": true,
+      "detail": "windows"
+    },
+    {
+      "check": "probe_schema",
+      "passed": true,
+      "detail": "23c-ir-growth-win-probe-v1"
+    },
+    {
+      "check": "probe_passed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "probe_failed_assertions_empty",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "budget_policy_recorded",
+      "passed": true,
+      "detail": "23c-128x-64MiB-300s-1GiB-v1"
+    },
+    {
+      "check": "ir_limit_recorded",
+      "passed": true,
+      "detail": 67108864
+    },
+    {
+      "check": "growth_max_recorded",
+      "passed": true,
+      "detail": 128
+    },
+    {
+      "check": "verdict_target_hit",
+      "passed": true,
+      "detail": "rejected_ir_growth_or_size_growth_over_128x_below_64mib"
+    },
+    {
+      "check": "windows_crlf_conclusion_recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "generator_params",
+      "passed": true,
+      "detail": {
+        "functions": 26
+      }
+    },
+    {
+      "check": "generator_source_consistent",
+      "passed": true,
+      "detail": {
+        "bytes": 1927,
+        "sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594"
+      }
+    },
+    {
+      "check": "generator_script_digest_recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "plain_ir_under_64mib",
+      "passed": true,
+      "detail": 212811
+    },
+    {
+      "check": "input_in_small_range",
+      "passed": true,
+      "detail": {
+        "input_bytes": 212668,
+        "min": 65536,
+        "max": 524287
+      }
+    },
+    {
+      "check": "input_under_64mib",
+      "passed": true,
+      "detail": 212668
+    },
+    {
+      "check": "canonical_matches_plain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input_plus_startup_equals_plain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "diag_schema_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "diag_passed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "diag_input_matches_plain_analysis",
+      "passed": true,
+      "detail": {
+        "diag": 212668,
+        "plain_analysis": 212668
+      }
+    },
+    {
+      "check": "diag_startup_matches_plain_analysis",
+      "passed": true,
+      "detail": {
+        "diag": 143,
+        "plain_analysis": 143
+      }
+    },
+    {
+      "check": "diag_final_over_128x",
+      "passed": true,
+      "detail": {
+        "final": 31411883,
+        "input_times_128": 27221504,
+        "ratio": 147.70385295
+      }
+    },
+    {
+      "check": "diag_growth_ratio_gt_128",
+      "passed": true,
+      "detail": 147.70385295
+    },
+    {
+      "check": "diag_final_le_64mib",
+      "passed": true,
+      "detail": {
+        "final": 31411883,
+        "limit": 67108864
+      }
+    },
+    {
+      "check": "diag_raw_le_64mib",
+      "passed": true,
+      "detail": 31784339
+    },
+    {
+      "check": "diag_canonical_le_64mib",
+      "passed": true,
+      "detail": 31411740
+    },
+    {
+      "check": "diag_only_128x_branch",
+      "passed": true,
+      "detail": {
+        "final": 31411883,
+        "input_times_128": 27221504,
+        "raw": 31784339
+      }
+    },
+    {
+      "check": "diag_raw_crlf_renderer",
+      "passed": true,
+      "detail": {
+        "crlf": 372579,
+        "lines": 372579
+      }
+    },
+    {
+      "check": "diag_crlf_delta_consistent",
+      "passed": true,
+      "detail": {
+        "raw_minus_canonical": 372599,
+        "canonical_plus_startup": 31411883,
+        "final": 31411883
+      }
+    },
+    {
+      "check": "diag_all_under_64mib_flags",
+      "passed": true,
+      "detail": {
+        "raw_minus_canonical_bytes": 372599,
+        "crlf_count": 372579,
+        "line_count": 372579,
+        "canonical_delta_explanation": "canonical_ir removes '; ModuleID = ...', rewrites source_filename and normalizes line endings; Windows opt writes CRLF so canonical is smaller than raw by roughly one byte per line",
+        "startup_bytes": 143,
+        "raw_le_64mib": true,
+        "canonical_le_64mib": true,
+        "final_le_64mib": true,
+        "lineending_window_note": "Windows 上 raw 含 CRLF，final = raw - raw_minus_canonical + startup；因此若 final>64MiB 则 raw 必然更大（raw>64MiB），会先触发 process.rs 的 .ll 大小守卫（time-or-memory-budget）。本批目标是 reverse：raw/canonical/final 均 <64MiB，仅由 final > input*128 触发 check_ir_size 的 128× 分支。"
+      }
+    },
+    {
+      "check": "diag_report_clean",
+      "passed": true,
+      "detail": {
+        "functions_total": 27,
+        "required_functions_total": 27,
+        "budget_limited_count": 0,
+        "skipped_count": 0,
+        "function_skip_count": 0,
+        "clean_for_product": true
+      }
+    },
+    {
+      "check": "diag_all_passes_changed",
+      "passed": true,
+      "detail": {
+        "substitution": [
+          1,
+          1
+        ],
+        "bcf": [
+          27,
+          786
+        ],
+        "flattening": [
+          27,
+          27
+        ]
+      }
+    },
+    {
+      "check": "calibration_passed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "calibration_hashes_match_product_identity",
+      "passed": true,
+      "detail": {
+        "source_ir_sha256": "cd9a088404411456b84f7d1d797802f31095d6fd41f8e906d35af1b243b2eca1",
+        "startup_sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b",
+        "final_ir_sha256": "edd2c6ee8a86db46cdadfd09c3a11557e0281e5006bb7425a9f42f48bc073666",
+        "source_sha256": "bcad1d2dc070b46a986660115d8881cb1f84ffed0af468d512c13b9d54e52d32",
+        "core_sha256": "7d1341178ae5bbdbf111db6315c6b739d2cf6e332f89a10fc84c16338a424fda"
+      }
+    },
+    {
+      "check": "obf_exit_2",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "check": "obf_no_timeout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "obf_code_007",
+      "passed": true,
+      "detail": "X11-CLI-OBF-007"
+    },
+    {
+      "check": "obf_not_003",
+      "passed": true,
+      "detail": "X11-CLI-OBF-007"
+    },
+    {
+      "check": "obf_response_exit_code_2",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "check": "obf_stage_ir_growth_or_size",
+      "passed": true,
+      "detail": "ir-growth-or-size"
+    },
+    {
+      "check": "obf_not_input_ir_size",
+      "passed": true,
+      "detail": "ir-growth-or-size"
+    },
+    {
+      "check": "obf_not_time_or_memory_budget",
+      "passed": true,
+      "detail": "ir-growth-or-size"
+    },
+    {
+      "check": "obf_not_pass_budget",
+      "passed": true,
+      "detail": "ir-growth-or-size"
+    },
+    {
+      "check": "obf_not_upstream_budget_skip",
+      "passed": true,
+      "detail": "ir-growth-or-size"
+    },
+    {
+      "check": "obf_not_obf_008_zero_changed",
+      "passed": true,
+      "detail": {
+        "type": "error",
+        "exit_code": 2,
+        "code": "X11-CLI-OBF-007",
+        "phase": "ir-growth-or-size",
+        "message": "混淆构建失败；本次未报告发布成功",
+        "message_id": "x11.driver.native_build",
+        "request_id": "build-mxqy0q2f-gymg8z4r"
+      }
+    },
+    {
+      "check": "all_probe_assertions",
+      "passed": true,
+      "detail": {
+        "exit_2": true,
+        "no_timeout": true,
+        "response_type_error": true,
+        "code_obf_007": true,
+        "not_obf_003": true,
+        "not_obf_008_zero_changed": true,
+        "stage_not_input_ir_size": true,
+        "stage_not_time_or_memory_budget": true,
+        "stage_not_pass_budget_throttled": true,
+        "stage_not_upstream_budget_skip": true,
+        "plain_under_64mib": true,
+        "input_in_suggested_range": true,
+        "input_under_64mib": true,
+        "old_exe_sha_unchanged": true,
+        "old_exe_bytes_unchanged": true,
+        "old_exe_runs_same_after": true,
+        "no_new_case_entries": true,
+        "no_new_ir": true,
+        "no_staging_residue": true,
+        "no_success_cache": true,
+        "diag_passed": true,
+        "diag_over_128x": true,
+        "diag_final_le_64mib": true,
+        "diag_raw_le_64mib": true,
+        "diag_canonical_le_64mib": true,
+        "diag_only_128x_branch": true,
+        "diag_report_clean": true,
+        "calibration_hashes_match": true,
+        "stage_ir_growth_or_size": true,
+        "final_over_128x_excludes_size_branch": true,
+        "final_le_64mib_excludes_size_branch": true,
+        "raw_le_64mib_excludes_ll_guard": true,
+        "growth_ratio_gt_128": true,
+        "product_peak_rss_below_1gib": true,
+        "product_wall_below_300s": true
+      }
+    },
+    {
+      "check": "target_triggered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_new_entries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_new_ir",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_staging_residue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_success_cache",
+      "passed": true,
+      "detail": {
+        "path": "D:\\Temp\\23c-win-ir-growth\\obf-case\\.xiao-cache\\xiao.obfuscation.v1",
+        "exists_before": false,
+        "exists_after": false,
+        "entries_before": [],
+        "entries_after": []
+      }
+    },
+    {
+      "check": "old_exe_bytes_and_sha_preserved",
+      "passed": true,
+      "detail": {
+        "before": {
+          "path": "D:\\Temp\\23c-win-ir-growth\\obf-case\\old.exe",
+          "bytes": 1024512,
+          "sha256": "984e1b22d0cea94d6802aae2478debe20cc6d725e99eb37824ee30f28f7fd8bf"
+        },
+        "after": {
+          "path": "D:\\Temp\\23c-win-ir-growth\\obf-case\\old.exe",
+          "bytes": 1024512,
+          "sha256": "984e1b22d0cea94d6802aae2478debe20cc6d725e99eb37824ee30f28f7fd8bf"
+        }
+      }
+    },
+    {
+      "check": "old_exe_runs_after",
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout_hex": "370a",
+        "stderr_hex": "",
+        "stdout_text": "7\n",
+        "stderr_text": ""
+      }
+    },
+    {
+      "check": "obf_final_and_ratio_match_diag",
+      "passed": true,
+      "detail": {
+        "final": 31411883,
+        "ratio": 147.70385295
+      }
+    },
+    {
+      "check": "product_peak_rss_below_1gib",
+      "passed": true,
+      "detail": 219324416
+    },
+    {
+      "check": "product_wall_below_300s",
+      "passed": true,
+      "detail": 21.954
+    },
+    {
+      "check": "obf_stdout_log_present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "diag_json_present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "calibration_diag_json_present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cleanup_recorded",
+      "passed": true,
+      "detail": {
+        "removed_files": 43,
+        "bytes_removed": 44092382
+      }
+    },
+    {
+      "check": "cleanup_work_absent",
+      "passed": true,
+      "detail": "D:\\Temp\\23c-win-ir-growth"
+    },
+    {
+      "check": "tuning_json_exists",
+      "passed": true,
+      "detail": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\ir-growth-win\\tuning.json"
+    },
+    {
+      "check": "tuning_selected_matches_probe",
+      "passed": true,
+      "detail": {
+        "functions": 26,
+        "input": 212668,
+        "final": 31411883,
+        "ratio": 147.70385295
+      }
+    },
+    {
+      "check": "tuning_cases_clean_and_sized",
+      "passed": true,
+      "detail": [
+        4,
+        8,
+        12,
+        20,
+        24,
+        26
+      ]
+    },
+    {
+      "check": "tuning_ratio_grows_with_functions",
+      "passed": true,
+      "detail": [
+        125.6285367,
+        136.57658226,
+        141.56735828,
+        146.00281549,
+        147.20064252,
+        147.70385295
+      ]
+    },
+    {
+      "check": "tuning_temp_work_removed",
+      "passed": true,
+      "detail": {
+        "path": "D:\\Temp\\23c-win-ir-growth-sweep",
+        "removed_files": 126,
+        "bytes_removed": 130031456,
+        "removed": true
+      }
+    },
+    {
+      "check": "no_tracked_repo_diff",
+      "passed": true,
+      "detail": {
+        "unstaged": "",
+        "staged": ""
+      }
+    },
+    {
+      "check": "old_23c_evidence_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_files_under_1mib",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "no_pycache_or_pyc",
+      "passed": true,
+      "detail": [
+        "README.md",
+        "cleanup.py",
+        "docs-check.log",
+        "gen-expand-xiao.py",
+        "probe-ir-growth-win.py",
+        "summary.json",
+        "sweep-growth-win.py",
+        "tuning.json",
+        "verify-ir-growth-win.py",
+        "verify.json",
+        "windows\\cal-diag-default.stderr.log",
+        "windows\\cal-diag-default.stdout.log",
+        "windows\\cal-diag-plugin.stderr.log",
+        "windows\\cal-diag-plugin.stdout.log",
+        "windows\\cal-obf.stderr.log",
+        "windows\\cal-obf.stdout.log",
+        "windows\\cal-plain.stderr.log",
+        "windows\\cal-plain.stdout.log",
+        "windows\\calibration-diag.json",
+        "windows\\cleanup.json",
+        "windows\\diag-default.stderr.log",
+        "windows\\diag-default.stdout.log",
+        "windows\\diag-plugin.stderr.log",
+        "windows\\diag-plugin.stdout.log",
+        "windows\\diag.json",
+        "windows\\obf.stderr.log",
+        "windows\\obf.stdout.log",
+        "windows\\plain.stderr.log",
+        "windows\\plain.stdout.log",
+        "windows\\probe.json",
+        "windows\\sentinel.stderr.log",
+        "windows\\sentinel.stdout.log"
+      ]
+    },
+    {
+      "check": "no_cmd_files",
+      "passed": true,
+      "detail": [
+        "README.md",
+        "cleanup.py",
+        "docs-check.log",
+        "gen-expand-xiao.py",
+        "probe-ir-growth-win.py",
+        "summary.json",
+        "sweep-growth-win.py",
+        "tuning.json",
+        "verify-ir-growth-win.py",
+        "verify.json",
+        "windows\\cal-diag-default.stderr.log",
+        "windows\\cal-diag-default.stdout.log",
+        "windows\\cal-diag-plugin.stderr.log",
+        "windows\\cal-diag-plugin.stdout.log",
+        "windows\\cal-obf.stderr.log",
+        "windows\\cal-obf.stdout.log",
+        "windows\\cal-plain.stderr.log",
+        "windows\\cal-plain.stdout.log",
+        "windows\\calibration-diag.json",
+        "windows\\cleanup.json",
+        "windows\\diag-default.stderr.log",
+        "windows\\diag-default.stdout.log",
+        "windows\\diag-plugin.stderr.log",
+        "windows\\diag-plugin.stdout.log",
+        "windows\\diag.json",
+        "windows\\obf.stderr.log",
+        "windows\\obf.stdout.log",
+        "windows\\plain.stderr.log",
+        "windows\\plain.stdout.log",
+        "windows\\probe.json",
+        "windows\\sentinel.stderr.log",
+        "windows\\sentinel.stdout.log"
+      ]
+    },
+    {
+      "check": "no_large_artifact_extensions_committed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "readme_present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "docs_check_log_present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "docs_gates_all_exit_0",
+      "passed": true,
+      "detail": "===== docs =====\n通过：未发现 A0 规则问题。\nexit=0\n===== usedocs =====\n通过：未发现 A0 规则问题。\nexit=0\n===== layout =====\n通过：未发现 A0 规则问题。\nexit=0\n"
+    }
+  ],
+  "passed": true
+}

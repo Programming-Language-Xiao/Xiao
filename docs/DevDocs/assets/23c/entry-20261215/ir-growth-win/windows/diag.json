@@ -1,0 +1,1350 @@
+{
+  "scope": "independent opt replay with exact product opt/plugin flags; diagnostic only, not the product CLI",
+  "label": "diag",
+  "case_dir": "D:\\Temp\\23c-win-ir-growth\\diag-case",
+  "input": {
+    "bytes": 212668,
+    "sha256": "1f47be28fede381d058032e573f500a9653d3e0a8862a20541d8880b3a22b633",
+    "planned_and_diag_match": true
+  },
+  "startup": {
+    "bytes": 143,
+    "sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b"
+  },
+  "optimized": {
+    "bytes": 283889,
+    "sha256": "5eeb651ae3d8be0fa8413cab567033fad9ce672bcafe19d5a43d82bc306a26f6"
+  },
+  "default_opt": {
+    "argv": [
+      "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "-passes=default<O0>",
+      "-S",
+      "input.ll",
+      "-o",
+      "optimized.ll"
+    ],
+    "cwd": "D:\\Temp\\23c-win-ir-growth\\diag-case",
+    "exit": 0,
+    "timed_out": false,
+    "wall_seconds": 0.094,
+    "rss": {
+      "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+      "request_interval_ms": 50.0,
+      "sample_count": 2,
+      "errors": 0,
+      "failures": [],
+      "peak_rss_bytes": 9527296,
+      "peak_at_seconds": 0.0,
+      "peak_processes": [
+        {
+          "pid": 19292,
+          "name": "opt.exe",
+          "rss_bytes": 9527296
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "diag-default.stdout.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "diag-default.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    }
+  },
+  "plugin_opt": {
+    "argv": [
+      "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "-load-pass-plugin=D:/Temp/xiao-23b-observer-build/Obfuscator.dll",
+      "-passes=obfuscation,verify",
+      "-obf-all=substitution(loop=1),bcf(prob=100,loop=1),flattening(minBlocks=2)",
+      "-obf-pipeline-ordering=substitution,bcf,flattening",
+      "-obf-seed=1",
+      "-obf-ir-budget-multiplier=128",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-obf-report-json=report.json",
+      "-S",
+      "optimized.ll",
+      "-o",
+      "obfuscated.ll"
+    ],
+    "cwd": "D:\\Temp\\23c-win-ir-growth\\diag-case",
+    "exit": 0,
+    "timed_out": false,
+    "wall_seconds": 1.515,
+    "rss": {
+      "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+      "request_interval_ms": 50.0,
+      "sample_count": 29,
+      "errors": 0,
+      "failures": [],
+      "peak_rss_bytes": 129236992,
+      "peak_at_seconds": 1.296,
+      "peak_processes": [
+        {
+          "pid": 73236,
+          "name": "opt.exe",
+          "rss_bytes": 129236992
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "diag-plugin.stdout.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "diag-plugin.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    }
+  },
+  "raw_obfuscated": {
+    "bytes": 31784339,
+    "sha256": "c5347b84d4f29f164d84a546424e84d15c01134d349e08bf926d48299aa2396a",
+    "line_count": 372579,
+    "crlf_count": 372579,
+    "lone_lf_count": 0
+  },
+  "canonical_obfuscated": {
+    "bytes": 31411740,
+    "sha256": "e84c1e390db29c3e8a508c7b27b813d44d53e6ab554e4a72f183be9afd788e3a"
+  },
+  "final_ir": {
+    "bytes": 31411883,
+    "sha256": "6bdfd6367bcf5395e35ef8b535f4293ea276f67a070afffa3a5e21d91eed9875",
+    "over_limit_bytes": -35696981,
+    "limit_ratio": 0.46807353,
+    "growth_ratio": 147.70385295,
+    "input_times_128": 27221504,
+    "over_128x": true,
+    "over_64mib": false
+  },
+  "report": {
+    "schema": "llvm_obfuscator.obf_map",
+    "schema_version": 1,
+    "functions_total": 27,
+    "required_functions_total": 27,
+    "passes": {
+      "substitution": {
+        "records": 27,
+        "transformed_functions": [
+          "xiao_entry"
+        ],
+        "transformations_total": 1,
+        "eligible_functions": 1,
+        "insts_before_total": 3976,
+        "insts_after_total": 4064,
+        "transformed_count": 1,
+        "inst_ratio": 1.022133
+      },
+      "bcf": {
+        "records": 27,
+        "transformed_functions": [
+          "xiao.fn.01b6d714f0438927",
+          "xiao.fn.11d12fa1895f0c9c",
+          "xiao.fn.123ffe8ee5315968",
+          "xiao.fn.168d72f7a3939f06",
+          "xiao.fn.1db57ef267c9ee40",
+          "xiao.fn.2d9e81ca410a092f",
+          "xiao.fn.3d00e10c01ca11a1",
+          "xiao.fn.4378ffdb1270e6c0",
+          "xiao.fn.47bb7940778dcd7f",
+          "xiao.fn.48f173d0d834b7f0",
+          "xiao.fn.52d07e82e7192edc",
+          "xiao.fn.59a59d31087fb511",
+          "xiao.fn.82e0cd38c8595278",
+          "xiao.fn.8603663773ae43ca",
+          "xiao.fn.88bcb44d917f5ffe",
+          "xiao.fn.9409d28181de4267",
+          "xiao.fn.a37970e26248f9ae",
+          "xiao.fn.acc9345e18c0a76a",
+          "xiao.fn.cc6134ff5a03552c",
+          "xiao.fn.d3a3afd4fd3435f6",
+          "xiao.fn.d3f9c65488a99fd8",
+          "xiao.fn.d95acb7c1ffaa40f",
+          "xiao.fn.db86f7526d3a6692",
+          "xiao.fn.df6a62fb5f305861",
+          "xiao.fn.f8f3cb729dcf2053",
+          "xiao.fn.faaad3f8baba7500",
+          "xiao_entry"
+        ],
+        "transformations_total": 786,
+        "eligible_functions": 27,
+        "insts_before_total": 4064,
+        "insts_after_total": 145649,
+        "transformed_count": 27,
+        "inst_ratio": 35.838829
+      },
+      "flattening": {
+        "records": 27,
+        "transformed_functions": [
+          "xiao.fn.01b6d714f0438927",
+          "xiao.fn.11d12fa1895f0c9c",
+          "xiao.fn.123ffe8ee5315968",
+          "xiao.fn.168d72f7a3939f06",
+          "xiao.fn.1db57ef267c9ee40",
+          "xiao.fn.2d9e81ca410a092f",
+          "xiao.fn.3d00e10c01ca11a1",
+          "xiao.fn.4378ffdb1270e6c0",
+          "xiao.fn.47bb7940778dcd7f",
+          "xiao.fn.48f173d0d834b7f0",
+          "xiao.fn.52d07e82e7192edc",
+          "xiao.fn.59a59d31087fb511",
+          "xiao.fn.82e0cd38c8595278",
+          "xiao.fn.8603663773ae43ca",
+          "xiao.fn.88bcb44d917f5ffe",
+          "xiao.fn.9409d28181de4267",
+          "xiao.fn.a37970e26248f9ae",
+          "xiao.fn.acc9345e18c0a76a",
+          "xiao.fn.cc6134ff5a03552c",
+          "xiao.fn.d3a3afd4fd3435f6",
+          "xiao.fn.d3f9c65488a99fd8",
+          "xiao.fn.d95acb7c1ffaa40f",
+          "xiao.fn.db86f7526d3a6692",
+          "xiao.fn.df6a62fb5f305861",
+          "xiao.fn.f8f3cb729dcf2053",
+          "xiao.fn.faaad3f8baba7500",
+          "xiao_entry"
+        ],
+        "transformations_total": 27,
+        "eligible_functions": 27,
+        "insts_before_total": 145649,
+        "insts_after_total": 359905,
+        "transformed_count": 27,
+        "inst_ratio": 2.471043
+      }
+    },
+    "skipped_entries": [],
+    "budget_limited_entries": [],
+    "function_rows": [
+      {
+        "name": "xiao.fn.01b6d714f0438927",
+        "insts_before": 144,
+        "insts_after": 12868,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 4974
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 4974,
+            "insts_after": 12868
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.11d12fa1895f0c9c",
+        "insts_before": 144,
+        "insts_after": 13082,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5190
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5190,
+            "insts_after": 13082
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.123ffe8ee5315968",
+        "insts_before": 144,
+        "insts_after": 13534,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5654
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5654,
+            "insts_after": 13534
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.168d72f7a3939f06",
+        "insts_before": 144,
+        "insts_after": 13290,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5396
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5396,
+            "insts_after": 13290
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.1db57ef267c9ee40",
+        "insts_before": 144,
+        "insts_after": 13118,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5212
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5212,
+            "insts_after": 13118
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.2d9e81ca410a092f",
+        "insts_before": 144,
+        "insts_after": 12838,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 4956
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 4956,
+            "insts_after": 12838
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.3d00e10c01ca11a1",
+        "insts_before": 144,
+        "insts_after": 13428,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5512
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5512,
+            "insts_after": 13428
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.4378ffdb1270e6c0",
+        "insts_before": 144,
+        "insts_after": 13351,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5481
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5481,
+            "insts_after": 13351
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.47bb7940778dcd7f",
+        "insts_before": 144,
+        "insts_after": 12954,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5060
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5060,
+            "insts_after": 12954
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.48f173d0d834b7f0",
+        "insts_before": 144,
+        "insts_after": 13672,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5774
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5774,
+            "insts_after": 13672
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.52d07e82e7192edc",
+        "insts_before": 144,
+        "insts_after": 13324,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5428
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5428,
+            "insts_after": 13324
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.59a59d31087fb511",
+        "insts_before": 144,
+        "insts_after": 13236,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5344
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5344,
+            "insts_after": 13236
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.82e0cd38c8595278",
+        "insts_before": 144,
+        "insts_after": 13455,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5563
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5563,
+            "insts_after": 13455
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.8603663773ae43ca",
+        "insts_before": 144,
+        "insts_after": 13275,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5389
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5389,
+            "insts_after": 13275
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.88bcb44d917f5ffe",
+        "insts_before": 144,
+        "insts_after": 13379,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5479
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5479,
+            "insts_after": 13379
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.9409d28181de4267",
+        "insts_before": 144,
+        "insts_after": 13285,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5407
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5407,
+            "insts_after": 13285
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.a37970e26248f9ae",
+        "insts_before": 144,
+        "insts_after": 13374,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5492
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5492,
+            "insts_after": 13374
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.acc9345e18c0a76a",
+        "insts_before": 144,
+        "insts_after": 13117,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5207
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5207,
+            "insts_after": 13117
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.cc6134ff5a03552c",
+        "insts_before": 144,
+        "insts_after": 13017,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5133
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5133,
+            "insts_after": 13017
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.d3a3afd4fd3435f6",
+        "insts_before": 144,
+        "insts_after": 13062,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5180
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5180,
+            "insts_after": 13062
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.d3f9c65488a99fd8",
+        "insts_before": 144,
+        "insts_after": 13182,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5294
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5294,
+            "insts_after": 13182
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.d95acb7c1ffaa40f",
+        "insts_before": 144,
+        "insts_after": 13455,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5565
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5565,
+            "insts_after": 13455
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.db86f7526d3a6692",
+        "insts_before": 144,
+        "insts_after": 13149,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5283
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5283,
+            "insts_after": 13149
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.df6a62fb5f305861",
+        "insts_before": 144,
+        "insts_after": 13501,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5601
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5601,
+            "insts_after": 13501
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.f8f3cb729dcf2053",
+        "insts_before": 144,
+        "insts_after": 13272,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5376
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5376,
+            "insts_after": 13272
+          }
+        }
+      },
+      {
+        "name": "xiao.fn.faaad3f8baba7500",
+        "insts_before": 144,
+        "insts_after": 13367,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5467
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5467,
+            "insts_after": 13367
+          }
+        }
+      },
+      {
+        "name": "xiao_entry",
+        "insts_before": 232,
+        "insts_after": 15320,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 232,
+            "insts_after": 242
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 40,
+            "transformations": 32,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 242,
+            "insts_after": 6232
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 6232,
+            "insts_after": 15320
+          }
+        }
+      }
+    ],
+    "function_skip_reasons": [],
+    "budget_limited_count": 0,
+    "skipped_count": 0,
+    "function_skip_count": 0,
+    "missing_required": [],
+    "unexpected_functions": [],
+    "clean_for_product": true
+  },
+  "size_and_lineending_analysis": {
+    "raw_minus_canonical_bytes": 372599,
+    "crlf_count": 372579,
+    "line_count": 372579,
+    "canonical_delta_explanation": "canonical_ir removes '; ModuleID = ...', rewrites source_filename and normalizes line endings; Windows opt writes CRLF so canonical is smaller than raw by roughly one byte per line",
+    "startup_bytes": 143,
+    "raw_le_64mib": true,
+    "canonical_le_64mib": true,
+    "final_le_64mib": true,
+    "lineending_window_note": "Windows 上 raw 含 CRLF，final = raw - raw_minus_canonical + startup；因此若 final>64MiB 则 raw 必然更大（raw>64MiB），会先触发 process.rs 的 .ll 大小守卫（time-or-memory-budget）。本批目标是 reverse：raw/canonical/final 均 <64MiB，仅由 final > input*128 触发 check_ir_size 的 128× 分支。"
+  },
+  "assertions": {
+    "default_opt_exit_0": true,
+    "plugin_opt_exit_0": true,
+    "input_matches_plain_analysis": true,
+    "input_under_64mib": true,
+    "report_clean_for_product": true,
+    "over_128x": true,
+    "final_le_64mib": true,
+    "raw_le_64mib": true,
+    "canonical_le_64mib": true,
+    "only_128x_branch": true,
+    "input_in_suggested_range": true
+  },
+  "failed_assertions": [],
+  "passed": true
+}

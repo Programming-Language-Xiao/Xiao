@@ -1,0 +1,143 @@
+{
+  "schema": "23c-ir-growth-win-summary-v1",
+  "verdict": "rejected_ir_growth_or_size_growth_over_128x_below_64mib",
+  "target_statement": "Windows 实际 Bun CLI 在 raw/canonical/final 均 <64MiB、input 较小（<64MiB/128）时，由 final > input*128 触发 process::check_ir_size 的 128× 分支，返回 exit2 X11-CLI-OBF-007/ir-growth-or-size；不是 size/input-ir-size/time-or-memory-budget/OBF-003/pass-budget-throttled/OBF-008。",
+  "ir_limit_bytes": 67108864,
+  "growth_max": 128,
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "generator": {
+    "script": "gen-expand-xiao.py",
+    "script_sha256": "4a7b8871066e1a851ebaed4cc1d9f1aa3ea9941b1b655a24c7b770b9661b97d8",
+    "parameters": {
+      "functions": 26
+    },
+    "source_bytes": 1927,
+    "source_sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594",
+    "shape": "26 deterministic expand{i}(int x): `if x > i return x; return 0` functions + small xiao_entry for-loop integer accumulation + print(total); unused functions are still compiled and obfuscated; function count is the deterministic growth-ratio knob"
+  },
+  "tuning": {
+    "file": "tuning.json",
+    "selected_functions": 26,
+    "cases": [
+      {
+        "functions": 4,
+        "input_bytes": 47714,
+        "raw_bytes": 6064749,
+        "canonical_bytes": 5994097,
+        "final_bytes": 5994240,
+        "ratio": 125.6285367,
+        "report_clean": true
+      },
+      {
+        "functions": 8,
+        "input_bytes": 77642,
+        "raw_bytes": 10729276,
+        "canonical_bytes": 10603936,
+        "final_bytes": 10604079,
+        "ratio": 136.57658226,
+        "report_clean": true
+      },
+      {
+        "functions": 12,
+        "input_bytes": 107574,
+        "raw_bytes": 15409109,
+        "canonical_bytes": 15228824,
+        "final_bytes": 15228967,
+        "ratio": 141.56735828,
+        "report_clean": true
+      },
+      {
+        "functions": 20,
+        "input_bytes": 167644,
+        "raw_bytes": 24766552,
+        "canonical_bytes": 24476353,
+        "final_bytes": 24476496,
+        "ratio": 146.00281549,
+        "report_clean": true
+      },
+      {
+        "functions": 24,
+        "input_bytes": 197660,
+        "raw_bytes": 29440591,
+        "canonical_bytes": 29095536,
+        "final_bytes": 29095679,
+        "ratio": 147.20064252,
+        "report_clean": true
+      },
+      {
+        "functions": 26,
+        "input_bytes": 212668,
+        "raw_bytes": 31784339,
+        "canonical_bytes": 31411740,
+        "final_bytes": 31411883,
+        "ratio": 147.70385295,
+        "report_clean": true
+      }
+    ]
+  },
+  "windows": {
+    "probe_passed": true,
+    "verdict": "rejected_ir_growth_or_size_growth_over_128x_below_64mib",
+    "target_triggered": true,
+    "source_bytes": 1927,
+    "source_sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594",
+    "plain_ir_bytes": 212811,
+    "obf_input_bytes": 212668,
+    "startup_main_bytes": 143,
+    "diag_input_sha256": "1f47be28fede381d058032e573f500a9653d3e0a8862a20541d8880b3a22b633",
+    "diag_optimized_bytes": 283889,
+    "diag_raw_obfuscated_bytes": 31784339,
+    "diag_raw_lines": 372579,
+    "diag_raw_crlf": 372579,
+    "diag_raw_minus_canonical_bytes": 372599,
+    "diag_canonical_obfuscated_bytes": 31411740,
+    "diag_final_ir_bytes": 31411883,
+    "diag_final_margin_below_64mib_bytes": 35696981,
+    "diag_growth_ratio": 147.70385295,
+    "diag_input_times_128": 27221504,
+    "diag_margin_over_128x_threshold_bytes": 4190379,
+    "diag_over_128x": true,
+    "diag_final_le_64mib": true,
+    "diag_raw_le_64mib": true,
+    "diag_canonical_le_64mib": true,
+    "diag_only_128x_branch": true,
+    "diag_report_clean": true,
+    "diag_functions_total": 27,
+    "diag_pass_transformations": {
+      "substitution": 1,
+      "bcf": 786,
+      "flattening": 27
+    },
+    "diag_pass_transformed_functions": {
+      "substitution": 1,
+      "bcf": 27,
+      "flattening": 27
+    },
+    "diag_plugin_wall_seconds": 1.515,
+    "diag_plugin_peak_rss_bytes": 129236992,
+    "actual_obf_exit": 2,
+    "actual_obf_code": "X11-CLI-OBF-007",
+    "actual_obf_stage": "ir-growth-or-size",
+    "actual_obf_wall_seconds": 21.954,
+    "actual_obf_peak_rss_bytes": 219324416,
+    "actual_old_exe_bytes": 1024512,
+    "actual_old_exe_sha256": "984e1b22d0cea94d6802aae2478debe20cc6d725e99eb37824ee30f28f7fd8bf",
+    "actual_old_exe_runs_after": true,
+    "actual_no_new_entries": true,
+    "actual_no_new_ir": true,
+    "actual_no_staging_residue": true,
+    "actual_no_success_cache": true,
+    "calibration_hashes_match": true,
+    "cleanup_files": 43,
+    "cleanup_bytes": 44092382
+  },
+  "windows_crlf_conclusion": "Windows 固定 opt 输出 CRLF，canonical 去 CR 后比 raw 小约每行 1 字节；任何 final>64MiB 的样本必然 raw>64MiB，会先被 process.rs 的 .ll 大小扫描守卫以 time-or-memory-budget 提前拒绝。本批只主张 raw/canonical/final 均 <64MiB 时由 final > input*128 触发的 ir-growth-or-size（128× 分支）。",
+  "uncovered": [
+    "本批仅运行 Windows；WSL/macOS 未在本批重跑（WSL 之前的 ir-growth-64m 结果仍为 final>64MiB 的 size 分支证据）",
+    "Windows 固定 opt 输出 CRLF，任何 final>64MiB 样本必然 raw>64MiB 并先触发 process.rs 的 .ll 大小守卫 time-or-memory-budget；本批只主张 raw/canonical/final 均 <64MiB 时的 128× 分支命中，不声称 Windows 触发了 size 分支",
+    "源码为确定性合成的 26 个小型分支函数（未从顶层调用的函数仍被编译并施加全部 pass），用于放大固定 pass 膨胀；不是伪造 IR/绕过测量，生成器与实际 CLI/独立诊断全量记录 SHA 与参数",
+    "每平台单次实际 CLI 运行；RSS 为 50ms 轮询的进程树下界（Windows WorkingSetSize），短命子进程可能漏采，不是瞬时硬峰值证明",
+    "独立 opt 诊断只用于测量与校准（校准样本已确认产品 identity 摘要逐字节一致）；产品拒绝不写出成功 identity/IR，主样本 final/ratio 为诊断值",
+    "未做独立复审、发布签收或性能基准；未改产品限额/插件/清单/SDK/Runtime/ABI/权限/根 README"
+  ]
+}

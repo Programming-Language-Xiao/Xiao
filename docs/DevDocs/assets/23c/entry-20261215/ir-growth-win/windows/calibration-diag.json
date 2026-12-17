@@ -1,0 +1,294 @@
+{
+  "scope": "independent opt replay with exact product opt/plugin flags; diagnostic only, not the product CLI",
+  "label": "cal-diag",
+  "case_dir": "D:\\Temp\\23c-win-ir-growth\\cal-diag-case",
+  "input": {
+    "bytes": 25272,
+    "sha256": "cd9a088404411456b84f7d1d797802f31095d6fd41f8e906d35af1b243b2eca1",
+    "planned_and_diag_match": true
+  },
+  "startup": {
+    "bytes": 143,
+    "sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b"
+  },
+  "optimized": {
+    "bytes": 32048,
+    "sha256": "22ac485a727c8d8ac3b1d235c5372dbae64ed6021decba86bd0ceda9d06ab874"
+  },
+  "default_opt": {
+    "argv": [
+      "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "-passes=default<O0>",
+      "-S",
+      "input.ll",
+      "-o",
+      "optimized.ll"
+    ],
+    "cwd": "D:\\Temp\\23c-win-ir-growth\\cal-diag-case",
+    "exit": 0,
+    "timed_out": false,
+    "wall_seconds": 0.047,
+    "rss": {
+      "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+      "request_interval_ms": 50.0,
+      "sample_count": 1,
+      "errors": 0,
+      "failures": [],
+      "peak_rss_bytes": 14168064,
+      "peak_at_seconds": 0.0,
+      "peak_processes": [
+        {
+          "pid": 64460,
+          "name": "opt.exe",
+          "rss_bytes": 14168064
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "cal-diag-default.stdout.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "cal-diag-default.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    }
+  },
+  "plugin_opt": {
+    "argv": [
+      "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "-load-pass-plugin=D:/Temp/xiao-23b-observer-build/Obfuscator.dll",
+      "-passes=obfuscation,verify",
+      "-obf-all=substitution(loop=1),bcf(prob=100,loop=1),flattening(minBlocks=2)",
+      "-obf-pipeline-ordering=substitution,bcf,flattening",
+      "-obf-seed=1",
+      "-obf-ir-budget-multiplier=128",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-obf-report-json=report.json",
+      "-S",
+      "optimized.ll",
+      "-o",
+      "obfuscated.ll"
+    ],
+    "cwd": "D:\\Temp\\23c-win-ir-growth\\cal-diag-case",
+    "exit": 0,
+    "timed_out": false,
+    "wall_seconds": 0.156,
+    "rss": {
+      "method": "Windows Toolhelp32 tree + GetProcessMemoryInfo WorkingSetSize",
+      "request_interval_ms": 50.0,
+      "sample_count": 3,
+      "errors": 0,
+      "failures": [],
+      "peak_rss_bytes": 29212672,
+      "peak_at_seconds": 0.062,
+      "peak_processes": [
+        {
+          "pid": 48112,
+          "name": "opt.exe",
+          "rss_bytes": 29212672
+        }
+      ],
+      "note": "polling lower bound; short-lived children can be missed; not an instantaneous hard-peak proof"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "cal-diag-plugin.stdout.log",
+      "saved_bytes": 0,
+      "truncated": false
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "saved_log": "cal-diag-plugin.stderr.log",
+      "saved_bytes": 0,
+      "truncated": false
+    }
+  },
+  "raw_obfuscated": {
+    "bytes": 2565238,
+    "sha256": "1a7cdb4f889d4d1be41d655501943bada92607f6b18daaf09ea3b4a7628f0b37",
+    "line_count": 29581,
+    "crlf_count": 29581,
+    "lone_lf_count": 0
+  },
+  "canonical_obfuscated": {
+    "bytes": 2535637,
+    "sha256": "ea007eb491062ffa7ad02b02c0cffbc33c188606e2430fc9cd62954f1cd34d38"
+  },
+  "final_ir": {
+    "bytes": 2535780,
+    "sha256": "edd2c6ee8a86db46cdadfd09c3a11557e0281e5006bb7425a9f42f48bc073666",
+    "over_limit_bytes": -64573084,
+    "limit_ratio": 0.03778607,
+    "growth_ratio": 100.33950617,
+    "input_times_128": 3234816,
+    "over_128x": false,
+    "over_64mib": false
+  },
+  "report": {
+    "schema": "llvm_obfuscator.obf_map",
+    "schema_version": 1,
+    "functions_total": 2,
+    "required_functions_total": 2,
+    "passes": {
+      "substitution": {
+        "records": 2,
+        "transformed_functions": [
+          "xiao_entry"
+        ],
+        "transformations_total": 1,
+        "eligible_functions": 1,
+        "insts_before_total": 376,
+        "insts_after_total": 389,
+        "transformed_count": 1,
+        "inst_ratio": 1.034574
+      },
+      "bcf": {
+        "records": 2,
+        "transformed_functions": [
+          "xiao.fn.d3a3afd4fd3435f6",
+          "xiao_entry"
+        ],
+        "transformations_total": 61,
+        "eligible_functions": 2,
+        "insts_before_total": 389,
+        "insts_after_total": 11412,
+        "transformed_count": 2,
+        "inst_ratio": 29.336761
+      },
+      "flattening": {
+        "records": 2,
+        "transformed_functions": [
+          "xiao.fn.d3a3afd4fd3435f6",
+          "xiao_entry"
+        ],
+        "transformations_total": 2,
+        "eligible_functions": 2,
+        "insts_before_total": 11412,
+        "insts_after_total": 28382,
+        "transformed_count": 2,
+        "inst_ratio": 2.487031
+      }
+    },
+    "skipped_entries": [],
+    "budget_limited_entries": [],
+    "function_rows": [
+      {
+        "name": "xiao.fn.d3a3afd4fd3435f6",
+        "insts_before": 144,
+        "insts_after": 13062,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": false,
+            "eligible_sites": 0,
+            "transformations": 0,
+            "observation_reason": "no_eligible_sites",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 144,
+            "insts_after": 147
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 29,
+            "transformations": 29,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 147,
+            "insts_after": 5180
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 5180,
+            "insts_after": 13062
+          }
+        }
+      },
+      {
+        "name": "xiao_entry",
+        "insts_before": 232,
+        "insts_after": 15320,
+        "passes": {
+          "substitution": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 232,
+            "insts_after": 242
+          },
+          "bcf": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 40,
+            "transformations": 32,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 242,
+            "insts_after": 6232
+          },
+          "flattening": {
+            "status": "ran",
+            "eligible": true,
+            "eligible_sites": 1,
+            "transformations": 1,
+            "observation_reason": "",
+            "skip_reason": null,
+            "budget_limited": false,
+            "insts_before": 6232,
+            "insts_after": 15320
+          }
+        }
+      }
+    ],
+    "function_skip_reasons": [],
+    "budget_limited_count": 0,
+    "skipped_count": 0,
+    "function_skip_count": 0,
+    "missing_required": [],
+    "unexpected_functions": [],
+    "clean_for_product": true
+  },
+  "size_and_lineending_analysis": {
+    "raw_minus_canonical_bytes": 29601,
+    "crlf_count": 29581,
+    "line_count": 29581,
+    "canonical_delta_explanation": "canonical_ir removes '; ModuleID = ...', rewrites source_filename and normalizes line endings; Windows opt writes CRLF so canonical is smaller than raw by roughly one byte per line",
+    "startup_bytes": 143,
+    "raw_le_64mib": true,
+    "canonical_le_64mib": true,
+    "final_le_64mib": true,
+    "lineending_window_note": "Windows 上 raw 含 CRLF，final = raw - raw_minus_canonical + startup；因此若 final>64MiB 则 raw 必然更大（raw>64MiB），会先触发 process.rs 的 .ll 大小守卫（time-or-memory-budget）。本批目标是 reverse：raw/canonical/final 均 <64MiB，仅由 final > input*128 触发 check_ir_size 的 128× 分支。"
+  },
+  "assertions": {
+    "default_opt_exit_0": true,
+    "plugin_opt_exit_0": true,
+    "input_matches_plain_analysis": true,
+    "input_under_64mib": true,
+    "report_clean_for_product": true
+  },
+  "failed_assertions": [],
+  "passed": true
+}

@@ -1,0 +1,291 @@
+{
+  "schema": "23c-ir-growth-win-tuning-v1",
+  "generator": {
+    "script": "gen-expand-xiao.py",
+    "script_sha256": "4a7b8871066e1a851ebaed4cc1d9f1aa3ea9941b1b655a24c7b770b9661b97d8",
+    "shape": "expand{i}(int x): if x > i return x; return 0, plus small xiao_entry for-loop; unused functions still compiled/obfuscated"
+  },
+  "method": "actual CLI plain --emit-llvm + independent opt replay with exact product flags (diagnostic only)",
+  "selected_functions": 26,
+  "selected_case": {
+    "functions": 26,
+    "source_bytes": 1927,
+    "source_sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594",
+    "plain_ir_bytes": 212811,
+    "input_bytes": 212668,
+    "startup_bytes": 143,
+    "optimized_bytes": 283889,
+    "raw_bytes": 31784339,
+    "raw_crlf": 372579,
+    "canonical_bytes": 31411740,
+    "final_bytes": 31411883,
+    "ratio": 147.70385295,
+    "over_128x": true,
+    "raw_le_64mib": true,
+    "canonical_le_64mib": true,
+    "final_le_64mib": true,
+    "report_clean": true,
+    "functions_total": 27,
+    "required_functions_total": 27,
+    "budget_limited_count": 0,
+    "skipped_count": 0,
+    "passes": {
+      "substitution": {
+        "transformed_count": 1,
+        "transformations_total": 1
+      },
+      "bcf": {
+        "transformed_count": 27,
+        "transformations_total": 786
+      },
+      "flattening": {
+        "transformed_count": 27,
+        "transformations_total": 27
+      }
+    },
+    "diag_passed": true,
+    "failed_assertions": []
+  },
+  "cases": [
+    {
+      "functions": 4,
+      "source_bytes": 355,
+      "source_sha256": "ff9b69b20e99a07aa3f01477c1bda24eda275a01f1f71e9faeac84a942c06ea9",
+      "plain_ir_bytes": 47857,
+      "input_bytes": 47714,
+      "startup_bytes": 143,
+      "optimized_bytes": 62234,
+      "raw_bytes": 6064749,
+      "raw_crlf": 70632,
+      "canonical_bytes": 5994097,
+      "final_bytes": 5994240,
+      "ratio": 125.6285367,
+      "over_128x": false,
+      "raw_le_64mib": true,
+      "canonical_le_64mib": true,
+      "final_le_64mib": true,
+      "report_clean": true,
+      "functions_total": 5,
+      "required_functions_total": 5,
+      "budget_limited_count": 0,
+      "skipped_count": 0,
+      "passes": {
+        "substitution": {
+          "transformed_count": 1,
+          "transformations_total": 1
+        },
+        "bcf": {
+          "transformed_count": 5,
+          "transformations_total": 148
+        },
+        "flattening": {
+          "transformed_count": 5,
+          "transformations_total": 5
+        }
+      },
+      "diag_passed": true,
+      "failed_assertions": []
+    },
+    {
+      "functions": 8,
+      "source_bytes": 635,
+      "source_sha256": "42b5da035da51d87aa6866f493e3868c4cfd25e352e203d4c4467075a8c1183b",
+      "plain_ir_bytes": 77785,
+      "input_bytes": 77642,
+      "startup_bytes": 143,
+      "optimized_bytes": 102490,
+      "raw_bytes": 10729276,
+      "raw_crlf": 125320,
+      "canonical_bytes": 10603936,
+      "final_bytes": 10604079,
+      "ratio": 136.57658226,
+      "over_128x": true,
+      "raw_le_64mib": true,
+      "canonical_le_64mib": true,
+      "final_le_64mib": true,
+      "report_clean": true,
+      "functions_total": 9,
+      "required_functions_total": 9,
+      "budget_limited_count": 0,
+      "skipped_count": 0,
+      "passes": {
+        "substitution": {
+          "transformed_count": 1,
+          "transformations_total": 1
+        },
+        "bcf": {
+          "transformed_count": 9,
+          "transformations_total": 264
+        },
+        "flattening": {
+          "transformed_count": 9,
+          "transformations_total": 9
+        }
+      },
+      "diag_passed": true,
+      "failed_assertions": []
+    },
+    {
+      "functions": 12,
+      "source_bytes": 919,
+      "source_sha256": "b91ab25bc19c51082f9afa29e890940cdd55b767fb87aec0ca260cd443ccaaa0",
+      "plain_ir_bytes": 107717,
+      "input_bytes": 107574,
+      "startup_bytes": 143,
+      "optimized_bytes": 142750,
+      "raw_bytes": 15409109,
+      "raw_crlf": 180265,
+      "canonical_bytes": 15228824,
+      "final_bytes": 15228967,
+      "ratio": 141.56735828,
+      "over_128x": true,
+      "raw_le_64mib": true,
+      "canonical_le_64mib": true,
+      "final_le_64mib": true,
+      "report_clean": true,
+      "functions_total": 13,
+      "required_functions_total": 13,
+      "budget_limited_count": 0,
+      "skipped_count": 0,
+      "passes": {
+        "substitution": {
+          "transformed_count": 1,
+          "transformations_total": 1
+        },
+        "bcf": {
+          "transformed_count": 13,
+          "transformations_total": 380
+        },
+        "flattening": {
+          "transformed_count": 13,
+          "transformations_total": 13
+        }
+      },
+      "diag_passed": true,
+      "failed_assertions": []
+    },
+    {
+      "functions": 20,
+      "source_bytes": 1495,
+      "source_sha256": "4bf12c3501bd752672adacbacece722cc5e3b7996a3dc05d3fae1166e8b4fda9",
+      "plain_ir_bytes": 167787,
+      "input_bytes": 167644,
+      "startup_bytes": 143,
+      "optimized_bytes": 223421,
+      "raw_bytes": 24766552,
+      "raw_crlf": 290179,
+      "canonical_bytes": 24476353,
+      "final_bytes": 24476496,
+      "ratio": 146.00281549,
+      "over_128x": true,
+      "raw_le_64mib": true,
+      "canonical_le_64mib": true,
+      "final_le_64mib": true,
+      "report_clean": true,
+      "functions_total": 21,
+      "required_functions_total": 21,
+      "budget_limited_count": 0,
+      "skipped_count": 0,
+      "passes": {
+        "substitution": {
+          "transformed_count": 1,
+          "transformations_total": 1
+        },
+        "bcf": {
+          "transformed_count": 21,
+          "transformations_total": 612
+        },
+        "flattening": {
+          "transformed_count": 21,
+          "transformations_total": 21
+        }
+      },
+      "diag_passed": true,
+      "failed_assertions": []
+    },
+    {
+      "functions": 24,
+      "source_bytes": 1783,
+      "source_sha256": "1fa4072aa362ab5611e39770f2643e650c1a04c0eddb9c467225c77d75b98de0",
+      "plain_ir_bytes": 197803,
+      "input_bytes": 197660,
+      "startup_bytes": 143,
+      "optimized_bytes": 263733,
+      "raw_bytes": 29440591,
+      "raw_crlf": 345035,
+      "canonical_bytes": 29095536,
+      "final_bytes": 29095679,
+      "ratio": 147.20064252,
+      "over_128x": true,
+      "raw_le_64mib": true,
+      "canonical_le_64mib": true,
+      "final_le_64mib": true,
+      "report_clean": true,
+      "functions_total": 25,
+      "required_functions_total": 25,
+      "budget_limited_count": 0,
+      "skipped_count": 0,
+      "passes": {
+        "substitution": {
+          "transformed_count": 1,
+          "transformations_total": 1
+        },
+        "bcf": {
+          "transformed_count": 25,
+          "transformations_total": 728
+        },
+        "flattening": {
+          "transformed_count": 25,
+          "transformations_total": 25
+        }
+      },
+      "diag_passed": true,
+      "failed_assertions": []
+    },
+    {
+      "functions": 26,
+      "source_bytes": 1927,
+      "source_sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594",
+      "plain_ir_bytes": 212811,
+      "input_bytes": 212668,
+      "startup_bytes": 143,
+      "optimized_bytes": 283889,
+      "raw_bytes": 31784339,
+      "raw_crlf": 372579,
+      "canonical_bytes": 31411740,
+      "final_bytes": 31411883,
+      "ratio": 147.70385295,
+      "over_128x": true,
+      "raw_le_64mib": true,
+      "canonical_le_64mib": true,
+      "final_le_64mib": true,
+      "report_clean": true,
+      "functions_total": 27,
+      "required_functions_total": 27,
+      "budget_limited_count": 0,
+      "skipped_count": 0,
+      "passes": {
+        "substitution": {
+          "transformed_count": 1,
+          "transformations_total": 1
+        },
+        "bcf": {
+          "transformed_count": 27,
+          "transformations_total": 786
+        },
+        "flattening": {
+          "transformed_count": 27,
+          "transformations_total": 27
+        }
+      },
+      "diag_passed": true,
+      "failed_assertions": []
+    }
+  ],
+  "temp_work": {
+    "path": "D:\\Temp\\23c-win-ir-growth-sweep",
+    "removed_files": 126,
+    "bytes_removed": 130031456,
+    "removed": true
+  }
+}
