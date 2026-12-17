@@ -388,6 +388,10 @@ def main():
         env = {name.upper() + "_OUTCOME": "success" for name in finalize.OUTCOMES}
         env.update(RUNNER_OS="macOS", RUNNER_ARCH="ARM64", GITHUB_SHA=original_ci["sha"],
                    GITHUB_RUN_ID=original_ci["run_id"], GITHUB_RUN_ATTEMPT=original_ci["run_attempt"],
+                   GITHUB_WORKFLOW="OLLVM 23 isolated macOS arm64 EH probe",
+                   GITHUB_REPOSITORY="Programming-Language-Xiao/Xiao",
+                   GITHUB_REF="refs/heads/codex/23a-ollvm-probe",
+                   GITHUB_EVENT_NAME="workflow_dispatch",
                    ImageOS=original_ci["image"]["os"], ImageVersion=original_ci["image"]["version"])
         verified = verify.verify_pipeline(receipt, REPO)
         saved = dict(verified, schema_version=1, evidence_valid=True, release_authorized=False)
@@ -405,6 +409,15 @@ def main():
         imported = subprocess.run([sys.executable, str(MAC / "verify-macos-eh.py"), "--receipt", str(upload),
                                   "--repo", str(REPO), "--artifact"], capture_output=True, text=True, timeout=20)
         assert imported.returncode == 0, imported.stderr
+        ci_bad_event = load(upload / "ci.json")
+        ci_bad_event["event"] = "schedule"
+        write(upload / "ci.json", ci_bad_event)
+        reindex(upload)
+        reject(lambda: verify.verify_index(upload), "unsupported CI event")
+        ci_bad_event["event"] = "workflow_dispatch"
+        write(upload / "ci.json", ci_bad_event)
+        reindex(upload)
+        assert verify.verify_index(upload)["event"] == "workflow_dispatch"
         (upload / "sjlj-initial.stdout.log").write_text("tampered", encoding="utf-8")
         reject(lambda: verify.verify_index(upload), "changed indexed file")
 

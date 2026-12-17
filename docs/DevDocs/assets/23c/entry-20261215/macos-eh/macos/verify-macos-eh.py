@@ -452,7 +452,8 @@ def verify_index(receipt):
     assert ci["schema_version"] == 1 and ci["release_authorized"] is False
     assert ci["workflow"] == "OLLVM 23 isolated macOS arm64 EH probe"
     assert ci["repository"] == "Programming-Language-Xiao/Xiao"
-    assert ci["event"] == "push" and ci["ref"] == "refs/heads/codex/23a-ollvm-probe"
+    assert ci["event"] in ("push", "workflow_dispatch")
+    assert ci["ref"] == "refs/heads/codex/23a-ollvm-probe"
     assert type(ci["complete"]) is bool and type(ci["eh_loader_negative_observed"]) is bool
     omitted = load(receipt / "omitted.json")
     assert ci["omitted_count"] == omitted["count"] >= len(omitted["files"])
@@ -478,7 +479,7 @@ def verify_artifact(receipt, repo):
     if ci["sha"] == FIRST_RUN_SHA:
         # The first runner emitted its image only in ci.json.
         original = json.loads(git_blob(repo, FIRST_IMPORT, FIRST_RECEIPT / "ci.json"))
-        for key in ("sha", "run_id", "run_attempt", "runner", "image", "workflow", "repository", "ref", "event"):
+        for key in ("sha", "run_id", "run_attempt", "runner", "image", "workflow", "repository", "ref"):
             assert ci[key] == original[key], f"original imported CI {key} differs"
     if probe_lines and probe_lines[0].startswith("{"):
         context = json.loads(probe_lines.pop(0))
