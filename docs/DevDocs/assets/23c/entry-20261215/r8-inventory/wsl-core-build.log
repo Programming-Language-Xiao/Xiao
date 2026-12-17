@@ -1,0 +1,34 @@
+HEAD 75a65a71c3036551084cb21d97235655bc19ec03
+command: cargo build --locked --offline --manifest-path /root/xiao-r8-inventory-aarnolvi/xiao/core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2
+target_dir: /root/23c6-build/target
+exit 0
+elapsed_seconds 227.618
+
+
+--- stderr ---
+   Compiling xiao-runtime-abi v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-runtime-abi)
+   Compiling xiao-source v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-source)
+   Compiling xiao-i18n v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-i18n)
+   Compiling xiao-intrinsics v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-intrinsics)
+   Compiling xiao-diagnostics v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-syntax)
+   Compiling xiao-types v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-types)
+   Compiling xiao-modules v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-modules)
+   Compiling xiao-lifetime v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-ir)
+   Compiling xiao-optimizer v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-optimizer)
+   Compiling xiao-standard-library v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-standard-library)
+   Compiling xiao-runtime v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-runtime)
+   Compiling xiao-bytecode v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-bytecode)
+   Compiling xiao-lock v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-lock)
+   Compiling xiao-codegen-llvm v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-codegen-llvm)
+   Compiling xiao-runtime-http v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-runtime-http)
+   Compiling xiao-config v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-config)
+   Compiling xiao-vm v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-vm)
+   Compiling xiao-artifacts v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-artifacts)
+   Compiling xiao-xar v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-xar)
+   Compiling xiao-package v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-package)
+   Compiling xiao-driver v0.1.0 (/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/crates/xiao-driver)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 3m 47s
+
+core_sha256 3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250

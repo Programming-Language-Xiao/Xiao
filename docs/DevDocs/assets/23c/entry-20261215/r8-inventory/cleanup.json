@@ -1,0 +1,11 @@
+{
+  "work_root": "/root/xiao-r8-inventory-aarnolvi",
+  "fixture_root": "/root/xiao-r8-inventory-aarnolvi/fixture-root",
+  "candidate_core": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+  "removed": true,
+  "fixture_root_removed": true,
+  "candidate_core_removed": true,
+  "leftover_temp_directories": [],
+  "shared_cargo_target_dir": "/root/23c6-build/target",
+  "note": "work tree contains the git snapshot, fixture root, candidate core copy, CLI work directory and cache; all are removed at exit. The existing shared Cargo target cache is reused for the isolated snapshot build and is not inside the repository."
+}

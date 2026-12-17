@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-INVENTORY",
+  "platform": "WSL Linux x86_64",
+  "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+  "complete": true,
+  "fixed_manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+  "runtime_path": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+  "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+  "source_path": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "materials_sha256": {
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-config": "03f550cd18271470e1f2cc4f0e18820fabb037aae79cefef868a1e7323efa770",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as": "d311c0e27a5cd7def5b6f7d547f38689fb0276525ae66b34fb8d8e5657bb6cf8",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc": "8a31d39cfa7747aad4ebaae0a91c8b9ce11f6d573b530418cfdf5c09a93204e1",
+    "/root/23b-observer-build/Obfuscator.so": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/LLVMConfig.cmake": "bc67652e12f43f61f19f1ec06d97a4aa39bf7d60c3716e714c7c399bfcfb7886",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0",
+    "/usr/lib/x86_64-linux-gnu/libz.so.1": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476",
+    "/lib64/ld-linux-x86-64.so.2": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld": "ea939b4ca95599ad991cb6fe976ec3c63815ef719ac1956681cb7eda5ebfe668"
+  },
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "limits": {
+    "inventory_search_roots": 64,
+    "inventory_entries": 20000,
+    "inventory_depth_root_zero": 16,
+    "inventory_bytes": 2147483648,
+    "link_input_nodes": 4096,
+    "link_input_bytes": 536870912,
+    "script_tokens": 16384,
+    "script_references": 4096,
+    "text_bytes": 1048576,
+    "build_budget_policy": "23c-128x-64MiB-300s-1GiB-v1"
+  },
+  "rss_sampling": {
+    "method": "sum of process-tree resident set from /proc/<pid>/status VmRSS",
+    "interval_ms": 25,
+    "lower_bound": true,
+    "note": "interval_ms is the sleep after each scan, not the effective sample period; polled tree VmRSS is a lower bound on peak memory: spikes between samples, short-lived helper processes, non-resident pages and kernel/page-cache memory are not included."
+  },
+  "inventory": {
+    "roots": [
+      "/root/xiao-r8-inventory-aarnolvi/fixture-root",
+      "/usr/lib/x86_64-linux-gnu",
+      "/usr/lib/gcc/x86_64-linux-gnu/15"
+    ],
+    "files_per_root": [
+      0,
+      2328,
+      226
+    ],
+    "fixed_files_per_root": [
+      2328,
+      226
+    ]
+  },
+  "records": [
+    {
+      "case": "baseline-miss",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator.xiao",
+        "-o",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 35.083,
+      "rss_sampled_peak_bytes": 366841856,
+      "rss_sampled_peak_kib": 358244.0,
+      "rss_samples": 1305,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4",
+      "exe_sha256": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "baseline-hit",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator.xiao",
+        "-o",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 29.975,
+      "rss_sampled_peak_bytes": 376967168,
+      "rss_sampled_peak_kib": 368132.0,
+      "rss_samples": 1115,
+      "code": null,
+      "stage": null,
+      "cache_hit": true,
+      "identity_sha256": "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4",
+      "exe_sha256": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_matches_baseline": true,
+      "cache_unchanged": true
+    },
+    {
+      "case": "inventory-entries",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator.xiao",
+        "-o",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 18.05,
+      "rss_sampled_peak_bytes": 359825408,
+      "rss_sampled_peak_kib": 351392.0,
+      "rss_samples": 671,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "fixture": {
+        "kind": "flat-empty-entries",
+        "entries": 20001,
+        "directories": 0,
+        "root_depth": 0,
+        "max_entries": 20000,
+        "trigger": "entry counter exceeds 20,000 while enumerating fixture root",
+        "expected_stage": "identity-resource-budget"
+      },
+      "old_exe_sha256_before": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "old_exe_sha256_after": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "inventory-depth",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator.xiao",
+        "-o",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 18.1,
+      "rss_sampled_peak_bytes": 359751680,
+      "rss_sampled_peak_kib": 351320.0,
+      "rss_samples": 674,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-directory-depth",
+      "fixture": {
+        "kind": "nested-directories",
+        "nested_directories": 17,
+        "root_depth": 0,
+        "deepest_depth": 17,
+        "max_depth": 16,
+        "deepest_relative": "d01/d02/d03/d04/d05/d06/d07/d08/d09/d10/d11/d12/d13/d14/d15/d16/d17",
+        "trigger": "directory depth 17 exceeds 16 at directory entry",
+        "expected_stage": "identity-directory-depth"
+      },
+      "old_exe_sha256_before": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "old_exe_sha256_after": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "inventory-bytes",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator.xiao",
+        "-o",
+        "/root/xiao-r8-inventory-aarnolvi/cli/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 18.166,
+      "rss_sampled_peak_bytes": 359350272,
+      "rss_sampled_peak_kib": 350928.0,
+      "rss_samples": 677,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "fixture": {
+        "kind": "sparse-file",
+        "file_name": "sparse-2gib.bin",
+        "file_bytes": 2147483649,
+        "allocated_bytes": 0,
+        "max_bytes": 2147483648,
+        "root_depth": 0,
+        "trigger": "metadata length exceeds remaining 2 GiB before open/read",
+        "expected_stage": "identity-resource-budget"
+      },
+      "old_exe_sha256_before": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "old_exe_sha256_after": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    }
+  ],
+  "work_root": "/root/xiao-r8-inventory-aarnolvi",
+  "snapshot": {
+    "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "scope": "git archive HEAD -- .cargo/config.toml core/rust stdlib",
+    "archive_sha256": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635"
+  },
+  "candidate_manifest": "candidate-linux.json",
+  "candidate_manifest_sha256": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+  "manifest_diff": {
+    "only_field": "link_directories",
+    "original": [
+      "/usr/lib/x86_64-linux-gnu",
+      "/usr/lib/gcc/x86_64-linux-gnu/15"
+    ],
+    "candidate": [
+      "/root/xiao-r8-inventory-aarnolvi/fixture-root",
+      "/usr/lib/x86_64-linux-gnu",
+      "/usr/lib/gcc/x86_64-linux-gnu/15"
+    ],
+    "prepended_fixture_root": "/root/xiao-r8-inventory-aarnolvi/fixture-root",
+    "note": "The isolated manifest prepends one temporary fixture root before the fixed SDK/CRT roots. Other manifest fields and all manifest file digests are fixed; the fixed SDK roots remain so the candidate core can still link and populate a success cache for protection checks."
+  },
+  "core_build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/root/xiao-r8-inventory-aarnolvi/xiao/core/rust/Cargo.toml",
+      "-p",
+      "xiao-driver",
+      "--bin",
+      "xiao-core",
+      "-j",
+      "2"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 227.618,
+    "target_dir": "/root/23c6-build/target",
+    "log": "wsl-core-build.log"
+  },
+  "core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+  "baseline_cache_files": {
+    "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4/success.json": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e",
+    "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4/artifact": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76"
+  },
+  "fixed_materials_unchanged": true,
+  "cleanup": {
+    "work_root": "/root/xiao-r8-inventory-aarnolvi",
+    "fixture_root": "/root/xiao-r8-inventory-aarnolvi/fixture-root",
+    "candidate_core": "/root/xiao-r8-inventory-aarnolvi/candidate-core",
+    "removed": true,
+    "fixture_root_removed": true,
+    "candidate_core_removed": true,
+    "leftover_temp_directories": [],
+    "shared_cargo_target_dir": "/root/23c6-build/target",
+    "note": "work tree contains the git snapshot, fixture root, candidate core copy, CLI work directory and cache; all are removed at exit. The existing shared Cargo target cache is reused for the isolated snapshot build and is not inside the repository."
+  }
+}
