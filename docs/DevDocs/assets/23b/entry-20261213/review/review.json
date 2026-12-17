@@ -3,13 +3,13 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-17",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "87146549aa8cc78734be607ce15f7776da986e15",
+  "reviewed_head": "195e7ecc8b0ccf526b57912029676c66fc252668",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "0e81e79c adds .github/workflows/macos-cli-suite.yml (macos-15 arm64, 60min, Bun 1.4.5/frozen, full bun test cli/ts, tsc, parser/index focused tests, docs/usedocs/layout gates, always() bounded artifact + finalize/verify; temporary push trigger on codex/23a-ollvm-probe for the first run) and cli-suite/macos-v1/ template scripts. 87146549 imports run 49919449201 attempt 1 (HEAD 0e81e79c, event push, conclusion success) evidence into cli-suite/macos-v1/, removes the temporary push trigger (workflow now workflow_dispatch-only), and appends one pointer line to cli-suite/README.md. Results: bun test cli/ts 265 pass/7 skip/0 fail/1453 expect (272 tests/37 files, 2.62s); typecheck exit 0; focused 30 pass/0 fail/316 expect; docs/usedocs/layout exit 0. Independently verified authenticity: GitHub API run/job/artifact metadata (artifact id 17056140256, size 19042, digest sha256:29d2b44519e801d59d9c2747b8071784a6618c46df52100ae9a6d96cd44c282b) matches the downloaded artifact zip byte-for-byte; all 18 artifact files in the repo are byte-identical to the zip; the run log checkout SHA 0e81e79c, upload digest, finalize output and verify-macos-cli-suite OK output match committed evidence; all 7 ci.materials entries match 0e81e79c blobs. Skips and expect totals reconcile across platforms: 272 total, base 264 passes; Windows 267/5/1353 (2 Windows tree + PowerShell pass; zsh/fish x2/MSYS/smoke skip; +7+6-3 expects), WSL 264/8/1343 (2 Windows tree, PowerShell, zsh, fish x2, MSYS, smoke skip), macOS 265/7/1453 (zsh runs adding 110 expects; 2 Windows tree, PowerShell, fish x2, MSYS, smoke skip). No product/test files changed in either commit; old evidence logs byte-identical; no assertions weakened; no new findings (C13 remains closed). CI: 0e81e79c workspace gates 49919450493 success; 87146549 workspace gates 49922325279 was in_progress at review time (only Linux job started 22:35:20Z, checked ~22:38Z) and is not counted as pass; only one run exists for head 87146549. Verdict remains restricted_23c_continuation_23d_documentation_only; full_23b_acceptance=false, full_23c_acceptance=false, release_authorized=false; 23E blocked.",
+  "observation_delta": "195e7ecc closes C15 by restricting the generated size-check detail to three flags. Replay of the archived Windows probe found no legacy absolute claim in either generated output. C14 and C16 are closed. R4 and R8 remain partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Substantial evidence now covers: macOS arm64 v1/edge TLS incl. trusted wrong SAN, close/drain and 3x4 concurrency; Windows/WSL edge; bounded txn-kill and cache/disk fault recovery; real >64MiB input-IR rejection on Windows/WSL (input-ir-size); real input<=64MiB amplified final IR >64MiB rejection on WSL (ir-growth-64m, 18976bce: input 660,923B, diagnostic final 67,108,923B=64MiB+59B, ratio 101.53818675x<=128x, actual CLI exit2 X11-CLI-OBF-007/ir-growth-or-size, identity calibration hashes match; Windows same source diagnostic final 67,147,283B/97.14x but CRLF raw 67,902,626B tripped .ll-size guard returning time-or-memory-budget, so Windows actual target stage was NOT hit and is honestly recorded as partial); macOS arm64 deep/adversarial CFG light probe (run 49893736704, 13 builds 11 success/2 rejected: wide-16/deep-8/deep-24 triple success with repeat cache hit/identity/IR<=128x<=64MiB, nested-loops OBF-008/zero-changed, condition-empty OBF-007/ir-growth-or-size, old EXE/no new IR/cache protections). Still open: Windows actual ir-growth-or-size at >64MiB (guard preempts), macOS >64MiB, obfuscated internal resource counters zero, macOS 1B material/fault/transaction matrix, actual EH load, power-loss/filesystem-crash proof (process kills only), full lifecycle/cache/fault matrix, and macOS full CLI suite (Windows 265/5/0 and WSL 264/6/0 CLI suites now green in a643582d; C10 closed by b1c6df73).",
+      "assessment": "4475b14d adds an actual Windows OBF-007/ir-growth-or-size receipt with strongly supported 128x branch attribution for the fixed 26-function sample. Earlier Windows final-size attempt hit the raw staging guard and WSL final-size evidence remains valid. Prior three-platform CLI suite, TLS, CFG, input-size and bounded process-kill evidence retained. Outstanding: Windows final-size branch isolation, macOS >64 MiB and 1B, obfuscated internal resources, actual EH load, full materials/cache/fault/lifecycle matrices, and power-loss/filesystem-crash evidence.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -135,13 +135,14 @@
       "status": "partially_closed",
       "severity": "medium",
       "type": "unbounded_inventory_work",
-      "location": "obfuscation/inputs.rs::collect_directory; link_text.rs::visit",
-      "condition": "large/deep directory or large/repeatedly referenced script graph; symlink referenced directly may resolve outside roots",
-      "impact": "recursive hashing/read/parse has no deadline/byte/entry/depth budget for inventory and no global script-node budget; 300s deadline checked only after work, not an interruptible guarantee. symlink dirs are skipped from inventory; selected files are hashed separately.",
+      "location": "obfuscation/identity_budget.rs::Budget; inputs.rs::collect_directory; link_text.rs::visit; tools.rs::link_identity",
+      "condition": "identity scans, recursive link inputs, and whole-build resource use under the trusted-local policy",
+      "impact": "Identity reads and traversal now have local work bounds. Blocking filesystem calls, whole-file native validation and other whole-input reads in the core still limit deadline and RSS guarantees.",
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "Native validation uses the already read bytes, parent buffers dropped before recursion, text <=1MiB and borrowed bounded tokens remove reported repeated-read/parser amplification. ir-64m evidences early input-ir-size rejection (34s/32s, sampled tree RSS 569MB/745MB) before tools and now WSL final-IR growth rejection (660,923B input -> 67,108,923B diagnostic final, sampled tree RSS 359.7MiB; Windows 290.8MiB) with plain --emit-llvm diagnostic peaks previously 1.996GB/2.334GB (>1GiB). Whole-input Vec, cooperative deadline and actual compiler RSS upper-bound proof remain unclosed; sampled performance/rejection evidence is finite."
+      "assessment": "Inventory is bounded by 64 roots, 20,000 entries at depth <=16 from root zero and 2 GiB with 64 KiB hashing. Direct and recursive link items share 4,096 expanded nodes, 32 levels including root, 512 MiB and 65,536 logical lookups per identity calculation. Canonical escapes reject before data reads on covered paths. C16 closes the exact-quota truncation path by checking EOF on the open handle. Production CLI cap exhaustion, current-revision macOS SDK and HTTP coverage, blocking I/O, native input buffers and whole-core RSS remain open.",
+      "current_blocks": ["resource_boundary_acceptance", "full_23b_acceptance", "full_23c_acceptance"]
     },
     {
       "id": "R9",
@@ -184,20 +185,20 @@
     }
   },
   "not_covered": [
-    "Obfuscated internal HTTP/TLS resource counters zero (not_run without ABI/production backdoor), TLS concurrency beyond 3x4, other pass combinations including optional -O1 -fla, macOS full CLI suite not run (Windows 267 pass/5 skip/0 fail and WSL 264 pass/8 skip/0 fail on 6ef29489), macOS adversarial/deep CFG coverage beyond the 5 O0 triple-pass stress sources light probe (no performance matrix, runtime RSS/throughput), and macOS edge coverage is limited to plain/FLA/triple-pass O0 seed 1 (macOS v1 has plain/FLA/BCF/SUB/triple)",
-    "Real final IR >64MiB under input<=64MiB: WSL hit X11-CLI-OBF-007/ir-growth-or-size (diagnostic final 67,108,923B=64MiB+59B, 101.54x<=128x, calibration identity hashes matched); Windows same source diagnostic 67,147,283B/97.14x was preempted by CRLF raw>64MiB .ll-size guard returning time-or-memory-budget (Windows actual target stage not hit); macOS >64MiB not tested",
+    "Obfuscated internal HTTP/TLS resource counters zero, TLS concurrency beyond 3x4 and uncovered pass combinations, macOS adversarial/deep CFG beyond the five O0 triple-pass stress samples, and full performance and lifecycle matrices",
+    "Windows final >64 MiB attributed to check_ir_size size arm alone and macOS >64 MiB. Windows now hits the separate 128x arm on the 26-function sample below 64 MiB. Prior WSL final-size result and Windows raw staging guard remain distinct.",
     "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
     "macOS 1B material, accepted-identity fault and transaction matrix",
     "Power loss, write-cache loss, filesystem journal replay/torn metadata and concurrent-publisher kill race (only bounded process-tree kills and cache/disk fault recovery are evidenced)",
     "Full dependency/provenance/license/signature trust-root closure, source scope B/C, and named legal/release signoffs",
-    "Whole-compiler hard RSS/identity processing time proof (plain --emit-llvm diagnostic exceeded 1GiB; sampled rejection tree RSS was 569MB/745MB, ir-64m WSL 359.7MiB/Windows 290.8MiB are polling lower bounds)",
+    "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "macOS full CLI suite, typecheck and focused rerun on 6ef29489 (non-win32 path unchanged; WSL suite, git.test.ts skip and typecheck verified)",
+    "R8 real current-revision macOS SDK CLI and HTTP matrix, and product-level exhaustion of the new root, graph, lookup and cumulative-read bounds",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/macos_cli_suite_reassessment",
-  "input_inventory": "review.json#/macos_cli_suite_reassessment",
+  "independent_checks": "review.json#/c15_closure_reassessment",
+  "input_inventory": "review.json#/c15_closure_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -2546,6 +2547,114 @@
       ],
       "findings_closed": [],
       "findings_opened": []
+    },
+    {
+      "reviewed_head": "087e28ed5bab7c941d897e170b2bfc05726875ba",
+      "previous_reviewed_head": "87146549aa8cc78734be607ce15f7776da986e15",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "ir_growth_win_r8_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "remains", "C15": "remains", "C16": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": ["C14", "C15", "C16"]
+    },
+    {
+      "reviewed_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+      "previous_reviewed_head": "087e28ed5bab7c941d897e170b2bfc05726875ba",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_c15_c16_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "remains", "C16": "closed"
+      },
+      "findings_closed": ["C14", "C16"],
+      "findings_opened": [],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_low": ["C15"]
+    },
+    {
+      "reviewed_head": "a6f7babb1c89a44df2f918fc56b76c85e339ccde",
+      "previous_reviewed_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "c15_errata_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "remains", "C16": "closed"
+      },
+      "findings_closed": [],
+      "findings_opened": [],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_low": ["C15"]
+    },
+    {
+      "reviewed_head": "b1b93d0a5809c27829e540d1888a8fdc7d4d1ba0",
+      "previous_reviewed_head": "a6f7babb1c89a44df2f918fc56b76c85e339ccde",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "c15_verifier_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "remains", "C16": "closed"
+      },
+      "findings_closed": [],
+      "findings_opened": [],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_low": ["C15"]
+    },
+    {
+      "reviewed_head": "195e7ecc8b0ccf526b57912029676c66fc252668",
+      "previous_reviewed_head": "b1b93d0a5809c27829e540d1888a8fdc7d4d1ba0",
+      "date": "2026-12-17",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "c15_closure_reassessment",
+      "finding_statuses": {
+        "R1": "closed", "R2": "partially_closed", "R3": "partially_closed", "R4": "partially_closed",
+        "R5": "remains", "R6": "closed", "R7": "partially_closed", "R8": "partially_closed", "R9": "closed", "R10": "closed",
+        "C1": "closed", "C2": "closed", "C3": "closed", "C4": "closed", "C5": "closed", "C6": "closed", "C7": "closed",
+        "C8": "closed", "C9": "closed", "C10": "closed", "C11": "closed", "C12": "closed", "C13": "closed",
+        "C14": "closed", "C15": "closed", "C16": "closed"
+      },
+      "findings_closed": ["C15"],
+      "findings_opened": [],
+      "residual_blockers": ["R2", "R3", "R4", "R5", "R7", "R8"],
+      "remaining_low": []
     }
   ],
   "reviewed_commits": [
@@ -2575,7 +2684,14 @@
     "a643582d",
     "6ef29489",
     "0e81e79c",
-    "87146549"
+    "87146549",
+    "4475b14d",
+    "087e28ed",
+    "e1497fa3",
+    "e107fdde",
+    "a6f7babb",
+    "b1b93d0a",
+    "195e7ecc"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -2873,10 +2989,59 @@
       "assessment": "6ef29489 adds idempotent terminate() in readGitStatus: win32 spawns fixed args cmd /d /s /c <SystemRoot>\\System32\\taskkill.exe /PID <pid> /T /F (shell:false, numeric PID, env/process.env SystemRoot/windir fallback, stdio ignore), with child.kill() fallback on taskkill error/exit or spawn throw; non-win32 keeps child.kill(); abort/timeout (onAbort) and 64KiB stdout/stderr caps all call terminate; parse/diagnostic/timeout/cap/exit-code contracts unchanged. Independent reruns: Windows git.test.ts 6 pass/0 fail/22 expect; full CLI 267 pass/5 skip/0 fail/1353 expect; WSL full CLI 264 pass/8 skip/0 fail/1343 expect; both typechecks exit 0. Independent probes reproduce old cmd child.kill PING orphan surviving 1.2s, then verify fixed timeout path returns timeout at 1522ms with new PING gone and 70KiB stdout/stderr helper paths return failed in ~200ms with helper gone. Two new Windows-only tests cover timeout and 70KiB stdout orphan via cmd-wrapped tasklist; WSL skips them. Non-blocking robustness observations (not new findings): taskkill failure/absence fallback only kills cmd (fake-SystemRoot probe left helper alive), killer has no independent timeout, taskkill path is unquoted and sourced from caller env (same trusted-local env boundary as ComSpec/PATH). Normal Windows path verified; closed.",
       "opened_at_head": "a643582d091af1af7080e1d9efec62b337c5a0d2",
       "closed_at_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453"
+    },
+    {
+      "id": "C14",
+      "severity": "low",
+      "status": "closed",
+      "type": "workspace_gate_failure",
+      "location": "obfuscation/identity_budget.rs:26 and :37; obfuscation/inputs.rs:21, :39 and :43",
+      "condition": "Document coverage gate on reviewed head 087e28ed",
+      "minimal_repro": "Run bun run check:coverage on 087e28ed or inspect run 49981348201, job 154062927457.",
+      "impact": "On 087e28ed, A0-COVERAGE-002 reports five methods and A0-COVERAGE-001 reports public API 99.93% versus 100% and repository 89.86% versus 90%. That run failed workspace gates.",
+      "current_blocks": [],
+      "closed_at_head": "e1497fa366f53e99b5af2b50100f9a2d5b56d934",
+      "assessment": "The Rustdoc delta closes the missing declarations. Local coverage on e107fdde passes at 6742/6742 public and 15069/16739 overall. Source branch CI on e1497fa3 passed workspace gates and all six maintenance jobs on attempt 2.",
+      "follow_up": {
+        "head": "e1497fa366f53e99b5af2b50100f9a2d5b56d934",
+        "status": "closed_for_doc_coverage",
+        "scope": "28 Rustdoc additions in three files, no executable code delta",
+        "local_coverage": {"public_api_percent": 100.0, "repository_percent": 90.02},
+        "workspace_run": 49983747620,
+        "workspace_conclusion": "success"
+      }
+    },
+    {
+      "id": "C15",
+      "severity": "low",
+      "status": "closed",
+      "type": "overgeneralized_crlf_evidence",
+      "location": "ir-growth-win/verify-ir-growth-win.py:193",
+      "condition": "Before 195e7ecc, the verifier regenerates verify.json from the historical windows/probe.json.",
+      "minimal_repro": "Capture verifier writes on b1b93d0a while reading the archived probe. diag_all_under_64mib_flags copies size_and_lineending_analysis into its detail, including the absolute lineending_window_note.",
+      "impact": "Before the fix, regenerated verification detail could contain unqualified historical wording. Original measurements and rejection stages were unaffected.",
+      "current_blocks": [],
+      "summary_conclusion_status": "closed",
+      "verify_detail_status": "closed",
+      "closed_at_head": "195e7ecc8b0ccf526b57912029676c66fc252668",
+      "assessment": "The detail now selects only the three under-limit flags. Replay from the same archived probe removed the last legacy-text copy, preserved summary and all other verification fields, and confirmed the size check still fails with canonical_le_64mib=false. The original archive remains subject to ERRATA.md. The Windows size-only arm remains unverified."
+    },
+    {
+      "id": "C16",
+      "severity": "low",
+      "status": "closed",
+      "type": "budget_eof_assumption",
+      "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs:124",
+      "condition": "A regular-looking input has data beyond its reported length when the cumulative byte budget is exhausted.",
+      "minimal_repro": "A WSL unit harness built from the reviewed Budget implementation gave digest(empty) with a zero-byte test quota for read-only /proc/version. It reported length zero and an independent read returned 167 bytes.",
+      "impact": "Before the fix, the exact-budget fast path could accept a hash of an incomplete input. No mismatched link or publication was observed for the fixed toolchain.",
+      "current_blocks": [],
+      "closed_at_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+      "assessment": "hash_file now finalizes only after a read returns zero. At the quota boundary one extra probe byte signals OBF-007/identity-resource-budget and is discarded on failure. Both read and digest rejected the former WSL fixture at zero and one byte quotas. Exact-size regular file tests passed. Cooperative deadline and file mutation after EOF remain outside this closure."
     }
   ],
-  "reviewed_code_head": "6ef29489591776c4f3f7418fe560ad38cd6aa453",
-  "evidence_commit": "87146549aa8cc78734be607ce15f7776da986e15",
+  "reviewed_code_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+  "evidence_commit": "087e28ed5bab7c941d897e170b2bfc05726875ba",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -2900,7 +3065,10 @@
     "C10": "closed",
     "C11": "closed",
     "C12": "closed",
-    "C13": "closed"
+    "C13": "closed",
+    "C14": "closed",
+    "C15": "closed",
+    "C16": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -2956,9 +3124,9 @@
     "release_authorized": false
   },
   "stage_decision": {
-    "23D": "limited draft documentation only; C13 low closed; macOS arm64 full CLI suite evidence added (run 49919449201) with no new findings; scope unchanged",
+    "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "continue targeted remediation/evidence: full CLI suite green on Windows 267/5/0, WSL 264/8/0 and macOS 265/7/0 (run 49919449201 attempt 1, HEAD 0e81e79c; typecheck/focused/docs/usedocs/layout green); remaining: Windows actual ir-growth-or-size, macOS 1B/material cache/fault, actual EH load, obfuscated internal resource zero, power-loss/FS crash, TAPI/system dylib, resource hard boundary, R2/R3/R5 source/license/signature/final review; 87146549 workspace gates 49922325279 in_progress at review time, not counted pass"
+    "23C": "continue targeted work on macOS SDK/HTTP and 1B, full dependency/cache/fault matrix, lifecycle and resource limits, EH, power-loss evidence, and named source/licensing/signature review. Windows 128x rejection is evidenced and the Windows final-size arm remains unverified."
   },
   "final_23c_review": {
     "inputs": {
@@ -5427,6 +5595,256 @@
       "low": [],
       "stage_23e_allowed": false
     },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "ir_growth_win_r8_reassessment": {
+    "reviewed_head": "087e28ed5bab7c941d897e170b2bfc05726875ba",
+    "inputs": {
+      "base_path": "docs/DevDocs/assets/23c/entry-20261215/",
+      "ir_growth_commit": "4475b14ded6b0bdaff0fb40e82d96b209466e3aa",
+      "sha256": {
+        "ir-growth-win/windows/obf.stdout.log": "efc1409995a2f4c5db119a39750435b1a4191fcf25ae9f6069f182ad2bcf86a8",
+        "ir-growth-win/windows/diag.json": "b7f55d48c8afcd62e1765432ced62b3936399c7a80cb9ee9591d16240be98f86",
+        "ir-growth-win/windows/calibration-diag.json": "c5347dcb5526411e9792482ce0aed48e55298c3b718dee5c1095ce9b916d4a27",
+        "r8-bounds/summary.json": "c72e22d3160c0edc2918a60b83823f9ee326f25ca183a95c7996a8e04f8cc45b"
+      },
+      "r8_source_digests_match_reviewed_blobs": 4,
+      "prior_evidence_and_acceptance_records_changed_in_reviewed_commits": false
+    },
+    "ir_growth_win": {
+      "method": "Independent read-only reconciliation of actual CLI and diagnostic receipts, generator regeneration in memory, report row recount, cleanup hash cross-check and three calibration identity hash comparisons. No new product execution or retained large IR/EXE reread.",
+      "source": {"functions": 26, "bytes": 1927, "sha256": "5e4df2cc851fbf494de33af9be7bb6fcd7ae9d3f5d832d1aa7711e1c1fd4a594"},
+      "sizes": {"plain": 212811, "input": 212668, "optimized": 283889, "raw": 31784339, "crlf": 372579, "canonical": 31411740, "startup": 143, "final": 31411883},
+      "growth": {"ratio": 147.70385295, "input_times_128_bytes": 27221504, "excess_bytes": 4190379, "headroom_below_64_mib_bytes": 35696981},
+      "report": {"functions": 27, "transformations": {"sub": 1, "bcf": 786, "fla": 27}, "skips": 0, "budget_limited": 0},
+      "calibration": {"functions": 1, "actual_success": true, "source_ir_startup_final_sha256_match": true},
+      "cli": {"platform": "Windows", "optimization": 0, "passes": ["sub", "bcf", "fla"], "seed": "1", "exit": 2, "code": "X11-CLI-OBF-007", "stage": "ir-growth-or-size", "public_report": null, "old_output_hex": "370a", "case_snapshot_equal": true, "new_ir_staging_or_success_cache": false},
+      "diagnostic_attribution": "Measured final and ratio are from independent opt replay on a fixed candidate and calibrated on one actual success. CLI stage itself covers both growth and size. Windows size-only rejection and a universal CRLF guard ordering are unproven.",
+      "rss_tree_sample_bytes": 219324416,
+      "rss_is_sampled_lower_bound": true
+    },
+    "r8": {
+      "status": "partially_closed",
+      "inventory": {"roots": 64, "entries": 20000, "depth_root_zero": 16, "bytes": 2147483648, "hash_chunk_bytes": 65536},
+      "link_inputs": {"nodes_including_repeat": 4096, "levels_including_root": 32, "bytes": 536870912, "logical_lookups": 65536, "text_bytes": 1048576, "gnu_tokens": 16384, "gnu_refs": 4096},
+      "lifetime": "Fresh counters per pre-link and pre-publish identity calculation; both use the same build deadline. Publication and success cache commit follow the final check.",
+      "gcc_alias": {"exact_pair_verified_locally": true, "target_sha256": "2c272245c6b257d4ac2bdb01faaa9bbcfa8b62c43c952e07006dd30e098b1230", "policy": "inventory only, regular-file content hashed and budgeted"},
+      "archived_cli": {
+        "windows": {"success": 3, "rejected": 2, "cache_hit": [false, false, true], "files_per_root": [162, 8, 480, 15]},
+        "wsl": {"success": 3, "rejected": 2, "cache_hit": [false, false, true], "files_per_root": [2328, 226]},
+        "same_runtime_link_inputs_and_recomputed_identity_keys": true,
+        "http_component_exercised": false,
+        "macos_product_r8": "not_run",
+        "rejection_stages": ["link-text-size", "link-input-outside-manifest-roots"],
+        "old_exe_and_cache_preserved_in_receipts": true
+      },
+      "independent_tests": {
+        "cargo": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2",
+        "profile": "CARGO_PROFILE_DEV_OPT_LEVEL=1 with existing external targets",
+        "windows_full_library": {"passed": 104, "failed": 0, "ignored": 3},
+        "windows_obfuscation": {"passed": 42, "failed": 0, "ignored": 3},
+        "wsl_obfuscation": {"passed": 45, "failed": 0, "ignored": 4},
+        "wsl_zero_budget_eof_harness": {"reported_size": 0, "actual_bytes": 167, "returned_empty_digest": true}
+      }
+    },
+    "ci": {
+      "previous_87146549_workspace": {"run": 49922325279, "conclusion": "cancelled"},
+      "4475b14d_workspace": {"run": 49960274582, "attempt": 1, "conclusion": "success"},
+      "087e28ed_workspace": {"run": 49981348201, "attempt": 1, "conclusion": "failure", "failed_job": 154062927457, "cause": "A0-COVERAGE-001/002 reproduced locally"},
+      "087e28ed_maintenance": {"run": 49981348208, "attempt": 1, "conclusion": "success", "jobs_passed": 6, "macos": "success"},
+      "follow_up_e1497fa3": {
+        "workspace": {"run": 49983747620, "conclusion": "success"},
+        "maintenance": {"run": 49983747723, "attempt": 2, "status": "completed", "conclusion": "success", "jobs_passed": 6, "macos": "success", "initial_macos_job": "failure", "checked_at_utc": "2026-12-17T05:49:16Z"}
+      }
+    }
+  },
+  "final_23c_review_087e28ed": {
+    "reviewed_head": "087e28ed5bab7c941d897e170b2bfc05726875ba",
+    "assessments": "review.json#/ir_growth_win_r8_reassessment",
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers": {
+      "high": [
+        "R2 material/dependency closure and material-change cache matrix, including macOS 1B",
+        "R3 trusted-local TOCTOU and non-pinned rustc identity",
+        "R5 236/282 source gaps, provenance signoffs 0/282, licensing, trust root/signature and named review. Scope B/C not granted."
+      ],
+      "medium": [
+        "R4 full fault/cache/lifecycle matrix, internal resource counters, EH loading, macOS 1B and >64 MiB, Windows final-size arm, and power loss/filesystem crash",
+        "R7 complete TAPI validation and system dylib content closure",
+        "R8 current-revision macOS/HTTP identity coverage, native read memory, cooperative timing and whole-core RSS bound"
+      ],
+      "low": ["C14 coverage failure on 087e28ed (fixed on e1497fa3)", "C15 CRLF evidence wording", "C16 exact-budget EOF validation"]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_c15_c16_reassessment": {
+    "reviewed_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+    "inputs": {
+      "code": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs",
+      "code_sha256": "9aa50a892083d7f7e6e3eb950e850e6863b1f812c55d3369ce33775712eba1c8",
+      "ir_growth_readme": "docs/DevDocs/assets/23c/entry-20261215/ir-growth-win/README.md",
+      "readme_sha256": "c9b736328b9c1b2c05d42f428b59646847e9c7dc10d522b30d8bb2d8b5b71cbd",
+      "last_actual_cli_evidence_head": "087e28ed5bab7c941d897e170b2bfc05726875ba"
+    },
+    "tests": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2 obfuscation::identity_budget::tests",
+      "profile": "CARGO_PROFILE_DEV_OPT_LEVEL=1, existing external targets",
+      "windows": {"passed": 4, "failed": 0, "ignored": 0},
+      "wsl": {"passed": 4, "failed": 0, "ignored": 0},
+      "previous_fixture_comparison": {
+        "file": "/proc/version",
+        "metadata_bytes": 0,
+        "actual_bytes": 167,
+        "quotas": [0, 1],
+        "e1497fa3": "digest and read accepted truncated data",
+        "e107fdde": "digest and read each rejected with X11-CLI-OBF-007/identity-resource-budget"
+      },
+      "cargo_fmt_check": "passed",
+      "doc_coverage": {"exit": 0, "overall": {"covered": 15069, "total": 16739}, "public": {"covered": 6742, "total": 6742}}
+    },
+    "ci": {
+      "e1497fa3_workspace": {"run": 49983747620, "attempt": 1, "conclusion": "success"},
+      "e1497fa3_maintenance": {"run": 49983747723, "attempt": 2, "conclusion": "success", "jobs_passed": 6, "attempt_1_macos": "Setup Rust DNS failure"},
+      "e107fdde": {"remote_branch_head": "e1497fa366f53e99b5af2b50100f9a2d5b56d934", "runs_found": 0, "checked_at_utc": "2026-12-17T05:55:14Z"}
+    },
+    "new_findings": [],
+    "closed": ["C14", "C16"],
+    "remaining_low": ["C15"],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers_basis": "review.json#/final_23c_review_087e28ed/residual_blockers (previous high and medium findings, with C14 and C16 now closed)",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "c15_errata_reassessment": {
+    "reviewed_head": "a6f7babb1c89a44df2f918fc56b76c85e339ccde",
+    "reviewed_code_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+    "inputs": {
+      "base_path": "docs/DevDocs/assets/23c/entry-20261215/ir-growth-win/",
+      "sha256_commit_blobs": {
+        "ERRATA.md": "45b3da919a8cd4c54737cd52ebc0ffd79b7bb18e521a0cf59d92b210644c7202",
+        "README.md": "0313e6ca2fed92739383bfc0f1f11405abc469e0fecbdb5c21c487484f94c19f",
+        "probe-ir-growth-win.py": "e942520c1b504a4c7ab18266d8cc12780cc0654e9a3238044b534776836b75a4",
+        "verify-ir-growth-win.py": "332c2611a20ba68f8abb60f09d35ca5e3ffc814a192f5281a6d08cbaa74c3f43",
+        "windows/probe.json": "b33d71fe77cf4473e9d87310a18504bbe1147ecc5ab2681d3862b056a28873cb",
+        "summary.json": "bc787494c32de0a987ad5c8c620343c17447990e23f362beec3a6ea0deb8e2b0"
+      },
+      "unchanged_archived_json_and_log_blobs": 26
+    },
+    "checks": {
+      "python_compile": {"passed": 2, "failed": 0},
+      "docs_gate": "passed",
+      "ast_comparison": {"probe_changed_text_literals": 2, "verify_changed_text_literals": 1, "other_ast_changes": false},
+      "verifier_output_capture": {
+        "archived_input_top_level_absolute_claim": true,
+        "archived_input_diagnostic_detail_absolute_claim": true,
+        "updated_wording_fixture_absolute_claim": false,
+        "checks_passed_per_input": 75,
+        "checks_total_per_input": 77,
+        "environment_guard_failures": ["no_tracked_repo_diff (prior review edits)", "no_pycache_or_pyc (ignored local Python caches)"],
+        "method": "Ran the verifier with output writes intercepted in memory. The second replay substitutes only the new probe text literals. No compiler or new product CLI run."
+      }
+    },
+    "c15_status": "remains",
+    "new_findings": [],
+    "remaining_low": ["C15"],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers_basis": "review.json#/r8_c15_c16_reassessment",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "c15_verifier_reassessment": {
+    "reviewed_head": "b1b93d0a5809c27829e540d1888a8fdc7d4d1ba0",
+    "reviewed_code_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+    "inputs": {
+      "base_path": "docs/DevDocs/assets/23c/entry-20261215/ir-growth-win/",
+      "sha256_commit_blobs": {
+        "verify-ir-growth-win.py": "731ad2a34f94d7eb76a69515eff427aa1777fd10acfc6e1b03700813404c873b",
+        "windows/probe.json": "b33d71fe77cf4473e9d87310a18504bbe1147ecc5ab2681d3862b056a28873cb"
+      },
+      "unchanged_archived_json_and_log_blobs": 26
+    },
+    "checks": {
+      "python_syntax_passed": 2,
+      "only_executable_ast_change": "summary.windows_crlf_conclusion value",
+      "verifier_output_capture": {
+        "method": "Replayed a6f7babb and b1b93d0a against the same archived Windows probe with output writes intercepted in memory.",
+        "summary_absolute_claim_paths_before": ["/windows_crlf_conclusion"],
+        "summary_absolute_claim_paths_after": [],
+        "verify_absolute_claim_paths_after": ["/checks/31/detail/lineending_window_note"],
+        "verify_payload_equal_across_revisions": true,
+        "summary_measurements_and_verdict_equal_across_revisions": true,
+        "checks_passed_per_revision": 75,
+        "checks_total_per_revision": 77,
+        "environment_guard_failures": ["no_tracked_repo_diff (prior review edits)", "no_pycache_or_pyc (ignored local Python caches)"]
+      }
+    },
+    "ci": {
+      "remote_tracking_head": "e1497fa366f53e99b5af2b50100f9a2d5b56d934",
+      "local_only_at_review": ["e107fdde", "a6f7babb", "b1b93d0a"],
+      "status": "pending_after_coordinator_push"
+    },
+    "summary_conclusion_status": "closed",
+    "c15_status": "remains",
+    "new_findings": [],
+    "remaining_low": ["C15"],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers_basis": "review.json#/r8_c15_c16_reassessment",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "c15_closure_reassessment": {
+    "reviewed_head": "195e7ecc8b0ccf526b57912029676c66fc252668",
+    "reviewed_code_head": "e107fddea7bd52eaa310cda1ed7254791dc48aaf",
+    "inputs": {
+      "base_path": "docs/DevDocs/assets/23c/entry-20261215/ir-growth-win/",
+      "sha256_commit_blobs": {
+        "verify-ir-growth-win.py": "b544ddd8442f96beb01ebc760a9941fc19f9038aca50117851abbc7df18f0087",
+        "windows/probe.json": "b33d71fe77cf4473e9d87310a18504bbe1147ecc5ab2681d3862b056a28873cb"
+      },
+      "unchanged_archived_json_and_log_blobs": 26
+    },
+    "checks": {
+      "python_syntax_passed": 2,
+      "only_ast_change": "diag_all_under_64mib_flags check detail argument",
+      "verifier_output_capture": {
+        "method": "Replayed b1b93d0a and 195e7ecc against the same archived Windows probe with both JSON output writes intercepted in memory.",
+        "detail_keys": ["raw_le_64mib", "canonical_le_64mib", "final_le_64mib"],
+        "legacy_absolute_claim_paths_after": {"summary.json": [], "verify.json": []},
+        "summary_equal": true,
+        "other_verify_fields_equal": true,
+        "canonical_flag_false_still_fails": true,
+        "checks_passed_per_revision": 75,
+        "checks_total_per_revision": 77,
+        "environment_guard_failures": ["no_tracked_repo_diff (prior review edits)", "no_pycache_or_pyc (ignored local Python caches)"]
+      }
+    },
+    "ci": {
+      "remote_tracking_head": "e1497fa366f53e99b5af2b50100f9a2d5b56d934",
+      "local_only_at_review": ["e107fdde", "a6f7babb", "b1b93d0a", "195e7ecc"],
+      "status": "pending_after_coordinator_push"
+    },
+    "c15_status": "closed",
+    "new_findings": [],
+    "remaining_low": [],
+    "open_high": ["R2", "R3", "R5"],
+    "residual_blockers_basis": "review.json#/r8_c15_c16_reassessment (R2, R3, R4, R5, R7 and R8 residuals)",
     "verdict": "restricted_23c_continuation_23d_documentation_only",
     "full_23b_acceptance": false,
     "full_23c_acceptance": false,

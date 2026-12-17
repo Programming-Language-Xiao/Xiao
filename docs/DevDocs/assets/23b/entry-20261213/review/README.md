@@ -581,3 +581,78 @@ R1/R6/R9/R10/C1–C13 全部 closed；R2/R3/R4/R7/R8 partially_closed；R5 remai
 ### 残余阻断与下一步
 
 R1/R6/R9/R10/C1–C13 全部 closed；R2/R3/R4/R7/R8 partially_closed；R5 remains；本批新问题为空。高残余阻断仍为 R2（全物料/依赖闭包与材料变化缓存矩阵，含 macOS 1B）、R3（受信本地 TOCTOU 与 rustc 身份边界，仅书面接受未技术消除）、R5（236/282 来源不可证、签收 0/282、许可/签名信任根与具名终审未齐，来源 B/C 未授权）；中残余为 R4（Windows 实际 `ir-growth-or-size` 目标未命中、混淆内部资源计数归零、macOS 1B/全物料 cache/fault、EH 实际装载、真实断电/文件系统故障（现有仅进程强杀）、完整生命周期/故障矩阵；**Windows/WSL/macOS 完整 CLI 全集均 0 fail**）、R7（TAPI 有限模式与系统 dylib 内容闭包）、R8（整输入 Vec/协作 deadline 与真实编译器 RSS 硬边界；plain `--emit-llvm` 诊断峰值曾 >1 GiB，新采样为下界）。23D 仅限域 draft 文档，23E 继续阻断。下一步：复核 `87146549` workspace gates 终态；按既有队列继续 23C 其余补证（Windows 真实 `ir-growth-or-size`、macOS 1B/内部资源可观测不变量/EH 实际装载/全物料 cache/fault/断电与 TAPI/资源硬边界）并推进 R2/R3/R5 来源、许可、签名信任根与具名终审。
+
+## 23C-REVIEW-7 · 2026-12-17 · 087e28ed
+
+Windows 实际 CLI 已命中 `OBF-007/ir-growth-or-size`。固定样本的诊断和校准支持归因为 128× 增长限制；R4 和 R8 仍为 `partially_closed`。本轮以 `087e28ed5bab7c941d897e170b2bfc05726875ba` 为受审 SHA，前轮为 `87146549`。`4475b14d` 新增 Windows 证据，`087e28ed` 修改四个绑定实现文件、目录说明并新增 R8 回执。本轮重算的四份源码摘要均匹配受审 Git blob。后续 Rustdoc 提交 `e1497fa3` 的门禁单独核对。历史证据、来源范围和历次状态见 [review.json](review.json)。
+
+### Windows IR 增长
+
+- 在内存重放生成器，主样本 26 个 expand 函数、1,927 B，校准样本 1 个函数、145 B，源码及生成器 SHA 与回执匹配。plain IR 212,811 B 含 143 B 的启动 `main`，隔离后分母为 **212,668 B**。独立诊断重放同样的 `default<O0>` 和 SUB→BCF→FLA 参数、种子 1 与预算乘数 128。诊断的 input、optimized、raw 和 startup 尺寸与删除清单逐项对照，摘要一致；校准样本从实际成功缓存取出的 source IR、startup、final IR 三个 SHA 均与诊断记录相符。[主诊断](../../../23c/entry-20261215/ir-growth-win/windows/diag.json) · [校准诊断](../../../23c/entry-20261215/ir-growth-win/windows/calibration-diag.json) · [清理回执](../../../23c/entry-20261215/ir-growth-win/windows/cleanup.json)
+- raw 为 **31,784,339 B**，有 372,579 个 CRLF；规范化为 **31,411,740 B**。差额 372,599 B 由行尾及 ModuleID、source_filename 规范化构成，回拼启动后为 **31,411,883 B**。复算比值 **147.70385295×**，超出 128× 线 4,190,379 B，距 64 MiB 仍有 35,696,981 B。27 个函数的每个 pass 都有记录，逐行汇总 SUB/BCF/FLA 为 1/786/27 次变换，无 skip、预算限流或遗漏。[尺寸与报告](../../../23c/entry-20261215/ir-growth-win/windows/diag.json)
+- 正式 Bun CLI 的 `-O0 -fla -bcf -sub --obf-seed 1` 回执为 exit 2、`X11-CLI-OBF-007/ir-growth-or-size`，公开 report 为 null。旧 EXE 的前后 SHA、目录快照和运行输出 `7\n` 一致，无新 IR、staging 残留或成功缓存。产品在报告校验后、链接身份计算前执行最终尺寸和增长检查。实际 stage 排除了输入尺寸、工具失败、限流、零生效和运行守卫等诊断；128× 归因依赖上面的大小复算和成功样本校准。主样本大 IR 和 EXE 已清理，复审核对留档，未重跑 CLI。21.954 秒及 219,324,416 B 为本次实测墙钟和 50 ms 进程树采样值，RSS 为下界。[CLI 原始响应](../../../23c/entry-20261215/ir-growth-win/windows/obf.stdout.log) · [探针回执](../../../23c/entry-20261215/ir-growth-win/windows/probe.json) · [产品顺序](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs#L487)
+
+### R8 资源与链接边界
+
+- 库存按清单根的顺序规范化并递归排序。根数最多 64，目录深度最多 16（根为 0），目录、文件与别名合计 20,000 条，读取量 2 GiB。条目在加入排序列表前计费。普通文件每 64 KiB 流式计算 SHA-256，原有名字和内容字段继续使用，目录别名不递归。重复规范目录拒绝，既有悬空别名与非文件目标跳过行为保留，直接扫描到特殊文件则拒绝。根前缀按路径组件比较。确切的 WSL GCC 15 `liblto_plugin.so` 路径对仅用于库存，仍检查普通文件并散列计费。Ubuntu-26.04 上独立复核了真实规范路径与 SHA，匹配 WSL 身份留档。按名解析和脚本入口未引用这一例外。[库存及特例](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L169)
+- 链接身份中的 Runtime、按需 HTTP、原生参数、清单显式输入与前后 CRT 对象共用一个计数器。每次解析最多 4,096 个展开节点、32 层（含首节点）、512 MiB 和 65,536 次逻辑查找。节点在解析边前计费，重复引用按顺序逐次计费；活动规范路径集合判环。1 MiB 文本、GNU 16,384 个令牌与 4,096 引用的约束保留。路径查找按候选计次，其中可包含多次系统调用。原生校验使用同一份已散列字节，递归前释放父文件字节。按名解析保留目录优先及目录内原有格式顺序。同级不同规范路径拒绝。[链接身份](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs#L228) · [脚本遍历](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs#L26)
+- 按名选择与间接脚本引用必须落在规范清单根内。直传 Runtime/HTTP 或其他独立原生文件仍可放在外部明确目录，路径检查限制别名目标，拒绝从清单根跳到根外。根外显式 TBD 及识别出的 TAPI 保留 `tapi-outside-manifest-roots`。已拒绝的普通逃逸内容在 `Budget::read` 之前返回 `OBF-003/link-input-outside-manifest-roots`。这些检查依赖受信本地文件系统，规范化、open 和链接器重开之间仍有 TOCTOU。TAPI 结构及系统 dylib 继续由 R7 跟踪。[路径检查](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs#L39) · [冻结诊断](../../../../23b-ollvm-freeze.md)
+- 节点增加防溢出，检查上限后再做剩余额度减法，实际读请求限制在剩余额度及块大小以内。普通稳定文件在字节恰好相等时 SHA 正确；动态长度见 C16。库存和链接图分别计量，链接前及发布前分别重算，并共用原 300 秒 deadline。一般超限为 `OBF-007/identity-resource-budget`，库存深度与文本/令牌保留专门的 007 stage，脚本深度和环为既有 003 stage。两次检查均先于公开 EXE 发布及成功缓存提交，第二次失败可留下暂存清理工作而不走公开发布。普通构建未接入该分支。[读取预算](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L92) · [发布次序](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs#L570)
+- Windows、WSL 各 5 个归档 CLI 用例。三次成功均输出 `1\n`，完整 `runtime_link_inputs` 与基线相等，三份身份键均独立重算。新 core miss→hit，身份和产物摘要一致；跨 core 的身份仍携带各自 core SHA。1 MiB+1 文本和目录外别名各返回预期阶段，报告中的旧 EXE SHA 与执行结果、缓存文件 SHA 快照和无 IR/staging 断言相符。Windows 符号链接权限不足时探针可记录 not_run，本批两端均实际拒绝。这两项未触发新全局资源计数器的耗尽。HTTP 条件、排序及内容变化由 Rust 用例覆盖。macOS 实际 R8 候选及 SDK 库存仍待复验。[Windows CLI](../../../23c/entry-20261215/r8-bounds/windows-cli/summary.json) · [WSL CLI](../../../23c/entry-20261215/r8-bounds/wsl-cli/summary.json)
+- 独立以 `cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2` 和既有外部 target 在 Windows 重跑全库 104 通过、3 ignored，过滤混淆专项 42 通过、3 ignored。WSL 同命令过滤混淆专项 45 通过、4 ignored。使用 `CARGO_PROFILE_DEV_OPT_LEVEL=1`。断言覆盖小额度及跨块恰好用完、超期、查找、重复与二叉脚本图、环、目录层数、路径逃逸与 FIFO，以及 HTTP 条件入身份。固定 lld 的额外 1 项来自归档单跑。公开回执没有当前实际 CLI 的 65 根或全局图额度拒绝，也没有测到阻塞 I/O 可抢占或单文件原生验证的硬 RSS 上界。部分工具/核心身份仍整文件读取，原生 `Vec`、协作 deadline 与总体 1 GiB 保证继续纳入 R8。[测试与边界](../../../23c/entry-20261215/r8-bounds/README.md)
+
+### 新发现与 CI
+
+| 编号 | 严重度与状态 | 复现及影响 |
+|---|---|---|
+| C14 | 低，`087e28ed` 门禁失败，`e1497fa3` 已修 | 独立在受审 SHA 跑 `bun run check:coverage`，复现 public API 99.93% < 100%、全仓 89.86% < 90%。门禁点名 `Budget::{new,link_inputs}` 和 `SearchRoots::{new,directories,contains}` 缺 Rustdoc。作为独立门禁错误记录。后续 28 行 Rustdoc 使本地检查为 100% / 90.02%，workspace run 也已通过。 |
+| C15 | 低，开放，限制证据文案 | `ir-growth-win/README.md:21,145` 与摘要/脚本把样本推成“任何 final>64 MiB 必先 raw>64 MiB”。把 `final = raw - (raw - canonical) + startup` 代入，只有已知规范化缩减至少覆盖启动字节时才有 `raw >= final`。此样本及既往 Windows 超大 raw 回执支持各自结果，未证明全部产物。保留 Windows 纯 size 分支缺口，收窄表述即可。 |
+| C16 | 低，开放，影响恰好用完预算时的完整散列保证 | 在 WSL 隔离 harness 中使用受审 `Budget::digest`，额度为 0，输入是报告长度 0 的只读 `/proc/version`，独立读取有 167 B，实际成功返回空串 SHA-256。`identity_budget.rs:124` 以 metadata 长度代替 EOF 检查。一般稳定磁盘文件行为正常，固定 SDK/CRT 的公开产物或缓存错配未复现。建议对打开句柄做可计费的 EOF 验证并加对应回归。 |
+
+`4475b14d` workspace run `49960274582` 成功。受审 `087e28ed` workspace run `49981348201` 失败，maintenance run `49981348208` 六个作业均成功，macOS 也成功。上一轮待查的 `87146549` workspace run `49922325279` 最终取消。后续 `e1497fa3` workspace run `49983747620` 成功，maintenance run `49983747723` 第一轮 macOS job 为 failure，第二轮六个作业均成功（05:49:16 UTC 核对）。R8 材料中的 docs/usedocs/layout 链接和检查结果与归档一致，覆盖率是另一个门禁。[受审 workspace](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49981348201) · [受审 maintenance](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49981348208) · [后续 workspace](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49983747620) · [后续 maintenance](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49983747723)
+
+高残余仍为 R2 的全依赖与材料变化缓存矩阵、R3 的受信本地 TOCTOU 与 rustc 身份、R5 的 236/282 来源缺口、许可、签名信任根和具名终审。A 仍限隔离候选，B/C 待授权。R4 还缺 macOS 1B、EH 实际装载、内部资源归零、完整故障/缓存/生命周期矩阵及断电证据。优先纠正 CRLF 表述和 EOF 边界，补真机 macOS SDK/HTTP 与新增预算的实际 CLI 拒绝，并继续 R7 与 R8 的闭环。
+
+`verdict=restricted_23c_continuation_23d_documentation_only`。可继续 23C 补证和 23D 限域草稿。23E 阻断，`full_23b_acceptance=false`、`full_23c_acceptance=false`、`release_authorized=false`。
+
+## 23C-REVIEW-7b · 2026-12-17 · e107fdde
+
+C14、C16 关闭。C15 的 README 已修，生成摘要的措辞仍开放，严重度为低。本轮无新增发现。受审代码为 `e107fddea7bd52eaa310cda1ed7254791dc48aaf`。两平台实际 R8 CLI 回执沿用 `087e28ed`，复核增量见 [review.json](review.json)。
+
+- **C14 · closed。** `e1497fa3` 的 28 行差异均为 Rustdoc，补齐了原门禁点名的五个方法。该提交的 workspace gates 首轮成功，maintenance 第一轮 macOS 在 Setup Rust 下载时遇到 DNS 错误，第二轮六个作业均成功。本轮在 `e107fdde` 重跑 `check:coverage`，公共 API 6,742/6,742、总体 15,069/16,739（90.02%），退出 0。GitHub 按 `e107fdde` 查得 0 个运行，查询时远端分支仍在 `e1497fa3`。[workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49983747620) · [maintenance](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49983747723)
+- **C15 · remains。** README 第 21、145 行将 Windows CRLF 与 raw 守卫限定为固定工具链和样本观察。Windows 的独立 64 MiB 最终尺寸分支仍缺实测。历史 `summary.json` 仍含“必然”措辞，`probe-ir-growth-win.py` 还会生成同样的 `lineending_window_note` 和 `windows_crlf_conclusion`，`verify-ir-growth-win.py` 会转录并再写一条绝对判断。建议统一后续探针和校验器的产出，并用增量勘误说明历史摘要，保留实测原件和 128× 拒绝结论。[修订说明](../../../23c/entry-20261215/ir-growth-win/README.md) · [原摘要](../../../23c/entry-20261215/ir-growth-win/summary.json#L134) · [探针](../../../23c/entry-20261215/ir-growth-win/probe-ir-growth-win.py#L1312) · [校验器](../../../23c/entry-20261215/ir-growth-win/verify-ir-growth-win.py#L571)
+- **C16 · closed。** `hash_file` 的两处正常退出均要求打开的句柄实际读到 EOF。字节额度用完后探测 1 字节，读到数据立即返回 `X11-CLI-OBF-007/identity-resource-budget`。探测出的额外字节只出现在拒绝路径，不进入散列或正式读取计数。探测 I/O 错误返回 `OBF-003/identity-input-read`，EOF 后仍检查 deadline。库存 `digest` 和链接输入 `read` 共用这段实现。预算错误经 `link_identity` 在链接前和发布前两处向上传递，公开 EXE 发布和成功缓存提交仍在最后一次核验之后。[EOF 检查](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L128) · [发布次序](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs#L576)
+
+Windows 和 Ubuntu 26.04 WSL 分别以 `cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -j 2 obfuscation::identity_budget::tests` 重跑，各 4 通过、0 失败、0 忽略。Windows 新用例验证普通文件恰好用完配额，同组已有测试逐字校对跨块摘要。WSL 新用例验证 `/proc/self/cmdline` 返回 007。另将两版提交的预算源编入隔离程序，以报告长度为 0、实际读出 167 B 的 `/proc/version` 对照。零字节及一字节额度下，`e1497fa3` 的 `read` 和 `digest` 都接受了截断内容，`e107fdde` 两条路径均按 007 拒绝。格式检查通过。[回归用例](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L176)
+
+R8 仍为 `partially_closed`。阻塞文件系统调用仍可能跨过协作式截止时间，原生输入仍有整文件缓冲，完整构建的 RSS 硬上界和当前 macOS SDK、HTTP、真实 CLI 全局额度耗尽仍待取证。完整依赖与缓存矩阵（R2）、受信本地 TOCTOU 与 rustc 身份（R3）、236/282 来源缺口以及许可、签名与具名终审（R5）仍为高残余阻断。R4、R7 继续跟踪 macOS 1B、EH 装载、内部资源归零、全故障和生命周期矩阵、断电以及 TAPI 和系统 dylib 闭包。
+
+`verdict=restricted_23c_continuation_23d_documentation_only`。可继续 23C 补证和 23D 限域文档，23E 仍阻断。完整 23B、23C 签收和发布授权均为 false。
+
+## 23C-REVIEW-7c · 2026-12-17 · a6f7babb
+
+**C15 仍开放，严重度为低。** `a6f7babb` 补了勘误，收窄了两处探针文案与一处校验器文案，README 也指明历史 JSON 的适用范围。26 份既有 JSON 和日志的 Git blob 与 `e107fdde` 一致，两份 Python 脚本除这三处字符串外的语法树相同。实测仍支持固定 Windows 样本在 64 MiB 以下触发 128× 增长限制，Windows 单独命中最终尺寸分支仍待实测。[勘误](../../../23c/entry-20261215/ir-growth-win/ERRATA.md) · [证据说明](../../../23c/entry-20261215/ir-growth-win/README.md)
+
+校验器默认读取归档的 `windows/probe.json`。本轮在内存捕获它的写出内容，证实第 571 行仍把旧 `windows_crlf_conclusion` 原样放入新摘要的顶层。新摘要因此同时含“必然先拒绝”的旧判断和“可能先拒绝”的新限制。诊断检查的 detail 也携带旧注释。仅在内存将输入替换为修订后的探针文案后，这些字段才变为限域表述。建议在生成新摘要时固定使用限域结论，需引用旧文案时标为历史摘录。[校验器输出字段](../../../23c/entry-20261215/ir-growth-win/verify-ir-growth-win.py#L571) · [归档探针结论](../../../23c/entry-20261215/ir-growth-win/windows/probe.json#L2276)
+
+两份脚本的 `py_compile` 和文档门禁通过。两次内存重放各通过 75/77 项，另两项分别因已有复审改动和本地忽略的 Python 缓存触发。重放只检查生成内容和留档断言，未执行实际探针。本轮没有新增 finding，C14、C16 维持关闭。
+
+R8 仍为 `partially_closed`，待补真实 CLI 的全局额度拒绝、macOS SDK/HTTP 和整构建资源硬边界。高残余仍为 R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可与签名及具名终审。R4 的 macOS 1B、EH 装载、内部资源归零、故障与断电证据和 R7 的 TAPI 与系统 dylib 闭包继续保留。结论维持 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收与发布授权均为 false，23E 仍阻断。
+
+## 23C-REVIEW-7d · 2026-12-17 · b1b93d0a
+
+**C15 的摘要路径已修复，校验明细仍有一处旧文案透传，因此整体保持低严重度开放。** 本轮对同一份归档探针复放两版校验器并在内存捕获输出。`b1b93d0a` 仅修改 `summary.json` 的 `windows_crlf_conclusion`，新摘要限定到固定 Windows 工具链与实测样本，引用勘误，报告 128× 拒绝并保留 Windows 最终尺寸分支待实测。新摘要其余实测指标和 verdict 与前版一致。26 份历史 JSON 和日志的 Git blob 一致。[摘要生成](../../../23c/entry-20261215/ir-growth-win/verify-ir-growth-win.py#L571) · [勘误](../../../23c/entry-20261215/ir-growth-win/ERRATA.md)
+
+第 193 行的 `diag_all_under_64mib_flags` 仍把归档的整个 `size_and_lineending_analysis` 写入新 `verify.json` 的 `checks[31].detail`。复放确认 `lineending_window_note` 由此带入旧的“必然”判断。这是复放检出的唯一残留路径。关闭条件是仅写该检查使用的三个尺寸布尔值，或把旧注释明确标为历史摘录并引用勘误。两份脚本语法检查通过。两版复放各通过 75/77 项，另两项为现有工作区差异和忽略的 Python 缓存检查。复放未执行编译器。C14、C16 保持关闭，本轮无新增 finding。[校验明细生成](../../../23c/entry-20261215/ir-growth-win/verify-ir-growth-win.py#L193)
+
+本地分支比远端跟踪引用 `e1497fa3` 领先三笔，`e107fdde`、`a6f7babb`、`b1b93d0a` 尚未推送，待中枢推送后核对对应 CI。
+
+R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可与签名及具名终审仍是高残余阻断。R4、R7、R8 仍部分关闭，待补 macOS 1B 和 SDK/HTTP、EH 装载、内部资源归零、故障与断电、TAPI/系统 dylib 及实际资源上限证据。结论维持 `restricted_23c_continuation_23d_documentation_only`。完整 23B、23C 签收和发布授权均为 false，23E 仍阻断。
+
+## 23C-REVIEW-7e · 2026-12-17 · 195e7ecc
+
+**C15 已关闭，无新增发现。** `195e7ecc` 只改校验器的尺寸检查明细。用同一份归档探针在内存复放前后两版，确认新 `verify.json` 的 `diag_all_under_64mib_flags` 只写 raw、canonical、final 三个尺寸标志，新 `summary.json` 沿用限域结论。逐字段比对，两份输出均无旧全称文案，除这处明细外其余字段一致。`windows_crlf_conclusion` 的旧输入只参与布尔检查。把 canonical 标志置为 false，两版均判失败。两份脚本语法检查通过，复放通过 75/77 项，另两项为既有工作区差异及忽略的 Python 缓存检查。[校验器](../../../23c/entry-20261215/ir-growth-win/verify-ir-growth-win.py#L193)
+
+26 份历史 JSON 和日志的 Git blob 一致，早期措辞按勘误解释。Windows 128× 实际拒绝证据仍有效，独立触发 64 MiB 最终尺寸分支仍待实测。本地分支相对远端跟踪引用 `e1497fa3` 领先四笔，`e107fdde`、`a6f7babb`、`b1b93d0a`、`195e7ecc` 待中枢推送后核对 CI。[勘误](../../../23c/entry-20261215/ir-growth-win/ERRATA.md)
+
+C14、C16 保持关闭。R2 全依赖和材料变化缓存矩阵、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可与签名及具名终审仍是高残余阻断。R4、R7、R8 仍部分关闭，待补 macOS 1B、SDK/HTTP、EH 装载、内部资源归零、故障与断电、TAPI/系统 dylib 和实际资源边界。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 false。
