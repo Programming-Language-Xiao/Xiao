@@ -195,7 +195,11 @@ def main():
         analysis.get("raw_le_64mib") is True
         and analysis.get("canonical_le_64mib") is True
         and analysis.get("final_le_64mib") is True,
-        analysis,
+        {
+            "raw_le_64mib": analysis.get("raw_le_64mib"),
+            "canonical_le_64mib": analysis.get("canonical_le_64mib"),
+            "final_le_64mib": analysis.get("final_le_64mib"),
+        },
     )
     check(
         "diag_report_clean",
