@@ -1,0 +1,455 @@
+{
+  "batch": "23C-R8-REVALIDATE",
+  "requested_source": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+  "cli_receipts_complete": true,
+  "source_check_log": "source-check.log",
+  "reused_probe": "../r8-bounds/probe-cli.py",
+  "platforms": {
+    "windows": {
+      "receipt": "windows-cli-retry/summary.json",
+      "build_log": "windows-core-build.log",
+      "core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+      "baseline_core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+      "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+      "inventory_files_per_root": [
+        162,
+        8,
+        480,
+        15
+      ],
+      "inventory_sha256": "898bcf62feeb18c70aa8ee094ee6a83550695f04d5b336d0a80b78e6a60e3127",
+      "runtime_link_inputs_sha256": "507a01f0b00e5406aca01d941367d52ad2c80678e3d7041922bc161d4feb4e69",
+      "history": {
+        "r8-bounds": {
+          "identity": "../r8-bounds/windows-cli/candidate.identity.json",
+          "runtime_link_inputs_sha256": "507a01f0b00e5406aca01d941367d52ad2c80678e3d7041922bc161d4feb4e69",
+          "runtime_link_inputs_equal": true,
+          "inventory_name_order_equal": true,
+          "inventory_digest_changes": []
+        },
+        "r8-cli-quota": {
+          "identity": "../r8-cli-quota/windows/baseline-miss.identity.json",
+          "runtime_link_inputs_sha256": "507a01f0b00e5406aca01d941367d52ad2c80678e3d7041922bc161d4feb4e69",
+          "runtime_link_inputs_equal": true,
+          "inventory_name_order_equal": true,
+          "inventory_digest_changes": []
+        }
+      },
+      "cache_hits": [
+        false,
+        true
+      ],
+      "candidate_identity_sha256": "5ae6a47b1c475eef05f828fcb89c71fe80ccffc60452815fafe3a773896c788e",
+      "candidate_exe_sha256": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "elapsed_seconds": {
+        "baseline": 49.016,
+        "candidate": 46.094,
+        "repeat": 27.938,
+        "text-size": 21.375,
+        "symlink-escape": 21.281
+      },
+      "rejections": {
+        "text-size": {
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "link-text-size",
+          "old_exe_cache_and_run_preserved": true,
+          "no_new_ir_or_bc": true,
+          "staging_clean": true
+        },
+        "symlink-escape": {
+          "exit": 2,
+          "code": "X11-CLI-OBF-003",
+          "stage": "link-input-outside-manifest-roots",
+          "old_exe_cache_and_run_preserved": true,
+          "no_new_ir_or_bc": true,
+          "staging_clean": true
+        }
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "probe_temporary_directory_removed": true
+    },
+    "wsl": {
+      "receipt": "wsl-cli/summary.json",
+      "build_log": "wsl-core-build.log",
+      "core_sha256": "f3d96a3950a4ef4ce4c195ee42f3c1d582649972f9d0efab0056a03ea0b2ed38",
+      "baseline_core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+      "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+      "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+      "inventory_files_per_root": [
+        2328,
+        226
+      ],
+      "inventory_sha256": "737118fd08b7e80108b38ff273bf91aa8411bfcad85529886c2a3dbd2e82172a",
+      "runtime_link_inputs_sha256": "f82f23a3acafed693ed86a3d4a53bee102af280728db035fb0220c418358955f",
+      "history": {
+        "r8-bounds": {
+          "identity": "../r8-bounds/wsl-cli/candidate.identity.json",
+          "runtime_link_inputs_sha256": "3f5129174fc84a3a8368a04cbb62fc9acc7352be692237452dd6ec04a15440c7",
+          "runtime_link_inputs_equal": false,
+          "inventory_name_order_equal": true,
+          "inventory_digest_changes": [
+            {
+              "root_index": 0,
+              "name": "bfd-plugins/libdep.so",
+              "historical_sha256": "fdcacd2335bd8a8c7bcdb7ce629dc6deb917a0c53926442df4f2cbbfac975f5b",
+              "current_sha256": "2c6bf2987f0782729990ddbc00e435dfdfb41abcd65d3e8737989a78268af283"
+            },
+            {
+              "root_index": 0,
+              "name": "gprofng/libgp-collector.so",
+              "historical_sha256": "5d4d4f6992e1ae993a5adb0fc516baa2c5dc6a8d27420e086e0756e0ff878734",
+              "current_sha256": "dcf902730690de2900436abc1113fa449d2a8707f8bd5cec076fd5986acc0ae1"
+            },
+            {
+              "root_index": 0,
+              "name": "gprofng/libgp-collectorAPI.so",
+              "historical_sha256": "96880b27289b9f76c7e899e20fcce5e04cda76109cea0edc87a0692a846eb0b2",
+              "current_sha256": "306674d40e769d74f76de5e4d45badfcf18daa7dbad8fa0b1304c6415882fe48"
+            },
+            {
+              "root_index": 0,
+              "name": "gprofng/libgp-heap.so",
+              "historical_sha256": "18e7aeb7b4d236dbb9f69e6a7a66425410c5a4ee2aec8b8967e6de71c905afbf",
+              "current_sha256": "0853587216da35fe48362d24c51671a3613df75ea0926910151ac161d3fb8811"
+            },
+            {
+              "root_index": 0,
+              "name": "gprofng/libgp-iotrace.so",
+              "historical_sha256": "78aa408d1c139cc997a843c683f8372dbd220e3333bab6b862db0b91b15d7df6",
+              "current_sha256": "085a2b00ee80431152df110258425eeb3ac025d608c7ca8927cf2582a7066128"
+            },
+            {
+              "root_index": 0,
+              "name": "gprofng/libgp-sync.so",
+              "historical_sha256": "5f69bd1e110cf01cbac9a82c5324445800c5a7ea6d41585d56872735c8995e61",
+              "current_sha256": "25b790a45f512968b8cf32b3b6971852a7c4cbfda480fdb63e6023a96df96b91"
+            },
+            {
+              "root_index": 0,
+              "name": "libbfd-2.46-system.so",
+              "historical_sha256": "24f54ccd9c891187530c89bdc9fc56460bbf440ca3583dec7a104011751cfe6f",
+              "current_sha256": "df51215da995740ae030a43cdaa4584a500729eef3e4470e4620cd19b8050788"
+            },
+            {
+              "root_index": 0,
+              "name": "libctf-nobfd.so.0",
+              "historical_sha256": "5d85f958b13b8d6f0b50f17069713ac53299c46b9d0f4740f05fa1280f48db9e",
+              "current_sha256": "2e43eeb5f4a6bf79be7ce187cc8e325860732973fea7efbb56f9856caac9bb26"
+            },
+            {
+              "root_index": 0,
+              "name": "libctf-nobfd.so.0.0.0",
+              "historical_sha256": "5d85f958b13b8d6f0b50f17069713ac53299c46b9d0f4740f05fa1280f48db9e",
+              "current_sha256": "2e43eeb5f4a6bf79be7ce187cc8e325860732973fea7efbb56f9856caac9bb26"
+            },
+            {
+              "root_index": 0,
+              "name": "libctf.so.0",
+              "historical_sha256": "bac50051117526229a4f3f68810bde3e9c97ea16c1894600843e8d3c5b86e06d",
+              "current_sha256": "ea4f58f3c24beaf96ac5c459bb2956502bc7192b8c3629947cdf18fc63f0047e"
+            },
+            {
+              "root_index": 0,
+              "name": "libctf.so.0.0.0",
+              "historical_sha256": "bac50051117526229a4f3f68810bde3e9c97ea16c1894600843e8d3c5b86e06d",
+              "current_sha256": "ea4f58f3c24beaf96ac5c459bb2956502bc7192b8c3629947cdf18fc63f0047e"
+            },
+            {
+              "root_index": 0,
+              "name": "libgprofng.so.0",
+              "historical_sha256": "35f581fdd282a713fadd30999e2eabfab9ab991d3402c28e8554181b451476ff",
+              "current_sha256": "92ff41e50885ba0bbbbb0b8cea466fc1fd0e80033fdb8130935c32367c62668d"
+            },
+            {
+              "root_index": 0,
+              "name": "libgprofng.so.0.0.0",
+              "historical_sha256": "35f581fdd282a713fadd30999e2eabfab9ab991d3402c28e8554181b451476ff",
+              "current_sha256": "92ff41e50885ba0bbbbb0b8cea466fc1fd0e80033fdb8130935c32367c62668d"
+            },
+            {
+              "root_index": 0,
+              "name": "libopcodes-2.46-system.so",
+              "historical_sha256": "6fdf8e5abe24cb48af9f63bb2fdc8126870320b5107ae1bbde48b339134ed47d",
+              "current_sha256": "15766f0e8a403698b64deaa87ea36bfd71db32aeff942a7f2b8316a785a0e7e9"
+            },
+            {
+              "root_index": 0,
+              "name": "libpango-1.0.so.0",
+              "historical_sha256": "5c2d126df8d1e1beb793bf400c9bed6a3384e95b16d54cea85643bad046973f3",
+              "current_sha256": "0b9cf675682001486347b5410ecdcb87a95ed2ad13a9e5cd180edb44b33ab94f"
+            },
+            {
+              "root_index": 0,
+              "name": "libpango-1.0.so.0.5700.0",
+              "historical_sha256": "5c2d126df8d1e1beb793bf400c9bed6a3384e95b16d54cea85643bad046973f3",
+              "current_sha256": "0b9cf675682001486347b5410ecdcb87a95ed2ad13a9e5cd180edb44b33ab94f"
+            },
+            {
+              "root_index": 0,
+              "name": "libpangocairo-1.0.so.0",
+              "historical_sha256": "c159cd8c2f4b85893bd8a0a5247c0c65cd12b4b8d0a74a5ee36aa844fb7850fb",
+              "current_sha256": "19afd8549bec2705daeaf2c3383c8f55213a012292a1d02292a80f20a56ef294"
+            },
+            {
+              "root_index": 0,
+              "name": "libpangocairo-1.0.so.0.5700.0",
+              "historical_sha256": "c159cd8c2f4b85893bd8a0a5247c0c65cd12b4b8d0a74a5ee36aa844fb7850fb",
+              "current_sha256": "19afd8549bec2705daeaf2c3383c8f55213a012292a1d02292a80f20a56ef294"
+            },
+            {
+              "root_index": 0,
+              "name": "libpangoft2-1.0.so.0",
+              "historical_sha256": "e80bafce7e827bc43dd5d519a6332786943ee167dddb698cdcbef15387c97dc2",
+              "current_sha256": "592c51726c4ace098555a36ae75e7df4c66925df92150f07826bd52dbf540113"
+            },
+            {
+              "root_index": 0,
+              "name": "libpangoft2-1.0.so.0.5700.0",
+              "historical_sha256": "e80bafce7e827bc43dd5d519a6332786943ee167dddb698cdcbef15387c97dc2",
+              "current_sha256": "592c51726c4ace098555a36ae75e7df4c66925df92150f07826bd52dbf540113"
+            },
+            {
+              "root_index": 0,
+              "name": "libsframe.so.3",
+              "historical_sha256": "b15aada227f1be724552faaa985218872c905d9d78425cb1ef071160b9dcf81c",
+              "current_sha256": "02db255ff99ffa029c855c33201f5ee09797d92ad528baf08bbf7e4d5e912f98"
+            },
+            {
+              "root_index": 0,
+              "name": "libsframe.so.3.0.0",
+              "historical_sha256": "b15aada227f1be724552faaa985218872c905d9d78425cb1ef071160b9dcf81c",
+              "current_sha256": "02db255ff99ffa029c855c33201f5ee09797d92ad528baf08bbf7e4d5e912f98"
+            }
+          ]
+        },
+        "r8-cli-quota": {
+          "identity": "../r8-cli-quota/wsl/baseline-miss.identity.json",
+          "runtime_link_inputs_sha256": "f82f23a3acafed693ed86a3d4a53bee102af280728db035fb0220c418358955f",
+          "runtime_link_inputs_equal": true,
+          "inventory_name_order_equal": true,
+          "inventory_digest_changes": []
+        }
+      },
+      "cache_hits": [
+        false,
+        true
+      ],
+      "candidate_identity_sha256": "6d0301f78d15c7ba0c965e86beebe41ec21d808aa3d5d50c24054d8c5561148a",
+      "candidate_exe_sha256": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "elapsed_seconds": {
+        "baseline": 37.034,
+        "candidate": 34.912,
+        "repeat": 31.314,
+        "text-size": 21.203,
+        "symlink-escape": 19.884
+      },
+      "rejections": {
+        "text-size": {
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "link-text-size",
+          "old_exe_cache_and_run_preserved": true,
+          "no_new_ir_or_bc": true,
+          "staging_clean": true
+        },
+        "symlink-escape": {
+          "exit": 2,
+          "code": "X11-CLI-OBF-003",
+          "stage": "link-input-outside-manifest-roots",
+          "old_exe_cache_and_run_preserved": true,
+          "no_new_ir_or_bc": true,
+          "staging_clean": true
+        }
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "probe_temporary_directory_removed": true
+    }
+  },
+  "windows_initial_attempt": {
+    "receipt": "windows-cli/summary.json",
+    "exit": 70,
+    "code": "X11-CLI-OBF-003",
+    "stage": null,
+    "elapsed_seconds": 11.016,
+    "status": "failed"
+  },
+  "not_repeated": [
+    "r8-cli-quota/input-bytes",
+    "r8-cli-quota/graph-nodes",
+    "r8-cli-quota/script-tokens",
+    "macOS SDK and HTTP",
+    "whole-build RSS hard bound"
+  ],
+  "wsl_sdk_aliases": {
+    "cross_root": [
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libasan.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0",
+        "sha256": "67cf6ce4b8834db638737109efea6c6aa9dda2417999c0bbdbb3453beda396b5"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libatomic.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+        "sha256": "cd847c0d253ea0e5b6c2293b20ac7f18685754e1599831d61c87a44344289768"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libcc1.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libcc1.so.0.0.0",
+        "sha256": "5840e3a72e51bebbf10a15ffbcef03eb4fade4475bbc70640c064a53cdacf40b"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libgomp.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+        "sha256": "c59c2608949603a69f768bd4e1867c00d8cf0801369b893bbcd36932d8e40046"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libhwasan.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libhwasan.so.0.0.0",
+        "sha256": "f65a1ee2204c648c896e289a7f3cadad41e144b3790cda776441ae1813ce85eb"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libitm.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libitm.so.1.0.0",
+        "sha256": "f1b24bef1538783a8c2119c0b2c9f90d6c3286406d6ae4a84d5349094770f2a9"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/liblsan.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/liblsan.so.0.0.0",
+        "sha256": "2b6d7def1200ef704cac2ec4898ac62ef1d6bd7380f64be981c53b7643359605"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libobjc.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libobjc.so.4.0.0",
+        "sha256": "23c5c3b3b70bd8bb544f5cfdfda00b796144382fca6d4271207478f27f7ee00c"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libobjc_gc.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libobjc_gc.so.4.0.0",
+        "sha256": "b5c0d5ce10ecc5d7ec26f611d1eac4187a9fb785639a0bad67a72ea2dbad01fa"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libquadmath.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libquadmath.so.0.0.0",
+        "sha256": "229c6488c79405b3cd25a62e847be6de14930e194c17ecc7791d64763699ffb3"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libtsan.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libtsan.so.2.0.0",
+        "sha256": "c4df6f1474f1ba4fb388cd871249990ed8f60fb823943b3b6686d357a677a121"
+      },
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/libubsan.so",
+        "canonical_target": "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0",
+        "sha256": "49a09b3ea3c39a9220a7c747d818aa3c0b7447e7146c459571f2f20dae6b06b3"
+      }
+    ],
+    "gcc_inventory_only": [
+      {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/15/liblto_plugin.so",
+        "canonical_target": "/usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so",
+        "sha256": "2c272245c6b257d4ac2bdb01faaa9bbcfa8b62c43c952e07006dd30e098b1230"
+      }
+    ]
+  },
+  "wsl_changed_inventory_entries_verified_on_disk": 22,
+  "wsl_probe_tmp_absent_on_disk": true,
+  "source": {
+    "requested": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+    "checkout_at_build": "b29bac96dd5fedb967dc4146dad05196aceb8380",
+    "checkout_after_probes": "2335a6c38081707c7ac3e5c229ed2dcb1a937faa",
+    "post_probe_tracked_delta_counts": {
+      "macos_workflow": 0,
+      "macos_receipt_index": 1,
+      "macos_receipt_files": 412
+    },
+    "compiler_cli_probe_and_comparison_inputs_match": true
+  },
+  "core_build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-driver",
+      "--bin",
+      "xiao-core",
+      "-j",
+      "2"
+    ],
+    "profile_environment": {
+      "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    "windows": {
+      "target_dir": "D:/Temp/23c6-build/target-win",
+      "core": "D:/Temp/23c6-build/target-win/debug/xiao-core.exe",
+      "exit": 0,
+      "log": "windows-core-build.log"
+    },
+    "wsl": {
+      "target_dir": "/root/23c6-build/target",
+      "core": "/root/23c6-build/target/debug/xiao-core",
+      "exit": 0,
+      "log": "wsl-core-build.log"
+    }
+  },
+  "macos_separate_receipt": "../r8-bounds/macos-r8-v2/README.md",
+  "cleanup": "cleanup.json",
+  "checks": {
+    "windows_python_syntax": {
+      "log": "python-syntax-windows.log",
+      "exit": 0
+    },
+    "wsl_python_syntax": {
+      "log": "python-syntax-wsl.log",
+      "exit": 0
+    },
+    "windows_receipts": {
+      "log": "verify-windows.log",
+      "exit": 0
+    },
+    "wsl_receipts_with_filesystem": {
+      "log": "verify-wsl.log",
+      "exit": 0
+    },
+    "check-docs": {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "log": "check-docs.log"
+    },
+    "check-usedocs": {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "log": "check-usedocs.log"
+    },
+    "check-layout": {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "log": "check-layout.log"
+    },
+    "diff_check": {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit": 0,
+      "log": "diff-check.log"
+    }
+  },
+  "largest_evidence_file_bytes": 421574,
+  "all_evidence_files_less_than_1_mib": true
+}

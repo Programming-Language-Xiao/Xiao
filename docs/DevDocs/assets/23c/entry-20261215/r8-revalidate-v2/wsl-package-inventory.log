@@ -1,0 +1,31 @@
+binutils-x86-64-linux-gnu: /usr/lib/x86_64-linux-gnu/bfd-plugins/libdep.so
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/gprofng/libgp-collector.so
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/gprofng/libgp-collectorAPI.so
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/gprofng/libgp-heap.so
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/gprofng/libgp-iotrace.so
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/gprofng/libgp-sync.so
+libbinutils:amd64: /usr/lib/x86_64-linux-gnu/libbfd-2.46-system.so
+libctf-nobfd0:amd64: /usr/lib/x86_64-linux-gnu/libctf-nobfd.so.0
+libctf-nobfd0:amd64: /usr/lib/x86_64-linux-gnu/libctf-nobfd.so.0.0.0
+libctf0:amd64: /usr/lib/x86_64-linux-gnu/libctf.so.0
+libctf0:amd64: /usr/lib/x86_64-linux-gnu/libctf.so.0.0.0
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/libgprofng.so.0
+libgprofng0:amd64: /usr/lib/x86_64-linux-gnu/libgprofng.so.0.0.0
+libbinutils:amd64: /usr/lib/x86_64-linux-gnu/libopcodes-2.46-system.so
+libpango-1.0-0:amd64: /usr/lib/x86_64-linux-gnu/libpango-1.0.so.0
+libpango-1.0-0:amd64: /usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0
+libpangocairo-1.0-0:amd64: /usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0
+libpangocairo-1.0-0:amd64: /usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0
+libpangoft2-1.0-0:amd64: /usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0
+libpangoft2-1.0-0:amd64: /usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0
+libsframe3:amd64: /usr/lib/x86_64-linux-gnu/libsframe.so.3
+libsframe3:amd64: /usr/lib/x86_64-linux-gnu/libsframe.so.3.0.0
+Package upgrade records on 2026-12-17 for the listed paths:
+2026-12-17 13:55:58 upgrade libgprofng0:amd64 2.46-3ubuntu2.1 2.46-3ubuntu2.2
+2026-12-17 13:55:58 upgrade libctf0:amd64 2.46-3ubuntu2.1 2.46-3ubuntu2.2
+2026-12-17 13:55:59 upgrade libctf-nobfd0:amd64 2.46-3ubuntu2.1 2.46-3ubuntu2.2
+2026-12-17 13:55:59 upgrade libbinutils:amd64 2.46-3ubuntu2.1 2.46-3ubuntu2.2
+2026-12-17 13:56:00 upgrade libsframe3:amd64 2.46-3ubuntu2.1 2.46-3ubuntu2.2
+2026-12-17 13:56:11 upgrade libpangocairo-1.0-0:amd64 1.57.0-1 1.57.0-1ubuntu0.1
+2026-12-17 13:56:11 upgrade libpangoft2-1.0-0:amd64 1.57.0-1 1.57.0-1ubuntu0.1
+2026-12-17 13:56:11 upgrade libpango-1.0-0:amd64 1.57.0-1 1.57.0-1ubuntu0.1

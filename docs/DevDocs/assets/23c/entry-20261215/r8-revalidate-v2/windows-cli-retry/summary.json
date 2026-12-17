@@ -1,0 +1,189 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "case": "baseline",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\baseline.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib"
+      },
+      "exit": 0,
+      "elapsed_seconds": 49.01600000000326,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "b022e466133e9c37f671a4b6a3ef79c142aa153f16894f6db2bc1021e68643a9",
+      "exe_sha256": "04e00adeb1accb19eadc8b29e20f244dd2072621dde5f31ced79ab9c65a7fabd",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "candidate",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\candidate.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib"
+      },
+      "exit": 0,
+      "elapsed_seconds": 46.09399999998277,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "5ae6a47b1c475eef05f828fcb89c71fe80ccffc60452815fafe3a773896c788e",
+      "exe_sha256": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "repeat",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\candidate.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib"
+      },
+      "exit": 0,
+      "elapsed_seconds": 27.93800000002375,
+      "code": null,
+      "stage": null,
+      "cache_hit": true,
+      "identity_sha256": "5ae6a47b1c475eef05f828fcb89c71fe80ccffc60452815fafe3a773896c788e",
+      "exe_sha256": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "text-size",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\candidate.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\synthetic\\xiao_runtime.lib"
+      },
+      "exit": 2,
+      "elapsed_seconds": 21.375,
+      "code": "X11-CLI-OBF-007",
+      "stage": "link-text-size",
+      "old_exe_sha256_before": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "old_exe_sha256_after": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "no_ir": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "symlink-escape",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\candidate.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-vif2vh9v\\synthetic\\xiao_runtime.lib"
+      },
+      "exit": 2,
+      "elapsed_seconds": 21.28100000001723,
+      "code": "X11-CLI-OBF-003",
+      "stage": "link-input-outside-manifest-roots",
+      "old_exe_sha256_before": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "old_exe_sha256_after": "de13948a4866e9f441409ae48da0abcfe9c4d050eda1deb923472cc362f80028",
+      "no_ir": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    }
+  ],
+  "core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+  "baseline_core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+  "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+  "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "runtime_link_inputs_match_baseline": true,
+  "inventory_files_per_root": [
+    162,
+    8,
+    480,
+    15
+  ],
+  "oversize_fixture_bytes": 1048577,
+  "temporary_directory_removed": true
+}

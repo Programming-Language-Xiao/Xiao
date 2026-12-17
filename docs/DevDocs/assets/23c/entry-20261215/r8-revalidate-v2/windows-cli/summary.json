@@ -1,0 +1,35 @@
+{
+  "complete": false,
+  "records": [
+    {
+      "case": "baseline",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-6fn4plnd\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-6fn4plnd\\baseline.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib"
+      },
+      "exit": 70,
+      "elapsed_seconds": 11.01600000000326,
+      "code": "X11-CLI-OBF-003",
+      "stage": null
+    }
+  ],
+  "core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+  "baseline_core_sha256": "9f14daf12d6f1733045ce0dcbf84b418039c0f999ff9f7f811e48d0314e29ebb",
+  "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+  "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8"
+}

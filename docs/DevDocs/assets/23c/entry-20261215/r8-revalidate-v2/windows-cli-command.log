@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\r8-bounds\probe-cli.py", line 177, in <module>
+    main()
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261215\r8-bounds\probe-cli.py", line 108, in main
+    assert row["exit"] == 0, row
+           ^^^^^^^^^^^^^^^^
+AssertionError: {'case': 'baseline', 'argv': ['C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE', 'D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts', 'build', 'C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-6fn4plnd\\sub-iterator.xiao', '-o', 'C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-bounds-6fn4plnd\\baseline.exe', '-O0', '-sub', '--obf-seed', '1', '--json'], 'overrides': {'XIAO_CORE_PATH': 'D:\\Temp\\23c6-build\\xiao-core.exe', 'XIAO_RUNTIME_LIBRARY': 'D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib'}, 'exit': 70, 'elapsed_seconds': 11.01600000000326, 'code': 'X11-CLI-OBF-003', 'stage': None}

@@ -1,0 +1,187 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "case": "baseline",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-bounds-5x3g5yif/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-bounds-5x3g5yif/baseline",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 37.033520339999995,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "47d7abe08682bba7f37ce41f3ac979941121f48d5c0294308edcfa3c5823ab9d",
+      "exe_sha256": "28550033ce32cc694e1d462178a26df544d9c9cc315eea8a0cdf2e99f424f195",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "candidate",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-bounds-5x3g5yif/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-bounds-5x3g5yif/candidate",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 34.91210696899998,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "6d0301f78d15c7ba0c965e86beebe41ec21d808aa3d5d50c24054d8c5561148a",
+      "exe_sha256": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "repeat",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-bounds-5x3g5yif/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-bounds-5x3g5yif/candidate",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 31.313685739999983,
+      "code": null,
+      "stage": null,
+      "cache_hit": true,
+      "identity_sha256": "6d0301f78d15c7ba0c965e86beebe41ec21d808aa3d5d50c24054d8c5561148a",
+      "exe_sha256": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "text-size",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-bounds-5x3g5yif/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-bounds-5x3g5yif/candidate",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/tmp/xiao-r8-bounds-5x3g5yif/synthetic/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 21.20315385699996,
+      "code": "X11-CLI-OBF-007",
+      "stage": "link-text-size",
+      "old_exe_sha256_before": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "old_exe_sha256_after": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "no_ir": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "symlink-escape",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-bounds-5x3g5yif/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-bounds-5x3g5yif/candidate",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/tmp/xiao-r8-bounds-5x3g5yif/synthetic/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 19.883999485000004,
+      "code": "X11-CLI-OBF-003",
+      "stage": "link-input-outside-manifest-roots",
+      "old_exe_sha256_before": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "old_exe_sha256_after": "0913114df9c85e00497d32b05fe2e0a9d3c5a37b1ce5a0abe513d4c97770e302",
+      "no_ir": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    }
+  ],
+  "core_sha256": "f3d96a3950a4ef4ce4c195ee42f3c1d582649972f9d0efab0056a03ea0b2ed38",
+  "baseline_core_sha256": "764ff165b7b515f09cf2452ce021e29946385d13c6dffb9ad91bb728fa243860",
+  "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+  "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "runtime_link_inputs_match_baseline": true,
+  "inventory_files_per_root": [
+    2328,
+    226
+  ],
+  "oversize_fixture_bytes": 1048577,
+  "temporary_directory_removed": true
+}
