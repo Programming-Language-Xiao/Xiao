@@ -568,7 +568,12 @@ def main():
             "cleanup_files": cleanup.get("removed_files"),
             "cleanup_bytes": cleanup.get("bytes_removed"),
         },
-        "windows_crlf_conclusion": probe.get("windows_crlf_conclusion"),
+        "windows_crlf_conclusion": (
+            "本批固定 Windows opt 输出 CRLF/样本观察：final>64MiB 通常伴随 raw>64MiB 并可能先触发 "
+            "process.rs 的 .ll 大小守卫 time-or-memory-budget（不外推其它工具链/行尾/时序）；本批只主张 "
+            "raw/canonical/final 均 <64MiB 时由 final > input*128 触发 ir-growth-or-size（128× 分支），"
+            "不声称 Windows 触发 size 分支；历史 probe 旧全称措辞以本限域结论与 ERRATA.md 为准。"
+        ),
         "uncovered": [
             "本批仅运行 Windows；WSL/macOS 未在本批重跑（WSL 之前的 ir-growth-64m 结果仍为 final>64MiB 的 size 分支证据）",
             "本批固定 Windows opt 输出 CRLF/样本观察：final>64MiB 通常伴随 raw>64MiB 并可能先触发 process.rs 的 .ll 大小守卫 time-or-memory-budget（不外推其它工具链/行尾/时序）；本批只主张 raw/canonical/final 均 <64MiB 时的 128× 分支命中，不声称 Windows 触发了 size 分支",
