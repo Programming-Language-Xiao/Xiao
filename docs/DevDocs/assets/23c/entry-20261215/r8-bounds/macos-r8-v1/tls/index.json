@@ -1,0 +1,920 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "ci.json",
+      "bytes": 4197,
+      "sha256": "d720b1e617f6f4f5da2211b9d600231a3eee8c55a6ba0d152b71d3ac37fc048e"
+    },
+    {
+      "path": "omitted.json",
+      "bytes": 433,
+      "sha256": "a021d3d57df47b9b58b8127bb0ecf77c5a5c008036f3fac055ce1d09d622ee48"
+    },
+    {
+      "path": "probe/https-bcf-repeat.identity.json",
+      "bytes": 196189,
+      "sha256": "817d38b0eb4b0c85e87c2056253401e78125aa6e9574a619ee79cc8e19364078"
+    },
+    {
+      "path": "probe/https-bcf-repeat.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-bcf-repeat.stdout.log",
+      "bytes": 513,
+      "sha256": "76d07de813d4d742e11a3313268f9366acf8d1ac8cd92420b887f94f3ba7041c"
+    },
+    {
+      "path": "probe/https-bcf-tls-abrupt-after-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-bcf-tls-abrupt-after-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-abrupt-after-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-bcf-tls-abrupt-after-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-cancel.run.stderr.log",
+      "bytes": 209,
+      "sha256": "e0ea4e089b648831b23d907e75449542132323ee95ee4018ff1662b4069f1fb3"
+    },
+    {
+      "path": "probe/https-bcf-tls-cancel.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-close-notify-before-response-r0.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-bcf-tls-close-notify-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-close-notify-before-response-r1.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-bcf-tls-close-notify-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-fragmented-drain-r0.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-bcf-tls-fragmented-drain-r0.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-bcf-tls-fragmented-drain-r1.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-bcf-tls-fragmented-drain-r1.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-bcf-tls-success.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-bcf-tls-success.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-bcf-tls-truncated-before-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-bcf-tls-truncated-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-truncated-before-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-bcf-tls-truncated-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf-tls-untrusted.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-bcf-tls-untrusted.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-bcf.identity.json",
+      "bytes": 196189,
+      "sha256": "817d38b0eb4b0c85e87c2056253401e78125aa6e9574a619ee79cc8e19364078"
+    },
+    {
+      "path": "probe/https-bcf.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-bcf.stdout.log",
+      "bytes": 514,
+      "sha256": "c140a86f43465035e1339e0767f49c3413fa866aee73d9fd910c1395d8c45351"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-repeat.identity.json",
+      "bytes": 207099,
+      "sha256": "c8abcd452fd9759449e149e7e2df8b5fa119e30670061de5df4f6da5691373b2"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-repeat.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-repeat.stdout.log",
+      "bytes": 529,
+      "sha256": "3d257c1b86200841a175510bb765fcb6455254e073797f9c855eca67ce3152f2"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-abrupt-after-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-abrupt-after-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-abrupt-after-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-abrupt-after-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-cancel.run.stderr.log",
+      "bytes": 209,
+      "sha256": "e0ea4e089b648831b23d907e75449542132323ee95ee4018ff1662b4069f1fb3"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-cancel.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-close-notify-before-response-r0.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-close-notify-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-close-notify-before-response-r1.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-close-notify-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-fragmented-drain-r0.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-fragmented-drain-r0.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-fragmented-drain-r1.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-fragmented-drain-r1.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-success.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-success.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-truncated-before-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-truncated-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-truncated-before-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-truncated-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-untrusted.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub-tls-untrusted.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub.identity.json",
+      "bytes": 207099,
+      "sha256": "c8abcd452fd9759449e149e7e2df8b5fa119e30670061de5df4f6da5691373b2"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-bcf-sub.stdout.log",
+      "bytes": 530,
+      "sha256": "6654b0de48b16cf346ce060e438e047919c9e73eb69f5a77806c00d99eb10e71"
+    },
+    {
+      "path": "probe/https-fla-repeat.identity.json",
+      "bytes": 196164,
+      "sha256": "89480cef48f85b76f9a6997801ef0c73427c2b788991b71433ba496556301068"
+    },
+    {
+      "path": "probe/https-fla-repeat.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-repeat.stdout.log",
+      "bytes": 513,
+      "sha256": "4b4b4c6c0308168120dc0722219efc10b2998df8b77ae74914847667896bcc78"
+    },
+    {
+      "path": "probe/https-fla-tls-abrupt-after-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-tls-abrupt-after-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-abrupt-after-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-tls-abrupt-after-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-cancel.run.stderr.log",
+      "bytes": 209,
+      "sha256": "e0ea4e089b648831b23d907e75449542132323ee95ee4018ff1662b4069f1fb3"
+    },
+    {
+      "path": "probe/https-fla-tls-cancel.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-close-notify-before-response-r0.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-fla-tls-close-notify-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-close-notify-before-response-r1.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-fla-tls-close-notify-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-fragmented-drain-r0.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-tls-fragmented-drain-r0.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-fla-tls-fragmented-drain-r1.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-tls-fragmented-drain-r1.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-fla-tls-success.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla-tls-success.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-fla-tls-truncated-before-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-tls-truncated-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-truncated-before-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-tls-truncated-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla-tls-untrusted.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-fla-tls-untrusted.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-fla.identity.json",
+      "bytes": 196164,
+      "sha256": "89480cef48f85b76f9a6997801ef0c73427c2b788991b71433ba496556301068"
+    },
+    {
+      "path": "probe/https-fla.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-fla.stdout.log",
+      "bytes": 514,
+      "sha256": "8b7c59290cf098ae250d793873c6d093c9f8af69749769fa664f7f3d00e7a2eb"
+    },
+    {
+      "path": "probe/https-plain-tls-abrupt-after-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-plain-tls-abrupt-after-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-abrupt-after-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-plain-tls-abrupt-after-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-cancel.run.stderr.log",
+      "bytes": 209,
+      "sha256": "e0ea4e089b648831b23d907e75449542132323ee95ee4018ff1662b4069f1fb3"
+    },
+    {
+      "path": "probe/https-plain-tls-cancel.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-close-notify-before-response-r0.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-plain-tls-close-notify-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-close-notify-before-response-r1.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-plain-tls-close-notify-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-fragmented-drain-r0.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-plain-tls-fragmented-drain-r0.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-plain-tls-fragmented-drain-r1.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-plain-tls-fragmented-drain-r1.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-plain-tls-success.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-plain-tls-success.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-plain-tls-truncated-before-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-plain-tls-truncated-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-truncated-before-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-plain-tls-truncated-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain-tls-untrusted.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-plain-tls-untrusted.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-plain.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-plain.stdout.log",
+      "bytes": 2455,
+      "sha256": "e818528c0190476595a5aa961664382535af3a823a0dae0c10a8c2a6e67ef971"
+    },
+    {
+      "path": "probe/https-sub-repeat.identity.json",
+      "bytes": 195748,
+      "sha256": "ab2ebe0d16c5d7a676a5896215ee59bc999dc5455ed56850411348c5b2d6144a"
+    },
+    {
+      "path": "probe/https-sub-repeat.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-sub-repeat.stdout.log",
+      "bytes": 513,
+      "sha256": "bcf58cdbbed47020fc02c06295887c55bbd0c4f18cd77c08a45f0f5340958c9a"
+    },
+    {
+      "path": "probe/https-sub-tls-abrupt-after-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-sub-tls-abrupt-after-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-abrupt-after-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-sub-tls-abrupt-after-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-cancel.run.stderr.log",
+      "bytes": 209,
+      "sha256": "e0ea4e089b648831b23d907e75449542132323ee95ee4018ff1662b4069f1fb3"
+    },
+    {
+      "path": "probe/https-sub-tls-cancel.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-close-notify-before-response-r0.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-sub-tls-close-notify-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-close-notify-before-response-r1.run.stderr.log",
+      "bytes": 226,
+      "sha256": "acafaad157be8e2a0dc945c6a85aa2520d9efc801c45d2fe76f969796fb47f2e"
+    },
+    {
+      "path": "probe/https-sub-tls-close-notify-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-fragmented-drain-r0.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-sub-tls-fragmented-drain-r0.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-sub-tls-fragmented-drain-r1.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-sub-tls-fragmented-drain-r1.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-sub-tls-success.run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-sub-tls-success.run.stdout.log",
+      "bytes": 37,
+      "sha256": "307fdeb60fb4eb5c52f80dc9ff853aa69e550f81c54b62401e267d5a4d90d62d"
+    },
+    {
+      "path": "probe/https-sub-tls-truncated-before-response-r0.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-sub-tls-truncated-before-response-r0.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-truncated-before-response-r1.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-sub-tls-truncated-before-response-r1.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub-tls-untrusted.run.stderr.log",
+      "bytes": 225,
+      "sha256": "d3c5469d7664542bf9788e0f6a8fd6aeeb8f5adb83e6c3516f8b805e1229d1e7"
+    },
+    {
+      "path": "probe/https-sub-tls-untrusted.run.stdout.log",
+      "bytes": 8,
+      "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b"
+    },
+    {
+      "path": "probe/https-sub.identity.json",
+      "bytes": 195748,
+      "sha256": "ab2ebe0d16c5d7a676a5896215ee59bc999dc5455ed56850411348c5b2d6144a"
+    },
+    {
+      "path": "probe/https-sub.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/https-sub.stdout.log",
+      "bytes": 514,
+      "sha256": "15109426edb17083e8bfee6a695a9500836b708292ba1f30d9ff0fa1d793bf94"
+    },
+    {
+      "path": "probe/https.xiao",
+      "bytes": 547,
+      "sha256": "8c8667f7d17b2c443ae23e96a350e70262f5860e5756083afd7609efaff69d05"
+    },
+    {
+      "path": "probe/native-tls-denied-fla-bcf-sub.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/native-tls-denied-fla-bcf-sub.stdout.log",
+      "bytes": 323,
+      "sha256": "0752c3d7919344ef23164cfbb7bedd5e7f7cad72d72618589d4bbe2a404396a3"
+    },
+    {
+      "path": "probe/native-tls-denied-sub.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe/native-tls-denied-sub.stdout.log",
+      "bytes": 323,
+      "sha256": "62327a7f4af1d44acc62bed25645e0bef01e13e041e64b60a88627dd7f341a11"
+    },
+    {
+      "path": "probe/summary.json",
+      "bytes": 91815,
+      "sha256": "0b04569206c26737c25ffe7c5d7454a0f7466185a8306789097cdfb82f822d59"
+    },
+    {
+      "path": "probe/tls-peer-config.json",
+      "bytes": 1192,
+      "sha256": "aa8ac6f538f2536aba39b5a18120a1383ed352b0f89136d4a2f293b85e9cc8c5"
+    },
+    {
+      "path": "probe/untrusted-public.pem",
+      "bytes": 3861,
+      "sha256": "1834cc3cd7ef952662e9f4d9315c8c17da282e177118466978b8d73e41e7abdf"
+    },
+    {
+      "path": "probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "probe.stdout.log",
+      "bytes": 261,
+      "sha256": "73932bb779da376b173cf6da0579137a07fd203778541c036056cdd412170f24"
+    },
+    {
+      "path": "setup/1-apply.patch",
+      "bytes": 451,
+      "sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b"
+    },
+    {
+      "path": "setup/2-apply.patch",
+      "bytes": 7900,
+      "sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    },
+    {
+      "path": "setup/CMakeCache.txt",
+      "bytes": 36407,
+      "sha256": "1d403a72f0ecc68ef3ea1bea69c591d8afc22372daf5720bf1df8cf8b9fd00e1"
+    },
+    {
+      "path": "setup/brew-dependencies.txt",
+      "bytes": 2147,
+      "sha256": "b52477ea5d9492c97429913c15120da175eb66be47d7f179e669b15ae569c02d"
+    },
+    {
+      "path": "setup/brew-dependency-formulae.json",
+      "bytes": 29096,
+      "sha256": "d6d6b2df9e0529d9f212dfa9f379af892cd2f4d5d16c065f8f29dc8971345e48"
+    },
+    {
+      "path": "setup/brew-dependency-scope.json",
+      "bytes": 417,
+      "sha256": "84632c547f315fad551787a5529599c0ecde7ec322fe010f0b86f6ea0f2aa071"
+    },
+    {
+      "path": "setup/brew-lld.json",
+      "bytes": 5076,
+      "sha256": "5d8b4f2c437bfd2b29cc9de9415fc312c5ab63aa622a4ccf7782d682fb2e2321"
+    },
+    {
+      "path": "setup/brew-llvm.json",
+      "bytes": 6504,
+      "sha256": "92d10bc0a0d99a6fa201c5c2ac5b701b570600a998133d42c1e49150160084f8"
+    },
+    {
+      "path": "setup/bun-install.log",
+      "bytes": 107,
+      "sha256": "5d2ad849b2d64e793f849a8ddf231e0695560e9584a01e38d7018a4abb570290"
+    },
+    {
+      "path": "setup/cargo.stderr.log",
+      "bytes": 3984,
+      "sha256": "aad518bd85ddc4ddaac573117580161ee894e2231bb91cfad9dba3aff759ce6c"
+    },
+    {
+      "path": "setup/cargo.stdout.log",
+      "bytes": 92178,
+      "sha256": "fcc8b3056dc7b504e66ddfe65b94f8db41f9bfa5d7c420a642598c2938099a2b"
+    },
+    {
+      "path": "setup/compiled-macos-manifest.json",
+      "bytes": 4966,
+      "sha256": "360fe7ad30fd2d3c695de398f8372833da9ba15c6d5c2e7bec881c9d45dfad03"
+    },
+    {
+      "path": "setup/core-build.log",
+      "bytes": 9154,
+      "sha256": "2bdd98c0e6f7f7f789130197158919541679897b7b3232f0574926efbf445338"
+    },
+    {
+      "path": "setup/core-sha256.txt",
+      "bytes": 142,
+      "sha256": "658d9fc1af2859304c03a935a75d0b1fe643f05ae7287962224bfdebf376dc86"
+    },
+    {
+      "path": "setup/dependencies.json",
+      "bytes": 23222,
+      "sha256": "70953d11c95859253db6aa647a5daab7145d4231417ba479adb487217e8cd2d3"
+    },
+    {
+      "path": "setup/dependency-roots.json",
+      "bytes": 1793,
+      "sha256": "5e2eda6e1f7449631d08ae5dda32de719910f71e253860683613e08b561d4859"
+    },
+    {
+      "path": "setup/fixed-runtime-formula-closure.json",
+      "bytes": 2313,
+      "sha256": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17"
+    },
+    {
+      "path": "setup/fixture-archives.json",
+      "bytes": 1899,
+      "sha256": "ad80f90aff359cc4c7370be5977106747e82f5656669e71e071c53ec02978d1d"
+    },
+    {
+      "path": "setup/fixture-command.log",
+      "bytes": 2644,
+      "sha256": "179e4b421af54fbf86d493f37149531aa3684303f0a52bbb3a33517b804797e0"
+    },
+    {
+      "path": "setup/host.json",
+      "bytes": 994,
+      "sha256": "8e3d15af15e82eca571d1fe009a8d8e3159533b2ae10136080eb969d16e8d7dd"
+    },
+    {
+      "path": "setup/linker-identity.json",
+      "bytes": 1064,
+      "sha256": "bd5b546abd17edc51605fd38747e5399cd7c85c233963d5b047a386d541607ca"
+    },
+    {
+      "path": "setup/lld-file-inventory.txt",
+      "bytes": 2534,
+      "sha256": "8373f6e4a051a68141477b0ac3a66de03e77717ed4f8e8f85ff1101cc79de82d"
+    },
+    {
+      "path": "setup/lld-library-ownership.json",
+      "bytes": 3237,
+      "sha256": "f631e7406a43c44996b3c8af4b081b972e51c80f66d7abfb904e2bf1d9f7e4a4"
+    },
+    {
+      "path": "setup/materialization-identity.json",
+      "bytes": 1686,
+      "sha256": "f0dd75c155200ef23e59840ad936159c5fb4ae5fd62e4f216c519f4324a1de79"
+    },
+    {
+      "path": "setup/observer-tools-before-build.json",
+      "bytes": 2761,
+      "sha256": "93ef05ce235386b01c6fec47617d597232a11a62a6c939c3027e2d80256c3931"
+    },
+    {
+      "path": "setup/prepare.log",
+      "bytes": 69247,
+      "sha256": "40dc27fcc5228e05e2859a7f68f92d80f452344f279e0f5dafcfd5c2eaccc1d4"
+    },
+    {
+      "path": "setup/source-files.json",
+      "bytes": 62144,
+      "sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e"
+    },
+    {
+      "path": "setup/source-identity.json",
+      "bytes": 678,
+      "sha256": "69e6c43a26fdd7701e7b19ced935b57aedf8d4195e7f7b4ac370a06aea190557"
+    },
+    {
+      "path": "setup/startup-object-probe.json",
+      "bytes": 1062,
+      "sha256": "fff48c20ef67ca8315ac8b0b767e1fcead5621e34c0a4e997889201212c7ddda"
+    },
+    {
+      "path": "setup/tapi-samples.json",
+      "bytes": 45642,
+      "sha256": "c4e39aa8d8acb8ace245d91165337340395a3625166fb6e2c8a0b1976b3f87ca"
+    },
+    {
+      "path": "setup/tool-versions.txt",
+      "bytes": 729,
+      "sha256": "f721bd7ca12889baf7036dc4fad4042ea7180a6bca1ff8b3e76ed69b03231492"
+    },
+    {
+      "path": "setup/xollvm-observation.patch",
+      "bytes": 7900,
+      "sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 4455,
+      "sha256": "a440c7f64251bcedf3a68670b0b2d1c8d7b3b7eec68df1920f3da01dd5941974"
+    },
+    {
+      "path": "verify.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verify.stdout.log",
+      "bytes": 404,
+      "sha256": "2b8b995500862a93df2f180e2dff1a7a434993e51eeead627ab027adaba7c667"
+    }
+  ]
+}
