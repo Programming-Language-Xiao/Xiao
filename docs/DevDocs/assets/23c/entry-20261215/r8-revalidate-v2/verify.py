@@ -60,6 +60,8 @@ def verify_platform(name, directory, historical_counts, manifest):
     for row in rows:
         case = row["case"]
         stdout = load(raw / f"{case}.stdout.log")
+        stderr_path = raw / f"{case}.stderr.log"
+        assert stderr_path.is_file() and stderr_path.read_bytes() == b"", stderr_path
         assert row["argv"][2] == "build"
         assert row["argv"][-5:] == ["-O0", "-sub", "--obf-seed", "1", "--json"]
         assert (raw / f"{case}.run.stdout.log").read_bytes() == b"1\n"
@@ -183,6 +185,8 @@ def main():
     assert not initial["complete"] and len(initial["records"]) == 1
     failed = initial["records"][0]
     raw = load(HERE / "windows-cli/baseline.stdout.log")
+    failed_stderr = HERE / "windows-cli/baseline.stderr.log"
+    assert failed_stderr.is_file() and failed_stderr.read_bytes() == b"", failed_stderr
     assert (failed["exit"], failed["code"], failed["stage"]) == (70, "X11-CLI-OBF-003", None)
     assert (raw["exit_code"], raw["code"]) == (failed["exit"], failed["code"])
 

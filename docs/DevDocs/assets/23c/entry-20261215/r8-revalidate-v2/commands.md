@@ -5,7 +5,7 @@
 
 ```powershell
 $source = '87bbf683a1b3c31bed6d058ca668ba03e7d21a94'
-git -c core.safecrlf=false diff --quiet $source -- . ':(exclude).github/workflows/ollvm-macos-tls.yml'
+git -c core.safecrlf=false diff --quiet $source -- core/rust cli docs/DevDocs/assets/23c/entry-20261215/r8-bounds/probe-cli.py docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao
 if ($LASTEXITCODE -ne 0) { throw 'Compiler or probe inputs differ from the requested source' }
 $r8Run = Join-Path $env:TEMP "xiao-r8-reproduce-$([guid]::NewGuid())"
 New-Item -ItemType Directory -Path $r8Run | Out-Null
