@@ -1,0 +1,53 @@
+name: macOS SDK symlink diagnostic (temporary)
+
+on:
+  push:
+    branches: [codex/23a-ollvm-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: List SDK usr/lib symlinks escaping canonical root
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          sdk = subprocess.check_output(['xcrun', '--show-sdk-path'], text=True).strip()
+          raw = pathlib.Path(sdk) / 'usr' / 'lib'
+          root = raw.resolve()
+          print('sdk=', sdk)
+          print('raw=', raw)
+          print('canonical_root=', root)
+          esc = []
+          dirs = []
+          count = 0
+          links = 0
+          for dirpath, dirnames, filenames in os.walk(raw, followlinks=False):
+              for name in list(dirnames) + filenames:
+                  p = pathlib.Path(dirpath) / name
+                  try:
+                      if p.is_symlink():
+                          links += 1
+                          target = p.resolve()
+                          if not str(target).startswith(str(root) + os.sep) and target != root:
+                              esc.append((str(p.relative_to(raw)), str(p.readlink()), str(target), target.is_file(), target.is_dir()))
+                          if target.is_dir():
+                              dirs.append((str(p.relative_to(raw)), str(p.readlink())))
+                      else:
+                          count += 1
+                  except Exception as e:
+                      esc.append((str(p), 'ERR', repr(e), False, False))
+              if count + links > 50000:
+                  break
+          print('files=', count, 'links=', links, 'escaping=', len(esc), 'dir_links=', len(dirs))
+          for row in esc[:100]:
+              print('ESC', row)
+          for row in dirs[:50]:
+              print('DIRLINK', row)
+          PY
