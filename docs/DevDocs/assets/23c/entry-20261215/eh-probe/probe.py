@@ -331,6 +331,9 @@ def main():
             case.get("build") == "success" and case.get("cli") in ("success", "rejected")
             for case in summary["cases"].values()
         ), summary["cases"]
+        assert summary["cases"]["dwarf"]["cli"] == "success", summary["cases"]["dwarf"]
+        assert summary["cases"]["sjlj"]["cli"] == "rejected"
+        assert summary["cases"]["sjlj"].get("eh_loader_rejection_observed") is True
         summary.update(complete=True, fixed_sources_and_materials_match_before_after=True)
     finally:
         temp.cleanup()

@@ -5,7 +5,7 @@
 ```powershell
 git branch --show-current
 git rev-parse HEAD
-git -c core.safecrlf=false diff --quiet 462f44d6 -- .cargo/config.toml core/rust cli package.json bun.lock tsconfig.json docs/DevDocs/assets/23b/entry-20261213/probe-cli.py docs/DevDocs/assets/23b/entry-20261213/source-files.json docs/DevDocs/assets/23b/entry-20261213/source-identity.json docs/DevDocs/assets/23c/entry-20261215/r8-bounds/probe-cli.py
+git -c core.safecrlf=false diff --quiet 462f44d6 -- .cargo/config.toml core/rust cli package.json bun.lock tsconfig.json docs/DevDocs/assets/23b/entry-20261213/probe-cli.py docs/DevDocs/assets/23b/entry-20261213/source-files.json docs/DevDocs/assets/23b/entry-20261213/source-identity.json docs/DevDocs/assets/23c/entry-20261214/semantics/sources/control.xiao docs/DevDocs/assets/23c/entry-20261215/r8-bounds/probe-cli.py
 ```
 
 WSL Ubuntu-26.04 使用本机留存的固定源目录、LLVM SDK 和 B8 fixture Runtime。
@@ -17,7 +17,7 @@ ulimit -c 0
 export PATH=/root/23b2-tools/bun-linux-x64:/root/.cargo/bin:$PATH
 export PYTHONDONTWRITEBYTECODE=1
 receipt=$(mktemp -d)
-python3 \
+python3 docs/DevDocs/assets/23c/entry-20261215/eh-probe/probe.py \
   --source /root/23c1e-linux/source \
   --sdk /root/23fix-sdk/LLVM-23.1.7-Linux-X64 \
   --runtime /root/23c2b-fixture-linux/libxiao_runtime.a \
