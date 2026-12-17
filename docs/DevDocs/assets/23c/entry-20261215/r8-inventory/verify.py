@@ -59,7 +59,9 @@ def check_receipt(script_dir):
         assert snap["archive_sha256"] == canonical_archive_sha
         assert snap.get("archive_sha256_original_crlf") == crlf_archive_sha
     else:
-        # Legacy original receipt recorded only the CRLF archive digest.
+        # Legacy original receipt recorded only the CRLF archive digest and
+        # must not be mixed with modern canonical/original fields.
+        assert set(snap) == {"head", "scope", "archive_sha256"}, snap.keys()
         assert snap["archive_sha256"] == crlf_archive_sha
     assert summary["platform"] == "WSL Linux x86_64"
     assert summary["complete"] is True

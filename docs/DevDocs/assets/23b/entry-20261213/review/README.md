@@ -945,3 +945,95 @@ R4 仍缺 Windows/macOS 实际 EH 装载负例、成功装载后的跨模块异�
 - **C36 · `closed`。** 受控复测让四个 configure 子进程退出 1，构建探针退出 1 并保存 `complete=false` 和四项失败。CLI 读取该回执后退出 1，固定基线未启动。归档中含成功候选的状态通过构建完成判定。[构建判定](../../../23c/entry-20261215/win-eh/probe-build.py#L255) · [CLI 回执准入](../../../23c/entry-20261215/win-eh/probe-cli.py#L49)
 
 远端分支指向 `0f91e222`。`88dce9e4`、`b7e8cb39` 本地领先两笔，按 SHA 查询尚无 Actions run。R4 为 `partially_closed`，Windows EH 装载负例为 `not_run`。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。
+
+## 23C-REVIEW-14 · 2026-12-18 · c5b77c8f
+
+**采纳 WSL 库存条目、目录深度和单文件元数据长度的实际 CLI 拒绝证据。R8 维持 `partially_closed`。** 证据由 `c5b77c8f` 导入，候选 core 的源码快照为 `75a65a71`。独立复算 `.cargo/config.toml`、`core/rust`、`stdlib` 的 Git tar 摘要，与回执一致。原清单和样本的摘要匹配，候选清单只在 `link_directories` 前置一个夹具根。原两个固定根及 14 项固定物料逐项一致，Runtime 摘要也已现场复算。构建日志记载 227.618 s、退出 0。共享 target 中留存的 core SHA 与归档一致，且包含候选清单原字节。产品及历史 R8 证据路径的 Git 内容一致。[候选清单](../../../23c/entry-20261215/r8-inventory/candidate-linux.json) · [构建日志](../../../23c/entry-20261215/r8-inventory/wsl-core-build.log)
+
+独立复跑复制了同 SHA 的 core，并临时恢复清单绑定的夹具路径。五次均走实际 Bun CLI `-O0 -sub --obf-seed 1`。归档的 20 份 CLI 和执行输出流亦逐一核对。空夹具基线记录 miss→hit、一次 SUB 变换，以及一致的身份和 EXE SHA。三个根的文件数为 0、2,328、226，后两根逐项匹配既有 WSL 回执。重跑的身份和 EXE SHA 与归档一致，原 `success.json` 的摘要也已重算。[原始回执](../../../23c/entry-20261215/r8-inventory/summary.json)
+
+| 夹具 | 归档耗时 | 归档及独立重跑结果 |
+| --- | ---: | --- |
+| 20,001 个扁平空文件 | 18.050 s | exit 2，`OBF-007/identity-resource-budget` |
+| 17 层目录，根深度为 0 | 18.100 s | exit 2，`OBF-007/identity-directory-depth` |
+| 2,147,483,649 B 稀疏文件，`st_blocks=0` | 18.166 s | exit 2，`OBF-007/identity-resource-budget` |
+
+库存先访问夹具根。第 20,001 个目录项在枚举中超出计数，深度判定在进入第 17 层时触发。稀疏文件的长度超过 2 GiB，源码在打开文件前检查元数据。该用例覆盖长度快拒，累计读取达到 2 GiB 的路径仍待实测。三次拒绝均保留旧 EXE 和成功缓存，旧 EXE 继续退出 0、输出 `1\n`，无新增 IR/BC 或 staging 残留。复跑的临时夹具和工作目录均已删除，共享 target 的 core SHA 复核一致。RSS 仅按进程树 VmRSS 求和抽样，25 ms 是轮询休眠，实际每个有效样本约 26.8–26.9 ms。共享页可重复计入，整构建 RSS 硬上限仍待验证。[目录预算](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L234) · [元数据检查](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L103) · [清理回执](../../../23c/entry-20261215/r8-inventory/cleanup.json)
+
+40 个证据 Git blob 共 920,201 B，最大 421,611 B，文档链接可解析。截至 19:35 UTC，workspace gates `50137345070` 仍在运行。[workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+- **C38 · 低，开放。** 在 `c5b77c8f` 执行文档中的隔离收据复现，`probe.py` 在候选构建前因要求 HEAD 精确等于 `75a65a71` 而退出 1。产生证据的提交中没有该探针。默认 `verify.py` 在证据提交上也因同一 HEAD 要求退出 1。Windows 和 WSL 用 `--skip-git-status` 可以离线读收据。当前文档复现入口缺少在证据提交上保留已确认生产源码的做法。[探针](../../../23c/entry-20261215/r8-inventory/probe.py#L172) · [核验器](../../../23c/entry-20261215/r8-inventory/verify.py#L275) · [复现命令](../../../23c/entry-20261215/r8-inventory/commands.md)
+- **C39 · 中，开放。** 在独立副本中，分别改源码 tar 摘要、拒绝用例的 pass 与 core 路径、基线缓存记录 SHA，或同时改两份基线身份中的 Runtime SHA，保留发布摘要。每种改动执行 `verify.py --skip-git-status` 均退出 0 并报告 `status=ok`。核验器没有将这些字段与生产提交、实际 argv、发布身份 SHA 或缓存记录交叉核对。缺口影响自动验据，归档原件和本轮重跑已独立核对。[核验器](../../../23c/entry-20261215/r8-inventory/verify.py#L86) · [结构化复审](review.json)
+
+R8 剩余 64 根和 65,536 次查找的 CLI 耗尽、累计字节读取、精确允许侧、Windows/macOS 对应用例、独立脚本引用与原生输入边界、阻塞 I/O 与整构建 RSS。R2 依赖及缓存闭包、R3 受信本地 TOCTOU 和 rustc 身份、R5 来源许可、签名与具名终审仍为高残余阻断。R4 的 EH、macOS 1B 与完整故障矩阵，以及 R7 的 TAPI/系统 dylib 闭包继续待补。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收和发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-14b · 2026-12-18 · 9e4062ad
+
+**C38、C39 仍开放，新增低严重度 C40、C41。** 本提交改动探针与核验器两份脚本，批次其余 38 个 Git blob 与 `c5b77c8f` 一致。Windows 和 WSL 用 `--skip-git-status` 均通过原件核验。本轮复测了入口、归档和反例，实际 CLI 覆盖依据 REVIEW-14 的独立重跑。[结构化复审](review.json)
+
+- **C38 · 低，`remains`。** 精确 HEAD 限制已解除。WSL 本地文件系统的隔离检出在 `9e4062ad` 通过比较，生成与归档摘要相同的 `75a65a71` 源码 tar，并走到 Cargo 调用点。复测在调用前结束。文档使用的 `/mnt/d` 工作树在新 `git diff` 守卫处超时 60 秒。Windows 的干净检出使用 `core.autocrlf=true` 时，候选清单被转换为 CRLF，默认核验在清单 SHA 处退出 1。在临时检出中保留归档的候选清单和运行输出的 LF 后，默认核验退出 0，构建输入和 Git 清洁检查均通过。单独切换 `core.autocrlf` 也改变相同提交重算的源码 tar 摘要。复现说明需要提供可用的工作目录，并明确归档与证据字节的换行规则。[探针守卫](../../../23c/entry-20261215/r8-inventory/probe.py#L169) · [候选清单核验](../../../23c/entry-20261215/r8-inventory/verify.py#L64) · [命令](../../../23c/entry-20261215/r8-inventory/commands.md)
+- **C39 · 中，`remains`。** 在独立副本中分别改动源码 tar 摘要、拒绝用例的 pass 或 core 路径、两份身份中的 Runtime 摘要，修正版均退出 1。错误的缓存 artifact 摘要也被拒绝。仅将 `success.json` 摘要替换为另一串 64 位十六进制文本时，核验仍退出 0，报告 `status=ok`。原始摘要可由基线身份、缓存键和 EXE 摘要按产品记录格式重算，已验证与归档一致。[缓存核验](../../../23c/entry-20261215/r8-inventory/verify.py#L179) · [产品成功记录](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs#L603)
+- **C40 · 低，开放。** 隔离检出只改 `sub-iterator.xiao`，探针的源码比较仍退出 0。只改 Cargo 清单会被拒绝。探针从工作树复制该样本，生成的 `head` 仍标为 `75a65a71`。实际输入比较应覆盖该样本。[源码比较](../../../23c/entry-20261215/r8-inventory/probe.py#L169) · [样本复制](../../../23c/entry-20261215/r8-inventory/probe.py#L400)
+- **C41 · 低，开放。** 只模拟核验器的生产版本 `git diff --quiet` 超时，其他 Git 调用正常执行，核验仍返回 `status=ok` 和完整 Git 检查通过标记。`run_git()` 的超时返回值在这个调用点未检查。应让超时导致核验退出或明确报告比较未完成。[Git 核验](../../../23c/entry-20261215/r8-inventory/verify.py#L298)
+
+`c5b77c8f` 已在远端，workspace gates `50137345070` 已通过。`9e4062ad` 本地领先一笔，按 SHA 查询尚无 Actions run。R8 仍为 `partially_closed`。库存允许侧、累计读取、根数与查找上限、其他平台和整构建资源边界仍待补证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断。完整 23B、23C 签收与发布授权均为 `false`。[workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+## 23C-REVIEW-14c · 2026-12-18 · 9e4062ad 工作树
+
+**C39、C40、C41 在本次核对的工作树中关闭，C38 仍开放。本轮未发现独立新问题。** 实际 HEAD 为 `9e4062ad`。本轮复核了该工作树中的 `probe.py`、`verify.py` 和新增的 `.gitattributes`。结构化记录保存了三份文件的 SHA-256。批次其余 38 个 Git blob 与 `c5b77c8f` 一致。[结构化复审](review.json)
+
+- **C38 · 低，`remains`。** WSL 实际 `/mnt/d` 工作树的源码比较在 26.602 s 内退出 0，`75a65a71` 的源码 tar 摘要与归档一致，探针走到 Cargo 调用点。复测在启动 Cargo 前结束。Windows 隔离检出应用本轮规则后，候选清单保持原 SHA，`baseline-miss.run.stdout.log` 仍被 `core.autocrlf=true` 转成 `310d0a`，原始字节为 `310a`，核验退出 1。同一生产提交在 `core.autocrlf=true` 与 `false` 下重算的 tar SHA 也仍不同。已有 LF 原件的工作树通过内容核验。关闭 C38 还需要让原始运行日志和生产归档的字节规则在复现环境中一致。[证据属性](../../../23c/entry-20261215/r8-inventory/.gitattributes) · [原始流核验](../../../23c/entry-20261215/r8-inventory/verify.py#L140)
+- **C39 · `closed`。** 按产品格式重算的 `success.json` SHA 与归档一致。只替换为另一串合法十六进制摘要时，新核验退出 1。归档摘要、拒绝用例的 pass 或 core 路径、缓存 artifact 摘要和内嵌 Runtime 摘要的反例也均被拒绝，恢复原件后退出 0。[缓存核验](../../../23c/entry-20261215/r8-inventory/verify.py#L182)
+- **C40 · `closed`。** 隔离检出中只改动 `sub-iterator.xiao`，探针和核验器的生产输入比较均退出 1。[探针比较](../../../23c/entry-20261215/r8-inventory/probe.py#L169) · [核验器比较](../../../23c/entry-20261215/r8-inventory/verify.py#L315)
+- **C41 · `closed`。** 只模拟核验器的 Git 比较发生 120 秒超时，触发 `git diff timed out`，程序在查询 Git 状态前停止，未输出 `status=ok`。[超时判定](../../../23c/entry-20261215/r8-inventory/verify.py#L320)
+
+远端分支指向 `c5b77c8f`，其 workspace gates `50137345070` 已通过。本地 `9e4062ad` 尚无 Actions run，本轮工作树修正待提交、推送后核对 CI。R8 为 `partially_closed`，结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。[原证据 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+## 23C-REVIEW-14d · 2026-12-18 · 9e4062ad 工作树
+
+**C38、C39 仍开放。C40、C41 复测通过。** 复审时实际 HEAD 为 `9e4062ad`，四份修正在工作树中。结构化记录列出对应的文件 SHA-256。原始收据的 `archive_sha256` 保留 `0864e3a0…`，汇总只新增 LF 摘要和说明。隔离检出核对了 37 份原始证据文件的字节。[结构化复审](review.json) · [归档摘要](../../../23c/entry-20261215/r8-inventory/summary.json#L287)
+
+- **C38 · 低，`remains`。** Windows 启用新属性后，`core.autocrlf=true` 下原始 stdout 保留 `310a`，候选清单的 SHA 与归档一致。Windows 和 WSL 在两种 `core.autocrlf` 设置下均重算出相同的 LF tar SHA `af999301…`。新版收据在 CRLF 固定清单的 Windows 检出及 WSL 共享工作树通过 `--skip-git-status` 核验。WSL 探针的源码比较耗时 27.267 s，归档耗时 19.405 s，候选清单与准备交给 Cargo 的文件逐字节相同。复测在 Cargo 调用前结束并清理临时目录。[证据属性](../../../23c/entry-20261215/r8-inventory/.gitattributes) · [探针](../../../23c/entry-20261215/r8-inventory/probe.py#L277)
+- **C38 剩余复现缺口。** 在隔离目录换回 `c5b77c8f` 原始 `summary.json`，新版核验退出 1。回退读取的是原 CRLF SHA，实际重算仍用 LF。保留新版收据并用 `core.autocrlf=false` 检出时，默认核验也退出 1。此时 tar 比较通过，`fixed_manifest_sha256` 比较使用工作树的 LF 字节 `e0ae1dc1…`，原收据记录的是 CRLF 字节 `d7180166…`。两处均影响收据复现，归入 C38。[核验器](../../../23c/entry-20261215/r8-inventory/verify.py#L42)
+- **C39 · 中，`remains`。** 重建的 `success.json` SHA 与归档一致。分别替换成功缓存记录摘要或 canonical tar SHA，核验均退出 1。只将 `snapshot.archive_sha256` 改为 64 个零并保留正确的 LF 摘要时，核验退出 0 并报告 `status=ok`。新字段在场时，核验只比较 LF 摘要，仍会接受错误的实际构建归档摘要。归档原值已独立复算一致。此缺口归入 C39。[归档核验](../../../23c/entry-20261215/r8-inventory/verify.py#L48) · [缓存核验](../../../23c/entry-20261215/r8-inventory/verify.py#L189)
+- **C40、C41 · `closed`。** 只改 `sub-iterator.xiao`，探针与核验器的实际 `git diff --quiet` 均退出 1。模拟核验器的 120 s 比较超时，触发 `git diff timed out` 并在 Git 状态查询前结束，stdout 为空。[探针比较](../../../23c/entry-20261215/r8-inventory/probe.py#L169) · [核验器比较](../../../23c/entry-20261215/r8-inventory/verify.py#L321)
+
+两份工作树脚本仍是 CRLF。`* -text` 生效后，库存目录的 `git diff --check` 对这些行报告尾随空白。既有 `verify-windows.log` 的 Git blob 相同，本地旧检出仍有一处 CRLF。待中枢提交后在干净检出验证默认入口和 Git 清洁检查。远端分支指向 `c5b77c8f`，workspace gates `50137345070` 已通过。`9e4062ad` 尚无 Actions run，工作树修正待提交、推送后核对 CI。[原证据 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+R8 为 `partially_closed`。库存允许侧、累计读取、根数与查找上限、Windows/macOS 对应实测、阻塞 I/O 和整构建资源边界仍待补。R2、R3、R5 的高风险及 R4、R7 的剩余证据缺口见 REVIEW-14。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收和发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-14e · 2026-12-18 · d996edcc
+
+**C38、C39 仍开放，C40、C41 保持关闭。** 复审对象为已提交的 `d996edcc`。与 `c5b77c8f` 比较，除探针、核验器与摘要字段外，37 份原证据文件的 Git blob 一致。新版回执保留了原 CRLF 归档摘要，Windows 和 WSL 均重算出与回执相同的 LF 摘要 `af999301…` 和 CRLF 摘要 `0864e3a0…`。提交的 `git diff --check` 通过。[结构化复审](review.json) · [归档摘要](../../../23c/entry-20261215/r8-inventory/summary.json#L287)
+
+- **C38 · 低，`remains`。** Windows 两份干净隔离检出分别使用 `core.autocrlf=true` 和 `false`，默认核验均退出 0，Git 清洁检查通过。两份检出均保持 35 份日志及 JSON 的原始字节，运行 stdout 为 `310a`。固定清单的 LF 和 CRLF 表示均通过摘要核对。WSL 共享工作树以 `--skip-git-status` 核验也退出 0。将 `summary.json` 换成 `c5b77c8f` 原始版本后，两个 Windows 检出均退出 1。原收据仅在 `archive_sha256` 记录 CRLF 摘要，回退仍要求该字段等于 LF 摘要。使用新版探针字段形态、仅记录 LF 摘要的合成收据通过。剩余问题是原始收据的兼容路径。[证据属性](../../../23c/entry-20261215/r8-inventory/.gitattributes) · [归档和清单核验](../../../23c/entry-20261215/r8-inventory/verify.py#L42)
+- **C39 · 中，`remains`。** 分别改错三项归档摘要、固定清单的两项摘要或 `success.json` 摘要，核验均退出 1。单独删除新版历史收据的 `snapshot.archive_sha256_original_crlf`，保留两个 LF 摘要和说明，核验退出 0 并报告 `status=ok`。当前判断允许历史收据走新 LF 收据的可选字段路径，因而无法识别历史构建归档摘要的缺失。此复现归入 C39，原始归档摘要已独立核对。[归档核验](../../../23c/entry-20261215/r8-inventory/verify.py#L56) · [缓存核验](../../../23c/entry-20261215/r8-inventory/verify.py#L201)
+- **C40、C41 · `closed`。** 只改 `sub-iterator.xiao`，探针与核验器的生产输入比较均退出 1。模拟 120 s 的核验比较超时，程序在 Git 状态查询前触发 `git diff timed out`，stdout 为空。[探针比较](../../../23c/entry-20261215/r8-inventory/probe.py#L169) · [核验器比较](../../../23c/entry-20261215/r8-inventory/verify.py#L333)
+
+本轮复测覆盖收据和源码守卫，实际 CLI 覆盖沿用 REVIEW-14。远端分支指向 `c5b77c8f`，其 workspace gates 已通过。`9e4062ad` 与 `d996edcc` 尚无 Actions run，待推送后核对。[原证据 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+R8 仍为 `partially_closed`，库存允许侧、累计读取、根数与查找上限、Windows/macOS 对应实测、阻塞 I/O 和整构建资源边界待补。R2、R3、R5 的高风险与 R4、R7 的证据缺口继续开放。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-14f · 2026-12-18 · 8d7aa2b2
+
+**C38 关闭，C39 仍开放，C40、C41 保持关闭。** 本轮复核提交 `8d7aa2b2`，`summary.json` 与 `d996edcc` 的 Git blob 一致，37 份原证据文件与 `c5b77c8f` 一致。两份脚本入库为 LF，提交差异检查通过。[结构化复审](review.json)
+
+- **C38 · `closed`。** Windows 两份干净检出使用 `core.autocrlf=true` 和 `false`，默认核验均退出 0。将收据换成 `c5b77c8f` 的原始 `summary.json` 后，两份临时检出的内容核验也均退出 0。WSL 原生文件系统的默认核验通过，探针重算的 LF 和 CRLF 归档摘要分别为 `af999301…` 与 `0864e3a0…`。候选清单与准备交给 Cargo 的 LF 字节一致，复测在启动 Cargo 前结束并清理临时目录。挂载盘首次比较在关闭 Git 可选锁时超时，默认环境下单独重测同一比较耗时 26.592 s 并退出 0。[探针](../../../23c/entry-20261215/r8-inventory/probe.py#L277) · [新旧收据核验](../../../23c/entry-20261215/r8-inventory/verify.py#L42)
+- **C39 · 中，`remains`。** 新格式中单独删掉 CRLF 或 LF 摘要、改错任一归档摘要或成功缓存记录摘要均会被拒绝。旧分支仍接受相互冲突的字段。在 `c5b77c8f` 原始收据的临时副本中，只加入值为 64 个零的 `snapshot.archive_sha256_original_crlf`，保留正确的 `archive_sha256`，核验退出 0 并报告 `status=ok`。新版收据去掉 canonical 字段、把正确 CRLF 值移回主字段并写错 original 字段，也会通过。旧格式分支可限定只接受旧字段组合，含新版摘要字段时验证完整组合。此缺口归入 C39。两份原件的归档摘要已复算一致。[归档核验](../../../23c/entry-20261215/r8-inventory/verify.py#L56) · [缓存核验](../../../23c/entry-20261215/r8-inventory/verify.py#L204)
+
+本轮实测覆盖收据和探针到 Cargo 调用点，实际 CLI 的资源拒绝与保旧证据沿用 REVIEW-14。`c5b77c8f` 已通过 workspace gates，`9e4062ad`、`d996edcc` 和 `8d7aa2b2` 待推送，按 SHA 查询均无 Actions run。[原证据 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+R8 仍为 `partially_closed`，库存允许侧、累计读取、根数与查找上限、Windows/macOS 对应实跑及整构建资源边界待补。R2、R3、R5 的高风险与 R4、R7 的证据缺口继续开放。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-14g · 2026-12-18 · 8d7aa2b2 工作树
+
+**C39 在本轮复核范围内关闭。本次复核未发现新问题。** 实际 HEAD 为 `8d7aa2b2`，修正位于工作树的 `verify.py`。C39 关闭范围限本轮实测的工作树，`8d7aa2b2` 的提交内容仍有上一轮缺口。结构化记录保存了核验器原字节及 LF 摘要。 37 份原证据文件的 Git blob 与 `c5b77c8f` 一致。[结构化复审](review.json)
+
+- 旧格式要求 `snapshot` 恰有 `head`、`scope`、`archive_sha256`，并重算 CRLF 摘要。上轮两种混合格式反例均退出 1。单独加入正确的新版 CRLF 字段、说明或未知字段，同样被拒绝。新版三项归档摘要逐项删除或改错均退出 1，替换 `success.json` 摘要也失败。所有负例均未输出 `status=ok`。[归档核验](../../../23c/entry-20261215/r8-inventory/verify.py#L57) · [缓存核验](../../../23c/entry-20261215/r8-inventory/verify.py#L206)
+- Windows 两份隔离检出使用 `core.autocrlf=true` 和 `false`，`c5b77c8f` 原始收据与新版收据的内容核验均退出 0，35 份日志及 JSON 的原始字节逐一匹配。C38、C40、C41 保持关闭。本轮用 `--skip-git-status` 核验临时覆盖的文件。默认入口的干净检出结果见 REVIEW-14f。
+
+`c5b77c8f` 的 workspace gates 已通过。`9e4062ad`、`d996edcc`、`8d7aa2b2` 待推送后检查 CI，工作树修正待中枢提交。[原证据 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
+
+R8 仍为 `partially_closed`，其余阻断沿用 REVIEW-14f，含 R2、R3、R5 的高风险。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)

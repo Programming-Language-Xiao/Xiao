@@ -3,13 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-18",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4",
+  "reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+  "reviewed_scope": "working_tree",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "0f91e222 adds two Windows SEH plugin-load and CLI successes. Windows SJLJ and DWARF stop at DLL linking. The Windows EH loader-negative and rejection-protection cases remain not_run.",
+  "observation_delta": "WSL actual CLI now reproduces the 20,001-entry rejection, depth-17 rejection and 2 GiB plus one byte metadata rejection using a snapshot core with a prepended fixture root. The two standard builds miss and hit the cache. All rejection cases preserve the old EXE and cache.",
   "findings": [
     {
       "id": "R1",
@@ -141,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "Windows and WSL final-code CLI cover baseline, miss and hit builds plus link-text-size and root escape rejections with old EXE and cache preservation. The macOS arm64 TLS and edge probes passed on b29bac96 with the same R8 product code and 1,030 SDK inventory files. The cumulative 512 MiB, 4,096-node and 16,384-token CLI rejection evidence predates this rerun. C16 covers exact-quota EOF. Actual CLI inventory and lookup exhaustion, separate script-reference and single-file boundaries, blocking I/O, native input buffers and whole-build hard RSS remain open.",
+      "assessment": "WSL actual CLI on the reviewed product code with an isolated prepended inventory root covers the 20,001-entry, depth-17 and 2 GiB plus one byte metadata rejections. An independent replay verifies the same stages with old EXE and cache preserved. Earlier CLI probes cover link-text-size, root escape, cumulative 512 MiB input, 4,096 expanded nodes and 16,384 tokens. C16 covers exact-quota EOF. Remaining scope includes CLI exhaustion of 64 roots and 65,536 lookups, cumulative inventory bytes, exact admitted limits, Windows and macOS inventory quota cases, separate script-reference and standalone input limits, blocking I/O, native input buffers and whole-build hard RSS.",
       "current_blocks": ["resource_boundary_acceptance", "full_23b_acceptance", "full_23c_acceptance"]
     },
     {
@@ -194,11 +195,11 @@
     "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "R8 actual CLI exhaustion of 64 roots, 20,000 inventory entries, depth 16, 2 GiB inventory content and 65,536 lookups. Separate script-reference exhaustion and standalone >512 MiB input remain untested. The final-code CLI probes used fixed manifests. The cumulative 512 MiB, node and token quota cases are evidenced on the earlier build.",
+    "R8 CLI exhaustion of 64 roots and 65,536 lookups, cumulative 2 GiB inventory hashing, admitted quota boundaries in CLI, and Windows/macOS inventory quota cases. WSL covers 20,001 entries, depth 17 and the metadata length check for a single >2 GiB sparse file. Separate script-reference and standalone >512 MiB link-input cases remain untested.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/windows_eh_candidate_c37_closure",
-  "input_inventory": "review.json#/windows_eh_candidate_c37_closure/inputs",
+  "independent_checks": "review.json#/r8_wsl_inventory_c38_c41_worktree_reassessment",
+  "input_inventory": "review.json#/r8_wsl_inventory_c38_c41_worktree_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -3951,6 +3952,603 @@
       ],
       "remaining_medium": [],
       "remaining_low": []
+    },
+    {
+      "reviewed_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_cli_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "remains",
+        "C39": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": [
+        "C38",
+        "C39"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C39"
+      ],
+      "remaining_low": [
+        "C38"
+      ]
+    },
+    {
+      "reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_c38_c39_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "remains",
+        "C39": "remains",
+        "C40": "remains",
+        "C41": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": [
+        "C40",
+        "C41"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C39"
+      ],
+      "remaining_low": [
+        "C38",
+        "C40",
+        "C41"
+      ]
+    },
+    {
+      "reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reviewed_scope": "working_tree",
+      "previous_reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_c38_c41_worktree_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "remains",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed"
+      },
+      "findings_closed": [
+        "C39",
+        "C40",
+        "C41"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C38"
+      ]
+    },
+    {
+      "reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reviewed_scope": "working_tree",
+      "previous_reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_c38_c41_line_endings_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "remains",
+        "C39": "remains",
+        "C40": "closed",
+        "C41": "closed"
+      },
+      "findings_closed": [
+        "C40",
+        "C41"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C39"
+      ],
+      "remaining_low": [
+        "C38"
+      ],
+      "findings_reopened": [
+        "C39"
+      ]
+    },
+    {
+      "reviewed_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_c38_c41_committed_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "remains",
+        "C39": "remains",
+        "C40": "closed",
+        "C41": "closed"
+      },
+      "findings_closed": [
+        "C40",
+        "C41"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C39"
+      ],
+      "remaining_low": [
+        "C38"
+      ]
+    },
+    {
+      "reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_c38_c39_legacy_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "remains",
+        "C40": "closed",
+        "C41": "closed"
+      },
+      "findings_closed": [
+        "C38"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C39"
+      ],
+      "remaining_low": []
+    },
+    {
+      "reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+      "reviewed_scope": "working_tree",
+      "previous_reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_inventory_c39_snapshot_format_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed"
+      },
+      "findings_closed": [
+        "C39"
+      ],
+      "findings_opened": [],
+      "remaining_medium": [],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "committed_head_finding_statuses": {
+        "C39": "remains"
+      }
     }
   ],
   "reviewed_commits": [
@@ -4021,7 +4619,12 @@
     "7d77764c",
     "0f91e222",
     "88dce9e4",
-    "b7e8cb39"
+    "b7e8cb39",
+    "75a65a71",
+    "c5b77c8f",
+    "9e4062ad",
+    "d996edcc",
+    "8d7aa2b2"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -4674,10 +5277,75 @@
       "blocks_acceptance": false,
       "discovered_at_head": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
       "closed_at_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4"
+    },
+    {
+      "id": "C38",
+      "severity": "low",
+      "status": "closed",
+      "type": "inventory_receipt_replay_requires_producer_checkout",
+      "location": "r8-inventory/verify.py:56-63",
+      "condition": "Reproduce or run the default verifier on the evidence checkout.",
+      "minimal_repro": "Run the documented WSL probe into a temporary receipt at c5b77c8f. It exits 1 before candidate construction because HEAD differs from 75a65a71. That producing commit lacks the probe. Running verify.py without --skip-git-status also exits 1 at its HEAD check.",
+      "impact": "The documented replay cannot run directly on the evidence checkout. The verifier can inspect the archived contents with --skip-git-status.",
+      "assessment": "Both amended and original receipts pass on clean Windows checkouts with LF and CRLF input. WSL native checkout verifies the amended receipt and the probe records both archives before Cargo.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "reassessed_at_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C39",
+      "severity": "medium",
+      "status": "closed",
+      "type": "inventory_receipt_verifier_does_not_cross_check_recorded_inputs",
+      "location": "r8-inventory/verify.py:57-65, :206-211",
+      "condition": "Run the archive verifier with --skip-git-status on an isolated receipt containing contradictory fields.",
+      "minimal_repro": "On independent copies, change snapshot.archive_sha256, the depth case pass and core override, or the success.json cache digest. Also change both baseline identities to a different Runtime archive digest without updating the publication SHA. Each variant returns exit 0 with status=ok.",
+      "impact": "The verifier can accept inconsistent source, CLI, identity and cache provenance. The actual receipt was checked independently against Git, raw logs, the retained core and a live replay.",
+      "assessment": "The verifier requires the exact legacy snapshot keys and recomputes the CRLF digest. The modern path checks both expected archive representations and the primary digest. Original and amended receipts pass; both previous mixed cases and all tested missing or incorrect archive and cache digests fail.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "reassessed_at_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+      "reassessed_scope": "working_tree",
+      "committed_head_status": "remains"
+    },
+    {
+      "id": "C40",
+      "severity": "low",
+      "status": "closed",
+      "type": "inventory_probe_guard_omits_live_cli_sample",
+      "location": "r8-inventory/probe.py:169-174 and r8-inventory/verify.py:333-339",
+      "condition": "Replay the probe with a working-tree change to the CLI sample.",
+      "minimal_repro": "In the isolated checkout append a newline to sub-iterator.xiao and execute the actual probe Git comparison. It exits 0. Changing only core/rust/Cargo.toml instead exits 1. The probe copies the sample from the working tree and records the fixed producing SHA.",
+      "impact": "The source guard can approve a changed CLI fixture under the recorded producing revision.",
+      "assessment": "The sample-only edit causes both Git comparisons in d996edcc to exit 1.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reassessed_at_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C41",
+      "severity": "low",
+      "status": "closed",
+      "type": "inventory_verifier_reports_timed_out_source_comparison_as_passed",
+      "location": "r8-inventory/verify.py:333-339",
+      "condition": "Run default verification when the comparison with the producing Git revision times out.",
+      "minimal_repro": "In an isolated clean checkout simulate TimeoutExpired for only git diff --quiet. All other Git calls run normally. The verifier emits status=ok and head-and-clean-tracked-and-only-r8-inventory-untracked.",
+      "impact": "The verifier reports a successful Git check after skipping the check of producing input equivalence.",
+      "assessment": "The simulated 120-second comparison timeout in d996edcc triggers git diff timed out before status checks or success output.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+      "reassessed_at_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
+      "reassessed_scope": "commit"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
-  "evidence_commit": "0f91e222b997f933188d2e64f9ceed1ca4fd7f8e",
+  "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -4725,7 +5393,11 @@
     "C34": "closed",
     "C35": "closed",
     "C36": "closed",
-    "C37": "closed"
+    "C37": "closed",
+    "C38": "closed",
+    "C39": "closed",
+    "C40": "closed",
+    "C41": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -4783,7 +5455,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Continue Windows and macOS EH loader negatives and cross-module unwind, macOS 1B, CLI inventory and lookup exhaustion, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. Windows SEH and macOS DWARF CLI positives are evidenced. The fixed-host WSL EH rejection remains the actual EH loader-negative result."
+    "23C": "Continue Windows/macOS EH loader negatives and cross-module unwind, macOS 1B, CLI search-root and lookup exhaustion, cumulative inventory hashing, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. WSL inventory entry, depth and metadata-length rejections are now evidenced. Windows SEH and macOS DWARF CLI positives and the fixed-host WSL EH rejection are recorded."
   },
   "final_23c_review": {
     "inputs": {
@@ -10626,6 +11298,1155 @@
         "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
         "R7 full TAPI validation and system dylib content closure",
         "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_inventory_cli_reassessment": {
+    "reviewed_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "b7e8cb396c583e7e66e5192d2f74369e8ffd92b4",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/README.md": "f01f0dd7fb5aec9edd6da9160779f969d6f93d89d03b7aac0617d5d0ce5281c0",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/commands.md": "c7b7ce74cac4784bb53514dab0a6247192ee7e2e4932be3192d6489853115bd3",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "e2eea3eb7206d283110cdb0a0a0896e2107b59e039ba739c1afa98187a296ffc",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "b7b3905499c309eb15bf561480578a773ab973244dfd83e617f4b04e4d12f7fa",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "2a92fc51a140ce34c611739ac80f0bc86ac56bf32c03eead4952fcb6c1eb1f77",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/candidate-linux.json": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/wsl-core-build.log": "6a1df294d6635b6e725790f2ce880608c10b3e69235c58e146a31040c69f31a2",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/baseline-miss.identity.json": "a432ebe8b9a3a6e15beffb061a85908cd44f2d1b1d9059b6d2a2a90b632e3668",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/baseline-hit.identity.json": "a432ebe8b9a3a6e15beffb061a85908cd44f2d1b1d9059b6d2a2a90b632e3668",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/inventory-entries.stdout.log": "ee1c0b1a89290975aaef1617f8769810baa3d75edb294d927b1c3e1ee284f442",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/inventory-depth.stdout.log": "9fe9a5cc7834ef4e3042076d9a87beec98b4b065f3065c521a1dcdca609f54b4",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/inventory-bytes.stdout.log": "0f1935108a196149471d5e20226cbc18c24361cdef55583b19b634894553cab4",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/cleanup.json": "db433aea0f2fa931c6078bb10c7e7bbc292a4ece3c796286556a612ed7561767",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+        "core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs": "9aa50a892083d7f7e6e3eb950e850e6863b1f812c55d3369ce33775712eba1c8"
+      },
+      "previous_evidence_and_product_paths_unchanged": true,
+      "fixed_manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "candidate_manifest_sha256": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+      "candidate_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+      "candidate_core_build_seconds": 227.618,
+      "cleaned_original": true,
+      "fixed_materials_live_verified": 14,
+      "runtime_live_verified": true,
+      "source_live_verified": true,
+      "shared_target_core_exists": true,
+      "shared_target_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+      "shared_target_core_hash_matches": true,
+      "exact_manifest_bytes_in_matching_core": true,
+      "recomputed_archive_sha256": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635",
+      "matches_original": true,
+      "archive_bytes": 11509760
+    },
+    "archived_checks": {
+      "archived_cases": {
+        "baseline-miss": {
+          "exit": 0,
+          "stage": null,
+          "cache_hit": false,
+          "seconds": 35.083,
+          "approx_ms_per_sample": 26.884
+        },
+        "baseline-hit": {
+          "exit": 0,
+          "stage": null,
+          "cache_hit": true,
+          "seconds": 29.975,
+          "approx_ms_per_sample": 26.883
+        },
+        "inventory-entries": {
+          "exit": 2,
+          "stage": "identity-resource-budget",
+          "cache_hit": null,
+          "seconds": 18.05,
+          "approx_ms_per_sample": 26.9
+        },
+        "inventory-depth": {
+          "exit": 2,
+          "stage": "identity-directory-depth",
+          "cache_hit": null,
+          "seconds": 18.1,
+          "approx_ms_per_sample": 26.855
+        },
+        "inventory-bytes": {
+          "exit": 2,
+          "stage": "identity-resource-budget",
+          "cache_hit": null,
+          "seconds": 18.166,
+          "approx_ms_per_sample": 26.833
+        }
+      },
+      "candidate_manifest_only_prepends_fixture_root": true,
+      "fixed_root_file_lists_equal_r8_revalidate_v2": true,
+      "baseline_identity_sha256_recomputed": "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4",
+      "baseline_success_cache_record_sha256_recomputed": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e",
+      "baseline_exe_sha256": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+      "baseline_transforms": {
+        "sub": 1
+      },
+      "archived_stream_files_checked": 20,
+      "evidence_files": 40,
+      "largest_blob_bytes": 421611,
+      "combined_blob_bytes": 920201
+    },
+    "independent_wsl_replay": {
+      "reused_hash_matched_core": true,
+      "fixture_stat_checks": {
+        "flat_empty_files": 20001,
+        "depth_root_zero": 17,
+        "sparse_st_size": 2147483649,
+        "sparse_st_blocks": 0,
+        "isolated_file_system": true,
+        "material_bytes_written_to_sparse_file": 0
+      },
+      "cli_cases": [
+        {
+          "case": "baseline-miss",
+          "exit": 0,
+          "run_stdout_hex": "310a",
+          "cache_hit": false,
+          "identity_sha256": "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4",
+          "exe_sha256": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+          "exe_preserved": null,
+          "cache_preserved": null
+        },
+        {
+          "case": "baseline-hit",
+          "exit": 0,
+          "run_stdout_hex": "310a",
+          "cache_hit": true,
+          "identity_sha256": "3d201b59eec85f808d370d0b9f06e201669454c6ffa46e0825815186c17995b4",
+          "exe_sha256": "df0ab86e6b47b19690b716f854aec26410d9a3bc80939c64879abbdad62f6c76",
+          "exe_preserved": null,
+          "cache_preserved": null
+        },
+        {
+          "case": "inventory-entries",
+          "exit": 2,
+          "run_stdout_hex": "310a",
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "exe_preserved": true,
+          "cache_preserved": true,
+          "ir_staging_absent": true
+        },
+        {
+          "case": "inventory-depth",
+          "exit": 2,
+          "run_stdout_hex": "310a",
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-directory-depth",
+          "exe_preserved": true,
+          "cache_preserved": true,
+          "ir_staging_absent": true
+        },
+        {
+          "case": "inventory-bytes",
+          "exit": 2,
+          "run_stdout_hex": "310a",
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "exe_preserved": true,
+          "cache_preserved": true,
+          "ir_staging_absent": true
+        }
+      ],
+      "cleanup": {
+        "original_bound_path_removed": true,
+        "review_work_removed": true,
+        "shared_core_unchanged": true
+      }
+    },
+    "coverage": {
+      "inventory_entries": "WSL actual CLI, 20001 flat empty files",
+      "inventory_depth": "WSL actual CLI, directory depth 17 with root depth 0",
+      "inventory_bytes": "WSL actual CLI, 2147483649-byte sparse file metadata rejection",
+      "inventory_bytes_cumulative_read": "not_run",
+      "inventory_search_roots": "not_run",
+      "cli_lookup_quota": "not_run",
+      "windows_and_macos_inventory_cli": "not_run",
+      "rss_hard_limit": "not_run"
+    },
+    "findings_repro": {
+      "C38": {
+        "documented_probe_with_separate_receipt_exit": 1,
+        "current_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "producer_head_has_probe": false,
+        "reached_candidate_build": false,
+        "default_archived_verifier_exit": 1,
+        "windows_skip_git_status": {
+          "status": "ok",
+          "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+          "evidence_files": 40,
+          "largest_evidence_file": "baseline-hit.identity.json",
+          "largest_evidence_file_bytes": 421611,
+          "git_check": "skipped-by-flag",
+          "core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+          "identity_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250"
+        },
+        "wsl_skip_git_status": {
+          "status": "ok",
+          "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+          "evidence_files": 40,
+          "largest_evidence_file": "baseline-hit.identity.json",
+          "largest_evidence_file_bytes": 421611,
+          "git_check": "skipped-by-flag",
+          "core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+          "identity_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250"
+        }
+      },
+      "C39": {
+        "original": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "wrong_snapshot_archive_sha256": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "different_candidate_and_pass_for_rejection": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "wrong_baseline_cache_record_sha256": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "changed_runtime_identity_without_updating_publication_sha256": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "restored": {
+          "exit": 0,
+          "status": "ok"
+        }
+      }
+    },
+    "ci": {
+      "workspace_gates_run": 50137345070,
+      "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "checked_at_utc": "2026-12-17T19:35:20Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": [],
+    "new_findings": [
+      "C38",
+      "C39"
+    ],
+    "remaining_medium": [
+      "C39"
+    ],
+    "remaining_low": [
+      "C38"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_inventory_c38_c39_reassessment": {
+    "reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "117ed43be34958413d05c4330531f48d02763aa8434c37a25a8c58a30245e396",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "2b6f4fcde181255b9dfc5388d4d4cb4f058e4a4b0b9998a4636d9dea36d3d7df",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/commands.md": "c7b7ce74cac4784bb53514dab0a6247192ee7e2e4932be3192d6489853115bd3",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/candidate-linux.json": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "2a92fc51a140ce34c611739ac80f0bc86ac56bf32c03eead4952fcb6c1eb1f77",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/baseline-miss.identity.json": "a432ebe8b9a3a6e15beffb061a85908cd44f2d1b1d9059b6d2a2a90b632e3668",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/baseline-hit.identity.json": "a432ebe8b9a3a6e15beffb061a85908cd44f2d1b1d9059b6d2a2a90b632e3668",
+        "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8"
+      },
+      "changed_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py"
+      ],
+      "other_batch_blobs_unchanged": 38
+    },
+    "original_archive_verification": {
+      "windows": {
+        "exit": 0,
+        "result": {
+          "status": "ok",
+          "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+          "evidence_files": 40,
+          "largest_evidence_file": "baseline-hit.identity.json",
+          "largest_evidence_file_bytes": 421611,
+          "git_check": "skipped-by-flag",
+          "core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+          "identity_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250"
+        }
+      },
+      "wsl": {
+        "exit": 0,
+        "result": {
+          "status": "ok",
+          "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+          "evidence_files": 40,
+          "largest_evidence_file": "baseline-hit.identity.json",
+          "largest_evidence_file_bytes": 421611,
+          "git_check": "skipped-by-flag",
+          "core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+          "identity_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250"
+        }
+      }
+    },
+    "C38": {
+      "status": "remains",
+      "native_wsl_controlled_replay": {
+        "native_wsl_checkout_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "producing_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+        "producing_archive_matches": true,
+        "reached_cargo_invocation": true,
+        "cargo_was_intercepted": true,
+        "isolated_tree_removed": true
+      },
+      "documented_shared_wsl_replay": {
+        "exit": 1,
+        "comparison_timeout_seconds": 60
+      },
+      "fresh_windows_default_verifier": {
+        "windows_clean_autocrlf_true_verify_exit": 1,
+        "candidate_sha_after_checkout": "0c382b64dffcb19aa7827ee8f24cc14745c29783d62812f86530dd664f115d44",
+        "candidate_original_sha": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+        "the_only_candidate_byte_change": "LF to CRLF",
+        "git_status_clean": true
+      },
+      "windows_default_verifier_preserving_receipt": {
+        "default_verify_exit_with_original_evidence_bytes": 0,
+        "evidence_files": 40,
+        "fixture_only_line_endings_pinned": true,
+        "git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked",
+        "current_checkout": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "producing_head": "75a65a71c3036551084cb21d97235655bc19ec03"
+      },
+      "producing_archive_sha_by_config": {
+        "archive_sha_autocrlf_true": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635",
+        "archive_sha_autocrlf_false": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6"
+      }
+    },
+    "C39": {
+      "status": "remains",
+      "mutation_cases": {
+        "original": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "archive_sha": {
+          "exit": 1,
+          "status": "rejected"
+        },
+        "refusal_pass": {
+          "exit": 1,
+          "status": "rejected"
+        },
+        "refusal_core": {
+          "exit": 1,
+          "status": "rejected"
+        },
+        "wrong_cache_success_digest": {
+          "exit": 0,
+          "status": "ok"
+        },
+        "wrong_cache_artifact_digest": {
+          "exit": 1,
+          "status": "rejected"
+        },
+        "runtime_identity_with_unchanged_publication_digest": {
+          "exit": 1,
+          "status": "rejected"
+        },
+        "restored": {
+          "exit": 0,
+          "status": "ok"
+        }
+      },
+      "recomputed_original_success_record_sha256": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e"
+    },
+    "C40": {
+      "status": "remains",
+      "probe_guard_edit_exits": {
+        "sample": 0,
+        "core": 1
+      }
+    },
+    "C41": {
+      "status": "remains",
+      "simulated_git_diff_timeout": true,
+      "verifier_reported_status": "ok",
+      "verifier_reported_git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked"
+    },
+    "ci": {
+      "remote_branch_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "ahead": 1,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "9e4062ad": 0
+      },
+      "checked_at_utc": "2026-12-17T20:01:56Z",
+      "status": "pending_after_coordinator_push",
+      "evidence_head_workspace_gates": {
+        "run": 50137345070,
+        "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+      }
+    },
+    "r8_status": "partially_closed",
+    "findings_closed": [],
+    "new_findings": [
+      "C40",
+      "C41"
+    ],
+    "remaining_medium": [
+      "C39"
+    ],
+    "remaining_low": [
+      "C38",
+      "C40",
+      "C41"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_inventory_c38_c41_worktree_reassessment": {
+    "reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+    "reviewed_scope": "working_tree",
+    "previous_reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/commands.md": "c7b7ce74cac4784bb53514dab0a6247192ee7e2e4932be3192d6489853115bd3",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/candidate-linux.json": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "2a92fc51a140ce34c611739ac80f0bc86ac56bf32c03eead4952fcb6c1eb1f77",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/baseline-miss.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "sha256_reviewed_worktree_files": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "03def49acaa913b8f7f3ad4d52aa165b618738d936e06766a040395f1169dd5b",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "a7411af49ea9e563d2d56dc41ec33346ecf3f155533a101779ccfae1c761841d",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/.gitattributes": "0cd45fd94a4e321f9ac4602ffffafdbc69eb26c89764d805e16226da75cc4815"
+      },
+      "other_batch_blobs_unchanged": 38
+    },
+    "C38": {
+      "status": "remains",
+      "wsl_shared_probe_to_cargo": {
+        "checkout_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "probe_sha256": "03def49acaa913b8f7f3ad4d52aa165b618738d936e06766a040395f1169dd5b",
+        "diff_seconds": 26.602,
+        "diff_exit": 0,
+        "diff_timed_out": false,
+        "reached_cargo": true,
+        "producing_archive_matches": true,
+        "stopped_before_cargo": true,
+        "probe_work_removed": true
+      },
+      "windows_isolated_checkout": {
+        "mode": "windows checkout, autocrlf=true",
+        "checkout_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "all_reviewed_files_committed_at_fixture_head": false,
+        "candidate_bytes_preserved": true,
+        "candidate_sha": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+        "raw_run_stdout_hex_checkout": "310d0a",
+        "raw_run_stdout_hex_git_blob": "310a",
+        "default_verifier_exit": 1,
+        "raw_stream_assertion": true,
+        "archive_sha_autocrlf_true": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635",
+        "archive_sha_autocrlf_false": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6"
+      },
+      "original_byte_archive_verification": {
+        "status": "ok",
+        "head": "75a65a71c3036551084cb21d97235655bc19ec03",
+        "evidence_files": 41,
+        "largest_evidence_file": "baseline-hit.identity.json",
+        "largest_evidence_file_bytes": 421611,
+        "git_check": "skipped-by-flag",
+        "core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250",
+        "identity_core_sha256": "3a508f83211e078346df7b0fcb9685b55bc4af20efcbf1f0f9685eb4476bf250"
+      }
+    },
+    "C39": {
+      "status": "closed",
+      "isolated_receipt_exit_codes": {
+        "original": 0,
+        "archive_sha": 1,
+        "refusal_pass": 1,
+        "refusal_core": 1,
+        "cache_success_digest": 1,
+        "cache_artifact_digest": 1,
+        "runtime_identity_without_matching_publication_digest": 1,
+        "restored": 0
+      },
+      "recomputed_success_record_sha256": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e"
+    },
+    "C40": {
+      "status": "closed",
+      "sample_only_change_probe_compare_exit": 1,
+      "sample_only_change_verifier_compare_exit": 1
+    },
+    "C41": {
+      "status": "closed",
+      "simulated_diff_timeout_seconds": 120,
+      "timeout_reports_ok": false
+    },
+    "ci": {
+      "remote_branch_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "local_commits_ahead": 1,
+      "runs_found_by_commit": {
+        "9e4062ad": 0
+      },
+      "checked_at_utc": "2026-12-17T20:18:16Z",
+      "status": "pending_worktree_commit_and_push",
+      "evidence_head_workspace_gates": {
+        "run": 50137345070,
+        "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+      }
+    },
+    "findings_closed": [
+      "C39",
+      "C40",
+      "C41"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C38"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_inventory_c38_c41_line_endings_reassessment": {
+    "reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+    "reviewed_scope": "working_tree",
+    "previous_reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_reviewed_worktree_files": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/.gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "6326b27e0dd0dc5dc8a89ea4d4af7f26ff8e21b865c99b472b174ef627a4dfee",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "3b8cc23b769b74443e239f98928cc7c84d509f14012028c36d51506cb0572d80",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "c5934d5f86b4524f2c1788d7fbb44d409a0b449ad4d760e1ec330732f9a54278"
+      },
+      "summary_fields_added": [
+        "snapshot.archive_sha256_canonical_lf",
+        "snapshot.archive_sha256_note"
+      ],
+      "historical_archive_sha256_unchanged": true,
+      "other_evidence_blobs_exact_in_isolated_checkout": 37,
+      "working_tree_line_endings": {
+        "working_verify_windows_log_lf_blob_kept": true,
+        "working_verify_windows_log_local_checkout_extra_cr": 1,
+        "reviewed_python_files": "CRLF",
+        "inventory_worktree_diff_check_exit": 2
+      }
+    },
+    "C38": {
+      "status": "remains",
+      "severity": "low",
+      "verified_repairs": {
+        "windows_git_2_56_1_and_wsl_git_2_53_0_canonical_archive_sha256": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6",
+        "incoming_core_autocrlf": [
+          "true",
+          "false"
+        ],
+        "historical_crlf_archive_sha256": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635",
+        "raw_log_hex_without_attributes": "310d0a",
+        "raw_log_hex_with_attributes": "310a",
+        "candidate_manifest_sha256_with_attributes": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
+        "windows_autocrlf_true_receipt_verification_exit_with_skip_git_status": 0,
+        "wsl_shared_checkout_receipt_verification_exit_with_skip_git_status": 0
+      },
+      "wsl_shared_probe_before_cargo": {
+        "input_comparison_exit": 0,
+        "input_comparison_seconds": 27.267,
+        "input_comparison_timeout_seconds": 180,
+        "archive_elapsed_seconds": 19.405,
+        "archive_sha256": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6",
+        "candidate_bytes_match_cargo_input": true,
+        "stopped_before_cargo": true,
+        "probe_temp_removed": true
+      },
+      "remaining_reproduction_gaps": {
+        "original_summary_without_canonical_field": {
+          "source": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+          "verifier_exit": 1,
+          "failure": "The fallback compares the recorded CRLF digest to an archive always generated with LF settings.",
+          "canonical_digest_only_in_archive_sha256_control_exit": 0
+        },
+        "archived_summary_on_lf_checkout": {
+          "core_autocrlf": false,
+          "fixed_manifest_sha256_worktree": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+          "fixed_manifest_sha256_recorded": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+          "default_verifier_exit": 1,
+          "verifier_exit_with_skip_git_status": 1,
+          "failure": "The working checkout manifest is hashed as raw bytes before comparing to the original CRLF receipt."
+        }
+      },
+      "committed_clean_checkout_default_verification": "pending_worktree_commit"
+    },
+    "C39": {
+      "status": "remains",
+      "current_receipt_exit": 0,
+      "changed_canonical_archive_digest_exit": 1,
+      "changed_cache_success_digest_exit": 1,
+      "recomputed_success_record_sha256": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e",
+      "severity": "medium",
+      "changed_historical_archive_digest_only_exit": 0,
+      "changed_historical_archive_digest_reported_ok": true,
+      "minimal_repro": "On a temporary copy of the amended receipt, change only snapshot.archive_sha256 to 64 zero digits. Keep the correct archive_sha256_canonical_lf. The verifier exits 0 and reports status=ok.",
+      "impact": "A wrong digest for the archive recorded at the producing build can pass offline verification. The canonical source archive and the success cache record are each checked."
+    },
+    "C40": {
+      "status": "closed",
+      "source": "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao",
+      "sample_only_change_probe_comparison_exit": 1,
+      "sample_only_change_verifier_comparison_exit": 1
+    },
+    "C41": {
+      "status": "closed",
+      "simulated_diff_timeout_seconds": 120,
+      "exception": "AssertionError: git diff timed out",
+      "git_status_reached": false,
+      "reported_ok": false
+    },
+    "ci": {
+      "remote_branch_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "local_unpushed_commits": [
+        "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4"
+      ],
+      "runs_found_by_commit": {
+        "9e4062ad": 0
+      },
+      "checked_at_utc": "2026-12-17T20:36:27Z",
+      "status": "pending_worktree_commit_and_push",
+      "evidence_head_workspace_gates": {
+        "run": 50137345070,
+        "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+      }
+    },
+    "findings_confirmed_closed": [
+      "C40",
+      "C41"
+    ],
+    "new_findings": [],
+    "remaining_medium": [
+      "C39"
+    ],
+    "remaining_low": [
+      "C38"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "findings_reopened": [
+      "C39"
+    ],
+    "local_validation": {
+      "check_docs": 0,
+      "check_usedocs": 0,
+      "check_layout": 0,
+      "review_only_diff_check": 0
+    }
+  },
+  "r8_wsl_inventory_c38_c41_committed_reassessment": {
+    "reviewed_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/.gitattributes": "00982727bf7fadf58391738c657b897e5e8777a1fd79ef2e3644adbc60dcfb33",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "315d8f0330989e4e71194888466e1c4438547289e1b4b7e5baf0ca0457db018a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "6cc60987c169c1c52b92d6f2a34d0c5d3360a2cc9dd67355b7858711565e7db9",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "e0ff634595462b6b45dc315642e453a769b98ba8baea37fbbabc3dc5c4bcaba1"
+      },
+      "other_evidence_blobs_unchanged": 37,
+      "unchanged_json_or_log_checkout_files": 35,
+      "markdown_files_follow_checkout_eol": [
+        "README.md",
+        "commands.md"
+      ],
+      "published_summary_changes_confined_to_archive_and_fixed_manifest_digests": true,
+      "evidence_commit_diff_check_exit": 0
+    },
+    "C38": {
+      "status": "remains",
+      "severity": "low",
+      "canonical_lf_archive_sha256": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6",
+      "original_crlf_archive_sha256": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635",
+      "recomputed_archives_match_on_windows_and_wsl": true,
+      "windows_clean_checkouts": {
+        "core_autocrlf_true": {
+          "default_verifier_exit": 0,
+          "git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked",
+          "fixed_manifest_bytes_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+          "run_stdout_hex": "310a"
+        },
+        "core_autocrlf_false": {
+          "default_verifier_exit": 0,
+          "git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked",
+          "fixed_manifest_bytes_sha256": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+          "run_stdout_hex": "310a"
+        },
+        "candidate_manifest_sha256_both_configs": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03"
+      },
+      "wsl_shared_checkout": {
+        "verifier_exit": 0,
+        "git_check": "skipped-by-flag"
+      },
+      "original_summary_from_c5b77c8f": {
+        "windows_core_autocrlf_true_verifier_exit": 1,
+        "windows_core_autocrlf_false_verifier_exit": 1,
+        "failure": "The original same-schema receipt only has the producing CRLF digest in snapshot.archive_sha256. The fallback compares it with the canonical LF digest."
+      },
+      "synthetic_receipt_using_new_probe_digest_fields_exit": 0,
+      "replay_scope": "Default verifier and raw receipt checks; WSL CLI runs are from the original evidence and REVIEW-14 replay."
+    },
+    "C39": {
+      "status": "remains",
+      "severity": "medium",
+      "isolated_receipt_mutation_exits": {
+        "incorrect_archive_sha256": 1,
+        "incorrect_archive_sha256_canonical_lf": 1,
+        "incorrect_archive_sha256_original_crlf": 1,
+        "incorrect_fixed_manifest_sha256": 1,
+        "incorrect_fixed_manifest_sha256_canonical_lf": 1,
+        "incorrect_cache_success_record": 1,
+        "historical_original_crlf_field_removed_only": 0
+      },
+      "reconstructed_success_cache_record_sha256": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e",
+      "minimal_repro": "Remove only snapshot.archive_sha256_original_crlf from the amended historical receipt. Preserve the LF digest fields and the note identifying the original CRLF archive. Run verify.py --skip-git-status on the temporary copy.",
+      "observed": "Exit 0 with status=ok. The historic receipt and a new LF probe receipt share the optional-field path.",
+      "impact": "Deleting the producing archive digest from this historical receipt bypasses its provenance check. Incorrect values are rejected when the field is present."
+    },
+    "C40": {
+      "status": "closed",
+      "sample_only_change_probe_comparison_exit": 1,
+      "sample_only_change_verifier_comparison_exit": 1
+    },
+    "C41": {
+      "status": "closed",
+      "simulated_diff_timeout_seconds": 120,
+      "exception": "AssertionError: git diff timed out",
+      "git_status_reached": false,
+      "reported_ok": false
+    },
+    "ci": {
+      "remote_branch_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "local_unpushed_commits": [
+        "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "d996edcc849a070dae5c4ab05d35a414a4b87981"
+      ],
+      "runs_found_by_commit": {
+        "9e4062ad": 0,
+        "d996edcc": 0
+      },
+      "checked_at_utc": "2026-12-17T20:51:42Z",
+      "status": "pending_push",
+      "evidence_head_workspace_gates": {
+        "run": 50137345070,
+        "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+      }
+    },
+    "findings_confirmed_closed": [
+      "C40",
+      "C41"
+    ],
+    "new_findings": [],
+    "remaining_low": [
+      "C38"
+    ],
+    "remaining_medium": [
+      "C39"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_inventory_c38_c39_legacy_reassessment": {
+    "reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/.gitattributes": "00982727bf7fadf58391738c657b897e5e8777a1fd79ef2e3644adbc60dcfb33",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "8a828a0663efcccd3fef48e9e908a9544558ea810edf2172e4e92048ac8b390c",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "6cc60987c169c1c52b92d6f2a34d0c5d3360a2cc9dd67355b7858711565e7db9",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "f9c6806eb6c14bb34ec3ca9b69cc35e929f4e539f4799f2206483ae8bf483fa6"
+      },
+      "other_evidence_blobs_unchanged_from_c5b77c8f": 37,
+      "summary_blob_unchanged_since_d996edcc": true,
+      "committed_diff_check_exit": 0
+    },
+    "C38": {
+      "status": "closed",
+      "canonical_lf_archive_sha256": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6",
+      "legacy_crlf_archive_sha256": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635",
+      "windows_clean_checkouts": {
+        "core_autocrlf_true": {
+          "amended_receipt_default_exit": 0,
+          "amended_receipt_default_git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked",
+          "exact_c5b77c8f_summary_content_verifier_exit": 0,
+          "unchanged_json_and_log_checkout_bytes": 35,
+          "archived_stdout_hex": "310a"
+        },
+        "core_autocrlf_false": {
+          "amended_receipt_default_exit": 0,
+          "amended_receipt_default_git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked",
+          "exact_c5b77c8f_summary_content_verifier_exit": 0,
+          "unchanged_json_and_log_checkout_bytes": 35,
+          "archived_stdout_hex": "310a"
+        }
+      },
+      "wsl_native_checkout": {
+        "amended_receipt_default_exit": 0,
+        "git_check": "head-and-clean-tracked-and-only-r8-inventory-untracked",
+        "source_guard_exit": 0,
+        "probe_reached_cargo_call": true,
+        "both_probe_archive_digests_match": true,
+        "candidate_bytes_match_lf_build_input": true,
+        "stopped_before_cargo": true,
+        "temporary_work_removed": true
+      },
+      "wsl_mounted_checkout": {
+        "content_verifier_exit": 0,
+        "initial_git_compare_timeout_seconds_with_optional_locks_disabled": 180,
+        "default_git_compare_retry_exit": 0,
+        "default_git_compare_retry_seconds": 26.592
+      }
+    },
+    "C39": {
+      "status": "remains",
+      "severity": "medium",
+      "reconstructed_success_cache_record_sha256": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e",
+      "isolated_receipt_mutation_exits": {
+        "new_missing_original_crlf": 1,
+        "new_missing_canonical_lf_only": 1,
+        "new_wrong_archive_sha256": 1,
+        "new_wrong_archive_sha256_canonical_lf": 1,
+        "new_wrong_archive_sha256_original_crlf": 1,
+        "legacy_wrong_archive_sha256": 1,
+        "wrong_cache_success_sha256": 1,
+        "legacy_with_conflicting_original_crlf": 0,
+        "amended_receipt_mixed_with_conflicting_original_crlf": 0
+      },
+      "minimal_repro": "On a temporary copy of the exact c5b77c8f summary, add snapshot.archive_sha256_original_crlf with 64 zero digits and retain the valid CRLF archive_sha256. Run the 8d7aa2b2 verifier with --skip-git-status.",
+      "observed": "Exit 0 and status=ok despite the contradictory CRLF digest. The same result holds on the amended receipt after deleting archive_sha256_canonical_lf, moving the valid CRLF digest into archive_sha256, and corrupting archive_sha256_original_crlf.",
+      "impact": "The legacy branch uses absence of the canonical key as the complete format check and ignores a conflicting original archive digest. The amended and legacy originals were verified independently."
+    },
+    "C40": {
+      "status": "closed",
+      "basis": "Sample guard unchanged from d996edcc."
+    },
+    "C41": {
+      "status": "closed",
+      "basis": "Diff timeout assertion unchanged from d996edcc."
+    },
+    "ci": {
+      "remote_branch_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "local_unpushed_commits": [
+        "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "d996edcc849a070dae5c4ab05d35a414a4b87981",
+        "8d7aa2b26965f37fdd115f6bedb175bb544e5cec"
+      ],
+      "runs_found_by_commit": {
+        "9e4062ad": 0,
+        "d996edcc": 0,
+        "8d7aa2b2": 0
+      },
+      "checked_at_utc": "2026-12-17T21:00:44Z",
+      "status": "pending_push",
+      "evidence_head_workspace_gates": {
+        "run": 50137345070,
+        "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+      }
+    },
+    "findings_closed": [
+      "C38"
+    ],
+    "findings_confirmed_closed": [
+      "C40",
+      "C41"
+    ],
+    "new_findings": [],
+    "remaining_low": [],
+    "remaining_medium": [
+      "C39"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_inventory_c39_snapshot_format_reassessment": {
+    "reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+    "reviewed_scope": "working_tree",
+    "previous_reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+    "producing_snapshot_head": "75a65a71c3036551084cb21d97235655bc19ec03",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/.gitattributes": "00982727bf7fadf58391738c657b897e5e8777a1fd79ef2e3644adbc60dcfb33",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/probe.py": "8a828a0663efcccd3fef48e9e908a9544558ea810edf2172e4e92048ac8b390c",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/summary.json": "6cc60987c169c1c52b92d6f2a34d0c5d3360a2cc9dd67355b7858711565e7db9",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "f9c6806eb6c14bb34ec3ca9b69cc35e929f4e539f4799f2206483ae8bf483fa6"
+      },
+      "tested_verify_lf_sha256": "ba742b3c6447763d837e8b3d5c074ecb71b28cfee0b3982e91a7f6f1efba0537",
+      "other_original_evidence_blobs_unchanged": 37,
+      "diff_check_exit": 0,
+      "sha256_reviewed_worktree_files": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-inventory/verify.py": "ae82a7b89d570822598ee316e45fc341fdfe922d39a4ff4df22d0391a3163fdc"
+      }
+    },
+    "receipt_checks": {
+      "method": "Actual verifier on isolated Windows checkouts, with --skip-git-status for substituted receipts and the tested worktree overlay.",
+      "windows_autocrlf_true": {
+        "existing_new_receipt_content_exit": 0,
+        "exact_original_c5b77c8f_receipt_content_exit": 0
+      },
+      "windows_autocrlf_false": {
+        "existing_new_receipt_content_exit": 0,
+        "exact_original_c5b77c8f_receipt_content_exit": 0
+      },
+      "unchanged_json_and_log_bytes_per_checkout": 35,
+      "archived_stdout_hex": "310a"
+    },
+    "C38": {
+      "status": "closed",
+      "basis": "Both original and amended receipts still verify in both line ending modes."
+    },
+    "C39": {
+      "status": "closed",
+      "severity": "medium",
+      "committed_head_status": "remains",
+      "legacy_conflicting_original_crlf_exit": 1,
+      "amended_receipt_with_conflicting_legacy_fields_exit": 1,
+      "legacy_extra_correct_original_crlf_exit": 1,
+      "legacy_extra_canonical_lf_exit": 1,
+      "legacy_extra_note_exit": 1,
+      "legacy_unknown_key_exit": 1,
+      "legacy_wrong_digest_exit": 1,
+      "new_wrong_or_missing_archive_digest_exits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "new_wrong_success_cache_digest_exit": 1,
+      "recomputed_success_cache_record_sha256": "dea5a3ed5448b8cef82ba1cf6f87c67b1da91e235d9a95a3ea26bbc22a2c284e",
+      "invalid_cases_reported_success": false
+    },
+    "C40": {
+      "status": "closed",
+      "basis": "Sample comparison unchanged from 8d7aa2b2."
+    },
+    "C41": {
+      "status": "closed",
+      "basis": "Git guard timeout assertion unchanged from 8d7aa2b2."
+    },
+    "ci": {
+      "remote_branch_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+      "local_unpushed_commits": [
+        "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
+        "d996edcc849a070dae5c4ab05d35a414a4b87981",
+        "8d7aa2b26965f37fdd115f6bedb175bb544e5cec"
+      ],
+      "runs_found_by_commit": {
+        "9e4062ad": 0,
+        "d996edcc": 0,
+        "8d7aa2b2": 0
+      },
+      "checked_at_utc": "2026-12-17T21:17:36Z",
+      "status": "pending_worktree_commit_and_push",
+      "evidence_head_workspace_gates": {
+        "run": 50137345070,
+        "head_sha": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070"
+      }
+    },
+    "findings_closed": [
+      "C39"
+    ],
+    "findings_confirmed_closed": [
+      "C38",
+      "C40",
+      "C41"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
       ]
     },
     "verdict": "restricted_23c_continuation_23d_documentation_only",
