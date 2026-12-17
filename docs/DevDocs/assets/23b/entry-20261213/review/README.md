@@ -854,3 +854,59 @@ R4 剩余 Windows/macOS 的实际 EH 装载负例、跨模块 unwind、macOS 1B�
 - **C29 · closed。** 从文档提取的 WSL 命令指向 `eh-probe/probe.py`。实际运行其 `--help` 退出 0，列出 `--source`、`--sdk`、`--runtime`、`--receipt` 四项参数。双配置失败路径复测也使用同一组文档入参。[WSL 复现命令](../../../23c/entry-20261215/eh-probe/commands.md)
 
 远端分支仍指向 `244c0ece`，本地 `179c3bf5`、`518f52ab` 按 SHA 查询均无 Actions run，待推送后核对 CI。R4 仍为 `partially_closed`，剩余 Windows/macOS 装载负例、跨模块异常传播等覆盖见 REVIEW-11。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。
+
+## 23C-REVIEW-12 · 2026-12-18 · a68f4a29
+
+**采纳 macOS arm64 的固定基线和 DWARF 正例。SJLJ 停在插件构建，装载结果为 `not_run`。** GitHub run `50091427118` attempt 1 对应 `2fd3e01f`，runner 为 macos-15 arm64。官方下载 ZIP 的 SHA-256 与 API 一致，89 个文件逐字节匹配入库内容，其中 88 个有索引行。解包总计 1,394,759 B，最大 190,563 B，扫描通过，`omitted_count=0`。已用 LF 归档复算源码 tar 摘要，重算 282 文件清单与内容树摘要。当前产品路径和旧 `rtti-eh`、`eh-probe` Git blob 一致。[首跑](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50091427118) · [导入回执](../../../23c/entry-20261215/macos-eh/macos-eh-v1/ci.json)
+
+固定基线 plain/FLA、DWARF plain/FLA 首次与重复构建后的五次执行均退出 0，stdout 逐字节为 `0\n0\n1\n1\n`，stderr 为空。两份候选编译数据库各有 51 条 C++ 命令，同用 arm64、libc++ 和 EH 参数。DWARF 完成 54 步，生成 arm64 dylib，匹配清单仅改插件路径与摘要。其独立 `opt` 退出 0，实际 Bun CLI 的两次 O0 FLA 均记录 2 次变换，cache miss→hit，内嵌身份与 EXE 摘要一致。复算的身份摘要绑定了 core、候选插件与普通 Runtime。缓存逐文件检查由 runner 探针执行，本轮基于原始回执复核。[原始回执](../../../23c/entry-20261215/macos-eh/macos-eh-v1/summary.json) · [探针断言](../../../23c/entry-20261215/macos-eh/macos/probe-macos-eh.py#L295)
+
+SJLJ configure 退出 0，Ninja 构建在 2.197 s 退出 1。Homebrew clang 23.1.7 输出两条 `Cannot select` 后端致命诊断，指向 `EH_SJLJ_SETUP_DISPATCH`。该候选的装载、CLI 与拒绝后旧 EXE/缓存保护均为 `not_run`。这一结论限于本次固定 Darwin arm64 工具链与候选构建。[SJLJ 构建日志](../../../23c/entry-20261215/macos-eh/macos-eh-v1/sjlj-build.stdout.log)
+
+首跑的 prepare、Runtime build 成功，probe、verify、stage 失败，`always()` 上传成功。对原始归档离线复放，verify 返回 1 并记录 `evidence_valid=true`、`complete=false`、`eh_loader_negative_observed=false`。finalize 复放返回 1，86 份输入原字节一致，Windows 只在重生成的三个控制 JSON 上产生行尾及索引摘要差异。`a68f4a29` 的 workspace gates `50095832867` 已通过。[原始核验](../../../23c/entry-20261215/macos-eh/macos-eh-v1/verification.json) · [当前 workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50095832867)
+
+- **C30 · 低，开放。** `a68f4a29` 将工作流改为仅 `workflow_dispatch`。直接运行 `check-contracts.py`，第 44 行仍要求临时 push 并退出 1，README 下文也仍指示推送触发。旧检查报告对应准备阶段，应按当前触发配置复验合同和说明。[合同](../../../23c/entry-20261215/macos-eh/check-contracts.py#L44) · [EH 说明](../../../23c/entry-20261215/macos-eh/README.md)
+- **C31 · 低，开放。** 对入库 `macos-eh-v1` 直接运行 `--artifact`，新增的 `README.md` 在索引目录内触发断言，得到 `evidence_valid=false`。官网下载解包目录通过完整性检查并得到有效 partial。将导入说明放在索引目录外即可按原索引复核。[导入说明](../../../23c/entry-20261215/macos-eh/import-template.md) · [索引核验](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L249)
+- **C32 · 中，开放。** 在临时 partial 副本中，分别改 `ci.json` 的 SHA、runner，或改 `verification.json` 为与原始回执矛盾的候选状态。重算试验副本索引后，三种情况仍给出 `evidence_valid=true`。`--artifact` 只在完整分支交叉校验这些字段。应让包含 summary 和已保存核验的 partial 回执也校验可用的元数据。实际首跑的 SHA、runner 与候选状态已独立核对一致。[partial 核验](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L295)
+- **C33 · 低，开放。** 复现文档的 `set -e` 会在 probe 返回 1 后结束 shell。用同一命令块模拟已知 partial 退出，verify 未执行，无法生成单独的核验回执。工作流已经在 probe 失败后运行 verify。手动复现命令也需保留两个步骤的退出状态。[复现命令](../../../23c/entry-20261215/macos-eh/commands.md)
+
+R4 为 `partially_closed`。Windows/macOS EH 装载负例、跨模块异常传播、macOS 1B、完整材料和故障矩阵仍待补。真实 EH 装载拒绝证据已覆盖 WSL 一个固定场景。R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名与具名终审仍属高残余阻断。R7 的 TAPI 与系统 dylib 边界、R8 的库存和查找配额实跑、阻塞 I/O 与整构建 RSS 等缺口仍在。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-12b · 2026-12-18 · 5613a88d
+
+**C30–C33 已关闭，新增低严重度 C34。** 独立运行合同退出 0，29 项重建索引后的篡改用例均拒绝。入库目录的 90 份文件（89 份官方 artifact 文件和根导入说明）与 `a68f4a29` 的 Git blob 逐字节一致。prepare 阶段的两份 push-era 日志原样保留，旧 `rtti-eh`、`eh-probe` 和产品路径的 Git 内容一致。[合同日志](../../../23c/entry-20261215/macos-eh/checks/contracts.log) · [结构化复审](review.json)
+
+- **C30 · closed。** 当前 YAML 与合同只允许 `workflow_dispatch`。缺 dispatch、临时 push、仅 push、附加 pull request 四个变体均拒绝。README 已将 push 触发标为历史首跑配置。[工作流合同](../../../23c/entry-20261215/macos-eh/check-contracts.py#L38)
+- **C31 · closed。** 直接核验入库目录返回 exit 1、`evidence_valid=true`、`complete=false`、`eh_loader_negative_observed=false`。根未索引 README 可保留。嵌套 README、私钥标记及索引内日志变动均被拒绝。[索引核验](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L422)
+- **C32 · closed。** 复测上轮的 CI SHA、runner 与保存判定三类矛盾，索引与变更同步后仍得到 `evidence_valid=false`。核验还重算源码归档摘要，交叉核对固定物料、候选身份与原始 CLI 日志。[回执核验](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L460)
+- **C33 · closed。** 用文档 Bash 块独立复测五组退出码，均调用 probe、verify 和 finalize，最终返回第一个非零值或 0。`8/7/3` 返回 8，`0/7/3` 返回 7，`0/0/3` 返回 3。[手动复现命令](../../../23c/entry-20261215/macos-eh/commands.md)
+
+**C34 · 低，开放。** 首跑回执核验会从 `a68f4a29` 读取原始 `ci.json`。当前比较涵盖 SHA、run、attempt、runner 和 image。在临时副本分别改动 `event`、`ref`、`workflow` 或 `repository` 并重算索引，四项仍给出 `evidence_valid=true`。例如，把真实的 `push` 改成 `workflow_dispatch` 仍可通过证据有效性检查。可用同一原始 `ci.json` 补齐首跑来源字段的比较。此项影响自动复核的来源标注，首跑原始字节与结论继续可采纳。[首跑 CI 元数据比较](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L475)
+
+`5613a88d` 相对远端 `a68f4a29` 本地领先一笔，按 SHA 查询尚无 Actions run，待推送后核对。R4 仍为 `partially_closed`，macOS SJLJ 装载为 `not_run`，Windows/macOS EH 装载负例、跨模块异常传播和 macOS 1B 继续待补。R2、R3、R5、R7、R8 的剩余边界见 REVIEW-12。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收和发布授权均为 `false`。
+
+## 23C-REVIEW-12c · 2026-12-18 · b88e1b20
+
+**C34 已关闭。新增中等严重度 C35，影响后续手动运行的回执核验。** 首跑原件直接执行 `--artifact` 仍退出 1，报告 `evidence_valid=true`、`complete=false`，DWARF 为 `success`，SJLJ 装载为 `not_run`。在临时副本中分别改动 `workflow`、`repository`、`event`、`ref` 并重算索引。四项在 `5613a88d` 均返回 `evidence_valid=true`，在 `b88e1b20` 均返回 `false`。首跑来源字段已纳入原始 `ci.json` 对照。[原始回执](../../../23c/entry-20261215/macos-eh/macos-eh-v1/ci.json) · [核验器](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L478)
+
+**C35 · `remains`。** 当前工作流只接受 `workflow_dispatch`。finalize 按 `GITHUB_EVENT_NAME` 写入触发方式。`verify_index` 对所有回执都要求 `event=push`。用仓库的合成成功夹具和当前 finalize 生成 `event=workflow_dispatch` 的完整回执，`5613a88d` 核验通过，`b88e1b20` 退出 1，报告 `evidence_valid=false`。完整 `check-contracts.py` 也退出 1，第 404 行验证合成回执时因夹具缺 `GITHUB_WORKFLOW` 在第 453 行失败。工作流单项合同通过。关闭条件是将首跑的 push 限定用于历史对照，使当前手动运行的回执通过，并补齐合同夹具的来源字段。[工作流](../../../../../../.github/workflows/ollvm-macos-eh.yml) · [通用索引检查](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L453) · [合同夹具](../../../23c/entry-20261215/macos-eh/check-contracts.py#L389)
+
+`5613a88d`、`b88e1b20` 相对远端 `a68f4a29` 本地领先两笔，按两个 SHA 查询均无 Actions run，待推送后核对 CI。首跑证据字节已复核，手动触发场景使用合成回执。R4 仍为 `partially_closed`，Windows/macOS 的 EH 装载负例、跨模块异常传播和 macOS 1B 仍待补证。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-12d · 2026-12-18 · c2c9fed5
+
+**C35 已关闭，低严重度 C34 重新开放。** `check-contracts.py` 完整运行通过，覆盖手动触发回执导入和 `schedule` 拒绝。另用当前 SHA 和现有合成夹具执行 finalize 后复核 `workflow_dispatch` 回执，`b88e1b20` 拒绝，`c2c9fed5` 退出 0，并报告 `evidence_valid=true`、`complete=true`。本轮使用合成回执验证兼容性。[合同用例](../../../23c/entry-20261215/macos-eh/check-contracts.py#L389)
+
+**C34 · `remains`。** Actions 记录首跑 `50091427118` 的事件为 `push`。在临时副本中仅将该回执的 `event` 改为 `workflow_dispatch` 并重算索引，新版 `--artifact` 退出 1，并报告 `evidence_valid=true`、`complete=false`。首跑的原始元数据对照已移除 `event`，一般允许列表无法核对该回执的实际触发来源。对 `workflow`、`repository`、`ref` 的改动仍会被拒绝。`event` 应继续参与首跑原件的对照，同时支持当前工作流的手动触发回执。[首跑 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50091427118) · [首跑元数据核验](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L479)
+
+入库目录的 90 份文件与 `a68f4a29` 的 Git blob 逐字节一致。首跑原件直接复核仍返回 exit 1、`evidence_valid=true`、`complete=false`，SJLJ 装载为 `not_run`。`5613a88d`、`b88e1b20`、`c2c9fed5` 相对远端 `a68f4a29` 本地领先三笔，按 SHA 查询尚无 Actions run，待推送后核对。R4 仍为 `partially_closed`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-12e · 2026-12-18 · f7f51a77
+
+**C34 已关闭，C35 保持关闭。本轮未发现新问题。** 首跑 `50091427118` 的真实事件为 `push`。在临时副本中改为 `workflow_dispatch` 并重算索引，旧版仍判定证据有效，新版拒绝。将 run ID 一并改动也无法通过完整核验。对 `workflow`、`repository`、`ref` 的改动继续被拒绝，首跑的原始 `ci.json` 对照重新包含 `event`。[首跑 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50091427118) · [来源核验](../../../23c/entry-20261215/macos-eh/macos/verify-macos-eh.py#L456)
+
+完整 `check-contracts.py` 退出 0。仓库合同的不同 run ID 用例检查索引。独立复测使用当前 SHA、独立合成 run ID 和匹配的工作目录，经 finalize 生成 `workflow_dispatch` 回执，`--artifact` 退出 0，报告 `evidence_valid=true`、`complete=true`。该合成回执的 `schedule` 对照退出 1，报告 `evidence_valid=false`。[合同用例](../../../23c/entry-20261215/macos-eh/check-contracts.py#L412)
+
+首跑入库目录的 90 份文件与 `a68f4a29` 的 Git blob 逐字节一致。直接复核退出 1，报告 `evidence_valid=true`、`complete=false`，DWARF 为 `success`，SJLJ 装载为 `not_run`。`5613a88d`、`b88e1b20`、`c2c9fed5`、`f7f51a77` 相对远端 `a68f4a29` 本地领先四笔，按 SHA 查询尚无 Actions run，待推送后核对。R4 仍为 `partially_closed`，23E 仍阻断。完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)

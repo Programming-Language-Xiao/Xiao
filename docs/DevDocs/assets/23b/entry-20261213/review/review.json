@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "batch": "23B/23C-REVIEW",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "518f52aba97205c0c36c9fcc1046502a54f8c7db",
+  "reviewed_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "244c0ece adds a WSL EH loader rejection and a working DWARF control. Independent plugin rebuilds reproduce the opt outcomes. R4 remains partially closed.",
+  "observation_delta": "macOS run 50091427118 supplies a verified fixed baseline and DWARF positive. SJLJ failed during plugin compilation and the EH loader rejection remains not_run on macOS. The original partial artifact matches the import byte for byte.",
   "findings": [
     {
       "id": "R1",
@@ -77,7 +77,7 @@
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "244c0ece adds a fixed-host WSL SJLJ plugin load rejection with a matched DWARF control, actual CLI receipts and independent opt reproduction. Earlier Windows real 128x growth rejection, WSL final-size rejection, three-platform CLI, TLS, CFG and bounded process-kill evidence remain recorded. Outstanding: Windows and macOS EH loader negatives, cross-module unwind after successful load, full CRT/platform ABI coverage, Windows final-size branch isolation, macOS >64 MiB and 1B, internal resource counters, complete fault/cache/lifecycle matrices and power loss.",
+      "assessment": "The fixed-host WSL SJLJ load rejection and DWARF control remain evidenced. macOS arm64 run 50091427118 verifies its fixed baseline and DWARF candidate, including FLA execution, identity and cache. Its SJLJ candidate stopped at clang plugin build, so macOS EH loader rejection, negative-case protections and cross-module unwind remain open. Outstanding scope also includes Windows EH loader negatives, full CRT/platform ABI coverage, macOS 1B and >64 MiB, Windows final-size branch isolation, internal resource counters, fault/cache/lifecycle matrices and power loss.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -197,8 +197,8 @@
     "R8 actual CLI exhaustion of 64 roots, 20,000 inventory entries, depth 16, 2 GiB inventory content and 65,536 lookups. Separate script-reference exhaustion and standalone >512 MiB input remain untested. The final-code CLI probes used fixed manifests. The cumulative 512 MiB, node and token quota cases are evidenced on the earlier build.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/wsl_eh_loader_c27_c29_closure",
-  "input_inventory": "review.json#/wsl_eh_loader_c27_c29_closure/inputs",
+  "independent_checks": "review.json#/macos_eh_v1_c34_c35_closure",
+  "input_inventory": "review.json#/macos_eh_v1_c34_c35_closure/inputs",
   "report": "README.md",
   "history": [
     {
@@ -3319,6 +3319,401 @@
       ],
       "remaining_medium": [],
       "remaining_low": []
+    },
+    {
+      "reviewed_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "518f52aba97205c0c36c9fcc1046502a54f8c7db",
+      "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "macos_eh_v1_partial_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "remains",
+        "C31": "remains",
+        "C32": "remains",
+        "C33": "remains"
+      },
+      "findings_closed": [],
+      "findings_opened": [
+        "C30",
+        "C31",
+        "C32",
+        "C33"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C32"
+      ],
+      "remaining_low": [
+        "C30",
+        "C31",
+        "C33"
+      ]
+    },
+    {
+      "reviewed_head": "5613a88d590a2e47a708d95178533d58cde8c653",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "macos_eh_v1_c30_c33_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "remains"
+      },
+      "findings_closed": [
+        "C30",
+        "C31",
+        "C32",
+        "C33"
+      ],
+      "findings_opened": [
+        "C34"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C34"
+      ]
+    },
+    {
+      "reviewed_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
+      "previous_reviewed_head": "5613a88d590a2e47a708d95178533d58cde8c653",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "macos_eh_v1_c34_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "remains"
+      },
+      "findings_closed": [
+        "C34"
+      ],
+      "findings_opened": [
+        "C35"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [
+        "C35"
+      ],
+      "remaining_low": []
+    },
+    {
+      "reviewed_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
+      "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "macos_eh_v1_c35_reassessment",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "remains",
+        "C35": "closed"
+      },
+      "findings_closed": [
+        "C35"
+      ],
+      "findings_reopened": [
+        "C34"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C34"
+      ]
+    },
+    {
+      "reviewed_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "previous_reviewed_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0",
+      "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "date": "2026-12-18",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "macos_eh_v1_c34_c35_closure",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed"
+      },
+      "findings_closed": [
+        "C34"
+      ],
+      "findings_reconfirmed_closed": [
+        "C35"
+      ],
+      "findings_opened": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "remaining_medium": [],
+      "remaining_low": []
     }
   ],
   "reviewed_commits": [
@@ -3379,7 +3774,13 @@
     "462f44d6",
     "244c0ece",
     "179c3bf5",
-    "518f52ab"
+    "518f52ab",
+    "2fd3e01f",
+    "a68f4a29",
+    "5613a88d",
+    "b88e1b20",
+    "c2c9fed5",
+    "f7f51a77"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -3910,10 +4311,102 @@
       "blocks_acceptance": false,
       "discovered_at_head": "179c3bf59e50a84afc85606aef87626679a8b784",
       "closed_at_head": "518f52aba97205c0c36c9fcc1046502a54f8c7db"
+    },
+    {
+      "id": "C30",
+      "severity": "low",
+      "status": "closed",
+      "type": "macos_eh_dispatch_contract_stale",
+      "location": "macos-eh/check-contracts.py:44, :220; macos-eh/README.md:32",
+      "condition": "Run the documented contracts at the evidence import commit after the push trigger is removed.",
+      "minimal_repro": "python -B macos-eh/check-contracts.py exits 1 at line 44. The YAML has only workflow_dispatch while the contract requires the temporary branch push. The README also advertises that push trigger.",
+      "impact": "The current local contract cannot reach the synthetic receipt checks and the instructions describe an unavailable trigger.",
+      "assessment": "The local contract accepts dispatch-only, rejects four trigger variants and runs the synthetic receipt cases. The active README reflects that trigger. The push-era contract and actionlint records match their original blobs.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "closed_at_head": "5613a88d590a2e47a708d95178533d58cde8c653"
+    },
+    {
+      "id": "C31",
+      "severity": "low",
+      "status": "closed",
+      "type": "macos_eh_import_readme_inside_indexed_receipt",
+      "location": "macos-eh/macos-eh-v1/README.md:1; macos-eh/macos/verify-macos-eh.py:249; macos-eh/import-template.md:29",
+      "condition": "Use the artifact verifier on the imported directory.",
+      "minimal_repro": "Run verify-macos-eh.py --artifact with the checked-in macos-eh-v1 directory as the receipt. It returns evidence_valid=false at the added README.md. The clean downloaded artifact returns evidence_valid=true and complete=false.",
+      "impact": "Direct verification of the imported directory fails even though the 89 archived artifact files match the download.",
+      "assessment": "Direct artifact verification accepts the bounded root unindexed README. The original indexed records retain the valid incomplete verdict. A nested README and a changed indexed log are rejected.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "closed_at_head": "5613a88d590a2e47a708d95178533d58cde8c653"
+    },
+    {
+      "id": "C32",
+      "severity": "medium",
+      "status": "closed",
+      "type": "macos_eh_partial_ci_and_verification_mismatch_accepted",
+      "location": "macos-eh/macos/verify-macos-eh.py:295-310",
+      "condition": "Verify a partial receipt with a raw summary and inconsistent CI or saved verification metadata.",
+      "minimal_repro": "In isolated copies of the first-run receipt, independently change ci.sha to the import commit, ci.runner to Linux/X64, or verification.json to conflicting completion, validity and candidate statuses. Recompute each temporary index row. All three replays still return complete=false and evidence_valid=true.",
+      "impact": "The partial verifier can attest to the validity of receipts whose runner, commit or preserved verdict contradicts the raw summary. The official first-run metadata agrees with the run and logs.",
+      "assessment": "Replays of the original SHA, runner and saved-verdict inconsistencies are rejected after reindexing. The shipped 29 reindexed cases pass their rejection assertions. The separate first-run workflow origin metadata omission is tracked under C34.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "closed_at_head": "5613a88d590a2e47a708d95178533d58cde8c653"
+    },
+    {
+      "id": "C33",
+      "severity": "low",
+      "status": "closed",
+      "type": "macos_eh_manual_replay_skips_partial_verification",
+      "location": "macos-eh/commands.md:12-18",
+      "condition": "Follow the documented Bash block when the probe returns 1 for a partial result.",
+      "minimal_repro": "With a shell fixture returning 1 for the probe, the extracted Bash block exits 1 and never invokes the verifier.",
+      "impact": "The manual replay does not produce verification.json for the observed first-run outcome.",
+      "assessment": "The extracted manual Bash block invokes probe, verify and finalize for all five tested combinations. It forwards the first nonzero exit or returns zero when all three succeed.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "closed_at_head": "5613a88d590a2e47a708d95178533d58cde8c653"
+    },
+    {
+      "id": "C34",
+      "severity": "low",
+      "status": "closed",
+      "type": "macos_eh_first_run_origin_fields_unchecked",
+      "location": "macos-eh/macos/verify-macos-eh.py:456-459, :483-487",
+      "condition": "Verify a temporary indexed copy of the first-run partial receipt whose CI event, ref, workflow or repository differs from the archived origin.",
+      "minimal_repro": "Change ci.json event from push to workflow_dispatch in a temporary copy and update its index row. The verifier still returns exit 1 with evidence_valid=true and complete=false. Separate changes to ref, workflow and repository produce the same valid partial verdict.",
+      "impact": "The verifier can approve an incorrect origin label for this run. The committed origin metadata matches the actual first-run receipt.",
+      "assessment": "The first-run run ID requires push and the original metadata comparison includes event. Reindexed historical changes to the event, to the event and run ID together, and to workflow, repository, or ref all fail artifact verification. The unmodified first-run archive remains a valid partial receipt.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "5613a88d590a2e47a708d95178533d58cde8c653",
+      "reopened_at_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0",
+      "previously_closed_at_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
+      "closed_at_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0"
+    },
+    {
+      "id": "C35",
+      "severity": "medium",
+      "status": "closed",
+      "type": "macos_eh_dispatch_artifact_rejected_by_push_requirement",
+      "location": "macos-eh/macos/verify-macos-eh.py:453-455; .github/workflows/ollvm-macos-eh.yml:4; macos-eh/check-contracts.py:389, :404",
+      "condition": "Import an artifact finalized by the current dispatch-only macOS EH workflow.",
+      "minimal_repro": "Finalize the existing synthetic success fixture with GITHUB_EVENT_NAME=workflow_dispatch and the current commit and branch. The previous verifier accepts it as complete. At b88e1b20 the artifact verifier exits 1 with evidence_valid=false because verify_index requires push. The local full contract also exits 1 at its indexed synthetic artifact check because the fixture lacks GITHUB_WORKFLOW.",
+      "impact": "The current dispatch-only workflow can produce an artifact that the offline verifier always rejects on its event field. Local full contract validation also regresses. The archived first-run receipt remains valid partial.",
+      "assessment": "The full local contracts pass with the updated CI context fixture and reject schedule. An independent synthetic receipt produced by finalize with the current SHA and workflow_dispatch passes the artifact verifier with exit 0, evidence_valid=true and complete=true.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
+      "closed_at_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
-  "evidence_commit": "244c0ecee5829bab5e0e289b5a4065c8e4f9e48e",
+  "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -3953,7 +4446,13 @@
     "C26": "closed",
     "C27": "closed",
     "C28": "closed",
-    "C29": "closed"
+    "C29": "closed",
+    "C30": "closed",
+    "C31": "closed",
+    "C32": "closed",
+    "C33": "closed",
+    "C34": "closed",
+    "C35": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -4011,7 +4510,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Continue Windows and macOS EH loader evidence and cross-module unwind, macOS 1B, CLI inventory and lookup exhaustion, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. Fixed-host WSL EH loading, the previous R8 platform probes and the Windows real 128x rejection are evidenced. The Windows final-size arm remains unverified."
+    "23C": "Continue actual Windows/macOS EH loader negatives and cross-module unwind, macOS 1B, CLI inventory and lookup exhaustion, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. The macOS EH receipt covers fixed and DWARF positives. Its SJLJ loader case remains not_run. The fixed-host WSL EH rejection, R8 platform probes and Windows real 128x rejection remain evidenced."
   },
   "final_23c_review": {
     "inputs": {
@@ -8427,6 +8926,903 @@
     ],
     "new_findings": [],
     "remaining_low": [],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "macos_eh_v1_partial_reassessment": {
+    "reviewed_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "previous_reviewed_head": "518f52aba97205c0c36c9fcc1046502a54f8c7db",
+    "workflow_execution_head": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/README.md": "75a4a88aae6bfb79648c42af1cda7502d4b4496093f649e1084d8fc27786a956",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/commands.md": "a5dc6448be6a87d0e301ca3def3cea489eb995c230a3c9ddc5eb4d93af19851c",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/import-template.md": "52f5de714f975ebdc9170e451809f117ec8983586175f87b198a9205194d67f9",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py": "74eda8d1156c87f5580746945b3cb1ecabea5f50b6ae73c00bb6d5efc73c19c3",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/eh_evidence.py": "a3ae4ef3f63a751c7ccfa804d815b509cceb3526fe52aee75ffa96bb43d8b95c",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/probe-macos-eh.py": "baa9765f5f7ecf03340527754cbab7faf622e02380b5fe632bf2d753af116768",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py": "bc83f6f08c7d0fd201220f8e3e7524b758b3c8d2748e6e5a8db244e05b6f9318",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/finalize-macos-eh.py": "1f6cbcebe1c9897e6ba3e7fbb558fcfdce105a1772dceed3cbbfb9ea08de0751",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/README.md": "d5762c859c4637a8e0f2e3082ea022551d8a930b3ee9fbb0f0b155a526e8517a",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/ci.json": "52ada852b39bfbcf5528e7c9255184c10795666f12a57fd34f9da60da8c0e23d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/summary.json": "8b7e439f721db09ab22abf6c416535c708b9664a9e545912a5cc3204c8e9dc1f",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/verification.json": "be4e7845c87a3a43e34d3f3243ea040f530c3894fb9b998966c10caba657afc6",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/index.json": "026b302bb85781e1f9cfbd19214fb7beb923d7bab1e37adb093dcd8425bee0b0",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/setup/prepare/compiled-macos-manifest.json": "94ff907b7f956d05818fd872fe90c1af03e00744e0e25ecd62a97cb4b3da4f74",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/dwarf-manifest.json": "11f8d9471a3d3f87fcac6c5be8e1d4e04dc981c2dbc4db727b450b88ba97f6f0",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/dwarf-initial.identity.json": "ee91db9a9f99341d02a41c173dbf87244f415fccdcbe7ade09b7188707667987",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/dwarf-repeat.identity.json": "ee91db9a9f99341d02a41c173dbf87244f415fccdcbe7ade09b7188707667987",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/sjlj-build.stdout.log": "1e1b298713b291f1c9acddfef28ec959c09cbd2bae57655623fbf4aa5cf96349",
+        ".github/workflows/ollvm-macos-eh.yml": "b0bcfbf1976c7375c25694ac22c5f3db339254a7b12dd40919dc962e6f96227a"
+      },
+      "product_paths_changed": [],
+      "prior_rtti_eh_and_eh_probe_blobs_unchanged": true
+    },
+    "original_run": {
+      "run_id": 50091427118,
+      "attempt": 1,
+      "job_id": 154438336520,
+      "conclusion": "failure",
+      "runner": "macos-15 arm64",
+      "image_version": "20261215.0602.1",
+      "outcomes": {
+        "prepare": "success",
+        "build": "success",
+        "probe": "failure",
+        "verify": "failure"
+      },
+      "stage_outcome": "failure",
+      "upload_outcome": "success",
+      "artifact": {
+        "id": 17134412425,
+        "zip_bytes": 265760,
+        "zip_sha256": "c620cedb4085b4bd452ce0214246c753ea9a72b3c5696084071f57155c6f64a4",
+        "files_matching_archive_and_git": 89,
+        "index_rows": 88,
+        "unpacked_bytes": 1394759,
+        "largest_file_bytes": 190563,
+        "index_sha256": "026b302bb85781e1f9cfbd19214fb7beb923d7bab1e37adb093dcd8425bee0b0",
+        "bounded_text_and_private_material_scan_passed": true,
+        "omitted_count": 0,
+        "local_wrapper_readme_added": true
+      }
+    },
+    "archived_observations": {
+      "command_records": 21,
+      "executable_runs": 5,
+      "successes": {
+        "fixed-initial": {
+          "identity": "3edc276a46b7fc2e2d72c3ad9aa8a7ac99fedf3ec6ec6a4a2541037ea9964852",
+          "exe": "ba8453eaf507fcb6876624d5abf13a7fafd5a1d502293abccaa3ac710693f1f2",
+          "fla_transformations": 2,
+          "sdk_inventory_files": [
+            1030
+          ]
+        },
+        "dwarf-initial": {
+          "identity": "24e0e9714d24525bc588f78e355e9da5329402716666e4def58347ee15b42050",
+          "exe": "e9a9e1feea33447ba7b09ceca771de05a1629c1035192ee974e52f622f36d5b4",
+          "fla_transformations": 2,
+          "sdk_inventory_files": [
+            1030
+          ]
+        },
+        "dwarf-repeat": {
+          "identity": "24e0e9714d24525bc588f78e355e9da5329402716666e4def58347ee15b42050",
+          "exe": "e9a9e1feea33447ba7b09ceca771de05a1629c1035192ee974e52f622f36d5b4",
+          "fla_transformations": 2,
+          "sdk_inventory_files": [
+            1030
+          ]
+        }
+      },
+      "fixed_material_records": 20,
+      "cpp_commands_per_candidate": 51,
+      "dwarf_build_steps": 54,
+      "source_archive_sha256": "b75a8eee22392cc16ef197bf1623820bba38dfedf99a2fdb96ec3632b2926a78",
+      "applied_source_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+      "sjlj_fatal_backend_diagnostics": 2,
+      "sjlj_build": {
+        "exit": 1,
+        "elapsed_seconds": 2.197,
+        "status": "not_run"
+      },
+      "verified_source_files": 282,
+      "file_comparison_mode": "git archive with core.autocrlf=false",
+      "candidate_manifest_only_plugin_path_and_digest_differ": true,
+      "exact_executable_stdout_hex": "300a300a310a310a",
+      "dwarf_opt_exit": 0,
+      "dwarf_cache_hits": [
+        false,
+        true
+      ],
+      "runner_asserts_cache_snapshot_equality": true,
+      "sjlj_opt_cli_and_negative_protection": "not_run",
+      "real_cli_rerun_by_reviewer": false,
+      "compiler_rerun_by_reviewer": false
+    },
+    "offline_replay": {
+      "raw_verifier_exit": 1,
+      "artifact_verifier_exit": 1,
+      "verifier_result": {
+        "schema_version": 1,
+        "complete": false,
+        "evidence_valid": true,
+        "release_authorized": false,
+        "candidate_statuses": {
+          "dwarf": "success",
+          "sjlj": "not_run"
+        },
+        "eh_loader_negative_observed": false
+      },
+      "finalize": {
+        "finalize_exit": 1,
+        "omitted": 0,
+        "regenerated_platform_text_differences": [
+          "ci.json",
+          "index.json",
+          "omitted.json"
+        ],
+        "original_raw_files_preserved": 86,
+        "finalized_files": 89
+      }
+    },
+    "findings_repro": {
+      "C30": {
+        "local_contract_exit": 1,
+        "assertion_line": 44,
+        "workflow_triggers": [
+          "workflow_dispatch"
+        ]
+      },
+      "C31": {
+        "committed_artifact_verifier_exit": 1,
+        "committed_artifact_evidence_valid": false
+      },
+      "C32": {
+        "ci_sha": {
+          "exit": 1,
+          "complete": false,
+          "evidence_valid": true
+        },
+        "ci_runner": {
+          "exit": 1,
+          "complete": false,
+          "evidence_valid": true
+        },
+        "saved_verification": {
+          "exit": 1,
+          "complete": false,
+          "evidence_valid": true
+        }
+      },
+      "C33": {
+        "doc_partial_probe_exit": 1,
+        "probe_invoked": true,
+        "verifier_invoked": false
+      }
+    },
+    "ci": {
+      "workspace_gates_run": 50095832867,
+      "head_sha": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "status": "completed",
+      "conclusion": "success",
+      "checked_at_utc": "2026-12-17T16:17:31Z",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50095832867"
+    },
+    "r4_status": "partially_closed",
+    "findings_closed": [],
+    "new_findings": [
+      "C30",
+      "C31",
+      "C32",
+      "C33"
+    ],
+    "remaining_medium": [
+      "C32"
+    ],
+    "remaining_low": [
+      "C30",
+      "C31",
+      "C33"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "macos_eh_v1_c30_c33_reassessment": {
+    "reviewed_head": "5613a88d590a2e47a708d95178533d58cde8c653",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "previous_reviewed_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "workflow_execution_head": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/README.md": "7776eb9462cfd4a566b3f0effe60f853511bc3a27d0a66cb2b94f79d99275ff5",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/commands.md": "6c2c3c93c2fbcfb863097fd6569ca61ee68d4b0e6cfc3c5951ab5fbcd4063599",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/import-template.md": "01c599c50857c9a9aa52f98ab4737017760044f566a8e539fa112df722310f70",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py": "04cb6eaf844c7627271ea35b12f589201447c02d12ad68e998089f3a9dbd0b47",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/checks/contracts.log": "359f68b63929623a766388410a016204152718f2dbdf6baeb0eb996bbdae66da",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/checks/contracts-push-era.log": "bba824ab0ddc204326bbcff68e993b81f148f6002cc756b47e2b806a01c545fc",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/checks/actionlint-push-era.log": "42a55b623844d39fb890089a0c3835428e77ecc5c5b79f1c0b9acdbbc4d21e24",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/eh_evidence.py": "9f4899fbead5cca0cdefda860432b434ff70418b7b2ddd5814da7417f03f3863",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/probe-macos-eh.py": "41528eae95e72b695c0cbc232e59b87ba13f0155701249a6db2ebf1320bfca7d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/finalize-macos-eh.py": "7172f886be9e8e0497ab0b0d3b8f99b4c227bd51f410d59463fc1c4997b2ab3d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py": "6eb478c23aa3ba59f18c290b2af4188e4035478d351fa309656fe04f5454a390",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/index.json": "026b302bb85781e1f9cfbd19214fb7beb923d7bab1e37adb093dcd8425bee0b0",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/ci.json": "52ada852b39bfbcf5528e7c9255184c10795666f12a57fd34f9da60da8c0e23d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/verification.json": "be4e7845c87a3a43e34d3f3243ea040f530c3894fb9b998966c10caba657afc6",
+        ".github/workflows/ollvm-macos-eh.yml": "b0bcfbf1976c7375c25694ac22c5f3db339254a7b12dd40919dc962e6f96227a"
+      },
+      "archived_receipt_files_unchanged": 90,
+      "historical_push_era_logs_match_originals": 2,
+      "workflow_product_and_previous_eh_evidence_paths_unchanged": true
+    },
+    "contract_exit": 0,
+    "reindexed_contract_cases_rejected": 29,
+    "archived_direct_verifier": {
+      "exit": 1,
+      "result": {
+        "schema_version": 1,
+        "complete": false,
+        "evidence_valid": true,
+        "release_authorized": false,
+        "candidate_statuses": {
+          "dwarf": "success",
+          "sjlj": "not_run"
+        },
+        "eh_loader_negative_observed": false
+      }
+    },
+    "artifact_fixture_replays": {
+      "archive_restored": {
+        "complete": false,
+        "evidence_valid": true,
+        "exit": 1
+      },
+      "archive_with_root_readme": {
+        "complete": false,
+        "evidence_valid": true,
+        "exit": 1
+      },
+      "changed_ci_sha": {
+        "complete": false,
+        "evidence_valid": false,
+        "exit": 1
+      },
+      "changed_event": {
+        "complete": false,
+        "evidence_valid": true,
+        "exit": 1
+      },
+      "changed_indexed_raw_output": {
+        "complete": false,
+        "evidence_valid": false,
+        "exit": 1
+      },
+      "changed_ref": {
+        "complete": false,
+        "evidence_valid": true,
+        "exit": 1
+      },
+      "changed_repository": {
+        "complete": false,
+        "evidence_valid": true,
+        "exit": 1
+      },
+      "changed_runner": {
+        "complete": false,
+        "evidence_valid": false,
+        "exit": 1
+      },
+      "changed_saved_verdict": {
+        "complete": false,
+        "evidence_valid": false,
+        "exit": 1
+      },
+      "changed_workflow": {
+        "complete": false,
+        "evidence_valid": true,
+        "exit": 1
+      },
+      "extra_nested_readme": {
+        "complete": false,
+        "evidence_valid": false,
+        "exit": 1
+      }
+    },
+    "manual_shell_replay": {
+      "outcomes_probe_verify_finalize": {
+        "0/0/0": 0,
+        "1/1/1": 1,
+        "8/7/3": 8,
+        "0/7/3": 7,
+        "0/0/3": 3
+      },
+      "ran_all_three_in_each_case": true
+    },
+    "ci": {
+      "remote_branch_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "ahead": 1,
+      "behind": 0,
+      "current_sha_runs": 0,
+      "checked_at_utc": "2026-12-17T17:03:22Z",
+      "status": "pending_after_coordinator_push",
+      "evidence_head_workspace_gates": {
+        "run": 50095832867,
+        "conclusion": "success"
+      }
+    },
+    "macos_new_run": "not_run",
+    "r4_status": "partially_closed",
+    "findings_closed": [
+      "C30",
+      "C31",
+      "C32",
+      "C33"
+    ],
+    "new_findings": [
+      "C34"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C34"
+    ],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "macos_eh_v1_c34_reassessment": {
+    "reviewed_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
+    "previous_reviewed_head": "5613a88d590a2e47a708d95178533d58cde8c653",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "workflow_execution_head": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py": "c23499599424796a9a997780b02ec9f464af6349d939fd1b71de99970cc25bce",
+        ".github/workflows/ollvm-macos-eh.yml": "b0bcfbf1976c7375c25694ac22c5f3db339254a7b12dd40919dc962e6f96227a",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py": "04cb6eaf844c7627271ea35b12f589201447c02d12ad68e998089f3a9dbd0b47",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/finalize-macos-eh.py": "7172f886be9e8e0497ab0b0d3b8f99b4c227bd51f410d59463fc1c4997b2ab3d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/ci.json": "52ada852b39bfbcf5528e7c9255184c10795666f12a57fd34f9da60da8c0e23d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/index.json": "026b302bb85781e1f9cfbd19214fb7beb923d7bab1e37adb093dcd8425bee0b0",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/verification.json": "be4e7845c87a3a43e34d3f3243ea040f530c3894fb9b998966c10caba657afc6"
+      },
+      "changed_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py"
+      ],
+      "archived_receipt_files_byte_identical": 90
+    },
+    "C34": {
+      "status": "closed",
+      "archived_direct_verifier": {
+        "exit": 1,
+        "result": {
+          "schema_version": 1,
+          "complete": false,
+          "evidence_valid": true,
+          "release_authorized": false,
+          "candidate_statuses": {
+            "dwarf": "success",
+            "sjlj": "not_run"
+          },
+          "eh_loader_negative_observed": false
+        }
+      },
+      "reindexed_first_run_origin_variants": {
+        "workflow": {
+          "5613a88d": {
+            "evidence_valid": true,
+            "complete": false
+          },
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "repository": {
+          "5613a88d": {
+            "evidence_valid": true,
+            "complete": false
+          },
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "event": {
+          "5613a88d": {
+            "evidence_valid": true,
+            "complete": false
+          },
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "ref": {
+          "5613a88d": {
+            "evidence_valid": true,
+            "complete": false
+          },
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        }
+      }
+    },
+    "C35": {
+      "status": "remains",
+      "current_workflow_triggers": [
+        "workflow_dispatch"
+      ],
+      "independent_dispatch_artifact_fixture": {
+        "synthetic": true,
+        "ci_event": "workflow_dispatch",
+        "ci_ref": "refs/heads/codex/23a-ollvm-probe",
+        "finalized_complete": true,
+        "5613a88d": {
+          "evidence_valid": true,
+          "complete": true
+        },
+        "b88e1b20": {
+          "evidence_valid": false,
+          "complete": false
+        },
+        "b88e1b20_cli_exit": 1
+      },
+      "local_contracts": {
+        "workflow_only_exit": 0,
+        "full_exit": 1,
+        "failure_caller_line": 404,
+        "failure_assertion_line": 453
+      }
+    },
+    "ci": {
+      "remote_branch_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "ahead": 2,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "5613a88d": 0,
+        "b88e1b20": 0
+      },
+      "checked_at_utc": "2026-12-17T17:10:56Z",
+      "status": "pending_after_coordinator_push"
+    },
+    "macos_new_run": "not_run",
+    "r4_status": "partially_closed",
+    "findings_closed": [
+      "C34"
+    ],
+    "new_findings": [
+      "C35"
+    ],
+    "remaining_medium": [
+      "C35"
+    ],
+    "remaining_low": [],
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "macos_eh_v1_c35_reassessment": {
+    "reviewed_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "b88e1b208b6510ce969083d56fd5eca677f6af3f",
+    "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "workflow_execution_head": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py": "eb05726775c53f25432bc9ff019da8991285e1f7253984f96d03d9fb76665610",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py": "622c0ea751ce3e6103f01c8e5a06b2d0ff9267668606ef94d77867aef84614b0",
+        ".github/workflows/ollvm-macos-eh.yml": "b0bcfbf1976c7375c25694ac22c5f3db339254a7b12dd40919dc962e6f96227a",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/ci.json": "52ada852b39bfbcf5528e7c9255184c10795666f12a57fd34f9da60da8c0e23d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/index.json": "026b302bb85781e1f9cfbd19214fb7beb923d7bab1e37adb093dcd8425bee0b0"
+      },
+      "changed_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py"
+      ],
+      "archived_receipt_files_byte_identical": 90
+    },
+    "archived_direct_verifier": {
+      "exit": 1,
+      "result": {
+        "schema_version": 1,
+        "complete": false,
+        "evidence_valid": true,
+        "release_authorized": false,
+        "candidate_statuses": {
+          "dwarf": "success",
+          "sjlj": "not_run"
+        },
+        "eh_loader_negative_observed": false
+      }
+    },
+    "C34": {
+      "status": "remains",
+      "original_actions_run": {
+        "conclusion": "failure",
+        "event": "push",
+        "headBranch": "codex/23a-ollvm-probe",
+        "headSha": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+        "status": "completed",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50091427118"
+      },
+      "archived_origin_variants": {
+        "workflow=review fixture workflow": {
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          },
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "repository=fixture/other": {
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          },
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "ref=refs/heads/review-fixture": {
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          },
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "event=schedule": {
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          },
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false
+          }
+        },
+        "event=workflow_dispatch": {
+          "b88e1b20": {
+            "evidence_valid": false,
+            "complete": false
+          },
+          "c2c9fed5": {
+            "evidence_valid": true,
+            "complete": false
+          }
+        }
+      },
+      "archived_dispatch_label_cli": {
+        "exit": 1,
+        "evidence_valid": true,
+        "complete": false,
+        "eh_loader_negative_observed": false
+      }
+    },
+    "C35": {
+      "status": "closed",
+      "full_contracts": {
+        "exit": 0,
+        "schedule_rejection_observed": true
+      },
+      "independent_current_dispatch_fixture": {
+        "synthetic": true,
+        "sha": "c2c9fed506d7632171fc1eb3b2df06b4769404f0",
+        "event": "workflow_dispatch",
+        "finalized_complete": true,
+        "b88e1b20": {
+          "evidence_valid": false,
+          "complete": false
+        },
+        "c2c9fed5": {
+          "evidence_valid": true,
+          "complete": true
+        },
+        "cli": {
+          "exit": 0,
+          "evidence_valid": true,
+          "complete": true,
+          "eh_loader_negative_observed": false
+        }
+      }
+    },
+    "ci": {
+      "remote_branch_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "ahead": 3,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "5613a88d": 0,
+        "b88e1b20": 0,
+        "c2c9fed5": 0
+      },
+      "checked_at_utc": "2026-12-17T17:20:38Z",
+      "status": "pending_after_coordinator_push"
+    },
+    "findings_closed": [
+      "C35"
+    ],
+    "findings_reopened": [
+      "C34"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C34"
+    ],
+    "macos_new_run": "not_run",
+    "r4_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 actual CLI inventory and lookup exhaustion, separate script-reference and standalone input limits, blocking I/O and whole-build hard RSS"
+      ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "macos_eh_v1_c34_c35_closure": {
+    "reviewed_head": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "previous_reviewed_head": "c2c9fed506d7632171fc1eb3b2df06b4769404f0",
+    "evidence_commit": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+    "workflow_execution_head": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+    "inputs": {
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py": "fe14dc62862733d117e75abba79f70872ac64e611952332f84e4a41389c0c0d2",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py": "9af0ba949def25442d192f65caa5ffe57df48e60f81ba621fa1450ac3f73a9ac",
+        ".github/workflows/ollvm-macos-eh.yml": "b0bcfbf1976c7375c25694ac22c5f3db339254a7b12dd40919dc962e6f96227a",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/finalize-macos-eh.py": "7172f886be9e8e0497ab0b0d3b8f99b4c227bd51f410d59463fc1c4997b2ab3d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/ci.json": "52ada852b39bfbcf5528e7c9255184c10795666f12a57fd34f9da60da8c0e23d",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos-eh-v1/index.json": "026b302bb85781e1f9cfbd19214fb7beb923d7bab1e37adb093dcd8425bee0b0"
+      },
+      "changed_paths": [
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/check-contracts.py",
+        "docs/DevDocs/assets/23c/entry-20261215/macos-eh/macos/verify-macos-eh.py"
+      ],
+      "archived_receipt_files_byte_identical": 90
+    },
+    "archived_direct_verifier": {
+      "exit": 1,
+      "result": {
+        "schema_version": 1,
+        "complete": false,
+        "evidence_valid": true,
+        "release_authorized": false,
+        "candidate_statuses": {
+          "dwarf": "success",
+          "sjlj": "not_run"
+        },
+        "eh_loader_negative_observed": false
+      }
+    },
+    "C34": {
+      "status": "closed",
+      "original_actions_run": {
+        "conclusion": "failure",
+        "event": "push",
+        "headBranch": "codex/23a-ollvm-probe",
+        "headSha": "2fd3e01f8259367117aae8e62cf4f789232e8edc",
+        "status": "completed",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50091427118"
+      },
+      "reindexed_archived_origin_variants": {
+        "event": {
+          "c2c9fed5": {
+            "evidence_valid": true,
+            "complete": false
+          },
+          "f7f51a77": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": "first run was a push event"
+          }
+        },
+        "event_and_run_id": {
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          },
+          "f7f51a77": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          }
+        },
+        "workflow": {
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          },
+          "f7f51a77": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          }
+        },
+        "repository": {
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          },
+          "f7f51a77": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          }
+        },
+        "ref": {
+          "c2c9fed5": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          },
+          "f7f51a77": {
+            "evidence_valid": false,
+            "complete": false,
+            "assertion": ""
+          }
+        }
+      }
+    },
+    "C35": {
+      "status": "closed",
+      "full_contracts": {
+        "exit": 0,
+        "first_run_dispatch_rejected": true,
+        "schedule_rejected": true
+      },
+      "independent_dispatch_fixture": {
+        "synthetic": true,
+        "sha": "f7f51a77e9928bfe3a890a3296f3027a6a2d7bb0",
+        "run_id": "900000000002",
+        "event": "workflow_dispatch",
+        "artifact_verifier": {
+          "exit": 0,
+          "evidence_valid": true,
+          "complete": true,
+          "candidate_statuses": {
+            "dwarf": "success",
+            "sjlj": "success"
+          },
+          "eh_loader_negative_observed": false
+        },
+        "schedule_verifier": {
+          "exit": 1,
+          "evidence_valid": false,
+          "complete": false
+        }
+      }
+    },
+    "ci": {
+      "remote_branch_head": "a68f4a2922d4c104d51f0b11a2c50ed0ca7aaed7",
+      "ahead": 4,
+      "behind": 0,
+      "runs_found_by_commit": {
+        "5613a88d": 0,
+        "b88e1b20": 0,
+        "c2c9fed5": 0,
+        "f7f51a77": 0
+      },
+      "checked_at_utc": "2026-12-17T17:28:31Z",
+      "status": "pending_after_coordinator_push"
+    },
+    "findings_closed": [
+      "C34"
+    ],
+    "findings_reconfirmed_closed": [
+      "C35"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [],
+    "macos_new_run": "not_run",
+    "r4_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
     "residual_blockers": {
       "high": [
         "R2 dependency and material closure plus the material-change cache matrix",
