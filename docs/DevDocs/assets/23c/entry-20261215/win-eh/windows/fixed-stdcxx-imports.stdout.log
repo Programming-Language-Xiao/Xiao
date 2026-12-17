@@ -1,0 +1,245 @@
+
+File: D:/Program Dev/msys64/ucrt64/bin/libstdc++-6.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+Import {
+  Name: libgcc_s_seh-1.dll
+  ImportLookupTableRVA: 0x288140
+  ImportAddressTableRVA: 0x2886E0
+  Symbol: _GCC_specific_handler (0)
+  Symbol: _Unwind_DeleteException (2)
+  Symbol: _Unwind_GetDataRelBase (6)
+  Symbol: _Unwind_GetIPInfo (9)
+  Symbol: _Unwind_GetLanguageSpecificData (10)
+  Symbol: _Unwind_GetRegionStart (11)
+  Symbol: _Unwind_GetTextRelBase (12)
+  Symbol: _Unwind_RaiseException (13)
+  Symbol: _Unwind_Resume (14)
+  Symbol: _Unwind_Resume_or_Rethrow (15)
+  Symbol: _Unwind_SetGR (16)
+  Symbol: _Unwind_SetIP (17)
+  Symbol: __udivmodti4 (124)
+  Symbol: __udivti3 (125)
+}
+Import {
+  Name: KERNEL32.dll
+  ImportLookupTableRVA: 0x2881B8
+  ImportAddressTableRVA: 0x288758
+  Symbol: CloseHandle (151)
+  Symbol: CreateFileW (226)
+  Symbol: CreateHardLinkW (230)
+  Symbol: DeleteCriticalSection (298)
+  Symbol: DeleteFileW (305)
+  Symbol: EnterCriticalSection (338)
+  Symbol: FormatMessageA (458)
+  Symbol: GetCurrentProcess (573)
+  Symbol: GetDiskFreeSpaceExW (592)
+  Symbol: GetDynamicTimeZoneInformation (602)
+  Symbol: GetFileAttributesW (624)
+  Symbol: GetFileInformationByHandle (626)
+  Symbol: GetFullPathNameW (645)
+  Symbol: GetGeoInfoW (648)
+  Symbol: GetLastError (653)
+  Symbol: GetModuleFileNameA (673)
+  Symbol: GetModuleHandleA (675)
+  Symbol: GetModuleHandleExA (676)
+  Symbol: GetProcAddress (735)
+  Symbol: GetSystemTimeAsFileTime (796)
+  Symbol: GetTempPathW (811)
+  Symbol: GetTimeZoneInformation (837)
+  Symbol: GetUserGeoID (847)
+  Symbol: InitializeCriticalSection (923)
+  Symbol: IsProcessorFeaturePresent (959)
+  Symbol: LeaveCriticalSection (1017)
+  Symbol: LocalFree (1035)
+  Symbol: MoveFileExW (1062)
+  Symbol: RemoveDirectoryW (1241)
+  Symbol: Sleep (1456)
+  Symbol: TerminateProcess (1472)
+  Symbol: VirtualProtect (1540)
+  Symbol: VirtualQuery (1542)
+}
+Import {
+  Name: api-ms-win-crt-convert-l1-1-0.dll
+  ImportLookupTableRVA: 0x2882C8
+  ImportAddressTableRVA: 0x288868
+  Symbol: mbrtowc (91)
+  Symbol: strtoul (102)
+  Symbol: wcrtomb (105)
+}
+Import {
+  Name: api-ms-win-crt-environment-l1-1-0.dll
+  ImportLookupTableRVA: 0x2882E8
+  ImportAddressTableRVA: 0x288888
+  Symbol: _wgetcwd (10)
+  Symbol: getenv (18)
+}
+Import {
+  Name: api-ms-win-crt-filesystem-l1-1-0.dll
+  ImportLookupTableRVA: 0x288300
+  ImportAddressTableRVA: 0x2888A0
+  Symbol: _findclose (7)
+  Symbol: _fstat64 (23)
+  Symbol: _lock_file (35)
+  Symbol: _unlock_file (59)
+  Symbol: _wchdir (62)
+  Symbol: _wchmod (64)
+  Symbol: _wfindfirst64i32 (70)
+  Symbol: _wfindnext64i32 (76)
+  Symbol: _wfullpath (77)
+  Symbol: _wmkdir (80)
+  Symbol: _wstat64 (93)
+}
+Import {
+  Name: api-ms-win-crt-heap-l1-1-0.dll
+  ImportLookupTableRVA: 0x288360
+  ImportAddressTableRVA: 0x288900
+  Symbol: _aligned_free (0)
+  Symbol: _aligned_malloc (1)
+  Symbol: free (25)
+  Symbol: malloc (26)
+  Symbol: realloc (27)
+}
+Import {
+  Name: api-ms-win-crt-locale-l1-1-0.dll
+  ImportLookupTableRVA: 0x288390
+  ImportAddressTableRVA: 0x288930
+  Symbol: ___mb_cur_max_func (3)
+  Symbol: localeconv (19)
+  Symbol: setlocale (20)
+}
+Import {
+  Name: api-ms-win-crt-math-l1-1-0.dll
+  ImportLookupTableRVA: 0x2883B0
+  ImportAddressTableRVA: 0x288950
+  Symbol: _fdopen (35)
+  Symbol: frexp (177)
+}
+Import {
+  Name: api-ms-win-crt-private-l1-1-0.dll
+  ImportLookupTableRVA: 0x2883C8
+  ImportAddressTableRVA: 0x288968
+  Symbol: memchr (1086)
+  Symbol: memcmp (1087)
+  Symbol: memcpy (1088)
+  Symbol: memmove (1089)
+  Symbol: strchr (1092)
+  Symbol: strstr (1094)
+}
+Import {
+  Name: api-ms-win-crt-runtime-l1-1-0.dll
+  ImportLookupTableRVA: 0x288400
+  ImportAddressTableRVA: 0x2889A0
+  Symbol: _errno (33)
+  Symbol: _execute_onexit_table (34)
+  Symbol: _get_errno (39)
+  Symbol: _initialize_onexit_table (53)
+  Symbol: _initterm (57)
+  Symbol: _initterm_e (58)
+  Symbol: _register_onexit_function (62)
+  Symbol: _set_errno (72)
+  Symbol: abort (87)
+  Symbol: strerror (103)
+}
+Import {
+  Name: api-ms-win-crt-stdio-l1-1-0.dll
+  ImportLookupTableRVA: 0x288458
+  ImportAddressTableRVA: 0x2889F8
+  Symbol: __acrt_iob_func (0)
+  Symbol: __stdio_common_vfprintf (3)
+  Symbol: __stdio_common_vsprintf (13)
+  Symbol: _chsize_s (23)
+  Symbol: _close (25)
+  Symbol: _fileno (51)
+  Symbol: _fseeki64 (63)
+  Symbol: _ftelli64 (69)
+  Symbol: _get_osfhandle (72)
+  Symbol: _lseeki64 (91)
+  Symbol: _read (111)
+  Symbol: _wfopen (133)
+  Symbol: _wopen (140)
+  Symbol: _write (142)
+  Symbol: fclose (153)
+  Symbol: fflush (156)
+  Symbol: fopen (163)
+  Symbol: fputc (166)
+  Symbol: fputs (167)
+  Symbol: fread (170)
+  Symbol: fwrite (180)
+  Symbol: getc (181)
+  Symbol: getwc (186)
+  Symbol: putc (188)
+  Symbol: putwc (191)
+  Symbol: setvbuf (195)
+  Symbol: ungetc (201)
+  Symbol: ungetwc (202)
+}
+Import {
+  Name: api-ms-win-crt-string-l1-1-0.dll
+  ImportLookupTableRVA: 0x288540
+  ImportAddressTableRVA: 0x288AE0
+  Symbol: isspace (138)
+  Symbol: iswctype (145)
+  Symbol: memset (160)
+  Symbol: strcmp (163)
+  Symbol: strcoll (164)
+  Symbol: strlen (168)
+  Symbol: strncmp (171)
+  Symbol: strnlen (174)
+  Symbol: strxfrm (179)
+  Symbol: toupper (181)
+  Symbol: towlower (182)
+  Symbol: towupper (183)
+  Symbol: wcscat (184)
+  Symbol: wcscmp (186)
+  Symbol: wcscoll (187)
+  Symbol: wcscpy (188)
+  Symbol: wcslen (191)
+  Symbol: wcsnlen (197)
+  Symbol: wcsxfrm (202)
+  Symbol: wctype (203)
+}
+Import {
+  Name: api-ms-win-crt-time-l1-1-0.dll
+  ImportLookupTableRVA: 0x2885E8
+  ImportAddressTableRVA: 0x288B88
+  Symbol: _wutime64 (84)
+  Symbol: strftime (88)
+  Symbol: wcsftime (89)
+}
+Import {
+  Name: api-ms-win-crt-utility-l1-1-0.dll
+  ImportLookupTableRVA: 0x288608
+  ImportAddressTableRVA: 0x288BA8
+  Symbol: rand_s (31)
+}
+Import {
+  Name: libwinpthread-1.dll
+  ImportLookupTableRVA: 0x288618
+  ImportAddressTableRVA: 0x288BB8
+  Symbol: clock_gettime64 (12)
+  Symbol: nanosleep64 (21)
+  Symbol: pthread_cond_broadcast (48)
+  Symbol: pthread_cond_destroy (49)
+  Symbol: pthread_cond_signal (51)
+  Symbol: pthread_cond_timedwait64 (55)
+  Symbol: pthread_cond_wait (58)
+  Symbol: pthread_create (65)
+  Symbol: pthread_detach (70)
+  Symbol: pthread_getspecific (80)
+  Symbol: pthread_join (81)
+  Symbol: pthread_key_create (82)
+  Symbol: pthread_key_delete (83)
+  Symbol: pthread_mutex_destroy (86)
+  Symbol: pthread_mutex_init (87)
+  Symbol: pthread_mutex_lock (88)
+  Symbol: pthread_mutex_unlock (93)
+  Symbol: pthread_num_processors_np (106)
+  Symbol: pthread_once (107)
+  Symbol: pthread_rwlock_rdlock (110)
+  Symbol: pthread_rwlock_unlock (119)
+  Symbol: pthread_rwlock_wrlock (120)
+  Symbol: pthread_setspecific (133)
+  Symbol: sched_yield (146)
+}

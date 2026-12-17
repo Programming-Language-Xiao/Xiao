@@ -1,0 +1,983 @@
+{
+  "batch": "23C-WIN-EH",
+  "requested_head": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+  "checkout": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+  "platform": "Windows x86_64",
+  "source_identity": {
+    "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "baseline_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+    "files": 282,
+    "patch_order": [
+      "23A xollvm-cmake.patch",
+      "23B xollvm-observation.patch"
+    ],
+    "observation_patch_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+    "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+    "manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+    "independent_review": "pending",
+    "source_risk_acceptance": "23A entry-20261213-fix2/source-risk-acceptance.json; 236 unproven; not extended provenance proof"
+  },
+  "source_files_verified": 282,
+  "original_source": "D:\\Temp\\xiao-23b-observer-source3",
+  "copied_source": "D:\\Temp\\23c-win-eh-7d77764c\\source",
+  "sdk": "D:\\Program Dev\\msys64\\ucrt64",
+  "work": "D:\\Temp\\23c-win-eh-7d77764c",
+  "released": false,
+  "source_inventory_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+  "workspace_manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "manifest_files_verified": 95,
+  "manifest_materials": {
+    "D:/Program Dev/msys64/ucrt64/bin/opt.exe": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53",
+    "D:/Temp/xiao-23b-observer-build/Obfuscator.dll": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/lld-link.exe": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c",
+    "D:/Program Dev/msys64/ucrt64/lib/cmake/llvm/LLVMConfig.cmake": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e",
+    "D:/Program Dev/msys64/ucrt64/bin/edit.dll": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953",
+    "D:/Program Dev/msys64/ucrt64/bin/libarchive-13.dll": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8",
+    "D:/Program Dev/msys64/ucrt64/bin/libasprintf-0.dll": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6",
+    "D:/Program Dev/msys64/ucrt64/bin/libb2-1.dll": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d",
+    "D:/Program Dev/msys64/ucrt64/bin/libbrotlicommon.dll": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436",
+    "D:/Program Dev/msys64/ucrt64/bin/libbrotlidec.dll": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8",
+    "D:/Program Dev/msys64/ucrt64/bin/libbrotlienc.dll": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934",
+    "D:/Program Dev/msys64/ucrt64/bin/libbz2-1.dll": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a",
+    "D:/Program Dev/msys64/ucrt64/bin/libcharset-1.dll": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63",
+    "D:/Program Dev/msys64/ucrt64/bin/libclang-cpp.dll": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66",
+    "D:/Program Dev/msys64/ucrt64/bin/libclang.dll": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7",
+    "D:/Program Dev/msys64/ucrt64/bin/libcppdap.dll": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6",
+    "D:/Program Dev/msys64/ucrt64/bin/libcrypto-4-x64.dll": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605",
+    "D:/Program Dev/msys64/ucrt64/bin/libcurl-4.dll": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280",
+    "D:/Program Dev/msys64/ucrt64/bin/libexpat-1.dll": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5",
+    "D:/Program Dev/msys64/ucrt64/bin/libffi-8.dll": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661",
+    "D:/Program Dev/msys64/ucrt64/bin/libgcc_s_seh-1.dll": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd",
+    "D:/Program Dev/msys64/ucrt64/bin/libgmp-10.dll": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897",
+    "D:/Program Dev/msys64/ucrt64/bin/libgmpxx-4.dll": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46",
+    "D:/Program Dev/msys64/ucrt64/bin/libgnutls-30.dll": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243",
+    "D:/Program Dev/msys64/ucrt64/bin/libgnutls-openssl-27.dll": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea",
+    "D:/Program Dev/msys64/ucrt64/bin/libgnutlsxx-30.dll": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75",
+    "D:/Program Dev/msys64/ucrt64/bin/libhogweed-7.dll": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498",
+    "D:/Program Dev/msys64/ucrt64/bin/libiconv-2.dll": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab",
+    "D:/Program Dev/msys64/ucrt64/bin/libidn2-0.dll": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9",
+    "D:/Program Dev/msys64/ucrt64/bin/libintl-8.dll": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582",
+    "D:/Program Dev/msys64/ucrt64/bin/libisl-23.dll": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca",
+    "D:/Program Dev/msys64/ucrt64/bin/libjsoncpp-27.dll": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10",
+    "D:/Program Dev/msys64/ucrt64/bin/libLLVM-23.dll": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e",
+    "D:/Program Dev/msys64/ucrt64/bin/libLTO.dll": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56",
+    "D:/Program Dev/msys64/ucrt64/bin/liblz4.dll": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553",
+    "D:/Program Dev/msys64/ucrt64/bin/liblzma-5.dll": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d",
+    "D:/Program Dev/msys64/ucrt64/bin/libmpc-3.dll": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d",
+    "D:/Program Dev/msys64/ucrt64/bin/libmpfr-6.dll": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187",
+    "D:/Program Dev/msys64/ucrt64/bin/libnettle-9.dll": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134",
+    "D:/Program Dev/msys64/ucrt64/bin/libnghttp2-14.dll": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1",
+    "D:/Program Dev/msys64/ucrt64/bin/libnghttp3-9.dll": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e",
+    "D:/Program Dev/msys64/ucrt64/bin/libngtcp2-16.dll": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea",
+    "D:/Program Dev/msys64/ucrt64/bin/libngtcp2_crypto_gnutls-8.dll": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2",
+    "D:/Program Dev/msys64/ucrt64/bin/libngtcp2_crypto_ossl-0.dll": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9",
+    "D:/Program Dev/msys64/ucrt64/bin/libp11-kit-0.dll": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6",
+    "D:/Program Dev/msys64/ucrt64/bin/libpcre2-16-0.dll": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00",
+    "D:/Program Dev/msys64/ucrt64/bin/libpcre2-32-0.dll": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6",
+    "D:/Program Dev/msys64/ucrt64/bin/libpcre2-8-0.dll": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80",
+    "D:/Program Dev/msys64/ucrt64/bin/libpcre2-posix-3.dll": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732",
+    "D:/Program Dev/msys64/ucrt64/bin/libpkgconf-8.dll": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223",
+    "D:/Program Dev/msys64/ucrt64/bin/libpsl-5.dll": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6",
+    "D:/Program Dev/msys64/ucrt64/bin/libRemarks.dll": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc",
+    "D:/Program Dev/msys64/ucrt64/bin/librhash.dll": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da",
+    "D:/Program Dev/msys64/ucrt64/bin/libssh2-1.dll": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa",
+    "D:/Program Dev/msys64/ucrt64/bin/libssl-4-x64.dll": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb",
+    "D:/Program Dev/msys64/ucrt64/bin/libstdc++-6.dll": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a",
+    "D:/Program Dev/msys64/ucrt64/bin/libtasn1-6.dll": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5",
+    "D:/Program Dev/msys64/ucrt64/bin/libunistring-5.dll": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7",
+    "D:/Program Dev/msys64/ucrt64/bin/libuv-1.dll": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368",
+    "D:/Program Dev/msys64/ucrt64/bin/libwinpthread-1.dll": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c",
+    "D:/Program Dev/msys64/ucrt64/bin/libxml2-16.dll": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4",
+    "D:/Program Dev/msys64/ucrt64/bin/libz-1.dll": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d",
+    "D:/Program Dev/msys64/ucrt64/bin/libzlibwapi.dll": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b",
+    "D:/Program Dev/msys64/ucrt64/bin/libzstd.dll": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42",
+    "D:/Program Dev/msys64/ucrt64/bin/zlib1.dll": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/libclang.dll": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/libiomp5md.dll": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/libomp.dll": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/LLVM-C.dll": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/LTO.dll": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/Remarks.dll": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/libcmt.lib": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/oldnames.lib": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/libvcruntime.lib": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/libucrt.lib": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/legacy_stdio_definitions.lib": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/msvcrt.lib": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/vcruntime.lib": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/kernel32.lib": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/ntdll.lib": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/userenv.lib": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/ws2_32.lib": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/dbghelp.lib": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/bcrypt.lib": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/advapi32.lib": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/iphlpapi.lib": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/user32.lib": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/secur32.lib": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/crypt32.lib": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/synchronization.lib": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/libcpmt.lib": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+  },
+  "candidate_compiler_and_link_materials": {
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe": "35b7b56280844f272fa65a011fc24b741ba382c63096a1f2006a575734107590",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe": "35b7b56280844f272fa65a011fc24b741ba382c63096a1f2006a575734107590",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-config.exe": "67546043f0d108f645526f3861859e8b4bf134c9497cd98386e46b5e2b8103c2",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-readobj.exe": "6283dae1aface3e1815686a2c67f4df38f61fec1a9b73bace4296270c861ce9e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-nm.exe": "44a328cb63d057ad04cf09d3b0442800335d33d4e54373223f6c9ab30bfae588",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\ld.exe": "f8cea8364942957a290424515d1add72aaf9255354c5cdb9750d38a5994b7c96",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\libLLVM-23.dll.a": "3f6b91d27982d6944a4802ae3cdd51f72fbbec2712a5f557be4d1c55f9b82dea",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\libgcc_s.a": "1dfd03fbec47201100e6da3ed37e4dbbe892ea87eb56df469bb0047417025b16",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\libstdc++.dll.a": "e1d0aeba5ee01aea51024bd68760906fa28a1f96570b63e32d591a3ee4c6745e",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libgcc.a": "376d159ccf5aa86bdd8642d2a8273ac020f4fc390bf510fb37d3e9ea42a2e34b",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\libgcc_eh.a": "7d6e89561edc61526ce97008062d9556c0234ee7ae42b7eae1f10d5f1279ee92"
+  },
+  "complete": true,
+  "commands": {
+    "llvm-config": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-config.exe",
+        "--version",
+        "--host-target",
+        "--has-rtti",
+        "--cxxflags"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.046,
+      "stdout": {
+        "file": "llvm-config.stdout.log",
+        "bytes": 221,
+        "sha256": "1854b58e90751968ca5a0432fccf73a55183744b69ecbe4cd55ebdbd1b99ac01",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "llvm-config.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "clang-version": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe",
+        "--version"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.047,
+      "stdout": {
+        "file": "clang-version.stdout.log",
+        "bytes": 202,
+        "sha256": "38a88fbf1487e35540a3076b4cf1db90f9f007f4dba6757ad5cb9303fa1d6c55",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "clang-version.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "cmake-version": {
+      "argv": [
+        "cmake",
+        "--version"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 3.406,
+      "stdout": {
+        "file": "cmake-version.stdout.log",
+        "bytes": 96,
+        "sha256": "a0a1fcaed1d77f835a3bdac3dd3c19d0dd09e1274b22249baaf973a9fd006d49",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "cmake-version.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "ninja-version": {
+      "argv": [
+        "ninja",
+        "--version"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 1.594,
+      "stdout": {
+        "file": "ninja-version.stdout.log",
+        "bytes": 8,
+        "sha256": "f7204ca4d4bbe623e6045a5088ac906c5e1966b4fd2a11af9d156bad3327526f",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "ninja-version.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "fixed-gcc-exports": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-readobj.exe",
+        "--coff-exports",
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.094,
+      "stdout": {
+        "file": "fixed-gcc-exports.stdout.log",
+        "bytes": 7802,
+        "sha256": "5f573ab5a61571fa6d930f2a9a93966ae87ebba1a34452d0cbdc522f27ac849d",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-gcc-exports.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "fixed-stdcxx-exports": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-readobj.exe",
+        "--coff-exports",
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\libstdc++-6.dll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.078,
+      "stdout": {
+        "file": "fixed-stdcxx-exports.stdout.log",
+        "bytes": 734746,
+        "sha256": "7a4711520bfac27223b37c498a1df1c0cbdf102b92a1f2cc32cbff4e7101f7f2",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-stdcxx-exports.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "fixed-plugin-pe": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-readobj.exe",
+        "--file-headers",
+        "--coff-imports",
+        "--coff-exports",
+        "D:/Temp/xiao-23b-observer-build/Obfuscator.dll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.062,
+      "stdout": {
+        "file": "fixed-plugin-pe.stdout.log",
+        "bytes": 188460,
+        "sha256": "ddacc09217c67a14d4ac64ee7b5c76e61020827eebe8412e71ab6586c647b7cb",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-plugin-pe.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-wrapper",
+        "-B",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm",
+        "-DCMAKE_C_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_CXX_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe",
+        "-D_AES_CLANG_EXE=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_C_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DCMAKE_CXX_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 22.625,
+      "stdout": {
+        "file": "seh-shared-configure.stdout.log",
+        "bytes": 2876,
+        "sha256": "9561ece48b777223d4a38e723cdceec6fcd2f12e29f761bc3840a9d4e394f664",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-configure.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-eh-tu": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build",
+        "--target",
+        "fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 180,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 8.375,
+      "stdout": {
+        "file": "seh-shared-eh-tu.stdout.log",
+        "bytes": 2153,
+        "sha256": "699686ba4700765d8fed9df77f18cf83000cbee2c265f3a085c8d6eb9898b1fe",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-eh-tu.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-eh-tu-symbols": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-nm.exe",
+        "--undefined-only",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build\\fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.094,
+      "stdout": {
+        "file": "seh-shared-eh-tu-symbols.stdout.log",
+        "bytes": 3163,
+        "sha256": "5dce946371f3cca722ae03c5a8c3a0c719b9e8940b849584d48cc1f831babfa2",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-eh-tu-symbols.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 900,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 126.797,
+      "stdout": {
+        "file": "seh-shared-build.stdout.log",
+        "bytes": 109522,
+        "sha256": "1a3804b0bd32906517722c817f350ecc94f18b8a9fefaac0b6fcebdb54dc9c53",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-build.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-plugin-pe": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-readobj.exe",
+        "--file-headers",
+        "--coff-imports",
+        "--coff-exports",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build\\fixed-source\\Obfuscator.dll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.062,
+      "stdout": {
+        "file": "seh-shared-plugin-pe.stdout.log",
+        "bytes": 127087,
+        "sha256": "5f6b554f385ce35859e235db6de66da8e0ed0ad23375b5d10ced7f2f72ef91be",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-plugin-pe.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "sjlj-shared-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\Temp\\23c-win-eh-7d77764c\\sjlj-shared-wrapper",
+        "-B",
+        "D:\\Temp\\23c-win-eh-7d77764c\\sjlj-shared-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm",
+        "-DCMAKE_C_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_CXX_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe",
+        "-D_AES_CLANG_EXE=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_C_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DCMAKE_CXX_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 16.562,
+      "stdout": {
+        "file": "sjlj-shared-configure.stdout.log",
+        "bytes": 2877,
+        "sha256": "f4668ca5d6cabd78583daa93ec0b40f421a9d66d78a9faae7089400808795e71",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "sjlj-shared-configure.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "sjlj-shared-eh-tu": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\sjlj-shared-build",
+        "--target",
+        "fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 180,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 8.468,
+      "stdout": {
+        "file": "sjlj-shared-eh-tu.stdout.log",
+        "bytes": 2161,
+        "sha256": "6dda0aa2336b2fd0cbbc866e6eb6f5ee804be62323afd4c764d0af31eb055dab",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "sjlj-shared-eh-tu.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "sjlj-shared-eh-tu-symbols": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-nm.exe",
+        "--undefined-only",
+        "D:\\Temp\\23c-win-eh-7d77764c\\sjlj-shared-build\\fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.125,
+      "stdout": {
+        "file": "sjlj-shared-eh-tu-symbols.stdout.log",
+        "bytes": 3235,
+        "sha256": "84efb75e2e016596f058c617e42ec5676cb423e955c216175e00d22cc34df57c",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "sjlj-shared-eh-tu-symbols.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "sjlj-shared-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\sjlj-shared-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 900,
+      "exit": 1,
+      "timed_out": false,
+      "seconds": 130.406,
+      "stdout": {
+        "file": "sjlj-shared-build.stdout.log",
+        "bytes": 961869,
+        "sha256": "8ae37f1621f66062ffcaadecc99164bcd8b5ade7071ad0028db18e22ec3f0682",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "sjlj-shared-build.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "dwarf-shared-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\Temp\\23c-win-eh-7d77764c\\dwarf-shared-wrapper",
+        "-B",
+        "D:\\Temp\\23c-win-eh-7d77764c\\dwarf-shared-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm",
+        "-DCMAKE_C_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_CXX_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe",
+        "-D_AES_CLANG_EXE=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_C_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DCMAKE_CXX_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 16.672,
+      "stdout": {
+        "file": "dwarf-shared-configure.stdout.log",
+        "bytes": 2878,
+        "sha256": "c4d2a85c22c2265a216895f17303b05208def9b07b7c1c5e440b7ee691118742",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "dwarf-shared-configure.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "dwarf-shared-eh-tu": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\dwarf-shared-build",
+        "--target",
+        "fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 180,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 8.079,
+      "stdout": {
+        "file": "dwarf-shared-eh-tu.stdout.log",
+        "bytes": 2169,
+        "sha256": "dfcb6c5e543efc02930ab73cd900c39bce6f0d8d9370de1112333c9b940604d3",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "dwarf-shared-eh-tu.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "dwarf-shared-eh-tu-symbols": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-nm.exe",
+        "--undefined-only",
+        "D:\\Temp\\23c-win-eh-7d77764c\\dwarf-shared-build\\fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.094,
+      "stdout": {
+        "file": "dwarf-shared-eh-tu-symbols.stdout.log",
+        "bytes": 3161,
+        "sha256": "44484d84c6981d0f682ac1111fc301c833c3e9ede9652e15beb24a0dc7589588",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "dwarf-shared-eh-tu-symbols.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "dwarf-shared-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\dwarf-shared-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 900,
+      "exit": 1,
+      "timed_out": false,
+      "seconds": 128.703,
+      "stdout": {
+        "file": "dwarf-shared-build.stdout.log",
+        "bytes": 115174,
+        "sha256": "e0b7982a31fb9855216526c03f8ed99cd67c5d09071559df80fa0b753ac84f91",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "dwarf-shared-build.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-wrapper",
+        "-B",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build",
+        "-G",
+        "Ninja",
+        "-DLLVM_DIR=D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm",
+        "-DCMAKE_C_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_CXX_COMPILER=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe",
+        "-D_AES_CLANG_EXE=D:\\Program Dev\\msys64\\ucrt64\\bin\\clang.exe",
+        "-DCMAKE_C_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DCMAKE_CXX_COMPILER_TARGET=x86_64-w64-windows-gnu",
+        "-DOBF_ENABLE_RDTSC_STRETCH=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 16.219,
+      "stdout": {
+        "file": "seh-static-configure.stdout.log",
+        "bytes": 2876,
+        "sha256": "ff7641b2de23172ab23b3be4bdd732c45870a84fe415a3f9d1e2517fd050d72a",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-configure.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-eh-tu": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build",
+        "--target",
+        "fixed-source/CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 180,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 7.968,
+      "stdout": {
+        "file": "seh-static-eh-tu.stdout.log",
+        "bytes": 2153,
+        "sha256": "bc9c0d8a34ad71d9f1f0cee7e1ab81b7e4bdd4661088c2aeae355ce824c416ef",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-eh-tu.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-eh-tu-symbols": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-nm.exe",
+        "--undefined-only",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build\\fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.047,
+      "stdout": {
+        "file": "seh-static-eh-tu-symbols.stdout.log",
+        "bytes": 3163,
+        "sha256": "5dce946371f3cca722ae03c5a8c3a0c719b9e8940b849584d48cc1f831babfa2",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-eh-tu-symbols.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build",
+        "--target",
+        "Obfuscator",
+        "--verbose",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 900,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 127.421,
+      "stdout": {
+        "file": "seh-static-build.stdout.log",
+        "bytes": 109537,
+        "sha256": "7db4ee44908a42468c7a650b54b1d4128f09c9b4c3e38c45c6b356a269928128",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-build.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-plugin-pe": {
+      "argv": [
+        "D:\\Program Dev\\msys64\\ucrt64\\bin\\llvm-readobj.exe",
+        "--file-headers",
+        "--coff-imports",
+        "--coff-exports",
+        "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build\\fixed-source\\Obfuscator.dll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.109,
+      "stdout": {
+        "file": "seh-static-plugin-pe.stdout.log",
+        "bytes": 128355,
+        "sha256": "18e70d2b5fa473a6b916530070867d12e72335de8d2e1dfd73a3e30f250a6235",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-plugin-pe.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    }
+  },
+  "candidates": {
+    "seh-shared": {
+      "compile_options": [
+        "-stdlib=libstdc++",
+        "-frtti",
+        "-fexceptions",
+        "-fseh-exceptions"
+      ],
+      "link_options": [],
+      "plugin_build": "success",
+      "load": "not_run",
+      "cmake_cache": {
+        "file": "seh-shared-CMakeCache.txt",
+        "bytes": 33572,
+        "sha256": "999bd082b46c6abe5d4e2ea6a0f2efbcdb59eee90fa95772587a4bc9865b0f5f",
+        "truncated": false
+      },
+      "compile_commands": {
+        "file": "seh-shared-compile-commands.json",
+        "bytes": 65617,
+        "sha256": "7d9719b13469bbbb4d9fe1003159a49896345386812f57775a57c29633464c4a",
+        "truncated": false
+      },
+      "eh_tu_compile_command": "\"D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe\" --target=x86_64-w64-windows-gnu -DOBF_ENABLE_RDTSC_STRETCH=0 -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -ID:/Temp/23c-win-eh-7d77764c/source/include -ID:/Temp/23c-win-eh-7d77764c/seh-shared-build/fixed-source/aes_stub  -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -stdlib=libstdc++ -frtti -fexceptions -fseh-exceptions -o fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj -c D:\\Temp\\23c-win-eh-7d77764c\\source\\ObfuscationConfig.cpp",
+      "eh_tu_object_sha256": "8d664e749d05d9de65423add8e6b54f991d7728df094b20fee8ad0b25b35f38a",
+      "dll": "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build\\fixed-source\\Obfuscator.dll",
+      "dll_bytes": 2863130,
+      "dll_sha256": "b25ae852bc0b2dbb436d50dc6f0fb5cef8fe04cf837e0a60597ec9eb7c51d8df",
+      "pe_imports": [
+        "libgcc_s_seh-1.dll",
+        "KERNEL32.dll",
+        "libLLVM-23.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "libstdc++-6.dll"
+      ]
+    },
+    "sjlj-shared": {
+      "compile_options": [
+        "-stdlib=libstdc++",
+        "-frtti",
+        "-fexceptions",
+        "-fsjlj-exceptions"
+      ],
+      "link_options": [],
+      "plugin_build": "failed",
+      "load": "not_run",
+      "cmake_cache": {
+        "file": "sjlj-shared-CMakeCache.txt",
+        "bytes": 33580,
+        "sha256": "4df915328f3b01feff4406f1b54eca5a14dbf7b264c3b282f22db38d2f29274d",
+        "truncated": false
+      },
+      "compile_commands": {
+        "file": "sjlj-shared-compile-commands.json",
+        "bytes": 65821,
+        "sha256": "51d5caf1b804602ebf4460a0bf754e9062aa136ffa057742d0f10e75b246c26d",
+        "truncated": false
+      },
+      "eh_tu_compile_command": "\"D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe\" --target=x86_64-w64-windows-gnu -DOBF_ENABLE_RDTSC_STRETCH=0 -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -ID:/Temp/23c-win-eh-7d77764c/source/include -ID:/Temp/23c-win-eh-7d77764c/sjlj-shared-build/fixed-source/aes_stub  -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -stdlib=libstdc++ -frtti -fexceptions -fsjlj-exceptions -o fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj -c D:\\Temp\\23c-win-eh-7d77764c\\source\\ObfuscationConfig.cpp",
+      "eh_tu_object_sha256": "c7d57cc34af995b5e4e95e7c15d73ebdbc261e98f2253fde51046756e0f7a26a",
+      "stopped_at": "full_build",
+      "dll_present": false
+    },
+    "dwarf-shared": {
+      "compile_options": [
+        "-stdlib=libstdc++",
+        "-frtti",
+        "-fexceptions",
+        "-fdwarf-exceptions"
+      ],
+      "link_options": [],
+      "plugin_build": "failed",
+      "load": "not_run",
+      "cmake_cache": {
+        "file": "dwarf-shared-CMakeCache.txt",
+        "bytes": 33588,
+        "sha256": "914644abc4be8651bee8a247c79f236d1cdeaf72b652e47e3dce1f0ab7f90d5c",
+        "truncated": false
+      },
+      "compile_commands": {
+        "file": "dwarf-shared-compile-commands.json",
+        "bytes": 66025,
+        "sha256": "1612828629328de104b677a9fba8ed7ff70df54fb2f5bc6bc42fd4c5cd6f30f6",
+        "truncated": false
+      },
+      "eh_tu_compile_command": "\"D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe\" --target=x86_64-w64-windows-gnu -DOBF_ENABLE_RDTSC_STRETCH=0 -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -ID:/Temp/23c-win-eh-7d77764c/source/include -ID:/Temp/23c-win-eh-7d77764c/dwarf-shared-build/fixed-source/aes_stub  -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -stdlib=libstdc++ -frtti -fexceptions -fdwarf-exceptions -o fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj -c D:\\Temp\\23c-win-eh-7d77764c\\source\\ObfuscationConfig.cpp",
+      "eh_tu_object_sha256": "004be116d14dd65c975c84805dbba5ff7856986150c59fcc05d62d9638a2151f",
+      "stopped_at": "full_build",
+      "dll_present": false
+    },
+    "seh-static": {
+      "compile_options": [
+        "-stdlib=libstdc++",
+        "-frtti",
+        "-fexceptions",
+        "-fseh-exceptions"
+      ],
+      "link_options": [
+        "-static-libgcc"
+      ],
+      "plugin_build": "success",
+      "load": "not_run",
+      "cmake_cache": {
+        "file": "seh-static-CMakeCache.txt",
+        "bytes": 33572,
+        "sha256": "443f0f31d67f25f58c8fc84b1939bfc9c5c1d1a7416c93d9720279911101251c",
+        "truncated": false
+      },
+      "compile_commands": {
+        "file": "seh-static-compile-commands.json",
+        "bytes": 65617,
+        "sha256": "f1127c7bdd27f0f15932cedd5056517d60a717db94070bc47143a42f6ad7bc75",
+        "truncated": false
+      },
+      "eh_tu_compile_command": "\"D:\\Program Dev\\msys64\\ucrt64\\bin\\clang++.exe\" --target=x86_64-w64-windows-gnu -DOBF_ENABLE_RDTSC_STRETCH=0 -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -ID:/Temp/23c-win-eh-7d77764c/source/include -ID:/Temp/23c-win-eh-7d77764c/seh-static-build/fixed-source/aes_stub  -fvisibility-inlines-hidden -Werror=date-time -Werror=unguarded-availability-new -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wsuggest-override -Wstring-conversion -Wno-pass-failed -Wmisleading-indentation -Wctad-maybe-unsupported -ffunction-sections -fdata-sections -Xclang -fno-pch-timestamp -O3 -DNDEBUG -stdlib=libstdc++ -frtti -fexceptions -fseh-exceptions -o fixed-source\\CMakeFiles\\Obfuscator.dir\\ObfuscationConfig.cpp.obj -c D:\\Temp\\23c-win-eh-7d77764c\\source\\ObfuscationConfig.cpp",
+      "eh_tu_object_sha256": "8d664e749d05d9de65423add8e6b54f991d7728df094b20fee8ad0b25b35f38a",
+      "dll": "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build\\fixed-source\\Obfuscator.dll",
+      "dll_bytes": 2867540,
+      "dll_sha256": "f1041f0108d8e5f28a130f9e7012b9c5065f4d40c1ff221b12ad35455d29ed85",
+      "pe_imports": [
+        "KERNEL32.dll",
+        "libLLVM-23.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libwinpthread-1.dll",
+        "libstdc++-6.dll"
+      ]
+    }
+  },
+  "fixed_inputs_unchanged": true
+}

@@ -1,0 +1,763 @@
+{
+  "batch": "23C-WIN-EH",
+  "requested_head": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+  "checkout": "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+  "compiler_receipt_sha256": "c5491b4b52715674eebe6607114467c45911dce1d3361bbeb664ccce50a9d344",
+  "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+  "fixture_runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+  "original_manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "fixed_core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+  "fixed_core_source": "87bbf683a1b3c31bed6d058ca668ba03e7d21a94",
+  "fixed_plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+  "sample_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+  "vsdevcmd": "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\Tools\\VsDevCmd.bat",
+  "native_linker": {
+    "path": "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe",
+    "sha256": "5aaf9365fabd86eb2a7f3fccd85c835e1453c462a93d44270058ba583414c276"
+  },
+  "complete": true,
+  "baseline": {
+    "status": "success"
+  },
+  "candidates": {
+    "seh-shared": {
+      "status": "success",
+      "plugin_build": "success",
+      "plugin_sha256": "b25ae852bc0b2dbb436d50dc6f0fb5cef8fe04cf837e0a60597ec9eb7c51d8df",
+      "plugin": "D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build\\fixed-source\\Obfuscator.dll",
+      "dll_bytes": 2863130,
+      "additional_imports": [],
+      "independent_opt": "seh-shared-opt",
+      "independent_opt_exit": 0,
+      "named_eh_symbols_in_opt_error": [],
+      "candidate_manifest_sha256": "1180a80e7e99519c06b84c640bce91787ef510d7f6aaf0380f48e7caabbcb841",
+      "core_sha256": "e5d02da8ecaf23e1fe335285db91e57a94ed1e4288e638dd40211e79b46b6aaf"
+    },
+    "sjlj-shared": {
+      "status": "not_run",
+      "plugin_build": "failed",
+      "stopped_at": "full_build"
+    },
+    "dwarf-shared": {
+      "status": "not_run",
+      "plugin_build": "failed",
+      "stopped_at": "full_build"
+    },
+    "seh-static": {
+      "status": "success",
+      "plugin_build": "success",
+      "plugin_sha256": "f1041f0108d8e5f28a130f9e7012b9c5065f4d40c1ff221b12ad35455d29ed85",
+      "plugin": "D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build\\fixed-source\\Obfuscator.dll",
+      "dll_bytes": 2867540,
+      "additional_imports": [],
+      "independent_opt": "seh-static-opt",
+      "independent_opt_exit": 0,
+      "named_eh_symbols_in_opt_error": [],
+      "candidate_manifest_sha256": "75f409ef09b792bab096e3c84c15537f5109e7c4cea190ec3dbdaee8d334aaf5",
+      "core_sha256": "07e54a4a5507bfec66c36f0154a777b6414f2e3dfcc86e48178a398cbf548011"
+    }
+  },
+  "commands": {
+    "fixed-plain": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\fixed-plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 28.562,
+      "stdout": {
+        "file": "fixed-plain.stdout.log",
+        "bytes": 1790,
+        "sha256": "7698982ca8b967400a006fd4d58dacffd4bd4992b834598e00dcfa70f09d7dd4",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-plain.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+      "core": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "exe_sha256": "fafb10b97eb5ced5a1b3a735cd75e2f05c7664d9e0dfee511c3ace8cbb036f66",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "fixed-plain-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\fixed-plain.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 1.281,
+      "stdout": {
+        "file": "fixed-plain-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-plain-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "fixed-initial": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\fixed.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 43.094,
+      "stdout": {
+        "file": "fixed-initial.stdout.log",
+        "bytes": 514,
+        "sha256": "bc401e82ff9f230c5fceb5b211dc45b0748210ad604fa379027647fd8a114c70",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-initial.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "2b1d2148f10d889334b152d3312716e82a17c401cfd33e3783e15d5aca173b46",
+      "core": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "cache_hit": false,
+      "identity_sha256": "db4e5d26b4a4585b5c0f0d9ef7a33a6c1626ff701751e4d342ea315e2be786ab",
+      "exe_sha256": "04cf0c4d3bfe7f3783bfb825a4a705e1431e251675ef6ff2e84d41dde217f096",
+      "transformations": {
+        "fla": 2
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "fixed-initial-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\fixed.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.812,
+      "stdout": {
+        "file": "fixed-initial-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "fixed-initial-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "xiao-archive": {
+      "argv": [
+        "git",
+        "-C",
+        "D:\\project\\Xiao\\Xiao",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "archive",
+        "--format=tar",
+        "--output=D:\\Temp\\23c-win-eh-7d77764c\\xiao.tar",
+        "7d77764c8e8bf86588661b90975b9dcd4916d2c3",
+        "--",
+        ".cargo/config.toml",
+        "core/rust",
+        "stdlib"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c",
+      "timeout_seconds": 120,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.562,
+      "stdout": {
+        "file": "xiao-archive.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "xiao-archive.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-opt": {
+      "argv": [
+        "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "-load-pass-plugin=D:\\Temp\\23c-win-eh-7d77764c\\seh-shared-build\\fixed-source\\Obfuscator.dll",
+        "-passes=verify",
+        "-disable-output",
+        "D:\\Temp\\23c-win-eh-7d77764c\\opt-diagnostic\\loader-control.ll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\opt-diagnostic",
+      "timeout_seconds": 60,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.938,
+      "stdout": {
+        "file": "seh-shared-opt.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-opt.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-core": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\xiao",
+      "timeout_seconds": 1200,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 762.296,
+      "stdout": {
+        "file": "seh-shared-core.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-core.stderr.log",
+        "bytes": 4779,
+        "sha256": "a9be4b77336c83f82574796f6f331846b7c9095a4c425472da032ee22792d112",
+        "truncated": false
+      }
+    },
+    "seh-shared-plain": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-shared-plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 8.328,
+      "stdout": {
+        "file": "seh-shared-plain.stdout.log",
+        "bytes": 1795,
+        "sha256": "61769238bc4a98e69cd90ec34972da39cded67ecd6f78868e9b5baa0a0c53b30",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-plain.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "e5d02da8ecaf23e1fe335285db91e57a94ed1e4288e638dd40211e79b46b6aaf",
+      "core": "D:\\Temp\\23c-win-eh-7d77764c\\target\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "exe_sha256": "3555ad34875e17fa5ddedc25f699ee9d60b52fd2a9d052177b1779b335d315e0",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "seh-shared-plain-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-shared-plain.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 1.234,
+      "stdout": {
+        "file": "seh-shared-plain-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-plain-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-initial": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-shared.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 45.485,
+      "stdout": {
+        "file": "seh-shared-initial.stdout.log",
+        "bytes": 514,
+        "sha256": "592c4405bca77e2ed3df8294adab7a6ff1414a53067777ef2f2fdaf1d30a44a2",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-initial.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "e5d02da8ecaf23e1fe335285db91e57a94ed1e4288e638dd40211e79b46b6aaf",
+      "core": "D:\\Temp\\23c-win-eh-7d77764c\\target\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "cache_hit": false,
+      "identity_sha256": "46789167210a9d30caad8b5d2fc8c57d4c7f677fe33c3b84d7b0612645bb3a06",
+      "exe_sha256": "90bbe2b3d8000c94ae726d79262e57aad69490b57b1c1dd21ef5683673ccd49f",
+      "transformations": {
+        "fla": 2
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "seh-shared-initial-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-shared.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.672,
+      "stdout": {
+        "file": "seh-shared-initial-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-initial-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-shared-repeat": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-shared.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 42.062,
+      "stdout": {
+        "file": "seh-shared-repeat.stdout.log",
+        "bytes": 513,
+        "sha256": "33219c1b43a72acb187ce9e1dcecdba35daf578e8656c0fbffa67205ac925e4c",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-repeat.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "e5d02da8ecaf23e1fe335285db91e57a94ed1e4288e638dd40211e79b46b6aaf",
+      "core": "D:\\Temp\\23c-win-eh-7d77764c\\target\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "cache_hit": true,
+      "identity_sha256": "46789167210a9d30caad8b5d2fc8c57d4c7f677fe33c3b84d7b0612645bb3a06",
+      "exe_sha256": "90bbe2b3d8000c94ae726d79262e57aad69490b57b1c1dd21ef5683673ccd49f",
+      "transformations": {
+        "fla": 2
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "seh-shared-repeat-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-shared.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.578,
+      "stdout": {
+        "file": "seh-shared-repeat-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-shared-repeat-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-opt": {
+      "argv": [
+        "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "-load-pass-plugin=D:\\Temp\\23c-win-eh-7d77764c\\seh-static-build\\fixed-source\\Obfuscator.dll",
+        "-passes=verify",
+        "-disable-output",
+        "D:\\Temp\\23c-win-eh-7d77764c\\opt-diagnostic\\loader-control.ll"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\opt-diagnostic",
+      "timeout_seconds": 60,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 1.328,
+      "stdout": {
+        "file": "seh-static-opt.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-opt.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-core": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\xiao",
+      "timeout_seconds": 1200,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 121.062,
+      "stdout": {
+        "file": "seh-static-core.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-core.stderr.log",
+        "bytes": 463,
+        "sha256": "0502a0a07076691c402df059b9f86d3b0546e5e7ddf8fd70b405331e4e7fdcea",
+        "truncated": false
+      }
+    },
+    "seh-static-plain": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-static-plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 15.688,
+      "stdout": {
+        "file": "seh-static-plain.stdout.log",
+        "bytes": 1795,
+        "sha256": "2b0750d49db6cb2de06e7cb11b196a113314baa821c98aee55fb0d6b616be27e",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-plain.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "07e54a4a5507bfec66c36f0154a777b6414f2e3dfcc86e48178a398cbf548011",
+      "core": "D:\\Temp\\23c-win-eh-7d77764c\\target\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "exe_sha256": "19f41c525a5522acf7bd3e434ce976b4a36bc9f99e425bd26f4a07f0e443d69b",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "seh-static-plain-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-static-plain.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 1.485,
+      "stdout": {
+        "file": "seh-static-plain-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-plain-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-initial": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-static.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 45.047,
+      "stdout": {
+        "file": "seh-static-initial.stdout.log",
+        "bytes": 514,
+        "sha256": "e572e96ec096a126c502c5e9f64445b75455b9806098a1661b8f6b72e37c4108",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-initial.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "07e54a4a5507bfec66c36f0154a777b6414f2e3dfcc86e48178a398cbf548011",
+      "core": "D:\\Temp\\23c-win-eh-7d77764c\\target\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "cache_hit": false,
+      "identity_sha256": "340c1b56051407cd5a92617ef511b593568b21289ccfe5678046e9f1ff139d7e",
+      "exe_sha256": "8c811402dd0a6b2f5384126a34845b009ce13208d096ecc57eb99846ffdb429d",
+      "transformations": {
+        "fla": 2
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "seh-static-initial-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-static.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.765,
+      "stdout": {
+        "file": "seh-static-initial-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-initial-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    },
+    "seh-static-repeat": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-static.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 380,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 32.703,
+      "stdout": {
+        "file": "seh-static-repeat.stdout.log",
+        "bytes": 513,
+        "sha256": "6c7cca9af43c1fde5268d1182d39d9db5e8221a0fbf5bc4293f0223b807efb5b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-repeat.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      },
+      "code": null,
+      "stage": null,
+      "core_sha256": "07e54a4a5507bfec66c36f0154a777b6414f2e3dfcc86e48178a398cbf548011",
+      "core": "D:\\Temp\\23c-win-eh-7d77764c\\target\\debug\\xiao-core.exe",
+      "runtime": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+      "opt": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "cache_hit": true,
+      "identity_sha256": "340c1b56051407cd5a92617ef511b593568b21289ccfe5678046e9f1ff139d7e",
+      "exe_sha256": "8c811402dd0a6b2f5384126a34845b009ce13208d096ecc57eb99846ffdb429d",
+      "transformations": {
+        "fla": 2
+      },
+      "run": {
+        "exit": 0,
+        "stdout_hex": "300a300a310a310a",
+        "stderr_hex": ""
+      }
+    },
+    "seh-static-repeat-run": {
+      "argv": [
+        "D:\\Temp\\23c-win-eh-7d77764c\\cli\\seh-static.exe"
+      ],
+      "cwd": "D:\\Temp\\23c-win-eh-7d77764c\\cli",
+      "timeout_seconds": 15,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.141,
+      "stdout": {
+        "file": "seh-static-repeat-run.stdout.log",
+        "bytes": 8,
+        "sha256": "6f02d245c770e31891e4ac62fe40b2a90da699333b4db7f1b8fcb31483b10f1b",
+        "truncated": false
+      },
+      "stderr": {
+        "file": "seh-static-repeat-run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false
+      }
+    }
+  },
+  "xiao_archive_sha256": "479eb18428a1c431d87893201999267c90f8786e33897d72e1f4dcdc059660db",
+  "eh_loader_negative_observed": false,
+  "fixed_inputs_unchanged": true
+}

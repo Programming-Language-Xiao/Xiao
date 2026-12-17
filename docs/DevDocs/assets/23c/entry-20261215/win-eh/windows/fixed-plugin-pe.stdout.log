@@ -1,0 +1,5960 @@
+
+File: D:/Temp/xiao-23b-observer-build/Obfuscator.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+ImageFileHeader {
+  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)
+  SectionCount: 10
+  TimeDateStamp: 2026-12-13 16:24:52 (0x6B1EC6D4)
+  PointerToSymbolTable: 0x20B400
+  SymbolCount: 16763
+  StringTableSize: 636562
+  OptionalHeaderSize: 240
+  Characteristics [ (0x2226)
+    IMAGE_FILE_DEBUG_STRIPPED (0x200)
+    IMAGE_FILE_DLL (0x2000)
+    IMAGE_FILE_EXECUTABLE_IMAGE (0x2)
+    IMAGE_FILE_LARGE_ADDRESS_AWARE (0x20)
+    IMAGE_FILE_LINE_NUMS_STRIPPED (0x4)
+  ]
+}
+ImageOptionalHeader {
+  Magic: 0x20B
+  MajorLinkerVersion: 2
+  MinorLinkerVersion: 47
+  SizeOfCode: 1810432
+  SizeOfInitializedData: 331776
+  SizeOfUninitializedData: 3072
+  AddressOfEntryPoint: 0x1200
+  BaseOfCode: 0x1000
+  ImageBase: 0x31A650000
+  SectionAlignment: 4096
+  FileAlignment: 512
+  MajorOperatingSystemVersion: 4
+  MinorOperatingSystemVersion: 0
+  MajorImageVersion: 0
+  MinorImageVersion: 0
+  MajorSubsystemVersion: 5
+  MinorSubsystemVersion: 2
+  SizeOfImage: 2166784
+  SizeOfHeaders: 1024
+  CheckSum: 0x2FA18C
+  Subsystem: IMAGE_SUBSYSTEM_WINDOWS_CUI (0x3)
+  Characteristics [ (0x160)
+    IMAGE_DLL_CHARACTERISTICS_DYNAMIC_BASE (0x40)
+    IMAGE_DLL_CHARACTERISTICS_HIGH_ENTROPY_VA (0x20)
+    IMAGE_DLL_CHARACTERISTICS_NX_COMPAT (0x100)
+  ]
+  SizeOfStackReserve: 2097152
+  SizeOfStackCommit: 4096
+  SizeOfHeapReserve: 1048576
+  SizeOfHeapCommit: 4096
+  NumberOfRvaAndSize: 16
+  DataDirectory {
+    ExportTableRVA: 0x1EA000
+    ExportTableSize: 0x1B0F0
+    ImportTableRVA: 0x206000
+    ImportTableSize: 0x88CC
+    ResourceTableRVA: 0x0
+    ResourceTableSize: 0x0
+    ExceptionTableRVA: 0x1D4000
+    ExceptionTableSize: 0x3E1C
+    CertificateTableRVA: 0x0
+    CertificateTableSize: 0x0
+    BaseRelocationTableRVA: 0x210000
+    BaseRelocationTableSize: 0x800
+    DebugRVA: 0x0
+    DebugSize: 0x0
+    ArchitectureRVA: 0x0
+    ArchitectureSize: 0x0
+    GlobalPtrRVA: 0x0
+    GlobalPtrSize: 0x0
+    TLSTableRVA: 0x1D3400
+    TLSTableSize: 0x28
+    LoadConfigTableRVA: 0x0
+    LoadConfigTableSize: 0x0
+    BoundImportRVA: 0x0
+    BoundImportSize: 0x0
+    IATRVA: 0x207048
+    IATSize: 0xF30
+    DelayImportDescriptorRVA: 0x0
+    DelayImportDescriptorSize: 0x0
+    CLRRuntimeHeaderRVA: 0x0
+    CLRRuntimeHeaderSize: 0x0
+    ReservedRVA: 0x0
+    ReservedSize: 0x0
+  }
+}
+DOSHeader {
+  Magic: MZ
+  UsedBytesInTheLastPage: 144
+  FileSizeInPages: 3
+  NumberOfRelocationItems: 0
+  HeaderSizeInParagraphs: 4
+  MinimumExtraParagraphs: 0
+  MaximumExtraParagraphs: 65535
+  InitialRelativeSS: 0
+  InitialSP: 184
+  Checksum: 0
+  InitialIP: 0
+  InitialRelativeCS: 0
+  AddressOfRelocationTable: 64
+  OverlayNumber: 0
+  OEMid: 0
+  OEMinfo: 0
+  AddressOfNewExeHeader: 128
+}
+Import {
+  Name: libgcc_s_seh-1.dll
+  ImportLookupTableRVA: 0x206118
+  ImportAddressTableRVA: 0x207048
+  Symbol: _Unwind_Resume (14)
+}
+Import {
+  Name: KERNEL32.dll
+  ImportLookupTableRVA: 0x206128
+  ImportAddressTableRVA: 0x207058
+  Symbol: DeleteCriticalSection (298)
+  Symbol: EnterCriticalSection (338)
+  Symbol: GetLastError (653)
+  Symbol: InitializeCriticalSection (923)
+  Symbol: LeaveCriticalSection (1017)
+  Symbol: Sleep (1456)
+  Symbol: TlsAlloc (1490)
+  Symbol: TlsFree (1491)
+  Symbol: TlsGetValue (1492)
+  Symbol: TlsSetValue (1494)
+  Symbol: VirtualProtect (1540)
+  Symbol: VirtualQuery (1542)
+}
+Import {
+  Name: api-ms-win-crt-convert-l1-1-0.dll
+  ImportLookupTableRVA: 0x206190
+  ImportAddressTableRVA: 0x2070C0
+  Symbol: mbrtowc (91)
+  Symbol: strtol (100)
+  Symbol: strtoul (102)
+  Symbol: wcrtomb (105)
+}
+Import {
+  Name: api-ms-win-crt-environment-l1-1-0.dll
+  ImportLookupTableRVA: 0x2061B8
+  ImportAddressTableRVA: 0x2070E8
+  Symbol: getenv (18)
+}
+Import {
+  Name: api-ms-win-crt-heap-l1-1-0.dll
+  ImportLookupTableRVA: 0x2061C8
+  ImportAddressTableRVA: 0x2070F8
+  Symbol: calloc (24)
+  Symbol: free (25)
+  Symbol: malloc (26)
+}
+Import {
+  Name: api-ms-win-crt-locale-l1-1-0.dll
+  ImportLookupTableRVA: 0x2061E8
+  ImportAddressTableRVA: 0x207118
+  Symbol: localeconv (19)
+}
+Import {
+  Name: api-ms-win-crt-private-l1-1-0.dll
+  ImportLookupTableRVA: 0x2061F8
+  ImportAddressTableRVA: 0x207128
+  Symbol: memchr (1086)
+  Symbol: memcmp (1087)
+  Symbol: memcpy (1088)
+  Symbol: memmove (1089)
+  Symbol: strchr (1092)
+}
+Import {
+  Name: api-ms-win-crt-runtime-l1-1-0.dll
+  ImportLookupTableRVA: 0x206228
+  ImportAddressTableRVA: 0x207158
+  Symbol: _assert (18)
+  Symbol: _errno (33)
+  Symbol: _execute_onexit_table (34)
+  Symbol: _initialize_onexit_table (53)
+  Symbol: _initterm (57)
+  Symbol: _initterm_e (58)
+  Symbol: _register_onexit_function (62)
+  Symbol: abort (87)
+  Symbol: strerror (103)
+}
+Import {
+  Name: api-ms-win-crt-stdio-l1-1-0.dll
+  ImportLookupTableRVA: 0x206278
+  ImportAddressTableRVA: 0x2071A8
+  Symbol: __acrt_iob_func (0)
+  Symbol: __stdio_common_vfprintf (3)
+  Symbol: fputc (166)
+}
+Import {
+  Name: api-ms-win-crt-string-l1-1-0.dll
+  ImportLookupTableRVA: 0x206298
+  ImportAddressTableRVA: 0x2071C8
+  Symbol: isalnum (128)
+  Symbol: memset (160)
+  Symbol: strlen (168)
+  Symbol: strnlen (174)
+  Symbol: tolower (180)
+  Symbol: wcslen (191)
+  Symbol: wcsnlen (197)
+}
+Import {
+  Name: libwinpthread-1.dll
+  ImportLookupTableRVA: 0x2062D8
+  ImportAddressTableRVA: 0x207208
+  Symbol: pthread_mutex_destroy (86)
+  Symbol: pthread_mutex_init (87)
+  Symbol: pthread_mutex_lock (88)
+  Symbol: pthread_mutex_unlock (93)
+}
+Import {
+  Name: libstdc++-6.dll
+  ImportLookupTableRVA: 0x206300
+  ImportAddressTableRVA: 0x207230
+  Symbol: _ZNKSt5ctypeIcE13_M_widen_initEv (957)
+  Symbol: _ZNKSt6locale2id5_M_idEv (987)
+  Symbol: _ZNKSt8__detail20_Prime_rehash_policy11_M_next_bktEy (1522)
+  Symbol: _ZNKSt8__detail20_Prime_rehash_policy14_M_need_rehashEyyy (1523)
+  Symbol: _ZNKSt9type_infoeqERKS_ (1709)
+  Symbol: _ZNSt11regex_errorD1Ev (2532)
+  Symbol: _ZNSt13random_device7_M_finiEv (3073)
+  Symbol: _ZNSt13random_device7_M_initERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE (3075)
+  Symbol: _ZNSt13random_device9_M_getvalEv (3077)
+  Symbol: _ZNSt13runtime_errorC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE (3080)
+  Symbol: _ZNSt13runtime_errorC2EPKc (3084)
+  Symbol: _ZNSt13runtime_errorD1Ev (3089)
+  Symbol: _ZNSt3_V215system_categoryEv (4260)
+  Symbol: _ZNSt5ctypeIcE2idE (4312)
+  Symbol: _ZNSt6localeC1ERKS_ (4443)
+  Symbol: _ZNSt6localeC1Ev (4446)
+  Symbol: _ZNSt6localeD1Ev (4453)
+  Symbol: _ZNSt6localeaSERKS_ (4455)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv (4526)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEyyPKcy (4527)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcyPKcyy (4552)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4swapERS4_ (4564)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc (4573)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcy (4574)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEy (4627)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcy (4630)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_ (4631)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEyyPKcy (4634)
+  Symbol: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_ (4638)
+  Symbol: _ZNSt7__cxx117collateIcE2idE (5129)
+  Symbol: _ZSt11_Hash_bytesPKvyy (5613)
+  Symbol: _ZSt16__throw_bad_castv (5687)
+  Symbol: _ZSt17__throw_bad_allocv (5694)
+  Symbol: _ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base (5701)
+  Symbol: _ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base (5703)
+  Symbol: _ZSt19__throw_logic_errorPKc (5710)
+  Symbol: _ZSt19__throw_regex_errorNSt15regex_constants10error_typeE (5712)
+  Symbol: _ZSt20__throw_length_errorPKc (5720)
+  Symbol: _ZSt20__throw_out_of_rangePKc (5721)
+  Symbol: _ZSt20__throw_system_errori (5722)
+  Symbol: _ZSt24__throw_invalid_argumentPKc (5740)
+  Symbol: _ZSt24__throw_out_of_range_fmtPKcz (5741)
+  Symbol: _ZSt25__throw_bad_function_callv (5742)
+  Symbol: _ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_ (5744)
+  Symbol: _ZSt28__throw_bad_array_new_lengthv (5745)
+  Symbol: _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_ (5746)
+  Symbol: _ZSt9use_facetISt5ctypeIcEERKT_RKSt6locale (5847)
+  Symbol: _ZTINSt7__cxx117collateIcEE (6057)
+  Symbol: _ZTVN10__cxxabiv117__class_type_infoE (6693)
+  Symbol: _ZTVN10__cxxabiv120__si_class_type_infoE (6698)
+  Symbol: _ZTVN10__cxxabiv121__vmi_class_type_infoE (6699)
+  Symbol: _ZTVSt11regex_error (6786)
+  Symbol: _ZdaPv (6994)
+  Symbol: _ZdlPvy (7004)
+  Symbol: _Znay (7006)
+  Symbol: _Znwy (7010)
+  Symbol: _ZnwyRKSt9nothrow_t (7011)
+  Symbol: __cxa_allocate_exception (7017)
+  Symbol: __cxa_begin_catch (7020)
+  Symbol: __cxa_end_catch (7026)
+  Symbol: __cxa_free_exception (7028)
+  Symbol: __cxa_guard_abort (7032)
+  Symbol: __cxa_guard_acquire (7033)
+  Symbol: __cxa_guard_release (7034)
+  Symbol: __cxa_rethrow (7037)
+  Symbol: __cxa_throw (7038)
+  Symbol: __gxx_personality_seh0 (7054)
+}
+Import {
+  Name: libLLVM-23.dll
+  ImportLookupTableRVA: 0x206520
+  ImportAddressTableRVA: 0x207450
+  Symbol: _ZN4llvm10AllocaInstC1EPNS_4TypeEjPNS_5ValueENS_5AlignERKNS_5TwineENS_14InsertPositionE (5251)
+  Symbol: _ZN4llvm10AllocaInstC1EPNS_4TypeEjRKNS_5TwineENS_14InsertPositionE (5253)
+  Symbol: _ZN4llvm10BasicBlock14getFirstNonPHIEv (5408)
+  Symbol: _ZN4llvm10BasicBlock15eraseFromParentEv (5409)
+  Symbol: _ZN4llvm10BasicBlock15splitBasicBlockENS_21ilist_iterator_w_bitsINS_12ilist_detail12node_optionsINS_11InstructionELb0ELb0EvLb1ES0_EELb0ELb0EEERKNS_5TwineE (5411)
+  Symbol: _ZN4llvm10BasicBlock17dropAllReferencesEv (5413)
+  Symbol: _ZN4llvm10BasicBlock4phisEv (5432)
+  Symbol: _ZN4llvm10BasicBlockC1ERNS_11LLVMContextERKNS_5TwineEPNS_8FunctionEPS0_ (5438)
+  Symbol: _ZN4llvm10CallbackVH6anchorEv (5450)
+  Symbol: _ZN4llvm10CondBrInstC1EPNS_5ValueEPNS_10BasicBlockES4_NS_14InsertPositionE (5453)
+  Symbol: _ZN4llvm10ConstantFP3getEPNS_4TypeERKNS_7APFloatE (5461)
+  Symbol: _ZN4llvm10ConstantFP3getEPNS_4TypeEd (5462)
+  Symbol: _ZN4llvm10FreezeInstC1EPNS_5ValueERKNS_5TwineENS_14InsertPositionE (5593)
+  Symbol: _ZN4llvm10ReturnInstC1ERNS_11LLVMContextEPNS_5ValueENS_4User9AllocInfoENS_14InsertPositionE (5918)
+  Symbol: _ZN4llvm10StructType3getERNS_11LLVMContextENS_8ArrayRefIPNS_4TypeEEEb (5986)
+  Symbol: _ZN4llvm10StructType6createERNS_11LLVMContextENS_8ArrayRefIPNS_4TypeEEENS_9StringRefEb (5992)
+  Symbol: _ZN4llvm10SwitchInst7addCaseEPNS_11ConstantIntEPNS_10BasicBlockE (6009)
+  Symbol: _ZN4llvm10SwitchInstC1EPNS_5ValueEPNS_10BasicBlockEjNS_14InsertPositionE (6010)
+  Symbol: _ZN4llvm10UndefValue3getEPNS_4TypeE (6057)
+  Symbol: _ZN4llvm10VectorType3getEPNS_4TypeENS_12ElementCountE (6069)
+  Symbol: _ZN4llvm11APFloatBase13semIEEEdoubleE (6414)
+  Symbol: _ZN4llvm11APFloatBase18semPPCDoubleDoubleE (6430)
+  Symbol: _ZN4llvm11CFGAnalyses6SetKeyE (6489)
+  Symbol: _ZN4llvm11ConstantInt3getEPNS_11IntegerTypeEybb (6506)
+  Symbol: _ZN4llvm11ConstantInt3getEPNS_4TypeERKNS_5APIntE (6507)
+  Symbol: _ZN4llvm11ConstantInt3getEPNS_4TypeEybb (6508)
+  Symbol: _ZN4llvm11ConstantInt7getTrueERNS_11LLVMContextE (6514)
+  Symbol: _ZN4llvm11ConstantInt8getFalseERNS_11LLVMContextE (6516)
+  Symbol: _ZN4llvm11Instruction10insertIntoEPNS_10BasicBlockENS_21ilist_iterator_w_bitsINS_12ilist_detail12node_optionsIS0_Lb0ELb0EvLb1ES1_EELb0ELb0EEE (6584)
+  Symbol: _ZN4llvm11Instruction10moveBeforeEPS0_ (6586)
+  Symbol: _ZN4llvm11Instruction10setIsExactEb (6588)
+  Symbol: _ZN4llvm11Instruction11setMetadataENS_9StringRefEPNS_6MDNodeE (6592)
+  Symbol: _ZN4llvm11Instruction11setMetadataEjPNS_6MDNodeE (6593)
+  Symbol: _ZN4llvm11Instruction12copyMetadataERKS0_NS_8ArrayRefIjEE (6594)
+  Symbol: _ZN4llvm11Instruction12insertBeforeEPS0_ (6597)
+  Symbol: _ZN4llvm11Instruction12setSuccessorEjPNS_10BasicBlockE (6601)
+  Symbol: _ZN4llvm11Instruction15eraseFromParentEv (6607)
+  Symbol: _ZN4llvm11Instruction16setFastMathFlagsENS_13FastMathFlagsE (6612)
+  Symbol: _ZN4llvm11Instruction18setHasNoSignedWrapEb (6619)
+  Symbol: _ZN4llvm11Instruction20setHasNoUnsignedWrapEb (6629)
+  Symbol: _ZN4llvm11Instruction9setNonNegEb (6648)
+  Symbol: _ZN4llvm11InstructionC2EPNS_4TypeEjNS_4User9AllocInfoENS_14InsertPositionE (6650)
+  Symbol: _ZN4llvm11InstructionD2Ev (6652)
+  Symbol: _ZN4llvm11IntegerType3getERNS_11LLVMContextEj (6653)
+  Symbol: _ZN4llvm11NamedMDNode15eraseFromParentEv (7008)
+  Symbol: _ZN4llvm11PassManagerINS_6ModuleENS_15AnalysisManagerIS1_JEEEJEE3runERS1_RS3_ (7094)
+  Symbol: _ZN4llvm11PassManagerINS_8FunctionENS_15AnalysisManagerIS1_JEEEJEE3runERS1_RS3_ (7099)
+  Symbol: _ZN4llvm11PointerType3getERNS_11LLVMContextEj (7106)
+  Symbol: _ZN4llvm11StringErrorC1EONSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10error_codeb (7196)
+  Symbol: _ZN4llvm11StringSaver4saveENS_9StringRefE (7202)
+  Symbol: _ZN4llvm11ValueMapper16remapInstructionERNS_11InstructionE (7235)
+  Symbol: _ZN4llvm11ValueMapperC1ERNS_8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS4_NS_3sys10SmartMutexILb0EEEEEEENS_10RemapFlagsEPNS_20ValueMapTypeRemapperEPNS_17ValueMaterializerEPKSt8functionIFbPKNS_8MetadataEEE (7247)
+  Symbol: _ZN4llvm11ValueMapperD1Ev (7249)
+  Symbol: _ZN4llvm11raw_ostream14flush_nonemptyEv (7832)
+  Symbol: _ZN4llvm11raw_ostream16SetBufferAndModeEPcyNS0_10BufferKindE (7834)
+  Symbol: _ZN4llvm11raw_ostream5writeEPKcy (7835)
+  Symbol: _ZN4llvm11raw_ostream5writeEh (7836)
+  Symbol: _ZN4llvm11raw_ostreamD2Ev (7842)
+  Symbol: _ZN4llvm11raw_ostreamlsENS_12function_refIFiPcyEEE (7844)
+  Symbol: _ZN4llvm11raw_ostreamlsERKNS_15FormattedNumberE (7847)
+  Symbol: _ZN4llvm11raw_ostreamlsEl (7851)
+  Symbol: _ZN4llvm11raw_ostreamlsEm (7852)
+  Symbol: _ZN4llvm11raw_ostreamlsEx (7853)
+  Symbol: _ZN4llvm11raw_ostreamlsEy (7854)
+  Symbol: _ZN4llvm12BlockAddress3getEPNS_8FunctionEPNS_10BasicBlockE (7884)
+  Symbol: _ZN4llvm12ConstantExpr11getIntToPtrEPNS_8ConstantEPNS_4TypeEb (8008)
+  Symbol: _ZN4llvm12ConstantExpr16getGetElementPtrEPNS_4TypeEPNS_8ConstantENS_8ArrayRefIPNS_5ValueEEENS_14GEPNoWrapFlagsESt8optionalINS_13ConstantRangeEES2_ (8016)
+  Symbol: _ZN4llvm12ConstantExpr16isDesirableBinOpEj (8019)
+  Symbol: _ZN4llvm12ConstantExpr17isDesirableCastOpEj (8023)
+  Symbol: _ZN4llvm12ConstantExpr3getEjPNS_8ConstantES2_jPNS_4TypeE (8029)
+  Symbol: _ZN4llvm12ConstantExpr7getCastEjPNS_8ConstantEPNS_4TypeEb (8035)
+  Symbol: _ZN4llvm12FunctionType3getEPNS_4TypeENS_8ArrayRefIS2_EEb (8160)
+  Symbol: _ZN4llvm12FunctionType3getEPNS_4TypeEb (8161)
+  Symbol: _ZN4llvm12GlobalObject12copyMetadataEPKS0_j (8217)
+  Symbol: _ZN4llvm12GlobalObject12setAlignmentENS_5AlignE (8219)
+  Symbol: _ZN4llvm12LoopAnalysis3KeyE (8455)
+  Symbol: _ZN4llvm12MemoryBuffer7getFileERKNS_5TwineEbbbSt8optionalINS_5AlignEE (8597)
+  Symbol: _ZN4llvm12UncondBrInstC1EPNS_10BasicBlockENS_14InsertPositionE (9409)
+  Symbol: _ZN4llvm12verifyModuleERKNS_6ModuleEPNS_11raw_ostreamEPb (9944)
+  Symbol: _ZN4llvm13AllAnalysesOnINS_8FunctionEE6SetKeyE (9962)
+  Symbol: _ZN4llvm13CloneFunctionEPNS_8FunctionERNS_8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS5_NS_3sys10SmartMutexILb0EEEEEEEPNS_14ClonedCodeInfoE (10032)
+  Symbol: _ZN4llvm13ConstantArray3getEPNS_9ArrayTypeENS_8ArrayRefIPNS_8ConstantEEE (10059)
+  Symbol: _ZN4llvm13ErrorInfoBase2IDE (10193)
+  Symbol: _ZN4llvm13IRBuilderBase12CreateMemSetEPNS_5ValueES2_S2_NS_10MaybeAlignEbRKNS_9AAMDNodesE (10274)
+  Symbol: _ZN4llvm13IRBuilderBase12CreateSelectEPNS_5ValueES2_S2_RKNS_5TwineEPNS_11InstructionE (10276)
+  Symbol: _ZN4llvm13IRBuilderBase16CreateFCmpHelperENS_7CmpInst9PredicateEPNS_5ValueES4_RKNS_5TwineEPNS_6MDNodeENS_9FMFSourceEb (10293)
+  Symbol: _ZN4llvm13IRBuilderBase18CreateGlobalStringENS_9StringRefERKNS_5TwineEjPNS_6ModuleEb (10306)
+  Symbol: _ZN4llvm13IRBuilderBase21CreateMemTransferInstEjPNS_5ValueENS_10MaybeAlignES2_S3_S2_bRKNS_9AAMDNodesE (10322)
+  Symbol: _ZN4llvm13IRBuilderBase23CreateConstrainedFPCastEjPNS_5ValueEPNS_4TypeENS_9FMFSourceERKNS_5TwineEPNS_6MDNodeESt8optionalINS_12RoundingModeEESB_INS_2fp17ExceptionBehaviorEE (10333)
+  Symbol: _ZN4llvm13IRBuilderBase24CreateConstrainedFPBinOpEjPNS_5ValueES2_NS_9FMFSourceERKNS_5TwineEPNS_6MDNodeESt8optionalINS_12RoundingModeEES9_INS_2fp17ExceptionBehaviorEE (10336)
+  Symbol: _ZN4llvm13UnaryOperator6CreateENS_11Instruction8UnaryOpsEPNS_5ValueERKNS_5TwineENS_14InsertPositionE (10835)
+  Symbol: _ZN4llvm13line_iterator7advanceEv (10927)
+  Symbol: _ZN4llvm13line_iteratorC1ERKNS_12MemoryBufferEbc (10928)
+  Symbol: _ZN4llvm14BinaryOperator6CreateENS_11Instruction9BinaryOpsEPNS_5ValueES4_RKNS_5TwineENS_14InsertPositionE (11052)
+  Symbol: _ZN4llvm14ConstantStruct3getEPNS_10StructTypeENS_8ArrayRefIPNS_8ConstantEEE (11095)
+  Symbol: _ZN4llvm14DomTreeBuilder9CalculateINS_17DominatorTreeBaseINS_10BasicBlockELb0EEEEEvRT_ (11234)
+  Symbol: _ZN4llvm14GlobalVariable14setInitializerEPNS_8ConstantE (11286)
+  Symbol: _ZN4llvm14GlobalVariable15eraseFromParentEv (11287)
+  Symbol: _ZN4llvm14GlobalVariable18copyAttributesFromEPKS0_ (11290)
+  Symbol: _ZN4llvm14GlobalVariableC1ERNS_6ModuleEPNS_4TypeEbNS_11GlobalValue12LinkageTypesEPNS_8ConstantERKNS_5TwineEPS0_NS5_15ThreadLocalModeESt8optionalIjEb (11293)
+  Symbol: _ZN4llvm14IndirectBrInst14addDestinationEPNS_10BasicBlockE (11299)
+  Symbol: _ZN4llvm14IndirectBrInstC1EPNS_5ValueEjNS_14InsertPositionE (11302)
+  Symbol: _ZN4llvm14InlineFunctionERNS_8CallBaseERNS_18InlineFunctionInfoEbPNS_9AAResultsEbbPNS_8FunctionEPNS_25OptimizationRemarkEmitterE (11307)
+  Symbol: _ZN4llvm14InsertPositionC1EPNS_10BasicBlockE (11308)
+  Symbol: _ZN4llvm14InsertPositionC1EPNS_11InstructionE (11309)
+  Symbol: _ZN4llvm14raw_fd_ostreamC1ENS_9StringRefERSt10error_codeNS_3sys2fs9OpenFlagsE (11849)
+  Symbol: _ZN4llvm14raw_fd_ostreamD1Ev (11858)
+  Symbol: _ZN4llvm14verifyFunctionERKNS_8FunctionEPNS_11raw_ostreamE (11872)
+  Symbol: _ZN4llvm15AnalysisManagerINS_6ModuleEJEE13getResultImplEPNS_11AnalysisKeyERS1_ (11938)
+  Symbol: _ZN4llvm15AnalysisManagerINS_8FunctionEJEE10invalidateERS1_RKNS_17PreservedAnalysesE (11946)
+  Symbol: _ZN4llvm15AnalysisManagerINS_8FunctionEJEE13getResultImplEPNS_11AnalysisKeyERS1_ (11951)
+  Symbol: _ZN4llvm15CloneBasicBlockEPKNS_10BasicBlockERNS_8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS6_NS_3sys10SmartMutexILb0EEEEEEERKNS_5TwineEPNS_8FunctionEPNS_14ClonedCodeInfoEb (12007)
+  Symbol: _ZN4llvm15IRBuilderFolderD2Ev (12320)
+  Symbol: _ZN4llvm15LowerSwitchPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE (12674)
+  Symbol: _ZN4llvm15PromoteMemToRegENS_8ArrayRefIPNS_10AllocaInstEEERNS_13DominatorTreeEPNS_15AssumptionCacheE (12986)
+  Symbol: _ZN4llvm15SmallVectorBaseIjE13mallocForGrowEPvyyRy (13388)
+  Symbol: _ZN4llvm15SmallVectorBaseIjE8grow_podEPvyy (13390)
+  Symbol: _ZN4llvm15SmallVectorBaseIyE8grow_podEPvyy (13397)
+  Symbol: _ZN4llvm15UnreachableInstC1ERNS_11LLVMContextENS_14InsertPositionE (13916)
+  Symbol: _ZN4llvm15ValueAsMetadata3getEPNS_5ValueE (14006)
+  Symbol: _ZN4llvm15ValueHandleBase12AddToUseListEv (14030)
+  Symbol: _ZN4llvm15ValueHandleBase17RemoveFromUseListEv (14033)
+  Symbol: _ZN4llvm15ValueHandleBase20AddToExistingUseListEPPS0_ (14034)
+  Symbol: _ZN4llvm15allocate_bufferEyy (14067)
+  Symbol: _ZN4llvm16DemotePHIToStackEPNS_7PHINodeESt8optionalINS_21ilist_iterator_w_bitsINS_12ilist_detail12node_optionsINS_11InstructionELb0ELb0EvLb1ENS_10BasicBlockEEELb0ELb0EEEE (14343)
+  Symbol: _ZN4llvm16DemoteRegToStackERNS_11InstructionEbSt8optionalINS_21ilist_iterator_w_bitsINS_12ilist_detail12node_optionsIS0_Lb0ELb0EvLb1ENS_10BasicBlockEEELb0ELb0EEEE (14344)
+  Symbol: _ZN4llvm16MetadataTracking7untrackEPvRNS_8MetadataE (14857)
+  Symbol: _ZN4llvm16computeKnownBitsEPKNS_5ValueERKNS_10DataLayoutEPNS_15AssumptionCacheEPKNS_11InstructionEPKNS_13DominatorTreeEbj (15087)
+  Symbol: _ZN4llvm16parseBitcodeFileENS_15MemoryBufferRefERNS_11LLVMContextENS_15ParserCallbacksE (15128)
+  Symbol: _ZN4llvm17CloneFunctionIntoEPNS_8FunctionEPKS0_RNS_8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS7_NS_3sys10SmartMutexILb0EEEEEEENS_23CloneFunctionChangeTypeERNS_15SmallVectorImplIPNS_10ReturnInstEEEPKcPNS_14ClonedCodeInfoEPNS_20ValueMapTypeRemapperEPNS_17ValueMaterializerE (15279)
+  Symbol: _ZN4llvm17GetElementPtrInst14getIndexedTypeEPNS_4TypeENS_8ArrayRefIPNS_5ValueEEE (15503)
+  Symbol: _ZN4llvm17GetElementPtrInst14setNoWrapFlagsENS_14GEPNoWrapFlagsE (15508)
+  Symbol: _ZN4llvm17GetElementPtrInst4initEPNS_5ValueENS_8ArrayRefIS2_EERKNS_5TwineE (15509)
+  Symbol: _ZN4llvm17PreservedAnalyses14AllAnalysesKeyE (15899)
+  Symbol: _ZN4llvm17TrackingStatistic17RegisterStatisticEv (16084)
+  Symbol: _ZN4llvm17deallocate_bufferEPvyy (16171)
+  Symbol: _ZN4llvm18getAsSignedIntegerENS_9StringRefEjRx (16824)
+  Symbol: _ZN4llvm18report_fatal_errorENS_9StringRefEb (16869)
+  Symbol: _ZN4llvm18report_fatal_errorERKNS_5TwineEb (16871)
+  Symbol: _ZN4llvm19ConstantPointerNull3getEPNS_11PointerTypeE (16904)
+  Symbol: _ZN4llvm19SmallPtrSetImplBase14insert_imp_bigEPKv (17374)
+  Symbol: _ZN4llvm19SmallPtrSetImplBase8moveFromEPPKvjS3_OS0_ (17380)
+  Symbol: _ZN4llvm19SmallPtrSetImplBaseC2EPPKvjS3_OS0_ (17384)
+  Symbol: _ZN4llvm19appendToGlobalCtorsERNS_6ModuleEPNS_8FunctionEiPNS_8ConstantE (17442)
+  Symbol: _ZN4llvm20getAsUnsignedIntegerENS_9StringRefEjRy (18008)
+  Symbol: _ZN4llvm21ConstantAggregateZero3getEPNS_4TypeE (18111)
+  Symbol: _ZN4llvm21DominatorTreeAnalysis3KeyE (18137)
+  Symbol: _ZN4llvm21TargetLibraryInfoImplC1ERKNS_6TripleENS_13VectorLibraryE (18480)
+  Symbol: _ZN4llvm24IRBuilderDefaultInserterD1Ev (19782)
+  Symbol: _ZN4llvm24reportFatalInternalErrorEPKc (20013)
+  Symbol: _ZN4llvm25InnerAnalysisManagerProxyINS_15AnalysisManagerINS_8FunctionEJEEENS_6ModuleEJEE3KeyE (20113)
+  Symbol: _ZN4llvm25OuterAnalysisManagerProxyINS_15AnalysisManagerINS_6ModuleEJEEENS_8FunctionEJEE3KeyE (20234)
+  Symbol: _ZN4llvm26collectUsedGlobalVariablesERKNS_6ModuleERNS_15SmallVectorImplIPNS_11GlobalValueEEEb (20642)
+  Symbol: _ZN4llvm27ConstantFoldCastInstructionEjPNS_8ConstantEPNS_4TypeE (20714)
+  Symbol: _ZN4llvm27ModuleToFunctionPassAdaptor13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefES4_EEE (20790)
+  Symbol: _ZN4llvm27ModuleToFunctionPassAdaptor3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE (20791)
+  Symbol: _ZN4llvm28ConstantFoldUnaryInstructionEjPNS_8ConstantE (20932)
+  Symbol: _ZN4llvm29ConstantFoldBinaryInstructionEjPNS_8ConstantES1_ (21113)
+  Symbol: _ZN4llvm29inferNonMandatoryLibFuncAttrsERNS_8FunctionERKNS_17TargetLibraryInfoE (21270)
+  Symbol: _ZN4llvm2cl18GenericOptionValue6anchorEv (21380)
+  Symbol: _ZN4llvm2cl6Option11addArgumentEv (21446)
+  Symbol: _ZN4llvm2cl6Option13addOccurrenceEjNS_9StringRefES2_b (21449)
+  Symbol: _ZN4llvm2cl6Option6anchorEv (21454)
+  Symbol: _ZN4llvm2cl6Option9setArgStrENS_9StringRefE (21455)
+  Symbol: _ZN4llvm2cl6OptionC2ENS0_18NumOccurrencesFlagENS0_12OptionHiddenE (21456)
+  Symbol: _ZN4llvm2cl6parserIyE5parseERNS0_6OptionENS_9StringRefES5_Ry (21480)
+  Symbol: _ZN4llvm30ConstantFoldCompareInstructionENS_7CmpInst9PredicateEPNS_8ConstantES3_ (21531)
+  Symbol: _ZN4llvm32isGuaranteedNotToBeUndefOrPoisonEPKNS_5ValueEPNS_15AssumptionCacheEPKNS_11InstructionEPKNS_13DominatorTreeEj (21837)
+  Symbol: _ZN4llvm3MD515stringifyResultERNS0_9MD5ResultERNS_15SmallVectorImplIcEE (22242)
+  Symbol: _ZN4llvm3MD55finalERNS0_9MD5ResultE (22245)
+  Symbol: _ZN4llvm3MD56updateENS_9StringRefE (22249)
+  Symbol: _ZN4llvm3MD5C1Ev (22250)
+  Symbol: _ZN4llvm3Use4swapERS0_ (22262)
+  Symbol: _ZN4llvm3sys2fs18create_directoriesERKNS_5TwineEbNS1_5permsE (24774)
+  Symbol: _ZN4llvm3sys4path11parent_pathENS_9StringRefENS1_5StyleE (24836)
+  Symbol: _ZN4llvm3sys4path6appendERNS_15SmallVectorImplIcEERKNS_5TwineES7_S7_S7_ (24868)
+  Symbol: _ZN4llvm4Type10getFloatTyERNS_11LLVMContextE (25226)
+  Symbol: _ZN4llvm4Type10getInt16TyERNS_11LLVMContextE (25227)
+  Symbol: _ZN4llvm4Type10getInt32TyERNS_11LLVMContextE (25228)
+  Symbol: _ZN4llvm4Type10getInt64TyERNS_11LLVMContextE (25229)
+  Symbol: _ZN4llvm4Type11getDoubleTyERNS_11LLVMContextE (25236)
+  Symbol: _ZN4llvm4Type9getInt1TyERNS_11LLVMContextE (25250)
+  Symbol: _ZN4llvm4Type9getInt8TyERNS_11LLVMContextE (25251)
+  Symbol: _ZN4llvm4Type9getIntNTyERNS_11LLVMContextEj (25252)
+  Symbol: _ZN4llvm4Type9getVoidTyERNS_11LLVMContextE (25253)
+  Symbol: _ZN4llvm4User13getDescriptorEv (25254)
+  Symbol: _ZN4llvm4User16allocHungoffUsesEjb (25256)
+  Symbol: _ZN4llvm4User17replaceUsesOfWithEPNS_5ValueES2_ (25257)
+  Symbol: _ZN4llvm4UserdlEPvNS0_26HungOffOperandsAllocMarkerE (25261)
+  Symbol: _ZN4llvm4UserdlEPvNS0_28IntrusiveOperandsAllocMarkerE (25262)
+  Symbol: _ZN4llvm4UserdlEPvNS0_41IntrusiveOperandsAndDescriptorAllocMarkerE (25263)
+  Symbol: _ZN4llvm4UsernwEyNS0_26HungOffOperandsAllocMarkerE (25264)
+  Symbol: _ZN4llvm4UsernwEyNS0_28IntrusiveOperandsAllocMarkerE (25265)
+  Symbol: _ZN4llvm4UsernwEyNS0_41IntrusiveOperandsAndDescriptorAllocMarkerE (25266)
+  Symbol: _ZN4llvm4errsEv (25355)
+  Symbol: _ZN4llvm4json5Value7destroyEv (25512)
+  Symbol: _ZN4llvm4json5Value8copyFromERKS1_ (25513)
+  Symbol: _ZN4llvm4json5Value8moveFromEOKS1_ (25514)
+  Symbol: _ZN4llvm4json5parseENS_9StringRefE (25517)
+  Symbol: _ZN4llvm4json6ObjectixEONS0_9ObjectKeyE (25521)
+  Symbol: _ZN4llvm4json6isUTF8ENS_9StringRefEPy (25523)
+  Symbol: _ZN4llvm4json7OStream5valueERKNS0_5ValueE (25532)
+  Symbol: _ZN4llvm4json7fixUTF8B5cxx11ENS_9StringRefE (25537)
+  Symbol: _ZN4llvm4outsEv (25561)
+  Symbol: _ZN4llvm5APInt11shlSlowCaseEj (26713)
+  Symbol: _ZN4llvm5APInt12initSlowCaseERKS0_ (26716)
+  Symbol: _ZN4llvm5APInt12initSlowCaseEyb (26717)
+  Symbol: _ZN4llvm5APInt15setBitsSlowCaseEjj (26727)
+  Symbol: _ZN4llvm5APInt19flipAllBitsSlowCaseEv (26732)
+  Symbol: _ZN4llvm5APIntppEv (26767)
+  Symbol: _ZN4llvm5Value11setMetadataENS_9StringRefEPNS_6MDNodeE (27005)
+  Symbol: _ZN4llvm5Value17replaceUsesWithIfEPS0_NS_12function_refIFbRNS_3UseEEEE (27017)
+  Symbol: _ZN4llvm5Value18replaceAllUsesWithEPS0_ (27018)
+  Symbol: _ZN4llvm5Value7setNameERKNS_5TwineE (27025)
+  Symbol: _ZN4llvm5Value8takeNameEPS0_ (27026)
+  Symbol: _ZN4llvm6Linker11linkModulesERNS_6ModuleESt10unique_ptrIS1_St14default_deleteIS1_EEjSt8functionIFvS2_RKNS_9StringSetINS_15MallocAllocatorEEEEE (27255)
+  Symbol: _ZN4llvm6Module13setDataLayoutERKNS_10DataLayoutE (27326)
+  Symbol: _ZN4llvm6Module19getOrInsertFunctionENS_9StringRefEPNS_12FunctionTypeE (27344)
+  Symbol: _ZN4llvm6ModuleD1Ev (27369)
+  Symbol: _ZN4llvm6detail9IEEEFloatC1Ed (27621)
+  Symbol: _ZN4llvm6detail9IEEEFloatD1Ev (27631)
+  Symbol: _ZN4llvm7APFloat7StorageC1ENS_6detail9IEEEFloatERKNS_12fltSemanticsE (28216)
+  Symbol: _ZN4llvm7APFloat7StorageD1Ev (28222)
+  Symbol: _ZN4llvm7CmpInst19getSwappedPredicateENS0_9PredicateE (28260)
+  Symbol: _ZN4llvm7CmpInstC2EPNS_4TypeENS_11Instruction8OtherOpsENS0_9PredicateEPNS_5ValueES7_RKNS_5TwineENS_14InsertPositionE (28268)
+  Symbol: _ZN4llvm7MDTuple7getImplERNS_11LLVMContextENS_8ArrayRefIPNS_8MetadataEEENS4_11StorageTypeEb (28424)
+  Symbol: _ZN4llvm7PHINode12growOperandsEv (28438)
+  Symbol: _ZN4llvm8CallInst4initEPNS_12FunctionTypeEPNS_5ValueENS_8ArrayRefIS4_EENS5_INS_17OperandBundleDefTIS4_EEEERKNS_5TwineE (29708)
+  Symbol: _ZN4llvm8CastInst6CreateENS_11Instruction7CastOpsEPNS_5ValueEPNS_4TypeERKNS_5TwineENS_14InsertPositionE (29729)
+  Symbol: _ZN4llvm8Constant12getNullValueEPNS_4TypeE (29737)
+  Symbol: _ZN4llvm8Constant15getAllOnesValueEPNS_4TypeE (29739)
+  Symbol: _ZN4llvm8Function12removeFnAttrENS_9Attribute8AttrKindE (29839)
+  Symbol: _ZN4llvm8Function14deleteBodyImplEb (29849)
+  Symbol: _ZN4llvm8Function15eraseFromParentEv (29853)
+  Symbol: _ZN4llvm8Function16setMemoryEffectsENS_17MemoryEffectsBaseINS_13IRMemLocationEEE (29859)
+  Symbol: _ZN4llvm8Function6CreateEPNS_12FunctionTypeENS_11GlobalValue12LinkageTypesERKNS_5TwineERNS_6ModuleE (29885)
+  Symbol: _ZN4llvm8Function9addFnAttrENS_9Attribute8AttrKindE (29888)
+  Symbol: _ZN4llvm8Function9addFnAttrENS_9StringRefES1_ (29890)
+  Symbol: _ZN4llvm8FunctionC1EPNS_12FunctionTypeENS_11GlobalValue12LinkageTypesEjRKNS_5TwineEPNS_6ModuleE (29891)
+  Symbol: _ZN4llvm8LoadInstC1EPNS_4TypeEPNS_5ValueERKNS_5TwineEbNS_5AlignENS_14InsertPositionE (30180)
+  Symbol: _ZN4llvm8MDString3getERNS_11LLVMContextENS_9StringRefE (30248)
+  Symbol: _ZN4llvm8ZExtInstC1EPNS_5ValueEPNS_4TypeERKNS_5TwineENS_14InsertPositionE (30294)
+  Symbol: _ZN4llvm8toStringB5cxx11ENS_5ErrorE (30861)
+  Symbol: _ZN4llvm9ArrayType3getEPNS_4TypeEy (30918)
+  Symbol: _ZN4llvm9ErrorList2IDE (31261)
+  Symbol: _ZN4llvm9InlineAsm3getEPNS_12FunctionTypeENS_9StringRefES3_bbNS0_10AsmDialectEb (31305)
+  Symbol: _ZN4llvm9Intrinsic22getOrInsertDeclarationEPNS_6ModuleEjNS_8ArrayRefIPNS_4TypeEEE (31325)
+  Symbol: _ZN4llvm9StoreInstC1EPNS_5ValueES2_bNS_5AlignENS_14InsertPositionE (31677)
+  Symbol: _ZNK4llvm10AllocaInst14isStaticAllocaEv (32468)
+  Symbol: _ZNK4llvm10AllocaInst17isArrayAllocationEv (32470)
+  Symbol: _ZNK4llvm10BasicBlock10getContextEv (32539)
+  Symbol: _ZNK4llvm10BasicBlock13getDataLayoutEv (32542)
+  Symbol: _ZNK4llvm10BasicBlock16getFirstNonPHIItEv (32544)
+  Symbol: _ZNK4llvm10BasicBlock19getFirstInsertionPtEv (32550)
+  Symbol: _ZNK4llvm10BasicBlock19getFirstNonPHIOrDbgEb (32551)
+  Symbol: _ZNK4llvm10BasicBlock22hasNPredecessorsOrMoreEj (32557)
+  Symbol: _ZNK4llvm10BasicBlock27getFirstNonPHIOrDbgOrAllocaEv (32559)
+  Symbol: _ZNK4llvm10BasicBlock29getFirstNonPHIOrDbgOrLifetimeEb (32561)
+  Symbol: _ZNK4llvm10DataLayout14getPointerSpecEj (32598)
+  Symbol: _ZNK4llvm10DataLayout15getABITypeAlignEPNS_4TypeE (32599)
+  Symbol: _ZNK4llvm10DataLayout15getStructLayoutEPNS_10StructTypeE (32600)
+  Symbol: _ZNK4llvm10DataLayout16getPrefTypeAlignEPNS_4TypeE (32601)
+  Symbol: _ZNK4llvm10DataLayout16getTypeAllocSizeEPNS_4TypeE (32602)
+  Symbol: _ZNK4llvm10StructType24containsHomogeneousTypesEv (32758)
+  Symbol: _ZNK4llvm11GlobalValue13isDeclarationEv (32826)
+  Symbol: _ZNK4llvm11Instruction10successorsEv (32843)
+  Symbol: _ZNK4llvm11Instruction11getFunctionEv (32846)
+  Symbol: _ZNK4llvm11Instruction12getSuccessorEj (32847)
+  Symbol: _ZNK4llvm11Instruction15getMetadataImplENS_9StringRefE (32860)
+  Symbol: _ZNK4llvm11Instruction15hasNoSignedWrapEv (32862)
+  Symbol: _ZNK4llvm11Instruction16getNumSuccessorsEv (32865)
+  Symbol: _ZNK4llvm11Instruction17getStableDebugLocEv (32869)
+  Symbol: _ZNK4llvm11Instruction17hasNoUnsignedWrapEv (32870)
+  Symbol: _ZNK4llvm11Instruction18mayHaveSideEffectsEv (32876)
+  Symbol: _ZNK4llvm11Instruction20isUsedOutsideOfBlockEPKNS_10BasicBlockE (32881)
+  Symbol: _ZNK4llvm11Instruction8isAtomicEv (32893)
+  Symbol: _ZNK4llvm11Instruction9getModuleEv (32896)
+  Symbol: _ZNK4llvm12AttributeSet3endEv (33250)
+  Symbol: _ZNK4llvm12AttributeSet5beginEv (33252)
+  Symbol: _ZNK4llvm12ConstantExpr16getAsInstructionEv (33281)
+  Symbol: _ZNK4llvm13AttributeList10getFnAttrsEv (33683)
+  Symbol: _ZNK4llvm13AttributeList19addAttributeAtIndexERNS_11LLVMContextEjNS_9Attribute8AttrKindE (33704)
+  Symbol: _ZNK4llvm13AttributeList9hasFnAttrENS_9Attribute8AttrKindE (33738)
+  Symbol: _ZNK4llvm13IRBuilderBase20SetInstDebugLocationEPNS_11InstructionE (33905)
+  Symbol: _ZNK4llvm13TargetExtType13getLayoutTypeEv (34015)
+  Symbol: _ZNK4llvm19SmallPtrSetImplBase6doFindEPKv (36069)
+  Symbol: _ZNK4llvm21TargetLibraryInfoImpl10getLibFuncENS_9StringRefERNS_7LibFuncE (36516)
+  Symbol: _ZNK4llvm22ConstantDataSequential14getNumElementsEv (36553)
+  Symbol: _ZNK4llvm22ConstantDataSequential16getRawDataValuesEv (36554)
+  Symbol: _ZNK4llvm22ConstantDataSequential19getElementAsIntegerEy (36561)
+  Symbol: _ZNK4llvm22ConstantDataSequential8isStringEj (36563)
+  Symbol: _ZNK4llvm22ConstantDataSequential9isCStringEv (36564)
+  Symbol: _ZNK4llvm2cl17basic_parser_impl14getOptionWidthERKNS0_6OptionE (36940)
+  Symbol: _ZNK4llvm2cl17basic_parser_impl15printOptionInfoERKNS0_6OptionEy (36941)
+  Symbol: _ZNK4llvm2cl6parserIyE15printOptionDiffERKNS0_6OptionEyNS0_11OptionValueIyEEy (36982)
+  Symbol: _ZNK4llvm3Use12getOperandNoEv (37071)
+  Symbol: _ZNK4llvm4Type12isScalableTyEv (38102)
+  Symbol: _ZNK4llvm4Type18isSizedDerivedTypeEPNS_15SmallPtrSetImplIPS0_EE (38111)
+  Symbol: _ZNK4llvm4Type19getScalarSizeInBitsEv (38112)
+  Symbol: _ZNK4llvm4Type5printERNS_11raw_ostreamEbb (38122)
+  Symbol: _ZNK4llvm4json6Object10getIntegerENS_9StringRefE (38201)
+  Symbol: _ZNK4llvm4json6Object8getArrayENS_9StringRefE (38204)
+  Symbol: _ZNK4llvm4json6Object9getStringENS_9StringRefE (38207)
+  Symbol: _ZNK4llvm5APInt11zextOrTruncEj (38229)
+  Symbol: _ZNK4llvm5APInt25countLeadingZerosSlowCaseEv (38244)
+  Symbol: _ZNK4llvm5APInt7compareERKS0_ (38265)
+  Symbol: _ZNK4llvm5Twine3strB5cxx11Ev (38340)
+  Symbol: _ZNK4llvm5Twine5printERNS_11raw_ostreamE (38342)
+  Symbol: _ZNK4llvm5Value11getMetadataENS_9StringRefE (38357)
+  Symbol: _ZNK4llvm5Value17stripPointerCastsEv (38367)
+  Symbol: _ZNK4llvm5Value5printERNS_11raw_ostreamEb (38384)
+  Symbol: _ZNK4llvm5Value7getNameEv (38385)
+  Symbol: _ZNK4llvm6Module11getFunctionENS_9StringRefE (38451)
+  Symbol: _ZNK4llvm6Module17getGlobalVariableENS_9StringRefEb (38469)
+  Symbol: _ZNK4llvm6Triple11isArch64BitEv (38522)
+  Symbol: _ZNK4llvm6detail13DoubleAPFloat14bitcastToAPIntEv (38560)
+  Symbol: _ZNK4llvm6detail9IEEEFloat14bitcastToAPIntEv (38594)
+  Symbol: _ZNK4llvm7APFloat14convertToFloatEv (39939)
+  Symbol: _ZNK4llvm7APFloat15convertToDoubleEv (39940)
+  Symbol: _ZNK4llvm8Argument12hasAttributeENS_9Attribute8AttrKindE (40146)
+  Symbol: _ZNK4llvm8Argument12hasByValAttrEv (40149)
+  Symbol: _ZNK4llvm8Argument15hasInAllocaAttrEv (40156)
+  Symbol: _ZNK4llvm8Argument16hasStructRetAttrEv (40160)
+  Symbol: _ZNK4llvm8CallBase12paramHasAttrEjNS_9Attribute8AttrKindE (40187)
+  Symbol: _ZNK4llvm8CallBase14getCaptureInfoEj (40188)
+  Symbol: _ZNK4llvm8CallBase14isMustTailCallEv (40191)
+  Symbol: _ZNK4llvm8CallBase23getOperandBundlesAsDefsERNS_15SmallVectorImplINS_17OperandBundleDefTIPNS_5ValueEEEEE (40201)
+  Symbol: _ZNK4llvm8CallBase25hasFnAttrOnCalledFunctionENS_9Attribute8AttrKindE (40205)
+  Symbol: _ZNK4llvm8CallBase34getNumSubclassExtraOperandsDynamicEv (40212)
+  Symbol: _ZNK4llvm8Constant14isAllOnesValueEv (40225)
+  Symbol: _ZNK4llvm8Constant23removeDeadConstantUsersEv (40247)
+  Symbol: _ZNK4llvm8Function10getContextEv (40316)
+  Symbol: _ZNK4llvm8Function14hasFnAttributeENS_9Attribute8AttrKindE (40328)
+  Symbol: _ZNK4llvm8Function14hasFnAttributeENS_9StringRefE (40329)
+  Symbol: _ZNK4llvm8Function18BuildLazyArgumentsEv (40344)
+  Symbol: _ZNK4llvm9Attribute15getKindAsStringEv (40555)
+  Symbol: _ZNK4llvm9Attribute17isStringAttributeEv (40566)
+  Symbol: _ZNK4llvm9InlineAsm15getFunctionTypeEv (40647)
+  Symbol: _ZNK4llvm9StringRef16find_last_not_ofES0_y (40732)
+  Symbol: _ZNK4llvm9StringRef17find_first_not_ofES0_y (40734)
+  Symbol: _ZNK4llvm9StringRef4findES0_y (40742)
+  Symbol: _ZNK4llvm9StringRef5lowerB5cxx11Ev (40744)
+  Symbol: _ZNK4llvm9StringRef5splitERNS_15SmallVectorImplIS0_EEcib (40747)
+  Symbol: _ZTVN4llvm10CallbackVHE (51109)
+  Symbol: _ZTVN4llvm14ConstantFolderE (51451)
+  Symbol: _ZTVN4llvm18raw_string_ostreamE (51749)
+  Symbol: _ZTVN4llvm24IRBuilderDefaultInserterE (51931)
+  Symbol: _ZTVN4llvm2cl11OptionValueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE (52099)
+  Symbol: _ZTVN4llvm2cl3optINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ENS0_6parserIS7_EEEE (52258)
+  Symbol: _ZTVN4llvm2cl3optIbLb0ENS0_6parserIbEEEE (52265)
+  Symbol: _ZTVN4llvm2cl3optIjLb0ENS0_6parserIjEEEE (52268)
+  Symbol: _ZTVN4llvm2cl6parserINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE (52345)
+  Symbol: _ZTVN4llvm2cl6parserIbEE (52352)
+  Symbol: _ZTVN4llvm2cl6parserIjEE (52357)
+  Symbol: _ZTVN4llvm2cl6parserIyEE (52361)
+  Symbol: _ZTVN4llvm9ErrorListE (53826)
+}
+Export {
+  Ordinal: 1
+  Name: _Z23getObfuscatorPluginInfov
+  RVA: 0x86C0
+}
+Export {
+  Ordinal: 2
+  Name: _ZGVZN4llvm11getObfCacheERNS_8FunctionERNS_15AnalysisManagerIS0_JEEEE5Empty
+  RVA: 0x1BB0B0
+}
+Export {
+  Ordinal: 3
+  Name: _ZGVZN4llvm12getObfConfigERNS_8FunctionERNS_15AnalysisManagerIS0_JEEEE5Empty
+  RVA: 0x1BB0C0
+}
+Export {
+  Ordinal: 4
+  Name: _ZGVZNK4llvm26ObfuscationAnnotationCache9getConfigERKNS_8FunctionEE5Empty
+  RVA: 0x1BB0D0
+}
+Export {
+  Ordinal: 5
+  Name: _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul
+  RVA: 0x1BB0E0
+}
+Export {
+  Ordinal: 6
+  Name: _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul
+  RVA: 0x1BB0F0
+}
+Export {
+  Ordinal: 7
+  Name: _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEclEcE5__nul
+  RVA: 0x1BB100
+}
+Export {
+  Ordinal: 8
+  Name: _ZGVZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEclEcE5__nul
+  RVA: 0x1BB110
+}
+Export {
+  Ordinal: 9
+  Name: _ZN4llvm10ADecPrefixB5cxx11E
+  RVA: 0x1BBC00
+}
+Export {
+  Ordinal: 10
+  Name: _ZN4llvm10ObfNoSkipsE
+  RVA: 0x1BBD00
+}
+Export {
+  Ordinal: 11
+  Name: _ZN4llvm10ObfVerboseE
+  RVA: 0x1BBDC0
+}
+Export {
+  Ordinal: 12
+  Name: _ZN4llvm10PassConfigC1ERKS0_
+  RVA: 0x5DF30
+}
+Export {
+  Ordinal: 13
+  Name: _ZN4llvm10PassConfigD1Ev
+  RVA: 0x5E280
+}
+Export {
+  Ordinal: 14
+  Name: _ZN4llvm11PassManagerINS_6ModuleENS_15AnalysisManagerIS1_JEEEJEE7addPassINS_3obf19ObfVerifyModulePassEEENSt9enable_ifIXnt9is_same_vIT_S4_EEvE4typeEOS9_
+  RVA: 0x5E360
+}
+Export {
+  Ordinal: 15
+  Name: _ZN4llvm11PassManagerINS_8FunctionENS_15AnalysisManagerIS1_JEEEJEE7addPassINS_3obf21ObfVerifyFunctionPassEEENSt9enable_ifIXnt9is_same_vIT_S4_EEvE4typeEOS9_
+  RVA: 0x5E720
+}
+Export {
+  Ordinal: 16
+  Name: _ZN4llvm11SmallVectorIcLj256EEC2IPKcvEET_S5_
+  RVA: 0x5EAE0
+}
+Export {
+  Ordinal: 17
+  Name: _ZN4llvm11SplitConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x5EB90
+}
+Export {
+  Ordinal: 18
+  Name: _ZN4llvm11getObfCacheERNS_8FunctionERNS_15AnalysisManagerIS0_JEEE
+  RVA: 0x5ED10
+}
+Export {
+  Ordinal: 19
+  Name: _ZN4llvm11raw_ostreamlsENS_9StringRefE
+  RVA: 0x5EEA0
+}
+Export {
+  Ordinal: 20
+  Name: _ZN4llvm11raw_ostreamlsEPKc
+  RVA: 0x5EF10
+}
+Export {
+  Ordinal: 21
+  Name: _ZN4llvm12ConstEncPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x5EF80
+}
+Export {
+  Ordinal: 22
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapINS_18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS5_NS_3sys10SmartMutexILb0EEEEEEES6_NS_12DenseMapInfoISC_vEENS_6detail12DenseMapPairISC_S6_EEEESC_S6_SE_SH_E10destroyAllEv
+  RVA: 0x617C0
+}
+Export {
+  Ordinal: 23
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapINS_18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS5_NS_3sys10SmartMutexILb0EEEEEEES6_NS_12DenseMapInfoISC_vEENS_6detail12DenseMapPairISC_S6_EEEESC_S6_SE_SH_E15LookupBucketForISC_EEbRKT_RPSH_
+  RVA: 0x61890
+}
+Export {
+  Ordinal: 24
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapINS_18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS5_NS_3sys10SmartMutexILb0EEEEEEES6_NS_12DenseMapInfoISC_vEENS_6detail12DenseMapPairISC_S6_EEEESC_S6_SE_SH_E4growEj
+  RVA: 0x61CB0
+}
+Export {
+  Ordinal: 25
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapINS_18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS5_NS_3sys10SmartMutexILb0EEEEEEES6_NS_12DenseMapInfoISC_vEENS_6detail12DenseMapPairISC_S6_EEEESC_S6_SE_SH_E8moveFromERSI_
+  RVA: 0x61E80
+}
+Export {
+  Ordinal: 26
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapINS_4json9ObjectKeyENS2_5ValueENS_12DenseMapInfoINS_9StringRefEvEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S7_SA_E10destroyAllEv
+  RVA: 0x62100
+}
+Export {
+  Ordinal: 27
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E4growEj
+  RVA: 0x621B0
+}
+Export {
+  Ordinal: 28
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_vEENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E8moveFromERSB_
+  RVA: 0x622C0
+}
+Export {
+  Ordinal: 29
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockEhNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_hEEEES4_hS6_S9_E4growEj
+  RVA: 0x62420
+}
+Export {
+  Ordinal: 30
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockEhNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_hEEEES4_hS6_S9_E8moveFromERSA_
+  RVA: 0x62580
+}
+Export {
+  Ordinal: 31
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockEjNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_jEEEES4_jS6_S9_E24initWithExactBucketCountEj
+  RVA: 0x62700
+}
+Export {
+  Ordinal: 32
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockEjNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_jEEEES4_jS6_S9_E4growEj
+  RVA: 0x62780
+}
+Export {
+  Ordinal: 33
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockEjNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_jEEEES4_jS6_S9_E5clearEv
+  RVA: 0x62890
+}
+Export {
+  Ordinal: 34
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_10BasicBlockEjNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_jEEEES4_jS6_S9_E8moveFromERSA_
+  RVA: 0x62A00
+}
+Export {
+  Ordinal: 35
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11InstructionEjNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_jEEEES4_jS6_S9_E4growEj
+  RVA: 0x62B80
+}
+Export {
+  Ordinal: 36
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_11InstructionEjNS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_jEEEES4_jS6_S9_E8moveFromERSA_
+  RVA: 0x62CC0
+}
+Export {
+  Ordinal: 37
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_8FunctionENS_17ObfuscationConfigENS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EEEES4_S5_S7_SA_E10destroyAllEv
+  RVA: 0x62E40
+}
+Export {
+  Ordinal: 38
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_8FunctionENS_17ObfuscationConfigENS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EEEES4_S5_S7_SA_E4growEj
+  RVA: 0x62FF0
+}
+Export {
+  Ordinal: 39
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPKNS_8FunctionENS_17ObfuscationConfigENS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S5_EEEES4_S5_S7_SA_E8moveFromERSB_
+  RVA: 0x632C0
+}
+Export {
+  Ordinal: 40
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_10BasicBlockES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E4growEj
+  RVA: 0x63480
+}
+Export {
+  Ordinal: 41
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_10BasicBlockES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E8moveFromERS9_
+  RVA: 0x635C0
+}
+Export {
+  Ordinal: 42
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_10BasicBlockEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEEES3_jS5_S8_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS8_bEOT_DpOT0_
+  RVA: 0x63740
+}
+Export {
+  Ordinal: 43
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_10BasicBlockEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEEES3_jS5_S8_E4growEj
+  RVA: 0x638F0
+}
+Export {
+  Ordinal: 44
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_10BasicBlockEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEEES3_jS5_S8_E8moveFromERS9_
+  RVA: 0x63A40
+}
+Export {
+  Ordinal: 45
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11AnalysisKeyESt10unique_ptrINS_6detail19AnalysisPassConceptINS_6ModuleENS_15AnalysisManagerIS7_JEE11InvalidatorEJEEESt14default_deleteISB_EENS_12DenseMapInfoIS3_vEENS5_12DenseMapPairIS3_SE_EEEES3_SE_SG_SI_E4growEj
+  RVA: 0x63BC0
+}
+Export {
+  Ordinal: 46
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11AnalysisKeyESt10unique_ptrINS_6detail19AnalysisPassConceptINS_6ModuleENS_15AnalysisManagerIS7_JEE11InvalidatorEJEEESt14default_deleteISB_EENS_12DenseMapInfoIS3_vEENS5_12DenseMapPairIS3_SE_EEEES3_SE_SG_SI_E8moveFromERSJ_
+  RVA: 0x63DA0
+}
+Export {
+  Ordinal: 47
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11AnalysisKeyESt10unique_ptrINS_6detail19AnalysisPassConceptINS_8FunctionENS_15AnalysisManagerIS7_JEE11InvalidatorEJEEESt14default_deleteISB_EENS_12DenseMapInfoIS3_vEENS5_12DenseMapPairIS3_SE_EEEES3_SE_SG_SI_E4growEj
+  RVA: 0x63F20
+}
+Export {
+  Ordinal: 48
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11AnalysisKeyESt10unique_ptrINS_6detail19AnalysisPassConceptINS_8FunctionENS_15AnalysisManagerIS7_JEE11InvalidatorEJEEESt14default_deleteISB_EENS_12DenseMapInfoIS3_vEENS5_12DenseMapPairIS3_SE_EEEES3_SE_SG_SI_E8moveFromERSJ_
+  RVA: 0x64100
+}
+Export {
+  Ordinal: 49
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11InstructionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E4growEj
+  RVA: 0x64280
+}
+Export {
+  Ordinal: 50
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11InstructionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEEES3_S5_S7_S9_E8moveFromERSA_
+  RVA: 0x643A0
+}
+Export {
+  Ordinal: 51
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11InstructionES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E4growEj
+  RVA: 0x64500
+}
+Export {
+  Ordinal: 52
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_11InstructionES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E8moveFromERS9_
+  RVA: 0x64640
+}
+Export {
+  Ordinal: 53
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_12FunctionTypeEhNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_hEEEES3_hS5_S8_E4growEj
+  RVA: 0x647C0
+}
+Export {
+  Ordinal: 54
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_12FunctionTypeEhNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_hEEEES3_hS5_S8_E8moveFromERS9_
+  RVA: 0x64900
+}
+Export {
+  Ordinal: 55
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_5ValueEhNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_hEEEES3_hS5_S8_E4growEj
+  RVA: 0x64A80
+}
+Export {
+  Ordinal: 56
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_5ValueEhNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_hEEEES3_hS5_S8_E8moveFromERS9_
+  RVA: 0x64BC0
+}
+Export {
+  Ordinal: 57
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8FunctionEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEEES3_jS5_S8_E4growEj
+  RVA: 0x64D40
+}
+Export {
+  Ordinal: 58
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8FunctionEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEEES3_jS5_S8_E8moveFromERS9_
+  RVA: 0x64E80
+}
+Export {
+  Ordinal: 59
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapISt4pairIPNS_4TypeEyEPNS_14GlobalVariableENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S7_EEEES5_S7_S9_SC_E4growEj
+  RVA: 0x65000
+}
+Export {
+  Ordinal: 60
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapISt4pairIPNS_4TypeEyEPNS_14GlobalVariableENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S7_EEEES5_S7_S9_SC_E8moveFromERSD_
+  RVA: 0x65140
+}
+Export {
+  Ordinal: 61
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapISt4pairIPNS_6ModuleEjESt10unique_ptrINS_8VMEngine11SharedStateESt14default_deleteIS8_EENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_SB_EEEES5_SB_SD_SG_E10destroyAllEv
+  RVA: 0x65300
+}
+Export {
+  Ordinal: 62
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapISt4pairIPNS_6ModuleEjESt10unique_ptrINS_8VMEngine11SharedStateESt14default_deleteIS8_EENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_SB_EEEES5_SB_SD_SG_E4growEj
+  RVA: 0x65710
+}
+Export {
+  Ordinal: 63
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapISt4pairIPNS_6ModuleEjESt10unique_ptrINS_8VMEngine11SharedStateESt14default_deleteIS8_EENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_SB_EEEES5_SB_SD_SG_E8moveFromERSH_
+  RVA: 0x65A00
+}
+Export {
+  Ordinal: 64
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIjNS_6detail13DenseSetEmptyENS_12DenseMapInfoIjvEENS2_12DenseSetPairIjEEEEjS3_S5_S7_E4growEj
+  RVA: 0x65C00
+}
+Export {
+  Ordinal: 65
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIjNS_6detail13DenseSetEmptyENS_12DenseMapInfoIjvEENS2_12DenseSetPairIjEEEEjS3_S5_S7_E8moveFromERS8_
+  RVA: 0x65D00
+}
+Export {
+  Ordinal: 66
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIjPNS_10BasicBlockENS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjS3_EEEEjS3_S5_S8_E4growEj
+  RVA: 0x65E40
+}
+Export {
+  Ordinal: 67
+  Name: _ZN4llvm12DenseMapBaseINS_8DenseMapIjPNS_10BasicBlockENS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjS3_EEEEjS3_S5_S8_E8moveFromERS9_
+  RVA: 0x65F80
+}
+Export {
+  Ordinal: 68
+  Name: _ZN4llvm12ObfReportDirB5cxx11E
+  RVA: 0x1BBE80
+}
+Export {
+  Ordinal: 69
+  Name: _ZN4llvm12ParseAdecCsvB5cxx11ENS_9StringRefE
+  RVA: 0x66100
+}
+Export {
+  Ordinal: 70
+  Name: _ZN4llvm12ShieldConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x66C40
+}
+Export {
+  Ordinal: 71
+  Name: _ZN4llvm12VMPassConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x67000
+}
+Export {
+  Ordinal: 72
+  Name: _ZN4llvm12function_refIFiPcyEE11callback_fnIZNS_lsIJPKcEEERNS_11raw_ostreamES9_NS_13format_objectIJDpT_EEEEUlS1_yE_EEixS1_y
+  RVA: 0x6A130
+}
+Export {
+  Ordinal: 73
+  Name: _ZN4llvm12function_refIFiPcyEE11callback_fnIZNS_lsIJdEEERNS_11raw_ostreamES7_NS_13format_objectIJDpT_EEEEUlS1_yE_EEixS1_y
+  RVA: 0x6A150
+}
+Export {
+  Ordinal: 74
+  Name: _ZN4llvm13ConstantRangeD1Ev
+  RVA: 0x6A170
+}
+Export {
+  Ordinal: 75
+  Name: _ZN4llvm13IRBuilderBase10CreateCallEPNS_12FunctionTypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineEPNS_6MDNodeE
+  RVA: 0x6A1C0
+}
+Export {
+  Ordinal: 76
+  Name: _ZN4llvm13IRBuilderBase10CreateICmpENS_7CmpInst9PredicateEPNS_5ValueES4_RKNS_5TwineE
+  RVA: 0x6B9C0
+}
+Export {
+  Ordinal: 77
+  Name: _ZN4llvm13IRBuilderBase10CreateLShrEPNS_5ValueES2_RKNS_5TwineEb
+  RVA: 0x6BC00
+}
+Export {
+  Ordinal: 78
+  Name: _ZN4llvm13IRBuilderBase10CreateURemEPNS_5ValueES2_RKNS_5TwineE
+  RVA: 0x6BD70
+}
+Export {
+  Ordinal: 79
+  Name: _ZN4llvm13IRBuilderBase10CreateZExtEPNS_5ValueEPNS_4TypeERKNS_5TwineEb
+  RVA: 0x6BFA0
+}
+Export {
+  Ordinal: 80
+  Name: _ZN4llvm13IRBuilderBase11CreateTruncEPNS_5ValueEPNS_4TypeERKNS_5TwineEbb
+  RVA: 0x6C840
+}
+Export {
+  Ordinal: 81
+  Name: _ZN4llvm13IRBuilderBase12CreateAllocaEPNS_4TypeEPNS_5ValueERKNS_5TwineE
+  RVA: 0x6CD30
+}
+Export {
+  Ordinal: 82
+  Name: _ZN4llvm13IRBuilderBase12CreateFreezeEPNS_5ValueERKNS_5TwineE
+  RVA: 0x6D350
+}
+Export {
+  Ordinal: 83
+  Name: _ZN4llvm13IRBuilderBase14CreateFPExtFMFEPNS_5ValueEPNS_4TypeENS_9FMFSourceERKNS_5TwineEPNS_6MDNodeE
+  RVA: 0x6D890
+}
+Export {
+  Ordinal: 84
+  Name: _ZN4llvm13IRBuilderBase16CreateFPTruncFMFEPNS_5ValueEPNS_4TypeENS_9FMFSourceERKNS_5TwineEPNS_6MDNodeE
+  RVA: 0x6DBE0
+}
+Export {
+  Ordinal: 85
+  Name: _ZN4llvm13IRBuilderBase17CreateAlignedLoadEPNS_4TypeEPNS_5ValueENS_10MaybeAlignEPKc
+  RVA: 0x6DF30
+}
+Export {
+  Ordinal: 86
+  Name: _ZN4llvm13IRBuilderBase17CreateAlignedLoadEPNS_4TypeEPNS_5ValueENS_10MaybeAlignEbRKNS_5TwineE
+  RVA: 0x6E120
+}
+Export {
+  Ordinal: 87
+  Name: _ZN4llvm13IRBuilderBase17CreateZExtOrTruncEPNS_5ValueEPNS_4TypeERKNS_5TwineE
+  RVA: 0x6E460
+}
+Export {
+  Ordinal: 88
+  Name: _ZN4llvm13IRBuilderBase18CreateAlignedStoreEPNS_5ValueES2_NS_10MaybeAlignEb
+  RVA: 0x6E640
+}
+Export {
+  Ordinal: 89
+  Name: _ZN4llvm13IRBuilderBase8CreateOrEPNS_5ValueES2_RKNS_5TwineEb
+  RVA: 0x6F2C0
+}
+Export {
+  Ordinal: 90
+  Name: _ZN4llvm13IRBuilderBase9CreateAddEPNS_5ValueES2_RKNS_5TwineEbb
+  RVA: 0x6F900
+}
+Export {
+  Ordinal: 91
+  Name: _ZN4llvm13IRBuilderBase9CreateAndEPNS_5ValueES2_RKNS_5TwineE
+  RVA: 0x701E0
+}
+Export {
+  Ordinal: 92
+  Name: _ZN4llvm13IRBuilderBase9CreateGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EERKNS_5TwineENS_14GEPNoWrapFlagsE
+  RVA: 0x70410
+}
+Export {
+  Ordinal: 93
+  Name: _ZN4llvm13IRBuilderBase9CreateNotEPNS_5ValueERKNS_5TwineE
+  RVA: 0x71630
+}
+Export {
+  Ordinal: 94
+  Name: _ZN4llvm13IRBuilderBase9CreatePHIEPNS_4TypeEjRKNS_5TwineE
+  RVA: 0x71860
+}
+Export {
+  Ordinal: 95
+  Name: _ZN4llvm13IRBuilderBase9CreateShlEPNS_5ValueES2_RKNS_5TwineEbb
+  RVA: 0x71E50
+}
+Export {
+  Ordinal: 96
+  Name: _ZN4llvm13IRBuilderBase9CreateXorEPNS_5ValueES2_RKNS_5TwineE
+  RVA: 0x724F0
+}
+Export {
+  Ordinal: 97
+  Name: _ZN4llvm13ObfReportJsonB5cxx11E
+  RVA: 0x1BBF80
+}
+Export {
+  Ordinal: 98
+  Name: _ZN4llvm13ObfShieldAutoE
+  RVA: 0x1BC080
+}
+Export {
+  Ordinal: 99
+  Name: _ZN4llvm14ADecCategoriesB5cxx11E
+  RVA: 0x1BC140
+}
+Export {
+  Ordinal: 100
+  Name: _ZN4llvm14ADecTechniquesB5cxx11E
+  RVA: 0x1BC240
+}
+Export {
+  Ordinal: 101
+  Name: _ZN4llvm14ConstEncConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x72720
+}
+Export {
+  Ordinal: 102
+  Name: _ZN4llvm14FPMathOperator7classofEPKNS_5ValueE
+  RVA: 0x72CC0
+}
+Export {
+  Ordinal: 103
+  Name: _ZN4llvm14FlatteningPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x72E00
+}
+Export {
+  Ordinal: 104
+  Name: _ZN4llvm14ObfIRBudgetMaxE
+  RVA: 0x1BC340
+}
+Export {
+  Ordinal: 105
+  Name: _ZN4llvm14ObfMetricsPass3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x75F00
+}
+Export {
+  Ordinal: 106
+  Name: _ZN4llvm14verifyBytecodeERKNS_15BytecodeEmitterEhRKNS_11VMOpcodeMapERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERjjbb
+  RVA: 0x76DC0
+}
+Export {
+  Ordinal: 107
+  Name: _ZN4llvm15ADecBudgetSplitB5cxx11E
+  RVA: 0x1BC400
+}
+Export {
+  Ordinal: 108
+  Name: _ZN4llvm15ADecClobbersX86B5cxx11E
+  RVA: 0x1BC500
+}
+Export {
+  Ordinal: 109
+  Name: _ZN4llvm15ADecGadgetsFileB5cxx11E
+  RVA: 0x1BC600
+}
+Export {
+  Ordinal: 110
+  Name: _ZN4llvm15BytecodeEmitter12scanSuperOpsERNS_8FunctionE
+  RVA: 0x7CA20
+}
+Export {
+  Ordinal: 111
+  Name: _ZN4llvm15BytecodeEmitter15markUnsupportedEPNS_11InstructionENS_9StringRefE
+  RVA: 0x7DEC0
+}
+Export {
+  Ordinal: 112
+  Name: _ZN4llvm15BytecodeEmitter2frEPNS_5ValueE
+  RVA: 0x7E110
+}
+Export {
+  Ordinal: 113
+  Name: _ZN4llvm15BytecodeEmitter2prEPNS_5ValueE
+  RVA: 0x7E410
+}
+Export {
+  Ordinal: 114
+  Name: _ZN4llvm15BytecodeEmitter2vrEPNS_5ValueE
+  RVA: 0x7E530
+}
+Export {
+  Ordinal: 115
+  Name: _ZN4llvm15BytecodeEmitter3bopENS_4VMOpE
+  RVA: 0x7E810
+}
+Export {
+  Ordinal: 116
+  Name: _ZN4llvm15BytecodeEmitter3runERNS_8FunctionEhRKNS_10DataLayoutE
+  RVA: 0x7E8E0
+}
+Export {
+  Ordinal: 117
+  Name: _ZN4llvm15BytecodeEmitter3u32Ej
+  RVA: 0x816E0
+}
+Export {
+  Ordinal: 118
+  Name: _ZN4llvm15BytecodeEmitter4emitEPNS_10BasicBlockE
+  RVA: 0x81810
+}
+Export {
+  Ordinal: 119
+  Name: _ZN4llvm15BytecodeEmitter4emitEPNS_11InstructionE
+  RVA: 0x819E0
+}
+Export {
+  Ordinal: 120
+  Name: _ZN4llvm15BytecodeEmitter4vr64EPNS_5ValueE
+  RVA: 0x855F0
+}
+Export {
+  Ordinal: 121
+  Name: _ZN4llvm15BytecodeEmitter5bsizeEPNS_10BasicBlockE
+  RVA: 0x858F0
+}
+Export {
+  Ordinal: 122
+  Name: _ZN4llvm15BytecodeEmitter5isizeEPNS_11InstructionE
+  RVA: 0x85940
+}
+Export {
+  Ordinal: 123
+  Name: _ZN4llvm15BytecodeEmitter5newFREPNS_5ValueE
+  RVA: 0x87E80
+}
+Export {
+  Ordinal: 124
+  Name: _ZN4llvm15BytecodeEmitter5newPREPNS_5ValueE
+  RVA: 0x882A0
+}
+Export {
+  Ordinal: 125
+  Name: _ZN4llvm15BytecodeEmitter5newVREPNS_5ValueE
+  RVA: 0x886C0
+}
+Export {
+  Ordinal: 126
+  Name: _ZN4llvm15BytecodeEmitter7newVR64EPNS_5ValueE
+  RVA: 0x88AE0
+}
+Export {
+  Ordinal: 127
+  Name: _ZN4llvm15BytecodeEmitter7setFailENS_9StringRefE
+  RVA: 0x88F10
+}
+Export {
+  Ordinal: 128
+  Name: _ZN4llvm15BytecodeEmitter9fixup_u32EPNS_10BasicBlockE
+  RVA: 0x89160
+}
+Export {
+  Ordinal: 129
+  Name: _ZN4llvm15BytecodeEmitterC1Ev
+  RVA: 0x892E0
+}
+Export {
+  Ordinal: 130
+  Name: _ZN4llvm15BytecodeEmitterD1Ev
+  RVA: 0x89560
+}
+Export {
+  Ordinal: 131
+  Name: _ZN4llvm15ObfMaxLoopDepthE
+  RVA: 0x1BC700
+}
+Export {
+  Ordinal: 132
+  Name: _ZN4llvm15ObfSeedManifestE
+  RVA: 0x1BC7C0
+}
+Export {
+  Ordinal: 133
+  Name: _ZN4llvm15ParserCallbacksD1Ev
+  RVA: 0x89930
+}
+Export {
+  Ordinal: 134
+  Name: _ZN4llvm15VirtualCallPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x899C0
+}
+Export {
+  Ordinal: 135
+  Name: _ZN4llvm16AnnotationParser11parseParamsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0x8C660
+}
+Export {
+  Ordinal: 136
+  Name: _ZN4llvm16AnnotationParser15parsePassConfigERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0x8D180
+}
+Export {
+  Ordinal: 137
+  Name: _ZN4llvm16AnnotationParser16parseAnnotationsEPNS_8FunctionE
+  RVA: 0x8D890
+}
+Export {
+  Ordinal: 138
+  Name: _ZN4llvm16AnnotationParser18validatePassConfigERKNS_10PassConfigE
+  RVA: 0x8ED70
+}
+Export {
+  Ordinal: 139
+  Name: _ZN4llvm16AnnotationParser21parseAnnotationStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0x8EF80
+}
+Export {
+  Ordinal: 140
+  Name: _ZN4llvm16AnnotationParser22extractObfuscationSpecERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0x8FD10
+}
+Export {
+  Ordinal: 141
+  Name: _ZN4llvm16DenseMapIteratorIPKNS_8FunctionENS_17ObfuscationConfigENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EELb1EE23AdvancePastEmptyBucketsEv
+  RVA: 0x90050
+}
+Export {
+  Ordinal: 142
+  Name: _ZN4llvm16FlatteningConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x900F0
+}
+Export {
+  Ordinal: 143
+  Name: _ZN4llvm16ObfDeterministicE
+  RVA: 0x1BC880
+}
+Export {
+  Ordinal: 144
+  Name: _ZN4llvm16SubstitutionPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x90C80
+}
+Export {
+  Ordinal: 145
+  Name: _ZN4llvm17DominatorTreeBaseINS_10BasicBlockELb0EED2Ev
+  RVA: 0x92C40
+}
+Export {
+  Ordinal: 146
+  Name: _ZN4llvm17FormatClobberListB5cxx11ENS_9StringRefE
+  RVA: 0x92D60
+}
+Export {
+  Ordinal: 147
+  Name: _ZN4llvm17ObfDumpConfigPass3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x93680
+}
+Export {
+  Ordinal: 148
+  Name: _ZN4llvm17ObfReportAnalysis3KeyE
+  RVA: 0x1BC940
+}
+Export {
+  Ordinal: 149
+  Name: _ZN4llvm17ObfReportAnalysis3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x95F80
+}
+Export {
+  Ordinal: 150
+  Name: _ZN4llvm17ObfSeedManifestMDE
+  RVA: 0x1BC960
+}
+Export {
+  Ordinal: 151
+  Name: _ZN4llvm17PreservedAnalyses3allEv
+  RVA: 0x95FA0
+}
+Export {
+  Ordinal: 152
+  Name: _ZN4llvm17PreservedAnalysesD1Ev
+  RVA: 0x95FE0
+}
+Export {
+  Ordinal: 153
+  Name: _ZN4llvm17VirtualCallConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x96030
+}
+Export {
+  Ordinal: 154
+  Name: _ZN4llvm17createStringErrorIJPKcEEENS_5ErrorESt10error_codeS2_DpRKT_
+  RVA: 0x96820
+}
+Export {
+  Ordinal: 155
+  Name: _ZN4llvm18AntiDecompilerPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x969E0
+}
+Export {
+  Ordinal: 156
+  Name: _ZN4llvm18FunctionObfContextD1Ev
+  RVA: 0x99410
+}
+Export {
+  Ordinal: 157
+  Name: _ZN4llvm18SubstitutionConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x99650
+}
+Export {
+  Ordinal: 158
+  Name: _ZN4llvm18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEE19allUsesReplacedWithEPS1_
+  RVA: 0x99820
+}
+Export {
+  Ordinal: 159
+  Name: _ZN4llvm18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEE7deletedEv
+  RVA: 0x99EA0
+}
+Export {
+  Ordinal: 160
+  Name: _ZN4llvm18kNestedHelperOrderE
+  RVA: 0x1CB600
+}
+Export {
+  Ordinal: 161
+  Name: _ZN4llvm19ADecClobbersAArch64B5cxx11E
+  RVA: 0x1BCA20
+}
+Export {
+  Ordinal: 162
+  Name: _ZN4llvm19ADecRandomizeConstsE
+  RVA: 0x1BCB20
+}
+Export {
+  Ordinal: 163
+  Name: _ZN4llvm19FunctionMergingPass3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x9A000
+}
+Export {
+  Ordinal: 164
+  Name: _ZN4llvm19ObfMaxFunctionInstsE
+  RVA: 0x1BCBE0
+}
+Export {
+  Ordinal: 165
+  Name: _ZN4llvm19ObfPipelineOrderingB5cxx11E
+  RVA: 0x1BCCA0
+}
+Export {
+  Ordinal: 166
+  Name: _ZN4llvm19ObfuscationPipeline12getPassOrderERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EE
+  RVA: 0x9E880
+}
+Export {
+  Ordinal: 167
+  Name: _ZN4llvm19ObfuscationPipeline13buildPipelineERNS_11PassManagerINS_8FunctionENS_15AnalysisManagerIS2_JEEEJEEERKNS_17ObfuscationConfigE
+  RVA: 0xA0200
+}
+Export {
+  Ordinal: 168
+  Name: _ZN4llvm19ObfuscationPipeline14getPassEntriesERKNS_17ObfuscationConfigE
+  RVA: 0xA1580
+}
+Export {
+  Ordinal: 169
+  Name: _ZN4llvm19ObfuscationPipeline15topologicalSortERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EERKSt13unordered_mapIS7_NS0_17PassOrderingRulesESt4hashIS7_ESt8equal_toIS7_ESaISt4pairIKS7_SD_EEE
+  RVA: 0xA28C0
+}
+Export {
+  Ordinal: 170
+  Name: _ZN4llvm19ObfuscationPipeline16enforceConflictsERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EERKSt13unordered_mapIS7_NS0_17PassOrderingRulesESt4hashIS7_ESt8equal_toIS7_ESaISt4pairIKS7_SD_EEE
+  RVA: 0xA5000
+}
+Export {
+  Ordinal: 171
+  Name: _ZN4llvm19ObfuscationPipeline16getOrderingRulesB5cxx11Ev
+  RVA: 0xA5600
+}
+Export {
+  Ordinal: 172
+  Name: _ZN4llvm19ObfuscationPipeline17PassOrderingRulesD1Ev
+  RVA: 0xA76D0
+}
+Export {
+  Ordinal: 173
+  Name: _ZN4llvm19ObfuscationPipeline19getRecommendedOrderERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EE
+  RVA: 0xA77E0
+}
+Export {
+  Ordinal: 174
+  Name: _ZN4llvm19ObfuscationPipeline21validateExplicitOrderERSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EERKSt13unordered_mapIS7_NS0_17PassOrderingRulesESt4hashIS7_ESt8equal_toIS7_ESaISt4pairIKS7_SC_EEE
+  RVA: 0xA7840
+}
+Export {
+  Ordinal: 175
+  Name: _ZN4llvm19SplitBasicBlockPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xA8080
+}
+Export {
+  Ordinal: 176
+  Name: _ZN4llvm20AntiDecompilerConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0xAA350
+}
+Export {
+  Ordinal: 177
+  Name: _ZN4llvm20AntiDecompilerConfigD1Ev
+  RVA: 0xAAFC0
+}
+Export {
+  Ordinal: 178
+  Name: _ZN4llvm20BogusControlFlowPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xAB0D0
+}
+Export {
+  Ordinal: 179
+  Name: _ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELy4096ELy4096ELy128ELy8EED1Ev
+  RVA: 0xACB30
+}
+Export {
+  Ordinal: 180
+  Name: _ZN4llvm20ObfMaxFunctionBlocksE
+  RVA: 0x1BCDA0
+}
+Export {
+  Ordinal: 181
+  Name: _ZN4llvm20StringEncryptionPass3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xACC40
+}
+Export {
+  Ordinal: 182
+  Name: _ZN4llvm21FunctionMergingConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0xB00C0
+}
+Export {
+  Ordinal: 183
+  Name: _ZN4llvm21ObfIRBudgetMultiplierE
+  RVA: 0x1BCE60
+}
+Export {
+  Ordinal: 184
+  Name: _ZN4llvm21ParsePipelineOrderingB5cxx11ENS_9StringRefE
+  RVA: 0xB1780
+}
+Export {
+  Ordinal: 185
+  Name: _ZN4llvm21SemanticDiffusionPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xB2400
+}
+Export {
+  Ordinal: 186
+  Name: _ZN4llvm22ObfPipelineOrderingAnnE
+  RVA: 0x1BCF20
+}
+Export {
+  Ordinal: 187
+  Name: _ZN4llvm22StringEncryptionConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0xB4A40
+}
+Export {
+  Ordinal: 188
+  Name: _ZN4llvm23SemanticDiffusionConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0xB4EC0
+}
+Export {
+  Ordinal: 189
+  Name: _ZN4llvm23SmallVectorTemplateBaseINS_15BytecodeEmitter13PhiAllocaDescELb0EE4growEy
+  RVA: 0xB5160
+}
+Export {
+  Ordinal: 190
+  Name: _ZN4llvm23SmallVectorTemplateBaseINS_15BytecodeEmitter5FixupELb1EE15growAndPushBackES2_
+  RVA: 0xB5410
+}
+Export {
+  Ordinal: 191
+  Name: _ZN4llvm23SmallVectorTemplateBaseINS_3obf4adec10GadgetSpecELb1EE15growAndPushBackERKS3_
+  RVA: 0xB5460
+}
+Export {
+  Ordinal: 192
+  Name: _ZN4llvm23SmallVectorTemplateBaseINS_4json7OStream5StateELb1EE15growAndPushBackES3_
+  RVA: 0xB5510
+}
+Export {
+  Ordinal: 193
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPKNS_10BasicBlockELb1EE15growAndPushBackES3_
+  RVA: 0xB5550
+}
+Export {
+  Ordinal: 194
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPKNS_5ValueELb1EE15growAndPushBackES3_
+  RVA: 0xB5590
+}
+Export {
+  Ordinal: 195
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_10AllocaInstELb1EE15growAndPushBackES2_
+  RVA: 0xB55D0
+}
+Export {
+  Ordinal: 196
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE15growAndPushBackES2_
+  RVA: 0xB5610
+}
+Export {
+  Ordinal: 197
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_10BranchInstELb1EE15growAndPushBackES2_
+  RVA: 0xB5650
+}
+Export {
+  Ordinal: 198
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_10ReturnInstELb1EE15growAndPushBackES2_
+  RVA: 0xB5690
+}
+Export {
+  Ordinal: 199
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_11InstructionELb1EE15growAndPushBackES2_
+  RVA: 0xB56D0
+}
+Export {
+  Ordinal: 200
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_12ConstantExprELb1EE15growAndPushBackES2_
+  RVA: 0xB5710
+}
+Export {
+  Ordinal: 201
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_12FunctionTypeELb1EE15growAndPushBackES2_
+  RVA: 0xB5750
+}
+Export {
+  Ordinal: 202
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_14BinaryOperatorELb1EE15growAndPushBackES2_
+  RVA: 0xB5790
+}
+Export {
+  Ordinal: 203
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_14GlobalVariableELb1EE15growAndPushBackES2_
+  RVA: 0xB57D0
+}
+Export {
+  Ordinal: 204
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_3UseELb1EE15growAndPushBackES2_
+  RVA: 0xB5810
+}
+Export {
+  Ordinal: 205
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_4TypeELb1EE15growAndPushBackES2_
+  RVA: 0xB5850
+}
+Export {
+  Ordinal: 206
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_5ValueELb1EE15growAndPushBackES2_
+  RVA: 0xB5890
+}
+Export {
+  Ordinal: 207
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_7PHINodeELb1EE15growAndPushBackES2_
+  RVA: 0xB58D0
+}
+Export {
+  Ordinal: 208
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_8ArgumentELb1EE15growAndPushBackES2_
+  RVA: 0xB5910
+}
+Export {
+  Ordinal: 209
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_8CallInstELb1EE15growAndPushBackES2_
+  RVA: 0xB5950
+}
+Export {
+  Ordinal: 210
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_8ConstantELb1EE15growAndPushBackES2_
+  RVA: 0xB5990
+}
+Export {
+  Ordinal: 211
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_8FunctionELb1EE15growAndPushBackES2_
+  RVA: 0xB59D0
+}
+Export {
+  Ordinal: 212
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_8MetadataELb1EE15growAndPushBackES2_
+  RVA: 0xB5A10
+}
+Export {
+  Ordinal: 213
+  Name: _ZN4llvm23SmallVectorTemplateBaseIPNS_9StoreInstELb1EE15growAndPushBackES2_
+  RVA: 0xB5A50
+}
+Export {
+  Ordinal: 214
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIPNS_10BasicBlockEjELb1EE15growAndPushBackES4_
+  RVA: 0xB5A90
+}
+Export {
+  Ordinal: 215
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIPNS_14BinaryOperatorEjELb1EE15growAndPushBackES4_
+  RVA: 0xB5AE0
+}
+Export {
+  Ordinal: 216
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIPNS_3UseEPNS_5ValueEELb1EE15growAndPushBackES6_
+  RVA: 0xB5B30
+}
+Export {
+  Ordinal: 217
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIPNS_6ModuleEjELb1EE15growAndPushBackES4_
+  RVA: 0xB5B80
+}
+Export {
+  Ordinal: 218
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIPNS_8ICmpInstEjELb1EE15growAndPushBackES4_
+  RVA: 0xB5BD0
+}
+Export {
+  Ordinal: 219
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIhPNS_10ConstantFPEELb1EE15growAndPushBackES4_
+  RVA: 0xB5C20
+}
+Export {
+  Ordinal: 220
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIhPNS_11ConstantIntEELb1EE15growAndPushBackES4_
+  RVA: 0xB5C70
+}
+Export {
+  Ordinal: 221
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt4pairIhPNS_5ValueEELb1EE15growAndPushBackES4_
+  RVA: 0xB5CC0
+}
+Export {
+  Ordinal: 222
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt8functionIFbNS_9StringRefERNS_11PassManagerINS_6ModuleENS_15AnalysisManagerIS4_JEEEJEEENS_8ArrayRefINS_11PassBuilder15PipelineElementEEEEELb0EE4growEy
+  RVA: 0xB5D40
+}
+Export {
+  Ordinal: 223
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt8functionIFbNS_9StringRefERNS_11PassManagerINS_8FunctionENS_15AnalysisManagerIS4_JEEEJEEENS_8ArrayRefINS_11PassBuilder15PipelineElementEEEEELb0EE4growEy
+  RVA: 0xB5E80
+}
+Export {
+  Ordinal: 224
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt8functionIFvRNS_11PassManagerINS_6ModuleENS_15AnalysisManagerIS3_JEEEJEEENS_17OptimizationLevelEEELb0EE4growEy
+  RVA: 0xB5FC0
+}
+Export {
+  Ordinal: 225
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt8functionIFvRNS_15AnalysisManagerINS_6ModuleEJEEEEELb0EE4growEy
+  RVA: 0xB6100
+}
+Export {
+  Ordinal: 226
+  Name: _ZN4llvm23SmallVectorTemplateBaseISt8functionIFvRNS_15AnalysisManagerINS_8FunctionEJEEEEELb0EE4growEy
+  RVA: 0xB6240
+}
+Export {
+  Ordinal: 227
+  Name: _ZN4llvm23SmallVectorTemplateBaseIcLb1EE15growAndPushBackEc
+  RVA: 0xB6450
+}
+Export {
+  Ordinal: 228
+  Name: _ZN4llvm23SmallVectorTemplateBaseIhLb1EE15growAndPushBackEh
+  RVA: 0xB6490
+}
+Export {
+  Ordinal: 229
+  Name: _ZN4llvm23SmallVectorTemplateBaseIhLb1EE9push_backEh
+  RVA: 0xB64D0
+}
+Export {
+  Ordinal: 230
+  Name: _ZN4llvm23SmallVectorTemplateBaseIjLb1EE15growAndPushBackEj
+  RVA: 0xB6500
+}
+Export {
+  Ordinal: 231
+  Name: _ZN4llvm25ADecDisableBuiltinGadgetsE
+  RVA: 0x1BCFE0
+}
+Export {
+  Ordinal: 232
+  Name: _ZN4llvm25ObfVMAllowAntiDebugBypassE
+  RVA: 0x1BD0A0
+}
+Export {
+  Ordinal: 233
+  Name: _ZN4llvm26AntiOptimizationShieldPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xB6540
+}
+Export {
+  Ordinal: 234
+  Name: _ZN4llvm26FunctionObfContextAnalysis3KeyE
+  RVA: 0x1BD160
+}
+Export {
+  Ordinal: 235
+  Name: _ZN4llvm26FunctionObfContextAnalysis3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xB9C80
+}
+Export {
+  Ordinal: 236
+  Name: _ZN4llvm29ObfuscationAnnotationAnalysis3KeyE
+  RVA: 0x1BD170
+}
+Export {
+  Ordinal: 237
+  Name: _ZN4llvm29ObfuscationAnnotationAnalysis3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xBA800
+}
+Export {
+  Ordinal: 238
+  Name: _ZN4llvm2cl3optIyLb0ENS0_6parserIyEEE10setDefaultEv
+  RVA: 0xC2A00
+}
+Export {
+  Ordinal: 239
+  Name: _ZN4llvm2cl3optIyLb0ENS0_6parserIyEEE16handleOccurrenceEjNS_9StringRefES5_
+  RVA: 0xC2A20
+}
+Export {
+  Ordinal: 240
+  Name: _ZN4llvm2cl3optIyLb0ENS0_6parserIyEEE19getExtraOptionNamesERNS_15SmallVectorImplINS_9StringRefEEE
+  RVA: 0xC2AB0
+}
+Export {
+  Ordinal: 241
+  Name: _ZN4llvm2cl3optIyLb0ENS0_6parserIyEEED0Ev
+  RVA: 0xC2AC0
+}
+Export {
+  Ordinal: 242
+  Name: _ZN4llvm2cl3optIyLb0ENS0_6parserIyEEED1Ev
+  RVA: 0xC2B30
+}
+Export {
+  Ordinal: 243
+  Name: _ZN4llvm2cl6OptionD2Ev
+  RVA: 0xC2BA0
+}
+Export {
+  Ordinal: 244
+  Name: _ZN4llvm3obf10PassReportC1EOS1_
+  RVA: 0xC2BF0
+}
+Export {
+  Ordinal: 245
+  Name: _ZN4llvm3obf10PassReportD1Ev
+  RVA: 0xC31E0
+}
+Export {
+  Ordinal: 246
+  Name: _ZN4llvm3obf10TargetInfo10fromModuleERKNS_6ModuleE
+  RVA: 0xC3250
+}
+Export {
+  Ordinal: 247
+  Name: _ZN4llvm3obf10TargetInfo10fromTripleERKNS_6TripleE
+  RVA: 0xC3530
+}
+Export {
+  Ordinal: 248
+  Name: _ZN4llvm3obf11OpaqueUtils10opaqueBoolERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC3750
+}
+Export {
+  Ordinal: 249
+  Name: _ZN4llvm3obf11OpaqueUtils11getStateI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC3C00
+}
+Export {
+  Ordinal: 250
+  Name: _ZN4llvm3obf11OpaqueUtils11predMBATrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC42C0
+}
+Export {
+  Ordinal: 251
+  Name: _ZN4llvm3obf11OpaqueUtils11predModTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC48C0
+}
+Export {
+  Ordinal: 252
+  Name: _ZN4llvm3obf11OpaqueUtils12enhancedTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEj
+  RVA: 0xC5180
+}
+Export {
+  Ordinal: 253
+  Name: _ZN4llvm3obf11OpaqueUtils12opaqueZero32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC5480
+}
+Export {
+  Ordinal: 254
+  Name: _ZN4llvm3obf11OpaqueUtils12opaqueZero64ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC56D0
+}
+Export {
+  Ordinal: 255
+  Name: _ZN4llvm3obf11OpaqueUtils12predHashTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC5970
+}
+Export {
+  Ordinal: 256
+  Name: _ZN4llvm3obf11OpaqueUtils12predMBAFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC5D20
+}
+Export {
+  Ordinal: 257
+  Name: _ZN4llvm3obf11OpaqueUtils12predModFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC5F90
+}
+Export {
+  Ordinal: 258
+  Name: _ZN4llvm3obf11OpaqueUtils13enhancedFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEj
+  RVA: 0xC6200
+}
+Export {
+  Ordinal: 259
+  Name: _ZN4llvm3obf11OpaqueUtils13predHashFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC6500
+}
+Export {
+  Ordinal: 260
+  Name: _ZN4llvm3obf11OpaqueUtils13predPtrEqTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC6770
+}
+Export {
+  Ordinal: 261
+  Name: _ZN4llvm3obf11OpaqueUtils14loadEntropyI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC6C30
+}
+Export {
+  Ordinal: 262
+  Name: _ZN4llvm3obf11OpaqueUtils14opaqueI32ConstERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEj
+  RVA: 0xC6C40
+}
+Export {
+  Ordinal: 263
+  Name: _ZN4llvm3obf11OpaqueUtils14predPtrEqFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC6EA0
+}
+Export {
+  Ordinal: 264
+  Name: _ZN4llvm3obf11OpaqueUtils14randomHardTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC7380
+}
+Export {
+  Ordinal: 265
+  Name: _ZN4llvm3obf11OpaqueUtils14selectHardTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xC7390
+}
+Export {
+  Ordinal: 266
+  Name: _ZN4llvm3obf11OpaqueUtils15loadVolatileI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC7430
+}
+Export {
+  Ordinal: 267
+  Name: _ZN4llvm3obf11OpaqueUtils15randomHardFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC7680
+}
+Export {
+  Ordinal: 268
+  Name: _ZN4llvm3obf11OpaqueUtils15selectHardFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xC7A00
+}
+Export {
+  Ordinal: 269
+  Name: _ZN4llvm3obf11OpaqueUtils16opaqueU32InRangeERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEj
+  RVA: 0xC7AC0
+}
+Export {
+  Ordinal: 270
+  Name: _ZN4llvm3obf11OpaqueUtils18generateTrueFamilyERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEjj
+  RVA: 0xC7CC0
+}
+Export {
+  Ordinal: 271
+  Name: _ZN4llvm3obf11OpaqueUtils18pickI32FromContextERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC8E00
+}
+Export {
+  Ordinal: 272
+  Name: _ZN4llvm3obf11OpaqueUtils19generateFalseFamilyERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEjj
+  RVA: 0xC9180
+}
+Export {
+  Ordinal: 273
+  Name: _ZN4llvm3obf11OpaqueUtils21legacySaltEntropyTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xC9EC0
+}
+Export {
+  Ordinal: 274
+  Name: _ZN4llvm3obf11OpaqueUtils22legacySaltEntropyFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xCA0C0
+}
+Export {
+  Ordinal: 275
+  Name: _ZN4llvm3obf11OpaqueUtils26getOrCreateVolatileI32SlotERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xCA280
+}
+Export {
+  Ordinal: 276
+  Name: _ZN4llvm3obf11OpaqueUtils7pickMixERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjjj
+  RVA: 0xCA9A0
+}
+Export {
+  Ordinal: 277
+  Name: _ZN4llvm3obf11OpaqueUtils8hardTrueERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xCAA00
+}
+Export {
+  Ordinal: 278
+  Name: _ZN4llvm3obf11OpaqueUtils8mix32_v1ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjj
+  RVA: 0xCAC00
+}
+Export {
+  Ordinal: 279
+  Name: _ZN4llvm3obf11OpaqueUtils8mix32_v2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjj
+  RVA: 0xCB160
+}
+Export {
+  Ordinal: 280
+  Name: _ZN4llvm3obf11OpaqueUtils8mix32_v3ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjj
+  RVA: 0xCB710
+}
+Export {
+  Ordinal: 281
+  Name: _ZN4llvm3obf11OpaqueUtils9hardEqI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xCB880
+}
+Export {
+  Ordinal: 282
+  Name: _ZN4llvm3obf11OpaqueUtils9hardFalseERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xCBAC0
+}
+Export {
+  Ordinal: 283
+  Name: _ZN4llvm3obf11OpaqueUtils9hardNeI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xCBCC0
+}
+Export {
+  Ordinal: 284
+  Name: _ZN4llvm3obf11OpaqueUtilsC1ERNS_6ModuleERNS0_3RngENS_9StringRefE
+  RVA: 0xCBF10
+}
+Export {
+  Ordinal: 285
+  Name: _ZN4llvm3obf11OpaqueUtilsC1ERNS_6ModuleERNS0_3RngENS_9StringRefENS1_7OptionsE
+  RVA: 0xCBFF0
+}
+Export {
+  Ordinal: 286
+  Name: _ZN4llvm3obf11OpaqueUtilsC2ERNS_6ModuleERNS0_3RngENS_9StringRefE
+  RVA: 0xCBF10
+}
+Export {
+  Ordinal: 287
+  Name: _ZN4llvm3obf11OpaqueUtilsC2ERNS_6ModuleERNS0_3RngENS_9StringRefENS1_7OptionsE
+  RVA: 0xCBFF0
+}
+Export {
+  Ordinal: 288
+  Name: _ZN4llvm3obf11StubBitcodeE
+  RVA: 0x1CB680
+}
+Export {
+  Ordinal: 289
+  Name: _ZN4llvm3obf11getAllocaIPERNS_8FunctionE
+  RVA: 0xCC0D0
+}
+Export {
+  Ordinal: 290
+  Name: _ZN4llvm3obf12emitPassLineERNS_8FunctionERKNS_26ObfuscationAnnotationCacheENS_9StringRefEyNS_8ArrayRefISt4pairIS6_yEEE
+  RVA: 0xCCA40
+}
+Export {
+  Ordinal: 291
+  Name: _ZN4llvm3obf12getReportDirB5cxx11Ev
+  RVA: 0xCD070
+}
+Export {
+  Ordinal: 292
+  Name: _ZN4llvm3obf12isInEHRegionEPKNS_10BasicBlockE
+  RVA: 0xCD100
+}
+Export {
+  Ordinal: 293
+  Name: _ZN4llvm3obf13ObfReportSink3addEONS0_14FunctionReportE
+  RVA: 0xCD5C0
+}
+Export {
+  Ordinal: 294
+  Name: _ZN4llvm3obf13getStackAlignERKNS0_10TargetInfoE
+  RVA: 0xCF100
+}
+Export {
+  Ordinal: 295
+  Name: _ZN4llvm3obf14FunctionReportD1Ev
+  RVA: 0xCF130
+}
+Export {
+  Ordinal: 296
+  Name: _ZN4llvm3obf14getAsmClobbersERKNS0_10TargetInfoE
+  RVA: 0xCF2E0
+}
+Export {
+  Ordinal: 297
+  Name: _ZN4llvm3obf15XiaoObservationD1Ev
+  RVA: 0xCF350
+}
+Export {
+  Ordinal: 298
+  Name: _ZN4llvm3obf15getNopAsmStringERKNS0_10TargetInfoE
+  RVA: 0xCF380
+}
+Export {
+  Ordinal: 299
+  Name: _ZN4llvm3obf15isReportEnabledEv
+  RVA: 0xCF3D0
+}
+Export {
+  Ordinal: 300
+  Name: _ZN4llvm3obf15makeRuntimeZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_10AllocaInstEjRNS0_3RngENS_9StringRefE
+  RVA: 0xCF4B0
+}
+Export {
+  Ordinal: 301
+  Name: _ZN4llvm3obf15normalizePassIdB5cxx11ENS_9StringRefE
+  RVA: 0xD0CF0
+}
+Export {
+  Ordinal: 302
+  Name: _ZN4llvm3obf15readAnnotationsB5cxx11EPNS_8FunctionE
+  RVA: 0xD1140
+}
+Export {
+  Ordinal: 303
+  Name: _ZN4llvm3obf15scoreDifficultyERKNS0_20DifficultyComponentsES3_
+  RVA: 0xD1880
+}
+Export {
+  Ordinal: 304
+  Name: _ZN4llvm3obf16CfgStageArtifactD1Ev
+  RVA: 0xD1A20
+}
+Export {
+  Ordinal: 305
+  Name: _ZN4llvm3obf16getObfEntropyI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xD1A90
+}
+Export {
+  Ordinal: 306
+  Name: _ZN4llvm3obf17getMinGlobalAlignERKNS0_10TargetInfoE
+  RVA: 0xD2220
+}
+Export {
+  Ordinal: 307
+  Name: _ZN4llvm3obf17getReportJsonPathB5cxx11Ev
+  RVA: 0xD2230
+}
+Export {
+  Ordinal: 308
+  Name: _ZN4llvm3obf17recordObfPassSkipERNS_18FunctionObfContextENS_9StringRefES3_
+  RVA: 0xD2760
+}
+Export {
+  Ordinal: 309
+  Name: _ZN4llvm3obf18demoteForCFGChangeERNS_8FunctionERNS_15SmallVectorImplIPNS_10AllocaInstEEE
+  RVA: 0xD2AE0
+}
+Export {
+  Ordinal: 310
+  Name: _ZN4llvm3obf18getSDiffEntropyI32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueE
+  RVA: 0xD3920
+}
+Export {
+  Ordinal: 311
+  Name: _ZN4llvm3obf18xorWithRuntimeZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEPNS_10AllocaInstERNS0_3RngENS_9StringRefEj
+  RVA: 0xD4040
+}
+Export {
+  Ordinal: 312
+  Name: _ZN4llvm3obf19writeCfgDotSnapshotERKNS_8FunctionENS_9StringRefEPKNS_8DenseMapIPKNS_10BasicBlockEjNS_12DenseMapInfoIS8_vEENS_6detail12DenseMapPairIS8_jEEEERSE_
+  RVA: 0xD4400
+}
+Export {
+  Ordinal: 313
+  Name: _ZN4llvm3obf21promoteDemotedAllocasERNS_8FunctionENS_8ArrayRefIPNS_10AllocaInstEEE
+  RVA: 0xD7B00
+}
+Export {
+  Ordinal: 314
+  Name: _ZN4llvm3obf21sanitizePathComponentB5cxx11ENS_9StringRefE
+  RVA: 0xD8100
+}
+Export {
+  Ordinal: 315
+  Name: _ZN4llvm3obf22getObfEntropyI32StableERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xD8480
+}
+Export {
+  Ordinal: 316
+  Name: _ZN4llvm3obf23maybeWriteObfReportJsonERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0xD84C0
+}
+Export {
+  Ordinal: 317
+  Name: _ZN4llvm3obf26getOrCreateVolatileI32SlotERNS_8FunctionENS_9StringRefERNS0_3RngE
+  RVA: 0xDA020
+}
+Export {
+  Ordinal: 318
+  Name: _ZN4llvm3obf27computeDifficultyComponentsERKNS_8FunctionE
+  RVA: 0xDA6A0
+}
+Export {
+  Ordinal: 319
+  Name: _ZN4llvm3obf31ensureEntropyAllocaAtEntryBeginERNS_8FunctionE
+  RVA: 0xDBA30
+}
+Export {
+  Ordinal: 320
+  Name: _ZN4llvm3obf3RngC1Ey
+  RVA: 0xDBEE0
+}
+Export {
+  Ordinal: 321
+  Name: _ZN4llvm3obf4adec10GadgetPool12loadJsonFileENS_9StringRefEb
+  RVA: 0xDBFE0
+}
+Export {
+  Ordinal: 322
+  Name: _ZN4llvm3obf4adec10GadgetPool13loadInlineAsmENS_9StringRefE
+  RVA: 0xDD4A0
+}
+Export {
+  Ordinal: 323
+  Name: _ZN4llvm3obf4adec10GadgetPool14appendFilteredERKNS1_10GadgetSpecE
+  RVA: 0xDD780
+}
+Export {
+  Ordinal: 324
+  Name: _ZN4llvm3obf4adec10GadgetPoolC1EPKNS1_15ADecArchBackendENS_8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbNS_9StringRefESE_SE_SD_
+  RVA: 0xDD890
+}
+Export {
+  Ordinal: 325
+  Name: _ZN4llvm3obf4adec10GadgetPoolC2EPKNS1_15ADecArchBackendENS_8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbNS_9StringRefESE_SE_SD_
+  RVA: 0xDD890
+}
+Export {
+  Ordinal: 326
+  Name: _ZN4llvm3obf4adec10GadgetPoolD1Ev
+  RVA: 0xDDE70
+}
+Export {
+  Ordinal: 327
+  Name: _ZN4llvm3obf4adec13selectBackendERKNS_6TripleERKSt6vectorISt10unique_ptrINS1_15ADecArchBackendESt14default_deleteIS7_EESaISA_EE
+  RVA: 0xDE0C0
+}
+Export {
+  Ordinal: 328
+  Name: _ZN4llvm3obf4adec17makeX86_64BackendEv
+  RVA: 0xDE120
+}
+Export {
+  Ordinal: 329
+  Name: _ZN4llvm3obf4adec18makeAArch64BackendEv
+  RVA: 0xDE150
+}
+Export {
+  Ordinal: 330
+  Name: _ZN4llvm3obf4adec21makeFakeLoopTechniqueEv
+  RVA: 0xDE180
+}
+Export {
+  Ordinal: 331
+  Name: _ZN4llvm3obf4adec22buildTechniqueRegistryEv
+  RVA: 0xDE1C0
+}
+Export {
+  Ordinal: 332
+  Name: _ZN4llvm3obf4adec22makeDeadDecoyTechniqueEv
+  RVA: 0xDEE80
+}
+Export {
+  Ordinal: 333
+  Name: _ZN4llvm3obf4adec23makeAsmGadgetsTechniqueEv
+  RVA: 0xDEEB0
+}
+Export {
+  Ordinal: 334
+  Name: _ZN4llvm3obf4adec23makeIndirectBrTechniqueEv
+  RVA: 0xDEEE0
+}
+Export {
+  Ordinal: 335
+  Name: _ZN4llvm3obf4adec24buildArchBackendRegistryEv
+  RVA: 0xDEF20
+}
+Export {
+  Ordinal: 336
+  Name: _ZN4llvm3obf4adec25makeConstLaunderTechniqueEv
+  RVA: 0xDF2C0
+}
+Export {
+  Ordinal: 337
+  Name: _ZN4llvm3obf4adec27makeAliasConfusionTechniqueEv
+  RVA: 0xDF2F0
+}
+Export {
+  Ordinal: 338
+  Name: _ZN4llvm3obf4adec27makeCallTrampolineTechniqueEv
+  RVA: 0xDF320
+}
+Export {
+  Ordinal: 339
+  Name: _ZN4llvm3obf4adec27makeStackPollutionTechniqueEv
+  RVA: 0xDF350
+}
+Export {
+  Ordinal: 340
+  Name: _ZN4llvm3obf4adec7ADecCtxC1ERNS_8FunctionERNS_15AnalysisManagerIS3_JEEERKNS_20AntiDecompilerConfigERNS_18FunctionObfContextEPKNS1_10GadgetPoolENS_9StringRefEb
+  RVA: 0xDF380
+}
+Export {
+  Ordinal: 341
+  Name: _ZN4llvm3obf4adec7ADecCtxC2ERNS_8FunctionERNS_15AnalysisManagerIS3_JEEERKNS_20AntiDecompilerConfigERNS_18FunctionObfContextEPKNS1_10GadgetPoolENS_9StringRefEb
+  RVA: 0xDF380
+}
+Export {
+  Ordinal: 342
+  Name: _ZN4llvm3obf4adec7ADecCtxD1Ev
+  RVA: 0xE0CA0
+}
+Export {
+  Ordinal: 343
+  Name: _ZN4llvm3obf8MbaUtils10addSleZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEERNS_14BinaryOperatorEPNS_5ValueEj
+  RVA: 0xE0E10
+}
+Export {
+  Ordinal: 344
+  Name: _ZN4llvm3obf8MbaUtils10bitwiseAndERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE15E0
+}
+Export {
+  Ordinal: 345
+  Name: _ZN4llvm3obf8MbaUtils10bitwiseXorERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE1C20
+}
+Export {
+  Ordinal: 346
+  Name: _ZN4llvm3obf8MbaUtils12applyByIndexERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEENS_11Instruction9BinaryOpsEPNS_5ValueESA_j
+  RVA: 0xE2260
+}
+Export {
+  Ordinal: 347
+  Name: _ZN4llvm3obf8MbaUtils12applyPrimaryERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_14BinaryOperatorE
+  RVA: 0xE28B0
+}
+Export {
+  Ordinal: 348
+  Name: _ZN4llvm3obf8MbaUtils12bitwiseOrAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE2930
+}
+Export {
+  Ordinal: 349
+  Name: _ZN4llvm3obf8MbaUtils13bitwiseAndAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE2F70
+}
+Export {
+  Ordinal: 350
+  Name: _ZN4llvm3obf8MbaUtils13bitwiseOrAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE37A0
+}
+Export {
+  Ordinal: 351
+  Name: _ZN4llvm3obf8MbaUtils13bitwiseXorAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE3DC0
+}
+Export {
+  Ordinal: 352
+  Name: _ZN4llvm3obf8MbaUtils13inflateLinearERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEj
+  RVA: 0xE4610
+}
+Export {
+  Ordinal: 353
+  Name: _ZN4llvm3obf8MbaUtils14applyAlternateERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_14BinaryOperatorE
+  RVA: 0xE5480
+}
+Export {
+  Ordinal: 354
+  Name: _ZN4llvm3obf8MbaUtils14bitwiseAndAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE5500
+}
+Export {
+  Ordinal: 355
+  Name: _ZN4llvm3obf8MbaUtils14bitwiseXorAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE5B40
+}
+Export {
+  Ordinal: 356
+  Name: _ZN4llvm3obf8MbaUtils14isTargetOpcodeEj
+  RVA: 0xE6350
+}
+Export {
+  Ordinal: 357
+  Name: _ZN4llvm3obf8MbaUtils15ensureNoiseSlotERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xE6370
+}
+Export {
+  Ordinal: 358
+  Name: _ZN4llvm3obf8MbaUtils16addMixedModeZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEERNS_14BinaryOperatorEPNS_5ValueEj
+  RVA: 0xE63E0
+}
+Export {
+  Ordinal: 359
+  Name: _ZN4llvm3obf8MbaUtils16addNonLinearZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEERNS_14BinaryOperatorEPNS_5ValueE
+  RVA: 0xE6D90
+}
+Export {
+  Ordinal: 360
+  Name: _ZN4llvm3obf8MbaUtils16inputDerivedZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_j
+  RVA: 0xE7930
+}
+Export {
+  Ordinal: 361
+  Name: _ZN4llvm3obf8MbaUtils17addHighDegreeZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEERNS_14BinaryOperatorEPNS_5ValueEj
+  RVA: 0xE8570
+}
+Export {
+  Ordinal: 362
+  Name: _ZN4llvm3obf8MbaUtils17applyMBARecursiveERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_14BinaryOperatorEjRNS0_3RngE
+  RVA: 0xE8B40
+}
+Export {
+  Ordinal: 363
+  Name: _ZN4llvm3obf8MbaUtils18applyLayeredWindowEPNS_11InstructionES3_jRNS0_3RngE
+  RVA: 0xE9040
+}
+Export {
+  Ordinal: 364
+  Name: _ZN4llvm3obf8MbaUtils19addInputDerivedZeroERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEERNS_14BinaryOperatorEPNS_5ValueEj
+  RVA: 0xE9480
+}
+Export {
+  Ordinal: 365
+  Name: _ZN4llvm3obf8MbaUtils20getOrCreateNoiseSlotERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0xE9540
+}
+Export {
+  Ordinal: 366
+  Name: _ZN4llvm3obf8MbaUtils23hasPoisonSensitiveFlagsERKNS_14BinaryOperatorE
+  RVA: 0xE95B0
+}
+Export {
+  Ordinal: 367
+  Name: _ZN4llvm3obf8MbaUtils3addERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE95F0
+}
+Export {
+  Ordinal: 368
+  Name: _ZN4llvm3obf8MbaUtils3mulERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xE9E20
+}
+Export {
+  Ordinal: 369
+  Name: _ZN4llvm3obf8MbaUtils3shlERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEA070
+}
+Export {
+  Ordinal: 370
+  Name: _ZN4llvm3obf8MbaUtils3subERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEA2D0
+}
+Export {
+  Ordinal: 371
+  Name: _ZN4llvm3obf8MbaUtils6addAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEAB30
+}
+Export {
+  Ordinal: 372
+  Name: _ZN4llvm3obf8MbaUtils6mulAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEB170
+}
+Export {
+  Ordinal: 373
+  Name: _ZN4llvm3obf8MbaUtils6shlAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEB7D0
+}
+Export {
+  Ordinal: 374
+  Name: _ZN4llvm3obf8MbaUtils6subAltERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEBB70
+}
+Export {
+  Ordinal: 375
+  Name: _ZN4llvm3obf8MbaUtils7addAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEC3E0
+}
+Export {
+  Ordinal: 376
+  Name: _ZN4llvm3obf8MbaUtils7addAlt3ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xECC10
+}
+Export {
+  Ordinal: 377
+  Name: _ZN4llvm3obf8MbaUtils7mulAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xED270
+}
+Export {
+  Ordinal: 378
+  Name: _ZN4llvm3obf8MbaUtils7shlAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEDD10
+}
+Export {
+  Ordinal: 379
+  Name: _ZN4llvm3obf8MbaUtils7subAlt2ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEE6F0
+}
+Export {
+  Ordinal: 380
+  Name: _ZN4llvm3obf8MbaUtils7subAlt3ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEED50
+}
+Export {
+  Ordinal: 381
+  Name: _ZN4llvm3obf8MbaUtils9bitwiseOrERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES8_
+  RVA: 0xEF390
+}
+Export {
+  Ordinal: 382
+  Name: _ZN4llvm3obf8MbaUtilsC1ERNS_6ModuleERNS0_3RngENS_9StringRefE
+  RVA: 0xEF9D0
+}
+Export {
+  Ordinal: 383
+  Name: _ZN4llvm3obf8MbaUtilsC1ERNS_6ModuleERNS0_3RngENS_9StringRefENS1_7OptionsE
+  RVA: 0xEFAC0
+}
+Export {
+  Ordinal: 384
+  Name: _ZN4llvm3obf8MbaUtilsC2ERNS_6ModuleERNS0_3RngENS_9StringRefE
+  RVA: 0xEF9D0
+}
+Export {
+  Ordinal: 385
+  Name: _ZN4llvm3obf8MbaUtilsC2ERNS_6ModuleERNS0_3RngENS_9StringRefENS1_7OptionsE
+  RVA: 0xEFAC0
+}
+Export {
+  Ordinal: 386
+  Name: _ZN4llvm3obf9repairSSAERNS_8FunctionE
+  RVA: 0xEFBA0
+}
+Export {
+  Ordinal: 387
+  Name: _ZN4llvm4json5ValueC1ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0xFA5B0
+}
+Export {
+  Ordinal: 388
+  Name: _ZN4llvm4json9ObjectKeyC1EPKc
+  RVA: 0xFA8D0
+}
+Export {
+  Ordinal: 389
+  Name: _ZN4llvm6VMImpl10buildCall2ENS_4VMOpERKNS_5TwineENS_8VMEngine8RetKind2E
+  RVA: 0xFAD80
+}
+Export {
+  Ordinal: 390
+  Name: _ZN4llvm6VMImpl11lazyAESByteERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueERKNS_5TwineE
+  RVA: 0xFDFE0
+}
+Export {
+  Ordinal: 391
+  Name: _ZN4llvm6VMImpl11opKeyByteIRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_RKNS_5TwineE
+  RVA: 0xFF740
+}
+Export {
+  Ordinal: 392
+  Name: _ZN4llvm6VMImpl12buildVMEntryEv
+  RVA: 0x100840
+}
+Export {
+  Ordinal: 393
+  Name: _ZN4llvm6VMImpl12buildWrapperEv
+  RVA: 0x102900
+}
+Export {
+  Ordinal: 394
+  Name: _ZN4llvm6VMImpl13buildDispatchEv
+  RVA: 0x106C80
+}
+Export {
+  Ordinal: 395
+  Name: _ZN4llvm6VMImpl13hardenWrapperEv
+  RVA: 0x109E80
+}
+Export {
+  Ordinal: 396
+  Name: _ZN4llvm6VMImpl13setupEffLocalEv
+  RVA: 0x10B700
+}
+Export {
+  Ordinal: 397
+  Name: _ZN4llvm6VMImpl14flattenWrapperEv
+  RVA: 0x10B8C0
+}
+Export {
+  Ordinal: 398
+  Name: _ZN4llvm6VMImpl14hardenVMEngineEPNS_8FunctionEPNS_8VMEngine11SharedStateE
+  RVA: 0x10D240
+}
+Export {
+  Ordinal: 399
+  Name: _ZN4llvm6VMImpl14wireLiveDecoysEPNS_8FunctionE
+  RVA: 0x110F80
+}
+Export {
+  Ordinal: 400
+  Name: _ZN4llvm6VMImpl16buildEncryptCtorEv
+  RVA: 0x111C40
+}
+Export {
+  Ordinal: 401
+  Name: _ZN4llvm6VMImpl16buildHandlersMemEv
+  RVA: 0x1157E0
+}
+Export {
+  Ordinal: 402
+  Name: _ZN4llvm6VMImpl16emitThreadedTailERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0x116E30
+}
+Export {
+  Ordinal: 403
+  Name: _ZN4llvm6VMImpl16mbaHardenWrapperEv
+  RVA: 0x11A280
+}
+Export {
+  Ordinal: 404
+  Name: _ZN4llvm6VMImpl16populateVMEngineEv
+  RVA: 0x11AC40
+}
+Export {
+  Ordinal: 405
+  Name: _ZN4llvm6VMImpl17buildCalleeGlobalEv
+  RVA: 0x11C5C0
+}
+Export {
+  Ordinal: 406
+  Name: _ZN4llvm6VMImpl17buildHandlerTableEv
+  RVA: 0x11CF00
+}
+Export {
+  Ordinal: 407
+  Name: _ZN4llvm6VMImpl17buildHandlersCallEv
+  RVA: 0x11D840
+}
+Export {
+  Ordinal: 408
+  Name: _ZN4llvm6VMImpl17buildHandlersConvEv
+  RVA: 0x11D920
+}
+Export {
+  Ordinal: 409
+  Name: _ZN4llvm6VMImpl17computeReturnInfoEv
+  RVA: 0x11FEC0
+}
+Export {
+  Ordinal: 410
+  Name: _ZN4llvm6VMImpl18buildAntiDebugGateEPNS_8VMEngine11SharedStateE
+  RVA: 0x1200D0
+}
+Export {
+  Ordinal: 411
+  Name: _ZN4llvm6VMImpl18buildCalleeXorCtorEv
+  RVA: 0x1241F0
+}
+Export {
+  Ordinal: 412
+  Name: _ZN4llvm6VMImpl18buildDecoyHandlersEv
+  RVA: 0x1258A0
+}
+Export {
+  Ordinal: 413
+  Name: _ZN4llvm6VMImpl18buildHandlersFloatEv
+  RVA: 0x128A20
+}
+Export {
+  Ordinal: 414
+  Name: _ZN4llvm6VMImpl18emitSaltCorruptionERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEj
+  RVA: 0x12DCC0
+}
+Export {
+  Ordinal: 415
+  Name: _ZN4llvm6VMImpl18ensureCallFTyCasesEv
+  RVA: 0x12E260
+}
+Export {
+  Ordinal: 416
+  Name: _ZN4llvm6VMImpl19buildBytecodeGlobalEv
+  RVA: 0x12F080
+}
+Export {
+  Ordinal: 417
+  Name: _ZN4llvm6VMImpl19buildOpcodeHandlersEv
+  RVA: 0x12F5F0
+}
+Export {
+  Ordinal: 418
+  Name: _ZN4llvm6VMImpl20buildHandlersControlEv
+  RVA: 0x12F890
+}
+Export {
+  Ordinal: 419
+  Name: _ZN4llvm6VMImpl21buildHandlersIntArithEv
+  RVA: 0x131490
+}
+Export {
+  Ordinal: 420
+  Name: _ZN4llvm6VMImpl22buildIntegrityHashCtorEv
+  RVA: 0x137250
+}
+Export {
+  Ordinal: 421
+  Name: _ZN4llvm6VMImpl22metamorphRewriteEngineEPNS_8FunctionE
+  RVA: 0x13B0E0
+}
+Export {
+  Ordinal: 422
+  Name: _ZN4llvm6VMImpl23getOrCreateNestedHelperENS_4VMOpE
+  RVA: 0x13C200
+}
+Export {
+  Ordinal: 423
+  Name: _ZN4llvm6VMImpl24diversifyHandlerVariantsEPNS_8FunctionE
+  RVA: 0x13C260
+}
+Export {
+  Ordinal: 424
+  Name: _ZN4llvm6VMImpl25buildAntiDebugKeyBindCtorEv
+  RVA: 0x13D340
+}
+Export {
+  Ordinal: 425
+  Name: _ZN4llvm6VMImpl27getOrCreateNestedCastHelperEv
+  RVA: 0x140F70
+}
+Export {
+  Ordinal: 426
+  Name: _ZN4llvm6VMImpl27getOrCreateNestedFcmpHelperEv
+  RVA: 0x143100
+}
+Export {
+  Ordinal: 427
+  Name: _ZN4llvm6VMImpl27getOrCreateNestedIcmpHelperEv
+  RVA: 0x145560
+}
+Export {
+  Ordinal: 428
+  Name: _ZN4llvm6VMImpl27virtualizeNestedHelpersOnceEv
+  RVA: 0x147140
+}
+Export {
+  Ordinal: 429
+  Name: _ZN4llvm6VMImpl28getOrCreateNestedBinopHelperEv
+  RVA: 0x1499E0
+}
+Export {
+  Ordinal: 430
+  Name: _ZN4llvm6VMImpl29getOrCreateNestedBinopFHelperEv
+  RVA: 0x14C1D0
+}
+Export {
+  Ordinal: 431
+  Name: _ZN4llvm6VMImpl29getOrCreateNestedIcmp64HelperEv
+  RVA: 0x14E9D0
+}
+Export {
+  Ordinal: 432
+  Name: _ZN4llvm6VMImpl30getOrCreateNestedBinop64HelperEv
+  RVA: 0x1505A0
+}
+Export {
+  Ordinal: 433
+  Name: _ZN4llvm6VMImpl3runEv
+  RVA: 0x152DC0
+}
+Export {
+  Ordinal: 434
+  Name: _ZN4llvm6VMImpl4ldFRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueE
+  RVA: 0x156E80
+}
+Export {
+  Ordinal: 435
+  Name: _ZN4llvm6VMImpl4ldPRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueE
+  RVA: 0x157240
+}
+Export {
+  Ordinal: 436
+  Name: _ZN4llvm6VMImpl4ldVRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueE
+  RVA: 0x157480
+}
+Export {
+  Ordinal: 437
+  Name: _ZN4llvm6VMImpl4rdFRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x1577B0
+}
+Export {
+  Ordinal: 438
+  Name: _ZN4llvm6VMImpl4rdPRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x157950
+}
+Export {
+  Ordinal: 439
+  Name: _ZN4llvm6VMImpl4rdVRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x157AF0
+}
+Export {
+  Ordinal: 440
+  Name: _ZN4llvm6VMImpl4stFRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_
+  RVA: 0x157C30
+}
+Export {
+  Ordinal: 441
+  Name: _ZN4llvm6VMImpl4stVRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_
+  RVA: 0x157FE0
+}
+Export {
+  Ordinal: 442
+  Name: _ZN4llvm6VMImpl5advIPERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEj
+  RVA: 0x1582A0
+}
+Export {
+  Ordinal: 443
+  Name: _ZN4llvm6VMImpl5deobfERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_RKNS_5TwineE
+  RVA: 0x158980
+}
+Export {
+  Ordinal: 444
+  Name: _ZN4llvm6VMImpl5mkOpcENS_4VMOpERKNS_5TwineE
+  RVA: 0x159110
+}
+Export {
+  Ordinal: 445
+  Name: _ZN4llvm6VMImpl5rdU32ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x159540
+}
+Export {
+  Ordinal: 446
+  Name: _ZN4llvm6VMImpl6ldVR64ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueE
+  RVA: 0x159EE0
+}
+Export {
+  Ordinal: 447
+  Name: _ZN4llvm6VMImpl6loadBCERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x15A210
+}
+Export {
+  Ordinal: 448
+  Name: _ZN4llvm6VMImpl6rdByteERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x15BC20
+}
+Export {
+  Ordinal: 449
+  Name: _ZN4llvm6VMImpl6rdVR64ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueEjRKNS_5TwineE
+  RVA: 0x15BF10
+}
+Export {
+  Ordinal: 450
+  Name: _ZN4llvm6VMImpl6stVR64ERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_
+  RVA: 0x15BFE0
+}
+Export {
+  Ordinal: 451
+  Name: _ZN4llvm6VMImpl8ksByteIRERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_RKNS_5TwineE
+  RVA: 0x15C2F0
+}
+Export {
+  Ordinal: 452
+  Name: _ZN4llvm6VMImpl8nextInsnERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEE
+  RVA: 0x15DBD0
+}
+Export {
+  Ordinal: 453
+  Name: _ZN4llvm6VMImpl8rdU32DynERNS_9IRBuilderINS_14ConstantFolderENS_24IRBuilderDefaultInserterEEEPNS_5ValueES7_RKNS_5TwineE
+  RVA: 0x15DD60
+}
+Export {
+  Ordinal: 454
+  Name: _ZN4llvm6VMImpl9stripBodyEv
+  RVA: 0x15FDC0
+}
+Export {
+  Ordinal: 455
+  Name: _ZN4llvm6VMImplD1Ev
+  RVA: 0x15FF40
+}
+Export {
+  Ordinal: 456
+  Name: _ZN4llvm6VMPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x160020
+}
+Export {
+  Ordinal: 457
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEE3runERS2_RS5_
+  RVA: 0x163D60
+}
+Export {
+  Ordinal: 458
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEED0Ev
+  RVA: 0x163DD0
+}
+Export {
+  Ordinal: 459
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEED1Ev
+  RVA: 0x163DE0
+}
+Export {
+  Ordinal: 460
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEE3runERS2_RS5_
+  RVA: 0x163DF0
+}
+Export {
+  Ordinal: 461
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEED0Ev
+  RVA: 0x163E80
+}
+Export {
+  Ordinal: 462
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEED1Ev
+  RVA: 0x163E90
+}
+Export {
+  Ordinal: 463
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEE3runERS2_RS5_
+  RVA: 0x163EA0
+}
+Export {
+  Ordinal: 464
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEED0Ev
+  RVA: 0x163F10
+}
+Export {
+  Ordinal: 465
+  Name: _ZN4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEED1Ev
+  RVA: 0x163F20
+}
+Export {
+  Ordinal: 466
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_6ModuleENS_17ObfReportAnalysisENS_3obf13ObfReportSinkENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EE10invalidateERS2_RKNS_17PreservedAnalysesERS8_
+  RVA: 0x163F30
+}
+Export {
+  Ordinal: 467
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_6ModuleENS_17ObfReportAnalysisENS_3obf13ObfReportSinkENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EED0Ev
+  RVA: 0x163F40
+}
+Export {
+  Ordinal: 468
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_6ModuleENS_17ObfReportAnalysisENS_3obf13ObfReportSinkENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EED1Ev
+  RVA: 0x164150
+}
+Export {
+  Ordinal: 469
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_26ObfuscationAnnotationCacheENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EE10invalidateERS2_RKNS_17PreservedAnalysesERS7_
+  RVA: 0x164360
+}
+Export {
+  Ordinal: 470
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_26ObfuscationAnnotationCacheENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EED0Ev
+  RVA: 0x1643D0
+}
+Export {
+  Ordinal: 471
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_26ObfuscationAnnotationCacheENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EED1Ev
+  RVA: 0x1645D0
+}
+Export {
+  Ordinal: 472
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_8FunctionENS_26FunctionObfContextAnalysisESt10unique_ptrINS_18FunctionObfContextESt14default_deleteIS5_EENS_15AnalysisManagerIS2_JEE11InvalidatorELb0EE10invalidateERS2_RKNS_17PreservedAnalysesERSB_
+  RVA: 0x1647D0
+}
+Export {
+  Ordinal: 473
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_8FunctionENS_26FunctionObfContextAnalysisESt10unique_ptrINS_18FunctionObfContextESt14default_deleteIS5_EENS_15AnalysisManagerIS2_JEE11InvalidatorELb0EED0Ev
+  RVA: 0x164A40
+}
+Export {
+  Ordinal: 474
+  Name: _ZN4llvm6detail19AnalysisResultModelINS_8FunctionENS_26FunctionObfContextAnalysisESt10unique_ptrINS_18FunctionObfContextESt14default_deleteIS5_EENS_15AnalysisManagerIS2_JEE11InvalidatorELb0EED1Ev
+  RVA: 0x164A90
+}
+Export {
+  Ordinal: 475
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x164AD0
+}
+Export {
+  Ordinal: 476
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x164B60
+}
+Export {
+  Ordinal: 477
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x164B80
+}
+Export {
+  Ordinal: 478
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x164B90
+}
+Export {
+  Ordinal: 479
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x164BA0
+}
+Export {
+  Ordinal: 480
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x164C30
+}
+Export {
+  Ordinal: 481
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x164C50
+}
+Export {
+  Ordinal: 482
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x164C60
+}
+Export {
+  Ordinal: 483
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x164C70
+}
+Export {
+  Ordinal: 484
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x164D00
+}
+Export {
+  Ordinal: 485
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x164D20
+}
+Export {
+  Ordinal: 486
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x164D30
+}
+Export {
+  Ordinal: 487
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x164D40
+}
+Export {
+  Ordinal: 488
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x164DD0
+}
+Export {
+  Ordinal: 489
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x164DF0
+}
+Export {
+  Ordinal: 490
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x164E00
+}
+Export {
+  Ordinal: 491
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x164E10
+}
+Export {
+  Ordinal: 492
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x164EA0
+}
+Export {
+  Ordinal: 493
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x164EC0
+}
+Export {
+  Ordinal: 494
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x164ED0
+}
+Export {
+  Ordinal: 495
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x164EE0
+}
+Export {
+  Ordinal: 496
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x164F10
+}
+Export {
+  Ordinal: 497
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x164F30
+}
+Export {
+  Ordinal: 498
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x164F70
+}
+Export {
+  Ordinal: 499
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESB_EEE
+  RVA: 0x164FA0
+}
+Export {
+  Ordinal: 500
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS6_
+  RVA: 0x165030
+}
+Export {
+  Ordinal: 501
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x1657C0
+}
+Export {
+  Ordinal: 502
+  Name: _ZN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165800
+}
+Export {
+  Ordinal: 503
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESB_EEE
+  RVA: 0x165830
+}
+Export {
+  Ordinal: 504
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEE3runERS2_RS5_
+  RVA: 0x1658C0
+}
+Export {
+  Ordinal: 505
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEED0Ev
+  RVA: 0x1658E0
+}
+Export {
+  Ordinal: 506
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEED1Ev
+  RVA: 0x165970
+}
+Export {
+  Ordinal: 507
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165A00
+}
+Export {
+  Ordinal: 508
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165A90
+}
+Export {
+  Ordinal: 509
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165AB0
+}
+Export {
+  Ordinal: 510
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165AC0
+}
+Export {
+  Ordinal: 511
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165AD0
+}
+Export {
+  Ordinal: 512
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165B60
+}
+Export {
+  Ordinal: 513
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165B80
+}
+Export {
+  Ordinal: 514
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165B90
+}
+Export {
+  Ordinal: 515
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165BA0
+}
+Export {
+  Ordinal: 516
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165C30
+}
+Export {
+  Ordinal: 517
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165C50
+}
+Export {
+  Ordinal: 518
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165C60
+}
+Export {
+  Ordinal: 519
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165C70
+}
+Export {
+  Ordinal: 520
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165D00
+}
+Export {
+  Ordinal: 521
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165D20
+}
+Export {
+  Ordinal: 522
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165D30
+}
+Export {
+  Ordinal: 523
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165D40
+}
+Export {
+  Ordinal: 524
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165DD0
+}
+Export {
+  Ordinal: 525
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165DF0
+}
+Export {
+  Ordinal: 526
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165E00
+}
+Export {
+  Ordinal: 527
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165E10
+}
+Export {
+  Ordinal: 528
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165EA0
+}
+Export {
+  Ordinal: 529
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165EC0
+}
+Export {
+  Ordinal: 530
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165ED0
+}
+Export {
+  Ordinal: 531
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165EE0
+}
+Export {
+  Ordinal: 532
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x165F70
+}
+Export {
+  Ordinal: 533
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x165F90
+}
+Export {
+  Ordinal: 534
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x165FA0
+}
+Export {
+  Ordinal: 535
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x165FB0
+}
+Export {
+  Ordinal: 536
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x166040
+}
+Export {
+  Ordinal: 537
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x166060
+}
+Export {
+  Ordinal: 538
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x166070
+}
+Export {
+  Ordinal: 539
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x166080
+}
+Export {
+  Ordinal: 540
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x166110
+}
+Export {
+  Ordinal: 541
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x166130
+}
+Export {
+  Ordinal: 542
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x166140
+}
+Export {
+  Ordinal: 543
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x166150
+}
+Export {
+  Ordinal: 544
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x1661E0
+}
+Export {
+  Ordinal: 545
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x166200
+}
+Export {
+  Ordinal: 546
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x166210
+}
+Export {
+  Ordinal: 547
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESB_EEE
+  RVA: 0x166220
+}
+Export {
+  Ordinal: 548
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS6_
+  RVA: 0x1662B0
+}
+Export {
+  Ordinal: 549
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x167010
+}
+Export {
+  Ordinal: 550
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x167050
+}
+Export {
+  Ordinal: 551
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x167080
+}
+Export {
+  Ordinal: 552
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x167110
+}
+Export {
+  Ordinal: 553
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x167130
+}
+Export {
+  Ordinal: 554
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x167140
+}
+Export {
+  Ordinal: 555
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEE13printPipelineERNS_11raw_ostreamENS_12function_refIFNS_9StringRefESA_EEE
+  RVA: 0x167150
+}
+Export {
+  Ordinal: 556
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEE3runERS2_RS5_
+  RVA: 0x1671E0
+}
+Export {
+  Ordinal: 557
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEED0Ev
+  RVA: 0x167200
+}
+Export {
+  Ordinal: 558
+  Name: _ZN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEED1Ev
+  RVA: 0x167210
+}
+Export {
+  Ordinal: 559
+  Name: _ZN4llvm6vm_aes12encryptBlockEPKhPh
+  RVA: 0x167220
+}
+Export {
+  Ordinal: 560
+  Name: _ZN4llvm6vm_aes3ctrEPKhS2_Phy
+  RVA: 0x167B00
+}
+Export {
+  Ordinal: 561
+  Name: _ZN4llvm6vm_aes4RCONE
+  RVA: 0x1CEA80
+}
+Export {
+  Ordinal: 562
+  Name: _ZN4llvm6vm_aes4SBOXE
+  RVA: 0x1CEAA0
+}
+Export {
+  Ordinal: 563
+  Name: _ZN4llvm6vm_aes9keyExpandEPKhPh
+  RVA: 0x167D10
+}
+Export {
+  Ordinal: 564
+  Name: _ZN4llvm7MBAPass3runERNS_8FunctionERNS_15AnalysisManagerIS1_JEEE
+  RVA: 0x167E80
+}
+Export {
+  Ordinal: 565
+  Name: _ZN4llvm7ObfSeedE
+  RVA: 0x1BD180
+}
+Export {
+  Ordinal: 566
+  Name: _ZN4llvm7PHINode11addIncomingEPNS_5ValueEPNS_10BasicBlockE
+  RVA: 0x16A6C0
+}
+Export {
+  Ordinal: 567
+  Name: _ZN4llvm8CallBase7arg_endEv
+  RVA: 0x16A7C0
+}
+Export {
+  Ordinal: 568
+  Name: _ZN4llvm8DenseMapINS_18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS4_NS_3sys10SmartMutexILb0EEEEEEES5_NS_12DenseMapInfoISB_vEENS_6detail12DenseMapPairISB_S5_EEE17deallocateBucketsEv
+  RVA: 0x16A8C0
+}
+Export {
+  Ordinal: 569
+  Name: _ZN4llvm8DenseMapINS_4json9ObjectKeyENS1_5ValueENS_12DenseMapInfoINS_9StringRefEvEENS_6detail12DenseMapPairIS2_S3_EEE17deallocateBucketsEv
+  RVA: 0x16A910
+}
+Export {
+  Ordinal: 570
+  Name: _ZN4llvm8DenseMapIPKNS_10BasicBlockENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS3_vEENS4_12DenseSetPairIS3_EEE17deallocateBucketsEv
+  RVA: 0x16A960
+}
+Export {
+  Ordinal: 571
+  Name: _ZN4llvm8DenseMapIPKNS_10BasicBlockEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEE17deallocateBucketsEv
+  RVA: 0x16A9B0
+}
+Export {
+  Ordinal: 572
+  Name: _ZN4llvm8DenseMapIPKNS_11InstructionEjNS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_jEEE17deallocateBucketsEv
+  RVA: 0x16AA00
+}
+Export {
+  Ordinal: 573
+  Name: _ZN4llvm8DenseMapIPKNS_8FunctionENS_17ObfuscationConfigENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEE17deallocateBucketsEv
+  RVA: 0x16AA50
+}
+Export {
+  Ordinal: 574
+  Name: _ZN4llvm8DenseMapIPNS_10BasicBlockEjNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEE17deallocateBucketsEv
+  RVA: 0x16AAA0
+}
+Export {
+  Ordinal: 575
+  Name: _ZN4llvm8DenseMapIPNS_11InstructionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS2_vEENS3_12DenseSetPairIS2_EEE17deallocateBucketsEv
+  RVA: 0x16AAF0
+}
+Export {
+  Ordinal: 576
+  Name: _ZN4llvm8DenseMapIPNS_11InstructionES2_NS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S2_EEE17deallocateBucketsEv
+  RVA: 0x16AB40
+}
+Export {
+  Ordinal: 577
+  Name: _ZN4llvm8DenseMapIPNS_5ValueEhNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_hEEE17deallocateBucketsEv
+  RVA: 0x16AB90
+}
+Export {
+  Ordinal: 578
+  Name: _ZN4llvm8DenseMapIPNS_8FunctionEjNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEE17deallocateBucketsEv
+  RVA: 0x16ABE0
+}
+Export {
+  Ordinal: 579
+  Name: _ZN4llvm8DenseMapISt4pairIPNS_4TypeEyEPNS_14GlobalVariableENS_12DenseMapInfoIS4_vEENS_6detail12DenseMapPairIS4_S6_EEE17deallocateBucketsEv
+  RVA: 0x16AC30
+}
+Export {
+  Ordinal: 580
+  Name: _ZN4llvm8DenseMapIjNS_6detail13DenseSetEmptyENS_12DenseMapInfoIjvEENS1_12DenseSetPairIjEEE17deallocateBucketsEv
+  RVA: 0x16AC80
+}
+Export {
+  Ordinal: 581
+  Name: _ZN4llvm8VMEngine12vmEngineNameB5cxx11Ej
+  RVA: 0x16ACD0
+}
+Export {
+  Ordinal: 582
+  Name: _ZN4llvm8VMEngine14getSharedStateERNS_6ModuleEj
+  RVA: 0x16B880
+}
+Export {
+  Ordinal: 583
+  Name: _ZN4llvm8VMEngine17isEnginePopulatedEPNS_8FunctionE
+  RVA: 0x16BE10
+}
+Export {
+  Ordinal: 584
+  Name: _ZN4llvm8VMEngine18getOrBuildVMEngineERNS_6ModuleEj
+  RVA: 0x16BEE0
+}
+Export {
+  Ordinal: 585
+  Name: _ZN4llvm8VMEngine18releaseSharedStateERNS_6ModuleE
+  RVA: 0x16BF60
+}
+Export {
+  Ordinal: 586
+  Name: _ZN4llvm8VMEngine19markEnginePopulatedEPNS_8FunctionE
+  RVA: 0x16C2C0
+}
+Export {
+  Ordinal: 587
+  Name: _ZN4llvm8ValueMapIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEED1Ev
+  RVA: 0x16C350
+}
+Export {
+  Ordinal: 588
+  Name: _ZN4llvm9BCFConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x16C7E0
+}
+Export {
+  Ordinal: 589
+  Name: _ZN4llvm9ErrorList4joinENS_5ErrorES1_
+  RVA: 0x16CA80
+}
+Export {
+  Ordinal: 590
+  Name: _ZN4llvm9KnownBitsD1Ev
+  RVA: 0x16D140
+}
+Export {
+  Ordinal: 591
+  Name: _ZN4llvm9MBAConfig14fromPassConfigERKNS_10PassConfigE
+  RVA: 0x16D190
+}
+Export {
+  Ordinal: 592
+  Name: _ZN4llvm9ObfVerifyE
+  RVA: 0x1BD240
+}
+Export {
+  Ordinal: 593
+  Name: _ZNK4llvm10DataLayout17getTypeSizeInBitsEPNS_4TypeE
+  RVA: 0x16E3A0
+}
+Export {
+  Ordinal: 594
+  Name: _ZNK4llvm11SplitConfig8validateEv
+  RVA: 0x16E590
+}
+Export {
+  Ordinal: 595
+  Name: _ZNK4llvm12ShieldConfig8validateEv
+  RVA: 0x16E680
+}
+Export {
+  Ordinal: 596
+  Name: _ZNK4llvm12VMPassConfig8validateEv
+  RVA: 0x16E690
+}
+Export {
+  Ordinal: 597
+  Name: _ZNK4llvm13ErrorInfoBase7messageB5cxx11Ev
+  RVA: 0x16E6B0
+}
+Export {
+  Ordinal: 598
+  Name: _ZNK4llvm13IRBuilderBase6InsertINS_11InstructionEEEPT_S4_RKNS_5TwineE
+  RVA: 0x16E840
+}
+Export {
+  Ordinal: 599
+  Name: _ZNK4llvm13IRBuilderBase6InsertINS_14BinaryOperatorEEEPT_S4_RKNS_5TwineE
+  RVA: 0x16E970
+}
+Export {
+  Ordinal: 600
+  Name: _ZNK4llvm14ConstEncConfig8validateEv
+  RVA: 0x16EAA0
+}
+Export {
+  Ordinal: 601
+  Name: _ZNK4llvm14ConstantFolder11FoldUnOpFMFENS_11Instruction8UnaryOpsEPNS_5ValueENS_13FastMathFlagsE
+  RVA: 0x16EB50
+}
+Export {
+  Ordinal: 602
+  Name: _ZNK4llvm14ConstantFolder12FoldBinOpFMFENS_11Instruction9BinaryOpsEPNS_5ValueES4_NS_13FastMathFlagsE
+  RVA: 0x16EB70
+}
+Export {
+  Ordinal: 603
+  Name: _ZNK4llvm14ConstantFolder14FoldExactBinOpENS_11Instruction9BinaryOpsEPNS_5ValueES4_b
+  RVA: 0x16EBE0
+}
+Export {
+  Ordinal: 604
+  Name: _ZNK4llvm14ConstantFolder15FoldNoWrapBinOpENS_11Instruction9BinaryOpsEPNS_5ValueES4_bb
+  RVA: 0x16EC60
+}
+Export {
+  Ordinal: 605
+  Name: _ZNK4llvm14ConstantFolder7FoldCmpENS_7CmpInst9PredicateEPNS_5ValueES4_
+  RVA: 0x16ED00
+}
+Export {
+  Ordinal: 606
+  Name: _ZNK4llvm14ConstantFolder7FoldGEPEPNS_4TypeEPNS_5ValueENS_8ArrayRefIS4_EENS_14GEPNoWrapFlagsE
+  RVA: 0x16ED30
+}
+Export {
+  Ordinal: 607
+  Name: _ZNK4llvm14ConstantFolder8FoldCastENS_11Instruction7CastOpsEPNS_5ValueEPNS_4TypeE
+  RVA: 0x16EF00
+}
+Export {
+  Ordinal: 608
+  Name: _ZNK4llvm14ConstantFolder9FoldBinOpENS_11Instruction9BinaryOpsEPNS_5ValueES4_
+  RVA: 0x16EF60
+}
+Export {
+  Ordinal: 609
+  Name: _ZNK4llvm15BytecodeEmitter19describeUnsupportedB5cxx11Ev
+  RVA: 0x16EFD0
+}
+Export {
+  Ordinal: 610
+  Name: _ZNK4llvm16FlatteningConfig8validateEv
+  RVA: 0x16F1E0
+}
+Export {
+  Ordinal: 611
+  Name: _ZNK4llvm17ObfuscationConfig13getPassConfigESt17basic_string_viewIcSt11char_traitsIcEE
+  RVA: 0x16F300
+}
+Export {
+  Ordinal: 612
+  Name: _ZNK4llvm17ObfuscationConfig13isPassEnabledERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0x16F5A0
+}
+Export {
+  Ordinal: 613
+  Name: _ZNK4llvm17ObfuscationConfig16getEnabledPassesB5cxx11Ev
+  RVA: 0x16F880
+}
+Export {
+  Ordinal: 614
+  Name: _ZNK4llvm17VirtualCallConfig8validateEv
+  RVA: 0x16FC40
+}
+Export {
+  Ordinal: 615
+  Name: _ZNK4llvm18SubstitutionConfig8validateEv
+  RVA: 0x16FD00
+}
+Export {
+  Ordinal: 616
+  Name: _ZNK4llvm19SmallPtrSetImplBase12contains_impEPKv
+  RVA: 0x16FDC0
+}
+Export {
+  Ordinal: 617
+  Name: _ZNK4llvm20AntiDecompilerConfig13effectiveProbESt17basic_string_viewIcSt11char_traitsIcEE
+  RVA: 0x16FE30
+}
+Export {
+  Ordinal: 618
+  Name: _ZNK4llvm20AntiDecompilerConfig17effectiveStrengthESt17basic_string_viewIcSt11char_traitsIcEE
+  RVA: 0x170000
+}
+Export {
+  Ordinal: 619
+  Name: _ZNK4llvm20AntiDecompilerConfig8validateEv
+  RVA: 0x170080
+}
+Export {
+  Ordinal: 620
+  Name: _ZNK4llvm21FunctionMergingConfig8validateEv
+  RVA: 0x170380
+}
+Export {
+  Ordinal: 621
+  Name: _ZNK4llvm22StringEncryptionConfig8validateEv
+  RVA: 0x170500
+}
+Export {
+  Ordinal: 622
+  Name: _ZNK4llvm23SemanticDiffusionConfig8validateEv
+  RVA: 0x170570
+}
+Export {
+  Ordinal: 623
+  Name: _ZNK4llvm24IRBuilderDefaultInserter12InsertHelperEPNS_11InstructionERKNS_5TwineENS_21ilist_iterator_w_bitsINS_12ilist_detail12node_optionsIS1_Lb0ELb0EvLb1ENS_10BasicBlockEEELb0ELb0EEE
+  RVA: 0x1705B0
+}
+Export {
+  Ordinal: 624
+  Name: _ZNK4llvm25IRBuilderCallbackInserter12InsertHelperEPNS_11InstructionERKNS_5TwineENS_21ilist_iterator_w_bitsINS_12ilist_detail12node_optionsIS1_Lb0ELb0EvLb1ENS_10BasicBlockEEELb0ELb0EEE
+  RVA: 0x170610
+}
+Export {
+  Ordinal: 625
+  Name: _ZNK4llvm26ObfuscationAnnotationCache15getFunctionSeedERKNS_8FunctionE
+  RVA: 0x1706A0
+}
+Export {
+  Ordinal: 626
+  Name: _ZNK4llvm26ObfuscationAnnotationCache9getConfigERKNS_8FunctionE
+  RVA: 0x170760
+}
+Export {
+  Ordinal: 627
+  Name: _ZNK4llvm2cl15OptionValueCopyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7compareERKNS0_18GenericOptionValueE
+  RVA: 0x170860
+}
+Export {
+  Ordinal: 628
+  Name: _ZNK4llvm2cl15OptionValueCopyIbE7compareERKNS0_18GenericOptionValueE
+  RVA: 0x1708B0
+}
+Export {
+  Ordinal: 629
+  Name: _ZNK4llvm2cl15OptionValueCopyIjE7compareERKNS0_18GenericOptionValueE
+  RVA: 0x1708D0
+}
+Export {
+  Ordinal: 630
+  Name: _ZNK4llvm2cl15OptionValueCopyIyE7compareERKNS0_18GenericOptionValueE
+  RVA: 0x1708F0
+}
+Export {
+  Ordinal: 631
+  Name: _ZNK4llvm2cl3optIyLb0ENS0_6parserIyEEE14getOptionWidthEv
+  RVA: 0x170910
+}
+Export {
+  Ordinal: 632
+  Name: _ZNK4llvm2cl3optIyLb0ENS0_6parserIyEEE15printOptionInfoEy
+  RVA: 0x170920
+}
+Export {
+  Ordinal: 633
+  Name: _ZNK4llvm2cl3optIyLb0ENS0_6parserIyEEE16printOptionValueEyb
+  RVA: 0x170940
+}
+Export {
+  Ordinal: 634
+  Name: _ZNK4llvm2cl3optIyLb0ENS0_6parserIyEEE27getValueExpectedFlagDefaultEv
+  RVA: 0x1709B0
+}
+Export {
+  Ordinal: 635
+  Name: _ZNK4llvm3obf4adec7ADecCtx8prefixedB5cxx11ENS_9StringRefE
+  RVA: 0x1709C0
+}
+Export {
+  Ordinal: 636
+  Name: _ZNK4llvm3obf8IRBudget12printSummaryERNS_11raw_ostreamENS_9StringRefEj
+  RVA: 0x170EA0
+}
+Export {
+  Ordinal: 637
+  Name: _ZNK4llvm3obf8IRBudget21printPerPassBreakdownERNS_11raw_ostreamE
+  RVA: 0x171380
+}
+Export {
+  Ordinal: 638
+  Name: _ZNK4llvm3obf8MbaUtils11slePoolSizeEv
+  RVA: 0x1717C0
+}
+Export {
+  Ordinal: 639
+  Name: _ZNK4llvm3obf8MbaUtils17inputZeroPoolSizeEv
+  RVA: 0x171840
+}
+Export {
+  Ordinal: 640
+  Name: _ZNK4llvm3obf8MbaUtils8poolSizeENS_11Instruction9BinaryOpsE
+  RVA: 0x171850
+}
+Export {
+  Ordinal: 641
+  Name: _ZNK4llvm5Twine6concatERKS0_
+  RVA: 0x171890
+}
+Export {
+  Ordinal: 642
+  Name: _ZNK4llvm6VMImpl11opcodeNestsENS_4VMOpE
+  RVA: 0x171970
+}
+Export {
+  Ordinal: 643
+  Name: _ZNK4llvm6VMImpl16computeNumDecoysEv
+  RVA: 0x1719E0
+}
+Export {
+  Ordinal: 644
+  Name: _ZNK4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEE4nameEv
+  RVA: 0x171B00
+}
+Export {
+  Ordinal: 645
+  Name: _ZNK4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEE4nameEv
+  RVA: 0x171B20
+}
+Export {
+  Ordinal: 646
+  Name: _ZNK4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEE4nameEv
+  RVA: 0x171B40
+}
+Export {
+  Ordinal: 647
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171B60
+}
+Export {
+  Ordinal: 648
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171B70
+}
+Export {
+  Ordinal: 649
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171B90
+}
+Export {
+  Ordinal: 650
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171BA0
+}
+Export {
+  Ordinal: 651
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171BC0
+}
+Export {
+  Ordinal: 652
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171BD0
+}
+Export {
+  Ordinal: 653
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171BF0
+}
+Export {
+  Ordinal: 654
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171C00
+}
+Export {
+  Ordinal: 655
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171C20
+}
+Export {
+  Ordinal: 656
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171C30
+}
+Export {
+  Ordinal: 657
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171C50
+}
+Export {
+  Ordinal: 658
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171C60
+}
+Export {
+  Ordinal: 659
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171C80
+}
+Export {
+  Ordinal: 660
+  Name: _ZNK4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171C90
+}
+Export {
+  Ordinal: 661
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEE10isRequiredEv
+  RVA: 0x171CB0
+}
+Export {
+  Ordinal: 662
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEE4nameEv
+  RVA: 0x171CC0
+}
+Export {
+  Ordinal: 663
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171CE0
+}
+Export {
+  Ordinal: 664
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171CF0
+}
+Export {
+  Ordinal: 665
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171D10
+}
+Export {
+  Ordinal: 666
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171D20
+}
+Export {
+  Ordinal: 667
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171D40
+}
+Export {
+  Ordinal: 668
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171D50
+}
+Export {
+  Ordinal: 669
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171D70
+}
+Export {
+  Ordinal: 670
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171D80
+}
+Export {
+  Ordinal: 671
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171DA0
+}
+Export {
+  Ordinal: 672
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171DB0
+}
+Export {
+  Ordinal: 673
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171DD0
+}
+Export {
+  Ordinal: 674
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171DE0
+}
+Export {
+  Ordinal: 675
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171E00
+}
+Export {
+  Ordinal: 676
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171E10
+}
+Export {
+  Ordinal: 677
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171E30
+}
+Export {
+  Ordinal: 678
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171E40
+}
+Export {
+  Ordinal: 679
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171E60
+}
+Export {
+  Ordinal: 680
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171E70
+}
+Export {
+  Ordinal: 681
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171E90
+}
+Export {
+  Ordinal: 682
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171EA0
+}
+Export {
+  Ordinal: 683
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171EC0
+}
+Export {
+  Ordinal: 684
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171ED0
+}
+Export {
+  Ordinal: 685
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171EF0
+}
+Export {
+  Ordinal: 686
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171F00
+}
+Export {
+  Ordinal: 687
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEE10isRequiredEv
+  RVA: 0x171F20
+}
+Export {
+  Ordinal: 688
+  Name: _ZNK4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEE4nameEv
+  RVA: 0x171F30
+}
+Export {
+  Ordinal: 689
+  Name: _ZNK4llvm7ECError3logERNS_11raw_ostreamE
+  RVA: 0x171F50
+}
+Export {
+  Ordinal: 690
+  Name: _ZNK4llvm9BCFConfig8validateEv
+  RVA: 0x171FC0
+}
+Export {
+  Ordinal: 691
+  Name: _ZNK4llvm9ErrorList3logERNS_11raw_ostreamE
+  RVA: 0x1720C0
+}
+Export {
+  Ordinal: 692
+  Name: _ZNK4llvm9FileError3logERNS_11raw_ostreamE
+  RVA: 0x172220
+}
+Export {
+  Ordinal: 693
+  Name: _ZNK4llvm9MBAConfig8validateEv
+  RVA: 0x1723B0
+}
+Export {
+  Ordinal: 694
+  Name: _ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE12_M_locate_trIS5_EENSL_15__location_typeERKT_
+  RVA: 0x172700
+}
+Export {
+  Ordinal: 695
+  Name: _ZNKSt5ctypeIcE8do_widenEc
+  RVA: 0x172900
+}
+Export {
+  Ordinal: 696
+  Name: _ZNKSt5ctypeIcE9do_narrowEcc
+  RVA: 0x172910
+}
+Export {
+  Ordinal: 697
+  Name: _ZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_b
+  RVA: 0x172980
+}
+Export {
+  Ordinal: 698
+  Name: _ZNKSt7__cxx1112regex_traitsIcE17transform_primaryIPKcEENS_12basic_stringIcSt11char_traitsIcESaIcEEET_SA_
+  RVA: 0x172D50
+}
+Export {
+  Ordinal: 699
+  Name: _ZNKSt7__cxx1112regex_traitsIcE17transform_primaryIPcEENS_12basic_stringIcSt11char_traitsIcESaIcEEET_S9_
+  RVA: 0x172F80
+}
+Export {
+  Ordinal: 700
+  Name: _ZNKSt8__detail9_ExecutorIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEENS5_12regex_traitsIcEEE21_M_is_line_terminatorEc
+  RVA: 0x173300
+}
+Export {
+  Ordinal: 701
+  Name: _ZNKSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_S6_ESaIS9_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EE2atERS8_
+  RVA: 0x1733F0
+}
+Export {
+  Ordinal: 702
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE15_M_emplace_uniqIJRKS5_EEESt4pairINS7_14_Node_iteratorIS5_Lb1ELb1EEEbEDpOT_
+  RVA: 0x173440
+}
+Export {
+  Ordinal: 703
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEE21_M_insert_unique_nodeEyyPNS7_10_Hash_nodeIS5_Lb1EEEy
+  RVA: 0x173700
+}
+Export {
+  Ordinal: 704
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEED1Ev
+  RVA: 0x173900
+}
+Export {
+  Ordinal: 705
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N4llvm19ObfuscationPipeline17PassOrderingRulesEESaISB_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb1ELb0ELb1EEEED1Ev
+  RVA: 0x173980
+}
+Export {
+  Ordinal: 706
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N4llvm3obf15XiaoObservationEESaISB_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb1ELb0ELb1EEEED1Ev
+  RVA: 0x173B00
+}
+Export {
+  Ordinal: 707
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE18_M_assign_elementsIRKSL_EEvOT_
+  RVA: 0x173BA0
+}
+Export {
+  Ordinal: 708
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE21_M_insert_unique_nodeEyyPNSA_10_Hash_nodeIS8_Lb1EEEy
+  RVA: 0x173DE0
+}
+Export {
+  Ordinal: 709
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE5clearEv
+  RVA: 0x173EB0
+}
+Export {
+  Ordinal: 710
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE5eraseENSA_20_Node_const_iteratorIS8_Lb0ELb1EEE
+  RVA: 0x173F50
+}
+Export {
+  Ordinal: 711
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_assignIRKSL_NSA_17_ReuseOrAllocNodeISaINSA_10_Hash_nodeIS8_Lb1EEEEEEEEvOT_RT0_
+  RVA: 0x174030
+}
+Export {
+  Ordinal: 712
+  Name: _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEED1Ev
+  RVA: 0x174700
+}
+Export {
+  Ordinal: 713
+  Name: _ZNSt10unique_ptrIN4llvm18FunctionObfContextESt14default_deleteIS1_EED1Ev
+  RVA: 0x1747A0
+}
+Export {
+  Ordinal: 714
+  Name: _ZNSt10unique_ptrIN4llvm6ModuleESt14default_deleteIS1_EED1Ev
+  RVA: 0x174A40
+}
+Export {
+  Ordinal: 715
+  Name: _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED1Ev
+  RVA: 0x174A80
+}
+Export {
+  Ordinal: 716
+  Name: _ZNSt11_Deque_baseIlSaIlEE17_M_initialize_mapEy
+  RVA: 0x174AD0
+}
+Export {
+  Ordinal: 717
+  Name: _ZNSt11_Deque_baseIlSaIlEED2Ev
+  RVA: 0x174C10
+}
+Export {
+  Ordinal: 718
+  Name: _ZNSt15_Sp_counted_ptrIDnLN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv
+  RVA: 0x174C80
+}
+Export {
+  Ordinal: 719
+  Name: _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv
+  RVA: 0x174C90
+}
+Export {
+  Ordinal: 720
+  Name: _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv
+  RVA: 0x174CC0
+}
+Export {
+  Ordinal: 721
+  Name: _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv
+  RVA: 0x174E40
+}
+Export {
+  Ordinal: 722
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175B00
+}
+Export {
+  Ordinal: 723
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175B30
+}
+Export {
+  Ordinal: 724
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175B90
+}
+Export {
+  Ordinal: 725
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175BD0
+}
+Export {
+  Ordinal: 726
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175C30
+}
+Export {
+  Ordinal: 727
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175C70
+}
+Export {
+  Ordinal: 728
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175D60
+}
+Export {
+  Ordinal: 729
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175DA0
+}
+Export {
+  Ordinal: 730
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175E90
+}
+Export {
+  Ordinal: 731
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175EC0
+}
+Export {
+  Ordinal: 732
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175EE0
+}
+Export {
+  Ordinal: 733
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175F20
+}
+Export {
+  Ordinal: 734
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x175F40
+}
+Export {
+  Ordinal: 735
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x175F80
+}
+Export {
+  Ordinal: 736
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176050
+}
+Export {
+  Ordinal: 737
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x176090
+}
+Export {
+  Ordinal: 738
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176160
+}
+Export {
+  Ordinal: 739
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x1761A0
+}
+Export {
+  Ordinal: 740
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x1761B0
+}
+Export {
+  Ordinal: 741
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x1761F0
+}
+Export {
+  Ordinal: 742
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176200
+}
+Export {
+  Ordinal: 743
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x176240
+}
+Export {
+  Ordinal: 744
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176290
+}
+Export {
+  Ordinal: 745
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x1762D0
+}
+Export {
+  Ordinal: 746
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176320
+}
+Export {
+  Ordinal: 747
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x176640
+}
+Export {
+  Ordinal: 748
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x1766B0
+}
+Export {
+  Ordinal: 749
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x176A80
+}
+Export {
+  Ordinal: 750
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176B00
+}
+Export {
+  Ordinal: 751
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x176E40
+}
+Export {
+  Ordinal: 752
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+  RVA: 0x176EB0
+}
+Export {
+  Ordinal: 753
+  Name: _ZNSt17_Function_handlerIFbcENSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEEE9_M_invokeERKSt9_Any_dataOc
+  RVA: 0x177150
+}
+Export {
+  Ordinal: 754
+  Name: _ZNSt22_Optional_payload_baseIN4llvm8DenseMapIPKNS0_8MetadataENS0_13TrackingMDRefENS0_12DenseMapInfoIS4_vEENS0_6detail12DenseMapPairIS4_S5_EEEEE8_M_resetEv
+  RVA: 0x17B630
+}
+Export {
+  Ordinal: 755
+  Name: _ZNSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv
+  RVA: 0x17B720
+}
+Export {
+  Ordinal: 756
+  Name: _ZNSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv
+  RVA: 0x17B730
+}
+Export {
+  Ordinal: 757
+  Name: _ZNSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info
+  RVA: 0x17B7D0
+}
+Export {
+  Ordinal: 758
+  Name: _ZNSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev
+  RVA: 0x17B820
+}
+Export {
+  Ordinal: 759
+  Name: _ZNSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EED1Ev
+  RVA: 0x17B830
+}
+Export {
+  Ordinal: 760
+  Name: _ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE16_M_push_back_auxIJRKS5_EEEvDpOT_
+  RVA: 0x17B970
+}
+Export {
+  Ordinal: 761
+  Name: _ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE17_M_reallocate_mapEyb
+  RVA: 0x17BA40
+}
+Export {
+  Ordinal: 762
+  Name: _ZNSt5dequeINSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEEESaIS5_EE9push_backERKS5_
+  RVA: 0x17BC00
+}
+Export {
+  Ordinal: 763
+  Name: _ZNSt5dequeIlSaIlEE16_M_push_back_auxIJRKlEEEvDpOT_
+  RVA: 0x17BD30
+}
+Export {
+  Ordinal: 764
+  Name: _ZNSt5dequeIlSaIlEE17_M_reallocate_mapEyb
+  RVA: 0x17BE00
+}
+Export {
+  Ordinal: 765
+  Name: _ZNSt6vectorIN4llvm10PassConfigESaIS1_EED1Ev
+  RVA: 0x17BFC0
+}
+Export {
+  Ordinal: 766
+  Name: _ZNSt6vectorIN4llvm12ObfPassEntryESaIS1_EED1Ev
+  RVA: 0x17CE90
+}
+Export {
+  Ordinal: 767
+  Name: _ZNSt6vectorIN4llvm3obf14FunctionReportESaIS2_EED1Ev
+  RVA: 0x17CF20
+}
+Export {
+  Ordinal: 768
+  Name: _ZNSt6vectorIN4llvm3obf16PassBudgetRecordESaIS2_EED1Ev
+  RVA: 0x17D120
+}
+Export {
+  Ordinal: 769
+  Name: _ZNSt6vectorIN4llvm4json5ValueESaIS2_EED1Ev
+  RVA: 0x17D1B0
+}
+Export {
+  Ordinal: 770
+  Name: _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE9push_backERKS5_
+  RVA: 0x17D240
+}
+Export {
+  Ordinal: 771
+  Name: _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC1ERKS7_
+  RVA: 0x17D580
+}
+Export {
+  Ordinal: 772
+  Name: _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED1Ev
+  RVA: 0x17D820
+}
+Export {
+  Ordinal: 773
+  Name: _ZNSt6vectorINSt7__cxx1112regex_traitsIcE10_RegexMaskESaIS3_EE17_M_realloc_appendIJRKS3_EEEvDpOT_
+  RVA: 0x17D8A0
+}
+Export {
+  Ordinal: 774
+  Name: _ZNSt6vectorINSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPKcNS0_12basic_stringIcSt11char_traitsIcESaIcEEEEEEESaISC_EEC1ERKSE_
+  RVA: 0x17D9C0
+}
+Export {
+  Ordinal: 775
+  Name: _ZNSt6vectorIPN4llvm8ConstantESaIS2_EE7reserveEy
+  RVA: 0x17E1E0
+}
+Export {
+  Ordinal: 776
+  Name: _ZNSt6vectorIPN4llvm8FunctionESaIS2_EE17_M_realloc_appendIJRKS2_EEEvDpOT_
+  RVA: 0x17E2A0
+}
+Export {
+  Ordinal: 777
+  Name: _ZNSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_ESaIS7_EEC1ERKS9_
+  RVA: 0x17E500
+}
+Export {
+  Ordinal: 778
+  Name: _ZNSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_ESaIS7_EED1Ev
+  RVA: 0x17E680
+}
+Export {
+  Ordinal: 779
+  Name: _ZNSt6vectorISt4pairIlS_INSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPKcNS1_12basic_stringIcSt11char_traitsIcESaIcEEEEEEESaISD_EEESaISG_EED1Ev
+  RVA: 0x17E710
+}
+Export {
+  Ordinal: 780
+  Name: _ZNSt7__cxx1111basic_regexIcNS_12regex_traitsIcEEED1Ev
+  RVA: 0x17E8B0
+}
+Export {
+  Ordinal: 781
+  Name: _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructILb1EEEvPKcy
+  RVA: 0x17EA80
+}
+Export {
+  Ordinal: 782
+  Name: _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE16_M_insert_uniqueIRKS5_EESt4pairISt17_Rb_tree_iteratorIS5_EbEOT_
+  RVA: 0x17FA60
+}
+Export {
+  Ordinal: 783
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EED1Ev
+  RVA: 0x181B90
+}
+Export {
+  Ordinal: 784
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE13_M_make_rangeEcc
+  RVA: 0x181C40
+}
+Export {
+  Ordinal: 785
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE8_M_readyEv
+  RVA: 0x1828A0
+}
+Export {
+  Ordinal: 786
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EED1Ev
+  RVA: 0x183240
+}
+Export {
+  Ordinal: 787
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EE8_M_readyEv
+  RVA: 0x183340
+}
+Export {
+  Ordinal: 788
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EED1Ev
+  RVA: 0x183EC0
+}
+Export {
+  Ordinal: 789
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE13_M_make_rangeEcc
+  RVA: 0x183F70
+}
+Export {
+  Ordinal: 790
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE8_M_readyEv
+  RVA: 0x184BC0
+}
+Export {
+  Ordinal: 791
+  Name: _ZNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EED1Ev
+  RVA: 0x185500
+}
+Export {
+  Ordinal: 792
+  Name: _ZNSt8__detail17__regex_algo_implIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEEcNS5_12regex_traitsIcEEEEbT_SH_RNS5_13match_resultsISH_T0_EERKNS5_11basic_regexIT1_T2_EENSt15regex_constants15match_flag_typeENS_20_RegexExecutorPolicyEb
+  RVA: 0x185740
+}
+Export {
+  Ordinal: 793
+  Name: _ZNSt8__detail20__lookup_collatenameERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  RVA: 0x186020
+}
+Export {
+  Ordinal: 794
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE15_M_insert_dummyEv
+  RVA: 0x186100
+}
+Export {
+  Ordinal: 795
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE15_M_insert_stateENS_6_StateIcEE
+  RVA: 0x1863C0
+}
+Export {
+  Ordinal: 796
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE16_M_insert_acceptEv
+  RVA: 0x186700
+}
+Export {
+  Ordinal: 797
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE16_M_insert_repeatEllb
+  RVA: 0x1869C0
+}
+Export {
+  Ordinal: 798
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE17_M_insert_backrefEy
+  RVA: 0x186CC0
+}
+Export {
+  Ordinal: 799
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE17_M_insert_matcherESt8functionIFbcEE
+  RVA: 0x187040
+}
+Export {
+  Ordinal: 800
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE21_M_insert_subexpr_endEv
+  RVA: 0x187440
+}
+Export {
+  Ordinal: 801
+  Name: _ZNSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEE23_M_insert_subexpr_beginEv
+  RVA: 0x187740
+}
+Export {
+  Ordinal: 802
+  Name: _ZNSt8__detail8_ScannerIcE10_M_advanceEv
+  RVA: 0x187BB0
+}
+Export {
+  Ordinal: 803
+  Name: _ZNSt8__detail8_ScannerIcE12_M_eat_classEc
+  RVA: 0x187C00
+}
+Export {
+  Ordinal: 804
+  Name: _ZNSt8__detail8_ScannerIcE14_M_scan_normalEv
+  RVA: 0x187E20
+}
+Export {
+  Ordinal: 805
+  Name: _ZNSt8__detail8_ScannerIcE16_M_scan_in_braceEv
+  RVA: 0x1882B0
+}
+Export {
+  Ordinal: 806
+  Name: _ZNSt8__detail8_ScannerIcE17_M_eat_escape_awkEv
+  RVA: 0x188570
+}
+Export {
+  Ordinal: 807
+  Name: _ZNSt8__detail8_ScannerIcE18_M_eat_escape_ecmaEv
+  RVA: 0x188880
+}
+Export {
+  Ordinal: 808
+  Name: _ZNSt8__detail8_ScannerIcE18_M_scan_in_bracketEv
+  RVA: 0x188F50
+}
+Export {
+  Ordinal: 809
+  Name: _ZNSt8__detail8_ScannerIcE19_M_eat_escape_posixEv
+  RVA: 0x189170
+}
+Export {
+  Ordinal: 810
+  Name: _ZNSt8__detail8_ScannerIcEC1EPKcS3_NSt15regex_constants18syntax_option_typeESt6locale
+  RVA: 0x189300
+}
+Export {
+  Ordinal: 811
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE11_M_try_charEv
+  RVA: 0x189540
+}
+Export {
+  Ordinal: 812
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE12_M_assertionEv
+  RVA: 0x189760
+}
+Export {
+  Ordinal: 813
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE13_M_quantifierEv
+  RVA: 0x189AD0
+}
+Export {
+  Ordinal: 814
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE14_M_alternativeEv
+  RVA: 0x18A4C0
+}
+Export {
+  Ordinal: 815
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE14_M_disjunctionEv
+  RVA: 0x18A750
+}
+Export {
+  Ordinal: 816
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE16_M_cur_int_valueEi
+  RVA: 0x18A980
+}
+Export {
+  Ordinal: 817
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb0ELb0EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEE
+  RVA: 0x18AAF0
+}
+Export {
+  Ordinal: 818
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb0ELb1EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEE
+  RVA: 0x18B2C0
+}
+Export {
+  Ordinal: 819
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb1ELb0EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEE
+  RVA: 0x18B880
+}
+Export {
+  Ordinal: 820
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb1ELb1EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEE
+  RVA: 0x18C0D0
+}
+Export {
+  Ordinal: 821
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE21_M_bracket_expressionEv
+  RVA: 0x18C710
+}
+Export {
+  Ordinal: 822
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE22_M_insert_char_matcherILb0ELb0EEEvv
+  RVA: 0x18C7E0
+}
+Export {
+  Ordinal: 823
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE22_M_insert_char_matcherILb0ELb1EEEvv
+  RVA: 0x18C8A0
+}
+Export {
+  Ordinal: 824
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE22_M_insert_char_matcherILb1ELb0EEEvv
+  RVA: 0x18C960
+}
+Export {
+  Ordinal: 825
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE22_M_insert_char_matcherILb1ELb1EEEvv
+  RVA: 0x18CA60
+}
+Export {
+  Ordinal: 826
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE25_M_insert_bracket_matcherILb0ELb0EEEvb
+  RVA: 0x18CB60
+}
+Export {
+  Ordinal: 827
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE25_M_insert_bracket_matcherILb0ELb1EEEvb
+  RVA: 0x18D940
+}
+Export {
+  Ordinal: 828
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE25_M_insert_bracket_matcherILb1ELb0EEEvb
+  RVA: 0x18DE50
+}
+Export {
+  Ordinal: 829
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE25_M_insert_bracket_matcherILb1ELb1EEEvb
+  RVA: 0x18E340
+}
+Export {
+  Ordinal: 830
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE26_M_insert_any_matcher_ecmaILb0ELb0EEEvv
+  RVA: 0x18E890
+}
+Export {
+  Ordinal: 831
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE26_M_insert_any_matcher_ecmaILb0ELb1EEEvv
+  RVA: 0x18E940
+}
+Export {
+  Ordinal: 832
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE26_M_insert_any_matcher_ecmaILb1ELb0EEEvv
+  RVA: 0x18EA00
+}
+Export {
+  Ordinal: 833
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE26_M_insert_any_matcher_ecmaILb1ELb1EEEvv
+  RVA: 0x18EAC0
+}
+Export {
+  Ordinal: 834
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE27_M_insert_any_matcher_posixILb0ELb0EEEvv
+  RVA: 0x18EB80
+}
+Export {
+  Ordinal: 835
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE27_M_insert_any_matcher_posixILb0ELb1EEEvv
+  RVA: 0x18EC30
+}
+Export {
+  Ordinal: 836
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE27_M_insert_any_matcher_posixILb1ELb0EEEvv
+  RVA: 0x18ECF0
+}
+Export {
+  Ordinal: 837
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE27_M_insert_any_matcher_posixILb1ELb1EEEvv
+  RVA: 0x18EDB0
+}
+Export {
+  Ordinal: 838
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb0ELb0EEEvv
+  RVA: 0x18EE70
+}
+Export {
+  Ordinal: 839
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb0ELb1EEEvv
+  RVA: 0x18F120
+}
+Export {
+  Ordinal: 840
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb1ELb0EEEvv
+  RVA: 0x18F4B0
+}
+Export {
+  Ordinal: 841
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE33_M_insert_character_class_matcherILb1ELb1EEEvv
+  RVA: 0x18F740
+}
+Export {
+  Ordinal: 842
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE6_M_popEv
+  RVA: 0x18FAE0
+}
+Export {
+  Ordinal: 843
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE7_M_atomEv
+  RVA: 0x18FB90
+}
+Export {
+  Ordinal: 844
+  Name: _ZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEEC1EPKcS6_RKSt6localeNSt15regex_constants18syntax_option_typeE
+  RVA: 0x18FFE0
+}
+Export {
+  Ordinal: 845
+  Name: _ZNSt8__detail9_ExecutorIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEENS5_12regex_traitsIcEEE11_M_main_bfsENSH_11_Match_modeE
+  RVA: 0x190780
+}
+Export {
+  Ordinal: 846
+  Name: _ZNSt8__detail9_ExecutorIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEENS5_12regex_traitsIcEEE12_M_lookaheadEl
+  RVA: 0x190CC0
+}
+Export {
+  Ordinal: 847
+  Name: _ZNSt8__detail9_ExecutorIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEENS5_12regex_traitsIcEEE6_M_dfsENSH_11_Match_modeEl
+  RVA: 0x1911C0
+}
+Export {
+  Ordinal: 848
+  Name: _ZNSt8__detail9_ExecutorIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEENS5_12regex_traitsIcEEED1Ev
+  RVA: 0x192700
+}
+Export {
+  Ordinal: 849
+  Name: _ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_N4llvm19ObfuscationPipeline17PassOrderingRulesEESaISC_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS6_
+  RVA: 0x192800
+}
+Export {
+  Ordinal: 850
+  Name: _ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_N4llvm3obf15XiaoObservationEESaISC_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixERS8_
+  RVA: 0x192E00
+}
+Export {
+  Ordinal: 851
+  Name: _ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_S6_ESaIS9_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS6_
+  RVA: 0x193240
+}
+Export {
+  Ordinal: 852
+  Name: _ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_S6_ESaIS9_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixERS8_
+  RVA: 0x193740
+}
+Export {
+  Ordinal: 853
+  Name: _ZNSt8__detail9_StateSeqINSt7__cxx1112regex_traitsIcEEE8_M_cloneEv
+  RVA: 0x193900
+}
+Export {
+  Ordinal: 854
+  Name: _ZSt19__throw_regex_errorNSt15regex_constants10error_typeEPKc
+  RVA: 0x1A0330
+}
+Export {
+  Ordinal: 855
+  Name: _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_
+  RVA: 0x1A4300
+}
+Export {
+  Ordinal: 856
+  Name: _ZTHN4llvm3obf22XiaoCurrentObservationE
+  RVA: 0x1B6CE0
+}
+Export {
+  Ordinal: 857
+  Name: _ZTIN4llvm10CallbackVHE
+  RVA: 0x1CECE0
+}
+Export {
+  Ordinal: 858
+  Name: _ZTIN4llvm15ValueHandleBaseE
+  RVA: 0x1CED10
+}
+Export {
+  Ordinal: 859
+  Name: _ZTIN4llvm18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEE
+  RVA: 0x1CED20
+}
+Export {
+  Ordinal: 860
+  Name: _ZTIN4llvm2cl11OptionValueIbEE
+  RVA: 0x1CED40
+}
+Export {
+  Ordinal: 861
+  Name: _ZTIN4llvm2cl11OptionValueIjEE
+  RVA: 0x1CED60
+}
+Export {
+  Ordinal: 862
+  Name: _ZTIN4llvm2cl11OptionValueIyEE
+  RVA: 0x1CED80
+}
+Export {
+  Ordinal: 863
+  Name: _ZTIN4llvm2cl11opt_storageIyLb0ELb0EEE
+  RVA: 0x1CEDA0
+}
+Export {
+  Ordinal: 864
+  Name: _ZTIN4llvm2cl15OptionValueBaseIbLb0EEE
+  RVA: 0x1CEDB0
+}
+Export {
+  Ordinal: 865
+  Name: _ZTIN4llvm2cl15OptionValueBaseIjLb0EEE
+  RVA: 0x1CEDD0
+}
+Export {
+  Ordinal: 866
+  Name: _ZTIN4llvm2cl15OptionValueBaseIyLb0EEE
+  RVA: 0x1CEDF0
+}
+Export {
+  Ordinal: 867
+  Name: _ZTIN4llvm2cl15OptionValueCopyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  RVA: 0x1CEE10
+}
+Export {
+  Ordinal: 868
+  Name: _ZTIN4llvm2cl15OptionValueCopyIbEE
+  RVA: 0x1CEE30
+}
+Export {
+  Ordinal: 869
+  Name: _ZTIN4llvm2cl15OptionValueCopyIjEE
+  RVA: 0x1CEE50
+}
+Export {
+  Ordinal: 870
+  Name: _ZTIN4llvm2cl15OptionValueCopyIyEE
+  RVA: 0x1CEE70
+}
+Export {
+  Ordinal: 871
+  Name: _ZTIN4llvm2cl18GenericOptionValueE
+  RVA: 0x1CEE90
+}
+Export {
+  Ordinal: 872
+  Name: _ZTIN4llvm2cl3optIyLb0ENS0_6parserIyEEEE
+  RVA: 0x1CEEA0
+}
+Export {
+  Ordinal: 873
+  Name: _ZTIN4llvm2cl6OptionE
+  RVA: 0x1CEEE0
+}
+Export {
+  Ordinal: 874
+  Name: _ZTIN4llvm3obf4adec13ADecTechniqueE
+  RVA: 0x1CEEF0
+}
+Export {
+  Ordinal: 875
+  Name: _ZTIN4llvm3obf4adec15ADecArchBackendE
+  RVA: 0x1CEF00
+}
+Export {
+  Ordinal: 876
+  Name: _ZTIN4llvm6detail11PassConceptINS_6ModuleENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CEF10
+}
+Export {
+  Ordinal: 877
+  Name: _ZTIN4llvm6detail11PassConceptINS_8FunctionENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CEF20
+}
+Export {
+  Ordinal: 878
+  Name: _ZTIN4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CEF30
+}
+Export {
+  Ordinal: 879
+  Name: _ZTIN4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CEF50
+}
+Export {
+  Ordinal: 880
+  Name: _ZTIN4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CEF70
+}
+Export {
+  Ordinal: 881
+  Name: _ZTIN4llvm6detail19AnalysisPassConceptINS_6ModuleENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CEF90
+}
+Export {
+  Ordinal: 882
+  Name: _ZTIN4llvm6detail19AnalysisPassConceptINS_8FunctionENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CEFA0
+}
+Export {
+  Ordinal: 883
+  Name: _ZTIN4llvm6detail19AnalysisResultModelINS_6ModuleENS_17ObfReportAnalysisENS_3obf13ObfReportSinkENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EEE
+  RVA: 0x1CEFB0
+}
+Export {
+  Ordinal: 884
+  Name: _ZTIN4llvm6detail19AnalysisResultModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_26ObfuscationAnnotationCacheENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EEE
+  RVA: 0x1CEFD0
+}
+Export {
+  Ordinal: 885
+  Name: _ZTIN4llvm6detail19AnalysisResultModelINS_8FunctionENS_26FunctionObfContextAnalysisESt10unique_ptrINS_18FunctionObfContextESt14default_deleteIS5_EENS_15AnalysisManagerIS2_JEE11InvalidatorELb0EEE
+  RVA: 0x1CEFF0
+}
+Export {
+  Ordinal: 886
+  Name: _ZTIN4llvm6detail21AnalysisResultConceptINS_6ModuleENS_15AnalysisManagerIS2_JEE11InvalidatorEEE
+  RVA: 0x1CF010
+}
+Export {
+  Ordinal: 887
+  Name: _ZTIN4llvm6detail21AnalysisResultConceptINS_8FunctionENS_15AnalysisManagerIS2_JEE11InvalidatorEEE
+  RVA: 0x1CF020
+}
+Export {
+  Ordinal: 888
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF030
+}
+Export {
+  Ordinal: 889
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF050
+}
+Export {
+  Ordinal: 890
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF070
+}
+Export {
+  Ordinal: 891
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF090
+}
+Export {
+  Ordinal: 892
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF0B0
+}
+Export {
+  Ordinal: 893
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF0D0
+}
+Export {
+  Ordinal: 894
+  Name: _ZTIN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF0F0
+}
+Export {
+  Ordinal: 895
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEEE
+  RVA: 0x1CF110
+}
+Export {
+  Ordinal: 896
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF130
+}
+Export {
+  Ordinal: 897
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF150
+}
+Export {
+  Ordinal: 898
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF170
+}
+Export {
+  Ordinal: 899
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF190
+}
+Export {
+  Ordinal: 900
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF1B0
+}
+Export {
+  Ordinal: 901
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF1D0
+}
+Export {
+  Ordinal: 902
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF1F0
+}
+Export {
+  Ordinal: 903
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF210
+}
+Export {
+  Ordinal: 904
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF230
+}
+Export {
+  Ordinal: 905
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF250
+}
+Export {
+  Ordinal: 906
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF270
+}
+Export {
+  Ordinal: 907
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF290
+}
+Export {
+  Ordinal: 908
+  Name: _ZTIN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CF2B0
+}
+Export {
+  Ordinal: 909
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEE
+  RVA: 0x1CF2D0
+}
+Export {
+  Ordinal: 910
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEE
+  RVA: 0x1CF2E0
+}
+Export {
+  Ordinal: 911
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEE
+  RVA: 0x1CF2F0
+}
+Export {
+  Ordinal: 912
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEE
+  RVA: 0x1CF300
+}
+Export {
+  Ordinal: 913
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb0EEE
+  RVA: 0x1CF310
+}
+Export {
+  Ordinal: 914
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb1EEE
+  RVA: 0x1CF320
+}
+Export {
+  Ordinal: 915
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb0EEE
+  RVA: 0x1CF330
+}
+Export {
+  Ordinal: 916
+  Name: _ZTINSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb1EEE
+  RVA: 0x1CF340
+}
+Export {
+  Ordinal: 917
+  Name: _ZTINSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEE
+  RVA: 0x1CF350
+}
+Export {
+  Ordinal: 918
+  Name: _ZTINSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEE
+  RVA: 0x1CF360
+}
+Export {
+  Ordinal: 919
+  Name: _ZTINSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEE
+  RVA: 0x1CF370
+}
+Export {
+  Ordinal: 920
+  Name: _ZTINSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEE
+  RVA: 0x1CF380
+}
+Export {
+  Ordinal: 921
+  Name: _ZTINSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEE
+  RVA: 0x1CF390
+}
+Export {
+  Ordinal: 922
+  Name: _ZTINSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEE
+  RVA: 0x1CF3A0
+}
+Export {
+  Ordinal: 923
+  Name: _ZTINSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEE
+  RVA: 0x1CF3B0
+}
+Export {
+  Ordinal: 924
+  Name: _ZTINSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEE
+  RVA: 0x1CF3C0
+}
+Export {
+  Ordinal: 925
+  Name: _ZTISt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1CF3D0
+}
+Export {
+  Ordinal: 926
+  Name: _ZTISt11regex_error
+  RVA: 0x1CF3E0
+}
+Export {
+  Ordinal: 927
+  Name: _ZTISt13runtime_error
+  RVA: 0x1CF400
+}
+Export {
+  Ordinal: 928
+  Name: _ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1CF420
+}
+Export {
+  Ordinal: 929
+  Name: _ZTISt19_Sp_make_shared_tag
+  RVA: 0x1CF440
+}
+Export {
+  Ordinal: 930
+  Name: _ZTISt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1CF450
+}
+Export {
+  Ordinal: 931
+  Name: _ZTISt9exception
+  RVA: 0x1CF470
+}
+Export {
+  Ordinal: 932
+  Name: _ZTSN4llvm10CallbackVHE
+  RVA: 0x1CF8A0
+}
+Export {
+  Ordinal: 933
+  Name: _ZTSN4llvm15ValueHandleBaseE
+  RVA: 0x1CF8C0
+}
+Export {
+  Ordinal: 934
+  Name: _ZTSN4llvm18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEE
+  RVA: 0x1CF8E0
+}
+Export {
+  Ordinal: 935
+  Name: _ZTSN4llvm2cl11OptionValueIbEE
+  RVA: 0x1CF960
+}
+Export {
+  Ordinal: 936
+  Name: _ZTSN4llvm2cl11OptionValueIjEE
+  RVA: 0x1CF980
+}
+Export {
+  Ordinal: 937
+  Name: _ZTSN4llvm2cl11OptionValueIyEE
+  RVA: 0x1CF9A0
+}
+Export {
+  Ordinal: 938
+  Name: _ZTSN4llvm2cl11opt_storageIyLb0ELb0EEE
+  RVA: 0x1CF9C0
+}
+Export {
+  Ordinal: 939
+  Name: _ZTSN4llvm2cl15OptionValueBaseIbLb0EEE
+  RVA: 0x1CFA00
+}
+Export {
+  Ordinal: 940
+  Name: _ZTSN4llvm2cl15OptionValueBaseIjLb0EEE
+  RVA: 0x1CFA40
+}
+Export {
+  Ordinal: 941
+  Name: _ZTSN4llvm2cl15OptionValueBaseIyLb0EEE
+  RVA: 0x1CFA80
+}
+Export {
+  Ordinal: 942
+  Name: _ZTSN4llvm2cl15OptionValueCopyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  RVA: 0x1CFAC0
+}
+Export {
+  Ordinal: 943
+  Name: _ZTSN4llvm2cl15OptionValueCopyIbEE
+  RVA: 0x1CFB20
+}
+Export {
+  Ordinal: 944
+  Name: _ZTSN4llvm2cl15OptionValueCopyIjEE
+  RVA: 0x1CFB40
+}
+Export {
+  Ordinal: 945
+  Name: _ZTSN4llvm2cl15OptionValueCopyIyEE
+  RVA: 0x1CFB60
+}
+Export {
+  Ordinal: 946
+  Name: _ZTSN4llvm2cl18GenericOptionValueE
+  RVA: 0x1CFB80
+}
+Export {
+  Ordinal: 947
+  Name: _ZTSN4llvm2cl3optIyLb0ENS0_6parserIyEEEE
+  RVA: 0x1CFBA0
+}
+Export {
+  Ordinal: 948
+  Name: _ZTSN4llvm2cl6OptionE
+  RVA: 0x1CFBE0
+}
+Export {
+  Ordinal: 949
+  Name: _ZTSN4llvm3obf4adec13ADecTechniqueE
+  RVA: 0x1CFC00
+}
+Export {
+  Ordinal: 950
+  Name: _ZTSN4llvm3obf4adec15ADecArchBackendE
+  RVA: 0x1CFC20
+}
+Export {
+  Ordinal: 951
+  Name: _ZTSN4llvm6detail11PassConceptINS_6ModuleENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CFC60
+}
+Export {
+  Ordinal: 952
+  Name: _ZTSN4llvm6detail11PassConceptINS_8FunctionENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1CFCC0
+}
+Export {
+  Ordinal: 953
+  Name: _ZTSN4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CFD20
+}
+Export {
+  Ordinal: 954
+  Name: _ZTSN4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CFDA0
+}
+Export {
+  Ordinal: 955
+  Name: _ZTSN4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CFE20
+}
+Export {
+  Ordinal: 956
+  Name: _ZTSN4llvm6detail19AnalysisPassConceptINS_6ModuleENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CFEA0
+}
+Export {
+  Ordinal: 957
+  Name: _ZTSN4llvm6detail19AnalysisPassConceptINS_8FunctionENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1CFF00
+}
+Export {
+  Ordinal: 958
+  Name: _ZTSN4llvm6detail19AnalysisResultModelINS_6ModuleENS_17ObfReportAnalysisENS_3obf13ObfReportSinkENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EEE
+  RVA: 0x1CFF60
+}
+Export {
+  Ordinal: 959
+  Name: _ZTSN4llvm6detail19AnalysisResultModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_26ObfuscationAnnotationCacheENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EEE
+  RVA: 0x1D0000
+}
+Export {
+  Ordinal: 960
+  Name: _ZTSN4llvm6detail19AnalysisResultModelINS_8FunctionENS_26FunctionObfContextAnalysisESt10unique_ptrINS_18FunctionObfContextESt14default_deleteIS5_EENS_15AnalysisManagerIS2_JEE11InvalidatorELb0EEE
+  RVA: 0x1D00C0
+}
+Export {
+  Ordinal: 961
+  Name: _ZTSN4llvm6detail21AnalysisResultConceptINS_6ModuleENS_15AnalysisManagerIS2_JEE11InvalidatorEEE
+  RVA: 0x1D0180
+}
+Export {
+  Ordinal: 962
+  Name: _ZTSN4llvm6detail21AnalysisResultConceptINS_8FunctionENS_15AnalysisManagerIS2_JEE11InvalidatorEEE
+  RVA: 0x1D01E0
+}
+Export {
+  Ordinal: 963
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0240
+}
+Export {
+  Ordinal: 964
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D02A0
+}
+Export {
+  Ordinal: 965
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0300
+}
+Export {
+  Ordinal: 966
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0360
+}
+Export {
+  Ordinal: 967
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D03C0
+}
+Export {
+  Ordinal: 968
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0420
+}
+Export {
+  Ordinal: 969
+  Name: _ZTSN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D04A0
+}
+Export {
+  Ordinal: 970
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEEE
+  RVA: 0x1D0520
+}
+Export {
+  Ordinal: 971
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D05A0
+}
+Export {
+  Ordinal: 972
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0600
+}
+Export {
+  Ordinal: 973
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0660
+}
+Export {
+  Ordinal: 974
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D06C0
+}
+Export {
+  Ordinal: 975
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0720
+}
+Export {
+  Ordinal: 976
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0780
+}
+Export {
+  Ordinal: 977
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D07E0
+}
+Export {
+  Ordinal: 978
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0840
+}
+Export {
+  Ordinal: 979
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D08C0
+}
+Export {
+  Ordinal: 980
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0940
+}
+Export {
+  Ordinal: 981
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D09C0
+}
+Export {
+  Ordinal: 982
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0A40
+}
+Export {
+  Ordinal: 983
+  Name: _ZTSN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D0AA0
+}
+Export {
+  Ordinal: 984
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEE
+  RVA: 0x1D0B00
+}
+Export {
+  Ordinal: 985
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEE
+  RVA: 0x1D0B60
+}
+Export {
+  Ordinal: 986
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEE
+  RVA: 0x1D0BC0
+}
+Export {
+  Ordinal: 987
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEE
+  RVA: 0x1D0C20
+}
+Export {
+  Ordinal: 988
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb0EEE
+  RVA: 0x1D0C80
+}
+Export {
+  Ordinal: 989
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0ELb1EEE
+  RVA: 0x1D0CE0
+}
+Export {
+  Ordinal: 990
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb0EEE
+  RVA: 0x1D0D40
+}
+Export {
+  Ordinal: 991
+  Name: _ZTSNSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1ELb1EEE
+  RVA: 0x1D0DA0
+}
+Export {
+  Ordinal: 992
+  Name: _ZTSNSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEE
+  RVA: 0x1D0E00
+}
+Export {
+  Ordinal: 993
+  Name: _ZTSNSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEE
+  RVA: 0x1D0E60
+}
+Export {
+  Ordinal: 994
+  Name: _ZTSNSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEE
+  RVA: 0x1D0EC0
+}
+Export {
+  Ordinal: 995
+  Name: _ZTSNSt8__detail12_CharMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEE
+  RVA: 0x1D0F20
+}
+Export {
+  Ordinal: 996
+  Name: _ZTSNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EEE
+  RVA: 0x1D0F80
+}
+Export {
+  Ordinal: 997
+  Name: _ZTSNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EEE
+  RVA: 0x1D0FE0
+}
+Export {
+  Ordinal: 998
+  Name: _ZTSNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EEE
+  RVA: 0x1D1040
+}
+Export {
+  Ordinal: 999
+  Name: _ZTSNSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EEE
+  RVA: 0x1D10A0
+}
+Export {
+  Ordinal: 1000
+  Name: _ZTSSt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1D1100
+}
+Export {
+  Ordinal: 1001
+  Name: _ZTSSt11regex_error
+  RVA: 0x1D1140
+}
+Export {
+  Ordinal: 1002
+  Name: _ZTSSt13runtime_error
+  RVA: 0x1D1150
+}
+Export {
+  Ordinal: 1003
+  Name: _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1D1180
+}
+Export {
+  Ordinal: 1004
+  Name: _ZTSSt19_Sp_make_shared_tag
+  RVA: 0x1D11C0
+}
+Export {
+  Ordinal: 1005
+  Name: _ZTSSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1D11E0
+}
+Export {
+  Ordinal: 1006
+  Name: _ZTSSt9exception
+  RVA: 0x1D1260
+}
+Export {
+  Ordinal: 1007
+  Name: _ZTVN4llvm18ValueMapCallbackVHIPKNS_5ValueENS_14WeakTrackingVHENS_14ValueMapConfigIS3_NS_3sys10SmartMutexILb0EEEEEEE
+  RVA: 0x1D1FE0
+}
+Export {
+  Ordinal: 1008
+  Name: _ZTVN4llvm2cl11OptionValueIbEE
+  RVA: 0x1D2010
+}
+Export {
+  Ordinal: 1009
+  Name: _ZTVN4llvm2cl11OptionValueIjEE
+  RVA: 0x1D2030
+}
+Export {
+  Ordinal: 1010
+  Name: _ZTVN4llvm2cl11OptionValueIyEE
+  RVA: 0x1D2050
+}
+Export {
+  Ordinal: 1011
+  Name: _ZTVN4llvm2cl15OptionValueCopyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  RVA: 0x1D2070
+}
+Export {
+  Ordinal: 1012
+  Name: _ZTVN4llvm2cl3optIyLb0ENS0_6parserIyEEEE
+  RVA: 0x1D2090
+}
+Export {
+  Ordinal: 1013
+  Name: _ZTVN4llvm6detail17AnalysisPassModelINS_6ModuleENS_17ObfReportAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1D2100
+}
+Export {
+  Ordinal: 1014
+  Name: _ZTVN4llvm6detail17AnalysisPassModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1D2130
+}
+Export {
+  Ordinal: 1015
+  Name: _ZTVN4llvm6detail17AnalysisPassModelINS_8FunctionENS_26FunctionObfContextAnalysisENS_15AnalysisManagerIS2_JEE11InvalidatorEJEEE
+  RVA: 0x1D2160
+}
+Export {
+  Ordinal: 1016
+  Name: _ZTVN4llvm6detail19AnalysisResultModelINS_6ModuleENS_17ObfReportAnalysisENS_3obf13ObfReportSinkENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EEE
+  RVA: 0x1D2190
+}
+Export {
+  Ordinal: 1017
+  Name: _ZTVN4llvm6detail19AnalysisResultModelINS_6ModuleENS_29ObfuscationAnnotationAnalysisENS_26ObfuscationAnnotationCacheENS_15AnalysisManagerIS2_JEE11InvalidatorELb1EEE
+  RVA: 0x1D21C0
+}
+Export {
+  Ordinal: 1018
+  Name: _ZTVN4llvm6detail19AnalysisResultModelINS_8FunctionENS_26FunctionObfContextAnalysisESt10unique_ptrINS_18FunctionObfContextESt14default_deleteIS5_EENS_15AnalysisManagerIS2_JEE11InvalidatorELb0EEE
+  RVA: 0x1D21F0
+}
+Export {
+  Ordinal: 1019
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_14ObfMetricsPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2220
+}
+Export {
+  Ordinal: 1020
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_17ObfDumpConfigPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2260
+}
+Export {
+  Ordinal: 1021
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_19FunctionMergingPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D22A0
+}
+Export {
+  Ordinal: 1022
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_20StringEncryptionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D22E0
+}
+Export {
+  Ordinal: 1023
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_21ObfuscationModulePassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2320
+}
+Export {
+  Ordinal: 1024
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_27ModuleToFunctionPassAdaptorENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2360
+}
+Export {
+  Ordinal: 1025
+  Name: _ZTVN4llvm6detail9PassModelINS_6ModuleENS_3obf19ObfVerifyModulePassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D23A0
+}
+Export {
+  Ordinal: 1026
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_11PassManagerIS2_NS_15AnalysisManagerIS2_JEEEJEEES5_JEEE
+  RVA: 0x1D23E0
+}
+Export {
+  Ordinal: 1027
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_12ConstEncPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2420
+}
+Export {
+  Ordinal: 1028
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_14FlatteningPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2460
+}
+Export {
+  Ordinal: 1029
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_15VirtualCallPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D24A0
+}
+Export {
+  Ordinal: 1030
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_16SubstitutionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D24E0
+}
+Export {
+  Ordinal: 1031
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_18AntiDecompilerPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2520
+}
+Export {
+  Ordinal: 1032
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_19SplitBasicBlockPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2560
+}
+Export {
+  Ordinal: 1033
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_20BogusControlFlowPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D25A0
+}
+Export {
+  Ordinal: 1034
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_21SemanticDiffusionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D25E0
+}
+Export {
+  Ordinal: 1035
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_26AntiOptimizationShieldPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2620
+}
+Export {
+  Ordinal: 1036
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_29ObfuscationFunctionDriverPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2660
+}
+Export {
+  Ordinal: 1037
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_3obf21ObfVerifyFunctionPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D26A0
+}
+Export {
+  Ordinal: 1038
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_6VMPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D26E0
+}
+Export {
+  Ordinal: 1039
+  Name: _ZTVN4llvm6detail9PassModelINS_8FunctionENS_7MBAPassENS_15AnalysisManagerIS2_JEEEJEEE
+  RVA: 0x1D2720
+}
+Export {
+  Ordinal: 1040
+  Name: _ZTVSt23_Sp_counted_ptr_inplaceINSt8__detail4_NFAINSt7__cxx1112regex_traitsIcEEEESaIvELN9__gnu_cxx12_Lock_policyE2EE
+  RVA: 0x1D2760
+}
+Export {
+  Ordinal: 1041
+  Name: _ZZN4llvm11getObfCacheERNS_8FunctionERNS_15AnalysisManagerIS0_JEEEE5Empty
+  RVA: 0x1BD380
+}
+Export {
+  Ordinal: 1042
+  Name: _ZZN4llvm12getObfConfigERNS_8FunctionERNS_15AnalysisManagerIS0_JEEEE5Empty
+  RVA: 0x1BD3C0
+}
+Export {
+  Ordinal: 1043
+  Name: _ZZNK4llvm26ObfuscationAnnotationCache9getConfigERKNS_8FunctionEE5Empty
+  RVA: 0x1BD3E0
+}
+Export {
+  Ordinal: 1044
+  Name: _ZZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_bENKUlS4_E_clES4_
+  RVA: 0x1B0B10
+}
+Export {
+  Ordinal: 1045
+  Name: _ZZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_bENKUlvE_clEv
+  RVA: 0x1B0BF0
+}
+Export {
+  Ordinal: 1046
+  Name: _ZZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb0EEclEcE5__nul
+  RVA: 0x1BD400
+}
+Export {
+  Ordinal: 1047
+  Name: _ZZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0ELb1EEclEcE5__nul
+  RVA: 0x1BD410
+}
+Export {
+  Ordinal: 1048
+  Name: _ZZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb0EEclEcE5__nul
+  RVA: 0x1BD420
+}
+Export {
+  Ordinal: 1049
+  Name: _ZZNKSt8__detail11_AnyMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1ELb1EEclEcE5__nul
+  RVA: 0x1BD430
+}
+Export {
+  Ordinal: 1050
+  Name: _ZZNKSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb0EE8_M_applyEcENKUlvE_clEv
+  RVA: 0x1B0CA0
+}
+Export {
+  Ordinal: 1051
+  Name: _ZZNKSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb0ELb1EE8_M_applyEcENKUlvE_clEv
+  RVA: 0x1B1020
+}
+Export {
+  Ordinal: 1052
+  Name: _ZZNKSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb0EE8_M_applyEcENKUlvE_clEv
+  RVA: 0x1B14E0
+}
+Export {
+  Ordinal: 1053
+  Name: _ZZNKSt8__detail15_BracketMatcherINSt7__cxx1112regex_traitsIcEELb1ELb1EE8_M_applyEcENKUlvE_clEv
+  RVA: 0x1B1900
+}
+Export {
+  Ordinal: 1054
+  Name: _ZZNKSt8__detail9_ExecutorIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaINS5_9sub_matchISB_EEENS5_12regex_traitsIcEEE10_M_is_wordEcE3__s
+  RVA: 0x1D28A0
+}
+Export {
+  Ordinal: 1055
+  Name: _ZZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_assignIRKSL_NSA_10_AllocNodeISaINSA_10_Hash_nodeIS8_Lb1EEEEEEEEvOT_RT0_EN6_GuardD1Ev
+  RVA: 0x1B1E00
+}
+Export {
+  Ordinal: 1056
+  Name: _ZZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_assignIRKSL_NSA_17_ReuseOrAllocNodeISaINSA_10_Hash_nodeIS8_Lb1EEEEEEEEvOT_RT0_EN6_GuardD1Ev
+  RVA: 0x1B1ED0
+}
+Export {
+  Ordinal: 1057
+  Name: _ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag
+  RVA: 0x1D28B0
+}
+Export {
+  Ordinal: 1058
+  Name: _ZZNSt8__detail20__lookup_collatenameERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE14__collatenames
+  RVA: 0x1D28C0
+}
+Export {
+  Ordinal: 1059
+  Name: _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb0ELb0EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEEENKUlcE_clEc
+  RVA: 0x1B1FA0
+}
+Export {
+  Ordinal: 1060
+  Name: _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb0ELb1EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEEENKUlcE_clEc
+  RVA: 0x1B2110
+}
+Export {
+  Ordinal: 1061
+  Name: _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb1ELb0EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEEENKUlcE_clEc
+  RVA: 0x1B2280
+}
+Export {
+  Ordinal: 1062
+  Name: _ZZNSt8__detail9_CompilerINSt7__cxx1112regex_traitsIcEEE18_M_expression_termILb1ELb1EEEbRNS4_13_BracketStateERNS_15_BracketMatcherIS3_XT_EXT0_EEEENKUlcE_clEc
+  RVA: 0x1B2440
+}
+Export {
+  Ordinal: 1063
+  Name: llvmGetPassPluginInfo
+  RVA: 0x1B6D80
+}
