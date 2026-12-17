@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-CLI-QUOTA",
+  "platform": "win32",
+  "core_sha256": "e3959849eafa44e0877652e0c3f716082d34f41f1f01779b419d0df5440d602c",
+  "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+  "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "limits": {
+    "inventory_search_roots": 64,
+    "inventory_entries": 20000,
+    "inventory_depth_root_zero": 16,
+    "inventory_bytes": 2147483648,
+    "link_input_nodes": 4096,
+    "link_input_depth_including_root": 32,
+    "link_input_bytes": 536870912,
+    "lookup_probes": 65536,
+    "text_bytes": 1048576,
+    "script_tokens": 16384,
+    "script_references": 4096,
+    "build_budget_policy": "23c-128x-64MiB-300s-1GiB-v1"
+  },
+  "fixture_leaves": {
+    "small": {
+      "name": "els.lib",
+      "bytes": 1492,
+      "path": "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\els.lib"
+    },
+    "large": {
+      "name": "libcmt.lib",
+      "bytes": 6516864,
+      "path": "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcmt.lib"
+    }
+  },
+  "rss_sampling": {
+    "method": "sum of process-tree resident set (Windows WorkingSetSize via Toolhelp/psapi, Linux VmRSS via /proc)",
+    "interval_ms": 25,
+    "lower_bound": true,
+    "note": "Polled tree working set/RSS is a lower bound on peak memory: spikes between samples, short-lived helper processes, non-resident pages, shared pages counted per process, and kernel/page-cache memory are not included."
+  },
+  "inventory": {
+    "roots": [
+      "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows"
+    ],
+    "files_per_root": [
+      162,
+      8,
+      480,
+      15
+    ],
+    "not_run": [
+      {
+        "quota": "inventory-search-roots",
+        "limit": 64,
+        "reason": "fixed SDK manifest supplies 4 (Windows) / 2 (WSL) roots; the CLI exposes no option/env to add link search roots and modifying the manifest or product is out of scope"
+      },
+      {
+        "quota": "inventory-entries",
+        "limit": 20000,
+        "reason": "exceeding 20,000 entries requires writing synthetic entries into the fixed SDK search roots or changing the manifest/product"
+      },
+      {
+        "quota": "inventory-depth",
+        "limit": 16,
+        "reason": "exceeding 16 directory levels requires writing deep trees into the fixed SDK search roots or changing the manifest/product"
+      },
+      {
+        "quota": "inventory-bytes",
+        "limit": 2147483648,
+        "reason": "exceeding 2 GiB of inventory reads requires placing >2 GiB of files into the fixed SDK roots, which would modify the fixed environment and consume disk"
+      }
+    ]
+  },
+  "records": [
+    {
+      "case": "baseline-miss",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib"
+      },
+      "exit": 0,
+      "elapsed_seconds": 47.703,
+      "rss_sampled_peak_bytes": 220495872,
+      "rss_sampled_peak_kib": 215328.0,
+      "rss_samples": 826,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "6c7c9ebdd40995557408b9ba236893c7b830391387169b3fd7b93ca6e5f9133c",
+      "exe_sha256": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "baseline-hit",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib"
+      },
+      "exit": 0,
+      "elapsed_seconds": 27.516,
+      "rss_sampled_peak_bytes": 221794304,
+      "rss_sampled_peak_kib": 216596.0,
+      "rss_samples": 484,
+      "code": null,
+      "stage": null,
+      "cache_hit": true,
+      "identity_sha256": "6c7c9ebdd40995557408b9ba236893c7b830391387169b3fd7b93ca6e5f9133c",
+      "exe_sha256": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_matches_baseline": true,
+      "cache_unchanged": true
+    },
+    {
+      "case": "input-bytes",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\synthetic\\input-bytes\\xiao_runtime.lib"
+      },
+      "exit": 2,
+      "elapsed_seconds": 22.125,
+      "rss_sampled_peak_bytes": 218882048,
+      "rss_sampled_peak_kib": 213752.0,
+      "rss_samples": 397,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "fixture": {
+        "kind": "repeated-large-leaf-references",
+        "leaf_name": "libcmt.lib",
+        "leaf_bytes": 6516864,
+        "references": 83,
+        "accepted_references": 82,
+        "accepted_bytes": 534382848,
+        "next_file_bytes": 6516864,
+        "max_bytes": 536870912,
+        "expected_nodes": 84,
+        "fixture_bytes": 923,
+        "fixture_sha256": "9f5ccc90be76befd875b30a284a0d2e26e378b05287c3536da414493ca8f273b",
+        "expected_stage": "identity-resource-budget"
+      },
+      "old_exe_sha256_before": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "old_exe_sha256_after": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "graph-nodes",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\synthetic\\graph-nodes\\xiao_runtime.lib"
+      },
+      "exit": 2,
+      "elapsed_seconds": 22.922,
+      "rss_sampled_peak_bytes": 220303360,
+      "rss_sampled_peak_kib": 215140.0,
+      "rss_samples": 414,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "fixture": {
+        "kind": "repeated-small-leaf-references",
+        "leaf_name": "els.lib",
+        "leaf_bytes": 1492,
+        "references": 4096,
+        "root_nodes": 1,
+        "expected_expanded_nodes": 4097,
+        "max_nodes": 4096,
+        "fixture_bytes": 32778,
+        "fixture_sha256": "306840e7b614091aeedc6d57e2941dbb7702fd02e34c00f8ca2184878aeca254",
+        "expected_stage": "identity-resource-budget"
+      },
+      "old_exe_sha256_before": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "old_exe_sha256_after": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "script-tokens",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.xiao",
+        "-o",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\sub-iterator.exe",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "D:\\Temp\\23c6-build\\target-win\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-r8-cli-quota-0gdl5oko\\synthetic\\script-tokens\\xiao_runtime.lib"
+      },
+      "exit": 2,
+      "elapsed_seconds": 20.953,
+      "rss_sampled_peak_bytes": 218595328,
+      "rss_sampled_peak_kib": 213472.0,
+      "rss_samples": 375,
+      "code": "X11-CLI-OBF-007",
+      "stage": "link-script-token-budget",
+      "fixture": {
+        "kind": "tokenized-script",
+        "leaf_name": "els.lib",
+        "references_in_fixture": 16384,
+        "tokens_in_fixture": 16387,
+        "max_tokens": 16384,
+        "fixture_bytes": 131082,
+        "fixture_sha256": "d3a9294f0e9e1dd4c11e67094a3606ff524f1fbea5273b610fd1f484d752abcf",
+        "expected_stage": "link-script-token-budget"
+      },
+      "old_exe_sha256_before": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "old_exe_sha256_after": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    }
+  ],
+  "complete": true,
+  "baseline_cache_files": {
+    "6c7c9ebdd40995557408b9ba236893c7b830391387169b3fd7b93ca6e5f9133c\\artifact": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+    "6c7c9ebdd40995557408b9ba236893c7b830391387169b3fd7b93ca6e5f9133c\\success.json": "0b579d14c89fc033cce9e1b1814fa50e90869a69c24c16dde4f9f21bee3055fc"
+  },
+  "temporary_directory_removed": true,
+  "leftover_temp_directories": []
+}

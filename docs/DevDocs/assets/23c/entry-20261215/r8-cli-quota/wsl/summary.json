@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-CLI-QUOTA",
+  "platform": "linux",
+  "core_sha256": "f7c8230d81f07b397e66e2381ad6a0066c35a5d63ddb0b01e537dfb3ac4515dd",
+  "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+  "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "limits": {
+    "inventory_search_roots": 64,
+    "inventory_entries": 20000,
+    "inventory_depth_root_zero": 16,
+    "inventory_bytes": 2147483648,
+    "link_input_nodes": 4096,
+    "link_input_depth_including_root": 32,
+    "link_input_bytes": 536870912,
+    "lookup_probes": 65536,
+    "text_bytes": 1048576,
+    "script_tokens": 16384,
+    "script_references": 4096,
+    "build_budget_policy": "23c-128x-64MiB-300s-1GiB-v1"
+  },
+  "fixture_leaves": {
+    "small": {
+      "name": "libdl.a",
+      "bytes": 8,
+      "path": "/usr/lib/x86_64-linux-gnu/libdl.a"
+    },
+    "large": {
+      "name": "libc.a",
+      "bytes": 6239044,
+      "path": "/usr/lib/x86_64-linux-gnu/libc.a"
+    }
+  },
+  "rss_sampling": {
+    "method": "sum of process-tree resident set (Windows WorkingSetSize via Toolhelp/psapi, Linux VmRSS via /proc)",
+    "interval_ms": 25,
+    "lower_bound": true,
+    "note": "Polled tree working set/RSS is a lower bound on peak memory: spikes between samples, short-lived helper processes, non-resident pages, shared pages counted per process, and kernel/page-cache memory are not included."
+  },
+  "inventory": {
+    "roots": [
+      "/usr/lib/x86_64-linux-gnu",
+      "/usr/lib/gcc/x86_64-linux-gnu/15"
+    ],
+    "files_per_root": [
+      2328,
+      226
+    ],
+    "not_run": [
+      {
+        "quota": "inventory-search-roots",
+        "limit": 64,
+        "reason": "fixed SDK manifest supplies 4 (Windows) / 2 (WSL) roots; the CLI exposes no option/env to add link search roots and modifying the manifest or product is out of scope"
+      },
+      {
+        "quota": "inventory-entries",
+        "limit": 20000,
+        "reason": "exceeding 20,000 entries requires writing synthetic entries into the fixed SDK search roots or changing the manifest/product"
+      },
+      {
+        "quota": "inventory-depth",
+        "limit": 16,
+        "reason": "exceeding 16 directory levels requires writing deep trees into the fixed SDK search roots or changing the manifest/product"
+      },
+      {
+        "quota": "inventory-bytes",
+        "limit": 2147483648,
+        "reason": "exceeding 2 GiB of inventory reads requires placing >2 GiB of files into the fixed SDK roots, which would modify the fixed environment and consume disk"
+      }
+    ]
+  },
+  "records": [
+    {
+      "case": "baseline-miss",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 38.918,
+      "rss_sampled_peak_bytes": 367824896,
+      "rss_sampled_peak_kib": 359204.0,
+      "rss_samples": 1457,
+      "code": null,
+      "stage": null,
+      "cache_hit": false,
+      "identity_sha256": "faf3c8d1a148109d1280948950d1e604c30ca5e40f8eb7a6414b677bbec935f2",
+      "exe_sha256": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success"
+    },
+    {
+      "case": "baseline-hit",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a"
+      },
+      "exit": 0,
+      "elapsed_seconds": 31.664,
+      "rss_sampled_peak_bytes": 378376192,
+      "rss_sampled_peak_kib": 369508.0,
+      "rss_samples": 1189,
+      "code": null,
+      "stage": null,
+      "cache_hit": true,
+      "identity_sha256": "faf3c8d1a148109d1280948950d1e604c30ca5e40f8eb7a6414b677bbec935f2",
+      "exe_sha256": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_matches_baseline": true,
+      "cache_unchanged": true
+    },
+    {
+      "case": "input-bytes",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/tmp/xiao-r8-cli-quota-mm7xwbro/synthetic/input-bytes/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 20.803,
+      "rss_sampled_peak_bytes": 361115648,
+      "rss_sampled_peak_kib": 352652.0,
+      "rss_samples": 782,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "fixture": {
+        "kind": "repeated-large-leaf-references",
+        "leaf_name": "libc.a",
+        "leaf_bytes": 6239044,
+        "references": 87,
+        "accepted_references": 86,
+        "accepted_bytes": 536557784,
+        "next_file_bytes": 6239044,
+        "max_bytes": 536870912,
+        "expected_nodes": 88,
+        "fixture_bytes": 619,
+        "fixture_sha256": "7ff480b9cddd2cc3c46c100beed80429bda75beaf6ae99649e235ca64becfcce",
+        "expected_stage": "identity-resource-budget"
+      },
+      "old_exe_sha256_before": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "old_exe_sha256_after": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "graph-nodes",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/tmp/xiao-r8-cli-quota-mm7xwbro/synthetic/graph-nodes/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 21.399,
+      "rss_sampled_peak_bytes": 360685568,
+      "rss_sampled_peak_kib": 352232.0,
+      "rss_samples": 804,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "fixture": {
+        "kind": "repeated-small-leaf-references",
+        "leaf_name": "libdl.a",
+        "leaf_bytes": 8,
+        "references": 4096,
+        "root_nodes": 1,
+        "expected_expanded_nodes": 4097,
+        "max_nodes": 4096,
+        "fixture_bytes": 32778,
+        "fixture_sha256": "89330bfb3cbe339747b05dd6f70aeef8b5eb40d608e3fbb53ea6d321752c6b08",
+        "expected_stage": "identity-resource-budget"
+      },
+      "old_exe_sha256_before": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "old_exe_sha256_after": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    },
+    {
+      "case": "script-tokens",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator.xiao",
+        "-o",
+        "/tmp/xiao-r8-cli-quota-mm7xwbro/sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "overrides": {
+        "XIAO_CORE_PATH": "/root/23c6-build/target/debug/xiao-core",
+        "XIAO_RUNTIME_LIBRARY": "/tmp/xiao-r8-cli-quota-mm7xwbro/synthetic/script-tokens/libxiao_runtime.a"
+      },
+      "exit": 2,
+      "elapsed_seconds": 21.166,
+      "rss_sampled_peak_bytes": 361148416,
+      "rss_sampled_peak_kib": 352684.0,
+      "rss_samples": 794,
+      "code": "X11-CLI-OBF-007",
+      "stage": "link-script-token-budget",
+      "fixture": {
+        "kind": "tokenized-script",
+        "leaf_name": "libdl.a",
+        "references_in_fixture": 16384,
+        "tokens_in_fixture": 16387,
+        "max_tokens": 16384,
+        "fixture_bytes": 131082,
+        "fixture_sha256": "d56b5231e3b756ff3473daf8622143e67533d06ee3b7f3ec5d0cbbf2e10d2921",
+        "expected_stage": "link-script-token-budget"
+      },
+      "old_exe_sha256_before": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "old_exe_sha256_after": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+      "no_ir": true,
+      "no_new_ir_or_bc": true,
+      "cache_unchanged": true,
+      "staging_clean": true,
+      "old_exe_run": {
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected"
+    }
+  ],
+  "complete": true,
+  "baseline_cache_files": {
+    "faf3c8d1a148109d1280948950d1e604c30ca5e40f8eb7a6414b677bbec935f2/success.json": "ce945852492930c4fc742ab791dc0731960eae1e9a01d270b6c225c36905dd0b",
+    "faf3c8d1a148109d1280948950d1e604c30ca5e40f8eb7a6414b677bbec935f2/artifact": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f"
+  },
+  "temporary_directory_removed": true,
+  "leftover_temp_directories": []
+}

@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-CLI-QUOTA",
+  "head": "2de362305763df19662ba2cabe1a72983e55537d",
+  "scope": "Actual Bun CLI resource-quota validation with HEAD-rebuilt Windows/WSL core, fixed LLVM/SDK/manifest and B8 fixture Runtime",
+  "limits": {
+    "inventory_search_roots": 64,
+    "inventory_entries": 20000,
+    "inventory_depth_root_zero": 16,
+    "inventory_bytes": 2147483648,
+    "link_input_nodes": 4096,
+    "link_input_depth_including_root": 32,
+    "link_input_bytes": 536870912,
+    "lookup_probes": 65536,
+    "text_bytes": 1048576,
+    "script_tokens": 16384,
+    "script_references": 4096,
+    "build_budget_policy": "23c-128x-64MiB-300s-1GiB-v1"
+  },
+  "platforms": {
+    "windows": {
+      "probe": "windows/summary.json",
+      "core_sha256": "e3959849eafa44e0877652e0c3f716082d34f41f1f01779b419d0df5440d602c",
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "inventory_files_per_root": [162, 8, 480, 15],
+      "baseline": {
+        "identity_sha256": "6c7c9ebdd40995557408b9ba236893c7b830391387169b3fd7b93ca6e5f9133c",
+        "exe_sha256": "a68073ddef92645a9fdfcfd8e83458bec55c9b925df25faa00b73248d0c1fbd5",
+        "miss_seconds": 47.703,
+        "hit_seconds": 27.516,
+        "run_stdout_hex": "310a"
+      },
+      "cache_hits": [false, true],
+      "rejected": [
+        {
+          "case": "input-bytes",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "elapsed_seconds": 22.125,
+          "rss_sampled_peak_kib": 213752.0
+        },
+        {
+          "case": "graph-nodes",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "elapsed_seconds": 22.922,
+          "rss_sampled_peak_kib": 215140.0
+        },
+        {
+          "case": "script-tokens",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "link-script-token-budget",
+          "elapsed_seconds": 20.953,
+          "rss_sampled_peak_kib": 213472.0
+        }
+      ],
+      "temporary_directory_removed": true,
+      "leftover_temp_directories": []
+    },
+    "wsl": {
+      "probe": "wsl/summary.json",
+      "core_sha256": "f7c8230d81f07b397e66e2381ad6a0066c35a5d63ddb0b01e537dfb3ac4515dd",
+      "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "inventory_files_per_root": [2328, 226],
+      "baseline": {
+        "identity_sha256": "faf3c8d1a148109d1280948950d1e604c30ca5e40f8eb7a6414b677bbec935f2",
+        "exe_sha256": "cccf19cc61fae674d06f930d3a93f7bfc96d74796d35c955695af63f0de8751f",
+        "miss_seconds": 38.918,
+        "hit_seconds": 31.664,
+        "run_stdout_hex": "310a"
+      },
+      "cache_hits": [false, true],
+      "rejected": [
+        {
+          "case": "input-bytes",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "elapsed_seconds": 20.803,
+          "rss_sampled_peak_kib": 352652.0
+        },
+        {
+          "case": "graph-nodes",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "elapsed_seconds": 21.399,
+          "rss_sampled_peak_kib": 352232.0
+        },
+        {
+          "case": "script-tokens",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "link-script-token-budget",
+          "elapsed_seconds": 21.166,
+          "rss_sampled_peak_kib": 352684.0
+        }
+      ],
+      "temporary_directory_removed": true,
+      "leftover_temp_directories": []
+    }
+  },
+  "rss_sampling": {
+    "method": "sum of process-tree resident set (Windows WorkingSetSize via Toolhelp/psapi, Linux VmRSS via /proc)",
+    "interval_ms": 25,
+    "lower_bound": true,
+    "note": "Polled tree working set/RSS is a lower bound on peak memory: spikes between samples, short-lived helper processes, non-resident pages, shared pages counted per process, and kernel/page-cache memory are not included."
+  },
+  "not_run": [
+    {
+      "case": "inventory-search-roots",
+      "limit": 64,
+      "reason": "fixed SDK manifest supplies 4 (Windows) / 2 (WSL) roots; the CLI exposes no option/env to add link search roots and modifying the manifest or product is out of scope"
+    },
+    {
+      "case": "inventory-entries",
+      "limit": 20000,
+      "reason": "exceeding 20,000 entries requires writing synthetic entries into the fixed SDK search roots or changing the manifest/product"
+    },
+    {
+      "case": "inventory-depth",
+      "limit": 16,
+      "reason": "exceeding 16 directory levels requires writing deep trees into the fixed SDK search roots or changing the manifest/product"
+    },
+    {
+      "case": "inventory-bytes",
+      "limit": 2147483648,
+      "reason": "exceeding 2 GiB of inventory reads requires placing >2 GiB of files into the fixed SDK roots, which would modify the fixed environment and consume disk"
+    },
+    {
+      "case": "script-depth-and-cycle",
+      "reason": "depth 33 and cycles report existing OBF-003/link-script-depth or OBF-003/link-script-cycle, not OBF-007; selected graph-nodes and script-tokens instead"
+    },
+    {
+      "case": "single-sparse-input-over-512mib",
+      "reason": "cumulative >512 MiB was triggered through repeated references to an existing large leaf; standalone sparse-file metadata branch is covered by unit tests only"
+    }
+  ],
+  "checks": {
+    "windows_core_build": {
+      "command": "cargo build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2",
+      "exit": 0,
+      "log": "windows-core-build.log",
+      "head": "2de362305763df19662ba2cabe1a72983e55537d",
+      "core_sha256": "e3959849eafa44e0877652e0c3f716082d34f41f1f01779b419d0df5440d602c"
+    },
+    "wsl_core_build": {
+      "command": "cargo build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2",
+      "exit": 0,
+      "log": "wsl-core-build.log",
+      "head": "2de362305763df19662ba2cabe1a72983e55537d",
+      "core_sha256": "f7c8230d81f07b397e66e2381ad6a0066c35a5d63ddb0b01e537dfb3ac4515dd"
+    },
+    "windows_probe": {
+      "command": "python probe.py --core D:/Temp/23c6-build/target-win/debug/xiao-core.exe --runtime D:/Temp/23c2b-fixture-windows/xiao_runtime.lib --manifest core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json --small-leaf els.lib --large-leaf libcmt.lib --receipt windows",
+      "exit": 0,
+      "log": "windows/summary.json"
+    },
+    "wsl_probe": {
+      "command": "python3 probe.py --core /root/23c6-build/target/debug/xiao-core --runtime /root/23c2b-fixture-linux/libxiao_runtime.a --manifest core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json --small-leaf libdl.a --large-leaf libc.a --receipt wsl",
+      "exit": 0,
+      "log": "wsl/summary.json"
+    },
+    "windows_python_syntax": {
+      "command": "PYTHONPYCACHEPREFIX=D:/Temp/pycache-r8q-syntax python -m py_compile probe.py verify.py",
+      "exit": 0,
+      "log": "python-syntax-windows.log"
+    },
+    "wsl_python_syntax": {
+      "command": "PYTHONPYCACHEPREFIX=/tmp/pycache-r8q-syntax python3 -m py_compile probe.py verify.py",
+      "exit": 0,
+      "log": "python-syntax-wsl.log"
+    },
+    "windows_check_docs": {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "log": "check-docs.log"
+    },
+    "windows_check_usedocs": {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "log": "check-usedocs.log"
+    },
+    "windows_check_layout": {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "log": "check-layout.log"
+    },
+    "windows_diff_check": {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit": 0,
+      "log": "diff-check.log"
+    },
+    "windows_git_head": {
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "log": "git-head.log"
+    }
+  },
+  "cleanup": {
+    "probe_temporary_directories_removed": true,
+    "leftover_temp_directories": [],
+    "large_fixture_files": "none created; repeated references to existing fixed SDK leaf libraries; temporary scripts <= 131,082 bytes",
+    "evidence_files_under_1mib": true,
+    "largest_evidence_file_bytes": 421574,
+    "old_r8_bounds_unmodified": true
+  },
+  "verification": {
+    "windows": {
+      "command": "python verify.py",
+      "exit": 0,
+      "log": "verify-windows.log",
+      "evidence_files": 63,
+      "largest_evidence_file": "wsl/baseline-hit.identity.json",
+      "largest_evidence_file_bytes": 421574,
+      "git_check": "head-and-clean-tracked-and-r8-bounds-unchanged"
+    },
+    "wsl": {
+      "command": "python3 verify.py",
+      "exit": 0,
+      "log": "verify-wsl.log",
+      "evidence_files": 63,
+      "largest_evidence_file": "wsl/baseline-hit.identity.json",
+      "largest_evidence_file_bytes": 421574,
+      "git_check": "head-ok-status-skipped-timeout"
+    }
+  },
+  "not_run_note": "Inventory quotas could not be constructed through the real CLI under the fixed manifest without modifying product/manifest/SDK; recorded as not_run."
+}

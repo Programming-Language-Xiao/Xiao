@@ -1,0 +1,11 @@
+HEAD 2de362305763df19662ba2cabe1a72983e55537d
++ build_exit=0
++ cargo build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2
+   Compiling xiao-codegen-llvm v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+   Compiling xiao-xar v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-xar)
+   Compiling xiao-package v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-package)
+   Compiling xiao-driver v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1m 14s
++ set +x
+exit 0
+core sha256 f7c8230d81f07b397e66e2381ad6a0066c35a5d63ddb0b01e537dfb3ac4515dd
