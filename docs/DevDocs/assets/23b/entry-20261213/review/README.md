@@ -656,3 +656,60 @@ R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源�
 26 份历史 JSON 和日志的 Git blob 一致，早期措辞按勘误解释。Windows 128× 实际拒绝证据仍有效，独立触发 64 MiB 最终尺寸分支仍待实测。本地分支相对远端跟踪引用 `e1497fa3` 领先四笔，`e107fdde`、`a6f7babb`、`b1b93d0a`、`195e7ecc` 待中枢推送后核对 CI。[勘误](../../../23c/entry-20261215/ir-growth-win/ERRATA.md)
 
 C14、C16 保持关闭。R2 全依赖和材料变化缓存矩阵、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可与签名及具名终审仍是高残余阻断。R4、R7、R8 仍部分关闭，待补 macOS 1B、SDK/HTTP、EH 装载、内部资源归零、故障与断电、TAPI/系统 dylib 和实际资源边界。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 false。
+
+## 23C-REVIEW-8 · 2026-12-17 · 26d527f5
+
+**认可 Windows 和 WSL 各三项 CLI 配额拒绝，R8 仍为 `partially_closed`。** `26d527f5` 仅新增 63 份证据文件，最大 421,574 B。前一提交 `2de36230` 收录上轮复审，产品与旧 `r8-bounds/` 的 Git 内容一致。构建日志、平台摘要和内嵌身份的 core SHA 相符，现存两套 core、Runtime、插件及所选 SDK 库也已实地重算 SHA。清单摘要匹配工作区原字节，和产生证据的 Git blob 仅有换行差异。WSL 当时的核验因 Git status 超时跳过跟踪文件清洁检查，本轮独立比对补足提交范围。证据核验基于留档和现存物料，未重跑编译，临时 EXE、实际缓存和夹具按清理记录已删除。[证据目录](../../../23c/entry-20261215/r8-cli-quota/README.md) · [回执汇总](../../../23c/entry-20261215/r8-cli-quota/summary.json)
+
+| 用例 | Windows | WSL | 拒绝归因 |
+|---|---:|---:|---|
+| 累计输入字节 | 82 次叶子加脚本为 534,383,771 B，第 83 次请求合计 540,900,635 B | 86 次叶子加脚本为 536,558,403 B，第 87 次请求合计 542,797,447 B | 下次库长度分别大于余量 2,487,141 B 与 312,509 B。源码在打开该文件前检查长度，均返回 exit 2、`OBF-007/identity-resource-budget`。 |
+| 展开节点 | 4,097 个，拒绝前已读 6,142,518 B | 4,097 个，拒绝前已读 65,538 B | 脚本有 4,096 条合法引用、4,099 个令牌，含根超节点上限。拒绝前叶子名查找分别为 16,380 与 8,190 次，外部路径准入开销也远小于剩余额度。均返回 exit 2、`OBF-007/identity-resource-budget`。 |
+| 脚本令牌 | 16,387 个，文本 131,082 B | 16,387 个，文本 131,082 B | 词法扫描先于引用解析，第 16,385 个令牌触发 exit 2、`OBF-007/link-script-token-budget`。 |
+
+六份夹具按脚本形状重建，长度、SHA 和独立词法计数均匹配。四个叶子库按固定清单根各有一个命中，实际长度和库存 SHA 相符。基线和失败用例均走同一 core、工具链、库存、`-O0 -sub --obf-seed 1`，失败只替换显式 Runtime 输入。回执的 code/phase 与产品绑定顺序一致，排除了预检、插件、IR 预算、缺失路径和工具监控错误。字节、节点两项共享错误阶段，具体计数归因来自夹具复算和源码顺序。回执未直接记录逐项计数。[Windows 原始回执](../../../23c/entry-20261215/r8-cli-quota/windows/summary.json) · [WSL 原始回执](../../../23c/entry-20261215/r8-cli-quota/wsl/summary.json)
+
+两端基线都发布成功并 miss→hit，重新编码身份所得 SHA 与 CLI 回执及缓存键一致，缓存记录摘要也可重算。Windows miss/hit 为 47.703/27.516 秒，WSL 为 38.918/31.664 秒。40 份原始构建和运行流逐项核对，六项拒绝均无成功 JSON 回执，记录的旧 EXE SHA 保持且仍执行输出 `1\n`。探针实际对比前后缓存逐文件 SHA 并检查 `.ll/.bc` 和 staging，各平台摘要的保旧、无残留及清理断言均通过。RSS 样本为各平台进程树的 WorkingSetSize 或 VmRSS 之和，只反映抽样观测区间，可能漏掉短峰并重复计共享页。拒绝用例的外部调用约 21–23 秒，采样峰值约 Windows 208–210 MiB、WSL 344–345 MiB。
+
+- **C17 · 低，开放。** 在临时回执副本把 `input-bytes.run.stdout.log` 的 `1\n` 改成 `2\n`，保留摘要，`check_platform` 仍通过。核验器只查运行日志存在且小于上限，正反例输出取自摘要。直接在 `26d527f5` 执行完整核验还会因预设产生证据的 `2de36230` 而中止。建议读取并比对真实流字节，使归档校验能区分材料对应提交和当前工作区，并为复现命令指定新的日志和回执目录。独立逐字节复核支持本批原件。[核验器](../../../23c/entry-20261215/r8-cli-quota/verify.py#L78) · [复现命令](../../../23c/entry-20261215/r8-cli-quota/commands.md)
+- **C18 · 低，开放。** 25 ms 是每次遍历和查询后的休眠。按总耗时与有效样本数折算，Windows 约 55.37–57.75 ms/样本，WSL 约 26.60–26.71 ms/样本。有效样本数不含查询失败或为零的样本，不能从中还原精确间隔。建议将 25 ms 标为休眠值，统一共享页的统计说明。两项发现不否定配额拒绝证据。[采样循环](../../../23c/entry-20261215/r8-cli-quota/probe.py#L193)
+
+CI 已核对提交和终态。`2de36230` 的 workspace gates 与 maintenance 均成功，maintenance 六个作业通过。`26d527f5` 的 workspace gates `50001058580` 已成功，该证据提交未触发 maintenance。已重跑 Python 语法、文档与布局检查。[基线 workspace](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49993064186) · [基线 maintenance](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49993064102) · [证据 workspace](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50001058580)
+
+R8 仍缺真实 CLI 的 64 根、20,000 条目、16 层、2 GiB 库存配额以及 65,536 次查找和独立脚本引用边界。固定清单和本批只读 SDK 限定使库存四项记为 `not_run`，单文件超过 512 MiB 也未做。macOS SDK/HTTP 与整构建 RSS、阻塞 I/O 的硬边界仍待补证。R2 全依赖与材料变化缓存矩阵、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名信任根及具名终审仍是高残余阻断。R4 的 macOS 1B、EH 装载、内部资源归零、实际故障与断电及 R7 的 TAPI/系统 dylib 闭包继续保留。C14–C16 保持关闭。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，可继续 23C 补证和 23D 限域文档。23E 仍阻断，`full_23b_acceptance=false`、`full_23c_acceptance=false`、`release_authorized=false`。[结构化复审](review.json)
+
+## 23C-REVIEW-8b · 2026-12-17 · 3e7db3f4
+
+本轮确认原始日志比对、祖先提交检查和 25 ms 的采样说明已修正。C17、C18 各有一处残余，新增 C19，均为低严重度。提交只改证据脚本和说明。57 个既有文件的 Git blob 一致，其中含 40 个原始输出流和 4 份身份。三个摘要解码后仅 RSS 说明字段变化，全部实测数值和状态一致。产品与旧 `r8-bounds/` 的 Git 内容一致。两平台归档均通过新版 `check_platform`，两份 Python 脚本语法检查通过。本轮使用隔离副本核验，未重跑 CLI 构建。[证据说明](../../../23c/entry-20261215/r8-cli-quota/README.md)
+
+- **C17 · remains。** 两平台各四项独立变异覆盖基线与失败后的 stdout、执行 stderr、CLI stderr，旧版均接受，新版均拒绝。Git 祖先查询接受当前后继，拒绝非祖先。在隔离证据快照中，模拟干净状态可完整通过，真实跟踪改动仍拒绝。剩余问题在第 85、149 行：失败记录同时有 `run` 与 `old_exe_run` 时会选前者比日志、用后者比基线。临时副本中，原始流改为 `2\n`，额外 `run` 与其相符，旧 EXE 记录仍是 `1\n`，核验通过。应按用例选择对应字段并拒绝冲突。复现命令也仍将重定向指向归档日志，需使用新目录。[核验器](../../../23c/entry-20261215/r8-cli-quota/verify.py#L78) · [复现命令](../../../23c/entry-20261215/r8-cli-quota/commands.md)
+- **C18 · remains，采样周期部分已修。** 25 ms 确为每轮扫描后的休眠。按耗时除以有效样本数复算，Windows 为 55.37–57.75 ms/样本，WSL 为 26.60–26.71 ms/样本。README 已说明共享页可能重复计入。探针和三份 JSON 的英文备注仍将逐进程计入的共享页放在 “are not included” 一句里。应说明逐进程加总可能重复计入共享页，抽样也可能漏峰。整构建内存硬上界仍待验证。[采样说明](../../../23c/entry-20261215/r8-cli-quota/summary.json#L122)
+- **C19 · 新增，低，开放。** 隔离快照用临时无效索引运行 Git，祖先检查正常通过，`git status` 退出 128，核验却输出 `status=ok` 与 `head-ok-status-skipped-timeout`。第 251 行把非零退出和超时一起捕获，第 259 行起跳过清洁和旧证据检查。需要区分祖先查询的非祖先结果、实际超时与 Git 错误。本机直接执行还会先遇到既有的忽略 Python 缓存检查，Git 分支在隔离快照中核验。[Git 状态检查](../../../23c/entry-20261215/r8-cli-quota/verify.py#L242)
+
+`3e7db3f4` 相对远端跟踪引用 `26d527f5` 本地领先一笔，GitHub 按该 SHA 查询无运行，待中枢推送后查 CI。前轮六项 CLI 拒绝证据有效。R8 仍为 `partially_closed`，缺真实 CLI 库存与查找边界、macOS SDK/HTTP 和整构建资源硬边界。R2 全依赖与缓存、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名和具名终审继续构成高残余阻断，R4、R7 待补证据沿用上轮。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-8c · 2026-12-17 · 30f5f5b5
+
+**C18、C19 关闭。C17 的回执核验已修复，复现命令仍有一处低严重度问题。** 两平台归档均通过新版核验。63 个证据文件中 57 个 Git blob 一致，包含全部 40 个原始输出流和 4 份身份。三个摘要解码后仅 RSS 备注变化，旧 `r8-bounds/`、产品和六项 CLI 实测结果保持原样。本轮复验使用隔离副本，实际构建沿用归档证据。
+
+- **C17 · remains。** 两平台临时回执的 `run` 和 `old_exe_run` 冲突时，旧版接受，新版拒绝。单独改旧 EXE 的 stdout 也会拒绝，两个字段相等时通过。构建日志、回执和核验输出已重定向到 `$work`。Windows、WSL 命令分别预建 `$work/windows` 和 `$work/wsl`，随后以同一路径作 `--receipt`，触发探针第 240 行的 `FileExistsError`。已用两种前置条件调用共同的 Python 入口复现。应创建新的工作父目录，让探针创建回执子目录。本轮将此问题计在 C17 下。[复现命令](../../../23c/entry-20261215/r8-cli-quota/commands.md) · [探针入口](../../../23c/entry-20261215/r8-cli-quota/probe.py#L233) · [回执核验](../../../23c/entry-20261215/r8-cli-quota/verify.py#L78)
+- **C18 · closed。** 探针和三份 JSON 的英文说明均明确写出共享页可能被多个进程重复计入。25 ms 是每轮扫描后的休眠。用耗时除以有效样本数复算，Windows 约 55.37–57.75 ms，WSL 约 26.60–26.71 ms。各进程 RSS 之和是抽样观测值，整构建内存硬上界仍待补证。[采样说明](../../../23c/entry-20261215/r8-cli-quota/summary.json#L122)
+- **C19 · closed。** 隔离备用索引使真实 `git status` 退出 128。旧版记为超时跳过，新版抛出 `CalledProcessError`，无成功回执。真实祖先检查通过，非祖先与跟踪文件有改动的情况均被拒绝。模拟状态查询超时仍得到 `head-ok-status-skipped-timeout`。两份 Python 脚本语法检查通过。[Git 检查](../../../23c/entry-20261215/r8-cli-quota/verify.py#L244)
+
+远端跟踪引用仍指向 `26d527f5`，其 workspace gates 已通过。本地 `3e7db3f4`、`30f5f5b5` 均未查到对应 CI，待中枢推送后核对。R8 维持 `partially_closed`，缺真实 CLI 库存与查找上限、macOS SDK/HTTP 和整构建资源硬边界。R2 依赖与缓存闭包、R3 受信本地 TOCTOU 与 rustc 身份、R5 来源许可、签名及具名终审仍是高残余阻断。R4、R7 剩余证据见上一轮。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-8d · 2026-12-17 · d55d0a4e
+
+**C17 已关闭，无新增发现。** `git rev-parse HEAD` 确认为 `d55d0a4e3e5184903797e29df3690248edf8b9e0`。相对 `30f5f5b5` 只有 `commands.md` 两行改动，其余 62 个证据文件的 Git blob 一致。Windows 和 WSL 的命令只创建 `$work`，构建及核验日志写入这个目录，平台回执子目录由探针创建。[复现命令](../../../23c/entry-20261215/r8-cli-quota/commands.md) · [探针入口](../../../23c/entry-20261215/r8-cli-quota/probe.py#L239)
+
+在 Windows PowerShell 和 Ubuntu 26.04 WSL Bash 中分别执行两版目录创建语句，使用临时父目录。旧版预建子目录后，探针报 `FileExistsError`。新版由探针成功创建子目录，并继续到读取清单。该检查使用故意缺失的清单，在启动构建前结束。两平台归档均通过原始流核验，C17 的回执字段修复继续有效。C18、C19 保持关闭。[回执核验](../../../23c/entry-20261215/r8-cli-quota/verify.py#L78)
+
+本地 `3e7db3f4`、`30f5f5b5`、`d55d0a4e` 相对远端跟踪引用 `26d527f5` 领先三笔。按提交查询均无 CI 运行，待中枢推送后核对。前轮六项 CLI 配额拒绝证据有效。R8 仍为 `partially_closed`，真实 CLI 库存与查找上限、macOS SDK/HTTP 与整构建资源硬边界仍待补证。R2、R3、R5 仍是高残余阻断，R4、R7 的剩余证据要求沿用 REVIEW-8。
+
+结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断。`full_23b_acceptance`、`full_23c_acceptance` 和 `release_authorized` 均为 `false`。[结构化复审](review.json)
