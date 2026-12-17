@@ -18,7 +18,7 @@
 - 实际 CLI 墙钟 **21.954 s** < 300 s；50 ms 进程树 RSS 峰值 **219,324,416 B**（≈209.2 MiB，396 样本）< 1 GiB，不是 timeout/RSS 预算；
 - 旧 EXE 字节/SHA 不变且仍输出 `7\n`；无新 IR/BC、无成功缓存、无 `.xiao-obf-*` staging 残留。
 
-**Windows 结论（行尾与 size 分支）**：固定 Windows `opt.exe` 输出 CRLF，`canonical_ir` 去 `\r` 后每行少 1 字节（本样本 raw-canonical=372,599 B；final=raw-372,599+startup 143）。因此 Windows 上**任何** `final > 64 MiB` 的样本必然 `raw > 64 MiB`，会先被 `process.rs::run` 的 `.ll`/`.bc > 64 MiB` 目录扫描守卫以 `time-or-memory-budget` 拒绝（见旧证据 `ir-growth-64m`）。本批只主张：在 raw/canonical/final 均 < 64 MiB 时由 `final > input*128` 真实触发 128× 分支；不声称 Windows 触发了 size 分支。
+**Windows 结论（行尾与 size 分支）**：固定 Windows `opt.exe` 在本批实测输出 CRLF，`canonical_ir` 去 `\r` 后每行少 1 字节（本样本 raw-canonical=372,599 B；final=raw-372,599+startup 143）。因此在本批固定工具链/行尾与足够行数的样本中，若 `final > 64 MiB`，`raw` 往往也 `> 64 MiB` 并可能先被 `process.rs::run` 的 `.ll`/`.bc > 64 MiB` 扫描守卫以 `time-or-memory-budget` 拒绝（见旧证据 `ir-growth-64m` 的实际观察）；该结论不外推到其它工具链/行尾/阶段时序。本批只主张：本样本在 raw/canonical/final 均 < 64 MiB 时由 `final > input*128` 真实触发 128× 分支；不声称 Windows 触发了 size 分支。
 
 ## 生成器与确定性调参
 
@@ -142,7 +142,7 @@ bun tools/repo-check/src/cli.ts layout
 ## 未覆盖与边界
 
 - 本批任务为 Windows，未重跑 WSL/macOS；WSL 之前的 `ir-growth-64m` 证据仍只覆盖 `final>64MiB` 的 size 分支。
-- Windows CRLF 下 `final>64MiB` 必然 `raw>64MiB` 并先触发 `.ll` 守卫 `time-or-memory-budget`；本批不修改产品/限额/行尾策略，只主张 128× 分支命中。
+- 本批固定 Windows `opt.exe` 输出 CRLF 且行数足够时，`final>64MiB` 通常伴随 `raw>64MiB` 并可能先触发 `.ll` 守卫 `time-or-memory-budget`（`ir-growth-64m` 的实际观察）；该观察不外推至其它工具链/行尾/时序；本批不修改产品/限额/行尾策略，只主张 128× 分支命中。
 - 源码为确定性合成的 26 个小型分支函数，未调用函数仍被编译并施加全部 pass，用来放大固定 pass 展开；不是伪造 IR，全部参数/SHA/尺寸由生成器、实际 CLI 与独立诊断记录。
 - 单次实际 CLI 运行；RSS 为 50 ms 请求轮询的进程树下界（Windows WorkingSetSize），短命子进程可能漏采，不是瞬时硬峰值证明；产品内部 Job 内存/超时限制仍独立生效。
 - 独立 opt 诊断只用于测量与校准；产品拒绝不写成功 identity/IR，主样本 final/ratio 为诊断值（校准样本的 source_ir/startup/final 摘要已与产品 identity 逐字节一致）。

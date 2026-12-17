@@ -120,21 +120,22 @@ impl Budget {
         if opened.len() > self.max_bytes - self.bytes {
             return Err(failure(7, RESOURCE_STAGE));
         }
-        let start = self.bytes;
         let mut hash = Sha256::new();
         let mut block = [0; BLOCK_BYTES];
         loop {
             self.check()?;
             let remaining = (self.max_bytes - self.bytes).min(BLOCK_BYTES as u64) as usize;
             if remaining == 0 {
-                // Inspect the open regular file at the boundary without reading past it.
-                let end = file
-                    .metadata()
+                // Probe one byte at the quota boundary so pseudo-files or growth
+                // after the metadata snapshot cannot yield a truncated hash.
+                let mut probe = [0u8; 1];
+                let read = file
+                    .read(&mut probe)
                     .map_err(|_| failure(3, "identity-input-read"))?;
-                if end.len() > self.bytes - start {
-                    return Err(failure(7, RESOURCE_STAGE));
+                if read == 0 {
+                    break;
                 }
-                break;
+                return Err(failure(7, RESOURCE_STAGE));
             }
             let n = file
                 .read(&mut block[..remaining])
@@ -196,6 +197,31 @@ mod tests {
             budget.digest(&stage.0.join("input")).unwrap(),
             super::super::digest(b"")
         );
+    }
+
+    /// Verify the quota boundary probes EOF instead of trusting metadata length.
+    #[test]
+    fn quota_boundary_probes_eof_for_zero_length_metadata_files() {
+        #[cfg(target_os = "linux")]
+        {
+            let path = Path::new("/proc/self/cmdline");
+            let mut budget = Budget::new(Instant::now() + std::time::Duration::from_secs(5), 2, 1);
+            assert!(matches!(
+                budget.digest(path),
+                Err(crate::CodegenError::Obfuscation {
+                    code: "X11-CLI-OBF-007",
+                    stage: RESOURCE_STAGE
+                })
+            ));
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            let mut budget = Budget::new(Instant::now() + std::time::Duration::from_secs(5), 2, 1);
+            let p = std::env::temp_dir().join(format!("xiao-budget-eof-{}", std::process::id()));
+            std::fs::write(&p, b"a").unwrap();
+            assert_eq!(budget.digest(&p).unwrap().len(), 64);
+            std::fs::remove_file(p).unwrap();
+        }
     }
 
     #[test]
