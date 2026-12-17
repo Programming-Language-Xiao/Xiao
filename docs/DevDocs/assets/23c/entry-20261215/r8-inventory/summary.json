@@ -287,7 +287,10 @@
   "snapshot": {
     "head": "75a65a71c3036551084cb21d97235655bc19ec03",
     "scope": "git archive HEAD -- .cargo/config.toml core/rust stdlib",
-    "archive_sha256": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635"
+    "archive_sha256": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6",
+    "archive_sha256_canonical_lf": "af9993012342e8d295dab5beba0a30e5e2f915ed85d15c372ca1ef9813d405f6",
+    "archive_sha256_note": "archive_sha256 is canonical LF digest from git -c core.autocrlf=false -c core.eol=lf; archive_sha256_original_crlf is the original WSL archive digest under repo core.autocrlf=true.",
+    "archive_sha256_original_crlf": "0864e3a088a254af3639b038459ea264a27f6fb7a7bc471798a6144667899635"
   },
   "candidate_manifest": "candidate-linux.json",
   "candidate_manifest_sha256": "50ea46750dc7cac064d56ccf5e39bb45c9eacdecb1a4e482462102a4bb3e1b03",
@@ -341,5 +344,6 @@
     "leftover_temp_directories": [],
     "shared_cargo_target_dir": "/root/23c6-build/target",
     "note": "work tree contains the git snapshot, fixture root, candidate core copy, CLI work directory and cache; all are removed at exit. The existing shared Cargo target cache is reused for the isolated snapshot build and is not inside the repository."
-  }
+  },
+  "fixed_manifest_sha256_canonical_lf": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f"
 }

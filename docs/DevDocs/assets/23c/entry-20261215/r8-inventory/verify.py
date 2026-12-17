@@ -40,11 +40,24 @@ def check_receipt(script_dir):
     assert summary["snapshot"]["head"] == HEAD
     assert summary["snapshot"]["scope"] == "git archive HEAD -- .cargo/config.toml core/rust stdlib"
     archive = subprocess.run(
-        ["git", "-C", str(root), "archive", "--format=tar", HEAD, "--",
+        ["git", "-C", str(root), "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+         "archive", "--format=tar", HEAD, "--",
          ".cargo/config.toml", "core/rust", "stdlib"],
-        capture_output=True, check=True, timeout=60,
+        capture_output=True, check=True, timeout=180,
     ).stdout
-    assert hashlib.sha256(archive).hexdigest() == summary["snapshot"]["archive_sha256"]
+    canonical_archive_sha = hashlib.sha256(archive).hexdigest()
+    crlf_archive = subprocess.run(
+        ["git", "-C", str(root), "-c", "core.autocrlf=true",
+         "archive", "--format=tar", HEAD, "--",
+         ".cargo/config.toml", "core/rust", "stdlib"],
+        capture_output=True, check=True, timeout=180,
+    ).stdout
+    crlf_archive_sha = hashlib.sha256(crlf_archive).hexdigest()
+    snap = summary["snapshot"]
+    assert snap.get("archive_sha256_canonical_lf", snap["archive_sha256"]) == canonical_archive_sha
+    assert snap["archive_sha256"] == canonical_archive_sha
+    if "archive_sha256_original_crlf" in snap:
+        assert snap["archive_sha256_original_crlf"] == crlf_archive_sha
     assert summary["platform"] == "WSL Linux x86_64"
     assert summary["complete"] is True
     assert summary["fixed_materials_unchanged"] is True
@@ -52,7 +65,13 @@ def check_receipt(script_dir):
 
     manifest_path = root / "core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json"
     manifest = load_json(manifest_path)
-    assert summary["fixed_manifest_sha256"] == sha256(manifest_path)
+    manifest_bytes = manifest_path.read_bytes()
+    manifest_lf = manifest_bytes.replace(b"\r\n", b"\n")
+    manifest_raw_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest_lf_sha = hashlib.sha256(manifest_lf).hexdigest()
+    manifest_crlf_sha = hashlib.sha256(manifest_lf.replace(b"\n", b"\r\n")).hexdigest()
+    assert summary["fixed_manifest_sha256"] in (manifest_raw_sha, manifest_lf_sha, manifest_crlf_sha)
+    assert summary.get("fixed_manifest_sha256_canonical_lf", manifest_lf_sha) == manifest_lf_sha
     source = root / "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
     assert summary["source_sha256"] == sha256(source)
     assert summary["materials_sha256"] == {
@@ -181,7 +200,10 @@ def check_receipt(script_dir):
     assert identity_sha == miss["identity_sha256"] == hit["identity_sha256"]
     cache_keys = set(summary["baseline_cache_files"])
     assert cache_keys == {f"{identity_sha}/success.json", f"{identity_sha}/artifact"}
-    assert re.fullmatch(r"[0-9a-f]{64}", summary["baseline_cache_files"][f"{identity_sha}/success.json"])
+    record = {"domain": identity["domain"], "key": identity_sha, "exe_sha256": miss["exe_sha256"],
+              "identity": identity, "success": True, "map_sha256": None}
+    record_sha = hashlib.sha256(json.dumps(record, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    assert summary["baseline_cache_files"][f"{identity_sha}/success.json"] == record_sha
     assert summary["baseline_cache_files"][f"{identity_sha}/artifact"] == miss["exe_sha256"]
     assert identity["domain"] == "xiao.obfuscation.v1"
     assert identity["config"] == {"passes": ["sub"], "schema_version": 1, "seed": "1"}
@@ -309,7 +331,12 @@ def main():
 
         head = run_git(["rev-parse", "HEAD"])
         assert head is not None, head
-        run_git(["diff", "--quiet", HEAD, "--", ".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json", "bun.lock"])
+        diff_result = run_git(
+            ["diff", "--quiet", HEAD, "--", ".cargo/config.toml", "core/rust", "stdlib", "cli/ts",
+             "package.json", "bun.lock", "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"],
+            timeout=120,
+        )
+        assert diff_result is not None, "git diff timed out"
         tracked = run_git(["status", "--porcelain", "--untracked-files=no"])
         if tracked is None:
             git_check = "head-ok-status-skipped-timeout"

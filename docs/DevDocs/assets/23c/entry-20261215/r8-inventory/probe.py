@@ -168,8 +168,9 @@ def main():
 
     subprocess.run(
         ["git", "-C", str(repo), "diff", "--quiet", EXPECTED_HEAD, "--",
-         ".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json", "bun.lock"],
-        check=True, timeout=60,
+         ".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json", "bun.lock",
+         "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"],
+        check=True, timeout=180,
     )
     head = EXPECTED_HEAD
 
@@ -278,6 +279,7 @@ def main():
                 "git",
                 "-C",
                 str(repo),
+                "-c", "core.autocrlf=false", "-c", "core.eol=lf",
                 "archive",
                 "--format=tar",
                 f"--output={archive}",
@@ -316,7 +318,7 @@ def main():
         candidate_text = json.dumps(candidate, indent=2) + "\n"
         snap_manifest.write_text(candidate_text, encoding="utf-8")
         candidate_copy = receipt / "candidate-linux.json"
-        candidate_copy.write_text(candidate_text, encoding="utf-8")
+        candidate_copy.write_bytes(candidate_text.encode("utf-8"))
         candidate_manifest_sha = sha(candidate_copy)
         summary["candidate_manifest"] = "candidate-linux.json"
         summary["candidate_manifest_sha256"] = candidate_manifest_sha
