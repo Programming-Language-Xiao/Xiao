@@ -41,6 +41,6 @@ Windows 的额外 core 副本和 Python 缓存留在 `D:/Temp/23c-r8-bounds`，�
 复现时在本地固定工具环境运行 `python probe-cli.py --core <new-core> --baseline-core <v6-core> --runtime <fixture-runtime> --manifest <host-manifest> --receipt <new-dir>`。
 完整构建命令与检查退出码见 [summary.json](summary.json)，Rust 专项和工具日志存于本目录。两平台均串行执行，Rust 使用 `-j 2`。
 
-后续 macOS arm64 实际 CLI 已在 [macos-r8-v1/README.md](macos-r8-v1/README.md) 复验（run `50019163439`/`d79697f1`：SDK usr/lib 指向同一 `.sdk` 根的 34 个文件符号链接获限域允许；随后另一批 Windows/WSL 实际 CLI 配额拒绝见 [../r8-cli-quota/README.md](../r8-cli-quota/README.md)）。单个原生链接文件仍保存在 `Vec` 中，工具身份等其他路径仍有整输入读取。
+后续 macOS arm64 实际 CLI 已在 [macos-r8-v1/README.md](macos-r8-v1/README.md) 复验（run `50019163439`/`d79697f1`：SDK usr/lib 指向同一 `.sdk` 根的 34 个文件符号链接获限域允许），最终逐搜索根别名代码又在 [macos-r8-v2/README.md](macos-r8-v2/README.md) 复验（run `50044828607`/`b29bac96`）；另一批 Windows/WSL 实际 CLI 配额拒绝见 [../r8-cli-quota/README.md](../r8-cli-quota/README.md)。单个原生链接文件仍保存在 `Vec` 中，工具身份等其他路径仍有整输入读取。
 截止检查在目录项、路径查找、读取块、解析与归档成员之间协作执行。阻塞的文件系统调用可能跨过截止时间，规范路径检查与
 实际打开、链接之间仍有 TOCTOU 窗口。这里没有实测编译器 RSS 硬上界，资源边界验收仍待独立复审。

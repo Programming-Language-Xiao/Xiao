@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "llvm": "23.1.7",
+  "host": "macos-aarch64",
+  "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+  "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+  "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+  "patches": [
+    "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+    "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+  ],
+  "abi": "libc++;EH=OFF;fixed SDK RTTI",
+  "files": [
+    {
+      "role": "formula-closure",
+      "path": "/Users/runner/work/_temp/23c-macos-tls-50044828607-2/prepare-receipt/fixed-runtime-formula-closure.json",
+      "sha256": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17"
+    },
+    {
+      "role": "opt",
+      "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt",
+      "sha256": "4457cf2c70a8dfacb58138ef788b84d030c410e5965ee0829763c50cd23cc9b3"
+    },
+    {
+      "role": "clang",
+      "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+      "sha256": "e82266fa320dcc28f8e13b2a5966458c57116ff27a4bc12f1c1d1318c5c6049f"
+    },
+    {
+      "role": "sdk-tool",
+      "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-config",
+      "sha256": "502aa3197ea25766bbfae299a576d6dffe8f696cacc588eeaa271c9a9ee127cd"
+    },
+    {
+      "role": "llvm-as",
+      "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+      "sha256": "312cedf6f975c674d921351ce9d06993220a8091e13d37510c4ab66daf6f7e46"
+    },
+    {
+      "role": "llc",
+      "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+      "sha256": "90ec0a200eae02f5b5e3f9af2f09d6c9023ac605858a4a7ec965bb4fc3afcccc"
+    },
+    {
+      "role": "sdk-config",
+      "path": "/opt/homebrew/Cellar/llvm/23.1.7_1/lib/cmake/llvm/LLVMConfig.cmake",
+      "sha256": "746ef973470a5f8aa182d37019bc0c336b217d0908418b379524f4aec72f2218"
+    },
+    {
+      "role": "linker",
+      "path": "/opt/homebrew/Cellar/lld/23.1.7/bin/ld64.lld",
+      "sha256": "28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd"
+    }
+  ],
+  "manifest_variant": "23b-observer-v1",
+  "parameters_version": 1,
+  "build_state": "requires-controlled-build",
+  "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+  "link_directories": [
+    "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib"
+  ],
+  "http_link_inputs": [
+    "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libresolv.tbd"
+  ],
+  "link_inputs_before": [
+    "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o"
+  ],
+  "link_inputs_after": []
+}

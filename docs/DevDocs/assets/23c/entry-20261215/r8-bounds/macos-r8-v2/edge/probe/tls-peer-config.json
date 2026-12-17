@@ -1,0 +1,81 @@
+{
+  "tls": "TLSv1.3 only",
+  "alpn": "http/1.1",
+  "trusted_server_der_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+  "trusted_root_der_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+  "trusted_leaf_dns_san": "server.xiao.test",
+  "untrusted_cert_pem_sha256": "ff6f4ad7c7ab7b859a9cadb6b1f4fc8c77e4201ec8218f1a3b5377c309e15f09",
+  "untrusted_certificate": "self-signed, matching SAN, valid 2026-01-01 to 2028-01-01; never trusted",
+  "wrong_san": "trusted fixture leaf (SAN DNS:server.xiao.test) served for URL host wrong.xiao.test via explicit fixture env XIAO_B8_TEST_TLS_HOST; rejected by WebPKI name check",
+  "wrong_san_host": "wrong.xiao.test",
+  "fixture_tls_host_env": "XIAO_B8_TEST_TLS_HOST",
+  "fixture_tls_host_env_scope": "child fixture process environment only; removed from build and capability environments",
+  "private_keys": "temporary only; written under work and removed before exit",
+  "close_drain": {
+    "scenarios": [
+      "tls-abrupt-after-response",
+      "tls-truncated-before-response",
+      "tls-close-notify-before-response",
+      "tls-fragmented-drain",
+      "tls-handshake-early-close",
+      "tls-partial-record-close",
+      "tls-slow-fragmented-cancel",
+      "tls-half-close-after-response"
+    ],
+    "repeats_by_variant": {
+      "plain": 3,
+      "fla": 2,
+      "fla-bcf-sub": 3
+    },
+    "definitions": {
+      "tls-abrupt-after-response": "complete HTTP response then TCP close without TLS close_notify",
+      "tls-truncated-before-response": "TLS handshake and encrypted request received, then TCP close without response or close_notify",
+      "tls-close-notify-before-response": "TLS handshake and encrypted request received, clean close_notify, no response",
+      "tls-fragmented-drain": "response sent as 4 TLS records with 0.05s delays then clean close_notify",
+      "tls-handshake-early-close": "accept TCP, read early ClientHello bytes, close without ServerHello",
+      "tls-partial-record-close": "complete TLS handshake and encrypted request, write full response inside TLS layer, send only the first half of the first encrypted TLS record over TCP then close",
+      "tls-slow-fragmented-cancel": "send first response fragment, write native cancel file, continue sending remaining fragments slowly; cancellation observed during fragmented response drain",
+      "tls-half-close-after-response": "complete HTTP response then TCP write half-close without TLS close_notify; read side kept open until peer closes"
+    }
+  },
+  "concurrency": {
+    "groups": [
+      {
+        "name": "concurrent-fragmented-drain",
+        "scenario": "tls-fragmented-drain",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "bound": "each member is an independent process and loopback connection"
+      },
+      {
+        "name": "concurrent-slow-cancel",
+        "scenario": "tls-slow-fragmented-cancel",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "bound": "each member is an independent process and loopback connection"
+      },
+      {
+        "name": "concurrent-abrupt-close",
+        "scenario": "tls-abrupt-after-response",
+        "members": [
+          "https-plain",
+          "https-fla",
+          "https-fla-bcf-sub",
+          "https-plain"
+        ],
+        "bound": "each member is an independent process and loopback connection"
+      }
+    ]
+  },
+  "python": "3.15.2",
+  "python_ssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "openssl": "OpenSSL 1.1.1w  11 Sep 2023"
+}
