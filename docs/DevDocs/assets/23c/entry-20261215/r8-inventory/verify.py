@@ -54,10 +54,13 @@ def check_receipt(script_dir):
     ).stdout
     crlf_archive_sha = hashlib.sha256(crlf_archive).hexdigest()
     snap = summary["snapshot"]
-    assert snap.get("archive_sha256_canonical_lf", snap["archive_sha256"]) == canonical_archive_sha
-    assert snap["archive_sha256"] == canonical_archive_sha
-    if "archive_sha256_original_crlf" in snap:
-        assert snap["archive_sha256_original_crlf"] == crlf_archive_sha
+    if "archive_sha256_canonical_lf" in snap:
+        assert snap["archive_sha256_canonical_lf"] == canonical_archive_sha
+        assert snap["archive_sha256"] == canonical_archive_sha
+        assert snap.get("archive_sha256_original_crlf") == crlf_archive_sha
+    else:
+        # Legacy original receipt recorded only the CRLF archive digest.
+        assert snap["archive_sha256"] == crlf_archive_sha
     assert summary["platform"] == "WSL Linux x86_64"
     assert summary["complete"] is True
     assert summary["fixed_materials_unchanged"] is True

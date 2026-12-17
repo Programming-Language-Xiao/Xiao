@@ -298,10 +298,20 @@ def main():
         with tarfile.open(archive) as tar:
             tar.extractall(snapshot, filter="data")
         archive.unlink()
+        crlf_archive_run = subprocess.run(
+            ["git", "-C", str(repo), "-c", "core.autocrlf=true", "archive", "--format=tar", head,
+             "--", ".cargo/config.toml", "core/rust", "stdlib"],
+            capture_output=True, timeout=180,
+        )
+        assert crlf_archive_run.returncode == 0, crlf_archive_run.stderr
+        crlf_archive_sha = hashlib.sha256(crlf_archive_run.stdout).hexdigest()
         summary["snapshot"] = {
             "head": head,
             "scope": "git archive HEAD -- .cargo/config.toml core/rust stdlib",
             "archive_sha256": archive_sha,
+            "archive_sha256_canonical_lf": archive_sha,
+            "archive_sha256_original_crlf": crlf_archive_sha,
+            "archive_sha256_note": "archive_sha256/canonical_lf are canonical LF digests; original_crlf is the same commit under core.autocrlf=true",
         }
 
         snap_manifest = snapshot / MANIFEST_REL
