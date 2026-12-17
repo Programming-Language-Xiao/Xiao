@@ -10,7 +10,7 @@ Windows PowerShell，在仓库根目录执行。
 
 ```powershell
 $work = 'D:/Temp/r8-cli-quota-repro'
-New-Item -ItemType Directory -Force "$work/windows" | Out-Null
+New-Item -ItemType Directory -Force "$work" | Out-Null  # probe creates the --receipt subdirectory itself
 $env:CARGO_TARGET_DIR = 'D:/Temp/23c6-build/target-win'
 $env:CARGO_PROFILE_DEV_OPT_LEVEL = '1'
 $env:CARGO_BUILD_JOBS = '2'
@@ -23,7 +23,7 @@ WSL Ubuntu-26.04，在仓库根目录执行。
 
 ```bash
 work=/root/r8-cli-quota-repro
-mkdir -p "$work/wsl"
+mkdir -p "$work"  # probe creates the --receipt subdirectory itself
 export PATH=/root/23b2-tools/bun-linux-x64:/root/.cargo/bin:$PATH
 export CARGO_TARGET_DIR=/root/23c6-build/target CARGO_PROFILE_DEV_OPT_LEVEL=1 CARGO_BUILD_JOBS=2
 receipt=docs/DevDocs/assets/23c/entry-20261215/r8-cli-quota
