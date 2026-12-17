@@ -391,7 +391,7 @@ def main():
                    GITHUB_WORKFLOW="OLLVM 23 isolated macOS arm64 EH probe",
                    GITHUB_REPOSITORY="Programming-Language-Xiao/Xiao",
                    GITHUB_REF="refs/heads/codex/23a-ollvm-probe",
-                   GITHUB_EVENT_NAME="workflow_dispatch",
+                   GITHUB_EVENT_NAME="push",
                    ImageOS=original_ci["image"]["os"], ImageVersion=original_ci["image"]["version"])
         verified = verify.verify_pipeline(receipt, REPO)
         saved = dict(verified, schema_version=1, evidence_valid=True, release_authorized=False)
@@ -417,7 +417,20 @@ def main():
         ci_bad_event["event"] = "workflow_dispatch"
         write(upload / "ci.json", ci_bad_event)
         reindex(upload)
+        reject(lambda: verify.verify_index(upload), "first run event changed to dispatch")
+        ci_bad_event["event"] = "push"
+        ci_bad_event["run_id"] = "50091427119"
+        write(upload / "ci.json", ci_bad_event)
+        reindex(upload)
+        assert verify.verify_index(upload)["event"] == "push"
+        ci_bad_event["event"] = "workflow_dispatch"
+        write(upload / "ci.json", ci_bad_event)
+        reindex(upload)
         assert verify.verify_index(upload)["event"] == "workflow_dispatch"
+        ci_bad_event["event"] = "push"
+        ci_bad_event["run_id"] = original_ci["run_id"]
+        write(upload / "ci.json", ci_bad_event)
+        reindex(upload)
         (upload / "sjlj-initial.stdout.log").write_text("tampered", encoding="utf-8")
         reject(lambda: verify.verify_index(upload), "changed indexed file")
 
