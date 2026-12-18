@@ -322,18 +322,19 @@ jobs:
           if (-not (Test-Path "$linkerBin/link.exe")) { throw 'MSVC link.exe missing' }
           $env:PATH = "$linkerBin;$env:PATH"
           $llvmBin = Join-Path $env:XIAO_LLVM_ROOT 'ucrt64/bin'
-          foreach ($tool in @('clang', 'llvm-as', 'llc', 'llvm-strip')) {
+          foreach ($tool in @('clang', 'llvm-as', 'llc', 'llvm-strip', 'opt')) {
             if (-not (Test-Path "$llvmBin/$tool.exe")) { throw "Missing LLVM tool: $tool" }
           }
           $env:XIAO_CLANG = "$llvmBin/clang.exe"
           $env:XIAO_LLVM_AS = "$llvmBin/llvm-as.exe"
           $env:XIAO_LLC = "$llvmBin/llc.exe"
           $env:XIAO_STRIP = "$llvmBin/llvm-strip.exe"
+          $env:XIAO_OPT = "$llvmBin/opt.exe"
           $env:XIAO_TARGET_TRIPLE = ((& rustc -vV | Select-String '^host:').ToString().Split(':', 2)[1]).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }
           $linkerBin >> $env:GITHUB_PATH
           "XIAO_MSVC_LINKER_BIN=$linkerBin" >> $env:GITHUB_ENV
-          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC', 'XIAO_STRIP', 'XIAO_TARGET_TRIPLE')) {
+          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC', 'XIAO_STRIP', 'XIAO_OPT', 'XIAO_TARGET_TRIPLE')) {
             "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
           }
 
@@ -377,7 +378,9 @@ jobs:
           }
           # Windows runner 没有交互式终端，窗口握手和调试执行仅在 Linux/Xvfb 作业运行。
           # DNS 依赖和平台异常子进程由父用例驱动，两个平台都排除子测试本身。
+          # 25 的 default-off 基线绑定捕获时的工具链、Runtime 和 LF，由 25 专项 workflow 或独立证据流程显式运行。
           cargo test --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast -- --ignored --nocapture `
+            --skip native_default_off_baseline `
             --skip dns_resolution_failure_is_unavailable `
             --skip platform_failure_child `
             --skip real_terminal_session_is_environment_gated `
@@ -448,10 +451,12 @@ jobs:
           export XIAO_LLVM_AS="$(command -v llvm-as)"
           export XIAO_LLC="$(command -v llc)"
           export XIAO_STRIP="$(command -v llvm-strip)"
+          export XIAO_OPT="$(command -v opt)"
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           test -n "$XIAO_TARGET_TRIPLE"
           test -x "$XIAO_STRIP"
-          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
+          test -x "$XIAO_OPT"
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_OPT=$XIAO_OPT" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
 
       - name: Build runtime and run Linux native gates
         if: ${{ (runner.os == 'Linux') && env.XIAO_CI_FULL == '1' }}
@@ -478,8 +483,10 @@ jobs:
           fi
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-runtime -p xiao-runtime-abi
           # Xvfb/xterm 和诊断组件已就绪，Linux push 门真实执行终端握手与 O0–O3 调试矩阵。
-          # 只排除外部 DNS 和由父用例驱动的平台异常子进程。
+          # 排除外部 DNS 依赖和由父用例驱动的平台异常子进程。
+          # 25 的 default-off 基线绑定捕获时的工具链、Runtime 和 LF，由 25 专项 workflow 或独立证据流程显式运行。
           xvfb-run -a cargo test --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast -- --ignored --nocapture \
+            --skip native_default_off_baseline \
             --skip dns_resolution_failure_is_unavailable \
             --skip platform_failure_child \
             --skip native_concurrency_llvm_assembly_fixtures \
@@ -539,12 +546,14 @@ jobs:
           export XIAO_LLVM_AS="$llvm_root/bin/llvm-as"
           export XIAO_LLC="$llvm_root/bin/llc"
           export XIAO_STRIP="$llvm_root/bin/llvm-strip"
+          export XIAO_OPT="$llvm_root/bin/opt"
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           test -x "$XIAO_CLANG"
           test -x "$XIAO_LLVM_AS"
           test -x "$XIAO_LLC"
           test -x "$XIAO_STRIP"
-          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
+          test -x "$XIAO_OPT"
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_OPT=$XIAO_OPT" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
 
       - name: Build runtime and run macOS native gates
         if: ${{ (runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
@@ -571,7 +580,9 @@ jobs:
           fi
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-runtime -p xiao-runtime-abi
           # macOS runner 与 Windows 一样没有可交互终端；Linux/Xvfb 保留这两项执行证据。
+          # 25 的 default-off 基线绑定捕获时的工具链、Runtime 和 LF，由 25 专项 workflow 或独立证据流程显式运行。
           cargo test --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast -- --ignored --nocapture \
+            --skip native_default_off_baseline \
             --skip dns_resolution_failure_is_unavailable \
             --skip platform_failure_child \
             --skip real_terminal_session_is_environment_gated \
