@@ -170,6 +170,7 @@ fn archive_closure_and_cache() {
     }
 }
 
+#[cfg(windows)]
 #[test]
 #[ignore = "requires explicit LLVM and a built Windows core Runtime"]
 fn native_executable_import_table() {
@@ -186,8 +187,12 @@ fn native_executable_import_table() {
         .ancestors()
         .nth(4)
         .unwrap();
-    let runtime = root.join("core/rust/target/debug/xiao_runtime.lib");
-    let tools = Toolchain::new(bin("XIAO_CLANG"))
+    let runtime = std::env::var_os("XIAO_RUNTIME_LIBRARY")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("core/rust/target/debug/xiao_runtime.lib"));
+    let clang = bin("XIAO_CLANG");
+    let readobj = clang.with_file_name("llvm-readobj.exe");
+    let tools = Toolchain::new(clang)
         .with_llvm_as(bin("XIAO_LLVM_AS"))
         .with_llc(bin("XIAO_LLC"))
         .with_runtime_library(runtime)
@@ -216,7 +221,12 @@ fn native_executable_import_table() {
     let run = Command::new(&output).output().unwrap();
     assert!(run.status.success(), "{run:?}");
     assert_eq!(String::from_utf8(run.stdout).unwrap().trim(), "42");
-    let imports = Command::new("llvm-readobj")
+    let readobj = if readobj.is_file() {
+        readobj.as_path()
+    } else {
+        Path::new("llvm-readobj.exe")
+    };
+    let imports = Command::new(readobj)
         .arg("--coff-imports")
         .arg(&output)
         .output()

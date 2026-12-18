@@ -322,14 +322,25 @@ fn native_inline_and_overflow() {
     let input = root.join("inline-input.ll");
     let optimized = root.join("inline-optimized.ll");
     fs::write(&input, &text).unwrap();
-    let opt = std::env::var_os("XIAO_OPT").unwrap();
-    let status = std::process::Command::new(opt)
+    let opt = std::env::var_os("XIAO_OPT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            let clang = std::env::var_os("XIAO_CLANG")
+                .expect("set XIAO_OPT or XIAO_CLANG to locate LLVM opt");
+            PathBuf::from(clang).with_file_name(if cfg!(windows) { "opt.exe" } else { "opt" })
+        });
+    let status = std::process::Command::new(&opt)
         .args(["-S", "-passes=always-inline,default<O3>"])
         .arg(&input)
         .arg("-o")
         .arg(&optimized)
         .output()
-        .unwrap();
+        .unwrap_or_else(|error| {
+            panic!(
+                "failed to run LLVM opt at {}: {error}. Set XIAO_OPT or install opt alongside clang.",
+                opt.display()
+            )
+        });
     assert!(
         status.status.success(),
         "{}",
