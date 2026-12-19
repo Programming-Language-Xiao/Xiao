@@ -1,4 +1,4 @@
-"""Replay REVIEW-15 through REVIEW-15e receipt mutations in temporary copies."""
+"""Replay REVIEW-15 through REVIEW-15f receipt mutations in temporary copies."""
 
 import argparse
 import gzip
@@ -164,6 +164,23 @@ def wrong_sparse_eof_result(receipt, summary, rows):
                        case="bytes-over", shard=1)
 
 
+def wrong_tail_time(receipt, summary, rows, timestamp):
+    rewrite_trace_line(receipt, summary, rows, 12_804,
+                       rb'^[0-9]+\.[0-9]{6}(?= statx\([^,]+, "[^"]+/z-over\.bin", AT_STATX_SYNC_AS_STAT, )',
+                       timestamp, case="bytes-over", shard=1)
+
+
+def wrong_tail_line_order(receipt, summary, rows):
+    path = receipt / rows["bytes-over"]["trace"]["files"][1]
+    lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
+    eof_index, tail_index = 12_796, 12_803
+    if b'", 1) = 0 <0.000148>' not in lines[eof_index] or b'z-over.bin",' not in lines[tail_index]:
+        raise RuntimeError(f"{path.name}: missing EOF read or tail metadata")
+    lines.insert(eof_index, lines.pop(tail_index))
+    path.write_bytes(gzip.compress(b"".join(lines), mtime=0))
+    reindex(summary, path)
+
+
 def replay(base, label, mutate, expected, diagnosis="", optimize=False):
     receipt = base / label
     receipt.mkdir()
@@ -239,6 +256,14 @@ def main():
          1, "statx success requires a single stx_mask field"),
         ("C52-sparse-descriptor-missing-size-bit", wrong_sparse_descriptor_mask, 1, "stx_mask must include STATX_SIZE"),
         ("C52-sparse-failed-eof-read", wrong_sparse_eof_result, 1, "expected successful sparse read"),
+        # The archived EOF starts at .687432 and takes .000148 s.
+        ("C53-tail-during-eof-read", lambda r, s, rows: wrong_tail_time(r, s, rows, b"1797695992.687506"),
+         1, "tail metadata must start after EOF read completion (1797695992.687580)"),
+        ("C53-tail-at-eof-start", lambda r, s, rows: wrong_tail_time(r, s, rows, b"1797695992.687432"),
+         1, "tail metadata must start after EOF read completion (1797695992.687580)"),
+        ("C53-tail-at-eof-completion", lambda r, s, rows: wrong_tail_time(r, s, rows, b"1797695992.687580"),
+         1, "tail metadata must start after EOF read completion (1797695992.687580)"),
+        ("C53-tail-record-before-eof", wrong_tail_line_order, 1, "tail metadata appears before the EOF read in the trace"),
     ]
     with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
         for scenario in scenarios:

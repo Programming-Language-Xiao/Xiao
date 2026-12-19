@@ -99,8 +99,10 @@
 
 - `bytes-over`：固定根在夹具根之后，首个夹具根中稀疏文件被实际读取
   **2,147,483,648 B**，共 **32,769** 次 read（32,768 次 64 KiB 整块 + 1 次 1 B EOF 探针返回 0），
-  跨时 17.740660 s。随后 `z-over.bin` 的跟随路径查询成功返回 `stx_size=1`，
-  且返回掩码声明 `STATX_SIZE` 有效，构建在 `identity-resource-budget` 阶段拒绝。
+  从首次读取到 EOF 探针开始跨时 17.740660 s。按 trace 中的开始时间和耗时计算，EOF 探针在
+  `1797695992.687580` 返回。`z-over.bin` 的跟随路径查询排在该读取行之后，并在
+  `1797695992.693976` 发起，成功返回 `stx_size=1`，掩码声明 `STATX_SIZE` 有效。
+  构建在 `identity-resource-budget` 阶段拒绝。
   日志中无对尾文件的 `openat` 或 `read`。
 - `bytes-exact`：成功构建会做两次 `link_identity`（编译链接前构建身份与发布前重检，见
   `obfuscation.rs` 505/576 行），故 traces 中有两轮完整读取：每轮 365,254,272 B，
@@ -201,7 +203,7 @@ strace/loader 进程）；另外按 `/proc/<pid>/exe == core` 单独记录 core 
     `git-status.log`。
   - 旧证据目录 `r8-inventory/` 未被修改：`verify.py` 校验其 `summary.json`、`baseline-miss.identity.json`、
     `verify.py` 与 HEAD 原始 blob（LF 规范化）一致，并调用旧 verifier 的 `check_receipt` 通过。
-  - FIX-15e 的 Windows 和 WSL 核验均退出 0，两平台各 27 项回归结果符合预期。
+  - FIX-15f 的 Windows 和 WSL 核验均退出 0，两平台各 31 项回归结果符合预期。
     [核验及复跑命令](commands.md)
 
 ## 文件清单

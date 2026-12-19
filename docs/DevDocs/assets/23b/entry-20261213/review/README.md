@@ -1114,3 +1114,15 @@ Windows、WSL 默认核验均为 `status=ok`，各完成 21 项回归，含 19 �
 - **C52 · 中，开放。** `bytes-over` 的 1 B 尾文件见证走单独的读取核验。临时副本只改 `bytes-over.trace-01.log.gz` 第 12,804 行成功 `statx` 的返回掩码为 `STATX_INO`，或删掉该字段，保留 `stx_size=1` 并重算分片摘要，两例仍退出 0。将尺寸改为 2 B 的对照退出 1。尾文件核验在使用该尺寸前应确认调用成功及返回掩码含 `STATX_SIZE`。原始见证返回 `STATX_ALL|STATX_MNT_ID`，保留该条证据的有效性。[尾文件核验](../../../23c/entry-20261215/r8-admit/verify.py#L343) · [Linux statx 手册](https://man7.org/linux/man-pages/man2/statx.2.html)
 
 workspace gates `50529131503` 已通过，`50532429144` 仍在运行，结论待回填。原始 WSL SUB 回执继续作为 23C 受限证据。R8 保持 `partially_closed`，Windows/macOS CLI、整构建硬资源边界及 R2/R3/R5、R4/R7 的既有缺口仍待补。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[上一轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50529131503) · [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50532429144) · [结构化复审](review.json)
+
+## 23C-REVIEW-15f · 2026-12-20 · 41475556
+
+**C52 关闭。** 用于计入字节见证的 `statx` 必须返回 0、提供单个声明 `STATX_SIZE` 有效的返回掩码，并给出预期尺寸。两平台均拒绝仅含 `STATX_INO` 或缺失掩码的原反例，也拒绝本轮新增的另外四个反例。独立对照接受数值 SIZE 位及成功的 1 B `newfstatat`，拒绝重复或畸形掩码、错误尺寸与仅有非跟随查询的尾文件见证。[字节见证核验](../../../23c/entry-20261215/r8-admit/verify.py#L321)
+
+Windows 与 WSL 的 `verify.py` 均退出 0，核验 10 条归档 CLI 回执。`verify-regressions.py` 在每个平台都完成 27 项，25 项按预期拒绝、2 项通过。Windows 实盘为 `not_run`。WSL 实盘确认 2,554 个文件、298 个目录、1 个跳过别名、2,853 个节点和 1,782,229,376 B，探针输入检查接受 `41475556`。[Windows 回归归档](../../../23c/entry-20261215/r8-admit/verify-fixe-regressions-windows.log) · [WSL 回归归档](../../../23c/entry-20261215/r8-admit/verify-fixe-regressions-wsl.log)
+
+**C53 · 低，开放。** 比较尾文件跟随查询和 EOF 读取时，核验器使用 EOF 的开始时间，且未核对两行的记录顺序。只把临时副本的尾查询时间提前到 EOF 调用进行期间，两平台整体验证仍退出 0。父提交 `522375a1` 的读取核验也接受该对照。原始 trace 中尾查询发生在 EOF 返回之后，原始见证成立。[时序判断](../../../23c/entry-20261215/r8-admit/verify.py#L351)
+
+60 份原始文件与 `c9aa38fd` 及当前检出逐字节一致，独立复算 48 项 SHA-256（含 16 个 trace 分片）均匹配。目录共 90 个文件、4,247,057 B，最大文件 364,741 B，最大 trace 分片 166,406 B，单文件均小于 1 MiB。三份 Python 脚本、两份说明和五份新增日志均为 LF，两平台语法检查通过。README 与复跑命令的参数、27 项结果和掩码说明一致。本地文档、使用文档、布局和 Git 差异检查均通过。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json) · [复现命令](../../../23c/entry-20261215/r8-admit/commands.md)
+
+Workspace gates `50534801552` 待回填。原始 WSL SUB 回执继续作为 23C 受限证据，R8 为 `partially_closed`。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50534801552) · [结构化复审](review.json)

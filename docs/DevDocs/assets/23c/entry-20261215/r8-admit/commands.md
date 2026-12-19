@@ -1,6 +1,6 @@
 # 复现命令
 
-在 `codex/23a-ollvm-probe` 分支上使用包含 FIX-15e 的检出或工作树复跑。`9469204e` 已包含支持等价
+在 `codex/23a-ollvm-probe` 分支上使用包含 FIX-15f 的检出或工作树复跑。`9469204e` 已包含支持等价
 检出提交的探针和核验器。`c9aa38fd` 保存原始证据与旧脚本，该版本的核验器会拒绝
 `checkout_head=c9aa38fd` 的复跑收据。
 
@@ -104,8 +104,9 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 后续仅接受对预期合成库路径的 `statx` 或 `newfstatat`。核验器逐条检查返回值及探测顺序，
 要求成功元数据标明普通文件且大小为夹具归档的 8 B。`statx` 的返回 `stx_mask` 必须同时声明
 `STATX_TYPE` 和 `STATX_SIZE` 有效。时间戳必须从候选启动起单调非降，包括 trace 分片之间。
-字节见证中的夹具元数据调用须返回 0，`statx` 返回掩码须声明 `STATX_SIZE`。尾文件还须在
-稀疏文件的 `read(..., 1) = 0` EOF 探针之后完成跟随路径的 1 B 查询。
+字节见证中的夹具元数据调用须返回 0，`statx` 返回掩码须声明 `STATX_SIZE`。尾文件元数据行
+须排在稀疏文件的 `read(..., 1) = 0` EOF 行之后，查询开始时间须严格晚于 EOF 读取的完成时间。
+核验器以 `strace -ttt` 的调用开始时间加上 `-T` 记录的耗时计算完成时间，重组行保留这两个值。
 `checkout_head` 可为生产快照本身，也可为上述生产输入无差异的
 其他提交。核验入口要求关闭 Python 优化，`python -O` 会在读取收据前退出 1。
 
@@ -123,9 +124,9 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 ```
 
 Windows 输出 `fixed_inventory.offline=ok`、`live.status=not_run`。WSL 同时输出 `live.status=ok` 和实测库存统计。
-本次输出见 [Windows 核验](verify-fixe-windows.log)、[WSL 核验](verify-fixe-wsl.log)。
+本次输出见 [Windows 核验](verify-fixf-windows.log)、[WSL 核验](verify-fixf-wsl.log)。
 
-## REVIEW-15 至 REVIEW-15e 反例
+## REVIEW-15 至 REVIEW-15f 反例
 
 以下命令在临时目录逐项修改收据副本，打印实际 argv、退出值及诊断，执行后清理副本。
 WSL 命令同时在真实检出上执行探针的输入检查。
@@ -135,10 +136,9 @@ python -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py
 wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao -- python3 -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py --checkout-git '/mnt/d/Program Dev/Git/ucrt64/bin/git.exe'
 ```
 
-两平台各 27 项结果符合预期。C52 两例保留 `stx_size=1`，分别将尾文件的返回掩码改为
-`STATX_INO` 或删除掩码。另四例覆盖查询失败、尾文件非跟随查询缺掩码、稀疏文件描述符查询缺 SIZE 位
-和 EOF 读取失败。六例重算分片摘要后均退出 1。
-[Windows 日志](verify-fixe-regressions-windows.log) · [WSL 日志](verify-fixe-regressions-wsl.log)
+两平台各 31 项结果符合预期。C53 分别将尾查询时间改为 EOF 读取进行中、开始时或完成时，
+以及保留时间戳但将查询行移到 EOF 行之前。四例重算分片摘要后均退出 1。
+[Windows 日志](verify-fixf-regressions-windows.log) · [WSL 日志](verify-fixf-regressions-wsl.log)
 
 ## 文档门禁与 Git 检查
 
@@ -149,4 +149,4 @@ bun run check:layout
 git -c core.safecrlf=false diff --check
 ```
 
-本次语法、元数据格式对照、门禁及 Git 检查输出见 [verify-fixe-gates.log](verify-fixe-gates.log)。
+本次语法、EOF 重组对照、门禁及 Git 检查输出见 [verify-fixf-gates.log](verify-fixf-gates.log)。

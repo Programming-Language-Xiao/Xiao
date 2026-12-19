@@ -12,6 +12,7 @@ import re
 import runpy
 import subprocess
 import sys
+from typing import NamedTuple
 
 sys.dont_write_bytecode = True
 
@@ -86,6 +87,14 @@ STATX_FLAGS = {
     "STATX_DIO_READ_ALIGN": 0x20000,
 }
 TRACE_TIMESTAMP = r"[0-9]+\.[0-9]{6}"
+
+
+class SparseRead(NamedTuple):
+    line: int
+    started: Decimal
+    completed: Decimal
+    requested: int
+    returned: int
 
 
 def require(condition, message):
@@ -318,7 +327,7 @@ def trace_lines(receipt, summary, row):
     return lines
 
 
-def check_read_metadata(lines, row, path, size, *, eof_time=None):
+def check_read_metadata(lines, row, path, size, *, eof_read=None):
     case = row["case"]
     escaped = re.escape(path)
     cwd = re.escape(row["cwd"])
@@ -348,10 +357,13 @@ def check_read_metadata(lines, row, path, size, *, eof_time=None):
         flags = result["flags"].split("|")
         require((result["pathname"] is None) == ("AT_EMPTY_PATH" in flags),
                 f"{location}: metadata pathname and AT_EMPTY_PATH disagree")
-        if eof_time is None or (result["pathname"] and "AT_SYMLINK_NOFOLLOW" not in flags and
-                                Decimal(match["time"]) >= eof_time):
+        if eof_read is not None:
+            require(number > eof_read.line, f"{location}: tail metadata appears before the EOF read in the trace")
+            require(Decimal(match["time"]) > eof_read.completed,
+                    f"{location}: tail metadata must start after EOF read completion ({eof_read.completed})")
+        if eof_read is None or (result["pathname"] and "AT_SYMLINK_NOFOLLOW" not in flags):
             witnessed = True
-    purpose = "metadata" if eof_time is None else "followed metadata after the sparse EOF probe"
+    purpose = "metadata" if eof_read is None else "followed metadata after EOF read completion"
     require(witnessed, f"{case}: {path} has no successful {purpose}")
 
 
@@ -362,30 +374,35 @@ def check_reads(lines, row, size):
     assert fixture["sparse"]["st_size"] == size and fixture["sparse"]["st_blocks"] == 0
     calls = []
     read_call = re.compile(rf"({TRACE_TIMESTAMP})\s+read\([0-9]+<{re.escape(path)}>, (.*)")
-    read_result = re.compile(rf'""(?:\.\.\.)?, ([0-9]+)\)\s+= ([0-9]+) <{TRACE_TIMESTAMP}>')
+    read_result = re.compile(rf'""(?:\.\.\.)?, ([0-9]+)\)\s+= ([0-9]+) <({TRACE_TIMESTAMP})>')
     for number, line in enumerate(lines, 1):
         call = read_call.fullmatch(line)
         if call:
             result = read_result.fullmatch(call[2])
             require(result is not None, f"{row['case']}: trace line {number}: expected successful sparse read")
-            calls.append((Decimal(call[1]), *map(int, result.groups())))
+            started = Decimal(call[1])
+            requested, returned, duration = result.groups()
+            # strace -ttt logs entry time and -T retains elapsed time on merged lines.
+            calls.append(SparseRead(number, started, started + Decimal(duration), int(requested), int(returned)))
     whole, tail = divmod(size, block)
     read_sizes = [(block, block)] * whole + ([(tail, tail)] if tail else []) + [(1, 0)]
     passes = 1 if row["case"] == "bytes-over" else 2
-    require([(want, got) for _, want, got in calls] == read_sizes * passes,
+    require([(call.requested, call.returned) for call in calls] == read_sizes * passes,
             f"{row['case']}: read size, order or EOF probe mismatch")
     proof = []
     for start in range(0, len(calls), len(read_sizes)):
         group = calls[start:start+len(read_sizes)]
-        proof.append({"read_bytes": sum(got for _, _, got in group),
-                      "read_calls": len(group), "first_read_unix": str(group[0][0]),
-                      "eof_probe_unix": str(group[-1][0]),
-                      "observed_span_seconds": float(group[-1][0] - group[0][0])})
+        eof_read = group[-1]
+        proof.append({"read_bytes": sum(call.returned for call in group),
+                      "read_calls": len(group), "first_read_unix": str(group[0].started),
+                      "eof_probe_unix": str(eof_read.started),
+                      "eof_probe_completed_unix": str(eof_read.completed),
+                      "observed_span_seconds": float(eof_read.started - group[0].started)})
     check_read_metadata(lines, row, path, size)
     if passes == 1:
         after = fixture["tail"]["path"]
         assert fixture["tail"]["st_size"] == 1
-        check_read_metadata(lines, row, after, 1, eof_time=calls[-1][0])
+        check_read_metadata(lines, row, after, 1, eof_read=calls[-1])
         require(not any(after in line and re.search(r"\b(openat|read)\(", line) for line in lines),
                 f"{row['case']}: tail file was opened or read")
     return proof
