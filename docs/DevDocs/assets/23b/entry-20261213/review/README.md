@@ -1076,3 +1076,16 @@ Windows 和 WSL 独立重跑 `verify.py` 均退出 0。Windows 报告 `offline=o
 - **C48 · 中，开放。** 在临时收据中，把 `lookups-over` 的一条 `statx` 见证改为 `openat`，保留同一路径和 `ENOENT`，重算分片摘要后核验仍退出 0。该用例仅跟踪 `execve`、`statx`、`newfstatat`。查找核验按路径和结果计数，应先检查系统调用种类与路径参数。现有原始见证已在 REVIEW-15 独立复算，仍可采纳为受限证据。[查找核验](../../../23c/entry-20261215/r8-admit/verify.py#L367) · [命令检查](../../../23c/entry-20261215/r8-admit/verify.py#L459)
 
 workspace gates `50523929444` 仍在运行，结论待回填。R8 仍为 `partially_closed`，本批实际 CLI 覆盖限 WSL SUB。R2、R3、R5 的高风险阻断及 R4、R7 的证据缺口仍在。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50523929444) · [结构化复审](review.json)
+
+## 23C-REVIEW-15c · 2026-12-20 · b85fcf08
+
+**C46、C48 关闭。新增 C49（中）和 C50（低）。** 本轮复核 `b85fcf08`，原始 `c9aa38fd` 的 60 份收据和日志逐字节一致，重算的 48 项摘要均匹配，其中有 16 个 trace 分片。目录共 75 个文件、4,172,785 B，最大文件 364,741 B。三份 Python 脚本及新增核验日志使用 LF，两平台语法检查和提交差异检查通过。已确认旧候选工作根、收据、strace 解包目录和本轮临时目录已清理。共享 Cargo target 位于仓库外。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json)
+
+Windows 与 WSL 的 `verify.py` 均退出 0 并输出 `status=ok`，Windows 明确标记实盘 `not_run`。WSL 实盘匹配 2,554 个文件、298 个目录、1 个跳过别名、2,853 节点与 1,782,229,376 B。两平台各完成 15 项回归，包括 13 项拒绝和两项通过对照。本轮执行收据核验，CLI 矩阵沿用 REVIEW-15 原件。[Windows 核验](../../../23c/entry-20261215/r8-admit/verify-fixb-windows.log) · [WSL 核验](../../../23c/entry-20261215/r8-admit/verify-fixb-wsl.log) · [回归脚本](../../../23c/entry-20261215/r8-admit/verify-regressions.py)
+
+- **C46 · 关闭。** 复现说明要求使用含 FIX-15b 的检出，并说明 `c9aa38fd` 的旧核验器会拒绝从其检出产生的收据。WSL 隔离执行 `9469204e` 的探针输入检查通过，`b85fcf08` 的实际检出也通过。两平台接受生产输入等价的 `checkout_head=c9aa38fd`，拒绝 `2e620d96`。[复现命令](../../../23c/entry-20261215/r8-admit/commands.md)
+- **C48 · 关闭。** 原 `statx→openat` 反例在两平台均退出 1，诊断为 `unexpected lookup syscall openat`。Windows 额外对照也拒绝了错误 core、首行移位、错误 cwd、非预期库路径、`EACCES` 和相邻不同路径探测互换。[查找核验](../../../23c/entry-20261215/r8-admit/verify.py#L329)
+- **C49 · 中，开放。** 临时收据把 `lookups-over.trace-00.log.gz` 第 135 行的首个末根命中从普通 8 B 文件改为 4,096 B 目录，保留返回值 0 并重算摘要，核验仍报 `status=ok`。成功元数据改成 `{}` 也通过。产品解析用 `path.is_file()` 判定候选，核验应在计入命中前验证元数据的类型和夹具尺寸。原件的该条命中是普通 8 B 文件。[元数据核验](../../../23c/entry-20261215/r8-admit/verify.py#L337) · [产品查找](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L200)
+- **C50 · 低，开放。** 临时收据只将 `lookups-over` 第 8 行的查找时间改为 `1.000000` 并重算摘要。该值早于同一见证的候选 `execve` 时间 `1797696429.090091`，核验仍通过。三份原始查找见证的时间戳均未出现倒序。自动核验还需检查查找与候选启动的时间关系。[时间戳匹配](../../../23c/entry-20261215/r8-admit/verify.py#L329)
+
+上轮 workspace gates `50523929444` 已通过，本轮 `50527080565` 仍在运行，结论待回填。C49/C50 影响对可变 trace 的自动核验，原始 WSL SUB 收据继续作为 23C 受限证据。R8 为 `partially_closed`，R2/R3/R5 的高风险阻断及 R4/R7 的证据缺口继续开放。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50527080565) · [结构化复审](review.json)

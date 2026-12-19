@@ -1,4 +1,4 @@
-"""Replay REVIEW-15 and REVIEW-15b receipt mutations in temporary copies."""
+"""Replay REVIEW-15 through REVIEW-15c receipt mutations in temporary copies."""
 
 import argparse
 import gzip
@@ -99,18 +99,40 @@ def wrong_inline_stdout(receipt, summary, rows):
     changed_stdout(receipt, summary, rows)
 
 
-def wrong_lookup_syscall(receipt, summary, rows):
+def rewrite_lookup_line(receipt, summary, rows, number, pattern, replacement):
     path = receipt / rows["lookups-over"]["trace"]["files"][0]
-    trace = gzip.decompress(path.read_bytes())
-    changed, count = re.subn(
-        rb'(?m)^([0-9]+\.[0-9]+ )statx\((AT_FDCWD<[^>]+>, "[^"]+/libxiao_r8_admit_hit\.so"), '
-        rb'[^\n]+\) (= -1 ENOENT [^\n]+)$',
-        rb"\1openat(\2, O_RDONLY|O_CLOEXEC) \3", trace, count=1,
-    )
-    if count != 1:
-        raise RuntimeError("missing lookups-over statx ENOENT witness")
-    path.write_bytes(gzip.compress(changed, mtime=0))
+    lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
+    index = number - 1
+    changed, count = re.subn(pattern, replacement, lines[index], count=1)
+    if count != 1 or changed == lines[index]:
+        raise RuntimeError(f"lookups-over trace line {number} did not match the mutation")
+    lines[index] = changed
+    path.write_bytes(gzip.compress(b"".join(lines), mtime=0))
     reindex(summary, path)
+
+
+def wrong_lookup_syscall(receipt, summary, rows):
+    rewrite_lookup_line(
+        receipt, summary, rows, 8,
+        rb'^([0-9]+\.[0-9]+ )statx\((AT_FDCWD<[^>]+>, "[^"]+/libxiao_r8_admit_hit\.so"), '
+        rb'[^\n]+\) (= -1 ENOENT [^\n]+)$',
+        rb"\1openat(\2, O_RDONLY|O_CLOEXEC) \3",
+    )
+
+
+def wrong_lookup_metadata(receipt, summary, rows, *, directory):
+    rewrite_lookup_line(
+        receipt, summary, rows, 135,
+        rb'(?<=", AT_STATX_SYNC_AS_STAT, STATX_ALL, )\{([^{}]*)stx_mode=S_IFREG\|0644, stx_size=8, \.\.\.\}'
+        rb"(?=\) = 0 )",
+        rb"{\1stx_mode=S_IFDIR|0755, stx_size=4096, ...}" if directory else b"{}",
+    )
+
+
+def wrong_lookup_time(receipt, summary, rows, *, reversed_order):
+    # The line 9 mutation stays after execve and falls 1 us before line 8.
+    number, timestamp = (9, b"1797696483.616505") if reversed_order else (8, b"1.000000")
+    rewrite_lookup_line(receipt, summary, rows, number, rb"^[0-9]+\.[0-9]{6}(?= statx\()", timestamp)
 
 
 def replay(base, label, mutate, expected, diagnosis="", optimize=False):
@@ -166,6 +188,14 @@ def main():
          1, "differs in production inputs"),
         ("C48-lookup-statx-replaced-by-openat", wrong_lookup_syscall,
          1, "unexpected lookup syscall openat"),
+        ("C49-lookup-directory-hit", lambda r, s, rows: wrong_lookup_metadata(r, s, rows, directory=True),
+         1, "trace line 135: statx success requires regular file metadata"),
+        ("C49-lookup-empty-metadata", lambda r, s, rows: wrong_lookup_metadata(r, s, rows, directory=False),
+         1, "trace line 135: statx success requires regular file metadata"),
+        ("C50-lookup-before-execve", lambda r, s, rows: wrong_lookup_time(r, s, rows, reversed_order=False),
+         1, "trace line 8: timestamp precedes candidate core execve"),
+        ("C50-lookup-reversed-time", lambda r, s, rows: wrong_lookup_time(r, s, rows, reversed_order=True),
+         1, "trace line 9: timestamp moved backwards"),
     ]
     with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
         for scenario in scenarios:

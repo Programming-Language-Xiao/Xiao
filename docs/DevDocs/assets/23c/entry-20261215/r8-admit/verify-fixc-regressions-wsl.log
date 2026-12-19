@@ -1,0 +1,98 @@
+probe.checked_checkout('/mnt/d/Program Dev/Git/ucrt64/bin/git.exe'): accepted checkout_head=b85fcf089fae7beb38e9f8fb6f30b385409fff8b
+
+C42-bad-archive-and-stage
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C42-bad-archive-and-stage
+exit=1
+verification failed: source archive SHA-256 mismatch
+
+C42-optimized-bad-receipt
++ /usr/bin/python3 -B -O /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C42-optimized-bad-receipt
+exit=1
+verification requires Python without optimization
+
+C43-candidate-fixed-root
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C43-candidate-fixed-root
+exit=1
+verification failed: candidate 64 manifest differs from the expected fixed roots or fields
+
+C43-missing-resolved-target
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C43-missing-resolved-target
+exit=1
+verification failed: fixed inventory differs from the archived paths, entries or sizes
+
+C43-fabricated-directory
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C43-fabricated-directory
+exit=1
+verification failed: fixed inventory differs from the archived paths, entries or sizes
+
+C44-unindexed-trace
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C44-unindexed-trace
+exit=1
+verification failed: trace shard coverage mismatch between disk, artifact index and case records
+
+C44-nonempty-stderr
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C44-nonempty-stderr
+exit=1
+verification failed: roots-64: CLI stderr must be empty
+
+C44-archived-stdout
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C44-archived-stdout
+exit=1
+verification failed: roots-64: archived CLI stdout differs
+
+C44-inline-streams
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C44-inline-streams
+exit=0
+{"status": "ok", "cases": 10, "byte_reads": {"bytes-over": [{"read_bytes": 2147483648, "read_calls": 32769, "first_read_unix": "1797695974.946772", "eof_probe_unix": "1797695992.687432", "observed_span_seconds": 17.74066}], "bytes-exact": [{"read_bytes": 365254272, "read_calls": 5575, "first_read_unix": "1797696121.695778", "eof_probe_unix": "1797696124.637832", "observed_span_seconds": 2.942054}, {"read_bytes": 365254272, "read_calls": 5575, "first_read_unix": "1797696177.926355", "eof_probe_unix": "1797696180.491071", "observed_span_seconds": 2.564716}]}, "lookup_probes": {"ordinary_per_evaluation": 98, "late_hits": 511, "padding": 30, "named_syscall_witnesses": {"lookups-all-missing": 130, "lookups-65536": 130879, "lookups-over": 65440}}, "receipt_files_hashed": 48, "trace_files_hashed": 16, "checkout_head": "c5f339ee352b0786019746f634f5d513a3866022", "fixed_inventory": {"offline": "ok", "live": {"status": "ok", "roots": 2, "files_hashed": 2554, "directories": 298, "skipped_aliases": 1, "bytes": 1782229376, "nodes": 2853}}}
+
+C44-inline-stdout-mismatch
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C44-inline-stdout-mismatch
+exit=1
+verification failed: roots-64: inline CLI streams differ from the raw logs
+
+C45-runtime-override
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C45-runtime-override
+exit=1
+verification failed: CLI environment overrides mismatch
+
+C45-roots-65-filter
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C45-roots-65-filter
+exit=1
+verification failed: roots-65: trace argv or -P filter mismatch
+
+C46-equivalent-checkout
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C46-equivalent-checkout
+exit=0
+{"status": "ok", "cases": 10, "byte_reads": {"bytes-over": [{"read_bytes": 2147483648, "read_calls": 32769, "first_read_unix": "1797695974.946772", "eof_probe_unix": "1797695992.687432", "observed_span_seconds": 17.74066}], "bytes-exact": [{"read_bytes": 365254272, "read_calls": 5575, "first_read_unix": "1797696121.695778", "eof_probe_unix": "1797696124.637832", "observed_span_seconds": 2.942054}, {"read_bytes": 365254272, "read_calls": 5575, "first_read_unix": "1797696177.926355", "eof_probe_unix": "1797696180.491071", "observed_span_seconds": 2.564716}]}, "lookup_probes": {"ordinary_per_evaluation": 98, "late_hits": 511, "padding": 30, "named_syscall_witnesses": {"lookups-all-missing": 130, "lookups-65536": 130879, "lookups-over": 65440}}, "receipt_files_hashed": 48, "trace_files_hashed": 16, "checkout_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993", "fixed_inventory": {"offline": "ok", "live": {"status": "ok", "roots": 2, "files_hashed": 2554, "directories": 298, "skipped_aliases": 1, "bytes": 1782229376, "nodes": 2853}}}
+
+C46-changed-input-checkout
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C46-changed-input-checkout
+exit=1
+verification failed: checkout_head 2e620d96eda67ad84ffadf9f42f412ade4ad9a1c: unavailable or differs in production inputs
+
+C48-lookup-statx-replaced-by-openat
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C48-lookup-statx-replaced-by-openat
+exit=1
+verification failed: lookups-over: lookup trace line 8: unexpected lookup syscall openat
+
+C49-lookup-directory-hit
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C49-lookup-directory-hit
+exit=1
+verification failed: lookups-over: lookup trace line 135: statx success requires regular file metadata (stx_mode=S_IFREG)
+
+C49-lookup-empty-metadata
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C49-lookup-empty-metadata
+exit=1
+verification failed: lookups-over: lookup trace line 135: statx success requires regular file metadata (stx_mode=S_IFREG)
+
+C50-lookup-before-execve
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C50-lookup-before-execve
+exit=1
+verification failed: lookups-over: lookup trace line 8: timestamp precedes candidate core execve
+
+C50-lookup-reversed-time
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py --receipt /tmp/xiao-r8-admit-fix15-557hhm40/C50-lookup-reversed-time
+exit=1
+verification failed: lookups-over: lookup trace line 9: timestamp moved backwards
+
+19 cases met their expected results; temporary receipts removed

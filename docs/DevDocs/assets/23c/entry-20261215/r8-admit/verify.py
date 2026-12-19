@@ -59,7 +59,8 @@ TRACES = {
 PROBE_FILES = ("summary.json", "baseline-miss.identity.json", "verify.py")
 ORDINARY_LIBS = ("gcc_s", "util", "rt", "pthread", "m", "dl", "c")
 EMPTY = hashlib.sha256(b"").hexdigest()
-EMPTY_AR = hashlib.sha256(b"!<arch>\n").hexdigest()
+EMPTY_AR = hashlib.sha256(PROBE["ARCHIVE"]).hexdigest()
+EMPTY_AR_BYTES = len(PROBE["ARCHIVE"])
 
 
 def require(condition, message):
@@ -326,10 +327,22 @@ def check_reads(lines, row, size):
     return proof
 
 
+def check_lookup_metadata(buffer, syscall, location):
+    # strace uses stx_* for statx and st_* for newfstatat.
+    prefix = "stx" if syscall == "statx" else "st"
+    fields = buffer[1:-1]
+    modes = re.findall(rf"(?:^|,)\s*{prefix}_mode=([^,]*)", fields)
+    sizes = re.findall(rf"(?:^|,)\s*{prefix}_size=([^,]*)", fields)
+    require(len(modes) == 1 and re.fullmatch(r"S_IFREG(?:\|0[0-7]{0,4})?", modes[0]),
+            f"{location}: {syscall} success requires regular file metadata ({prefix}_mode=S_IFREG)")
+    require(sizes == [str(EMPTY_AR_BYTES)],
+            f"{location}: {syscall} success requires {prefix}_size={EMPTY_AR_BYTES}")
+
+
 def lookup_witnesses(lines, row, core, expected_results):
     name = row["case"]
     call = re.compile(
-        r"[0-9]+\.[0-9]{6}\s+(?P<syscall>[a-z][a-z0-9_]*)\((?P<args>.*)\)"
+        r"(?P<timestamp>[0-9]+\.[0-9]{6})\s+(?P<syscall>[a-z][a-z0-9_]*)\((?P<args>.*)\)"
         r"\s+= (?P<result>0|-1 ENOENT \([^()]*\)) <[0-9]+\.[0-9]{6}>"
     )
     cwd = re.escape(row["cwd"])
@@ -347,18 +360,25 @@ def lookup_witnesses(lines, row, core, expected_results):
         location = f"{name}: lookup trace line {number}"
         match = call.fullmatch(line)
         require(match is not None, f"{location}: malformed syscall")
+        timestamp = Decimal(match["timestamp"])
         syscall = match["syscall"]
         success = match["result"] == "0"
         if number == 1:
             require(syscall == "execve" and success and exec_args.fullmatch(match["args"]),
                     f"{location}: expected successful candidate core execve")
+            execve_time = previous_time = timestamp
             continue
+        require(timestamp >= execve_time, f"{location}: timestamp precedes candidate core execve")
+        require(timestamp >= previous_time, f"{location}: timestamp moved backwards")
+        previous_time = timestamp
         require(syscall in metadata, f"{location}: unexpected lookup syscall {syscall}")
         args = metadata[syscall].fullmatch(match["args"])
         require(args is not None, f"{location}: unexpected {syscall} arguments")
         path = args["path"]
         require(expected_results.get(path) is success and args["buffer"].startswith("{") == success,
                 f"{location}: unexpected lookup pathname or result: {path}")
+        if success:
+            check_lookup_metadata(args["buffer"], syscall, location)
         require(pending_nofollow in (None, path), f"{location}: missing metadata follow-up")
         if args["flags"].endswith("AT_SYMLINK_NOFOLLOW"):
             require(success, f"{location}: unexpected nofollow failure")
@@ -407,7 +427,7 @@ def check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inven
         assert (f["late_hits"], f["padding_hits"], f["missing_refs"]) == (
             (0, 0, 513) if control else (repeats, 1, int(over)))
         assert f["pad_root"] + "/" + f["pad_archive"] == pad_names[-1]
-        assert f["empty_archive_bytes"] == 8
+        require(f["empty_archive_bytes"] == EMPTY_AR_BYTES, f"{name}: wrong fixture archive size")
         script_values[name] = digest(script.encode())
         hit_tier = [(p, p == hit_names[-1]) for p in hit_names]
         pad_tier = [(p, p == pad_names[-1]) for p in pad_names]

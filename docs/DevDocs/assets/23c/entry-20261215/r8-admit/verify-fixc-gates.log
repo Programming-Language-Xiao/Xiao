@@ -1,0 +1,38 @@
+$ windows python -m py_compile probe.py verify.py verify-regressions.py
+3.12.10 py_compile: ok
+exit=0
+
+$ wsl python -m py_compile probe.py verify.py verify-regressions.py
+3.14.4 py_compile: ok
+exit=0
+
+$ lookup_witnesses format controls using the archived statx line and synthesized newfstatat output
+statx: regular 8 B fixture metadata accepted
+statx: regular file with wrong size rejected: lookups-over: lookup trace line 2: statx success requires stx_size=8
+statx: missing size field rejected: lookups-over: lookup trace line 2: statx success requires stx_size=8
+newfstatat: regular 8 B fixture metadata accepted
+newfstatat: regular file with wrong size rejected: lookups-over: lookup trace line 2: newfstatat success requires st_size=8
+newfstatat: missing size field rejected: lookups-over: lookup trace line 2: newfstatat success requires st_size=8
+equal timestamps accepted
+exit=0
+
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:usedocs
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:layout
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+$ git diff --check
+exit=0
+
+$ git diff --cached --check
+exit=0

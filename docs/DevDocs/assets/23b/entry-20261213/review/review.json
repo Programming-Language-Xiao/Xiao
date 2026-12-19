@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "9469204ed1061cf3f4f0b1f7dc3a731953498811",
+  "reviewed_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The archived WSL r8-admit receipts retain restricted 23C acceptance. The committed verifier and 14 regression cases per platform were rerun. C42-C45 and C47 are closed. C46 retains a documented historical checkout gap, and C48 records a trace validation gap.",
+  "observation_delta": "The original WSL quota receipts retain restricted 23C acceptance. Windows and WSL verification and 15 regressions per host were rerun. C46 and C48 are closed. C49 and C50 record accepted inconsistencies in successful lookup metadata and timestamps.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O, whole-build hard RSS/deadline and the C46 replay and C48 trace validation gaps remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O, whole-build hard RSS/deadline and the C49 metadata and C50 trace timing validation gaps remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -4759,6 +4759,105 @@
         "R7",
         "R8"
       ]
+    },
+    {
+      "reviewed_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "9469204ed1061cf3f4f0b1f7dc3a731953498811",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "date": "2026-12-20",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_admit_c46_c48_reassessment",
+      "accepted_as": "restricted_23c_evidence",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "closed",
+        "C43": "closed",
+        "C44": "closed",
+        "C45": "closed",
+        "C46": "closed",
+        "C47": "closed",
+        "C48": "closed",
+        "C49": "remains",
+        "C50": "remains"
+      },
+      "findings_closed": [
+        "C46",
+        "C48"
+      ],
+      "findings_opened": [
+        "C49",
+        "C50"
+      ],
+      "remaining_medium": [
+        "C49"
+      ],
+      "remaining_low": [
+        "C50"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ]
     }
   ],
   "reviewed_commits": [
@@ -4837,7 +4936,8 @@
     "8d7aa2b2",
     "c5f339ee",
     "c9aa38fd",
-    "9469204e"
+    "9469204e",
+    "b85fcf08"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -5627,21 +5727,18 @@
     {
       "id": "C46",
       "severity": "low",
-      "status": "partially_closed",
+      "status": "closed",
       "type": "admit_replay_checkout_head_incompatible_with_evidence_commit",
-      "location": "r8-admit/probe.py:63-89, r8-admit/verify.py:513-520, r8-admit/commands.md:3",
+      "location": "r8-admit/commands.md:3-10, r8-admit/probe.py:63-89",
       "condition": "The documented replay starts at the evidence commit c9aa38fd.",
       "minimal_repro": "At c9aa38fd the probe's scoped source comparison against c5f339ee exits 0, and the probe records the live checkout_head. Set checkout_head accordingly in a temporary receipt. The verifier exits 1.",
       "impact": "The documented sequence cannot round-trip from the evidence checkout although the producing archive and live build inputs agree.",
       "suggested_fix": "Verify later checkout input equivalence or document a producing checkout with the new scripts available.",
-      "current_blocks": [
-        "documented_replay_from_c9aa38fd"
-      ],
+      "current_blocks": [],
       "blocks_acceptance": false,
       "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
-      "assessment": "The fixed verifier accepts a c9aa38fd checkout_head and rejects 2e620d96. WSL checks actual HEAD 9469204e successfully. The old verifier at a clean c9aa38fd checkout rejects the c9aa38fd replay receipt, while the 9469204e verifier accepts it.",
-      "remaining": "The documented direct replay from c9aa38fd selects the old scripts. Use a checkout with the fixes or document how to supply the fixed scripts.",
-      "reassessed_at_head": "9469204ed1061cf3f4f0b1f7dc3a731953498811",
+      "assessment": "The commands require a checkout with the fixed scripts and identify c9aa38fd as the historical evidence checkout. The WSL checkout guard passed at b85fcf08 and in an isolated 9469204e checkout. Receipt regression accepts an equivalent c9aa38fd input and rejects changed production inputs at 2e620d96.",
+      "reassessed_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
       "reassessed_scope": "commit"
     },
     {
@@ -5664,18 +5761,53 @@
     {
       "id": "C48",
       "severity": "medium",
-      "status": "remains",
+      "status": "closed",
       "type": "lookup_witness_syscall_kind_not_validated",
-      "location": "r8-admit/verify.py:367-379, :459-467",
+      "location": "r8-admit/verify.py:329-371, :409-434",
       "condition": "A received lookup witness names a syscall outside the recorded trace set.",
       "minimal_repro": "In a temporary receipt, replace one statx lookup failure in lookups-over.trace-00.log.gz with an openat record retaining the same path and ENOENT. Recompute the shard digest in summary.artifacts. The verifier exits 0 and reports status=ok.",
       "impact": "The parser counts a path and return status without checking that the named event is an allowed metadata syscall. A contradictory trace can pass automatic validation. The original named witnesses were independently checked in REVIEW-15.",
       "suggested_fix": "Require a supported metadata syscall and the expected path argument shape before counting each witness.",
-      "current_blocks": [
-        "automatic_lookup_witness_semantic_validation"
-      ],
+      "current_blocks": [],
       "blocks_acceptance": false,
-      "discovered_at_head": "9469204ed1061cf3f4f0b1f7dc3a731953498811"
+      "discovered_at_head": "9469204ed1061cf3f4f0b1f7dc3a731953498811",
+      "assessment": "The first row must be the successful candidate execve. Later named rows are bound to statx or newfstatat with the permitted path and result. The historical reindexed openat substitution exits 1 on Windows and WSL. Separate core, cwd, library path, result and textual-order controls fail. Metadata content and timestamp checks remain tracked under C49 and C50.",
+      "reassessed_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C49",
+      "severity": "medium",
+      "status": "remains",
+      "type": "lookup_success_metadata_does_not_prove_regular_file",
+      "location": "r8-admit/verify.py:337-361",
+      "condition": "An expected successful lookup has inconsistent or incomplete file metadata.",
+      "minimal_repro": "In an isolated receipt, change the first end-of-search fixture-61 hit on line 135 of lookups-over.trace-00.log.gz from S_IFREG and size 8 to S_IFDIR and size 4096, preserving the path and result 0. In a separate control replace the successful metadata body with an empty object. Recompute the index digest for each copy.",
+      "observed": "The full verifier exits 0 and reports status=ok for both copies.",
+      "impact": "The metadata check only identifies a braced result. A successful metadata call for a directory does not satisfy resolve_formats' regular-file condition. The original hit shows a regular 8-byte archive.",
+      "suggested_fix": "Parse statx and newfstatat metadata on counted successful hits and verify the type and the expected fixture size.",
+      "blocks_acceptance": false,
+      "current_blocks": [
+        "automatic_regular_file_hit_verification"
+      ],
+      "discovered_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b"
+    },
+    {
+      "id": "C50",
+      "severity": "low",
+      "status": "remains",
+      "type": "lookup_timestamp_can_precede_candidate_exec",
+      "location": "r8-admit/verify.py:329-355",
+      "condition": "A named probe appears after execve in the trace text but has an earlier timestamp.",
+      "minimal_repro": "In an isolated copy of lookups-over.trace-00.log.gz, replace only the timestamp on line 8 with 1.000000 and update the artifact digest. The candidate execve timestamp in the same original trace is 1797696429.090091.",
+      "observed": "The full verifier exits 0 and reports status=ok. All three original lookup traces have nondecreasing timestamps.",
+      "impact": "The regex checks timestamp shape. The verification accepts timing that contradicts the claimed candidate process even while textual probe order is correct.",
+      "suggested_fix": "Check that retained candidate lookup times lie after the candidate execve. Cover the relevant ordering when checking the merged trace.",
+      "blocks_acceptance": false,
+      "current_blocks": [
+        "automatic_lookup_timing_consistency"
+      ],
+      "discovered_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -5736,9 +5868,11 @@
     "C43": "closed",
     "C44": "closed",
     "C45": "closed",
-    "C46": "partially_closed",
+    "C46": "closed",
     "C47": "closed",
-    "C48": "remains"
+    "C48": "closed",
+    "C49": "remains",
+    "C50": "remains"
   },
   "final_evidence_checks": {
     "macos": {
@@ -13551,6 +13685,197 @@
       "status": "in_progress",
       "conclusion": null,
       "checked_at_utc": "2026-12-19T18:46:41Z",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50523929444"
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_admit_c46_c48_reassessment": {
+    "reviewed_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "9469204ed1061cf3f4f0b1f7dc3a731953498811",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+    "verifier_fix_commit": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
+    "producing_snapshot_head": "c5f339ee352b0786019746f634f5d513a3866022",
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "original_files": 64,
+      "byte_preserved_original_files": 60,
+      "directory_files": 75,
+      "tracked_bytes": 4172785,
+      "largest_file": {
+        "name": "fixed-inventory.json",
+        "bytes": 364741
+      },
+      "indexed_receipt_digests": 48,
+      "trace_shards": 16,
+      "scripts_and_new_logs": "LF",
+      "product_and_prior_receipts_changed": false,
+      "diff_check_exit": 0,
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/probe.py": "06e2936493de4ec838113b1ebcce5ed6ce72c3d1fe52bfa3606079b0bcf47afb",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py": "6f9c116c1c4ee86a81315f30e01e74ce38c7825eaae447902db5984700ccd698",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py": "2a9bbac54281d32eda1bf4c2cfe1054af0899ea40978b8c2f475134da91920a2",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/commands.md": "184ba5b7946b90122d799324cb6a950772f31851abcf85a2e614d66b8d3e4105",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/README.md": "94a57a938451b5dd2febba62e788718dcaca8f3562f8d2ab2eafffad5f16d025",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/summary.json": "01c759ae4f3bc061f4c828b084cc96e783dcbc006da44f9140fb9871d81598dc",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixb-windows.log": "2b84f59ac230fb7c1c9da89d1752f529490af2006fc1731c3a4844d4b421a1ec",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixb-wsl.log": "519c9d1318d73476c3c945b334581b9427bc107959c28372f14acf9315766403",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixb-regressions-windows.log": "e59c700373b1659eebbfcd18cbfa01c504a4def81d22b22bca6de0c068815412",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixb-regressions-wsl.log": "d3ed90c3cc3c3b75f962d722be1435c0e3317f7e91d3f6c7606cafbc65d91c8e",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixb-gates.log": "f8cb2877c53942d604ccb292565a46b2bfbe930a76a5eb2ccbc02dd817a714cd"
+      }
+    },
+    "reruns": {
+      "windows": {
+        "verify_exit": 0,
+        "inventory": {
+          "offline": "ok",
+          "live": {
+            "status": "not_run",
+            "reason": "requires WSL Linux x86_64 fixed roots"
+          }
+        },
+        "regressions_exit": 0,
+        "cases": 15,
+        "negative_expectations": 13,
+        "positive_controls": 2,
+        "openat_fixture_exit": 1
+      },
+      "wsl": {
+        "verify_exit": 0,
+        "inventory": {
+          "offline": "ok",
+          "live": {
+            "status": "ok",
+            "roots": 2,
+            "files_hashed": 2554,
+            "directories": 298,
+            "skipped_aliases": 1,
+            "bytes": 1782229376,
+            "nodes": 2853
+          }
+        },
+        "regressions_exit": 0,
+        "cases": 15,
+        "negative_expectations": 13,
+        "positive_controls": 2,
+        "openat_fixture_exit": 1,
+        "actual_probe_checkout_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
+        "isolated_probe_guard_9469204e_exit": 0
+      },
+      "isolated_windows_reindexed_trace_controls": {
+        "original": 0,
+        "wrong_core": 1,
+        "execve_not_first": 1,
+        "unexpected_openat": 1,
+        "wrong_cwd": 1,
+        "unexpected_library_path": 1,
+        "disallowed_errno": 1,
+        "swapped_path_order": 1,
+        "successful_hit_is_directory": 0,
+        "successful_hit_has_empty_metadata": 0,
+        "lookup_timestamp_precedes_execve": 0
+      },
+      "wsl_old_workspace_receipt_and_extracted_strace_absent": true,
+      "review_temporary_directories_removed": true,
+      "shared_cargo_target_outside_repository": true,
+      "full_cli_matrix_rerun": false
+    },
+    "C46": {
+      "status": "closed",
+      "location": "r8-admit/commands.md:3-10, r8-admit/probe.py:63-89",
+      "assessment": "The commands require a checkout with the fixed scripts and identify c9aa38fd as the historical evidence checkout. The WSL checkout guard passed at b85fcf08 and in an isolated 9469204e checkout. Receipt regression accepts an equivalent c9aa38fd input and rejects changed production inputs at 2e620d96."
+    },
+    "C48": {
+      "status": "closed",
+      "location": "r8-admit/verify.py:329-371, :409-434",
+      "assessment": "The first row must be the successful candidate execve. Later named rows are bound to statx or newfstatat with the permitted path and result. The historical reindexed openat substitution exits 1 on Windows and WSL. Separate core, cwd, library path, result and textual-order controls fail. Metadata content and timestamp checks remain tracked under C49 and C50."
+    },
+    "C49": {
+      "id": "C49",
+      "severity": "medium",
+      "status": "remains",
+      "type": "lookup_success_metadata_does_not_prove_regular_file",
+      "location": "r8-admit/verify.py:337-361",
+      "condition": "An expected successful lookup has inconsistent or incomplete file metadata.",
+      "minimal_repro": "In an isolated receipt, change the first end-of-search fixture-61 hit on line 135 of lookups-over.trace-00.log.gz from S_IFREG and size 8 to S_IFDIR and size 4096, preserving the path and result 0. In a separate control replace the successful metadata body with an empty object. Recompute the index digest for each copy.",
+      "observed": "The full verifier exits 0 and reports status=ok for both copies.",
+      "impact": "The metadata check only identifies a braced result. A successful metadata call for a directory does not satisfy resolve_formats' regular-file condition. The original hit shows a regular 8-byte archive.",
+      "suggested_fix": "Parse statx and newfstatat metadata on counted successful hits and verify the type and the expected fixture size.",
+      "blocks_acceptance": false,
+      "current_blocks": [
+        "automatic_regular_file_hit_verification"
+      ],
+      "discovered_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b"
+    },
+    "C50": {
+      "id": "C50",
+      "severity": "low",
+      "status": "remains",
+      "type": "lookup_timestamp_can_precede_candidate_exec",
+      "location": "r8-admit/verify.py:329-355",
+      "condition": "A named probe appears after execve in the trace text but has an earlier timestamp.",
+      "minimal_repro": "In an isolated copy of lookups-over.trace-00.log.gz, replace only the timestamp on line 8 with 1.000000 and update the artifact digest. The candidate execve timestamp in the same original trace is 1797696429.090091.",
+      "observed": "The full verifier exits 0 and reports status=ok. All three original lookup traces have nondecreasing timestamps.",
+      "impact": "The regex checks timestamp shape. The verification accepts timing that contradicts the claimed candidate process even while textual probe order is correct.",
+      "suggested_fix": "Check that retained candidate lookup times lie after the candidate execve. Cover the relevant ordering when checking the merged trace.",
+      "blocks_acceptance": false,
+      "current_blocks": [
+        "automatic_lookup_timing_consistency"
+      ],
+      "discovered_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b"
+    },
+    "findings_closed": [
+      "C46",
+      "C48"
+    ],
+    "new_findings": [
+      "C49",
+      "C50"
+    ],
+    "remaining_medium": [
+      "C49"
+    ],
+    "remaining_low": [
+      "C50"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, script-reference and standalone input limits, blocking I/O, whole-build hard RSS/deadline and evidence-verifier findings."
+      ]
+    },
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50527080565,
+      "head_sha": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
+      "status": "in_progress",
+      "conclusion": null,
+      "checked_at_utc": "2026-12-19T19:09:20Z",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50527080565"
+    },
+    "prior_ci": {
+      "run": 50523929444,
+      "head_sha": "9469204ed1061cf3f4f0b1f7dc3a731953498811",
+      "status": "completed",
+      "conclusion": "success",
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50523929444"
     },
     "verdict": "restricted_23c_continuation_23d_documentation_only",
