@@ -326,6 +326,52 @@ def check_reads(lines, row, size):
     return proof
 
 
+def lookup_witnesses(lines, row, core, expected_results):
+    name = row["case"]
+    call = re.compile(
+        r"[0-9]+\.[0-9]{6}\s+(?P<syscall>[a-z][a-z0-9_]*)\((?P<args>.*)\)"
+        r"\s+= (?P<result>0|-1 ENOENT \([^()]*\)) <[0-9]+\.[0-9]{6}>"
+    )
+    cwd = re.escape(row["cwd"])
+    pathname = rf'AT_FDCWD(?:<{cwd}>)?, "(?P<path>[^"\\]+)", '
+    buffer = r"(?P<buffer>\{[^{}]*\}|0x[0-9a-f]+)"
+    metadata = {
+        "statx": re.compile(pathname +
+                            r"(?P<flags>AT_STATX_SYNC_AS_STAT(?:\|AT_SYMLINK_NOFOLLOW)?), STATX_ALL, " + buffer),
+        "newfstatat": re.compile(pathname + buffer + r", (?P<flags>0|AT_SYMLINK_NOFOLLOW)"),
+    }
+    exec_args = re.compile(rf'"{re.escape(core)}", \[\.\.\.\], 0x[0-9a-f]+ /\* [0-9]+ vars? \*/')
+    named = []
+    pending_nofollow = None
+    for number, line in enumerate(lines, 1):
+        location = f"{name}: lookup trace line {number}"
+        match = call.fullmatch(line)
+        require(match is not None, f"{location}: malformed syscall")
+        syscall = match["syscall"]
+        success = match["result"] == "0"
+        if number == 1:
+            require(syscall == "execve" and success and exec_args.fullmatch(match["args"]),
+                    f"{location}: expected successful candidate core execve")
+            continue
+        require(syscall in metadata, f"{location}: unexpected lookup syscall {syscall}")
+        args = metadata[syscall].fullmatch(match["args"])
+        require(args is not None, f"{location}: unexpected {syscall} arguments")
+        path = args["path"]
+        require(expected_results.get(path) is success and args["buffer"].startswith("{") == success,
+                f"{location}: unexpected lookup pathname or result: {path}")
+        require(pending_nofollow in (None, path), f"{location}: missing metadata follow-up")
+        if args["flags"].endswith("AT_SYMLINK_NOFOLLOW"):
+            require(success, f"{location}: unexpected nofollow failure")
+            pending_nofollow = path
+            continue
+        pending_nofollow = None
+        item = (path, success)
+        if not success or not named or named[-1] != item:
+            named.append(item)
+    require(pending_nofollow is None, f"{name}: missing final metadata follow-up")
+    return named
+
+
 def check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inventory):
     fixed_names = {r["root"]: {file[0] for file in r["files"]} for r in fixed}
 
@@ -363,20 +409,6 @@ def check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inven
         assert f["pad_root"] + "/" + f["pad_archive"] == pad_names[-1]
         assert f["empty_archive_bytes"] == 8
         script_values[name] = digest(script.encode())
-        named = []
-        for line in trace_lines(receipt, summary, row):
-            found = re.search(r'"([^"]+/libxiao_r8_admit_(?:hit|pad|missing)\.(?:so|a))"', line)
-            if not found or "SYMLINK_NOFOLLOW" in line:
-                continue
-            path = found[1]
-            if re.search(r"\s+= -1 ENOENT\b", line):
-                named.append((path, False))
-            elif re.search(r"\s+= 0(?:\s|$)", line):
-                # Follow-up metadata reads of the resolved archive repeat the successful hit.
-                if not named or named[-1] != (path, True):
-                    named.append((path, True))
-            else:
-                raise AssertionError(line)
         hit_tier = [(p, p == hit_names[-1]) for p in hit_names]
         pad_tier = [(p, p == pad_names[-1]) for p in pad_names]
         # Each directory_identity pass hashes the existing pad/hit archives
@@ -397,6 +429,8 @@ def check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inven
             if item[1] and expected and expected[-1] == item:
                 continue
             expected.append(item)
+        core = summary["candidates"][row["candidate"]]["core_path"]
+        named = lookup_witnesses(trace_lines(receipt, summary, row), row, core, dict(raw_expected))
         require(named == expected, f"{name}: lookup path, order or result mismatch ({len(named)} probes)")
         probe_counts[name] = len(named)
     wrap = lookup_link["native"][-1]

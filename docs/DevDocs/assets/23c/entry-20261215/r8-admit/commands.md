@@ -1,6 +1,10 @@
 # 复现命令
 
-复现可从证据提交 `c9aa38fd` 或生产输入等价的后续提交运行。探针比较
+在 `codex/23a-ollvm-probe` 分支上使用包含本次 FIX-15b 的检出或工作树复跑。`9469204e` 已包含支持等价
+检出提交的探针和核验器。`c9aa38fd` 保存原始证据与旧脚本，该版本的核验器会拒绝
+`checkout_head=c9aa38fd` 的复跑收据。
+
+探针比较
 `.cargo/config.toml`、`core/rust`、`stdlib`、`cli/ts`、`package.json`、`bun.lock` 与语料文件的 Git 内容，
 检查对应工作树及旧 `r8-inventory` 输入，并记录实际 `checkout_head`。候选 core 始终取自下面列出的
 生产快照。把新收据写到全新的空临时目录，再通过 verify 的 `--receipt` 参数核验。
@@ -96,7 +100,9 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 ## 收据核验
 
 `verify.py` 用本地 Git 对象和收据核验固定归档、候选清单、旧证据、身份、缓存、CLI 原始流、
-16 个 trace 分片及其查找和读取序列。`checkout_head` 可为生产快照本身，也可为上述生产输入无差异的
+16 个 trace 分片及其查找和读取序列。查找见证要求首行为候选 core 的成功 `execve`，
+后续仅接受对预期合成库路径的 `statx` 或 `newfstatat`，并核对返回值及探测顺序。
+`checkout_head` 可为生产快照本身，也可为上述生产输入无差异的
 其他提交。核验入口要求关闭 Python 优化，`python -O` 会在读取收据前退出 1。
 
 Windows：
@@ -113,9 +119,9 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 ```
 
 Windows 输出 `fixed_inventory.offline=ok`、`live.status=not_run`。WSL 同时输出 `live.status=ok` 和实测库存统计。
-本次输出见 [Windows 核验](verify-fix-windows.log)、[WSL 核验](verify-fix-wsl.log)。
+本次输出见 [Windows 核验](verify-fixb-windows.log)、[WSL 核验](verify-fixb-wsl.log)。
 
-## REVIEW-15 反例
+## REVIEW-15 与 REVIEW-15b 反例
 
 以下命令在临时目录逐项修改收据副本，打印实际 argv、退出值及诊断，执行后清理副本。
 WSL 命令同时在真实检出上执行探针的输入检查。
@@ -125,9 +131,10 @@ python -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py
 wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao -- python3 -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py --checkout-git '/mnt/d/Program Dev/Git/ucrt64/bin/git.exe'
 ```
 
-两平台均通过 14 项断言。包含 `-O`、候选固定根和解析路径替换、虚构目录名、trace 索引缺项、
+两平台均通过 15 项断言。包含 `-O`、候选固定根和解析路径替换、虚构目录名、trace 索引缺项、
 原始 stderr 和 stdout 篡改、Runtime 路径与 `-P` 篡改、等价提交放行及生产输入变更拒绝。
-[Windows 日志](verify-fix-regressions-windows.log) · [WSL 日志](verify-fix-regressions-wsl.log)
+新增 C48 用例保留 `lookups-over` 见证的路径和 `ENOENT`，将 `statx` 改为 `openat` 并重算分片摘要，
+两平台均退出 1。[Windows 日志](verify-fixb-regressions-windows.log) · [WSL 日志](verify-fixb-regressions-wsl.log)
 
 ## 文档门禁与 Git 检查
 
@@ -138,4 +145,4 @@ bun run check:layout
 git -c core.safecrlf=false diff --check
 ```
 
-本次语法、门禁及 Git 检查输出见 [verify-fix-gates.log](verify-fix-gates.log)。
+本次语法、门禁及 Git 检查输出见 [verify-fixb-gates.log](verify-fixb-gates.log)。

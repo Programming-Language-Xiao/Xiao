@@ -72,9 +72,9 @@
   `strace -ff` 时 syscall 落在 worker 线程文件而主线程文件仅含 `execve`；本批最终使用 `strace -f -o <merged>`
   合并全部线程/子进程，探针按 PID 维护状态重组 `<unfinished ...>`/`<... resumed>` 被信号打断的 syscall，
   再按模式保留证据并剥离行首 PID。verify 会断言保留日志中不存在未重组的 `<unfinished`/`resumed>`。
-- 字节用例保留过滤后的 `read/openat/statx/...` 日志（`-P <core> -P <fixture-file>`）；查找用例记录
-  `execve/statx/newfstatat` 并按合成库名 `libxiao_r8_admit_(hit|pad|missing).(so|a)` 保留见证，verify
-  逐条重放探测顺序与结果。
+- 字节用例保留过滤后的 `read/openat/statx/...` 日志（`-P <core> -P <fixture-file>`）。查找用例保留
+  候选 core 的 `execve` 与合成库的 `statx` 或 `newfstatat`。核验器校验调用类型和路径参数后，
+  逐条比对探测顺序与结果。
 
 ## 实际 CLI 结果
 
@@ -199,6 +199,8 @@ strace/loader 进程）；另外按 `/proc/<pid>/exe == core` 单独记录 core 
     `git-status.log`。
   - 旧证据目录 `r8-inventory/` 未被修改：`verify.py` 校验其 `summary.json`、`baseline-miss.identity.json`、
     `verify.py` 与 HEAD 原始 blob（LF 规范化）一致，并调用旧 verifier 的 `check_receipt` 通过。
+  - FIX-15b 的 Windows 和 WSL 核验均退出 0，两平台各通过 15 项回归。
+    [核验及复跑命令](commands.md)
 
 ## 文件清单
 

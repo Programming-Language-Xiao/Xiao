@@ -1,10 +1,12 @@
-"""Replay REVIEW-15 receipt mutations in temporary copies."""
+"""Replay REVIEW-15 and REVIEW-15b receipt mutations in temporary copies."""
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import shlex
 import shutil
@@ -97,6 +99,20 @@ def wrong_inline_stdout(receipt, summary, rows):
     changed_stdout(receipt, summary, rows)
 
 
+def wrong_lookup_syscall(receipt, summary, rows):
+    path = receipt / rows["lookups-over"]["trace"]["files"][0]
+    trace = gzip.decompress(path.read_bytes())
+    changed, count = re.subn(
+        rb'(?m)^([0-9]+\.[0-9]+ )statx\((AT_FDCWD<[^>]+>, "[^"]+/libxiao_r8_admit_hit\.so"), '
+        rb'[^\n]+\) (= -1 ENOENT [^\n]+)$',
+        rb"\1openat(\2, O_RDONLY|O_CLOEXEC) \3", trace, count=1,
+    )
+    if count != 1:
+        raise RuntimeError("missing lookups-over statx ENOENT witness")
+    path.write_bytes(gzip.compress(changed, mtime=0))
+    reindex(summary, path)
+
+
 def replay(base, label, mutate, expected, diagnosis="", optimize=False):
     receipt = base / label
     receipt.mkdir()
@@ -148,6 +164,8 @@ def main():
         ("C46-equivalent-checkout", lambda _, s, __: s.update(checkout_head=EVIDENCE_HEAD), 0),
         ("C46-changed-input-checkout", lambda _, s, __: s.update(checkout_head=CHANGED_INPUT_HEAD),
          1, "differs in production inputs"),
+        ("C48-lookup-statx-replaced-by-openat", wrong_lookup_syscall,
+         1, "unexpected lookup syscall openat"),
     ]
     with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
         for scenario in scenarios:

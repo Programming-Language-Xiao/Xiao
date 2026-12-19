@@ -1062,3 +1062,17 @@ Windows、WSL 默认核验均退出 0，归档核验日志逐字节一致。48 �
 workspace gates `50509991634` 已通过，提交差异检查干净。以 25 ms 休眠采集树和 core VmRSS，耗时除以有效样本数为约 27.11–27.23 ms。样本可能漏掉峰值，树的 VmRSS 总和可重复计入共享页。实际 CLI 覆盖限 WSL 的 SUB。FLA、Windows/macOS 真机库存和查找、独立脚本引用及原生输入限额、阻塞 I/O 抢占与整构建硬 RSS 和时限仍待验证。[CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50509991634)
 
 R8 保持 `partially_closed`。R2/R3/R5 的依赖与缓存闭包、受信本地执行身份和来源许可签名仍为高风险阻断，R4 的 EH、macOS 1B 和矩阵、R7 的 TAPI/系统 dylib 闭包继续待证。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-15b · 2026-12-20 · 9469204e
+
+**C42–C45、C47 关闭，C46 部分关闭，新增中等严重度 C48。** `9469204e` 的证据目录更新四份脚本与说明，新增六份回归脚本及日志。其余 60 份原件逐字节一致，包括 48 项带摘要的收据文件和 16 个 trace 分片。目录现有 70 个文件，共 4,153,809 B，最大 364,741 B。三份 Python 脚本的 LF 与语法检查通过。WSL 原工作根、临时收据和 strace 解包路径均已清理，共享构建 target 位于仓库外。[原始回执](../../../23c/entry-20261215/r8-admit/summary.json)
+
+Windows 和 WSL 独立重跑 `verify.py` 均退出 0。Windows 报告 `offline=ok`、`live=not_run`。WSL 报告 `live=ok`，复算 2,554 个文件、298 个目录、1 个跳过别名、2,853 个节点和 1,782,229,376 B。两平台各跑完 14 项回归，含 12 项拒绝和两项通过对照。WSL 也执行了 `9469204e` 检出的探针输入检查。实际 CLI 证据来自 REVIEW-15 的原始运行。[Windows 核验](../../../23c/entry-20261215/r8-admit/verify-fix-windows.log) · [WSL 核验](../../../23c/entry-20261215/r8-admit/verify-fix-wsl.log) · [回归脚本](../../../23c/entry-20261215/r8-admit/verify-regressions.py)
+
+- **C42、C43 · 关闭。** 普通 Python 拒绝改坏的归档和阶段，`-O` 与 `-OO` 拒绝执行。重新登记摘要后的固定路径替换和同数量虚构目录均未通过。独立模拟实盘缺根和新增目录也失败。[实盘核验](../../../23c/entry-20261215/r8-admit/verify.py#L176) · [入口](../../../23c/entry-20261215/r8-admit/verify.py#L604)
+- **C44、C45 · 关闭。** 索引漏项、非空 stderr、归档或内联 stdout 不符、Runtime 覆盖及 `-P` 参数篡改均被拒绝。C48 记录查找见证内容的另一处缺口。[命令核验](../../../23c/entry-20261215/r8-admit/verify.py#L423) · [索引和日志核验](../../../23c/entry-20261215/r8-admit/verify.py#L470)
+- **C46 · 低，部分关闭。** 新核验器接受等价输入的 `c9aa38fd`，拒绝 `2e620d96` 的生产输入变化。复现说明仍把 `c9aa38fd` 列为直接复跑入口。该提交的干净检出用自带核验器能验原始收据，但会拒绝记有 `checkout_head=c9aa38fd` 的复跑对照。`9469204e` 的核验器接受同一对照。复现入口需指向含修复脚本的检出点，或说明如何提供新版脚本。[复现命令](../../../23c/entry-20261215/r8-admit/commands.md) · [输入检查](../../../23c/entry-20261215/r8-admit/probe.py#L63)
+- **C47 · 关闭。** 证据说明现采用 2,552 项、`a-sparse.bin` 和 `run` 内联字节，与原件一致。[证据说明](../../../23c/entry-20261215/r8-admit/README.md)
+- **C48 · 中，开放。** 在临时收据中，把 `lookups-over` 的一条 `statx` 见证改为 `openat`，保留同一路径和 `ENOENT`，重算分片摘要后核验仍退出 0。该用例仅跟踪 `execve`、`statx`、`newfstatat`。查找核验按路径和结果计数，应先检查系统调用种类与路径参数。现有原始见证已在 REVIEW-15 独立复算，仍可采纳为受限证据。[查找核验](../../../23c/entry-20261215/r8-admit/verify.py#L367) · [命令检查](../../../23c/entry-20261215/r8-admit/verify.py#L459)
+
+workspace gates `50523929444` 仍在运行，结论待回填。R8 仍为 `partially_closed`，本批实际 CLI 覆盖限 WSL SUB。R2、R3、R5 的高风险阻断及 R4、R7 的证据缺口仍在。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50523929444) · [结构化复审](review.json)
