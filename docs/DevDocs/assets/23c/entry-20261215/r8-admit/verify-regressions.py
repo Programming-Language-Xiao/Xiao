@@ -1,0 +1,159 @@
+"""Replay REVIEW-15 receipt mutations in temporary copies."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+EVIDENCE_HEAD = "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+CHANGED_INPUT_HEAD = "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c"
+
+
+def save_json(path, value):
+    path.write_bytes((json.dumps(value, indent=2) + "\n").encode())
+
+
+def reindex(summary, path):
+    value = hashlib.sha256(path.read_bytes()).hexdigest()
+    summary["artifacts"][path.name] = value
+    return value
+
+
+def wrong_archive_and_stage(_, summary, rows):
+    summary["archive_sha256"] = "0" * 64
+    rows["bytes-over"]["stage"] = "link-text-size"
+
+
+def wrong_fixed_root(receipt, summary, _):
+    manifest = receipt / "linux-64.json"
+    value = json.loads(manifest.read_bytes())
+    value["link_directories"][1] = "/missing-r8-admit-fixed-root"
+    save_json(manifest, value)
+    summary["candidates"]["64"]["manifest_sha256"] = reindex(summary, manifest)
+    cargo = receipt / "cargo-64.log"
+    lines = cargo.read_bytes().splitlines()
+    cargo.write_bytes(b"\n".join([*lines[:-1], json.dumps(summary["candidates"]["64"]).encode()]) + b"\n")
+    reindex(summary, cargo)
+
+
+def wrong_inventory_target(receipt, summary, _):
+    path = receipt / "fixed-inventory.json"
+    inventory = json.loads(path.read_bytes())
+    inventory["roots"][0]["files"][0][1] = "/missing-r8-admit-resolved/Mcrt1.o"
+    save_json(path, inventory)
+    reindex(summary, path)
+
+
+def invented_directory(receipt, summary, _):
+    path = receipt / "fixed-inventory.json"
+    inventory = json.loads(path.read_bytes())
+    inventory["roots"][0]["directories"][0] += "-fabricated"
+    save_json(path, inventory)
+    reindex(summary, path)
+
+
+def nonempty_stderr(receipt, summary, _):
+    path = receipt / "roots-64.stderr.log"
+    path.write_bytes(b"unexpected CLI stderr\n")
+    reindex(summary, path)
+
+
+def changed_stdout(receipt, summary, _):
+    path = receipt / "roots-64.stdout.log"
+    original = path.read_bytes()
+    changed = original.replace(b'"request_id":"', b'"request_id":"different-', 1)
+    if original == changed:
+        raise RuntimeError("CLI stdout request ID was not modified")
+    path.write_bytes(changed)
+    reindex(summary, path)
+
+
+def wrong_filter(_, __, rows):
+    trace = rows["roots-65"]["trace_argv"]
+    trace[trace.index("-P") + 1] = "/wrong/core-65"
+
+
+def inline_streams(receipt, summary, rows):
+    summary["schema_version"] = 2
+    summary["checkout_path"] = rows["roots-64"]["argv"][1].removesuffix("/cli/ts/src/main.ts")
+    trace = rows["roots-65"]["trace_argv"]
+    summary["trace_command"] = trace[:trace.index("-f")]
+    for name, row in rows.items():
+        row["core_path"] = summary["candidates"][row["candidate"]]["core_path"]
+        row["cli_streams"] = {f"{stream}_hex": (receipt / f"{name}.{stream}.log").read_bytes().hex()
+                              for stream in ("stdout", "stderr")}
+
+
+def wrong_inline_stdout(receipt, summary, rows):
+    inline_streams(receipt, summary, rows)
+    changed_stdout(receipt, summary, rows)
+
+
+def replay(base, label, mutate, expected, diagnosis="", optimize=False):
+    receipt = base / label
+    receipt.mkdir()
+    summary = json.loads((HERE / "summary.json").read_bytes())
+    for name in summary["artifacts"]:
+        shutil.copyfile(HERE / name, receipt / name)
+    rows = {row["case"]: row for row in summary["records"]}
+    mutate(receipt, summary, rows)
+    save_json(receipt / "summary.json", summary)
+    command = [sys.executable, "-B", *(["-O"] if optimize else []),
+               str(HERE / "verify.py"), "--receipt", str(receipt)]
+    quote = subprocess.list2cmdline if os.name == "nt" else shlex.join
+    print(f"\n{label}\n+ {quote(command)}", flush=True)
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=180)
+    print(f"exit={result.returncode}")
+    if result.stdout:
+        print(result.stdout, end="")
+    if result.stderr:
+        print(result.stderr, end="")
+    passed = (json.loads(result.stdout)["status"] == "ok" if expected == 0
+              else result.stdout == "" and diagnosis in result.stderr)
+    if result.returncode != expected or not passed:
+        raise SystemExit(f"{label}: unexpected verification result")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkout-git", type=Path, help="check the WSL probe's checkout with host git.exe")
+    args = parser.parse_args()
+    if args.checkout_git:
+        probe = runpy.run_path(str(HERE / "probe.py"))
+        commit = probe["checked_checkout"](args.checkout_git)
+        print(f"probe.checked_checkout({str(args.checkout_git)!r}): accepted checkout_head={commit}")
+    scenarios = [
+        ("C42-bad-archive-and-stage", wrong_archive_and_stage, 1, "source archive SHA-256 mismatch"),
+        ("C42-optimized-bad-receipt", wrong_archive_and_stage, 1, "requires Python without optimization", True),
+        ("C43-candidate-fixed-root", wrong_fixed_root, 1, "candidate 64 manifest differs"),
+        ("C43-missing-resolved-target", wrong_inventory_target, 1, "fixed inventory differs"),
+        ("C43-fabricated-directory", invented_directory, 1, "fixed inventory differs"),
+        ("C44-unindexed-trace", lambda _, s, __: s["artifacts"].pop("bytes-over.trace-01.log.gz"),
+         1, "trace shard coverage mismatch"),
+        ("C44-nonempty-stderr", nonempty_stderr, 1, "CLI stderr must be empty"),
+        ("C44-archived-stdout", changed_stdout, 1, "archived CLI stdout differs"),
+        ("C44-inline-streams", inline_streams, 0),
+        ("C44-inline-stdout-mismatch", wrong_inline_stdout, 1, "inline CLI streams differ"),
+        ("C45-runtime-override", lambda _, s, __: s["cli_env"].update(
+            XIAO_RUNTIME_LIBRARY="/wrong/libxiao_runtime.a"), 1, "CLI environment overrides mismatch"),
+        ("C45-roots-65-filter", wrong_filter, 1, "roots-65: trace argv or -P filter mismatch"),
+        ("C46-equivalent-checkout", lambda _, s, __: s.update(checkout_head=EVIDENCE_HEAD), 0),
+        ("C46-changed-input-checkout", lambda _, s, __: s.update(checkout_head=CHANGED_INPUT_HEAD),
+         1, "differs in production inputs"),
+    ]
+    with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
+        for scenario in scenarios:
+            replay(Path(temporary), *scenario)
+    print(f"\n{len(scenarios)} cases met their expected results; temporary receipts removed")
+
+
+if __name__ == "__main__":
+    main()

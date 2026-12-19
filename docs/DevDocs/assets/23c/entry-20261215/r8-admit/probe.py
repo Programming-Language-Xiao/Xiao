@@ -12,6 +12,7 @@ import runpy
 import shutil
 import signal
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
@@ -24,6 +25,7 @@ MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json"
 SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
 CLI = "cli/ts/src/main.ts"
 ARCHIVE_PATHS = [".cargo/config.toml", "core/rust", "stdlib"]
+INPUT_PATHS = [*ARCHIVE_PATHS, "cli/ts", "package.json", "bun.lock", SOURCE]
 RUNTIME = Path("/root/23c2b-fixture-linux/libxiao_runtime.a")
 RUSTC = "/root/.cargo/bin/rustc"
 BUN = "/root/23b2-tools/bun-linux-x64/bun"
@@ -58,10 +60,45 @@ def git_archive():
                "--format=tar", HEAD, "--", *ARCHIVE_PATHS)
 
 
+def check_checkout_head(commit):
+    """Check the recorded commit's production inputs against the source snapshot."""
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("checkout_head must be a full commit ID")
+    try:
+        resolved = git("rev-parse", "--verify", f"{commit}^{{commit}}").decode().strip()
+        if resolved != commit:
+            raise ValueError("checkout_head must name a commit")
+        git("diff", "--quiet", "--no-ext-diff", HEAD, commit, "--", *INPUT_PATHS)
+    except subprocess.CalledProcessError as error:
+        raise ValueError(f"checkout_head {commit}: unavailable or differs in production inputs") from error
+
+
+def checked_checkout(checkout_git):
+    commit = git("rev-parse", "HEAD").decode().strip()
+    check_checkout_head(commit)
+    checkout_root = REPO
+    if checkout_git:
+        checkout_root = subprocess.check_output(["wslpath", "-w", REPO], text=True).strip()
+    subprocess.run(
+        [checkout_git or "git", "-C", checkout_root, "-c", "core.safecrlf=false",
+         "diff", "--quiet", "--no-ext-diff", commit, "--", *INPUT_PATHS, OLD.relative_to(REPO)],
+        check=True, timeout=180,
+    )
+    # The previous receipt is an input to this probe and is pinned independently.
+    git("diff", "--quiet", "--no-ext-diff", HEAD, commit, "--", OLD.relative_to(REPO))
+    return commit
+
+
 def inventory(root):
     """Count source-level charges including non-emitted directory/alias entries."""
+    if root.resolve(strict=True) != root or not root.is_dir():
+        raise ValueError(f"fixed root is not a canonical directory: {root}")
+
+    def onerror(error):
+        raise error
+
     files, directories, skipped = [], [], []
-    for parent, subdirs, names in os.walk(root, followlinks=False):
+    for parent, subdirs, names in os.walk(root, followlinks=False, onerror=onerror):
         for name in [*subdirs, *names]:
             path = Path(parent) / name
             relative = str(path.relative_to(root))
@@ -70,8 +107,9 @@ def inventory(root):
             elif path.is_dir():
                 directories.append(relative)
             else:
-                assert path.is_file(), path
-                files.append([relative, str(path.resolve()), path.stat().st_size])
+                if not path.is_file():
+                    raise ValueError(f"invalid fixed-root entry: {path}")
+                files.append([relative, str(path.resolve(strict=True)), path.stat().st_size])
     return {"root": str(root), "directories": sorted(directories),
             "skipped_aliases": sorted(skipped), "files": sorted(files)}
 
@@ -304,7 +342,8 @@ def cases(summary, receipt, root, snapshot, cli_env, build_env, manifest, trace_
         result["before"] = {"exe_sha256": before, "cache": cache_snapshot(work), "temps": temps(work),
                             "identity_sha256": sha_bytes(embedded(output)) if before else None}
         core = Path(builds[profile]["core_path"])
-        env = dict(cli_env, XIAO_CORE_PATH=str(core))
+        result["core_path"] = str(core)
+        env = dict(cli_env, XIAO_CORE_PATH=result["core_path"])
         stdout, stderr = (receipt / f"{case}.{stream}.log" for stream in ("stdout", "stderr"))
         prefix = root / f"raw-{case}"
         command = argv
@@ -318,7 +357,10 @@ def cases(summary, receipt, root, snapshot, cli_env, build_env, manifest, trace_
             result["trace_argv"] = command
         print(f"running {case}", flush=True)
         exit_code, seconds, rss, samples = run_cli(command, work, env, core, stdout, stderr, bool(trace))
-        message = json.loads(stdout.read_bytes())
+        stdout_bytes = stdout.read_bytes()
+        stderr_bytes = stderr.read_bytes()
+        result["cli_streams"] = {"stdout_hex": stdout_bytes.hex(), "stderr_hex": stderr_bytes.hex()}
+        message = json.loads(stdout_bytes)
         error = message.get("error", {})
         result.update(exit=exit_code, elapsed_seconds=seconds, rss_peak_kib=rss[0],
                       core_rss_peak_kib=rss[1], rss_samples=samples,
@@ -429,25 +471,19 @@ def cases(summary, receipt, root, snapshot, cli_env, build_env, manifest, trace_
 
 
 def main():
+    if sys.flags.optimize:
+        raise SystemExit("probe requires Python without optimization")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path, required=True, help="fresh, empty output directory")
     parser.add_argument("--checkout-git", type=Path, help="host git.exe for a mounted Windows checkout")
     parser.add_argument("--strace", type=Path, default=Path("/usr/bin/strace"))
     parser.add_argument("--strace-lib", type=Path, help="library directory for an extracted strace")
     args = parser.parse_args()
-    assert __debug__ and platform.system() == "Linux" and platform.machine() == "x86_64"
+    assert platform.system() == "Linux" and platform.machine() == "x86_64"
     assert "microsoft" in platform.release().lower(), platform.release()
     receipt = args.receipt.resolve()
     assert not receipt.exists() or (receipt.is_dir() and not any(receipt.iterdir())), receipt
-    checkout_root = REPO
-    if args.checkout_git:
-        checkout_root = subprocess.check_output(["wslpath", "-w", REPO], text=True).strip()
-    subprocess.run(
-        [args.checkout_git or "git", "-C", checkout_root, "-c", "core.safecrlf=false",
-         "diff", "--quiet", HEAD, "--", *ARCHIVE_PATHS, "cli/ts", "package.json", "bun.lock",
-         SOURCE, str(OLD.relative_to(REPO))],
-        check=True, timeout=180,
-    )
+    checkout_head = checked_checkout(args.checkout_git)
     receipt.mkdir(parents=True, exist_ok=True)
     fixed_bytes = git("show", f"{HEAD}:{MANIFEST}")
     assert fixed_bytes == (REPO / MANIFEST).read_bytes().replace(b"\r\n", b"\n")
@@ -463,8 +499,8 @@ def main():
                      str(args.strace_lib.resolve(strict=True)), *trace_cmd]
     root = Path(tempfile.mkdtemp(prefix="xiao-r8-admit-", dir="/root")).resolve()
     summary = {
-        "schema_version": 1, "batch": "23C-R8-ADMIT", "head": HEAD,
-        "checkout_head": git("rev-parse", "HEAD").decode().strip(),
+        "schema_version": 2, "batch": "23C-R8-ADMIT", "head": HEAD,
+        "checkout_head": checkout_head, "checkout_path": str(REPO), "trace_command": trace_cmd,
         "checkout_git": str(args.checkout_git or "git"),
         "platform": "WSL Linux x86_64", "kernel": platform.release(),
         "distribution": platform.freedesktop_os_release()["PRETTY_NAME"],

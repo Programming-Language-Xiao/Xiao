@@ -1,11 +1,11 @@
 # 23C-R8-ADMIT：R8 精确允许侧与剩余 WSL 资源上限实际 CLI 证据
 
-分支 `codex/23a-ollvm-probe`、HEAD `c5f339ee352b0786019746f634f5d513a3866022`，平台为 WSL Linux x86_64
+分支 `codex/23a-ollvm-probe`，生产快照 `c5f339ee352b0786019746f634f5d513a3866022`，证据提交
+`c9aa38fd`，平台为 WSL Linux x86_64
 （Ubuntu 26.04.1 LTS，内核 `6.18.58.1-microsoft-standard-WSL2`），Bun 1.4.5、rustc 1.96.0、
 固定 strace 6.19。本批用隔离 Git 快照重建候选 core，经真实 Bun CLI 补齐 R8 的允许侧边界
 （20,000 条目、16 层、2 GiB 精确字节、64 搜索根、65,536 次查找）以及实际读取 2 GiB 拒绝、
-65 根拒绝与查找限额拒绝；未修改产品代码、资源限额、仓库内 manifest、固定物料/Runtime、
-冻结契约或旧证据，未 commit/push，`release_authorized=false`。
+65 根拒绝与查找限额拒绝。`release_authorized=false`。
 
 ## 候选 core、清单与构建
 
@@ -48,11 +48,10 @@
 集合/顺序与当前完全一致（2,328/226），但其中 `libarchive.so.13` 与 `libarchive.so.13.8.5` 两个文件
 的内容摘要已不同：旧证据记录 `959dcce452c258ad7016f74b33b6df688cdad8a6caa1a625b1bfbebe85b332b0`，
 当前 WSL 实际为 `f02755f23fb9c403961271087db8d133aa45660d63aed6f7302e093e2ea43ad2`（文件 mtime
-2026-12-10，大小 899,224 B，符号链接指向同一目标）。其余 2,526 个固定文件摘要与旧证据一致。
-本批未修改系统库或旧证据；新候选 core 与身份均绑定当前实际固定根。
-[verify.py](verify.py) 因此对旧证据只固定“文件集合/顺序/旧摘要记录”，而新成功身份的固定根条目在
-WSL 由 verify 重新遍历实际 `/usr/lib/...` 文件并逐文件重算 SHA-256 核对，Windows 则核对文件名/顺序与
-跨用例一致性；旧证据本身仍按 HEAD 原始字节固定校验。
+2026-12-10，大小 899,224 B，符号链接指向同一目标）。其余 2,552 个固定文件摘要与旧证据一致。
+核验器使用 `c9aa38fd` 的库存清单和成功身份比对固定根路径、文件名称及顺序、解析目标、尺寸、
+目录和别名名称以及文件摘要。两平台均报告离线比对结果。WSL 还重新枚举两根并重算每个文件、
+固定物料与 Runtime 的 SHA-256，缺失或不匹配即失败。Windows 报告实盘枚举为 `not_run`。 [verify.py](verify.py)
 
 ## 方法要点
 
@@ -86,7 +85,7 @@ WSL 由 verify 重新遍历实际 `/usr/lib/...` 文件并逐文件重算 SHA-25
 | --- | --- | --- | --- | --- | --- |
 | `roots-64` | 64 根 = 2 固定 + 62 空夹具根；无模板 | exit 0，成功发布，cache miss | 36.601 s | 358,548 KiB / 306,216 KiB / 1,347 | identity `0bb5591f…399a5324`；EXE `63f6cb7d…32a2750b`；运行 `1\n` |
 | `roots-64-hit` | 同上，复用成功缓存 | exit 0，cache hit | 30.608 s | 368,328 KiB / 315,976 KiB / 1,125 | 与 `roots-64` 同身份同 EXE；缓存逐文件不变 |
-| `bytes-over` | 根首 `sparse-2gib.bin` 长度 2,147,483,648 B（`st_blocks=0`）+ 1 B `z-over.bin` | **exit 2；`X11-CLI-OBF-007` / `identity-resource-budget`** | 41.428 s | 350,288 KiB / 297,708 KiB / 1,524 | 旧 EXE/身份保持 `63f6cb7d…32a2750b` / `0bb5591f…399a5324` |
+| `bytes-over` | 根首 `a-sparse.bin` 长度 2,147,483,648 B（`st_blocks=0`）+ 1 B `z-over.bin` | **exit 2；`X11-CLI-OBF-007` / `identity-resource-budget`** | 41.428 s | 350,288 KiB / 297,708 KiB / 1,524 | 旧 EXE/身份保持 `63f6cb7d…32a2750b` / `0bb5591f…399a5324` |
 | `entries-20000` | 固定根 2,853 节点 + 夹具 17,147 空文件 = **20,000**（条目含目录/别名计数） | exit 0，成功发布，cache miss | 36.216 s | 414,244 KiB / 361,748 KiB / 1,330 | identity `8ebe95df…cca76ded`；EXE `487e249e…599dd610`（身份 gz 155,719 B） |
 | `depth-16` | 根内 `d01/…/d16/leaf`（根深度 0，最深目录 16） | exit 0，成功发布，cache miss | 32.390 s | 358,484 KiB / 305,924 KiB / 1,193 | identity `eac21418…bb0c67b9`；EXE `46109481…6f504f99` |
 | `bytes-exact` | 末根 `fixture-61/sparse-at-budget.bin` 365,254,272 B + 固定根 1,782,229,376 B = 恰好 2 GiB | exit 0，成功发布，cache miss | 117.911 s | 357,320 KiB / 305,932 KiB / 4,333 | identity `3d97121d…d8de36d8`；EXE `de0a910c…66d57c2c` |
@@ -148,8 +147,11 @@ trace（`-P core-65 -P fixture-00`）仅 17 行且不含 `fixture-00` 路径，�
   无 `.xiao-obf-*` staging 残留。
 - 每个成功用例：发布的身份与嵌入 EXE 的规范 JSON SHA-256 一致；缓存记录
   `<key>/success.json`（规范 JSON 哈希）与 `<key>/artifact`（EXE 哈希）匹配；`roots-64-hit` 命中既有
-  缓存且前后缓存/EXE 完全不变；每个身份文件、`stdout.log`、`stderr.log`、运行日志与 strace gz 摘要
-  记录在 `summary.json` 的 `artifacts`（48 个文件）并由 verify 重算。
+  缓存且前后缓存/EXE 完全不变。verify 重算 `summary.json` 的 `artifacts` 中 48 个文件的摘要，
+  包括身份文件、CLI stdout/stderr 和 16 个 trace 分片。EXE 运行的退出码和 stdout/stderr 原始字节
+  以十六进制内联记录在各用例的 `run` 对象。
+- CLI 构建 stderr 必须为空。归档收据的 CLI stdout 逐字节比对 `c9aa38fd` 中的日志。
+  更新后的探针在收据版本 2 的 `cli_streams` 内联记录 CLI stdout/stderr 字节，verify 逐字节比对日志。
 - 全部用例执行前后 `temps(work)` 为空；`summary.json` 记录 `complete=true`、`release_authorized=false`、
   `fixed_materials_unchanged=true`。
 
@@ -188,8 +190,10 @@ strace/loader 进程）；另外按 `/proc/<pid>/exe == core` 单独记录 core 
 - 校验命令与结果：
   - Windows 与 WSL `python -m py_compile probe.py verify.py` 退出 0（`python-syntax-windows.log`、
     `python-syntax-wsl.log`，均为空）。
-  - Windows 与 WSL `verify.py` 均退出 0，输出 `status=ok`、10 个用例、48 个收据文件哈希、字节读取
-    见证与查找探测见证（`verify-windows.log`、`verify-wsl.log`）；WSL 版额外实际逐文件校验固定根摘要。
+  - 原始核验输出见 `verify-windows.log` 与 `verify-wsl.log`。FIX15 核验在 Windows 和 WSL 上均退出 0，
+    输出 `status=ok`、10 个用例、48 个收据文件哈希（含 16 个 trace 分片）、字节读取和查找探测见证。
+    WSL 实盘重算 2,554 个文件、298 个目录、1 个跳过别名、2,853 个节点与 1,782,229,376 B。
+    [Windows 核验](verify-fix-windows.log) · [WSL 核验](verify-fix-wsl.log)
   - `check:docs`、`check:usedocs`、`check:layout` 退出 0（`check-docs.log`、`check-usedocs.log`、
     `check-layout.log`）；`git diff --check` 干净（`diff-check.log` 空）；HEAD/状态见 `git-head.log`、
     `git-status.log`。
@@ -199,6 +203,9 @@ strace/loader 进程）；另外按 `/proc/<pid>/exe == core` 单独记录 core 
 ## 文件清单
 
 - 探针与核验：[probe.py](probe.py)、[verify.py](verify.py)
+- FIX15 反例与门禁：[verify-regressions.py](verify-regressions.py)、
+  [Windows 反例](verify-fix-regressions-windows.log)、[WSL 反例](verify-fix-regressions-wsl.log)、
+  [语法和门禁](verify-fix-gates.log)
 - 说明与汇总：[README.md](README.md)、[commands.md](commands.md)、[summary.json](summary.json)、
   [cleanup.json](cleanup.json)、[fixed-inventory.json](fixed-inventory.json)、
   [linux-64.json](linux-64.json)、[linux-65.json](linux-65.json)

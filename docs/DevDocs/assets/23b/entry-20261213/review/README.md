@@ -1037,3 +1037,28 @@ R8 仍为 `partially_closed`，库存允许侧、累计读取、根数与查找�
 `c5b77c8f` 的 workspace gates 已通过。`9e4062ad`、`d996edcc`、`8d7aa2b2` 待推送后检查 CI，工作树修正待中枢提交。[原证据 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50137345070)
 
 R8 仍为 `partially_closed`，其余阻断沿用 REVIEW-14f，含 R2、R3、R5 的高风险。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-15 · 2026-12-20 · c9aa38fd
+
+**采纳为 23C 受限证据。** `c9aa38fd` 在 `c5f339ee` 上仅新增 `r8-admit/` 的 64 个文件，共 4,120,174 B，最大 364,741 B。重算生产快照 tar 摘要，确认两个候选清单只改 `link_directories`，并交叉核对构建日志、候选 core 摘要和 CLI 身份。候选二进制已经清理，本轮复核使用归档原件、系统调用见证和 WSL 实盘库存。`c5f339ee` 的旧核验器与 REVIEW-14g 实测的 LF 摘要一致，混合字段对照仍退出 1，C39 在已提交版本关闭。[批次回执](../../../23c/entry-20261215/r8-admit/summary.json) · [旧核验器](../../../23c/entry-20261215/r8-inventory/verify.py#L57)
+
+十次 WSL `-O0 -sub --obf-seed 1` 构建有六次成功、四次拒绝。64 根基线 miss→hit，身份和 EXE 摘要一致。成功回执的身份与规范 JSON、`success.json` 和缓存 artifact 摘要互相匹配。四次拒绝的前后 EXE、身份和缓存摘要一致，旧 EXE 仍退出 0 并输出 `310a`，无新增 IR、BC 或 staging。运行输出来自每条 `run` 记录，十份构建 stderr 原件均为空。本轮复核未重建候选 core 或重跑 CLI 矩阵。[CLI 回执](../../../23c/entry-20261215/r8-admit/summary.json)
+
+- **库存条目和根数。** `entries-20000` 以 2,853 个固定节点加 17,147 个空文件达到上限，`depth-16` 从深度 0 的根成功遍历到第 16 层。`roots-65` 返回 `OBF-007/identity-resource-budget`，17 行过滤后见证没有 `fixture-00` 访问记录，与根数检查先于遍历的源码一致。[库存限额代码](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L13)
+- **实际读取。** `bytes-over` 的 32,768 次 64 KiB 成功读共返回 2,147,483,648 B，随后一字节 EOF 探测返回 0。之后 `z-over.bin` 的元数据长度为 1 B，未见打开或读取。`bytes-exact` 的两轮身份评估各读稀疏文件 365,254,272 B，各加固定根 1,782,229,376 B 达到 2 GiB。每轮稀疏文件有 5,575 次 read，含 EOF 探测。系统调用直接见证稀疏文件读数，固定根总量由实盘遍历复算。[读取限额代码](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L97) · [读取核验](../../../23c/entry-20261215/r8-admit/verify.py#L243)
+- **查找上限。** 每轮 `98 + 511 × 128 + 30 = 65,536`，98 来自固定解析路径和源码计费。按合成路径重放见证，折叠连续重复的成功元数据记录后，成功两轮 130,879 条，超限一轮 65,440 条。`lookups-over` 的额外缺失引用在首个查找 syscall 前返回 OBF-007。513 个缺失引用的对照在首个名称探测 128 次后报 OBF-003，总见证 130 条。[查找计费](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L65) · [顺序核验](../../../23c/entry-20261215/r8-admit/verify.py#L276)
+
+WSL 实盘匹配 2,554 个文件、298 个目录和 1 个跳过别名，共 2,853 节点、1,782,229,376 B。与旧身份相比，仅 `libarchive.so.13` 和 `libarchive.so.13.8.5` 两项摘要从 `959dcce4…` 变为 `f02755f2…`，均指向同一 899,224 B 文件。其余 2,552 项摘要相同，14 个固定物料及 Runtime 摘要也匹配。现场确认临时工作根、收据和 strace 解包目录均已清理，共享 target 留在仓库外。[库存清单](../../../23c/entry-20261215/r8-admit/fixed-inventory.json) · [清理回执](../../../23c/entry-20261215/r8-admit/cleanup.json)
+
+Windows、WSL 默认核验均退出 0，归档核验日志逐字节一致。48 项摘要均匹配。普通 Python 拒绝临时副本中改错的归档、阶段、身份、EXE、缓存、CLI stdout、read 大小和查找顺序。改动并重新登记旧身份摘要仍被 Git 原件对照拒绝，改动旧运行 stdout 也被旧核验器拒绝。以下缺口影响核验、复跑或说明，原件可按本轮独立核对结果采纳。[核验器](../../../23c/entry-20261215/r8-admit/verify.py)
+
+- **C42 · 中。** 临时收据的归档 SHA 和拒绝阶段均写错时，普通 Python 退出 1，`python -O` 仍退出 0 并报告 `status=ok`。优化一并移除了检查与 `assert __debug__`。需在入口明确拒绝优化模式。[核验入口](../../../23c/entry-20261215/r8-admit/verify.py#L460)
+- **C43 · 中。** 在 WSL 将清单一个解析路径替换为不存在的位置并重算清单摘要，核验仍报 `ok`。缺失或尺寸不符会跳过两根实文件摘要的比较。Windows 临时副本换成同数量的虚构目录名也通过。实盘核验需重新枚举文件、目录和别名，并明确报告离线与实盘结果。[固定根核验](../../../23c/entry-20261215/r8-admit/verify.py#L108)
+- **C44 · 中。** 删掉 `bytes-over.trace-01.log.gz` 的索引条目、保留文件，核验仍成功并只报告 47 个哈希。改成非空 CLI stderr 并更新摘要也通过。需让索引覆盖实际读取的见证，并核对 stderr 内容。[摘要索引](../../../23c/entry-20261215/r8-admit/verify.py#L373)
+- **C45 · 低。** 单改记录的 Runtime 覆盖路径或 `roots-65` 的首个 `-P` 过滤路径，核验均报告 `ok`。已核对归档原件的 Runtime 身份及两个过滤参数。[命令核验](../../../23c/entry-20261215/r8-admit/verify.py#L227)
+- **C46 · 低。** 证据提交的探针输入比较退出 0，探针会记录实际 `checkout_head`。核验器拒绝填入 `c9aa38fd` 的收据。复现命令需要可用的检出方式，或核验器需要验证后续检出的输入等价性。[探针版本](../../../23c/entry-20261215/r8-admit/probe.py#L445) · [核验版本](../../../23c/entry-20261215/r8-admit/verify.py#L365)
+- **C47 · 低。** 证据 README 应将 2,526 处更正为 2,552，稀疏文件名更正为 `a-sparse.bin`，运行流说明改为 summary 中的内联字节记录。[证据 README](../../../23c/entry-20261215/r8-admit/README.md) · [运行记录](../../../23c/entry-20261215/r8-admit/probe.py#L329)
+
+workspace gates `50509991634` 已通过，提交差异检查干净。以 25 ms 休眠采集树和 core VmRSS，耗时除以有效样本数为约 27.11–27.23 ms。样本可能漏掉峰值，树的 VmRSS 总和可重复计入共享页。实际 CLI 覆盖限 WSL 的 SUB。FLA、Windows/macOS 真机库存和查找、独立脚本引用及原生输入限额、阻塞 I/O 抢占与整构建硬 RSS 和时限仍待验证。[CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50509991634)
+
+R8 保持 `partially_closed`。R2/R3/R5 的依赖与缓存闭包、受信本地执行身份和来源许可签名仍为高风险阻断，R4 的 EH、macOS 1B 和矩阵、R7 的 TAPI/系统 dylib 闭包继续待证。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 仍阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)

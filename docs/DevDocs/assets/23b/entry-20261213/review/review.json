@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "batch": "23B/23C-REVIEW",
-  "date": "2026-12-18",
+  "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
-  "reviewed_scope": "working_tree",
+  "reviewed_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+  "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "WSL actual CLI now reproduces the 20,001-entry rejection, depth-17 rejection and 2 GiB plus one byte metadata rejection using a snapshot core with a prepended fixture root. The two standard builds miss and hit the cache. All rejection cases preserve the old EXE and cache.",
+  "observation_delta": "The r8-admit WSL actual CLI receipts cover exact inventory admission, actual 2 GiB sparse-file hashing and the root and lookup limits. The ten original CLI receipts are accepted for restricted 23C use after independent verification. C42-C47 cover the verifier, replay and documentation.",
   "findings": [
     {
       "id": "R1",
@@ -142,8 +142,12 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on the reviewed product code with an isolated prepended inventory root covers the 20,001-entry, depth-17 and 2 GiB plus one byte metadata rejections. An independent replay verifies the same stages with old EXE and cache preserved. Earlier CLI probes cover link-text-size, root escape, cumulative 512 MiB input, 4,096 expanded nodes and 16,384 tokens. C16 covers exact-quota EOF. Remaining scope includes CLI exhaustion of 64 roots and 65,536 lookups, cumulative inventory bytes, exact admitted limits, Windows and macOS inventory quota cases, separate script-reference and standalone input limits, blocking I/O, native input buffers and whole-build hard RSS.",
-      "current_blocks": ["resource_boundary_acceptance", "full_23b_acceptance", "full_23c_acceptance"]
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O, whole-build hard RSS/deadline and C42-C47 remain open.",
+      "current_blocks": [
+        "resource_boundary_acceptance",
+        "full_23b_acceptance",
+        "full_23c_acceptance"
+      ]
     },
     {
       "id": "R9",
@@ -195,7 +199,7 @@
     "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "R8 CLI exhaustion of 64 roots and 65,536 lookups, cumulative 2 GiB inventory hashing, admitted quota boundaries in CLI, and Windows/macOS inventory quota cases. WSL covers 20,001 entries, depth 17 and the metadata length check for a single >2 GiB sparse file. Separate script-reference and standalone >512 MiB link-input cases remain untested.",
+    "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, separate script-reference and standalone >512 MiB link-input cases, blocking I/O and whole-build RSS/deadline. WSL covers exact and over-limit roots, entries, depth, actual inventory bytes and lookups in the recorded fixture.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
   "independent_checks": "review.json#/r8_wsl_inventory_c38_c41_worktree_reassessment",
@@ -4549,6 +4553,110 @@
       "committed_head_finding_statuses": {
         "C39": "remains"
       }
+    },
+    {
+      "reviewed_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "date": "2026-12-20",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_admitted_boundary_reassessment",
+      "accepted_as": "restricted_23c_evidence",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "remains",
+        "C43": "remains",
+        "C44": "remains",
+        "C45": "remains",
+        "C46": "remains",
+        "C47": "remains"
+      },
+      "findings_closed": [],
+      "committed_closure_confirmed": [
+        "C39"
+      ],
+      "findings_opened": [
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47"
+      ],
+      "remaining_medium": [
+        "C42",
+        "C43",
+        "C44"
+      ],
+      "remaining_low": [
+        "C45",
+        "C46",
+        "C47"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ]
     }
   ],
   "reviewed_commits": [
@@ -4624,7 +4732,9 @@
     "c5b77c8f",
     "9e4062ad",
     "d996edcc",
-    "8d7aa2b2"
+    "8d7aa2b2",
+    "c5f339ee",
+    "c9aa38fd"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -5303,13 +5413,13 @@
       "condition": "Run the archive verifier with --skip-git-status on an isolated receipt containing contradictory fields.",
       "minimal_repro": "On independent copies, change snapshot.archive_sha256, the depth case pass and core override, or the success.json cache digest. Also change both baseline identities to a different Runtime archive digest without updating the publication SHA. Each variant returns exit 0 with status=ok.",
       "impact": "The verifier can accept inconsistent source, CLI, identity and cache provenance. The actual receipt was checked independently against Git, raw logs, the retained core and a live replay.",
-      "assessment": "The verifier requires the exact legacy snapshot keys and recomputes the CRLF digest. The modern path checks both expected archive representations and the primary digest. Original and amended receipts pass; both previous mixed cases and all tested missing or incorrect archive and cache digests fail.",
+      "assessment": "The committed c5f339ee verifier matches the REVIEW-14g LF digest. The legacy mixed-field fixture also fails on the committed verifier.",
       "current_blocks": [],
       "blocks_acceptance": false,
       "discovered_at_head": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
-      "reassessed_at_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
-      "reassessed_scope": "working_tree",
-      "committed_head_status": "remains"
+      "reassessed_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "reassessed_scope": "commit",
+      "committed_head_status": "closed"
     },
     {
       "id": "C40",
@@ -5342,10 +5452,104 @@
       "discovered_at_head": "9e4062adaa0f0366fcf0f34a32b3696b0953a3f4",
       "reassessed_at_head": "d996edcc849a070dae5c4ab05d35a414a4b87981",
       "reassessed_scope": "commit"
+    },
+    {
+      "id": "C42",
+      "severity": "medium",
+      "status": "remains",
+      "type": "admit_verifier_optimized_mode_accepts_invalid_receipt",
+      "location": "r8-admit/verify.py:460-467",
+      "condition": "The verifier runs with Python assertions disabled.",
+      "minimal_repro": "In a temporary receipt, change the archive digest and the lookups-over stage. Default Python exits 1. Python -O exits 0 and reports status=ok.",
+      "impact": "Optimization removes the assertion-based validation and assert __debug__. The archived receipt verifies in ordinary Python.",
+      "suggested_fix": "Reject optimized execution unconditionally before checking the receipt.",
+      "current_blocks": [
+        "optimized_verifier_evidence_use"
+      ],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+    },
+    {
+      "id": "C43",
+      "severity": "medium",
+      "status": "remains",
+      "type": "admit_live_inventory_check_silently_skipped",
+      "location": "r8-admit/verify.py:108-141, :201-210",
+      "condition": "A resolved file path declared by the receipt is missing or its size differs.",
+      "minimal_repro": "On WSL change a single resolved inventory path in a temporary receipt to a nonexistent path and update the inventory digest. The verifier exits 0 with status=ok. On Windows replacing a declared directory name with a fabricated name of the same entry count also passes.",
+      "impact": "One missing or resized declared file disables comparison with live file hashes for both roots. Directory and alias names are counted from the receipt. Offline comparisons check names and cross-case agreement without enforcing the reported two-file drift.",
+      "suggested_fix": "Make offline and live verification explicit. Re-enumerate the live roots and compare their paths, types, lengths and digests. Bind the declared offline inventory and drift.",
+      "current_blocks": [
+        "automatic_live_inventory_validation"
+      ],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+    },
+    {
+      "id": "C44",
+      "severity": "medium",
+      "status": "remains",
+      "type": "admit_receipt_hash_index_coverage_incomplete",
+      "location": "r8-admit/verify.py:373-377, :396-419",
+      "condition": "The receipt index omits a consumed trace shard or indexes a changed stderr log.",
+      "minimal_repro": "Remove only the bytes-over.trace-01.log.gz index entry. Verification still succeeds and reports 47 hashes. A nonempty roots-64.stderr.log also passes when its index digest is updated.",
+      "impact": "Trace and identity inputs can be consumed outside the self-declared hash index. Stderr contents are unchecked after digest verification. The 48 original indexed files match and all ten archived CLI stderr logs are empty.",
+      "suggested_fix": "Require the receipt index to cover every consumed witness and check each case's stderr expectation.",
+      "current_blocks": [
+        "complete_receipt_hash_and_log_validation"
+      ],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+    },
+    {
+      "id": "C45",
+      "severity": "low",
+      "status": "remains",
+      "type": "admit_receipt_command_metadata_not_bound",
+      "location": "r8-admit/verify.py:227-240, :385-391",
+      "condition": "The receipt's recorded overrides or strace filters change.",
+      "minimal_repro": "Change cli_env.XIAO_RUNTIME_LIBRARY to an unrelated path or change the first -P value in roots-65.trace_argv. Both temporary copies still return status=ok.",
+      "impact": "Recorded overrides and trace filters can disagree with the claimed runtime and observation scope. The original identifies the expected runtime and records both expected roots-65 filters.",
+      "suggested_fix": "Compare the common CLI overrides and the case-specific trace invocation to the pinned inputs.",
+      "current_blocks": [
+        "automatic_trace_and_cli_metadata_validation"
+      ],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+    },
+    {
+      "id": "C46",
+      "severity": "low",
+      "status": "remains",
+      "type": "admit_replay_checkout_head_incompatible_with_evidence_commit",
+      "location": "r8-admit/probe.py:445-469 and verify.py:365-368",
+      "condition": "The documented replay starts at the evidence commit c9aa38fd.",
+      "minimal_repro": "At c9aa38fd the probe's scoped source comparison against c5f339ee exits 0, and the probe records the live checkout_head. Set checkout_head accordingly in a temporary receipt. The verifier exits 1.",
+      "impact": "The documented sequence cannot round-trip from the evidence checkout although the producing archive and live build inputs agree.",
+      "suggested_fix": "Verify later checkout input equivalence or document a producing checkout with the new scripts available.",
+      "current_blocks": [
+        "documented_probe_to_verifier_replay"
+      ],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+    },
+    {
+      "id": "C47",
+      "severity": "low",
+      "status": "remains",
+      "type": "admit_evidence_documentation_transcription",
+      "location": "r8-admit/README.md:51, :89, :149-152",
+      "condition": "The evidence README is compared to the actual inventory, fixture and index.",
+      "minimal_repro": "The two fixed-root identities have 2,554 entries with two changed digests, leaving 2,552 unchanged. The bytes-over fixture uses a-sparse.bin. Execution bytes are inline in each row.run.",
+      "impact": "The README reports 2,526 unchanged, names sparse-2gib.bin and states that execution logs are individually indexed. The quota observations are supported by the checked originals.",
+      "suggested_fix": "Correct the unchanged count, the sparse filename and the inline execution-output description.",
+      "current_blocks": [],
+      "blocks_acceptance": false,
+      "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
-  "evidence_commit": "c5b77c8fdce58fe2991832d4a0bd7a40662e21a0",
+  "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
@@ -5397,7 +5601,13 @@
     "C38": "closed",
     "C39": "closed",
     "C40": "closed",
-    "C41": "closed"
+    "C41": "closed",
+    "C42": "remains",
+    "C43": "remains",
+    "C44": "remains",
+    "C45": "remains",
+    "C46": "remains",
+    "C47": "remains"
   },
   "final_evidence_checks": {
     "macos": {
@@ -5455,7 +5665,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Continue Windows/macOS EH loader negatives and cross-module unwind, macOS 1B, CLI search-root and lookup exhaustion, cumulative inventory hashing, whole-build resource limits, dependency/cache/fault matrices, power loss and named source/licensing/signature review. WSL inventory entry, depth and metadata-length rejections are now evidenced. Windows SEH and macOS DWARF CLI positives and the fixed-host WSL EH rejection are recorded."
+    "23C": "Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review. Accept r8-admit for restricted WSL evidence. Continue Windows/macOS R8 CLI, script-reference and native input bounds, whole-build resources and evidence-verifier corrections."
   },
   "final_23c_review": {
     "inputs": {
@@ -12448,6 +12658,575 @@
         "R7 full TAPI validation and system dylib content closure",
         "R8 CLI search-root and lookup exhaustion, cumulative inventory bytes, exact admitted boundaries, Windows and macOS inventory CLI, separate script-reference/standalone input cases, blocking I/O and whole-build hard RSS"
       ]
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_admitted_boundary_reassessment": {
+    "reviewed_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "8d7aa2b26965f37fdd115f6bedb175bb544e5cec",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+    "producing_snapshot_head": "c5f339ee352b0786019746f634f5d513a3866022",
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "tracked_file_count": 64,
+      "tracked_total_bytes": 4120174,
+      "largest_file": {
+        "path": "fixed-inventory.json",
+        "bytes": 364741
+      },
+      "largest_trace_gz_bytes": 166406,
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/.gitattributes": "d1f346132b0acbf0e25d5a93f561c2df8023669974ed9f589583fe558132eb44",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/probe.py": "25cc4442e107bc748acf16cad1d6b3692ef63151ab699db2708ee13be6a9da84",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py": "8ec933e628844bbf47970281b54ab5f948eb9821e55d00fd40e65c0ff1fecc8a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/summary.json": "01c759ae4f3bc061f4c828b084cc96e783dcbc006da44f9140fb9871d81598dc",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/fixed-inventory.json": "20a771cba8b6991570b3b870815c98c927095d37d09d1083eac3065120b0cc08",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/linux-64.json": "deb7fe0652ce3e099bc6d2dac706294b76ff6380461b3c65d0079776156ec4ff",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/linux-65.json": "0786150b6dab1db960f32dce302c8c285e5582cedcdad03d6e42c4b10df9b95a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-windows.log": "390ea75b9daca1d32c770d56f5dedec9b143b9ab39a596041b60be35f0a5f518",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-wsl.log": "390ea75b9daca1d32c770d56f5dedec9b143b9ab39a596041b60be35f0a5f518",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/cleanup.json": "5989cf4923717e640ec46eab2a5c4d1617e7927e2936fa579f44310b6e7e726e"
+      },
+      "diff_check_exit": 0,
+      "product_manifest_limits_and_old_evidence_unchanged_in_commit": true
+    },
+    "candidate_builds": {
+      "source_archive_sha256": "f3090c9c2b3da562b0d7fb1f189be82f6001ec36d494d73f9f5983d0f0c84a78",
+      "source_archive_bytes": 11223040,
+      "only_changed_manifest_field": "link_directories",
+      "profiles": {
+        "64": {
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/root/xiao-r8-admit-jh_didpi/xiao/core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--bin",
+            "xiao-core",
+            "-j",
+            "2"
+          ],
+          "cwd": "/root/xiao-r8-admit-jh_didpi/xiao",
+          "exit": 0,
+          "elapsed_seconds": 67.503,
+          "core_path": "/root/xiao-r8-admit-jh_didpi/core-64",
+          "manifest": "linux-64.json",
+          "manifest_sha256": "deb7fe0652ce3e099bc6d2dac706294b76ff6380461b3c65d0079776156ec4ff",
+          "log": "cargo-64.log",
+          "core_sha256": "5f431b3d85646eba3639e9937395b22ffbbf2e6ef241c216128b9eb46da27c0d"
+        },
+        "65": {
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/root/xiao-r8-admit-jh_didpi/xiao/core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--bin",
+            "xiao-core",
+            "-j",
+            "2"
+          ],
+          "cwd": "/root/xiao-r8-admit-jh_didpi/xiao",
+          "exit": 0,
+          "elapsed_seconds": 66.109,
+          "core_path": "/root/xiao-r8-admit-jh_didpi/core-65",
+          "manifest": "linux-65.json",
+          "manifest_sha256": "0786150b6dab1db960f32dce302c8c285e5582cedcdad03d6e42c4b10df9b95a",
+          "log": "cargo-65.log",
+          "core_sha256": "6171653e06b07c99f6d7549cf8cbbdbad1735f2cf11a0afbf2f2e9863c56656b"
+        }
+      },
+      "independently_rebuilt_in_review": false,
+      "original_core_binaries_retained": false
+    },
+    "fixed_inventory": {
+      "nodes": 2853,
+      "bytes": 1782229376,
+      "files": [
+        2328,
+        226
+      ],
+      "directories": 298,
+      "skipped_aliases": 1,
+      "root_details": [
+        {
+          "root": "/usr/lib/x86_64-linux-gnu",
+          "files": 2328,
+          "directories": 294,
+          "skipped_aliases": [
+            "perl/5.40"
+          ],
+          "bytes": 1715010305
+        },
+        {
+          "root": "/usr/lib/gcc/x86_64-linux-gnu/15",
+          "files": 226,
+          "directories": 4,
+          "skipped_aliases": [],
+          "bytes": 67219071
+        }
+      ],
+      "unchanged_against_old_identity": 2552,
+      "changed_entries": [
+        {
+          "name": "libarchive.so.13",
+          "old_sha256": "959dcce452c258ad7016f74b33b6df688cdad8a6caa1a625b1bfbebe85b332b0",
+          "new_sha256": "f02755f23fb9c403961271087db8d133aa45660d63aed6f7302e093e2ea43ad2"
+        },
+        {
+          "name": "libarchive.so.13.8.5",
+          "old_sha256": "959dcce452c258ad7016f74b33b6df688cdad8a6caa1a625b1bfbebe85b332b0",
+          "new_sha256": "f02755f23fb9c403961271087db8d133aa45660d63aed6f7302e093e2ea43ad2"
+        }
+      ],
+      "changed_entries_resolve_to_same_file": true,
+      "libarchive_file_bytes": 899224,
+      "libarchive_mtime_utc": "2026-12-10T06:27:01Z",
+      "independent_wsl_traversal_and_digest_match": true,
+      "live_fixed_materials_matched": 14,
+      "live_runtime_matched": true
+    },
+    "cli_records": [
+      {
+        "case": "roots-64",
+        "exit": 0,
+        "code": null,
+        "stage": null,
+        "elapsed_seconds": 36.601,
+        "rss_peak_kib": 358548,
+        "core_rss_peak_kib": 306216,
+        "rss_samples": 1347,
+        "cache_hit": false,
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324",
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "archived_run_stdout_hex": "310a"
+      },
+      {
+        "case": "roots-64-hit",
+        "exit": 0,
+        "code": null,
+        "stage": null,
+        "elapsed_seconds": 30.608,
+        "rss_peak_kib": 368328,
+        "core_rss_peak_kib": 315976,
+        "rss_samples": 1125,
+        "cache_hit": true,
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324",
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "archived_run_stdout_hex": "310a"
+      },
+      {
+        "case": "bytes-over",
+        "exit": 2,
+        "code": "X11-CLI-OBF-007",
+        "stage": "identity-resource-budget",
+        "elapsed_seconds": 41.428,
+        "rss_peak_kib": 350288,
+        "core_rss_peak_kib": 297708,
+        "rss_samples": 1524,
+        "cache_hit": null,
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324",
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "archived_run_stdout_hex": "310a",
+        "old_exe_preserved": true,
+        "success_cache_preserved": true,
+        "no_new_ir_bc_staging": true
+      },
+      {
+        "case": "entries-20000",
+        "exit": 0,
+        "code": null,
+        "stage": null,
+        "elapsed_seconds": 36.216,
+        "rss_peak_kib": 414244,
+        "core_rss_peak_kib": 361748,
+        "rss_samples": 1330,
+        "cache_hit": false,
+        "identity_sha256": "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded",
+        "exe_sha256": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+        "archived_run_stdout_hex": "310a"
+      },
+      {
+        "case": "depth-16",
+        "exit": 0,
+        "code": null,
+        "stage": null,
+        "elapsed_seconds": 32.39,
+        "rss_peak_kib": 358484,
+        "core_rss_peak_kib": 305924,
+        "rss_samples": 1193,
+        "cache_hit": false,
+        "identity_sha256": "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9",
+        "exe_sha256": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+        "archived_run_stdout_hex": "310a"
+      },
+      {
+        "case": "bytes-exact",
+        "exit": 0,
+        "code": null,
+        "stage": null,
+        "elapsed_seconds": 117.911,
+        "rss_peak_kib": 357320,
+        "core_rss_peak_kib": 305932,
+        "rss_samples": 4333,
+        "cache_hit": false,
+        "identity_sha256": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8",
+        "exe_sha256": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+        "archived_run_stdout_hex": "310a"
+      },
+      {
+        "case": "lookups-all-missing",
+        "exit": 2,
+        "code": "X11-CLI-OBF-003",
+        "stage": "unresolved-or-ambiguous-link-library",
+        "elapsed_seconds": 59.398,
+        "rss_peak_kib": 349292,
+        "core_rss_peak_kib": 297620,
+        "rss_samples": 2186,
+        "cache_hit": null,
+        "identity_sha256": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8",
+        "exe_sha256": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+        "archived_run_stdout_hex": "310a",
+        "old_exe_preserved": true,
+        "success_cache_preserved": true,
+        "no_new_ir_bc_staging": true
+      },
+      {
+        "case": "lookups-65536",
+        "exit": 0,
+        "code": null,
+        "stage": null,
+        "elapsed_seconds": 181.875,
+        "rss_peak_kib": 358464,
+        "core_rss_peak_kib": 307460,
+        "rss_samples": 6703,
+        "cache_hit": false,
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b",
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "archived_run_stdout_hex": "310a"
+      },
+      {
+        "case": "lookups-over",
+        "exit": 2,
+        "code": "X11-CLI-OBF-007",
+        "stage": "identity-resource-budget",
+        "elapsed_seconds": 88.031,
+        "rss_peak_kib": 350192,
+        "core_rss_peak_kib": 297572,
+        "rss_samples": 3247,
+        "cache_hit": null,
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b",
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "archived_run_stdout_hex": "310a",
+        "old_exe_preserved": true,
+        "success_cache_preserved": true,
+        "no_new_ir_bc_staging": true
+      },
+      {
+        "case": "roots-65",
+        "exit": 2,
+        "code": "X11-CLI-OBF-007",
+        "stage": "identity-resource-budget",
+        "elapsed_seconds": 22.663,
+        "rss_peak_kib": 349876,
+        "core_rss_peak_kib": 297632,
+        "rss_samples": 833,
+        "cache_hit": null,
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b",
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "archived_run_stdout_hex": "310a",
+        "old_exe_preserved": true,
+        "success_cache_preserved": true,
+        "no_new_ir_bc_staging": true
+      }
+    ],
+    "coverage": {
+      "entries_20000": {
+        "fixed_nodes": 2853,
+        "fixture_empty_files": 17147,
+        "accepted": true
+      },
+      "depth_16": {
+        "root_depth": 0,
+        "deepest_directory": 16,
+        "accepted": true
+      },
+      "roots_64": {
+        "accepted": true,
+        "cache_miss_hit": true
+      },
+      "roots_65": {
+        "rejected_before_inventory": true,
+        "filtered_trace_lines": 17,
+        "fixture_00_path_in_filtered_trace": false
+      },
+      "bytes_over": {
+        "read_bytes": 2147483648,
+        "read_calls_including_eof": 32769,
+        "read_span_seconds": 17.74066,
+        "following_metadata_bytes": 1,
+        "tail_open_or_read_in_trace": false
+      },
+      "bytes_exact": {
+        "fixed_inventory_bytes_per_evaluation": 1782229376,
+        "sparse_bytes_per_evaluation": 365254272,
+        "evaluations": 2,
+        "total_bytes_per_evaluation": 2147483648,
+        "read_calls_per_evaluation": 5575,
+        "sparse_read_span_seconds": [
+          2.942054,
+          2.564716
+        ]
+      },
+      "lookup_limit": {
+        "ordinary_charges": 98,
+        "late_hits": 511,
+        "charges_per_late_hit": 128,
+        "padding": 30,
+        "charges_per_evaluation": 65536,
+        "named_witness_counts": {
+          "lookups-all-missing": 130,
+          "lookups-65536": 130879,
+          "lookups-over": 65440
+        },
+        "extra_missing_syscall_present": false,
+        "all_missing_control": {
+          "script_refs": 513,
+          "first_reference_probes": 128,
+          "code": "X11-CLI-OBF-003"
+        }
+      },
+      "rss": {
+        "metric": "highest sampled sum of process-tree VmRSS and highest sampled core VmRSS",
+        "sleep_ms": 25,
+        "elapsed_per_sample_ms": [
+          27.11,
+          27.23
+        ],
+        "hard_bound": false,
+        "shared_pages_may_be_counted_across_processes": true
+      },
+      "not_run": [
+        "FLA",
+        "Windows actual CLI",
+        "macOS actual CLI",
+        "blocking I/O preemption",
+        "whole-build hard RSS/deadline",
+        "materialized large file",
+        "dedicated reference count and individual native input tests"
+      ]
+    },
+    "verification": {
+      "windows_default_exit": 0,
+      "windows_clean_checkout_default_exit": 0,
+      "wsl_default_exit": 0,
+      "archived_windows_wsl_verify_logs_byte_equal": true,
+      "indexed_file_digests_matched": 48,
+      "independent_checks": [
+        "pre/post CLI snapshots and cached identity hashes",
+        "strace reads and lookup sequences",
+        "WSL fixed-root filesystem enumeration and digest comparison"
+      ],
+      "mutations_rejected": {
+        "archive_sha": 1,
+        "rejection_stage": 1,
+        "reindexed_identity_digest": 1,
+        "exe_sha": 1,
+        "cache_record_sha": 1,
+        "reindexed_cli_stdout_exit": 1,
+        "reindexed_read_length": 1,
+        "reindexed_lookup_order": 1,
+        "wrong_old_identity_digest": 1,
+        "old_identity_modified_and_reindexed": 1,
+        "old_run_stdout_modified": 1
+      },
+      "unexpected_passes": {
+        "C42": {
+          "python_O_wrong_archive_and_stage": 0
+        },
+        "C43": {
+          "wsl_reindexed_nonexistent_resolved_path": 0,
+          "windows_reindexed_fake_directory_same_count": 0
+        },
+        "C44": {
+          "trace_removed_from_index": {
+            "exit": 0,
+            "receipt_files_hashed": 47
+          },
+          "reindexed_nonempty_stderr": 0
+        },
+        "C45": {
+          "changed_runtime_override": 0,
+          "changed_trace_filter": 0
+        }
+      },
+      "later_checkout": {
+        "equivalent_input_diff_exit": 0,
+        "receipt_with_current_checkout_head_exit": 1
+      },
+      "wsl_work_root_receipt_and_strace_temporary_paths_absent": true,
+      "shared_cargo_target_retained_outside_repository": true
+    },
+    "prior_c39": {
+      "status": "closed",
+      "fix_commit": "c5f339ee352b0786019746f634f5d513a3866022",
+      "verifier_lf_sha256": "ba742b3c6447763d837e8b3d5c074ecb71b28cfee0b3982e91a7f6f1efba0537",
+      "mixed_legacy_receipt_exit": 1
+    },
+    "findings": [
+      {
+        "id": "C42",
+        "severity": "medium",
+        "status": "remains",
+        "type": "admit_verifier_optimized_mode_accepts_invalid_receipt",
+        "location": "r8-admit/verify.py:460-467",
+        "condition": "The verifier runs with Python assertions disabled.",
+        "minimal_repro": "In a temporary receipt, change the archive digest and the lookups-over stage. Default Python exits 1. Python -O exits 0 and reports status=ok.",
+        "impact": "Optimization removes the assertion-based validation and assert __debug__. The archived receipt verifies in ordinary Python.",
+        "suggested_fix": "Reject optimized execution unconditionally before checking the receipt.",
+        "current_blocks": [
+          "optimized_verifier_evidence_use"
+        ],
+        "blocks_acceptance": false,
+        "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+      },
+      {
+        "id": "C43",
+        "severity": "medium",
+        "status": "remains",
+        "type": "admit_live_inventory_check_silently_skipped",
+        "location": "r8-admit/verify.py:108-141, :201-210",
+        "condition": "A resolved file path declared by the receipt is missing or its size differs.",
+        "minimal_repro": "On WSL change a single resolved inventory path in a temporary receipt to a nonexistent path and update the inventory digest. The verifier exits 0 with status=ok. On Windows replacing a declared directory name with a fabricated name of the same entry count also passes.",
+        "impact": "One missing or resized declared file disables comparison with live file hashes for both roots. Directory and alias names are counted from the receipt. Offline comparisons check names and cross-case agreement without enforcing the reported two-file drift.",
+        "suggested_fix": "Make offline and live verification explicit. Re-enumerate the live roots and compare their paths, types, lengths and digests. Bind the declared offline inventory and drift.",
+        "current_blocks": [
+          "automatic_live_inventory_validation"
+        ],
+        "blocks_acceptance": false,
+        "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+      },
+      {
+        "id": "C44",
+        "severity": "medium",
+        "status": "remains",
+        "type": "admit_receipt_hash_index_coverage_incomplete",
+        "location": "r8-admit/verify.py:373-377, :396-419",
+        "condition": "The receipt index omits a consumed trace shard or indexes a changed stderr log.",
+        "minimal_repro": "Remove only the bytes-over.trace-01.log.gz index entry. Verification still succeeds and reports 47 hashes. A nonempty roots-64.stderr.log also passes when its index digest is updated.",
+        "impact": "Trace and identity inputs can be consumed outside the self-declared hash index. Stderr contents are unchecked after digest verification. The 48 original indexed files match and all ten archived CLI stderr logs are empty.",
+        "suggested_fix": "Require the receipt index to cover every consumed witness and check each case's stderr expectation.",
+        "current_blocks": [
+          "complete_receipt_hash_and_log_validation"
+        ],
+        "blocks_acceptance": false,
+        "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+      },
+      {
+        "id": "C45",
+        "severity": "low",
+        "status": "remains",
+        "type": "admit_receipt_command_metadata_not_bound",
+        "location": "r8-admit/verify.py:227-240, :385-391",
+        "condition": "The receipt's recorded overrides or strace filters change.",
+        "minimal_repro": "Change cli_env.XIAO_RUNTIME_LIBRARY to an unrelated path or change the first -P value in roots-65.trace_argv. Both temporary copies still return status=ok.",
+        "impact": "Recorded overrides and trace filters can disagree with the claimed runtime and observation scope. The original identifies the expected runtime and records both expected roots-65 filters.",
+        "suggested_fix": "Compare the common CLI overrides and the case-specific trace invocation to the pinned inputs.",
+        "current_blocks": [
+          "automatic_trace_and_cli_metadata_validation"
+        ],
+        "blocks_acceptance": false,
+        "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+      },
+      {
+        "id": "C46",
+        "severity": "low",
+        "status": "remains",
+        "type": "admit_replay_checkout_head_incompatible_with_evidence_commit",
+        "location": "r8-admit/probe.py:445-469 and verify.py:365-368",
+        "condition": "The documented replay starts at the evidence commit c9aa38fd.",
+        "minimal_repro": "At c9aa38fd the probe's scoped source comparison against c5f339ee exits 0, and the probe records the live checkout_head. Set checkout_head accordingly in a temporary receipt. The verifier exits 1.",
+        "impact": "The documented sequence cannot round-trip from the evidence checkout although the producing archive and live build inputs agree.",
+        "suggested_fix": "Verify later checkout input equivalence or document a producing checkout with the new scripts available.",
+        "current_blocks": [
+          "documented_probe_to_verifier_replay"
+        ],
+        "blocks_acceptance": false,
+        "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+      },
+      {
+        "id": "C47",
+        "severity": "low",
+        "status": "remains",
+        "type": "admit_evidence_documentation_transcription",
+        "location": "r8-admit/README.md:51, :89, :149-152",
+        "condition": "The evidence README is compared to the actual inventory, fixture and index.",
+        "minimal_repro": "The two fixed-root identities have 2,554 entries with two changed digests, leaving 2,552 unchanged. The bytes-over fixture uses a-sparse.bin. Execution bytes are inline in each row.run.",
+        "impact": "The README reports 2,526 unchanged, names sparse-2gib.bin and states that execution logs are individually indexed. The quota observations are supported by the checked originals.",
+        "suggested_fix": "Correct the unchanged count, the sparse filename and the inline execution-output description.",
+        "current_blocks": [],
+        "blocks_acceptance": false,
+        "discovered_at_head": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+      }
+    ],
+    "new_findings": [
+      "C42",
+      "C43",
+      "C44",
+      "C45",
+      "C46",
+      "C47"
+    ],
+    "remaining_medium": [
+      "C42",
+      "C43",
+      "C44"
+    ],
+    "remaining_low": [
+      "C45",
+      "C46",
+      "C47"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, script-reference and standalone input limits, blocking I/O, whole-build hard RSS/deadline and evidence-verifier findings."
+      ]
+    },
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50509991634,
+      "head_sha": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "status": "completed",
+      "conclusion": "success",
+      "checked_at_utc": "2026-12-19T16:52:07Z",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50509991634"
     },
     "verdict": "restricted_23c_continuation_23d_documentation_only",
     "full_23b_acceptance": false,

@@ -1,4 +1,4 @@
-"""Offline verification of the R8 actual-CLI receipts and syscall witnesses."""
+"""Verify R8 CLI receipts offline and check the live fixed inventory on WSL."""
 
 import argparse
 from collections import Counter
@@ -6,17 +6,29 @@ from decimal import Decimal
 import gzip
 import hashlib
 import json
+import platform
 from pathlib import Path, PurePosixPath
 import re
 import runpy
 import subprocess
+import sys
+
+sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 OLD = HERE.parent / "r8-inventory"
-HEAD = "c5f339ee352b0786019746f634f5d513a3866022"
-MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json"
-SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
+PROBE = runpy.run_path(str(HERE / "probe.py"))
+HEAD, MANIFEST, SOURCE, CLI, BUN, RUSTC = (
+    PROBE[key] for key in ("HEAD", "MANIFEST", "SOURCE", "CLI", "BUN", "RUSTC")
+)
+RUNTIME = PROBE["RUNTIME"].as_posix()
+ARCHIVED_RECEIPT = "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993"
+FIXED_ROOTS = ["/usr/lib/x86_64-linux-gnu", "/usr/lib/gcc/x86_64-linux-gnu/15"]
+ARCHIVED_CHECKOUT = "/mnt/d/project/Xiao/Xiao"
+ARCHIVED_TRACER = "/root/xiao-r8-admit-strace-93x/usr/bin/strace"
+LOADER = "/lib64/ld-linux-x86-64.so.2"
+
 DOMAIN = "xiao.obfuscation.v1"
 BYTES = 2**31
 CAP = 2**20
@@ -36,14 +48,31 @@ EXPECTED = {
     "lookups-over": OVER,
     "roots-65": OVER,
 }
+TRACES = {
+    "bytes-over": ("bytes", 2),
+    "bytes-exact": ("bytes", 1),
+    "lookups-all-missing": ("lookup", 1),
+    "lookups-65536": ("lookup", 7),
+    "lookups-over": ("lookup", 4),
+    "roots-65": ("roots", 1),
+}
 PROBE_FILES = ("summary.json", "baseline-miss.identity.json", "verify.py")
 ORDINARY_LIBS = ("gcc_s", "util", "rt", "pthread", "m", "dl", "c")
 EMPTY = hashlib.sha256(b"").hexdigest()
 EMPTY_AR = hashlib.sha256(b"!<arch>\n").hexdigest()
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def frozen_git(*args):
     return subprocess.check_output(["git", "-C", REPO, *args], timeout=180)
+
+
+def archived(name):
+    return frozen_git("show", f"{ARCHIVED_RECEIPT}:{HERE.relative_to(REPO).as_posix()}/{name}")
 
 
 def digest(value):
@@ -85,11 +114,12 @@ def sha_zeros(n):
 def check_fixed(receipt, summary):
     archive = frozen_git("-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive",
                          "--format=tar", HEAD, "--", ".cargo/config.toml", "core/rust", "stdlib")
-    assert digest(archive) == summary["archive_sha256"]
+    require(digest(archive) == summary["archive_sha256"], "source archive SHA-256 mismatch")
     manifest_bytes = frozen_git("show", f"{HEAD}:{MANIFEST}")
     manifest = json.loads(manifest_bytes)
     assert lf((REPO / MANIFEST).read_bytes()) == manifest_bytes
-    assert manifest["llvm"] == "23.1.7"
+    require(manifest["llvm"] == "23.1.7" and manifest["link_directories"] == FIXED_ROOTS,
+            "fixed manifest LLVM version or search roots mismatch")
     assert summary["fixed_manifest_sha256"] == digest(manifest_bytes)
     assert summary["materials_sha256"] == {v["path"]: v["sha256"] for v in manifest["files"]}
     assert list(summary["prior_evidence"]) == list(PROBE_FILES)
@@ -105,10 +135,16 @@ def check_fixed(receipt, summary):
     assert digest((REPO / SOURCE).read_bytes()) == summary["source_sha256"]
     assert summary["fixed_materials_unchanged"] is True
 
-    inventory = load(receipt / "fixed-inventory.json")
+    # The archived metadata binds directory names, skipped aliases, canonical
+    # targets and sizes even when the Linux filesystem is unavailable.
+    metadata_path = receipt / "fixed-inventory.json"
+    metadata = metadata_path.read_bytes()
+    require(metadata == archived(metadata_path.name),
+            "fixed inventory differs from the archived paths, entries or sizes")
+    inventory = json.loads(metadata)
     fixed = inventory["roots"]
     old_link = old_identity["runtime_link_inputs"]
-    assert [r["root"] for r in fixed] == manifest["link_directories"]
+    require([r["root"] for r in fixed] == FIXED_ROOTS, "fixed inventory roots mismatch")
     assert [len(r["files"]) for r in fixed] == [2328, 226]
     charged = 0
     byte_count = 0
@@ -126,33 +162,56 @@ def check_fixed(receipt, summary):
         original, = (item for item in old_link["native"] if item["argument"] == f"-l{name}")
         assert digest(text.encode()) == original["input"]["sha256"]
     assert set(inventory["scripts"]) == {"gcc_s", "m", "c"}
-    current_fixed = []
-    for r in fixed:
-        hashes = {}
-        for relative, resolved, size in r["files"]:
-            path = Path(resolved)
-            if not path.is_file() or path.stat().st_size != size:
-                current_fixed = None
-                break
-            hashes[relative] = sha256(path)
-        if current_fixed is None:
-            break
-        current_fixed.append(hashes)
-    return manifest, fixed, old_identity, current_fixed
+    identity_bytes = archived("roots-64.identity.json")
+    expected_fixed = json.loads(identity_bytes)["runtime_link_inputs"]["sdk_crt_search_inputs"][1:3]
+    for record, identity_root in zip(fixed, expected_fixed, strict=True):
+        traversal_names = sorted((item[0] for item in record["files"]),
+                                 key=lambda name: PurePosixPath(name).parts)
+        require([item["name"] for item in identity_root["files"]] == traversal_names,
+                f"fixed inventory traversal order mismatch: {record['root']}")
+
+    return manifest, fixed, old_identity, expected_fixed
+
+
+def check_live_inventory(fixed, expected_fixed, summary):
+    if platform.system() != "Linux" or "microsoft" not in platform.release().lower():
+        return {"status": "not_run", "reason": "requires WSL Linux x86_64 fixed roots"}
+    require(platform.machine() == "x86_64", "fixed roots require WSL Linux x86_64")
+    for path, expected in summary["materials_sha256"].items():
+        require(sha256(Path(path)) == expected, f"fixed material SHA-256 mismatch: {path}")
+    require(sha256(Path(RUNTIME)) == summary["runtime_sha256"], "fixed Runtime SHA-256 mismatch")
+    stats = dict(roots=len(FIXED_ROOTS), files_hashed=0, directories=0, skipped_aliases=0, bytes=0)
+    for root, recorded, identity_root in zip(FIXED_ROOTS, fixed, expected_fixed, strict=True):
+        actual = PROBE["inventory"](Path(root))
+        require(actual == recorded, f"fixed root metadata or entries changed: {root}")
+        stats["directories"] += len(actual["directories"])
+        stats["skipped_aliases"] += len(actual["skipped_aliases"])
+        expected_hashes = {item["name"]: item["sha256"] for item in identity_root["files"]}
+        for relative, resolved, size in actual["files"]:
+            path = Path(root) / relative
+            require(str(path.resolve(strict=True)) == resolved and path.stat().st_size == size,
+                    f"fixed file path or size changed: {path}")
+            require(sha256(path) == expected_hashes[relative], f"fixed file SHA-256 mismatch: {path}")
+            stats["files_hashed"] += 1
+            stats["bytes"] += size
+    nodes = stats["files_hashed"] + stats["directories"] + stats["skipped_aliases"]
+    return {"status": "ok", **stats, "nodes": nodes}
 
 
 def check_candidates(receipt, summary, manifest):
     root = PurePosixPath(summary["work_root"])
-    assert root.parent == PurePosixPath("/root") and root.name.startswith("xiao-r8-admit-")
+    require(root.parent == PurePosixPath("/root") and root.name.startswith("xiao-r8-admit-"),
+            "invalid probe work root")
     fixtures = [str(root / f"fixture-{i:02}") for i in range(63)]
-    dirs = [fixtures[0], *manifest["link_directories"], *fixtures[1:62]]
+    dirs = [fixtures[0], *FIXED_ROOTS, *fixtures[1:62]]
     assert set(summary["candidates"]) == {"64", "65"}
     for profile, roots in (("64", dirs), ("65", [*dirs, fixtures[62]])):
         c = summary["candidates"][profile]
         assert c["manifest"] == f"linux-{profile}.json" and c["log"] == f"cargo-{profile}.log"
         manifest_path = receipt / c["manifest"]
-        assert digest(manifest_path.read_bytes()) == c["manifest_sha256"]
-        assert load(manifest_path) == dict(manifest, link_directories=roots)
+        require(sha256(manifest_path) == c["manifest_sha256"], f"candidate {profile} manifest SHA-256 mismatch")
+        require(load(manifest_path) == dict(manifest, link_directories=roots),
+                f"candidate {profile} manifest differs from the expected fixed roots or fields")
         assert len(set(roots)) == len(roots) == int(profile)
         assert c["core_path"] == str(root / f"core-{profile}")
         assert c["exit"] == 0 and c["elapsed_seconds"] > 0
@@ -171,7 +230,7 @@ def check_candidates(receipt, summary, manifest):
     return root, dirs
 
 
-def check_success(receipt, summary, row, message, old_identity, current_fixed):
+def check_success(receipt, summary, row, message, old_identity, expected_fixed):
     name = row["case"]
     assert message["type"] == "result" and message["exit_name"] == "success"
     assert message["operation"] == "build" and message["diagnostics"] == []
@@ -183,13 +242,14 @@ def check_success(receipt, summary, row, message, old_identity, current_fixed):
     payload = raw(identity_path)
     key = digest(payload)
     ident = json.loads(payload)
-    assert canonical(ident) == payload
-    assert token == {"cache_hit": hit, "domain": DOMAIN, "identity_sha256": key,
-                     "parameters_version": 1, "passes": ["sub"], "pipeline": ident["pipeline"],
-                     "published": True}
-    assert row["cache_hit"] is hit and row["after"]["identity_sha256"] == key
-    assert ident["core_sha256"] == summary["candidates"]["64"]["core_sha256"]
-    assert ident["source_sha256"] == summary["source_sha256"]
+    require(canonical(ident) == payload, f"{name}: identity is not canonical JSON")
+    require(token == {"cache_hit": hit, "domain": DOMAIN, "identity_sha256": key,
+                      "parameters_version": 1, "passes": ["sub"], "pipeline": ident["pipeline"],
+                      "published": True}, f"{name}: CLI publication or identity SHA-256 mismatch")
+    require(row["cache_hit"] is hit and row["after"]["identity_sha256"] == key,
+            f"{name}: recorded cache event or identity SHA-256 mismatch")
+    require(ident["core_sha256"] == summary["candidates"]["64"]["core_sha256"] and
+            ident["source_sha256"] == summary["source_sha256"], f"{name}: core or source identity mismatch")
     for field in ("domain", "config", "budget_policy", "tools", "target", "optimization",
                   "pipeline", "source_ir_sha256", "startup_sha256", "report", "final_ir_sha256"):
         assert ident[field] == old_identity[field], (name, field)
@@ -198,16 +258,11 @@ def check_success(receipt, summary, row, message, old_identity, current_fixed):
     old_link = old_identity["runtime_link_inputs"]
     for field in ("components", "archives", "before", "after"):
         assert link[field] == old_link[field], (name, field)
-    fixed = old_link["sdk_crt_search_inputs"][-2:]
     assert len(link["sdk_crt_search_inputs"]) == 64
     inventory = [{f["name"]: f["sha256"] for f in item["files"]} for item in
                  link["sdk_crt_search_inputs"]]
-    new_fixed = link["sdk_crt_search_inputs"][1:3]
-    for item, old_item in zip(new_fixed, fixed, strict=True):
-        assert [f["name"] for f in item["files"]] == [f["name"] for f in old_item["files"]]
-    if current_fixed is not None:
-        for item, actual in zip(new_fixed, current_fixed, strict=True):
-            assert {f["name"]: f["sha256"] for f in item["files"]} == actual
+    require(link["sdk_crt_search_inputs"][1:3] == expected_fixed,
+            f"{name}: fixed root names, order or SHA-256 differ from the archived identity")
     assert (link["native"][:-1] if is_lookup else link["native"]) == (
         old_link["native"][:-1] if is_lookup else old_link["native"])
 
@@ -217,10 +272,10 @@ def check_success(receipt, summary, row, message, old_identity, current_fixed):
     expected_cache = {f"{key}/artifact": exe, f"{key}/success.json": digest(canonical(entry))}
     before = row["before"]["cache"]
     if hit:
-        assert row["before"] == row["after"] and expected_cache == before
+        require(row["before"] == row["after"] and expected_cache == before, f"{name}: cache hit changed state")
     else:
-        assert key + "/artifact" not in before
-        assert row["after"]["cache"] == before | expected_cache
+        require(key + "/artifact" not in before and row["after"]["cache"] == before | expected_cache,
+                f"{name}: published cache contents mismatch")
     return (inventory, link)
 
 
@@ -228,15 +283,12 @@ def trace_lines(receipt, summary, row):
     trace = row["trace"]
     name = row["case"]
     files = trace["files"]
-    assert files == [f"{name}.trace-{i:02}.log.gz" for i in range(len(files))] and files
     lines = b"".join(raw(receipt / f) for f in files).decode("utf-8").splitlines()
     assert len(lines) == trace["retained_lines"] and trace["core_pid"] > 0
     assert not any("<unfinished" in line or "resumed>" in line for line in lines)
     core = summary["candidates"][row["candidate"]]["core_path"]
-    assert sum(f'execve("{core}",' in line and " = 0" in line for line in lines) == 1
-    cmd = row["trace_argv"]
-    assert cmd[-len(row["argv"]):] == row["argv"] and "-f" in cmd and "-ff" not in cmd
-    assert "-ttt" in cmd
+    require(sum(f'execve("{core}",' in line and " = 0" in line for line in lines) == 1,
+            f"{name}: candidate core exec witness mismatch")
     return lines
 
 
@@ -253,7 +305,8 @@ def check_reads(lines, row, size):
     whole, tail = divmod(size, block)
     read_sizes = [(block, block)] * whole + ([(tail, tail)] if tail else []) + [(1, 0)]
     passes = 1 if row["case"] == "bytes-over" else 2
-    assert [(want, got) for _, want, got in calls] == read_sizes * passes, row["case"]
+    require([(want, got) for _, want, got in calls] == read_sizes * passes,
+            f"{row['case']}: read size, order or EOF probe mismatch")
     proof = []
     for start in range(0, len(calls), len(read_sizes)):
         group = calls[start:start+len(read_sizes)]
@@ -344,7 +397,7 @@ def check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inven
             if item[1] and expected and expected[-1] == item:
                 continue
             expected.append(item)
-        assert named == expected, (name, len(named), len(expected))
+        require(named == expected, f"{name}: lookup path, order or result mismatch ({len(named)} probes)")
         probe_counts[name] = len(named)
     wrap = lookup_link["native"][-1]
     assert wrap["argument"] == "-lc" and wrap["input"]["sha256"] == script_values["lookups-65536"]
@@ -362,61 +415,148 @@ def check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inven
             "named_syscall_witnesses": probe_counts}
 
 
+def posix_absolute(value):
+    path = PurePosixPath(value)
+    return path.is_absolute() and ".." not in path.parts and str(path) == value
+
+
+def check_commands(summary, manifest, root, dirs):
+    work = root / "cli"
+    require(summary["runtime_path"] == RUNTIME, "fixed Runtime path mismatch")
+    tools = {item["role"]: item["path"] for item in manifest["files"]}
+    expected_env = {"XIAO_RUNTIME_LIBRARY": RUNTIME, "XIAO_RUSTC": RUSTC,
+                    "XIAO_CLANG": tools["clang"], "XIAO_LLVM_AS": tools["llvm-as"],
+                    "XIAO_LLC": tools["llc"], "XIAO_OPT": tools["opt"],
+                    "XIAO_HOME": str(work / "home"), "NO_COLOR": "1"}
+    require(summary["cli_env"] == expected_env, "CLI environment overrides mismatch")
+    if summary["schema_version"] == 1:
+        checkout = ARCHIVED_CHECKOUT
+        tracer = [LOADER, "--library-path",
+                  "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu", ARCHIVED_TRACER]
+    else:
+        checkout = summary["checkout_path"]
+        tracer = summary["trace_command"]
+        require((len(tracer) == 1 or
+                 (len(tracer) == 4 and tracer[:2] == [LOADER, "--library-path"] and
+                  posix_absolute(tracer[2]))) and posix_absolute(tracer[-1]) and
+                PurePosixPath(tracer[-1]).name == "strace", "invalid strace executable or loader prefix")
+    require(posix_absolute(checkout), "invalid probe checkout path")
+    cli = [BUN, f"{checkout}/{CLI}", "build", "sub-iterator.xiao", "-o", "sub-iterator",
+           "-O0", "-sub", "--obf-seed", "1", "--json"]
+    filters = {"bytes-over": [dirs[0] + "/a-sparse.bin", dirs[0] + "/z-over.bin"],
+               "bytes-exact": [dirs[-1] + "/sparse-at-budget.bin"], "roots-65": [dirs[0]]}
+    for row in summary["records"]:
+        name = row["case"]
+        profile = "65" if name == "roots-65" else "64"
+        require(row["candidate"] == profile and row["cwd"] == str(work) and row["argv"] == cli,
+                f"{name}: CLI argv, candidate or working directory mismatch")
+        if summary["schema_version"] == 2:
+            require(row["core_path"] == summary["candidates"][profile]["core_path"],
+                    f"{name}: XIAO_CORE_PATH mismatch")
+        if name not in TRACES:
+            require("trace_argv" not in row and "trace" not in row, f"{name}: unexpected trace")
+            continue
+        syscalls = "execve,statx,newfstatat"
+        path_args = []
+        if name in filters:
+            syscalls += ",read,openat,close,readlink,readlinkat,getdents64"
+            core = summary["candidates"][profile]["core_path"]
+            path_args = [arg for path in [core, *filters[name]] for arg in ("-P", path)]
+        expected = [*tracer, "-f", "-qq", "-ttt", "-T", "-s", "0", "-y", "-o",
+                    str(root / f"raw-{name}"), "-e", f"trace={syscalls}", *path_args, *cli]
+        require(row["trace_argv"] == expected, f"{name}: trace argv or -P filter mismatch")
+
+
+def check_artifacts(receipt, summary):
+    index = summary["artifacts"]
+    expected_traces = set()
+    expected_files = {"cleanup.json", "fixed-inventory.json", "cargo-64.log", "cargo-65.log",
+                      "linux-64.json", "linux-65.json"}
+    for row in summary["records"]:
+        name = row["case"]
+        expected_files.update({f"{name}.stdout.log", f"{name}.stderr.log"})
+        if EXPECTED[name] == OK:
+            identity = row["identity_file"]
+            require(identity in {f"{name}.identity.json", f"{name}.identity.json.gz"},
+                    f"{name}: invalid identity filename")
+            expected_files.add(identity)
+        if name in TRACES:
+            mode, count = TRACES[name]
+            files = [f"{name}.trace-{i:02}.log.gz" for i in range(count)]
+            require(row["trace"]["mode"] == mode and row["trace"]["files"] == files,
+                    f"{name}: trace record mode or shard count mismatch")
+            expected_traces.update(files)
+    actual_traces = {path.name for path in receipt.glob("*.trace-*.log.gz")}
+    indexed_traces = {name for name in index if re.fullmatch(r".+\.trace-.+\.log\.gz", name)}
+    require(actual_traces == indexed_traces == expected_traces,
+            "trace shard coverage mismatch between disk, artifact index and case records")
+    require(set(index) == expected_files | expected_traces, "artifact index file set mismatch")
+    for name, sha in index.items():
+        require(sha256(receipt / name) == sha, f"{name}: indexed SHA-256 mismatch")
+    return len(index)
+
+
+def cli_message(receipt, summary, row):
+    name = row["case"]
+    stdout = (receipt / f"{name}.stdout.log").read_bytes()
+    stderr = (receipt / f"{name}.stderr.log").read_bytes()
+    require(stderr == b"", f"{name}: CLI stderr must be empty")
+    if summary["schema_version"] == 1:
+        require("cli_streams" not in row, f"{name}: unexpected inline streams in schema 1")
+        require(stdout == archived(f"{name}.stdout.log"), f"{name}: archived CLI stdout differs")
+    else:
+        require(row["cli_streams"] == {"stdout_hex": stdout.hex(), "stderr_hex": stderr.hex()},
+                f"{name}: inline CLI streams differ from the raw logs")
+    return json.loads(stdout)
+
+
 def check_receipt(receipt):
+    require(not sys.flags.optimize, "verification requires Python without optimization")
     summary = load(receipt / "summary.json")
-    assert (summary["schema_version"], summary["batch"], summary["head"], summary["checkout_head"],
-            summary["platform"]) == (1, "23C-R8-ADMIT", HEAD, HEAD, "WSL Linux x86_64")
-    assert summary["complete"] is True and summary["release_authorized"] is False
+    require((summary["batch"], summary["head"], summary["platform"]) ==
+            ("23C-R8-ADMIT", HEAD, "WSL Linux x86_64") and summary["schema_version"] in (1, 2),
+            "invalid receipt schema, batch, source head or platform")
+    PROBE["check_checkout_head"](summary["checkout_head"])
+    require(summary["complete"] is True and summary["release_authorized"] is False,
+            "receipt completion or release authorization mismatch")
     assert set(summary["not_run"]) == {"fla", "macos_cli", "windows_cli"}
     assert all(summary["not_run"].values())
     assert summary["rss_sampling"]["lower_bound"] is True and summary["rss_sampling"]["sleep_ms"] == 25
-    for f in receipt.iterdir():
-        assert f.is_file() and not f.is_symlink() and f.stat().st_size < CAP, f
-    receipts = summary["artifacts"]
-    for name, sha in receipts.items():
-        assert Path(name).name == name and digest((receipt / name).read_bytes()) == sha, name
-    manifest, fixed, old_identity, current_fixed = check_fixed(receipt, summary)
-    root, dirs = check_candidates(receipt, summary, manifest)
-    assert list(row["case"] for row in summary["records"]) == list(EXPECTED)
+    for path in receipt.iterdir():
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size < CAP,
+                f"unsafe receipt entry or size: {path}")
+    require([row["case"] for row in summary["records"]] == list(EXPECTED), "case set or order mismatch")
     rows = {row["case"]: row for row in summary["records"]}
+    hashed = check_artifacts(receipt, summary)
+    messages = {name: cli_message(receipt, summary, row) for name, row in rows.items()}
+    manifest, fixed, old_identity, expected_fixed = check_fixed(receipt, summary)
+    root, dirs = check_candidates(receipt, summary, manifest)
+    check_commands(summary, manifest, root, dirs)
     after = {"exe_sha256": None, "cache": {}, "temps": [], "identity_sha256": None}
     outputs = {}
-    fixed_reference = None
     for name, row in rows.items():
-        profile = "65" if name == "roots-65" else "64"
-        assert row["candidate"] == profile and row["cwd"] == str(root / "cli")
-        assert row["argv"][0] == "/root/23b2-tools/bun-linux-x64/bun"
-        assert row["argv"][1].endswith("/cli/ts/src/main.ts")
-        assert row["argv"][2:] == ["build", "sub-iterator.xiao", "-o", "sub-iterator",
-                                   "-O0", "-sub", "--obf-seed", "1", "--json"]
         assert row["fla"] == "not_run" and 0 < row["elapsed_seconds"] < 300
         assert 0 < row["core_rss_peak_kib"] <= row["rss_peak_kib"] and row["rss_samples"] > 0
         code = (row["exit"], row["code"], row["stage"])
-        assert code == EXPECTED[name], (name, code, EXPECTED[name])
-        message = load(receipt / f"{name}.stdout.log")
-        assert message["exit_code"] == row["exit"]
-        assert row["run"] == {"argv": [str(root / "cli/sub-iterator")], "exit": 0,
-                              "stdout_hex": "310a", "stderr_hex": ""}
-        assert row["before"] == after and row["after"]["temps"] == []
+        require(code == EXPECTED[name], f"{name}: CLI exit, error code or stage mismatch: {code}")
+        message = messages[name]
+        require(message["exit_code"] == row["exit"], f"{name}: CLI exit mismatch")
+        require(row["run"] == {"argv": [str(root / "cli/sub-iterator")], "exit": 0,
+                              "stdout_hex": "310a", "stderr_hex": ""}, f"{name}: EXE runtime output mismatch")
+        require(row["before"] == after and row["after"]["temps"] == [],
+                f"{name}: prior state mismatch or new staging files")
         after = row["after"]
         assert re.fullmatch(r"[0-9a-f]{64}", after["exe_sha256"])
         assert re.fullmatch(r"[0-9a-f]{64}", after["identity_sha256"])
         if code == OK:
             assert row["status"] == "success"
-            outputs[name] = check_success(
-                receipt, summary, row, message, old_identity, current_fixed
-            )
-            fixed_now = outputs[name][1]["sdk_crt_search_inputs"][1:3]
-            if fixed_reference is None:
-                fixed_reference = fixed_now
-            else:
-                assert fixed_now == fixed_reference
+            outputs[name] = check_success(receipt, summary, row, message, old_identity, expected_fixed)
         else:
-            assert row["status"] == "rejected" and message["type"] == "error"
-            assert (message["error"]["code"], message["error"]["phase"]) == code[1:]
-            assert row["before"] == after and after["cache"]
+            require(row["status"] == "rejected" and message["type"] == "error" and
+                    (message["error"]["code"], message["error"]["phase"]) == code[1:],
+                    f"{name}: CLI error code or phase mismatch")
+            require(row["before"] == after and after["cache"], f"{name}: rejection changed prior outputs")
             assert "identity_file" not in row and "cache_hit" not in row
-        assert {f"{name}.stdout.log", f"{name}.stderr.log"} <= receipts.keys()
 
     for name, count in (("roots-64", 64), ("roots-64-hit", 64), ("roots-65", 65)):
         assert rows[name]["fixture"] == {"roots": count, "empty_fixture_roots": count-2}
@@ -453,18 +593,27 @@ def check_receipt(receipt):
     }
     lookup_inventory, lookup_link = outputs["lookups-65536"]
     lookup_proof = check_lookups(rows, receipt, summary, dirs, fixed, lookup_link, lookup_inventory)
+    disk = check_live_inventory(fixed, expected_fixed, summary)
     return {"status": "ok", "cases": len(rows), "byte_reads": read_proof,
-            "lookup_probes": lookup_proof, "receipt_files_hashed": len(receipts)}
+            "lookup_probes": lookup_proof, "receipt_files_hashed": hashed,
+            "trace_files_hashed": sum(count for _, count in TRACES.values()),
+            "checkout_head": summary["checkout_head"],
+            "fixed_inventory": {"offline": "ok", "live": disk}}
 
 
 def main():
+    if sys.flags.optimize:
+        raise SystemExit("verification requires Python without optimization")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path, default=HERE)
     args = parser.parse_args()
-    assert __debug__, "verification requires active assertions"
     for py in (HERE / "probe.py", HERE / "verify.py"):
         assert b"\r" not in py.read_bytes() and py.read_bytes().endswith(b"\n"), py
-    print(json.dumps(check_receipt(args.receipt.resolve()), ensure_ascii=False))
+    try:
+        result = check_receipt(args.receipt.resolve())
+    except (ValueError, OSError) as error:
+        raise SystemExit(f"verification failed: {error}") from error
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":
