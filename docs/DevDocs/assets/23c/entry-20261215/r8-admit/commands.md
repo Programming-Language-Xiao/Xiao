@@ -1,6 +1,6 @@
 # 复现命令
 
-在 `codex/23a-ollvm-probe` 分支上使用包含 FIX-15f 的检出或工作树复跑。`9469204e` 已包含支持等价
+在 `codex/23a-ollvm-probe` 分支上使用包含 FIX-15g 的检出或工作树复跑。`9469204e` 已包含支持等价
 检出提交的探针和核验器。`c9aa38fd` 保存原始证据与旧脚本，该版本的核验器会拒绝
 `checkout_head=c9aa38fd` 的复跑收据。
 
@@ -107,6 +107,8 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 字节见证中的夹具元数据调用须返回 0，`statx` 返回掩码须声明 `STATX_SIZE`。尾文件元数据行
 须排在稀疏文件的 `read(..., 1) = 0` EOF 行之后，查询开始时间须严格晚于 EOF 读取的完成时间。
 核验器以 `strace -ttt` 的调用开始时间加上 `-T` 记录的耗时计算完成时间，重组行保留这两个值。
+两组字节见证中的下一次稀疏读取须在前一次完成时或之后开始。此比较覆盖完整块、最后的短块、EOF
+探针、trace 分片之间和 `bytes-exact` 两轮读取之间。
 `checkout_head` 可为生产快照本身，也可为上述生产输入无差异的
 其他提交。核验入口要求关闭 Python 优化，`python -O` 会在读取收据前退出 1。
 
@@ -124,9 +126,9 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 ```
 
 Windows 输出 `fixed_inventory.offline=ok`、`live.status=not_run`。WSL 同时输出 `live.status=ok` 和实测库存统计。
-本次输出见 [Windows 核验](verify-fixf-windows.log)、[WSL 核验](verify-fixf-wsl.log)。
+本次输出见 [Windows 核验](verify-fixg-windows.log)、[WSL 核验](verify-fixg-wsl.log)。
 
-## REVIEW-15 至 REVIEW-15f 反例
+## REVIEW-15 至 REVIEW-15g 反例
 
 以下命令在临时目录逐项修改收据副本，打印实际 argv、退出值及诊断，执行后清理副本。
 WSL 命令同时在真实检出上执行探针的输入检查。
@@ -136,9 +138,10 @@ python -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py
 wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao -- python3 -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py --checkout-git '/mnt/d/Program Dev/Git/ucrt64/bin/git.exe'
 ```
 
-两平台各 31 项结果符合预期。C53 分别将尾查询时间改为 EOF 读取进行中、开始时或完成时，
-以及保留时间戳但将查询行移到 EOF 行之前。四例重算分片摘要后均退出 1。
-[Windows 日志](verify-fixf-regressions-windows.log) · [WSL 日志](verify-fixf-regressions-wsl.log)
+两平台各 34 项结果符合预期。C54 分别延长 `bytes-over` 最后一个 64 KiB 块和 `bytes-exact` 首轮 EOF
+的耗时，制造块与 EOF 重叠及两轮读取重叠。两例重算分片摘要后均退出 1。
+EOF 恰好在前一块完成时开始的对照通过。
+[Windows 日志](verify-fixg-regressions-windows.log) · [WSL 日志](verify-fixg-regressions-wsl.log)
 
 ## 文档门禁与 Git 检查
 
@@ -149,4 +152,4 @@ bun run check:layout
 git -c core.safecrlf=false diff --check
 ```
 
-本次语法、EOF 重组对照、门禁及 Git 检查输出见 [verify-fixf-gates.log](verify-fixf-gates.log)。
+本次语法、门禁及 Git 检查输出见 [verify-fixg-gates.log](verify-fixg-gates.log)。

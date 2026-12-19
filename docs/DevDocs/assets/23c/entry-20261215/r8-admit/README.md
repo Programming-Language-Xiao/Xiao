@@ -109,6 +109,8 @@
   5,575 次 read（5,573 × 65,536 B + 22,144 B + 1 B EOF 探针），跨时分别 2.942054 s 与 2.564716 s；
   两轮合计固定根 + 稀疏文件恰好 2 ×（1,782,229,376 + 365,254,272）= 2 × 2,147,483,648 B，恰在 2 GiB
   上界内成功，无 `metadata.len() > max_bytes - bytes` 提前拒绝。
+- 两组字节见证均要求下一次稀疏读取的开始时间等于或晚于前一次完成时间，包括 EOF 探针和
+  `bytes-exact` 两轮之间的读取。尾文件查询须在 EOF 返回后发起。
 - 两次评估/一次评估的差异与源码一致：拒绝发生在第一个 `link_identity` 时只有一轮；
   成功构建有两轮（`lookups-65536` 与 `bytes-exact` 均如此）。
 
@@ -203,7 +205,7 @@ strace/loader 进程）；另外按 `/proc/<pid>/exe == core` 单独记录 core 
     `git-status.log`。
   - 旧证据目录 `r8-inventory/` 未被修改：`verify.py` 校验其 `summary.json`、`baseline-miss.identity.json`、
     `verify.py` 与 HEAD 原始 blob（LF 规范化）一致，并调用旧 verifier 的 `check_receipt` 通过。
-  - FIX-15f 的 Windows 和 WSL 核验均退出 0，两平台各 31 项回归结果符合预期。
+  - FIX-15g 的 Windows 和 WSL 核验均退出 0，两平台各 34 项回归结果符合预期。
     [核验及复跑命令](commands.md)
 
 ## 文件清单

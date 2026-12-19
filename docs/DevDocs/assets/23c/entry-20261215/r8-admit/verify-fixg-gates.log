@@ -1,0 +1,35 @@
+$ windows python -m py_compile probe.py verify.py verify-regressions.py
+3.12.10 py_compile: ok
+exit=0
+
+$ wsl python -m py_compile probe.py verify.py verify-regressions.py
+3.14.4 py_compile: ok
+exit=0
+
+$ pre-fix check_reads on synthetic duration changes
+bytes-over: pre-fix accepted line 32796 completion 1797695992.693977, next read starts 1797695992.687432
+bytes-exact: pre-fix accepted line 5604 completion 1797696177.926356, next read starts 1797696177.926355
+exit=0
+
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:usedocs
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:layout
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+$ git diff --check
+warning: in the working copy of 'docs/DevDocs/assets/23c/entry-20261215/r8-admit/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DevDocs/assets/23c/entry-20261215/r8-admit/commands.md', LF will be replaced by CRLF the next time Git touches it
+exit=0
+
+$ git diff --cached --check
+exit=0

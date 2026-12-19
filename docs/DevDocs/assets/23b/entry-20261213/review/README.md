@@ -1126,3 +1126,15 @@ Windows 与 WSL 的 `verify.py` 均退出 0，核验 10 条归档 CLI 回执。`
 60 份原始文件与 `c9aa38fd` 及当前检出逐字节一致，独立复算 48 项 SHA-256（含 16 个 trace 分片）均匹配。目录共 90 个文件、4,247,057 B，最大文件 364,741 B，最大 trace 分片 166,406 B，单文件均小于 1 MiB。三份 Python 脚本、两份说明和五份新增日志均为 LF，两平台语法检查通过。README 与复跑命令的参数、27 项结果和掩码说明一致。本地文档、使用文档、布局和 Git 差异检查均通过。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json) · [复现命令](../../../23c/entry-20261215/r8-admit/commands.md)
 
 Workspace gates `50534801552` 待回填。原始 WSL SUB 回执继续作为 23C 受限证据，R8 为 `partially_closed`。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50534801552) · [结构化复审](review.json)
+
+## 23C-REVIEW-15g · 2026-12-20 · 3cb1d924
+
+**C53 关闭。** 核验器用 `Decimal` 将 `strace -ttt` 的开始时间与 `-T` 耗时相加，并要求尾文件元数据行排在 EOF 行之后，查询开始时间严格晚于 EOF 完成。原始 `bytes-over` 见证的 EOF 开始为 `1797695992.687432`，耗时 `0.000148 s`，完成于 `1797695992.687580`。跟随查询开始于 `1797695992.693976`，晚 6,396 微秒。两平台均拒绝查询处于 EOF 开始、进行中、完成时和行序倒置的四个回归对照，也拒绝 15f 原反例 `1797695992.687433`。将跟随查询单独改为 `1797695992.687581` 通过 EOF 边界检查。延长 EOF 耗时的拒绝对照及拆分 EOF 重组的通过对照均符合预期。[时序核验](../../../23c/entry-20261215/r8-admit/verify.py#L360)
+
+**C54 · 低，开放。** `check_reads` 按行核对读取长度序列，未比较前次读取完成时间与后次开始时间。临时收据仅将 `bytes-over.trace-01.log.gz` 第 12,796 行最后一次 64 KiB 读取的 `-T` 耗时从 `0.000148` 改为 `0.007000`，并重算该分片摘要。按改后的记录，此次读取到 `1797695992.693977` 才完成，晚于同一文件描述符的 EOF 读取开始及尾文件跟随查询。Windows、WSL 的完整核验仍退出 0，父提交 `41475556` 的 `check_reads` 也接受该对照。产品的同步读取循环要求先读完这一块再探测 EOF。原始两组字节见证均无相邻稀疏读取重叠，受限采纳继续有效。[读取核验](../../../23c/entry-20261215/r8-admit/verify.py#L374) · [产品读取循环](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L125)
+
+Windows 与 WSL 独立运行 `verify.py` 均退出 0，核验 10 条归档 CLI 回执。两平台各完成 31 项回归，含 29 项按预期拒绝和两项通过，结果与归档日志一致。Windows 实盘为 `not_run`。WSL 实盘确认 2,554 个文件、298 个目录、1 个跳过别名、2,853 个节点及 1,782,229,376 B，另用文档所列宿主 Git 检查接受 `3cb1d924` 检出。CLI 矩阵沿用 REVIEW-15 原始 WSL SUB 回执。[复现命令](../../../23c/entry-20261215/r8-admit/commands.md) · [Windows 回归归档](../../../23c/entry-20261215/r8-admit/verify-fixf-regressions-windows.log) · [WSL 回归归档](../../../23c/entry-20261215/r8-admit/verify-fixf-regressions-wsl.log)
+
+60 份原始证据与 `c9aa38fd` 逐字节一致，48 项 SHA-256 均匹配，其中包含 16 个 trace 分片。目录共 95 个文件、4,278,621 B，最大文件 364,741 B，最大 trace 分片 166,406 B，单文件均小于 1 MiB。三份 Python 脚本、两份说明和五份新增日志均为 LF。README 与复现命令的 C53 条件及 31 项结果一致。两平台语法检查和本地文档、使用文档、布局及 Git 差异检查均通过。旧工作根、临时收据、strace 解包目录与本轮临时副本均已清理，共享 Cargo target 位于仓库外。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json) · [清理回执](../../../23c/entry-20261215/r8-admit/cleanup.json)
+
+Workspace gates `50538018010` 待回填。R8 保持 `partially_closed`，结论仍为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断。完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50538018010) · [结构化复审](review.json)

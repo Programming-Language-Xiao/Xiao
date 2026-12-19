@@ -1,4 +1,4 @@
-"""Replay REVIEW-15 through REVIEW-15f receipt mutations in temporary copies."""
+"""Replay REVIEW-15 through REVIEW-15g receipt mutations in temporary copies."""
 
 import argparse
 import gzip
@@ -181,6 +181,14 @@ def wrong_tail_line_order(receipt, summary, rows):
     reindex(summary, path)
 
 
+def change_sparse_read_duration(receipt, summary, rows, case, shard, number, duration):
+    rewrite_trace_line(
+        receipt, summary, rows, number,
+        rb"^([0-9]+\.[0-9]{6} read\(.*\) = [0-9]+ <)[0-9]+\.[0-9]{6}(>)$",
+        rb"\g<1>" + duration + rb"\2", case=case, shard=shard,
+    )
+
+
 def replay(base, label, mutate, expected, diagnosis="", optimize=False):
     receipt = base / label
     receipt.mkdir()
@@ -264,6 +272,16 @@ def main():
         ("C53-tail-at-eof-completion", lambda r, s, rows: wrong_tail_time(r, s, rows, b"1797695992.687580"),
          1, "tail metadata must start after EOF read completion (1797695992.687580)"),
         ("C53-tail-record-before-eof", wrong_tail_line_order, 1, "tail metadata appears before the EOF read in the trace"),
+        # The final data read starts at .686977; EOF starts at .687432 and tail statx at .693976.
+        ("C54-final-read-overlaps-eof-and-tail",
+         lambda r, s, rows: change_sparse_read_duration(r, s, rows, "bytes-over", 1, 12_796, b"0.007000"),
+         1, "sparse read starts at 1797695992.687432 before previous read on line 32796 completes at 1797695992.693977"),
+        # End the first EOF one microsecond after the first read of the second pass starts.
+        ("C54-reads-overlap-across-passes",
+         lambda r, s, rows: change_sparse_read_duration(r, s, rows, "bytes-exact", 0, 5_604, b"53.288524"),
+         1, "sparse read starts at 1797696177.926355 before previous read on line 5604 completes at 1797696177.926356"),
+        ("C54-eof-starts-at-previous-completion",
+         lambda r, s, rows: change_sparse_read_duration(r, s, rows, "bytes-over", 1, 12_796, b"0.000455"), 0),
     ]
     with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
         for scenario in scenarios:

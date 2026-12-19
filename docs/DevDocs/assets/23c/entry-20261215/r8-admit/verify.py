@@ -5,6 +5,7 @@ from collections import Counter
 from decimal import Decimal
 import gzip
 import hashlib
+from itertools import pairwise
 import json
 import platform
 from pathlib import Path, PurePosixPath
@@ -389,6 +390,12 @@ def check_reads(lines, row, size):
     passes = 1 if row["case"] == "bytes-over" else 2
     require([(call.requested, call.returned) for call in calls] == read_sizes * passes,
             f"{row['case']}: read size, order or EOF probe mismatch")
+    for previous, current in pairwise(calls):
+        if current.started < previous.completed:
+            raise ValueError(
+                f"{row['case']}: trace line {current.line}: sparse read starts at {current.started} "
+                f"before previous read on line {previous.line} completes at {previous.completed}"
+            )
     proof = []
     for start in range(0, len(calls), len(read_sizes)):
         group = calls[start:start+len(read_sizes)]
