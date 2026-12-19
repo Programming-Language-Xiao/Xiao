@@ -1,0 +1,3899 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-WIN-INVENTORY",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "platform_family": "windows-x86_64",
+  "head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+  "branch": "codex/23a-ollvm-probe",
+  "checkout_path": "D:/project/Xiao/Xiao",
+  "checkout_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+  "python": "3.12.10",
+  "bun_path": "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+  "bun": "1.4.5",
+  "run_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c",
+  "limits": {
+    "roots": 64,
+    "nodes": 20000,
+    "depth": 16,
+    "bytes": 2147483648
+  },
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "snapshot": {
+    "head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+    "scope": "git archive HEAD -- .cargo/config.toml core/rust stdlib (canonical LF)",
+    "archive_argv": [
+      "git",
+      "-C",
+      "D:\\project\\Xiao\\Xiao",
+      "-c",
+      "core.autocrlf=false",
+      "-c",
+      "core.eol=lf",
+      "archive",
+      "--format=tar",
+      "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+      "--",
+      ".cargo/config.toml",
+      "core/rust",
+      "stdlib"
+    ],
+    "archive_sha256": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9",
+    "archive_sha256_canonical_lf": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9",
+    "archive_sha256_original_crlf": "9bfd0a4b9e4bf70f6f18402905af6f505dc8b5c352e039c2ef5b74e769378ac5",
+    "source_files_checked": 894,
+    "original_manifest_sha256": "7c44e6817c9704fcdcd00b0c36ad979f74544609db4549668eb65c1bc7f7938c",
+    "original_manifest_disk_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+    "candidate_manifest_raw_sha256": "d46f5a33311afec7046ca66ed25eb89d78e46397037e713fcf7480e87dcaaa37",
+    "candidate_manifest_lf_sha256": "d46f5a33311afec7046ca66ed25eb89d78e46397037e713fcf7480e87dcaaa37",
+    "line_endings": "LF"
+  },
+  "candidate_manifest": "candidate-windows.json",
+  "candidate_manifest_sha256": "d46f5a33311afec7046ca66ed25eb89d78e46397037e713fcf7480e87dcaaa37",
+  "fixed_manifest_sha256": "7c44e6817c9704fcdcd00b0c36ad979f74544609db4549668eb65c1bc7f7938c",
+  "manifest_diff": {
+    "only_field": "link_directories",
+    "original": [
+      "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows"
+    ],
+    "candidate": [
+      "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/fixture",
+      "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows"
+    ],
+    "prepended_fixture_root": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/fixture",
+    "note": "Isolated snapshot manifest prepends one temporary fixture root before the four fixed SDK/CRT roots. Repository manifest and all other candidate fields stay fixed."
+  },
+  "fixed_materials_unchanged": true,
+  "materials_sha256": {
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\opt.exe": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53",
+    "D:\\Temp\\xiao-23b-observer-build\\Obfuscator.dll": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link.exe": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm\\LLVMConfig.cmake": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\edit.dll": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libarchive-13.dll": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libasprintf-0.dll": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libb2-1.dll": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbrotlicommon.dll": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbrotlidec.dll": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbrotlienc.dll": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbz2-1.dll": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcharset-1.dll": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libclang-cpp.dll": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libclang.dll": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcppdap.dll": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcrypto-4-x64.dll": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcurl-4.dll": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libexpat-1.dll": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libffi-8.dll": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgmp-10.dll": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgnutls-30.dll": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgnutls-openssl-27.dll": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgnutlsxx-30.dll": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libhogweed-7.dll": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libiconv-2.dll": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libidn2-0.dll": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libintl-8.dll": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libisl-23.dll": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libjsoncpp-27.dll": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libLLVM-23.dll": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libLTO.dll": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\liblz4.dll": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\liblzma-5.dll": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libmpc-3.dll": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libnettle-9.dll": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libnghttp2-14.dll": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libnghttp3-9.dll": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libngtcp2-16.dll": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libngtcp2_crypto_gnutls-8.dll": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libngtcp2_crypto_ossl-0.dll": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libp11-kit-0.dll": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-16-0.dll": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-32-0.dll": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-8-0.dll": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-posix-3.dll": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpkgconf-8.dll": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpsl-5.dll": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libRemarks.dll": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\librhash.dll": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libssh2-1.dll": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libssl-4-x64.dll": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libtasn1-6.dll": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libunistring-5.dll": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libuv-1.dll": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libxml2-16.dll": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libz-1.dll": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libzlibwapi.dll": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libzstd.dll": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\zlib1.dll": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\libclang.dll": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\libiomp5md.dll": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\libomp.dll": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\LLVM-C.dll": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\LTO.dll": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\Remarks.dll": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcmt.lib": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\oldnames.lib": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libvcruntime.lib": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64\\libucrt.lib": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\legacy_stdio_definitions.lib": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\vcruntime.lib": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64\\ucrt.lib": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\kernel32.lib": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ntdll.lib": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\userenv.lib": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ws2_32.lib": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\dbghelp.lib": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\bcrypt.lib": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\advapi32.lib": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\iphlpapi.lib": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\user32.lib": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\secur32.lib": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\crypt32.lib": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\synchronization.lib": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcpmt.lib": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+  },
+  "runtime_path": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+  "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+  "source_path": "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "plugin_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+  "toolchain": {
+    "llvm": "23.1.7",
+    "clang": "23.1.7",
+    "vctools": "14.52.37025",
+    "windows_sdk": "10.0.28000.0",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "bun": "1.4.5",
+    "python": "3.12.10",
+    "llc": "23.1.7",
+    "opt": "23.1.7",
+    "linker": "23.1.7"
+  },
+  "build": {
+    "exit": 0,
+    "elapsed_seconds": 676.265,
+    "target_reused_from_incomplete_attempt": false,
+    "cargo_profile_dev_opt_level": 1,
+    "cargo_build_jobs": 2,
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\build.cmd"
+    ],
+    "argv": [
+      "cargo",
+      "+1.96.0-x86_64-pc-windows-msvc",
+      "build",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-driver",
+      "--bin",
+      "xiao-core",
+      "-j",
+      "2"
+    ],
+    "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/source",
+    "target_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/target",
+    "target_mode": "isolated",
+    "log": "windows-core-build.log",
+    "output_name": "sub-iterator",
+    "core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f",
+    "core_machine": 34404,
+    "core_bytes": 23026688
+  },
+  "core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f",
+  "fixed_totals": {
+    "nodes": 668,
+    "files": 665,
+    "directories": 3,
+    "bytes": 955074140,
+    "depth": 1
+  },
+  "fixed_inventory": {
+    "file": "fixed-roots.json",
+    "files_per_root": [
+      162,
+      8,
+      480,
+      15
+    ],
+    "totals": {
+      "nodes": 668,
+      "files": 665,
+      "directories": 3,
+      "bytes": 955074140,
+      "depth": 1
+    }
+  },
+  "inventory": {
+    "roots": [
+      "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/fixture",
+      "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+      "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows"
+    ],
+    "files_per_root": [
+      0,
+      162,
+      8,
+      480,
+      15
+    ],
+    "fixed_files_per_root": [
+      162,
+      8,
+      480,
+      15
+    ]
+  },
+  "rss_sampling": {
+    "sleep_ms": 25.0,
+    "source": "Toolhelp32 snapshot + GetProcessMemoryInfo/GetProcessIoCounters",
+    "scope": "Bun and observed descendants; sampled current working-set tree sum",
+    "limits": "sleep_ms is the sleep after each scan, not the effective period. Misses short-lived children, between-sample spikes, non-resident pages and kernel/page cache; working-set peak is a lower bound, not a hard ceiling.",
+    "io": "observed_read_transfer_bytes sums GetProcessIoCounters read transfer bytes for observed processes; not path-specific and includes shared tool/DLL/loader and memory-mapped/backing I/O. It can exceed 2 GiB even for metadata-only rejections and is recorded only as a caveat, not used as a content-read bound.",
+    "process_discovery": "Toolhelp snapshot polled every ~25 ms; handles opened while alive."
+  },
+  "not_run": {
+    "roots-64": "Requires a separate candidate core built from a 64-root manifest; not constructed; entries-depth-admit covers the same-core allowed side.",
+    "roots-65": "Requires a separate candidate core built from a 65-root manifest; not constructed.",
+    "inventory-bytes-content-read": "Sparse fixture is rejected on metadata length before content read; no >2 GiB content read path is exercised.",
+    "rss-hard-ceiling": "Process working-set polling only (lower bound); no hard ceiling measured.",
+    "blocking-io-interruption": "No blocked filesystem syscall fixture is constructed.",
+    "fla": "All cases use the task-specified equivalent -sub form; -fla is not run separately.",
+    "wsl-live-windows-roots": "Live Windows fixed-root recheck runs only on Windows; WSL verify reports not_run."
+  },
+  "records": [
+    {
+      "case": "baseline-miss",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli",
+      "environment": {
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\target\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "TEMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\home",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin"
+      },
+      "exit": 0,
+      "elapsed_seconds": 41.625,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 724,
+        "tree_sampled_peak_bytes": 217526272,
+        "bun_pid": 51520,
+        "observed_read_transfer_bytes": 14168812763,
+        "processes": [
+          {
+            "pid": 3960,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 12144,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19443712,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 25432,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8491008,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 26252,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25522176,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 27744,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9076736,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 30516,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 73605120,
+            "read_operations": 8,
+            "read_transfer_bytes": 31604
+          },
+          {
+            "pid": 47572,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 49568,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16150528,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 50704,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14385152,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 51520,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 43986944,
+            "read_operations": 252,
+            "read_transfer_bytes": 38729771
+          },
+          {
+            "pid": 57560,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44568576,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 57600,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12791808,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 59640,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8310784,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 62052,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19427328,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 62260,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8491008,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 64692,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 67928,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24682496,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 70564,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 72632,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 72672,
+            "exe": "xiao-core.exe",
+            "peak_working_set_bytes": 166309888,
+            "read_operations": 36083,
+            "read_transfer_bytes": 13702566202
+          },
+          {
+            "pid": 85292,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9007104,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 87448,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34275328,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 88472,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21258240,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 89380,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8491008,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 89928,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9076736,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 90616,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25350144,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 93352,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39940096,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 96476,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34390016,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 98240,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9089024,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 99396,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26087424,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 101544,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19472384,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 101628,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9072640,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 102304,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9170944,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 102348,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12886016,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          }
+        ]
+      },
+      "fixture": {
+        "nodes": 0,
+        "files": 0,
+        "directories": 0,
+        "bytes": 0,
+        "depth": 0,
+        "entries_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "before": {
+        "exe_sha256": null,
+        "cache_files": {},
+        "ir_and_staging": []
+      },
+      "after": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "code": null,
+      "stage": null,
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "cache_hit": false,
+      "identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9",
+      "identity_file": "baseline-miss.identity.json",
+      "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "exe_machine": 34404,
+      "cache_receipt": "baseline-miss.success.json",
+      "cache_receipt_path": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json",
+      "cache_artifact_path": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact",
+      "tools_identity": {
+        "abi": "UCRT64;RTTI=ON;EH=OFF;MSVC-backend",
+        "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+        "budget": "23c-128x-64MiB-300s-1GiB-v1",
+        "environment_assumption": "23b-trusted-local-r3-accepted-v1",
+        "files": [
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "opt",
+            "sha256": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "plugin",
+            "sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "clang",
+            "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "llvm-as",
+            "sha256": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "llc",
+            "sha256": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "linker",
+            "sha256": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "sdk-config",
+            "sha256": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+          }
+        ],
+        "host": "windows-x86_64",
+        "llvm": "23.1.7",
+        "manifest_variant": "23b-observer-v1",
+        "parameters_version": 1,
+        "patches": [
+          "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+          "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+        ],
+        "path_protection": "best-effort-not-immutable-execution-proof",
+        "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+        "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+        "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed"
+      }
+    },
+    {
+      "case": "baseline-hit",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli",
+      "environment": {
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\target\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "TEMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\home",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin"
+      },
+      "exit": 0,
+      "elapsed_seconds": 26.344,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 457,
+        "tree_sampled_peak_bytes": 216104960,
+        "bun_pid": 98976,
+        "observed_read_transfer_bytes": 13365890340,
+        "processes": [
+          {
+            "pid": 14972,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26083328,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 17008,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 19204,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14389248,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 25160,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8310784,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 26448,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25579520,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 26508,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 28144,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 28216,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19476480,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 35524,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 40144,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9076736,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 44440,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 51044,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19464192,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 58108,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9170944,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 58128,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8491008,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 61748,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20115456,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 73452,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19439616,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 81924,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 82204,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9089024,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 86356,
+            "exe": "xiao-core.exe",
+            "peak_working_set_bytes": 165756928,
+            "read_operations": 35473,
+            "read_transfer_bytes": 12899695603
+          },
+          {
+            "pid": 87056,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24694784,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 89780,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12779520,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 90736,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39993344,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 92544,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 93804,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44539904,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 94064,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9015296,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 96728,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97744,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9076736,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 98020,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34390016,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 98976,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 43130880,
+            "read_operations": 250,
+            "read_transfer_bytes": 38729770
+          },
+          {
+            "pid": 99052,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12722176,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 101976,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21258240,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          }
+        ]
+      },
+      "fixture": {
+        "nodes": 0,
+        "files": 0,
+        "directories": 0,
+        "bytes": 0,
+        "depth": 0,
+        "entries_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "before": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "after": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "code": null,
+      "stage": null,
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "cache_hit": true,
+      "identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9",
+      "identity_file": "baseline-hit.identity.json",
+      "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "exe_machine": 34404,
+      "cache_receipt": "baseline-hit.success.json",
+      "cache_receipt_path": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json",
+      "cache_artifact_path": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact",
+      "tools_identity": {
+        "abi": "UCRT64;RTTI=ON;EH=OFF;MSVC-backend",
+        "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+        "budget": "23c-128x-64MiB-300s-1GiB-v1",
+        "environment_assumption": "23b-trusted-local-r3-accepted-v1",
+        "files": [
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "opt",
+            "sha256": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "plugin",
+            "sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "clang",
+            "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "llvm-as",
+            "sha256": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "llc",
+            "sha256": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "linker",
+            "sha256": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "sdk-config",
+            "sha256": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+          }
+        ],
+        "host": "windows-x86_64",
+        "llvm": "23.1.7",
+        "manifest_variant": "23b-observer-v1",
+        "parameters_version": 1,
+        "patches": [
+          "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+          "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+        ],
+        "path_protection": "best-effort-not-immutable-execution-proof",
+        "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+        "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+        "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed"
+      },
+      "identity_matches_baseline": true,
+      "cache_unchanged": true
+    },
+    {
+      "case": "inventory-entries",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli",
+      "environment": {
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\target\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "TEMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\home",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin"
+      },
+      "exit": 2,
+      "elapsed_seconds": 18.765,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 325,
+        "tree_sampled_peak_bytes": 216162304,
+        "bun_pid": 45760,
+        "observed_read_transfer_bytes": 8508173689,
+        "processes": [
+          {
+            "pid": 4140,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24731648,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 16896,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 29224,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9011200,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 33108,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8507392,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 35692,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 42084,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 45760,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 44900352,
+            "read_operations": 250,
+            "read_transfer_bytes": 38729599
+          },
+          {
+            "pid": 46356,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14385152,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 48000,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19439616,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 51068,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26128384,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 51264,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 51480,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44564480,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 53020,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25587712,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 54436,
+            "exe": "xiao-core.exe",
+            "peak_working_set_bytes": 163868672,
+            "read_operations": 1738,
+            "read_transfer_bytes": 8041979123
+          },
+          {
+            "pid": 56472,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20119552,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 58020,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 69496,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12767232,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 71196,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19439616,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 75728,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16158720,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 77616,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21266432,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 89476,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9093120,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 90920,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9072640,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 93504,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 8990720,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 94148,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97472,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 98556,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 98608,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39821312,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 99644,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 100784,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12800000,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 101068,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34394112,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 102192,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9170944,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          }
+        ]
+      },
+      "fixture": {
+        "nodes": 20001,
+        "files": 20001,
+        "directories": 0,
+        "bytes": 0,
+        "depth": 0,
+        "entries_sha256": "5e42d6e2c489656666d54f3b6fb037cade64ec5b7dc55cff0aef6d0d1cf334a0",
+        "expected_stage": "identity-resource-budget",
+        "entries": 20001,
+        "max_entries": 20000,
+        "root_depth": 0
+      },
+      "before": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "after": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "old_exe_sha256_before": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "old_exe_sha256_after": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "old_exe_run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "cache_unchanged": true,
+      "no_new_ir_or_bc": true,
+      "staging_clean": true,
+      "protected_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9"
+    },
+    {
+      "case": "inventory-depth",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli",
+      "environment": {
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\target\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "TEMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\home",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin"
+      },
+      "exit": 2,
+      "elapsed_seconds": 18.672,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 323,
+        "tree_sampled_peak_bytes": 215257088,
+        "bun_pid": 7708,
+        "observed_read_transfer_bytes": 8508173689,
+        "processes": [
+          {
+            "pid": 7708,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 43991040,
+            "read_operations": 252,
+            "read_transfer_bytes": 38729599
+          },
+          {
+            "pid": 12328,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 13612,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 31364,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9072640,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 32036,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44462080,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 32444,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9072640,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 40452,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8310784,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 47060,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26087424,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 51128,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 54352,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 55872,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21262336,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 56424,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12914688,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 61432,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34390016,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 61872,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16150528,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 63680,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20127744,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 88396,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24715264,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 88416,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8491008,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 88432,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19439616,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 88872,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8310784,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 89992,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14385152,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 94048,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9170944,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 94436,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9076736,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 96216,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12808192,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 97256,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97336,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9093120,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 97360,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39899136,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 98232,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25579520,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 100944,
+            "exe": "xiao-core.exe",
+            "peak_working_set_bytes": 163856384,
+            "read_operations": 1738,
+            "read_transfer_bytes": 8041979123
+          },
+          {
+            "pid": 101632,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 101784,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          }
+        ]
+      },
+      "fixture": {
+        "nodes": 17,
+        "files": 0,
+        "directories": 17,
+        "bytes": 0,
+        "depth": 17,
+        "entries_sha256": "444f1fe5981d17efcdea085deb2f88980dfc0162ec60d47160e8c5f470d8a62a",
+        "expected_stage": "identity-directory-depth",
+        "nested_directories": 17,
+        "deepest_depth": 17,
+        "root_depth": 0,
+        "max_depth": 16,
+        "deepest_relative": "d01/d02/d03/d04/d05/d06/d07/d08/d09/d10/d11/d12/d13/d14/d15/d16/d17"
+      },
+      "before": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "after": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-directory-depth",
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "old_exe_sha256_before": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "old_exe_sha256_after": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "old_exe_run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "cache_unchanged": true,
+      "no_new_ir_or_bc": true,
+      "staging_clean": true,
+      "protected_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9"
+    },
+    {
+      "case": "inventory-bytes",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli",
+      "environment": {
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\target\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "TEMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\home",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin"
+      },
+      "exit": 2,
+      "elapsed_seconds": 18.719,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 322,
+        "tree_sampled_peak_bytes": 214786048,
+        "bun_pid": 28528,
+        "observed_read_transfer_bytes": 8508173689,
+        "processes": [
+          {
+            "pid": 548,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9015296,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 6388,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44490752,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 18456,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 22420,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 28528,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 43515904,
+            "read_operations": 250,
+            "read_transfer_bytes": 38729599
+          },
+          {
+            "pid": 28564,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12685312,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 33920,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9007104,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 33940,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9093120,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 36996,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19447808,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 47992,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 49696,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9076736,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 53852,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 59148,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8495104,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 61752,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 63364,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 65008,
+            "exe": "xiao-core.exe",
+            "peak_working_set_bytes": 163876864,
+            "read_operations": 1738,
+            "read_transfer_bytes": 8041979123
+          },
+          {
+            "pid": 68032,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9166848,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 70428,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34385920,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 74736,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25509888,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 83024,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14389248,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 83500,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26083328,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 83756,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12734464,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 84788,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21262336,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 89208,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39858176,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 90044,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24674304,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 93716,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9011200,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 95484,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19435520,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 97172,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 98328,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9068544,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 98828,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20115456,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          }
+        ]
+      },
+      "fixture": {
+        "nodes": 1,
+        "files": 1,
+        "directories": 0,
+        "bytes": 2147483649,
+        "depth": 0,
+        "entries_sha256": "9029865fdf7dd18afcd72db937e0875ae9126e05051d9d10096c1398fa5cd027",
+        "sparse": {
+          "name": "sparse-2gib-plus-1.bin",
+          "st_size": 2147483649,
+          "allocated_bytes": 0,
+          "file_attributes": 544,
+          "lock_length": 2147483649,
+          "witness_read_winerror": 33,
+          "witness_read_bytes": 0,
+          "max_bytes": 2147483648
+        },
+        "expected_stage": "identity-resource-budget",
+        "root_depth": 0
+      },
+      "before": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "after": {
+        "exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+        "cache_files": {
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": {
+            "sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+            "bytes": 1373184,
+            "mtime_ns": 1797719206959009500
+          },
+          "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": {
+            "sha256": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+            "bytes": 88493,
+            "mtime_ns": 1797719206960009300
+          }
+        },
+        "ir_and_staging": []
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "old_exe_sha256_before": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "old_exe_sha256_after": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "old_exe_run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "cache_unchanged": true,
+      "no_new_ir_or_bc": true,
+      "staging_clean": true,
+      "protected_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9"
+    },
+    {
+      "case": "entries-depth-admit",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli-admit",
+      "environment": {
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\target\\debug\\xiao-core.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "TEMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli-admit\\home",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin"
+      },
+      "exit": 0,
+      "elapsed_seconds": 70.547,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 1230,
+        "tree_sampled_peak_bytes": 256200704,
+        "bun_pid": 95432,
+        "observed_read_transfer_bytes": 14176785152,
+        "processes": [
+          {
+            "pid": 31764,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12640256,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 32736,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39813120,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 39884,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16162816,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 40528,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26025984,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 43408,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 48832,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12845056,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 54940,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25575424,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 63624,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 71136,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19435520,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 74328,
+            "exe": "xiao-core.exe",
+            "peak_working_set_bytes": 205471744,
+            "read_operations": 74620,
+            "read_transfer_bytes": 13710524754
+          },
+          {
+            "pid": 80324,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9072640,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 82440,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 84820,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9003008,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 89348,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24711168,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 90196,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14393344,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 90576,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 91548,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25366528,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 92240,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44564480,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 93384,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 45940736,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 93840,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 93944,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8499200,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 94184,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 77455360,
+            "read_operations": 8,
+            "read_transfer_bytes": 31604
+          },
+          {
+            "pid": 94580,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 95432,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 43438080,
+            "read_operations": 252,
+            "read_transfer_bytes": 38729771
+          },
+          {
+            "pid": 96264,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9072640,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 97508,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19451904,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97760,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9084928,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 97816,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9011200,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 98824,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20119552,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 99028,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 31657984,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 99324,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8491008,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 99944,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21262336,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 101096,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34324480,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 101592,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9170944,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 102200,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8306688,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          }
+        ]
+      },
+      "fixture": {
+        "nodes": 19332,
+        "files": 19316,
+        "directories": 16,
+        "bytes": 0,
+        "depth": 16,
+        "entries_sha256": "8e4ee42205a45bf30a9d4c04891406e8e988a8dcb2439991e48b13c272fdfea0",
+        "nested_directories": 16,
+        "deepest_depth": 16,
+        "root_depth": 0,
+        "max_entries": 20000,
+        "max_depth": 16,
+        "empty_files": 19316,
+        "fixed_entries": 668
+      },
+      "before": {
+        "exe_sha256": null,
+        "cache_files": {},
+        "ir_and_staging": []
+      },
+      "after": {
+        "exe_sha256": "ca96b2188a5b1b579f90b65664b51a6feae46b18581004a164077d767edec56c",
+        "cache_files": {
+          "f44716e1fbe8cd6dedd635f4a09a89a52ed3386ca636d9b68c1cef05b7b26e10/artifact": {
+            "sha256": "ca96b2188a5b1b579f90b65664b51a6feae46b18581004a164077d767edec56c",
+            "bytes": 3362816,
+            "mtime_ns": 1797719379160603000
+          },
+          "f44716e1fbe8cd6dedd635f4a09a89a52ed3386ca636d9b68c1cef05b7b26e10/success.json": {
+            "sha256": "6121ebad9fe6074382030780968692bcd52845afbb9bbedbf3b5ce65c0968bf8",
+            "bytes": 2078040,
+            "mtime_ns": 1797719379171632700
+          }
+        },
+        "ir_and_staging": []
+      },
+      "code": null,
+      "stage": null,
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\cli-admit\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "cache_hit": false,
+      "identity_sha256": "f44716e1fbe8cd6dedd635f4a09a89a52ed3386ca636d9b68c1cef05b7b26e10",
+      "identity_file": "entries-depth-admit.identity.json.gz.b64",
+      "exe_sha256": "ca96b2188a5b1b579f90b65664b51a6feae46b18581004a164077d767edec56c",
+      "exe_machine": 34404,
+      "cache_receipt": "entries-depth-admit.success.json.gz.b64",
+      "cache_receipt_path": "f44716e1fbe8cd6dedd635f4a09a89a52ed3386ca636d9b68c1cef05b7b26e10/success.json",
+      "cache_artifact_path": "f44716e1fbe8cd6dedd635f4a09a89a52ed3386ca636d9b68c1cef05b7b26e10/artifact",
+      "tools_identity": {
+        "abi": "UCRT64;RTTI=ON;EH=OFF;MSVC-backend",
+        "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+        "budget": "23c-128x-64MiB-300s-1GiB-v1",
+        "environment_assumption": "23b-trusted-local-r3-accepted-v1",
+        "files": [
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "opt",
+            "sha256": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "plugin",
+            "sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "clang",
+            "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "llvm-as",
+            "sha256": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "llc",
+            "sha256": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "linker",
+            "sha256": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "sdk-config",
+            "sha256": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "dependency",
+            "sha256": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a"
+          },
+          {
+            "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+            "role": "system-library",
+            "sha256": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+          }
+        ],
+        "host": "windows-x86_64",
+        "llvm": "23.1.7",
+        "manifest_variant": "23b-observer-v1",
+        "parameters_version": 1,
+        "patches": [
+          "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+          "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+        ],
+        "path_protection": "best-effort-not-immutable-execution-proof",
+        "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+        "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+        "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed"
+      },
+      "identity_matches_baseline": false
+    }
+  ],
+  "complete": true,
+  "warmup": {
+    "clang": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe\" --version",
+      "exit": 0,
+      "elapsed_seconds": 0.578,
+      "version": "23.1.7",
+      "first_line": "clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)"
+    },
+    "llvm-as": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe\" --version",
+      "exit": 0,
+      "elapsed_seconds": 0.078,
+      "version": "23.1.7",
+      "first_line": "LLVM (http://llvm.org/):"
+    },
+    "llc": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe\" --version",
+      "exit": 0,
+      "elapsed_seconds": 0.094,
+      "version": "23.1.7",
+      "first_line": "LLVM (http://llvm.org/):"
+    },
+    "opt": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\Program Dev\\msys64\\ucrt64\\bin\\opt.exe\" --version",
+      "exit": 0,
+      "elapsed_seconds": 0.078,
+      "version": "23.1.7",
+      "first_line": "LLVM (http://llvm.org/):"
+    },
+    "linker": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link.exe\" --version",
+      "exit": 0,
+      "elapsed_seconds": 0.078,
+      "version": "23.1.7",
+      "first_line": "LLD 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)"
+    },
+    "rustc": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"C:\\Users\\xiaoc\\.cargo\\bin\\rustc.EXE\" --version",
+      "exit": 0,
+      "elapsed_seconds": 0.187,
+      "version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "first_line": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+    },
+    "clang-probe-compile": {
+      "exit": 0,
+      "elapsed_seconds": 0.547,
+      "version": "probe"
+    },
+    "clang-probe-link": {
+      "exit": 0,
+      "elapsed_seconds": 1.157,
+      "version": "probe"
+    },
+    "rustc-native-static-libs": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.cargo\\bin\\rustc.EXE",
+        "--crate-type=staticlib",
+        "--print=native-static-libs",
+        "--target=x86_64-pc-windows-msvc",
+        "-o",
+        "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp\\warmup-rust\\probe.lib",
+        "D:\\Temp\\xiao-r8-win-inventory-7bfb8d0c\\tmp\\warmup-rust\\probe.rs"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.234,
+      "version": "native-static-libs-warmup"
+    }
+  },
+  "baseline_cache_files": {
+    "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/artifact": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+    "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9/success.json": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d"
+  },
+  "historical_reference": {
+    "path": "docs/DevDocs/assets/23c/entry-20261215/r8-revalidate-v2/windows-cli-retry/candidate.identity.json",
+    "commit": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+    "sha256": "5ae6a47b1c475eef05f828fcb89c71fe80ccffc60452815fafe3a773896c788e",
+    "file_sha256": "e277d42acc74974b0cf395626b976fd207a61d20a6a6c78f9afd0361e66cf599",
+    "fixed_roots_equal": true,
+    "tools_equal": true,
+    "fixed_files_per_root": [
+      162,
+      8,
+      480,
+      15
+    ],
+    "note": "Baseline identity fixed roots and tools match the archived Windows candidate identity from r8-revalidate-v2 at HEAD; offline tamper/drift reference."
+  },
+  "cleanup": {
+    "run_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c",
+    "fixture_root": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/fixture",
+    "candidate_core": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/target/debug/xiao-core.exe",
+    "snapshot": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/source",
+    "isolated_cargo_target_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/target",
+    "shared_cargo_target_dir": null,
+    "shared_target_reused": false,
+    "build_work_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/source",
+    "cli_work_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli",
+    "cli_admit_work_dir": "D:/Temp/xiao-r8-win-inventory-7bfb8d0c/cli-admit",
+    "note": "Isolated snapshot, fixture root, candidate core, Cargo target, CLI work directories and caches live under run_dir (outside the repository) and are removed at exit; no shared Cargo target is used or retained.",
+    "removed": true,
+    "fixture_root_removed": true,
+    "candidate_core_removed": true,
+    "snapshot_removed": true,
+    "target_removed": true,
+    "cli_work_removed": true,
+    "cli_admit_work_removed": true,
+    "leftover_temp_directories": []
+  },
+  "artifacts": {
+    "baseline-hit.fixture.json": "c9d990fe2bd506127ac1ffdf2347c5835cb884719c1b75f8d7e28a33f670be45",
+    "baseline-hit.identity.json": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9",
+    "baseline-hit.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-hit.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "baseline-hit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-hit.stdout.log": "42f250aceb989c7b46b2f29f7ea1b5cf3043179d9c052ca2c26fa5a277f3c226",
+    "baseline-hit.success.json": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+    "baseline-miss.fixture.json": "c9d990fe2bd506127ac1ffdf2347c5835cb884719c1b75f8d7e28a33f670be45",
+    "baseline-miss.identity.json": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9",
+    "baseline-miss.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-miss.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "baseline-miss.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-miss.stdout.log": "06855c7dd409c640319348c8aa86ab8828da850a00485dd92ff09bd5d3c564c9",
+    "baseline-miss.success.json": "792f1e2e426d8a4201388d305536db49d9db01790602894129d4779b0beac46d",
+    "build-command.txt": "340990af35878c278f62d3b3ca7ad3c3afe6fed2443e71781fba2f580e575b39",
+    "candidate-windows.json": "d46f5a33311afec7046ca66ed25eb89d78e46397037e713fcf7480e87dcaaa37",
+    "cleanup.json": "41be325bdd8ae95a5f79866fcc5846d4cc92ec56dfe9a5c7c2f84a4b19424f5d",
+    "entries-depth-admit.fixture.json": "68bdd3e75b6f943969045a7457269d6156820b3ca5e00c00a216e10bf3e3232a",
+    "entries-depth-admit.identity.json.gz.b64": "0cda073296c6ac94b186f8da7c97e2333cd0490ca2bc41b49534d09c1390c1f1",
+    "entries-depth-admit.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entries-depth-admit.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "entries-depth-admit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entries-depth-admit.stdout.log": "5f4f4cb561c9b2c176d3af6e4f3701dab82a191b0b73ece46250a51f4e71a315",
+    "entries-depth-admit.success.json.gz.b64": "4ab880b0ec4e489674bdbda7618f15a19668b29f5663ffad5b278c66a338fec3",
+    "fixed-roots.json": "9951b6cd65ac5faca3ca2d200774da8152d44271281b3f6927f7a3dabdad727a",
+    "inventory-bytes.fixture.json": "fcd89a94eac83b0e484979113259b4ed5276e4387527bb514d1f970da4599759",
+    "inventory-bytes.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory-bytes.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "inventory-bytes.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory-bytes.stdout.log": "00a6fc576d2fa2b206517d408042ea1c9b7ec7c64b524c66c8177b292db5a5f6",
+    "inventory-depth.fixture.json": "fe5b5997916240d785430f3e0d7e78311f17d5801538012f4100efc290e7f93d",
+    "inventory-depth.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory-depth.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "inventory-depth.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory-depth.stdout.log": "1f086bba783f8c991b1e332bcfca138c50dc8f482a65c2775d179b72f0ee552e",
+    "inventory-entries.fixture.json": "4473622e91eb9b13bb5f74964cb1f7ba957878e5fe54474d8d79cf7c2b435e1a",
+    "inventory-entries.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory-entries.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "inventory-entries.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory-entries.stdout.log": "1628873ecd737b7426f8fc9d256a5ba9d3bb4281d1b2efff9463eff65607f4ec",
+    "windows-core-build.log": "5180a369b30b613a8b9fb6a0d97f793d6ac382e25776e91e09188320da02d530"
+  },
+  "scripts": {
+    "probe.py": "5892d99311e14879916c157dc4be7274d992268d162f516e17589ffabe64fb6e",
+    "prepare.py": "5e16eed115d0946ab27f82d80fa6d792e0529757e9575cd75350100a12c50d80"
+  }
+}
