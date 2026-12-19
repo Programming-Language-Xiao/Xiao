@@ -1103,3 +1103,14 @@ Windows 和 WSL 默认核验均退出 0，各完成 19 项回归，包括 17 项
 复现命令与本轮核验路径一致。本地文档、布局和差异检查通过。workspace gates `50527080565` 已取消，`50529131503` 仍在运行，结论待回填。[上一轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50527080565) · [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50529131503)
 
 原始 WSL SUB 回执继续作为 23C 受限证据。R8 为 `partially_closed`，Windows/macOS CLI、整构建硬资源边界以及 R2/R3/R5、R4/R7 的既有阻断继续开放。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[结构化复审](review.json)
+
+## 23C-REVIEW-15e · 2026-12-20 · 522375a1
+
+**C49、C51 关闭。新增 C52（中）。** 与 `c9aa38fd` 对比，60 份原始文件逐字节一致。48 项摘要与 16 个 trace 分片均匹配。目录共 85 个文件、4,217,667 B，最大文件 364,741 B。三份 Python 脚本和五份新增日志为 LF，两平台语法及提交差异检查通过。旧候选工作根、临时收据、strace 解包目录与本轮复测临时目录已清理，共享 Cargo target 位于仓库外。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json)
+
+Windows、WSL 默认核验均为 `status=ok`，各完成 21 项回归，含 19 项拒绝和两项通过对照。Windows 实盘标记为 `not_run`，WSL 实盘核对通过，匹配 2,554 个文件、298 个目录、1 个跳过别名、2,853 个节点和 1,782,229,376 B。WSL 的探针输入检查接受 `522375a1` 检出。十条实际 CLI 回执沿用 REVIEW-15。本轮复现命令、21 项日志和查找掩码说明与实测一致。[Windows 核验](../../../23c/entry-20261215/r8-admit/verify-fixd-windows.log) · [WSL 核验](../../../23c/entry-20261215/r8-admit/verify-fixd-wsl.log) · [复现命令](../../../23c/entry-20261215/r8-admit/commands.md)
+
+- **C49、C51 · 关闭。** 查找命中的 `statx` 现在要求单个返回 `stx_mask` 同时声明 `STATX_TYPE` 和 `STATX_SIZE`。仅有 inode 或缺失掩码的原反例在两平台均退出 1。临时收据的重复掩码、仅声明尺寸和畸形十六进制均被拒绝。符号类型位与数值尺寸位组合通过。`newfstatat` 的普通 8 B 对照通过，错误类型或尺寸被拒绝。[查找元数据核验](../../../23c/entry-20261215/r8-admit/verify.py#L355)
+- **C52 · 中，开放。** `bytes-over` 的 1 B 尾文件见证走单独的读取核验。临时副本只改 `bytes-over.trace-01.log.gz` 第 12,804 行成功 `statx` 的返回掩码为 `STATX_INO`，或删掉该字段，保留 `stx_size=1` 并重算分片摘要，两例仍退出 0。将尺寸改为 2 B 的对照退出 1。尾文件核验在使用该尺寸前应确认调用成功及返回掩码含 `STATX_SIZE`。原始见证返回 `STATX_ALL|STATX_MNT_ID`，保留该条证据的有效性。[尾文件核验](../../../23c/entry-20261215/r8-admit/verify.py#L343) · [Linux statx 手册](https://man7.org/linux/man-pages/man2/statx.2.html)
+
+workspace gates `50529131503` 已通过，`50532429144` 仍在运行，结论待回填。原始 WSL SUB 回执继续作为 23C 受限证据。R8 保持 `partially_closed`，Windows/macOS CLI、整构建硬资源边界及 R2/R3/R5、R4/R7 的既有缺口仍待补。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[上一轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50529131503) · [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50532429144) · [结构化复审](review.json)

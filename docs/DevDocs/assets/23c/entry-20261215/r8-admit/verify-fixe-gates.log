@@ -1,0 +1,39 @@
+$ windows python -m py_compile probe.py verify.py verify-regressions.py
+3.12.10 py_compile: ok
+exit=0
+
+$ wsl python -m py_compile probe.py verify.py verify-regressions.py
+3.14.4 py_compile: ok
+exit=0
+
+$ check_reads on the original byte traces and check_read_metadata with synthesized metadata formats
+bytes-over [(2147483648, 32769)]
+bytes-exact [(365254272, 5575), (365254272, 5575)]
+statx: successful size witness accepted
+statx: nonzero return rejected
+newfstatat: successful size witness accepted
+newfstatat: nonzero return rejected
+exit=0
+
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:usedocs
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:layout
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+$ git diff --check
+warning: in the working copy of 'docs/DevDocs/assets/23c/entry-20261215/r8-admit/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DevDocs/assets/23c/entry-20261215/r8-admit/commands.md', LF will be replaced by CRLF the next time Git touches it
+exit=0
+
+$ git diff --cached --check
+exit=0

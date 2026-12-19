@@ -1,4 +1,4 @@
-"""Replay REVIEW-15 through REVIEW-15d receipt mutations in temporary copies."""
+"""Replay REVIEW-15 through REVIEW-15e receipt mutations in temporary copies."""
 
 import argparse
 import gzip
@@ -99,20 +99,20 @@ def wrong_inline_stdout(receipt, summary, rows):
     changed_stdout(receipt, summary, rows)
 
 
-def rewrite_lookup_line(receipt, summary, rows, number, pattern, replacement):
-    path = receipt / rows["lookups-over"]["trace"]["files"][0]
+def rewrite_trace_line(receipt, summary, rows, number, pattern, replacement, *, case="lookups-over", shard=0):
+    path = receipt / rows[case]["trace"]["files"][shard]
     lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
     index = number - 1
     changed, count = re.subn(pattern, replacement, lines[index], count=1)
     if count != 1 or changed == lines[index]:
-        raise RuntimeError(f"lookups-over trace line {number} did not match the mutation")
+        raise RuntimeError(f"{path.name} line {number} did not match the mutation")
     lines[index] = changed
     path.write_bytes(gzip.compress(b"".join(lines), mtime=0))
     reindex(summary, path)
 
 
 def wrong_lookup_syscall(receipt, summary, rows):
-    rewrite_lookup_line(
+    rewrite_trace_line(
         receipt, summary, rows, 8,
         rb'^([0-9]+\.[0-9]+ )statx\((AT_FDCWD<[^>]+>, "[^"]+/libxiao_r8_admit_hit\.so"), '
         rb'[^\n]+\) (= -1 ENOENT [^\n]+)$',
@@ -121,7 +121,7 @@ def wrong_lookup_syscall(receipt, summary, rows):
 
 
 def wrong_lookup_metadata(receipt, summary, rows, *, directory):
-    rewrite_lookup_line(
+    rewrite_trace_line(
         receipt, summary, rows, 135,
         rb'(?<=", AT_STATX_SYNC_AS_STAT, STATX_ALL, )\{([^{}]*)stx_mode=S_IFREG\|0644, stx_size=8, \.\.\.\}'
         rb"(?=\) = 0 )",
@@ -132,12 +132,36 @@ def wrong_lookup_metadata(receipt, summary, rows, *, directory):
 def wrong_lookup_time(receipt, summary, rows, *, reversed_order):
     # The line 9 mutation stays after execve and falls 1 us before line 8.
     number, timestamp = (9, b"1797696483.616505") if reversed_order else (8, b"1.000000")
-    rewrite_lookup_line(receipt, summary, rows, number, rb"^[0-9]+\.[0-9]{6}(?= statx\()", timestamp)
+    rewrite_trace_line(receipt, summary, rows, number, rb"^[0-9]+\.[0-9]{6}(?= statx\()", timestamp)
 
 
 def wrong_lookup_mask(receipt, summary, rows, *, replacement):
-    rewrite_lookup_line(receipt, summary, rows, 135,
-                        rb"(?<=\{)stx_mask=STATX_ALL\|STATX_MNT_ID, ", replacement)
+    rewrite_trace_line(receipt, summary, rows, 135,
+                       rb"(?<=\{)stx_mask=STATX_ALL\|STATX_MNT_ID, ", replacement)
+
+
+def wrong_tail_mask(receipt, summary, rows, replacement, *, line=12_804):
+    rewrite_trace_line(receipt, summary, rows, line,
+                       rb"(?<=\{)stx_mask=STATX_ALL\|STATX_MNT_ID, ", replacement,
+                       case="bytes-over", shard=1)
+
+
+def wrong_tail_result(receipt, summary, rows):
+    rewrite_trace_line(receipt, summary, rows, 12_804,
+                       rb"(?<=stx_size=1, \.\.\.\}\) )= 0 (?=<)", b"= -1 EIO (Input/output error) ",
+                       case="bytes-over", shard=1)
+
+
+def wrong_sparse_descriptor_mask(receipt, summary, rows):
+    rewrite_trace_line(receipt, summary, rows, 29,
+                       rb"(?<=AT_EMPTY_PATH, STATX_ALL, \{)stx_mask=STATX_ALL\|STATX_MNT_ID, ",
+                       b"stx_mask=STATX_TYPE, ", case="bytes-exact")
+
+
+def wrong_sparse_eof_result(receipt, summary, rows):
+    rewrite_trace_line(receipt, summary, rows, 12_797,
+                       rb'(?<=", 1\) )= 0 (?=<)', b"= -1 EIO (Input/output error) ",
+                       case="bytes-over", shard=1)
 
 
 def replay(base, label, mutate, expected, diagnosis="", optimize=False):
@@ -206,6 +230,15 @@ def main():
          1, "trace line 135: stx_mask must include STATX_TYPE and STATX_SIZE"),
         ("C51-lookup-missing-mask", lambda r, s, rows: wrong_lookup_mask(r, s, rows, replacement=b""),
          1, "trace line 135: statx success requires a single stx_mask field"),
+        ("C52-tail-inode-only-mask", lambda r, s, rows: wrong_tail_mask(r, s, rows, b"stx_mask=STATX_INO, "),
+         1, "stx_mask must include STATX_SIZE"),
+        ("C52-tail-missing-mask", lambda r, s, rows: wrong_tail_mask(r, s, rows, b""),
+         1, "statx success requires a single stx_mask field"),
+        ("C52-tail-failed-statx", wrong_tail_result, 1, "expected successful statx metadata (return 0)"),
+        ("C52-tail-nofollow-missing-mask", lambda r, s, rows: wrong_tail_mask(r, s, rows, b"", line=12_803),
+         1, "statx success requires a single stx_mask field"),
+        ("C52-sparse-descriptor-missing-size-bit", wrong_sparse_descriptor_mask, 1, "stx_mask must include STATX_SIZE"),
+        ("C52-sparse-failed-eof-read", wrong_sparse_eof_result, 1, "expected successful sparse read"),
     ]
     with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
         for scenario in scenarios:

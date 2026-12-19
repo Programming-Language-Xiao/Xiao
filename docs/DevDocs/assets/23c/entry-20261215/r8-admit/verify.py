@@ -85,7 +85,7 @@ STATX_FLAGS = {
     "STATX_WRITE_ATOMIC": 0x10000,
     "STATX_DIO_READ_ALIGN": 0x20000,
 }
-STATX_REQUIRED = STATX_FLAGS["STATX_TYPE"] | STATX_FLAGS["STATX_SIZE"]
+TRACE_TIMESTAMP = r"[0-9]+\.[0-9]{6}"
 
 
 def require(condition, message):
@@ -318,16 +318,57 @@ def trace_lines(receipt, summary, row):
     return lines
 
 
+def check_read_metadata(lines, row, path, size, *, eof_time=None):
+    case = row["case"]
+    escaped = re.escape(path)
+    cwd = re.escape(row["cwd"])
+    pathname = rf'AT_FDCWD(?:<{cwd}>)?, "{escaped}"'
+    descriptor = rf'[0-9]+<{escaped}>, ""'
+    target = rf"(?:(?P<pathname>{pathname})|{descriptor}), "
+    flags = r"(?P<flags>[A-Z0-9_|]+)"
+    fields = r"\{(?P<fields>[^{}]*)\}"
+    success = rf"\)\s+= 0 <{TRACE_TIMESTAMP}>"
+    metadata = {
+        "statx": re.compile(target + flags + r", [^,]+, " + fields + success),
+        "newfstatat": re.compile(target + fields + ", " + flags + success),
+    }
+    call = re.compile(rf"(?P<time>{TRACE_TIMESTAMP})\s+(?P<syscall>statx|newfstatat)\((?P<args>.*)")
+    witnessed = False
+    for number, line in enumerate(lines, 1):
+        if f'"{path}"' not in line and f"<{path}>" not in line:
+            continue
+        match = call.fullmatch(line)
+        if not match:
+            continue
+        location = f"{case}: trace line {number} ({path})"
+        syscall = match["syscall"]
+        result = metadata[syscall].fullmatch(match["args"])
+        require(result is not None, f"{location}: expected successful {syscall} metadata (return 0)")
+        check_metadata_size(result["fields"], syscall, size, location)
+        flags = result["flags"].split("|")
+        require((result["pathname"] is None) == ("AT_EMPTY_PATH" in flags),
+                f"{location}: metadata pathname and AT_EMPTY_PATH disagree")
+        if eof_time is None or (result["pathname"] and "AT_SYMLINK_NOFOLLOW" not in flags and
+                                Decimal(match["time"]) >= eof_time):
+            witnessed = True
+    purpose = "metadata" if eof_time is None else "followed metadata after the sparse EOF probe"
+    require(witnessed, f"{case}: {path} has no successful {purpose}")
+
+
 def check_reads(lines, row, size):
     fixture = row["fixture"]
     path = fixture["sparse"]["path"]
     block = 65_536
     assert fixture["sparse"]["st_size"] == size and fixture["sparse"]["st_blocks"] == 0
     calls = []
-    for line in lines:
-        found = re.search(rf'\bread\(\d+<{re.escape(path)}>, .*?, (\d+)\)\s+= (\d+)', line)
-        if found:
-            calls.append((Decimal(line.split()[0]), *map(int, found.groups())))
+    read_call = re.compile(rf"({TRACE_TIMESTAMP})\s+read\([0-9]+<{re.escape(path)}>, (.*)")
+    read_result = re.compile(rf'""(?:\.\.\.)?, ([0-9]+)\)\s+= ([0-9]+) <{TRACE_TIMESTAMP}>')
+    for number, line in enumerate(lines, 1):
+        call = read_call.fullmatch(line)
+        if call:
+            result = read_result.fullmatch(call[2])
+            require(result is not None, f"{row['case']}: trace line {number}: expected successful sparse read")
+            calls.append((Decimal(call[1]), *map(int, result.groups())))
     whole, tail = divmod(size, block)
     read_sizes = [(block, block)] * whole + ([(tail, tail)] if tail else []) + [(1, 0)]
     passes = 1 if row["case"] == "bytes-over" else 2
@@ -340,19 +381,17 @@ def check_reads(lines, row, size):
                       "read_calls": len(group), "first_read_unix": str(group[0][0]),
                       "eof_probe_unix": str(group[-1][0]),
                       "observed_span_seconds": float(group[-1][0] - group[0][0])})
+    check_read_metadata(lines, row, path, size)
     if passes == 1:
         after = fixture["tail"]["path"]
         assert fixture["tail"]["st_size"] == 1
-        metadata = [line for line in lines if f'"{after}"' in line and
-                    re.search(r"\b(statx|newfstatat)\(", line)]
-        assert any(Decimal(line.split()[0]) >= calls[-1][0] and
-                   re.search(r"\bst[x]?_size=1\b", line) and
-                   "SYMLINK_NOFOLLOW" not in line for line in metadata), metadata[-5:]
-        assert not any(after in line and re.search(r"\b(openat|read)\(", line) for line in lines)
+        check_read_metadata(lines, row, after, 1, eof_time=calls[-1][0])
+        require(not any(after in line and re.search(r"\b(openat|read)\(", line) for line in lines),
+                f"{row['case']}: tail file was opened or read")
     return proof
 
 
-def check_statx_mask(fields, location):
+def check_statx_mask(fields, location, required_flags):
     masks = re.findall(r"(?:^|,)\s*stx_mask\s*=\s*([^,]*)", fields)
     require(len(masks) == 1, f"{location}: statx success requires a single stx_mask field")
     mask = 0
@@ -363,8 +402,17 @@ def check_statx_mask(fields, location):
         else:
             require(re.fullmatch(r"0x[0-9a-fA-F]{1,8}", flag), f"{location}: invalid stx_mask flag {flag!r}")
             mask |= int(flag, 16)
-    require((mask & STATX_REQUIRED) == STATX_REQUIRED,
-            f"{location}: stx_mask must include STATX_TYPE and STATX_SIZE")
+    require(all(mask & STATX_FLAGS[flag] == STATX_FLAGS[flag] for flag in required_flags),
+            f"{location}: stx_mask must include {' and '.join(required_flags)}")
+
+
+def check_metadata_size(fields, syscall, size, location, *, require_type=False):
+    size_field = "stx_size" if syscall == "statx" else "st_size"
+    if syscall == "statx":
+        required = ("STATX_TYPE", "STATX_SIZE") if require_type else ("STATX_SIZE",)
+        check_statx_mask(fields, location, required)
+    sizes = re.findall(rf"(?:^|,)\s*{size_field}=([^,]*)", fields)
+    require(sizes == [str(size)], f"{location}: {syscall} success requires {size_field}={size}")
 
 
 def check_lookup_metadata(buffer, syscall, location):
@@ -372,13 +420,9 @@ def check_lookup_metadata(buffer, syscall, location):
     prefix = "stx" if syscall == "statx" else "st"
     fields = buffer[1:-1]
     modes = re.findall(rf"(?:^|,)\s*{prefix}_mode=([^,]*)", fields)
-    sizes = re.findall(rf"(?:^|,)\s*{prefix}_size=([^,]*)", fields)
     require(len(modes) == 1 and re.fullmatch(r"S_IFREG(?:\|0[0-7]{0,4})?", modes[0]),
             f"{location}: {syscall} success requires regular file metadata ({prefix}_mode=S_IFREG)")
-    require(sizes == [str(EMPTY_AR_BYTES)],
-            f"{location}: {syscall} success requires {prefix}_size={EMPTY_AR_BYTES}")
-    if syscall == "statx":
-        check_statx_mask(fields, location)
+    check_metadata_size(fields, syscall, EMPTY_AR_BYTES, location, require_type=True)
 
 
 def lookup_witnesses(lines, row, core, expected_results):

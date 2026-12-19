@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "73e921fb972661b278924ed3c51df7e009760914",
+  "reviewed_head": "522375a121aeb81027432dc68b2d544fce5eb762",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL verify the archived WSL quota receipts and pass 19 regression expectations per host. C50 is closed. C49's mode and size controls pass, and C51 records the remaining statx return-mask gap. Restricted 23C evidence acceptance remains.",
+  "observation_delta": "Windows and WSL verify the unchanged WSL quota receipts and each complete 21 regression cases. C49 and C51 are closed for successful library lookup witnesses. C52 remains for the size validity of the byte-quota tail witness. The original evidence retains restricted 23C acceptance.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O, whole-build hard RSS/deadline and the C51 statx return-mask validation gap remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O, whole-build hard RSS/deadline and the C52 gap in validation of the byte-quota tail metadata remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -4957,6 +4957,104 @@
         "R7",
         "R8"
       ]
+    },
+    {
+      "reviewed_head": "522375a121aeb81027432dc68b2d544fce5eb762",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "73e921fb972661b278924ed3c51df7e009760914",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "date": "2026-12-20",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_admit_c49_c51_reassessment",
+      "accepted_as": "restricted_23c_evidence",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "closed",
+        "C43": "closed",
+        "C44": "closed",
+        "C45": "closed",
+        "C46": "closed",
+        "C47": "closed",
+        "C48": "closed",
+        "C49": "closed",
+        "C50": "closed",
+        "C51": "closed",
+        "C52": "remains"
+      },
+      "findings_closed": [
+        "C49",
+        "C51"
+      ],
+      "findings_opened": [
+        "C52"
+      ],
+      "remaining_medium": [
+        "C52"
+      ],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ]
     }
   ],
   "reviewed_commits": [
@@ -5037,7 +5135,8 @@
     "c9aa38fd",
     "9469204e",
     "b85fcf08",
-    "73e921fb"
+    "73e921fb",
+    "522375a1"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -5878,21 +5977,19 @@
     {
       "id": "C49",
       "severity": "medium",
-      "status": "partially_closed",
+      "status": "closed",
       "type": "lookup_success_metadata_does_not_prove_regular_file",
-      "location": "r8-admit/verify.py:330-339",
+      "location": "r8-admit/verify.py:355-381",
       "condition": "An expected successful lookup has inconsistent or incomplete file metadata.",
       "minimal_repro": "In an isolated receipt, change the first end-of-search fixture-61 hit on line 135 of lookups-over.trace-00.log.gz from S_IFREG and size 8 to S_IFDIR and size 4096, preserving the path and result 0. In a separate control replace the successful metadata body with an empty object. Recompute the index digest for each copy.",
       "observed": "The full verifier exits 0 and reports status=ok for both copies.",
       "impact": "The metadata check only identifies a braced result. A successful metadata call for a directory does not satisfy resolve_formats' regular-file condition. The original hit shows a regular 8-byte archive.",
       "suggested_fix": "Parse statx and newfstatat metadata on counted successful hits and verify the type and the expected fixture size.",
       "blocks_acceptance": false,
-      "current_blocks": [
-        "automatic_statx_hit_metadata_validity"
-      ],
+      "current_blocks": [],
       "discovered_at_head": "b85fcf089fae7beb38e9f8fb6f30b385409fff8b",
-      "assessment": "Both platforms reject the directory and empty-metadata regressions. Independent controls reject an incorrect or missing size and duplicate mode; a synthetic newfstatat regular 8 B result passes while its size and type mutations fail. The statx returned mask is unchecked, tracked in C51.",
-      "reassessed_at_head": "73e921fb972661b278924ed3c51df7e009760914",
+      "assessment": "Original regular-file and size mutation tests on both hosts still pass as expected. Independent newfstatat controls accept a regular 8 B file and reject a directory or incorrect size. The success path for statx lookup hits now also checks the returned mask.",
+      "reassessed_at_head": "522375a121aeb81027432dc68b2d544fce5eb762",
       "reassessed_scope": "commit"
     },
     {
@@ -5916,19 +6013,38 @@
     {
       "id": "C51",
       "severity": "medium",
-      "status": "remains",
+      "status": "closed",
       "type": "lookup_statx_return_mask_not_validated",
-      "location": "r8-admit/verify.py:330-339",
+      "location": "r8-admit/verify.py:355-381",
       "condition": "A successful statx observation carries plausible mode and size values without declaring them valid in stx_mask.",
       "minimal_repro": "On a temporary copy of the receipt, replace the returned stx_mask of the regular 8 B hit on line 135 of lookups-over.trace-00.log.gz with STATX_INO, or omit that field. Leave the requested STATX_ALL and the mode and size fields as recorded. After updating the copied shard digest, the verifier returns exit 0 and status=ok for either control.",
       "impact": "A statx return of zero and printable mode and size fields do not establish that those fields are valid. Linux uses the returned STATX_TYPE and STATX_SIZE flags for that purpose. The original successful witness returns STATX_ALL|STATX_MNT_ID, so the observed original hit remains supported.",
       "suggested_fix": "Require one valid returned statx mask that declares both file type and size before counting that hit. Keep newfstatat on its own metadata path.",
       "reference": "https://man7.org/linux/man-pages/man2/statx.2.html",
       "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "73e921fb972661b278924ed3c51df7e009760914",
+      "assessment": "Lookup hits require exactly one returned statx mask with TYPE and SIZE, separately from the requested mask. Both hosts reject the inode-only and absent-mask receipts. Independently reindexed duplicate and malformed masks also fail; symbolic and numeric required bits pass. The byte-quota tail is tracked separately under C52.",
+      "reassessed_at_head": "522375a121aeb81027432dc68b2d544fce5eb762",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C52",
+      "severity": "medium",
+      "status": "remains",
+      "type": "byte_quota_tail_statx_size_not_attested_by_return_mask",
+      "location": "r8-admit/verify.py:343-351",
+      "condition": "The bytes-over witness has a displayed tail size without a returned statx mask that attests it.",
+      "minimal_repro": "In a temporary receipt, change only the returned stx_mask on the successful following statx for z-over.bin at line 12804 of bytes-over.trace-01.log.gz to STATX_INO, or remove it. Keep stx_size=1 and update the shard digest. Invoke the verifier on the copy.",
+      "observed": "Both variants returned exit 0 and status=ok. Changing the same size to 2 in a separate control returned exit 1.",
+      "impact": "The byte-quota verifier uses the printed 1 B size as evidence of the post-EOF threshold. This path does not require the returned STATX_SIZE bit. The original successful witness carried STATX_ALL|STATX_MNT_ID and the evidence remains supported.",
+      "suggested_fix": "Require a successful following metadata record for the tail and validate its 1 B size. For statx require one returned mask containing STATX_SIZE before using stx_size.",
+      "reference": "https://man7.org/linux/man-pages/man2/statx.2.html",
+      "blocks_acceptance": false,
       "current_blocks": [
-        "automatic_statx_hit_metadata_validity"
+        "automatic_byte_over_tail_metadata_validity"
       ],
-      "discovered_at_head": "73e921fb972661b278924ed3c51df7e009760914"
+      "discovered_at_head": "522375a121aeb81027432dc68b2d544fce5eb762"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -5992,9 +6108,10 @@
     "C46": "closed",
     "C47": "closed",
     "C48": "closed",
-    "C49": "partially_closed",
+    "C49": "closed",
     "C50": "closed",
-    "C51": "remains"
+    "C51": "closed",
+    "C52": "remains"
   },
   "final_evidence_checks": {
     "macos": {
@@ -14174,6 +14291,184 @@
       "conclusion": "cancelled",
       "checked_at_utc": "2026-12-19T19:29:01Z",
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50527080565"
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false
+  },
+  "r8_wsl_admit_c49_c51_reassessment": {
+    "reviewed_head": "522375a121aeb81027432dc68b2d544fce5eb762",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "73e921fb972661b278924ed3c51df7e009760914",
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+    "verifier_fix_commit": "522375a121aeb81027432dc68b2d544fce5eb762",
+    "producing_snapshot_head": "c5f339ee352b0786019746f634f5d513a3866022",
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "original_files": 64,
+      "byte_preserved_original_files": 60,
+      "directory_files": 85,
+      "tracked_bytes": 4217667,
+      "largest_file": {
+        "name": "fixed-inventory.json",
+        "bytes": 364741
+      },
+      "indexed_receipt_digests": 48,
+      "trace_shards": 16,
+      "scripts_and_new_logs": "LF",
+      "product_and_prior_receipt_changed": false,
+      "diff_check_exit": 0,
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/probe.py": "06e2936493de4ec838113b1ebcce5ed6ce72c3d1fe52bfa3606079b0bcf47afb",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py": "f14b87f8a1844cf285c6f338c9577b4e3d4dd5ec8da248617b0d65555fc6b76d",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py": "142712b7b2d5085a05475ac4ce9d7050fd0146dfc8cee01c56159a2c77d58e0d",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/commands.md": "aac36e9bbf43a679ecc2cb1892da7418ca6f64188e8a30264473c091ec6950a5",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/README.md": "1d715f960b32eafd708ca9878f32e69d4c6f77f9ec12c4e6e47272f60856d53a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/summary.json": "01c759ae4f3bc061f4c828b084cc96e783dcbc006da44f9140fb9871d81598dc",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixd-windows.log": "2b84f59ac230fb7c1c9da89d1752f529490af2006fc1731c3a4844d4b421a1ec",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixd-wsl.log": "519c9d1318d73476c3c945b334581b9427bc107959c28372f14acf9315766403",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixd-regressions-windows.log": "a424e205d0a5a44cf87d1f4b16b7fb4af287ecd88f712440fcb321f8fe12990a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixd-regressions-wsl.log": "4ceb9e45003534d22cc8baf31c7910703fb723726a8b4e892312f51bd9fc0d30",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixd-gates.log": "1dee080af371d982bac294a3849230b817f546a38cdeb7f047e90d1676450081"
+      }
+    },
+    "reruns": {
+      "windows": {
+        "verify_exit": 0,
+        "inventory": {
+          "offline": "ok",
+          "live": {
+            "status": "not_run",
+            "reason": "requires WSL Linux x86_64 fixed roots"
+          }
+        },
+        "regressions_exit": 0,
+        "cases": 21,
+        "negative_expectations": 19,
+        "positive_controls": 2,
+        "inode_only_lookup_mask_exit": 1,
+        "missing_lookup_mask_exit": 1
+      },
+      "wsl": {
+        "verify_exit": 0,
+        "inventory": {
+          "offline": "ok",
+          "live": {
+            "status": "ok",
+            "roots": 2,
+            "files_hashed": 2554,
+            "directories": 298,
+            "skipped_aliases": 1,
+            "bytes": 1782229376,
+            "nodes": 2853
+          }
+        },
+        "regressions_exit": 0,
+        "cases": 21,
+        "negative_expectations": 19,
+        "positive_controls": 2,
+        "inode_only_lookup_mask_exit": 1,
+        "missing_lookup_mask_exit": 1,
+        "actual_probe_checkout_head": "522375a121aeb81027432dc68b2d544fce5eb762"
+      },
+      "additional_metadata_function_checks": 18,
+      "independent_reindexed_lookup_controls": {
+        "duplicate_returned_mask_exit": 1,
+        "requested_all_and_returned_only_size_exit": 1,
+        "symbolic_type_and_numeric_size_exit": 0,
+        "malformed_numeric_mask_exit": 1
+      },
+      "independent_byte_tail_controls": {
+        "shard": "bytes-over.trace-01.log.gz",
+        "line_in_shard": 12804,
+        "original_exit": 0,
+        "returned_inode_only_exit": 0,
+        "returned_mask_missing_exit": 0,
+        "following_metadata_size_2_exit": 1,
+        "original_returned_mask": "STATX_ALL|STATX_MNT_ID"
+      },
+      "wsl_original_work_root_receipt_and_strace_paths_absent": true,
+      "review_temporary_receipts_removed": true,
+      "shared_cargo_target_outside_repository": true,
+      "full_cli_matrix_rerun": false
+    },
+    "C49": {
+      "status": "closed",
+      "location": "r8-admit/verify.py:355-381",
+      "assessment": "Original regular-file and size mutation tests on both hosts still pass as expected. Independent newfstatat controls accept a regular 8 B file and reject a directory or incorrect size. The success path for statx lookup hits now also checks the returned mask."
+    },
+    "C51": {
+      "status": "closed",
+      "location": "r8-admit/verify.py:355-381",
+      "assessment": "Lookup hits require exactly one returned statx mask with TYPE and SIZE, separately from the requested mask. Both hosts reject the inode-only and absent-mask receipts. Independently reindexed duplicate and malformed masks also fail; symbolic and numeric required bits pass. The byte-quota tail is tracked separately under C52."
+    },
+    "C52": {
+      "id": "C52",
+      "severity": "medium",
+      "status": "remains",
+      "type": "byte_quota_tail_statx_size_not_attested_by_return_mask",
+      "location": "r8-admit/verify.py:343-351",
+      "condition": "The bytes-over witness has a displayed tail size without a returned statx mask that attests it.",
+      "minimal_repro": "In a temporary receipt, change only the returned stx_mask on the successful following statx for z-over.bin at line 12804 of bytes-over.trace-01.log.gz to STATX_INO, or remove it. Keep stx_size=1 and update the shard digest. Invoke the verifier on the copy.",
+      "observed": "Both variants returned exit 0 and status=ok. Changing the same size to 2 in a separate control returned exit 1.",
+      "impact": "The byte-quota verifier uses the printed 1 B size as evidence of the post-EOF threshold. This path does not require the returned STATX_SIZE bit. The original successful witness carried STATX_ALL|STATX_MNT_ID and the evidence remains supported.",
+      "suggested_fix": "Require a successful following metadata record for the tail and validate its 1 B size. For statx require one returned mask containing STATX_SIZE before using stx_size.",
+      "reference": "https://man7.org/linux/man-pages/man2/statx.2.html",
+      "blocks_acceptance": false,
+      "current_blocks": [
+        "automatic_byte_over_tail_metadata_validity"
+      ],
+      "discovered_at_head": "522375a121aeb81027432dc68b2d544fce5eb762"
+    },
+    "findings_closed": [
+      "C49",
+      "C51"
+    ],
+    "new_findings": [
+      "C52"
+    ],
+    "remaining_medium": [
+      "C52"
+    ],
+    "remaining_low": [],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, script-reference and standalone input limits, blocking I/O, whole-build hard RSS/deadline and evidence-verifier findings."
+      ]
+    },
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50532429144,
+      "head_sha": "522375a121aeb81027432dc68b2d544fce5eb762",
+      "status": "in_progress",
+      "conclusion": null,
+      "checked_at_utc": "2026-12-19T20:01:52Z",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50532429144"
+    },
+    "prior_ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50529131503,
+      "head_sha": "73e921fb972661b278924ed3c51df7e009760914",
+      "status": "completed",
+      "conclusion": "success",
+      "checked_at_utc": "2026-12-19T20:01:54Z",
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50529131503"
     },
     "verdict": "restricted_23c_continuation_23d_documentation_only",
     "full_23b_acceptance": false,
