@@ -1138,3 +1138,13 @@ Windows 与 WSL 独立运行 `verify.py` 均退出 0，核验 10 条归档 CLI �
 60 份原始证据与 `c9aa38fd` 逐字节一致，48 项 SHA-256 均匹配，其中包含 16 个 trace 分片。目录共 95 个文件、4,278,621 B，最大文件 364,741 B，最大 trace 分片 166,406 B，单文件均小于 1 MiB。三份 Python 脚本、两份说明和五份新增日志均为 LF。README 与复现命令的 C53 条件及 31 项结果一致。两平台语法检查和本地文档、使用文档、布局及 Git 差异检查均通过。旧工作根、临时收据、strace 解包目录与本轮临时副本均已清理，共享 Cargo target 位于仓库外。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json) · [清理回执](../../../23c/entry-20261215/r8-admit/cleanup.json)
 
 Workspace gates `50538018010` 待回填。R8 保持 `partially_closed`，结论仍为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断。完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50538018010) · [结构化复审](review.json)
+
+## 23C-REVIEW-15h · 2026-12-20 · 7ef01ae5
+
+**C54 关闭，未发现新问题。** 核验器按顺序拼接 trace 分片，用 `Decimal` 将稀疏读取的开始时间与耗时相加。下一次读取须在前一次完成时或之后开始。尾文件查询仍须严格晚于 EOF 完成。REVIEW-15g 原反例和 `bytes-exact` 跨轮重叠反例在两平台均退出 1，EOF 恰好衔接的对照退出 0。独立检查覆盖 `bytes-over` 跨分片读取、`bytes-exact` 短块到 EOF，恰好衔接时通过，重叠 1 微秒时被拒绝。两组原始 trace 均无相邻读取重叠。[时序核验](../../../23c/entry-20261215/r8-admit/verify.py#L371)
+
+Windows 与 WSL 的 `verify.py` 均退出 0，核验 10 条归档 CLI 回执。两平台的 `verify-regressions.py` 均退出 0，各完成 34 项，含 31 项按预期拒绝与 3 项通过。Windows 实盘标记为 `not_run`。WSL 实盘核对 2,554 个文件、298 个目录、1 个跳过别名、2,853 个节点和 1,782,229,376 B，并用文档所列宿主 Git 确认检出 `7ef01ae5`。归档 WSL 回归日志记录生成时的检出 `3cb1d924`，各用例退出值和诊断与本轮一致。README 的时序条件、命令参数和结果与复核相符。[复现命令](../../../23c/entry-20261215/r8-admit/commands.md) · [Windows 回归归档](../../../23c/entry-20261215/r8-admit/verify-fixg-regressions-windows.log) · [WSL 回归归档](../../../23c/entry-20261215/r8-admit/verify-fixg-regressions-wsl.log)
+
+60 份原始证据与 `c9aa38fd` 逐字节一致，独立复算 48 项 SHA-256 均匹配，含 16 个 trace 分片。目录共 100 个文件、4,314,034 B，最大文件 364,741 B，最大 trace 分片 166,406 B，单文件均小于 1 MiB。三份 Python 脚本、两份说明和五份新增日志均为 LF，review 两文件保留工作树 CRLF。两平台语法检查、本地文档门禁及 Git 差异检查通过。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json)
+
+Workspace gates `50540810035` 待回填。原始 WSL SUB 回执继续作为 23C 受限证据，R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50540810035) · [结构化复审](review.json)

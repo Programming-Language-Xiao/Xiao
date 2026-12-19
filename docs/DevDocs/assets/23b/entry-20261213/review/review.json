@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "3cb1d9244aeaa38eab899892d3cafaee71ef7403",
+  "reviewed_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL independently verify the 10 archived CLI cases and meet all 31 regression expectations on each platform. C53 is closed for EOF-to-tail ordering. C54 records a pre-existing gap in verification of consecutive sparse read timing. The original WSL evidence retains restricted 23C acceptance.",
+  "observation_delta": "Windows and WSL independently verify the 10 archived CLI cases and meet all 34 regression expectations on each platform. C54 is closed for consecutive sparse reads, including across shards and passes. No new findings were identified. The original WSL evidence retains restricted 23C acceptance.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O, whole-build hard RSS/deadline and the C54 gap in validation of consecutive sparse reads remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O and whole-build hard RSS/deadline remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -5252,6 +5252,101 @@
         "R7",
         "R8"
       ]
+    },
+    {
+      "reviewed_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "3cb1d9244aeaa38eab899892d3cafaee71ef7403",
+      "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+      "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+      "date": "2026-12-20",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_wsl_admit_c54_reassessment",
+      "accepted_as": "restricted_23c_evidence",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "closed",
+        "C43": "closed",
+        "C44": "closed",
+        "C45": "closed",
+        "C46": "closed",
+        "C47": "closed",
+        "C48": "closed",
+        "C49": "closed",
+        "C50": "closed",
+        "C51": "closed",
+        "C52": "closed",
+        "C53": "closed",
+        "C54": "closed"
+      },
+      "findings_closed": [
+        "C54"
+      ],
+      "findings_opened": [],
+      "remaining_medium": [],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ]
     }
   ],
   "reviewed_commits": [
@@ -5335,7 +5430,8 @@
     "73e921fb",
     "522375a1",
     "41475556",
-    "3cb1d924"
+    "3cb1d924",
+    "7ef01ae5"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -6268,7 +6364,7 @@
     {
       "id": "C54",
       "severity": "low",
-      "status": "remains",
+      "status": "closed",
       "type": "byte_quota_sparse_read_sequence_timing",
       "location": "r8-admit/verify.py:374-400",
       "condition": "The byte-read proof accepts a sparse data read whose reported completion occurs after the next read starts.",
@@ -6277,11 +6373,12 @@
       "impact": "A mutable receipt can report the expected 2 GiB read total despite timing inconsistent with the synchronous read loop. The archived bytes-over and bytes-exact records have zero adjacent sparse read overlaps.",
       "suggested_fix": "Within each sparse read pass, check that each read starts at or after the previous read's completion, including the transition to the EOF probe.",
       "blocks_acceptance": false,
-      "current_blocks": [
-        "automatic_sparse_read_sequence_timing"
-      ],
+      "current_blocks": [],
       "discovered_at_head": "3cb1d9244aeaa38eab899892d3cafaee71ef7403",
-      "also_present_at_head": "4147555676f0843a658d8e09da5dca6fb48cf6ef"
+      "also_present_at_head": "4147555676f0843a658d8e09da5dca6fb48cf6ef",
+      "assessment": "Across the concatenated trace, the verifier compares each sparse read's Decimal start time with the preceding read's start time plus its elapsed duration. Both platforms reject the REVIEW-15g overlap, cross-pass overlap, and one-microsecond overlaps across shards and at the short-read-to-EOF boundary. Exact adjacency is accepted. Tail metadata must still begin strictly after EOF completion.",
+      "reassessed_at_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+      "reassessed_scope": "commit"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -6350,7 +6447,7 @@
     "C51": "closed",
     "C52": "closed",
     "C53": "closed",
-    "C54": "remains"
+    "C54": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -15140,6 +15237,196 @@
         "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
         "R7 full TAPI validation and system dylib content closure",
         "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, script-reference and standalone input limits, blocking I/O, whole-build hard RSS/deadline and C54 in the evidence verifier."
+      ]
+    }
+  },
+  "r8_wsl_admit_c54_reassessment": {
+    "review": "23C-REVIEW-15h",
+    "reviewed_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "3cb1d9244aeaa38eab899892d3cafaee71ef7403",
+    "verifier_fix_commit": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "original_files": 64,
+      "byte_preserved_original_files": 60,
+      "original_evidence_bytes": 4046067,
+      "directory_files": 100,
+      "tracked_bytes": 4314034,
+      "per_file_limit_bytes_exclusive": 1048576,
+      "largest_file": {
+        "name": "fixed-inventory.json",
+        "bytes": 364741
+      },
+      "largest_trace_shard": {
+        "name": "lookups-65536.trace-04.log.gz",
+        "bytes": 166406
+      },
+      "indexed_receipt_digests": 48,
+      "trace_shards": 16,
+      "scripts_docs_and_five_new_logs": "LF",
+      "review_worktree_line_endings": "CRLF",
+      "worktree_evidence_matches_commit_bytes": true,
+      "product_and_prior_receipt_changed": false,
+      "sha256_commit_blobs": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/summary.json": "01c759ae4f3bc061f4c828b084cc96e783dcbc006da44f9140fb9871d81598dc",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/README.md": "5e8a585f2aafee232ad42c9716fc8c05681b12694481d5bf359928b7ce1e136a",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/commands.md": "5149e513e33cdd4161b0bbea02e1a1dac473f1e5556363fb337d0440365656b3",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/probe.py": "06e2936493de4ec838113b1ebcce5ed6ce72c3d1fe52bfa3606079b0bcf47afb",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify.py": "b328a3204b6fd434093a6e9349531c28813de9430c6e3ef9c6340d8cf7fe96c3",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py": "90f760908948301cc238a84f2579ec0579edcfd0c184c85b4f9699331aab1668",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixg-gates.log": "3976c29982d4e1b0570755691daacd5abc8b2e4dae5de2b8f981a404b7f7c7ca",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixg-regressions-windows.log": "670fcf2090d01f020da97c8f4caf3f94422c26c9c3b3fcd1ed946d9438748adb",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixg-regressions-wsl.log": "12278753fb8aa97d95d77425bd3e8f27386940a534eaaa3f2008bf6bf0151cc8",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixg-windows.log": "9d8cc11e1c8d8f4a05753308c16445fee19a25dc4ecb7928903aa9525dc7518d",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-fixg-wsl.log": "6f8f8d609dc52607b80efe08f08cc0edaf8bf74d960d1331cb95e0d920444645"
+      }
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "archived_cli_cases": 10,
+        "inventory": {
+          "offline": "ok",
+          "live": {
+            "status": "not_run",
+            "reason": "requires WSL Linux x86_64 fixed roots"
+          }
+        },
+        "regressions_exit": 0,
+        "cases": 34,
+        "negative_expectations": 31,
+        "positive_controls": 3,
+        "receipt_files_hashed": 48,
+        "trace_files_hashed": 16,
+        "committed_logs_match": true,
+        "temporary_receipts_removed": true
+      },
+      "wsl": {
+        "python": "3.14.4",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "archived_cli_cases": 10,
+        "inventory": {
+          "offline": "ok",
+          "live": {
+            "status": "ok",
+            "roots": 2,
+            "files_hashed": 2554,
+            "directories": 298,
+            "skipped_aliases": 1,
+            "bytes": 1782229376,
+            "nodes": 2853
+          }
+        },
+        "regressions_exit": 0,
+        "cases": 34,
+        "negative_expectations": 31,
+        "positive_controls": 3,
+        "receipt_files_hashed": 48,
+        "trace_files_hashed": 16,
+        "committed_logs_match": true,
+        "temporary_receipts_removed": true,
+        "actual_probe_checkout_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+        "archived_probe_checkout_head": "3cb1d9244aeaa38eab899892d3cafaee71ef7403"
+      }
+    },
+    "independent_timing_checks": {
+      "c54_suite_exit_each_platform": {
+        "C54-final-read-overlaps-eof-and-tail": 1,
+        "C54-reads-overlap-across-passes": 1,
+        "C54-eof-starts-at-previous-completion": 0
+      },
+      "original_sparse_read_counts": {
+        "bytes-over": 32769,
+        "bytes-exact": 11150
+      },
+      "original_adjacent_sparse_read_overlaps": {
+        "bytes-over": 0,
+        "bytes-exact": 0
+      },
+      "original_minimum_adjacent_gap_microseconds": {
+        "bytes-over": 219,
+        "bytes-exact": 228
+      },
+      "bytes_over_cross_shard": {
+        "trace_lines": [
+          20000,
+          20001
+        ],
+        "exact_boundary_duration_seconds": "0.000469",
+        "exact_adjacency": "accepted_on_both_platforms",
+        "one_microsecond_overlap": "rejected_on_both_platforms"
+      },
+      "bytes_exact_short_read_to_eof": {
+        "trace_lines": [
+          5603,
+          5604
+        ],
+        "exact_boundary_duration_seconds": "0.000473",
+        "exact_adjacency": "accepted_on_both_platforms",
+        "one_microsecond_overlap": "rejected_on_both_platforms"
+      }
+    },
+    "documentation": {
+      "rerun_commands_and_committed_logs_match": true,
+      "archived_checkout_note": "The WSL regression archive records the parent checkout. The documented host Git command accepted the reviewed commit in the independent run. All scenario results and diagnostics match the archive.",
+      "scope": "The independent runs verified the archived WSL SUB receipts and the WSL fixed inventory, and checked the probe checkout. The ten CLI runs are from REVIEW-15."
+    },
+    "local_checks": {
+      "python_syntax_windows_exit": 0,
+      "python_syntax_wsl_exit": 0,
+      "docs_exit": 0,
+      "usedocs_exit": 0,
+      "layout_exit": 0,
+      "commit_diff_check_exit": 0
+    },
+    "C54": {
+      "status": "closed",
+      "location": "r8-admit/verify.py:371-414",
+      "assessment": "Across the concatenated trace, the verifier compares each sparse read's Decimal start time with the preceding read's start time plus its elapsed duration. Both platforms reject the REVIEW-15g overlap, cross-pass overlap, and one-microsecond overlaps across shards and at the short-read-to-EOF boundary. Exact adjacency is accepted. Tail metadata must still begin strictly after EOF completion."
+    },
+    "findings_closed": [
+      "C54"
+    ],
+    "new_findings": [],
+    "remaining_medium": [],
+    "remaining_low": [],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50540810035,
+      "head_sha": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50540810035"
+    },
+    "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
+    "evidence_commit": "c9aa38fdfcb667c0741a1eaf813b6ed7dfe59993",
+    "producing_snapshot_head": "c5f339ee352b0786019746f634f5d513a3866022",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure plus the material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, script-reference and standalone input limits, blocking I/O, whole-build hard RSS/deadline."
       ]
     }
   }
