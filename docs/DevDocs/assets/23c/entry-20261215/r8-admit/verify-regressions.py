@@ -1,4 +1,4 @@
-"""Replay REVIEW-15 through REVIEW-15c receipt mutations in temporary copies."""
+"""Replay REVIEW-15 through REVIEW-15d receipt mutations in temporary copies."""
 
 import argparse
 import gzip
@@ -135,6 +135,11 @@ def wrong_lookup_time(receipt, summary, rows, *, reversed_order):
     rewrite_lookup_line(receipt, summary, rows, number, rb"^[0-9]+\.[0-9]{6}(?= statx\()", timestamp)
 
 
+def wrong_lookup_mask(receipt, summary, rows, *, replacement):
+    rewrite_lookup_line(receipt, summary, rows, 135,
+                        rb"(?<=\{)stx_mask=STATX_ALL\|STATX_MNT_ID, ", replacement)
+
+
 def replay(base, label, mutate, expected, diagnosis="", optimize=False):
     receipt = base / label
     receipt.mkdir()
@@ -196,6 +201,11 @@ def main():
          1, "trace line 8: timestamp precedes candidate core execve"),
         ("C50-lookup-reversed-time", lambda r, s, rows: wrong_lookup_time(r, s, rows, reversed_order=True),
          1, "trace line 9: timestamp moved backwards"),
+        ("C51-lookup-inode-only-mask",
+         lambda r, s, rows: wrong_lookup_mask(r, s, rows, replacement=b"stx_mask=STATX_INO, "),
+         1, "trace line 135: stx_mask must include STATX_TYPE and STATX_SIZE"),
+        ("C51-lookup-missing-mask", lambda r, s, rows: wrong_lookup_mask(r, s, rows, replacement=b""),
+         1, "trace line 135: statx success requires a single stx_mask field"),
     ]
     with tempfile.TemporaryDirectory(prefix="xiao-r8-admit-fix15-") as temporary:
         for scenario in scenarios:

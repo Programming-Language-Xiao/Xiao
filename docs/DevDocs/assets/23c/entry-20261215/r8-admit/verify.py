@@ -62,6 +62,31 @@ EMPTY = hashlib.sha256(b"").hexdigest()
 EMPTY_AR = hashlib.sha256(PROBE["ARCHIVE"]).hexdigest()
 EMPTY_AR_BYTES = len(PROBE["ARCHIVE"])
 
+# Linux UAPI masks from linux/stat.h, including the names strace uses for groups.
+STATX_FLAGS = {
+    "STATX_TYPE": 0x00001,
+    "STATX_MODE": 0x00002,
+    "STATX_NLINK": 0x00004,
+    "STATX_UID": 0x00008,
+    "STATX_GID": 0x00010,
+    "STATX_ATIME": 0x00020,
+    "STATX_MTIME": 0x00040,
+    "STATX_CTIME": 0x00080,
+    "STATX_INO": 0x00100,
+    "STATX_SIZE": 0x00200,
+    "STATX_BLOCKS": 0x00400,
+    "STATX_BASIC_STATS": 0x007FF,
+    "STATX_BTIME": 0x00800,
+    "STATX_ALL": 0x00FFF,
+    "STATX_MNT_ID": 0x01000,
+    "STATX_DIOALIGN": 0x02000,
+    "STATX_MNT_ID_UNIQUE": 0x04000,
+    "STATX_SUBVOL": 0x08000,
+    "STATX_WRITE_ATOMIC": 0x10000,
+    "STATX_DIO_READ_ALIGN": 0x20000,
+}
+STATX_REQUIRED = STATX_FLAGS["STATX_TYPE"] | STATX_FLAGS["STATX_SIZE"]
+
 
 def require(condition, message):
     if not condition:
@@ -327,6 +352,21 @@ def check_reads(lines, row, size):
     return proof
 
 
+def check_statx_mask(fields, location):
+    masks = re.findall(r"(?:^|,)\s*stx_mask\s*=\s*([^,]*)", fields)
+    require(len(masks) == 1, f"{location}: statx success requires a single stx_mask field")
+    mask = 0
+    for flag in masks[0].split("|"):
+        flag = flag.strip()
+        if flag in STATX_FLAGS:
+            mask |= STATX_FLAGS[flag]
+        else:
+            require(re.fullmatch(r"0x[0-9a-fA-F]{1,8}", flag), f"{location}: invalid stx_mask flag {flag!r}")
+            mask |= int(flag, 16)
+    require((mask & STATX_REQUIRED) == STATX_REQUIRED,
+            f"{location}: stx_mask must include STATX_TYPE and STATX_SIZE")
+
+
 def check_lookup_metadata(buffer, syscall, location):
     # strace uses stx_* for statx and st_* for newfstatat.
     prefix = "stx" if syscall == "statx" else "st"
@@ -337,6 +377,8 @@ def check_lookup_metadata(buffer, syscall, location):
             f"{location}: {syscall} success requires regular file metadata ({prefix}_mode=S_IFREG)")
     require(sizes == [str(EMPTY_AR_BYTES)],
             f"{location}: {syscall} success requires {prefix}_size={EMPTY_AR_BYTES}")
+    if syscall == "statx":
+        check_statx_mask(fields, location)
 
 
 def lookup_witnesses(lines, row, core, expected_results):

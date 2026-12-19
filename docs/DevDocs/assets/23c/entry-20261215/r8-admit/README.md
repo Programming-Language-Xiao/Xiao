@@ -74,7 +74,8 @@
   再按模式保留证据并剥离行首 PID。verify 会断言保留日志中不存在未重组的 `<unfinished`/`resumed>`。
 - 字节用例保留过滤后的 `read/openat/statx/...` 日志（`-P <core> -P <fixture-file>`）。查找用例保留
   候选 core 的 `execve` 与合成库的 `statx` 或 `newfstatat`。核验器逐条比对调用类型、路径、
-  探测顺序和结果，要求成功元数据显示普通 8 B 文件，并检查时间戳从候选启动起单调非降。
+  探测顺序和结果，要求成功元数据显示普通 8 B 文件。`statx` 返回掩码须确认类型和大小有效，
+  时间戳须从候选启动起单调非降。
 
 ## 实际 CLI 结果
 
@@ -199,7 +200,7 @@ strace/loader 进程）；另外按 `/proc/<pid>/exe == core` 单独记录 core 
     `git-status.log`。
   - 旧证据目录 `r8-inventory/` 未被修改：`verify.py` 校验其 `summary.json`、`baseline-miss.identity.json`、
     `verify.py` 与 HEAD 原始 blob（LF 规范化）一致，并调用旧 verifier 的 `check_receipt` 通过。
-  - FIX-15c 的 Windows 和 WSL 核验均退出 0，两平台各 19 项回归结果符合预期。
+  - FIX-15d 的 Windows 和 WSL 核验均退出 0，两平台各 21 项回归结果符合预期。
     [核验及复跑命令](commands.md)
 
 ## 文件清单

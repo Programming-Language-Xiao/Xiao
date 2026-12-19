@@ -1,0 +1,43 @@
+$ windows python -m py_compile probe.py verify.py verify-regressions.py
+3.12.10 py_compile: ok
+exit=0
+
+$ wsl python -m py_compile probe.py verify.py verify-regressions.py
+3.14.4 py_compile: ok
+exit=0
+
+$ check_lookup_metadata with synthetic statx masks and a newfstatat control
+STATX_ALL|STATX_MNT_ID: accepted
+STATX_BASIC_STATS: accepted
+STATX_TYPE|STATX_SIZE: accepted
+0x201: accepted
+STATX_TYPE|0x200: accepted
+STATX_TYPE: rejected (control: stx_mask must include STATX_TYPE and STATX_SIZE)
+STATX_SIZE: rejected (control: stx_mask must include STATX_TYPE and STATX_SIZE)
+STATX_INO: rejected (control: stx_mask must include STATX_TYPE and STATX_SIZE)
+0x200: rejected (control: stx_mask must include STATX_TYPE and STATX_SIZE)
+STATX_TYPE|: rejected (control: invalid stx_mask flag '')
+STATX_TYPE|STATX_SIZE, stx_mask=STATX_INO: rejected (control: statx success requires a single stx_mask field)
+newfstatat without stx_mask: accepted
+exit=0
+
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:usedocs
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:layout
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+$ git diff --check
+exit=0
+
+$ git diff --cached --check
+exit=0

@@ -1,6 +1,6 @@
 # 复现命令
 
-在 `codex/23a-ollvm-probe` 分支上使用包含 FIX-15c 的检出或工作树复跑。`9469204e` 已包含支持等价
+在 `codex/23a-ollvm-probe` 分支上使用包含 FIX-15d 的检出或工作树复跑。`9469204e` 已包含支持等价
 检出提交的探针和核验器。`c9aa38fd` 保存原始证据与旧脚本，该版本的核验器会拒绝
 `checkout_head=c9aa38fd` 的复跑收据。
 
@@ -102,8 +102,8 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 `verify.py` 用本地 Git 对象和收据核验固定归档、候选清单、旧证据、身份、缓存、CLI 原始流、
 16 个 trace 分片及其查找和读取序列。查找见证要求首行为候选 core 的成功 `execve`，
 后续仅接受对预期合成库路径的 `statx` 或 `newfstatat`。核验器逐条检查返回值及探测顺序，
-要求成功元数据标明普通文件且大小为夹具归档的 8 B。时间戳必须从候选启动起单调非降，
-包括 trace 分片之间。
+要求成功元数据标明普通文件且大小为夹具归档的 8 B。`statx` 的返回 `stx_mask` 必须同时声明
+`STATX_TYPE` 和 `STATX_SIZE` 有效。时间戳必须从候选启动起单调非降，包括 trace 分片之间。
 `checkout_head` 可为生产快照本身，也可为上述生产输入无差异的
 其他提交。核验入口要求关闭 Python 优化，`python -O` 会在读取收据前退出 1。
 
@@ -121,9 +121,9 @@ MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-26.04 -u root -- bash -c \
 ```
 
 Windows 输出 `fixed_inventory.offline=ok`、`live.status=not_run`。WSL 同时输出 `live.status=ok` 和实测库存统计。
-本次输出见 [Windows 核验](verify-fixc-windows.log)、[WSL 核验](verify-fixc-wsl.log)。
+本次输出见 [Windows 核验](verify-fixd-windows.log)、[WSL 核验](verify-fixd-wsl.log)。
 
-## REVIEW-15 至 REVIEW-15c 反例
+## REVIEW-15 至 REVIEW-15d 反例
 
 以下命令在临时目录逐项修改收据副本，打印实际 argv、退出值及诊断，执行后清理副本。
 WSL 命令同时在真实检出上执行探针的输入检查。
@@ -133,9 +133,9 @@ python -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py
 wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao -- python3 -B docs/DevDocs/assets/23c/entry-20261215/r8-admit/verify-regressions.py --checkout-git '/mnt/d/Program Dev/Git/ucrt64/bin/git.exe'
 ```
 
-两平台各 19 项结果符合预期。新增四个反例分别将 `lookups-over` 的成功元数据改成目录或空结构，
-将查找时间改到候选 `execve` 之前，或在候选启动后制造相邻行倒序。四例重算分片摘要后均退出 1。
-[Windows 日志](verify-fixc-regressions-windows.log) · [WSL 日志](verify-fixc-regressions-wsl.log)
+两平台各 21 项结果符合预期。C51 的两例分别把 `lookups-over` 的成功 `statx` 返回掩码改为
+`STATX_INO` 或删除 `stx_mask`。两例保留类型和大小字段并重算分片摘要，核验均退出 1。
+[Windows 日志](verify-fixd-regressions-windows.log) · [WSL 日志](verify-fixd-regressions-wsl.log)
 
 ## 文档门禁与 Git 检查
 
@@ -146,4 +146,4 @@ bun run check:layout
 git -c core.safecrlf=false diff --check
 ```
 
-本次语法、元数据格式对照、门禁及 Git 检查输出见 [verify-fixc-gates.log](verify-fixc-gates.log)。
+本次语法、掩码格式对照、门禁及 Git 检查输出见 [verify-fixd-gates.log](verify-fixd-gates.log)。
