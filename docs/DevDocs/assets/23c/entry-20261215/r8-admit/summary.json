@@ -1,0 +1,1121 @@
+{
+  "schema_version": 1,
+  "batch": "23C-R8-ADMIT",
+  "head": "c5f339ee352b0786019746f634f5d513a3866022",
+  "checkout_head": "c5f339ee352b0786019746f634f5d513a3866022",
+  "checkout_git": "/mnt/d/Program Dev/Git/ucrt64/bin/git.exe",
+  "platform": "WSL Linux x86_64",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "run_started_utc": "2026-12-19T15:56:53Z",
+  "work_root": "/root/xiao-r8-admit-jh_didpi",
+  "complete": true,
+  "candidates": {
+    "64": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/root/xiao-r8-admit-jh_didpi/xiao/core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/xiao",
+      "exit": 0,
+      "elapsed_seconds": 67.503,
+      "core_path": "/root/xiao-r8-admit-jh_didpi/core-64",
+      "manifest": "linux-64.json",
+      "manifest_sha256": "deb7fe0652ce3e099bc6d2dac706294b76ff6380461b3c65d0079776156ec4ff",
+      "log": "cargo-64.log",
+      "core_sha256": "5f431b3d85646eba3639e9937395b22ffbbf2e6ef241c216128b9eb46da27c0d"
+    },
+    "65": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/root/xiao-r8-admit-jh_didpi/xiao/core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/xiao",
+      "exit": 0,
+      "elapsed_seconds": 66.109,
+      "core_path": "/root/xiao-r8-admit-jh_didpi/core-65",
+      "manifest": "linux-65.json",
+      "manifest_sha256": "0786150b6dab1db960f32dce302c8c285e5582cedcdad03d6e42c4b10df9b95a",
+      "log": "cargo-65.log",
+      "core_sha256": "6171653e06b07c99f6d7549cf8cbbdbad1735f2cf11a0afbf2f2e9863c56656b"
+    }
+  },
+  "records": [
+    {
+      "case": "roots-64",
+      "candidate": "64",
+      "fixture": {
+        "roots": 64,
+        "empty_fixture_roots": 62
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": null,
+        "cache": {},
+        "temps": [],
+        "identity_sha256": null
+      },
+      "exit": 0,
+      "elapsed_seconds": 36.601,
+      "rss_peak_kib": 358548,
+      "core_rss_peak_kib": 306216,
+      "rss_samples": 1347,
+      "code": null,
+      "stage": null,
+      "after": {
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b"
+        },
+        "temps": [],
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_file": "roots-64.identity.json",
+      "cache_hit": false
+    },
+    {
+      "case": "roots-64-hit",
+      "candidate": "64",
+      "fixture": {
+        "roots": 64,
+        "empty_fixture_roots": 62
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b"
+        },
+        "temps": [],
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324"
+      },
+      "exit": 0,
+      "elapsed_seconds": 30.608,
+      "rss_peak_kib": 368328,
+      "core_rss_peak_kib": 315976,
+      "rss_samples": 1125,
+      "code": null,
+      "stage": null,
+      "after": {
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b"
+        },
+        "temps": [],
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_file": "roots-64-hit.identity.json",
+      "cache_hit": true
+    },
+    {
+      "case": "bytes-over",
+      "candidate": "64",
+      "fixture": {
+        "sparse": {
+          "path": "/root/xiao-r8-admit-jh_didpi/fixture-00/a-sparse.bin",
+          "st_size": 2147483648,
+          "st_blocks": 0
+        },
+        "tail": {
+          "path": "/root/xiao-r8-admit-jh_didpi/fixture-00/z-over.bin",
+          "st_size": 1
+        },
+        "fixed_bytes_before": 0
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b"
+        },
+        "temps": [],
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324"
+      },
+      "trace_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-admit-strace-93x/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-o",
+        "/root/xiao-r8-admit-jh_didpi/raw-bytes-over",
+        "-e",
+        "trace=execve,statx,newfstatat,read,openat,close,readlink,readlinkat,getdents64",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/core-64",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/fixture-00/a-sparse.bin",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/fixture-00/z-over.bin",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 41.428,
+      "rss_peak_kib": 350288,
+      "core_rss_peak_kib": 297708,
+      "rss_samples": 1524,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "after": {
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b"
+        },
+        "temps": [],
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "trace": {
+        "core_pid": 1021,
+        "files": [
+          "bytes-over.trace-00.log.gz",
+          "bytes-over.trace-01.log.gz"
+        ],
+        "mode": "bytes",
+        "retained_lines": 32805
+      }
+    },
+    {
+      "case": "entries-20000",
+      "candidate": "64",
+      "fixture": {
+        "fixed_entries": 2853,
+        "fixture_entries": 17147
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b"
+        },
+        "temps": [],
+        "identity_sha256": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324"
+      },
+      "exit": 0,
+      "elapsed_seconds": 36.216,
+      "rss_peak_kib": 414244,
+      "core_rss_peak_kib": 361748,
+      "rss_samples": 1330,
+      "code": null,
+      "stage": null,
+      "after": {
+        "exe_sha256": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610"
+        },
+        "temps": [],
+        "identity_sha256": "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_file": "entries-20000.identity.json.gz",
+      "cache_hit": false
+    },
+    {
+      "case": "depth-16",
+      "candidate": "64",
+      "fixture": {
+        "root": "/root/xiao-r8-admit-jh_didpi/fixture-00",
+        "depth": 16,
+        "leaf": "d01/d02/d03/d04/d05/d06/d07/d08/d09/d10/d11/d12/d13/d14/d15/d16/leaf"
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610"
+        },
+        "temps": [],
+        "identity_sha256": "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded"
+      },
+      "exit": 0,
+      "elapsed_seconds": 32.39,
+      "rss_peak_kib": 358484,
+      "core_rss_peak_kib": 305924,
+      "rss_samples": 1193,
+      "code": null,
+      "stage": null,
+      "after": {
+        "exe_sha256": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99"
+        },
+        "temps": [],
+        "identity_sha256": "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_file": "depth-16.identity.json",
+      "cache_hit": false
+    },
+    {
+      "case": "bytes-exact",
+      "candidate": "64",
+      "fixture": {
+        "sparse": {
+          "path": "/root/xiao-r8-admit-jh_didpi/fixture-61/sparse-at-budget.bin",
+          "st_size": 365254272,
+          "st_blocks": 0
+        },
+        "fixed_bytes_before": 1782229376
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+        "cache": {
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99"
+        },
+        "temps": [],
+        "identity_sha256": "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9"
+      },
+      "trace_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-admit-strace-93x/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-o",
+        "/root/xiao-r8-admit-jh_didpi/raw-bytes-exact",
+        "-e",
+        "trace=execve,statx,newfstatat,read,openat,close,readlink,readlinkat,getdents64",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/core-64",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/fixture-61/sparse-at-budget.bin",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 117.911,
+      "rss_peak_kib": 357320,
+      "core_rss_peak_kib": 305932,
+      "rss_samples": 4333,
+      "code": null,
+      "stage": null,
+      "after": {
+        "exe_sha256": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99"
+        },
+        "temps": [],
+        "identity_sha256": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_file": "bytes-exact.identity.json",
+      "cache_hit": false,
+      "trace": {
+        "core_pid": 1446,
+        "files": [
+          "bytes-exact.trace-00.log.gz"
+        ],
+        "mode": "bytes",
+        "retained_lines": 11199
+      }
+    },
+    {
+      "case": "lookups-all-missing",
+      "candidate": "64",
+      "fixture": {
+        "script_path": "/root/xiao-r8-admit-jh_didpi/fixture-00/libc.so",
+        "script_text": "INPUT ( /usr/lib/x86_64-linux-gnu/libc.so -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing -lxiao_r8_admit_missing )\n",
+        "script_bytes": 12356,
+        "script_tokens": 517,
+        "late_hits": 0,
+        "padding_hits": 0,
+        "missing_refs": 513,
+        "pad_root": "/root/xiao-r8-admit-jh_didpi/fixture-12",
+        "pad_archive": "libxiao_r8_admit_pad.a",
+        "empty_archive_bytes": 8
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99"
+        },
+        "temps": [],
+        "identity_sha256": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8"
+      },
+      "trace_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-admit-strace-93x/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-o",
+        "/root/xiao-r8-admit-jh_didpi/raw-lookups-all-missing",
+        "-e",
+        "trace=execve,statx,newfstatat",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 59.398,
+      "rss_peak_kib": 349292,
+      "core_rss_peak_kib": 297620,
+      "rss_samples": 2186,
+      "code": "X11-CLI-OBF-003",
+      "stage": "unresolved-or-ambiguous-link-library",
+      "after": {
+        "exe_sha256": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99"
+        },
+        "temps": [],
+        "identity_sha256": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "trace": {
+        "core_pid": 1651,
+        "files": [
+          "lookups-all-missing.trace-00.log.gz"
+        ],
+        "mode": "lookup",
+        "retained_lines": 135
+      }
+    },
+    {
+      "case": "lookups-65536",
+      "candidate": "64",
+      "fixture": {
+        "script_path": "/root/xiao-r8-admit-jh_didpi/fixture-00/libc.so",
+        "script_text": "INPUT ( /usr/lib/x86_64-linux-gnu/libc.so -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_pad )\n",
+        "script_bytes": 10284,
+        "script_tokens": 516,
+        "late_hits": 511,
+        "padding_hits": 1,
+        "missing_refs": 0,
+        "pad_root": "/root/xiao-r8-admit-jh_didpi/fixture-12",
+        "pad_archive": "libxiao_r8_admit_pad.a",
+        "empty_archive_bytes": 8
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99"
+        },
+        "temps": [],
+        "identity_sha256": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8"
+      },
+      "trace_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-admit-strace-93x/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-o",
+        "/root/xiao-r8-admit-jh_didpi/raw-lookups-65536",
+        "-e",
+        "trace=execve,statx,newfstatat",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 181.875,
+      "rss_peak_kib": 358464,
+      "core_rss_peak_kib": 307460,
+      "rss_samples": 6703,
+      "code": null,
+      "stage": null,
+      "after": {
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/success.json": "1ff746734981d0c198bfa947d3360b7755c830e7d66be2c8f3e55799b79bd221",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/artifact": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f"
+        },
+        "temps": [],
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "identity_file": "lookups-65536.identity.json",
+      "cache_hit": false,
+      "trace": {
+        "core_pid": 1768,
+        "files": [
+          "lookups-65536.trace-00.log.gz",
+          "lookups-65536.trace-01.log.gz",
+          "lookups-65536.trace-02.log.gz",
+          "lookups-65536.trace-03.log.gz",
+          "lookups-65536.trace-04.log.gz",
+          "lookups-65536.trace-05.log.gz",
+          "lookups-65536.trace-06.log.gz"
+        ],
+        "mode": "lookup",
+        "retained_lines": 132937
+      }
+    },
+    {
+      "case": "lookups-over",
+      "candidate": "64",
+      "fixture": {
+        "script_path": "/root/xiao-r8-admit-jh_didpi/fixture-00/libc.so",
+        "script_text": "INPUT ( /usr/lib/x86_64-linux-gnu/libc.so -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_hit -lxiao_r8_admit_pad -lxiao_r8_admit_missing )\n",
+        "script_bytes": 10308,
+        "script_tokens": 517,
+        "late_hits": 511,
+        "padding_hits": 1,
+        "missing_refs": 1,
+        "pad_root": "/root/xiao-r8-admit-jh_didpi/fixture-12",
+        "pad_archive": "libxiao_r8_admit_pad.a",
+        "empty_archive_bytes": 8
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/success.json": "1ff746734981d0c198bfa947d3360b7755c830e7d66be2c8f3e55799b79bd221",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/artifact": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f"
+        },
+        "temps": [],
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b"
+      },
+      "trace_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-admit-strace-93x/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-o",
+        "/root/xiao-r8-admit-jh_didpi/raw-lookups-over",
+        "-e",
+        "trace=execve,statx,newfstatat",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 88.031,
+      "rss_peak_kib": 350192,
+      "core_rss_peak_kib": 297572,
+      "rss_samples": 3247,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "after": {
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/success.json": "1ff746734981d0c198bfa947d3360b7755c830e7d66be2c8f3e55799b79bd221",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/artifact": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f"
+        },
+        "temps": [],
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "trace": {
+        "core_pid": 2000,
+        "files": [
+          "lookups-over.trace-00.log.gz",
+          "lookups-over.trace-01.log.gz",
+          "lookups-over.trace-02.log.gz",
+          "lookups-over.trace-03.log.gz"
+        ],
+        "mode": "lookup",
+        "retained_lines": 66469
+      }
+    },
+    {
+      "case": "roots-65",
+      "candidate": "65",
+      "fixture": {
+        "roots": 65,
+        "empty_fixture_roots": 63
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "/root/xiao-r8-admit-jh_didpi/cli",
+      "fla": "not_run",
+      "before": {
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/success.json": "1ff746734981d0c198bfa947d3360b7755c830e7d66be2c8f3e55799b79bd221",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/artifact": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f"
+        },
+        "temps": [],
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b"
+      },
+      "trace_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-admit-strace-93x/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-admit-strace-93x/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-o",
+        "/root/xiao-r8-admit-jh_didpi/raw-roots-65",
+        "-e",
+        "trace=execve,statx,newfstatat,read,openat,close,readlink,readlinkat,getdents64",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/core-65",
+        "-P",
+        "/root/xiao-r8-admit-jh_didpi/fixture-00",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 22.663,
+      "rss_peak_kib": 349876,
+      "core_rss_peak_kib": 297632,
+      "rss_samples": 833,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "after": {
+        "exe_sha256": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f",
+        "cache": {
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/success.json": "0cd309c4d95f1f323a2aca7098d6f0e996308c0d4e1fd4c6688ffaf909b7fba5",
+          "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8/artifact": "de0a910cf4947415e07fdbbf470d77b518a86d0c41844713e1239e9b66d57c2c",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/success.json": "e4a4ec151a4beaecc010b82f1ed470a919ff16fc97848e00d05d0ca63c1b1757",
+          "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324/artifact": "63f6cb7d6d66719ff95208fb0d2647ce765b349360354efdfac2ffed32a2750b",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/success.json": "305af6c235312b4b28ab3e952862ae0c224e179ea9eb4119304810bcefb76e76",
+          "8ebe95df28d80619bb797c10aa953d70e9cdf0fa2caaa637c834894ecca76ded/artifact": "487e249e969e1318facaaa0b13d2804d48ee68792c8618f1e73d6f9e599dd610",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/success.json": "9b2c9f5f7b9eb1919661612083728206faf19166b8cbe6ba6a1c2a51437ee3e5",
+          "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9/artifact": "4610948102336020a74841863baa15dc45deb77a41074cef2d3c7f146f504f99",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/success.json": "1ff746734981d0c198bfa947d3360b7755c830e7d66be2c8f3e55799b79bd221",
+          "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b/artifact": "6809b6411ccf9cc12848b5c2cc8dbd40bbd751af38fa1b5c6f5fdc917a2a2d0f"
+        },
+        "temps": [],
+        "identity_sha256": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b"
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-admit-jh_didpi/cli/sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "trace": {
+        "core_pid": 2363,
+        "files": [
+          "roots-65.trace-00.log.gz"
+        ],
+        "mode": "roots",
+        "retained_lines": 17
+      }
+    }
+  ],
+  "release_authorized": false,
+  "fixed_manifest_sha256": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+  "materials_sha256": {
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-config": "03f550cd18271470e1f2cc4f0e18820fabb037aae79cefef868a1e7323efa770",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as": "d311c0e27a5cd7def5b6f7d547f38689fb0276525ae66b34fb8d8e5657bb6cf8",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc": "8a31d39cfa7747aad4ebaae0a91c8b9ce11f6d573b530418cfdf5c09a93204e1",
+    "/root/23b-observer-build/Obfuscator.so": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/LLVMConfig.cmake": "bc67652e12f43f61f19f1ec06d97a4aa39bf7d60c3716e714c7c399bfcfb7886",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0",
+    "/usr/lib/x86_64-linux-gnu/libz.so.1": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476",
+    "/lib64/ld-linux-x86-64.so.2": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld": "ea939b4ca95599ad991cb6fe976ec3c63815ef719ac1956681cb7eda5ebfe668"
+  },
+  "runtime_path": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+  "runtime_sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9",
+  "source": "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "prior_evidence": {
+    "summary.json": "6cc60987c169c1c52b92d6f2a34d0c5d3360a2cc9dd67355b7858711565e7db9",
+    "baseline-miss.identity.json": "a432ebe8b9a3a6e15beffb061a85908cd44f2d1b1d9059b6d2a2a90b632e3668",
+    "verify.py": "ba742b3c6447763d837e8b3d5c074ecb71b28cfee0b3982e91a7f6f1efba0537"
+  },
+  "not_run": {
+    "fla": "all WSL cases use the authorized -sub entry point",
+    "windows_cli": "candidate and fixtures are WSL Linux x86_64",
+    "macos_cli": "candidate and fixtures are WSL Linux x86_64"
+  },
+  "rss_sampling": {
+    "sleep_ms": 25,
+    "lower_bound": true,
+    "method": "polled /proc VmRSS, CLI process tree excluding strace; separate core"
+  },
+  "versions": {
+    "bun": "1.4.5",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "strace": "strace -- version 6.19"
+  },
+  "archive_sha256": "f3090c9c2b3da562b0d7fb1f189be82f6001ec36d494d73f9f5983d0f0c84a78",
+  "cli_env": {
+    "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+    "XIAO_RUSTC": "/root/.cargo/bin/rustc",
+    "NO_COLOR": "1",
+    "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+    "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+    "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+    "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+    "XIAO_HOME": "/root/xiao-r8-admit-jh_didpi/cli/home"
+  },
+  "fixed_inventory": {
+    "nodes": 2853,
+    "bytes": 1782229376,
+    "files": [
+      2328,
+      226
+    ]
+  },
+  "lookup_base": {
+    "runtime_ancestors": 3,
+    "gcc_s": 5,
+    "gcc_s_filename": 64,
+    "gcc_s_lgcc": 6,
+    "util": 4,
+    "rt": 4,
+    "pthread": 4,
+    "m": 3,
+    "dl": 4,
+    "c": 1
+  },
+  "fixed_materials_unchanged": true,
+  "artifacts": {
+    "bytes-exact.identity.json": "3d97121d27d0b864a42132e28324190c511db89a5f5a992544ccbf0fd8de36d8",
+    "bytes-exact.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-exact.stdout.log": "78ea0613237f16aebaab6962ba428f09d540ad38d2433a5f30c610c43d217a84",
+    "bytes-exact.trace-00.log.gz": "3ec3cfe05dfb9fec4f408f3bad4e61c6bfdae47f38b12ac07024f3481c3afa09",
+    "bytes-over.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-over.stdout.log": "49a81496fc832fce0bcb3ef0a9ff142d3167dbdc3873706dfa3ed0bbea0db5a8",
+    "bytes-over.trace-00.log.gz": "821a926aa5bef786b002209b11058972de6e77c84eb5f96603e222fe806722ef",
+    "bytes-over.trace-01.log.gz": "227f31082da8b2b6694ce4c87f9f1535e02d5d025f711a12226e2d9a4e2c6b98",
+    "cargo-64.log": "910ee85456a98aaebef02fdac80821edcb13b50e164e153758e8f775abcb7cd9",
+    "cargo-65.log": "61fdaa889deffb5c49eca9a7ac11ddfa003b1165a3a56691a75e49e77b65c25c",
+    "cleanup.json": "5989cf4923717e640ec46eab2a5c4d1617e7927e2936fa579f44310b6e7e726e",
+    "depth-16.identity.json": "eac21418f1b758b438fa68f961bb16f18ccb5f556ad358a24dd6302fbb0c67b9",
+    "depth-16.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "depth-16.stdout.log": "39629fe58497f679a555156a211a72b08be91f0984d382537a84fbe21b1033f7",
+    "entries-20000.identity.json.gz": "dd7048fdeab6dc1dd9c874cc7350d3dd709a67f6ec5c493bdeea3fc8241a46f4",
+    "entries-20000.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entries-20000.stdout.log": "b13a713cb66f380aa8a5aeb7b8b16b0ef93188249851fc97a67b3729704b0ab4",
+    "fixed-inventory.json": "20a771cba8b6991570b3b870815c98c927095d37d09d1083eac3065120b0cc08",
+    "linux-64.json": "deb7fe0652ce3e099bc6d2dac706294b76ff6380461b3c65d0079776156ec4ff",
+    "linux-65.json": "0786150b6dab1db960f32dce302c8c285e5582cedcdad03d6e42c4b10df9b95a",
+    "lookups-65536.identity.json": "f9b162e6b4967a551afda9d1df4b828b78e579c6237b300b28b470087ad5c15b",
+    "lookups-65536.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lookups-65536.stdout.log": "7e692b7a8a4769da24d2e3466e69db74e6d4679b353b7611ad841f023c343c9f",
+    "lookups-65536.trace-00.log.gz": "5b881eca620e4ab416911347b0fb4542789c8f7f71ada93f31522c27458e02bf",
+    "lookups-65536.trace-01.log.gz": "5154e91083b2e3ff9698b2441308ceb4a55d8c21794985de073753eeb1959a34",
+    "lookups-65536.trace-02.log.gz": "630db85a92c6688bcfe97ff488e9386f82c4e51c023ec4e5dabab9238e11fc31",
+    "lookups-65536.trace-03.log.gz": "da23654468a19f2f21469d707bc5bc3247d205a64ed5de3266bfcd08a00696aa",
+    "lookups-65536.trace-04.log.gz": "d644b4557c0559c19fd16369a817aa3fcfa2f8755bc32f438bedd24ec2081d1e",
+    "lookups-65536.trace-05.log.gz": "6e000075dc4d63e9f15f7e7e62335c851af7e542ddc9a9ef7112b8275ecd72d1",
+    "lookups-65536.trace-06.log.gz": "e2bfcff3954c3876895eef5ce5b95ed66878eab988e5666c46a3479c2c2dcc9d",
+    "lookups-all-missing.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lookups-all-missing.stdout.log": "b95cc79857c5d4259a6ce2cee77ab6945527c5751dfcf09f1701df5fc645e484",
+    "lookups-all-missing.trace-00.log.gz": "73304b070ef70756e2bd0057721d1ccae4df477155a10b989786a9e015ac2925",
+    "lookups-over.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lookups-over.stdout.log": "32c910b414d7cf0448d826e849361c29a588fc40654f21ae6dcbb82eb80e6a29",
+    "lookups-over.trace-00.log.gz": "8f17695e2adcb86335c9d1dba13acef5eb2b9df26b01010140b32c06bc6a32d0",
+    "lookups-over.trace-01.log.gz": "fa0018f124fd94b59309418fd4a83bf019002f3c3dbe33d47962a22d5996977c",
+    "lookups-over.trace-02.log.gz": "fae9d69c0302eedccf11b9c3ba2b9786abc0b514531ffe52865ed8faaae211bc",
+    "lookups-over.trace-03.log.gz": "9b60e7bda0091c576cbb858f04e8a5e7daf1d4151312c3fc90340806b94c135f",
+    "roots-64-hit.identity.json": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324",
+    "roots-64-hit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "roots-64-hit.stdout.log": "b963248a409b612c9a7e8d24262d83a291abcdd5d670b78aeaebdd7cd384f6a5",
+    "roots-64.identity.json": "0bb5591f5edaeba4d73b72deff4ed185fae6eac272301180a6cc6331399a5324",
+    "roots-64.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "roots-64.stdout.log": "4c1a6e5de5d085765ac5de18f2b8b8bdb4c3ed13e7d80a5c45314363703ed33c",
+    "roots-65.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "roots-65.stdout.log": "464c6a6256db65c0e8b616d77a7753a3cdb365a12484f263bfc234350b57790a",
+    "roots-65.trace-00.log.gz": "078cafc6ad2d288d9547ca6adc8513840220e421bf410341f216fbd5d7b27843"
+  }
+}
