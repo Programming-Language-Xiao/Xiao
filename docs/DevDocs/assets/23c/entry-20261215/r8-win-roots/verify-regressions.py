@@ -1,4 +1,4 @@
-"""Replay positive and tampered Windows roots receipts through REVIEW-21."""
+"""Replay positive and tampered Windows roots receipts through REVIEW-22."""
 
 import argparse
 import json
@@ -236,6 +236,21 @@ def strip_publication(root):
         update_json(root, "summary.json", lambda value: value["supporting_artifacts"].pop(name))
 
 
+def change_warmup_time(root):
+    def change(summary):
+        rustc = summary["warmup"]["rustc"]
+        rustc["elapsed_seconds"] = round(rustc["elapsed_seconds"] + 0.1, 3)
+
+    update_json(root, "summary.json", change)
+
+
+def same_path_raw_capture(root, change=None):
+    strip_publication(root)
+    change_warmup_time(root)
+    if change is not None:
+        change(root)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path, default=HERE)
@@ -265,10 +280,23 @@ def main():
              "roots-64: build log differs from the Git archive"),
             ("C71-archived-process-peak", change_process_peak, "roots-65 archived resource sampling differs"),
             ("C72-archived-rustc-path-replaced", change_both_rustc_paths, "archived toolchain warmup differs"),
+            ("C73-published-warmup-changed", change_warmup_time, "archived toolchain warmup differs"),
+            ("C73-published-with-raw-flag", None, "artifact index set differs", "--raw-capture"),
+            ("C73-original-raw-format", strip_publication, None, "--raw-capture"),
+            ("C73-same-path-new-warmup", same_path_raw_capture, None, "--raw-capture"),
+            ("C73-raw-untrusted-script", lambda d: same_path_raw_capture(d, lambda r:
+             update_bytes(r, "prepare.py", lambda b: b + b"# altered\n")),
+             "prepare.py: differs from the running trusted checkout", "--raw-capture"),
+            ("C73-raw-script-digest", lambda d: same_path_raw_capture(d, lambda r:
+             update_json(r, "summary.json", lambda s: s["supporting_artifacts"].update({"prepare.py": "0" * 64}))),
+             "prepare.py: digest differs", "--raw-capture"),
+            ("C73-raw-identity", lambda d: same_path_raw_capture(d, lambda r:
+             update_json(r, "roots-64-hit.identity.json", lambda s: s.update(source_sha256="0" * 64))),
+             "embedded/preserved identity bytes differ", "--raw-capture"),
         ]
     work_parent = "D:/Temp" if os.name == "nt" else None
     with tempfile.TemporaryDirectory(prefix="xiao-r8-roots-regressions-", dir=work_parent) as scratch:
-        for name, mutate, expected in cases:
+        for name, mutate, expected, *flags in cases:
             target = Path(scratch) / name
             shutil.copytree(root, target)
             if mutate:
@@ -276,7 +304,7 @@ def main():
             argv = [sys.executable, "-B"]
             if name == "optimized-python":
                 argv.append("-O")
-            argv += [str(HERE / "verify.py"), "--receipt", str(target), "--offline-only"]
+            argv += [str(HERE / "verify.py"), "--receipt", str(target), "--offline-only", *flags]
             if not publication:
                 argv.append("--raw-capture")
             if os.name != "nt":

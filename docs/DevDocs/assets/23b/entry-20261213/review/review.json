@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
+  "reviewed_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL each met all 39 archived regression expectations and the 28 independent controls produced matching outcomes. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection. The fresh raw receipt passed live verification and all 36 raw regressions. C68-C69 are medium and C70-C72 are low verifier findings. R8 remains partially closed.",
+  "observation_delta": "Windows and WSL each verified the three archived cases and met all 56 regression expectations. The 30 original artifacts match d10240ba byte for byte. C68-C72 are closed. Both platforms reproduced C73 with a raw-layout directory-reuse control. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. C68-C72 track remaining publication document, candidate build, hit timestamp, sampled peak and warmup record verifier gaps. Windows cumulative read and lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, whole-build hard RSS/deadline and receipt verifier gaps remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. C73 tracks false rejection when a new raw capture reuses the archived run directory. Windows cumulative read and lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -6063,6 +6063,62 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50576249172"
       }
+    },
+    {
+      "review": "23C-REVIEW-22",
+      "date": "2026-12-20",
+      "reviewed_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
+      "verifier_fix_commit": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "evidence_commit": "d10240ba1fb6c00d41f6691df1b319679f329432",
+      "producing_snapshot_head": "b844d8e0f9b5cd6e4601e0c20acc0813c02d4519",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL verified the archived three cases and each completed 56 regression expectations (1 success and 55 expected rejections). The 30 original artifacts match d10240ba byte for byte. C68-C72 are closed. The raw-capture directory-reuse control reproduced C73 on both platforms.",
+      "findings_closed": [
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "C72"
+      ],
+      "findings_opened": [
+        "C73"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C73"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C68": "closed",
+        "C69": "closed",
+        "C70": "closed",
+        "C71": "closed",
+        "C72": "closed",
+        "C73": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50581103054,
+        "head_sha": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50581103054"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6153,7 +6209,8 @@
     "497c232c",
     "966b1657",
     "93090dbf",
-    "d10240ba"
+    "d10240ba",
+    "cdd004f8"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -7340,7 +7397,7 @@
     {
       "id": "C68",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "published_document_binding",
       "location": "r8-win-roots/verify.py:96-107, verify-regressions.py:173-201",
       "condition": "Publication documents are required and indexed with digests supplied by the same receipt.",
@@ -7351,12 +7408,15 @@
       "blocks_acceptance": false,
       "current_blocks": [],
       "discovered_at_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
-      "source_assessment": "The original README and commands have 31 resolvable local links and the full prepare/probe/raw verification entry ran successfully."
+      "source_assessment": "The original README and commands have 31 resolvable local links and the full prepare/probe/raw verification entry ran successfully.",
+      "assessment": "The published README and commands require byte equality to the running trusted checkout after the index digest checks. Windows and WSL rejected both reindexed document replacements with the checkout mismatch diagnostic.",
+      "reassessed_at_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C69",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "candidate_build_receipt_binding",
       "location": "r8-win-roots/verify.py:126-162, 303-306, 469-474, verify-regressions.py:69-75, 127",
       "condition": "Candidate core metadata is repeated in the summary, generated build-log header and case records. Raw log checks match selected markers and crate names.",
@@ -7367,12 +7427,15 @@
       "blocks_acceptance": false,
       "current_blocks": [],
       "discovered_at_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
-      "source_assessment": "The original candidate cores were deleted by capture cleanup. Original metadata and logs were cross-checked. Independent reconstruction produced two PE32+ x86_64 cores of 23030784 bytes and reproduced the three CLI outcomes."
+      "source_assessment": "The original candidate cores were deleted by capture cleanup. Original metadata and logs were cross-checked. Independent reconstruction produced two PE32+ x86_64 cores of 23030784 bytes and reproduced the three CLI outcomes.",
+      "assessment": "Publication binds both candidate core digests and sizes and the full build logs to d10240ba. Both platforms rejected coordinated core metadata and log-header changes, a changed archived log body, a wrong Cargo source path and an additional exit record. The successful Cargo completion precedes the sole cargo_exit 0.",
+      "reassessed_at_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C70",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "hit_republication_mtime_check",
       "location": "r8-win-roots/verify.py:370-373, 479-484",
       "condition": "EXE mtimes must be positive and are compared across the rejection state chain. The hit EXE mtime has no relation to the preceding miss EXE mtime.",
@@ -7383,12 +7446,15 @@
       "blocks_acceptance": false,
       "current_blocks": [],
       "discovered_at_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
-      "source_assessment": "The archived and independently recaptured hit EXE mtimes increased. Cache file hashes, sizes and mtimes were preserved across both hit and rejection."
+      "source_assessment": "The archived and independently recaptured hit EXE mtimes increased. Cache file hashes, sizes and mtimes were preserved across both hit and rejection.",
+      "assessment": "The hit EXE mtime must strictly exceed the miss mtime. Both platforms rejected equal and earlier hit mtimes with a consistent rejection chain. The original hit advanced 3471820400 ns, and the subsequent rejection preserved the hit EXE and cache state.",
+      "reassessed_at_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C71",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "sampled_peak_consistency",
       "location": "r8-win-roots/verify.py:235-258",
       "condition": "The tree sampled peak is only required to be positive and process counters are validated separately.",
@@ -7399,12 +7465,15 @@
       "blocks_acceptance": false,
       "current_blocks": [],
       "discovered_at_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
-      "source_assessment": "The original recorded tree peaks satisfy this relationship. Original elapsed time divided by sample count ranges from 59.07 to 61.46 ms. The configured sleep interval is 25 ms."
+      "source_assessment": "The original recorded tree peaks satisfy this relationship. Original elapsed time divided by sample count ranges from 59.07 to 61.46 ms. The configured sleep interval is 25 ms.",
+      "assessment": "Each sampled tree working-set peak is bounded by the sum of per-process peaks. Publication also binds the process sampling record to d10240ba. Both platforms rejected the over-sum control and a change to an archived process peak.",
+      "reassessed_at_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C72",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "warmup_rustc_record_validation",
       "location": "r8-win-roots/verify.py:217-232",
       "condition": "Rustc warmup validates version text and the native-static-libs argument suffix. Its recorded launch command, executable and native probe version marker lack matching checks.",
@@ -7415,7 +7484,25 @@
       "blocks_acceptance": false,
       "current_blocks": [],
       "discovered_at_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
-      "source_assessment": "The original warmup records contain actual rustc launches and the independent full capture completed the documented warmups."
+      "source_assessment": "The original warmup records contain actual rustc launches and the independent full capture completed the documented warmups.",
+      "assessment": "The verifier checks the complete rustc version command against the native-static-libs executable, and checks the probe arguments and marker. Both platforms rejected isolated record changes and a coordinated rustc path replacement in the archived warmup.",
+      "reassessed_at_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C73",
+      "severity": "low",
+      "status": "open",
+      "type": "raw_capture_run_directory_reuse",
+      "location": "r8-win-roots/verify.py:489, 519; r8-win-roots/prepare.py:77, 239",
+      "condition": "The raw-capture entry keeps the historical build, warmup and sampling anchors whenever run_dir equals the archived run directory. prepare.py accepts that path after cleanup.",
+      "minimal_repro": "Use an isolated copy in the raw-capture layout with the original run_dir and rerun verification after changing only the positive rustc warmup duration from 0.203 to 0.303 seconds.",
+      "observed": "The unchanged raw-layout control exited 0 on Windows and WSL. Both platforms exited 1 with archived toolchain warmup differs after the timing change. The control models new timing on a reused run path.",
+      "impact": "A new acquisition using a previously cleaned archived path can complete capture and fail raw verification when its build log, timings or process sampling differ. The documented command generates a fresh suffix.",
+      "suggested_fix": "Select archived record binding by receipt provenance independently of run_dir, and cover a valid raw capture with a reused archived path.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -7498,11 +7585,12 @@
     "C65": "closed",
     "C66": "closed",
     "C67": "closed",
-    "C68": "open",
-    "C69": "open",
-    "C70": "open",
-    "C71": "open",
-    "C72": "open"
+    "C68": "closed",
+    "C69": "closed",
+    "C70": "closed",
+    "C71": "closed",
+    "C72": "closed",
+    "C73": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -7560,7 +7648,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Accept the archived WSL r8-admit, Windows r8-win-inventory and Windows r8-win-roots receipts for restricted 23C evidence. Continue Windows cumulative read and lookup CLI, macOS R8 CLI, script-reference and native input bounds, whole-build resources and C68-C72 verifier corrections. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
+    "23C": "Accept the archived WSL r8-admit, Windows r8-win-inventory and Windows r8-win-roots receipts for restricted 23C evidence. Continue Windows cumulative read and lookup CLI, macOS R8 CLI, script-reference and native input bounds, whole-build resources and the C73 raw-capture directory-reuse correction. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
   },
   "final_23c_review": {
     "inputs": {
@@ -18526,6 +18614,286 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50576249172"
+    },
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure and material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, CRT/ABI and fault/cache/lifecycle matrices, macOS 1B and remaining resource/IR/power-loss cases",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 remaining per-platform CLI boundaries, standalone inputs, blocking I/O and hard whole-build resource bounds"
+      ]
+    }
+  },
+  "r8_windows_roots_c68_c72_reassessment": {
+    "review": "23C-REVIEW-22",
+    "date": "2026-12-20",
+    "reviewed_head": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "d10240ba1fb6c00d41f6691df1b319679f329432",
+    "verifier_fix_commit": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+    "evidence_commit": "d10240ba1fb6c00d41f6691df1b319679f329432",
+    "producing_snapshot_head": "b844d8e0f9b5cd6e4601e0c20acc0813c02d4519",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-roots",
+      "commit_parent": "d10240ba1fb6c00d41f6691df1b319679f329432",
+      "original_artifacts_unchanged": 30,
+      "original_artifact_bytes": 1469032,
+      "supporting_artifacts": 8,
+      "changed_supporting_digests": [
+        "README.md",
+        "commands.md",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "changed_receipt_files": [
+        "README.md",
+        "commands.md",
+        "summary.json",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "added_receipt_files": 0,
+      "deleted_receipt_files": 0,
+      "tracked_files": 39,
+      "tracked_bytes": 1621577,
+      "largest_file": {
+        "name": "artifact-64.exe.gz.b64",
+        "bytes": 869412
+      },
+      "per_file_limit_bytes_exclusive": 1048576,
+      "encoding": "UTF-8 without BOM",
+      "line_endings": "LF",
+      "lf_terminated": 28,
+      "empty": 6,
+      "canonical_json_without_final_newline": 5,
+      "worktree_matches_reviewed_blobs": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "offline": {
+            "status": "ok",
+            "cases": 3,
+            "artifacts_hashed": 30,
+            "supporting_artifacts_hashed": 8
+          },
+          "git_worktree": "ok",
+          "live": {
+            "status": "ok",
+            "fixed_files_hashed": 665,
+            "materials_hashed": 95,
+            "runtime_rechecked": true,
+            "cleanup_verified": true
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "cases": 56,
+          "expected_successes": 1,
+          "expected_rejections": 55
+        },
+        "legacy_inventory_format_1": {
+          "exit": 0,
+          "offline": "ok",
+          "live": "ok",
+          "cases": 6,
+          "artifacts_hashed": 41,
+          "supporting_artifacts_hashed": 30
+        }
+      },
+      "wsl": {
+        "distro": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify": {
+          "exit": 0,
+          "arguments": [
+            "--skip-git-status"
+          ],
+          "offline": {
+            "status": "ok",
+            "cases": 3,
+            "artifacts_hashed": 30,
+            "supporting_artifacts_hashed": 8
+          },
+          "git_worktree": "not_run",
+          "live": {
+            "status": "not_run"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "cases": 56,
+          "expected_successes": 1,
+          "expected_rejections": 55,
+          "tmpdir": "/mnt/d/Temp"
+        }
+      },
+      "case_exit_sequences_match": true
+    },
+    "independent_checks": {
+      "hit_mtime_advance_ns": 3471820400,
+      "working_set_bytes": [
+        {
+          "case": "roots-64",
+          "tree_sampled_peak": 218910720,
+          "sum_of_process_peaks": 808665088
+        },
+        {
+          "case": "roots-64-hit",
+          "tree_sampled_peak": 218763264,
+          "sum_of_process_peaks": 674918400
+        },
+        {
+          "case": "roots-65",
+          "tree_sampled_peak": 216719360,
+          "sum_of_process_peaks": 616882176
+        }
+      ],
+      "raw_capture_control": {
+        "archived_run_dir": "D:/Temp/xiao-r8-win-roots-a8c22f07",
+        "scope": "Isolated copies in the raw-capture layout",
+        "unchanged": {
+          "windows_exit": 0,
+          "wsl_exit": 0
+        },
+        "changed_rustc_warmup_seconds": {
+          "from": 0.203,
+          "to": 0.303,
+          "windows_exit": 1,
+          "wsl_exit": 1,
+          "diagnostic": "archived toolchain warmup differs"
+        },
+        "new_candidate_build_or_cli_rerun": false
+      }
+    },
+    "documentation": {
+      "readme_local_links": 27,
+      "commands_local_links": 4,
+      "all_local_links_resolve": true,
+      "archived_verification_commands_match": true,
+      "regression_count_matches": true
+    },
+    "cleanup": {
+      "archived_run_dir_absent_on_windows": true,
+      "archived_child_paths_absent_on_windows": 8,
+      "windows_and_wsl_regression_temps_removed": true,
+      "raw_control_and_pycompile_temps_removed": true,
+      "codex_tmp_preexisting": true,
+      "modified_worktree_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "review_worktree_line_endings": "CRLF"
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings": {
+      "C68": {
+        "status": "closed",
+        "severity": "medium",
+        "source": "verify.py:101, 109; verify-regressions.py:253",
+        "assessment": "The published README and commands require byte equality to the running trusted checkout after the index digest checks. Windows and WSL rejected both reindexed document replacements with the checkout mismatch diagnostic.",
+        "regressions": [
+          "C68-readme-reindexed",
+          "C68-commands-reindexed"
+        ]
+      },
+      "C69": {
+        "status": "closed",
+        "severity": "medium",
+        "source": "verify.py:165, 179, 183; verify-regressions.py:208, 257",
+        "assessment": "Publication binds both candidate core digests and sizes and the full build logs to d10240ba. Both platforms rejected coordinated core metadata and log-header changes, a changed archived log body, a wrong Cargo source path and an additional exit record. The successful Cargo completion precedes the sole cargo_exit 0.",
+        "regressions": [
+          "C69-wrong-cargo-source",
+          "C69-conflicting-cargo-exit",
+          "C69-65-core-sha-and-size",
+          "C69-65-core-sha",
+          "C69-64-core-size",
+          "C69-archived-log-body"
+        ]
+      },
+      "C70": {
+        "status": "closed",
+        "severity": "low",
+        "source": "verify.py:531; verify-regressions.py:214",
+        "assessment": "The hit EXE mtime must strictly exceed the miss mtime. Both platforms rejected equal and earlier hit mtimes with a consistent rejection chain. The original hit advanced 3471820400 ns, and the subsequent rejection preserved the hit EXE and cache state.",
+        "regressions": [
+          "C70-equal-hit-exe-mtime",
+          "C70-earlier-hit-exe-mtime"
+        ]
+      },
+      "C71": {
+        "status": "closed",
+        "severity": "low",
+        "source": "verify.py:295; verify-regressions.py:216, 266",
+        "assessment": "Each sampled tree working-set peak is bounded by the sum of per-process peaks. Publication also binds the process sampling record to d10240ba. Both platforms rejected the over-sum control and a change to an archived process peak.",
+        "regressions": [
+          "C71-tree-peak-over-process-sum",
+          "C71-archived-process-peak"
+        ]
+      },
+      "C72": {
+        "status": "closed",
+        "severity": "low",
+        "source": "verify.py:255, 268, 519; verify-regressions.py:217, 267",
+        "assessment": "The verifier checks the complete rustc version command against the native-static-libs executable, and checks the probe arguments and marker. Both platforms rejected isolated record changes and a coordinated rustc path replacement in the archived warmup.",
+        "regressions": [
+          "C72-rustc-version-command",
+          "C72-native-program-name",
+          "C72-native-rustc-path",
+          "C72-native-version-marker",
+          "C72-archived-rustc-path-replaced"
+        ]
+      }
+    },
+    "findings_closed": [
+      "C68",
+      "C69",
+      "C70",
+      "C71",
+      "C72"
+    ],
+    "new_findings": [
+      "C73"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C73"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50581103054,
+      "head_sha": "cdd004f852e9a5e2d3cec1a7cd245b58cfe02165",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50581103054"
     },
     "residual_blockers": {
       "high": [

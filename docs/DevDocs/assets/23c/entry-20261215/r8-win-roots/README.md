@@ -35,6 +35,7 @@
 - [复现命令](commands.md) 和 [核验门禁](validation.json) 记录 `bun run check:docs`、`check:usedocs`、`check:layout`（均退出 0，输出 `通过：未发现 A0 规则问题。`）、`git diff --check`、新文件空白检查及 `py_compile`（均通过，输出为空）。
 - `verify.py` 在 Windows 复核归档、候选清单字节、EXE、身份、缓存和 CLI 日志，并实盘重算 665 个固定根文件、95 项固定物料及 Runtime。WSL 复核相同的离线项，Windows 实盘检查记为 `not_run`。`verify-regressions.py` 核验有效副本，并拒绝重新计算收据索引后的重复键、候选换位、请求换位、错误阶段、缓存篡改、未索引日志及清理状态改写等反例。Windows 上用同一入口核验上一批库存格式 1，旧收据及其历史日志由原核验器按既有规则检查。
 - FIX21 的发布核验将 README、命令说明和脚本与可信检出逐字节比对，将两份候选 core 的摘要与大小、完整 Cargo 日志、进程采样和预热记录绑定 `d10240ba`。Cargo 编译路径须位于记录的快照内，成功结束行之后须有唯一的 `cargo_exit 0`。核验同时检查 hit 的 EXE mtime 增加、拒绝前后状态一致、树工作集峰值不超过各进程峰值之和，以及 rustc 两次调用使用同一程序和预期参数、探测标记。
+- FIX22 根据核验模式与文件集合区分发布归档和原始采集收据。发布模式继续核对 `d10240ba`，`--raw-capture` 按本次采集的记录、身份和可信检出脚本核验，支持复用已清理的运行目录。C73 对照在同一路径的副本中将 rustc 预热耗时从 0.203 s 改为 0.303 s。原始采集格式通过，发布归档拒绝该改动。
 - 脚本为 [prepare.py](prepare.py)、[probe.py](probe.py)、[verify.py](verify.py)、[verify-regressions.py](verify-regressions.py) 和 [request-id.ts](request-id.ts)。构建脚本记录为 [64 根](build-command-64.txt) 和 [65 根](build-command-65.txt)。每个用例保留 `*.fixture.json`、CLI 与 EXE 的 stdout/stderr、`*.identity.json`，两条成功用例各有 `*.success.json`。新收据使用格式 2，证据索引拒绝额外或缺失文件。最大文件为 869,412 字节，所有证据文件均小于 1 MiB，采用 LF。
 - [清理收据](cleanup.json) 及 Windows 实盘核验确认 D: 盘运行目录、夹具、快照与 tar、两份候选 core、隔离 target、CLI 工作目录和缓存已删除。仓库状态仅显示新增证据目录与既有 `.codex-tmp/`。本次无 commit/push，产品与旧证据保持原样。
 

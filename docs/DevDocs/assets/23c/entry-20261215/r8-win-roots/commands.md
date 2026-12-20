@@ -1,6 +1,6 @@
 # 23C-R8-WIN-ROOTS 复现命令
 
-从包含 FIX21 的可信检出或工作树的仓库根执行。`prepare.py` 校验 HEAD `b844d8e0f9b5cd6e4601e0c20acc0813c02d4519` 的生产输入，并按 Git blob 绑定复用 [Windows 库存探针](../r8-win-inventory/probe.py) 的工具链预热、进程采样、库存与身份读取逻辑。
+从包含 FIX22 的可信检出或工作树的仓库根执行。`prepare.py` 校验 HEAD `b844d8e0f9b5cd6e4601e0c20acc0813c02d4519` 的生产输入，并按 Git blob 绑定复用 [Windows 库存探针](../r8-win-inventory/probe.py) 的工具链预热、进程采样、库存与身份读取逻辑。
 
 ```powershell
 $assets = 'docs/DevDocs/assets/23c/entry-20261215/r8-win-roots'
@@ -24,7 +24,7 @@ if ($LASTEXITCODE -ne 0) { throw "verify.py exit $LASTEXITCODE" }
 bun --preload docs/DevDocs/assets/23c/entry-20261215/r8-win-roots/request-id.ts cli/ts/src/main.ts build sub-iterator.xiao -o sub-iterator -O0 -sub --obf-seed 1 --json
 ```
 
-`summary.json` 为每个用例记录完整的实际命令、预设请求 ID、环境、core 路径、耗时、工作集采样、退出结果和产物状态。`probe.py` 负责删除运行目录，保留独立的收据目录。新采集目录使用 `--raw-capture` 显式核验，此格式 2 阶段只有探针生成文件。发布归档还要求说明、门禁和对应摘要，说明与可信检出逐字节比对。归档候选 core 元数据、Cargo 日志、进程采样和预热记录与 `d10240ba` 核对。不同运行目录的新采集按本次构建、身份及采样记录核验。
+`summary.json` 为每个用例记录完整的实际命令、预设请求 ID、环境、core 路径、耗时、工作集采样、退出结果和产物状态。`probe.py` 负责删除运行目录，保留独立的收据目录。新采集目录使用 `--raw-capture` 显式核验，此格式 2 阶段只有探针生成文件。发布归档还要求说明、门禁和对应摘要，说明与可信检出逐字节比对。归档候选 core 元数据、Cargo 日志、进程采样和预热记录与 `d10240ba` 核对。新采集即使复用已清理的历史运行目录，也按本次构建、身份及采样记录核验。完整发布收据须使用默认模式，传入 `--raw-capture` 会因文件集合不符被拒绝。
 
 ```powershell
 python -B "$assets/verify.py"
@@ -41,7 +41,7 @@ python3 -B "$assets/verify.py" --skip-git-status
 TMPDIR=/mnt/d/Temp python3 -B "$assets/verify-regressions.py"
 ```
 
-WSL Ubuntu-26.04 使用 `--skip-git-status` 跳过 9p 工作树状态扫描，检查固定提交、归档和离线收据，输出 `offline.status=ok`、`live.status=not_run`。回归脚本在 WSL 调用同一选项。格式 2 收据中的脚本副本须与运行核验器的可信检出逐字节相同。FIX21 回归共 56 项，退出值由脚本逐项输出。可在成功的独立新采集后传 `--receipt <采集目录>` 重放原始采集模式的对照。
+WSL Ubuntu-26.04 使用 `--skip-git-status` 跳过 9p 工作树状态扫描，检查固定提交、归档和离线收据，输出 `offline.status=ok`、`live.status=not_run`。回归脚本在 WSL 调用同一选项。格式 2 收据中的脚本副本须与运行核验器的可信检出逐字节相同。FIX22 回归共 63 项，退出值由脚本逐项输出。可在成功的独立新采集后传 `--receipt <采集目录>` 重放原始采集模式的对照。
 
 ```powershell
 bun run check:docs

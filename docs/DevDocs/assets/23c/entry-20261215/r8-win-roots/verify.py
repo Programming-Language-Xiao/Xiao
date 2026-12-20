@@ -486,9 +486,8 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
     publication = not raw_capture
     check_indexes(files, summary, publication)
     working_tree = check_git(summary, skip_git_status)
-    historical = unique_json(git_blob(f"{RECEIPT_PATH}/summary.json", EVIDENCE_HEAD))
-    if raw_capture and run != historical["run_dir"]:
-        historical = None
+    historical = (unique_json(git_blob(f"{RECEIPT_PATH}/summary.json", EVIDENCE_HEAD))
+                  if publication else None)
     archive = git(REPO, *archive_args())
     same(summary["archive"], {"argv": archive_args(), "sha256": sha(archive), "line_endings": "LF"}, "Git archive")
     original = git_blob(MANIFEST)
