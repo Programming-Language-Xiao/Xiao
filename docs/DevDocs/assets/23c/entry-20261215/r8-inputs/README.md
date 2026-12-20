@@ -37,7 +37,7 @@
 
 ## 路径级见证与采样口径
 
-- trace 使用固定 strace 6.19：`-ff -qq -ttt -T -s 0 -y -e trace=... -e signal=none -P <core> -P <fixture>... -o <run>/scratch/<case>.trace`。`verify.py` 解码 gzip+base64，要求规范化重编码逐字节一致、无未重组 `<unfinished`/`resumed>` 行，并允许 strace 在进程分离时写出的精确 `??? ( <detached ...>` 标记行（standalone trace 17 行 = 16 个系统调用事件 + 1 个 detached 标记；script trace 8,233 个事件）。候选 `execve` 绑定采样中的 core PID，夹具调用绑定该 core 的线程集合与用例时窗。核验按每线程原始行序及微秒完成时刻检查相邻调用。拒绝见证必须为成功的跟随 `statx`，从返回结构的顶层核对 TYPE/SIZE 有效掩码、普通文件类型与精确长度。`detached` 标记结束对应 TID 的记录，该 TID 后续出现的行会被拒绝。`script-over` 还逐条绑定打开、fd 元数据、读取、EOF 与关闭，要求叶子关闭后才打开脚本，脚本关闭后再次检查叶子长度。
+- trace 使用固定 strace 6.19：`-ff -qq -ttt -T -s 0 -y -e trace=... -e signal=none -P <core> -P <fixture>... -o <run>/scratch/<case>.trace`。`verify.py` 解码 gzip+base64，要求规范化重编码逐字节一致、无未重组 `<unfinished`/`resumed>` 行，并允许 strace 在进程分离时写出的精确 `???( <detached ...>` 标记行（standalone trace 17 行 = 16 个系统调用事件 + 1 个 detached 标记；script trace 8,233 个事件）。候选 `execve` 绑定采样中的 core PID，夹具调用绑定该 core 的线程集合与用例时窗。核验按每线程原始行序及微秒完成时刻检查相邻调用。拒绝见证必须为成功的跟随 `statx`，从返回结构的顶层核对 TYPE/SIZE 有效掩码、普通文件类型与精确长度。`detached` 标记结束对应 TID 的记录，该 TID 后续出现的行会被拒绝。`script-over` 还逐条绑定打开、fd 元数据、读取、EOF 与关闭，要求叶子关闭后才打开脚本，脚本关闭后再次检查叶子长度。
 - 采样每轮扫描 `/proc` 中 CLI 进程树（按 PPid 关系并并入 image 精确等于候选 core 的进程，避免线程派生后挂接丢失）后休眠 25 ms；RSS 为 `/proc/<pid>/status` 的 `VmRSS` 之和，只给出峰值**下界**：会漏掉采样间隙尖峰、短命子进程、非驻留页与内核缓存。基线含 Bun 根进程；带 trace 的拒绝用例排除 strace 根进程（其开销计入墙钟）。耗时包含 CLI 发现/预检、优化、身份计算直至成功或失败点；带 trace 用例含 strace 开销。四次运行首末采样、样本数上限（`elapsed_ns // 25ms + 2`）、树峰值介于最大单进程峰值和各 PID 的最大峰值之和之间。同一 PID 切换程序前后的记录共享一个峰值上界，样本数合计不超过总轮数。core 进程唯一，线程列表和 Bun 进程均被核验。
 
 ## 核验、反例与模式

@@ -1443,3 +1443,21 @@ Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 的 `verify.py` 均通
 - **C93（低，开放）。** 两端 raw 接受同一工作线程已记录 `detached` 后的夹具 `statx`，并将其作为长度见证。分离标记目前只参与时序比较。C84、C90、C93 的改写副本在发布模式均被固定采集摘要拒绝。 [trace 解析](../../../23c/entry-20261215/r8-inputs/verify.py#L665)
 
 本轮用原始归档和临时对照验证，重新 Cargo 构建和 Bun CLI 采集均记为 `not_run`。仅追加本目录两份 review 记录，未 commit/push。Xiao workspace gates `50662767182` 待回填。 [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50662767182)
+
+## 23C-REVIEW-31 · 2026-12-21 · ae3f4127
+
+**C83、C84、C90、C93 关闭。登记低严重度文档问题 C94。** 四例 WSL SUB 继续作为 23C 受限证据。R8 部分关闭，23D 限文档，23E 阻塞。
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 的 `verify.py` 均通过，核验 4 例、25 项发布产物及 8 项支持文件。Windows 的实盘项为 `not_run`。WSL 有无 `--skip-git-status` 均通过，两次各核验 21 项固定物料、7 项原生来源与归档 run 已移除。`verify-regressions.py` 分别通过 295 项和 300 项，共同的 295 项同序，两端均报告 `temporary_removed=true`。 [核验入口](../../../23c/entry-20261215/r8-inputs/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-inputs/verify-regressions.py)
+
+- **C83（中，关闭）。** 按命令将 `bundle=worktree` 与 `bundle=b82b3075` 各导出 34 份文件到 `9701d688` 稀疏检出，新的 `/root/r8-inputs-repro-XXXXXXXX` 前缀下，两套默认核验的工作树扫描与实盘均通过。现版 `prepare.check_checkout()` 和两个采集入口的 `--help` 通过，两端回归也通过 raw 路径重绑。仅换回 REVIEW-30 的旧前缀时，初版核验退出 1 并报告 `leftover isolated run directories remain`。 [复现命令](../../../23c/entry-20261215/r8-inputs/commands.md)
+- **C84（中，关闭）。** 两端拒绝 standalone 与脚本展开侧仅在嵌套结构报告的 `stx_size`、`stx_mask`，拒绝嵌套的 `stx_mode` 和重复顶层尺寸。顶层尺寸正确且另有嵌套时间戳时，raw 核验通过。独立对照也确认脚本叶子 fd 元数据要求顶层模式。 [statx 核验](../../../23c/entry-20261215/r8-inputs/verify.py#L717)
+- **C90（低，关闭）。** `baseline-hit` 逐 PID 取最大峰值再求和为 583,704 KiB，按程序记录求和为 595,064 KiB。两端 raw 接受 583,704 KiB，拒绝 583,705 KiB，原样本数约束通过回归。 [RSS 核验](../../../23c/entry-20261215/r8-inputs/verify.py#L956)
+- **C93（低，关闭）。** 两端 raw 接受同一 TID 的终止标记，拒绝其后的夹具 `statx` 和重复标记。独立重算临时副本摘要后，两端发布核验拒绝这些语义错误，也用固定采集摘要拦截通过 raw 的边界和终止标记对照。 [trace 解析](../../../23c/entry-20261215/r8-inputs/verify.py#L666)
+- **C94（低，开放）。** README 沿用的精确示例 `??? ( <detached ...>` 多了一个空格。原始 trace 与解析器均使用 `???( <detached ...>`，把临时收据改为文档写法后，两端均报 `unparsed trace line`。归档原样通过。 [README 示例](../../../23c/entry-20261215/r8-inputs/README.md)
+
+25 项发布产物（24 项采集产物和 `validation.json`，共 93,301 B）与 `b82b3075` 逐字节一致。`summary.json` 仅更新 README、commands 和两个核验脚本的四项支持摘要，原始采集投影 SHA-256 为 `768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec`。34 份文件共 381,301 B，26 份为无 BOM 的 UTF-8/LF 且以 LF 结尾，8 份为空，最大为 `verify.py` 的 73,906 B，全部小于 1 MiB。
+
+两端各 4 份脚本通过 `py_compile`，34 份文件的逐文件空白检查均为 exit 1 且诊断为空。三项本地文档门禁与 `git diff --check` 通过。WSL 的归档 run、16 条绑定子路径、strace 解包目录及本轮回归、临时收据、稀疏检出和编译缓存均已清理。新 Cargo 构建和 Bun CLI 采集记为 `not_run`。
+
+本轮仅更新本目录的两份复核文件，保留历史及 CRLF，未 commit 或 push。Xiao workspace gates `50667078191` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50667078191)
