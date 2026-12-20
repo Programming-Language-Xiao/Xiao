@@ -80,7 +80,7 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
 | 用例 | 夹具根（根深度 0） | 实际结果（exit / code / stage） | 耗时 | RSS 采样峰值（下界，树 / 样本 / 进程） | 身份与 EXE / 保护 |
 | --- | --- | --- | --- | --- | --- |
 | `baseline-miss` | 空目录（0 节点） | exit 0；成功发布，cache miss | 41.625 s | 212,428 KiB / 724 / 34 | identity `c5894847…9630a9`；EXE `0a94391c…8101b2`；缓存 2 文件 |
-| `baseline-hit` | 同上 | exit 0；cache hit，身份/EXE 同 miss | 26.344 s | 211,040 KiB / 457 / 31 | 同 miss；EXE/缓存逐文件 SHA 与 mtime 不变 |
+| `baseline-hit` | 同上 | exit 0；cache hit，身份及 EXE SHA-256 同 miss | 26.344 s | 211,040 KiB / 457 / 31 | 缓存文件的 SHA-256、字节数和 mtime 保持一致 |
 | `inventory-entries` | 平铺 20,001 个空文件 `empty-00000.bin`…`empty-20000.bin`（20,001 节点） | **exit 2；`X11-CLI-OBF-007` / `identity-resource-budget`** | 18.765 s | 211,096 KiB / 325 / 31 | 旧 EXE/缓存/身份保持 `0a94391c…` / `c5894847…`；运行 `1\n` |
 | `inventory-depth` | 嵌套目录 `d01/…/d17`（17 节点，最深 17 层） | **exit 2；`X11-CLI-OBF-007` / `identity-directory-depth`** | 18.672 s | 210,212 KiB / 323 / 30 | 旧 EXE/缓存/身份保持；运行 `1\n` |
 | `inventory-bytes` | `sparse-2gib-plus-1.bin` 长度 2,147,483,649 B，实际分配 0 B（1 节点） | **exit 2；`X11-CLI-OBF-007` / `identity-resource-budget`** | 18.719 s | 209,752 KiB / 322 / 30 | 旧 EXE/缓存/身份保持；运行 `1\n` |
@@ -110,15 +110,16 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
   允许侧身份因夹具根清单不同而与基线不同（`f44716e1…`），单独工作目录 `cli-admit` 不与基线缓存混淆。
 - **成功缓存记录**：每个成功用例 `<key>/success.json` 为规范 JSON
   `{"domain":"xiao.obfuscation.v1","key":<identity_sha256>,"exe_sha256":<exe>,"identity":<identity>,"success":true,"map_sha256":null}`，
-  `<key>/artifact` SHA-256 等于发布 EXE；`baseline-hit` 命中后缓存/EXE 的 SHA、字节与 mtime 均保持。
+  `<key>/artifact` SHA-256 等于发布 EXE。`baseline-hit` 的 EXE SHA-256 与基线一致，
+  两个缓存文件的 SHA-256、字节数和 mtime 保持一致。
   完整值见 [summary.json](summary.json) 各 record 与 `baseline_cache_files`。
 
 ### RSS 口径与限制
 
-`Sampler` 用 Toolhelp32 快照每轮 25 ms 休眠后采样 Bun 及其已观测后代，用 `GetProcessMemoryInfo`
-累计内核峰值并求和当前工作集；表格峰值是**下界**：遗漏两次采样之间的尖峰、短命子进程（拒绝用例的
-`xiao-core.exe` 可能过快完成，故只对成功用例强制 witnesses）、未驻留页及内核/页缓存，不能当作
-编译器或 CLI 的硬上界。`summary.json` 的 `rss_sampling` 记录该口径与 I/O 计数器限制。
+`Sampler` 用 Toolhelp32 快照采样 Bun 及其已观测后代，每轮扫描后休眠 25 ms。
+按各用例耗时除以采样数，平均每个样本约 57.36–58.13 ms。采样时用 `GetProcessMemoryInfo`
+获取当前工作集并求和，表格记录的是工作集采样峰值的**下界**。短命子进程及采样间的尖峰可能遗漏。
+`summary.json` 的 `rss_sampling` 记录该口径与 I/O 计数器限制。
 
 ## 未覆盖 / not_run
 
@@ -134,42 +135,38 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
 
 ## 清理、验证与门禁
 
-- 探针在结束时删除整个隔离工作目录（快照、夹具、候选 core、隔离 Cargo target、CLI 工作目录与缓存），
+- 探针负责删除整个隔离工作目录（快照、夹具、候选 core、隔离 Cargo target、CLI 工作目录与缓存），
+  清理范围覆盖预检失败。
   [cleanup.json](cleanup.json) 记录 `removed=true`、`fixture_root_removed=true`、
   `candidate_core_removed=true`、`snapshot_removed=true`、`target_removed=true`、
   `cli_work_removed=true`、`cli_admit_work_removed=true`、`leftover_temp_directories=[]`、
   `shared_cargo_target_dir=null`、`shared_target_reused=false`。前次中断目录
   `D:/Temp/xiao-r8-win-inventory-88754cbb`、探针烟测目录与构建备份 `D:/Temp/xiao-r8-build-backup`
   均在收尾时删除；仓库内仅新增本证据目录。
-- 证据目录所有文件均小于 1 MiB（最大 [summary.json](summary.json) 164,573 B；身份文件 88,263 B；
-  稀疏/20k 夹具与候选 core 均不入库），无 `__pycache__`，所有文本/日志为 LF（`verify.py` 拒绝任何
-  CR/LF 违规、未索引文件或超限文件）。
+- 证据目录单文件均小于 1 MiB，文本和日志均为 LF。核验器按 `summary.json` 的产物索引和辅助文件索引
+  检查文件集合及摘要。 [summary.json](summary.json)
 - `verify.py`（[Windows 日志](verify-windows.log) / [WSL 日志](verify-wsl.log)）离线重算 Git 归档、
   候选清单、固定根库存、基线/允许侧身份规范 JSON 与 CLI 发布 token、缓存 success.json/artifact、
   拒绝保护状态与 `summary.json.artifacts` 索引；Windows 另实盘重算 4 固定根 668 节点/665 文件/955,074,140 B、
   95 固定物料、Runtime 源码摘要并确认运行目录已删除；WSL 对实盘项报告 `not_run`。
-  - Windows 核验输出（exit 0）：`status="ok"`、6 用例、41 个收据产物哈希、`live.status="ok"`（668 节点、
-    665 文件、955,074,140 B、95 物料、`run_dir_absent=true`）、`git_check` 为
-    `head-lineage-ok-clean-production-and-only-evidence-and-codex-tmp-status`。
-  - WSL Ubuntu-26.04（Python 3.14.4、git 2.53.0）核验（exit 0）：`status="ok"`、归档 SHA 重算一致、
-    `live.status="not_run"`（明确不把无法读取的 Windows 固定根当通过）；因 `/mnt/d` 9p 工作树
-    `git status`/`git diff` 超 90 s，使用 `--skip-git-status`，`git_check` 为
-    `head-lineage-ok-status-and-diff-skipped-by-flag`；`git rev-parse`/`git show`/两次 `git archive` 仍实际执行。
-  - Git 核验允许固定提交 `23fb94a5` 本身或其证据提交后代作为当前 HEAD，并同时要求工作树与固定提交的
-    生产输入 diff 为空；状态行只允许本证据目录的新增/暂存/未暂存条目与既有 `.codex-tmp/`，因此暂存态、
-    干净检出（提交后 HEAD 前进）和未暂存工作树均可通过核验。`build-command.txt` 不再命中
-    `.gitignore` 的 `*.cmd`。
+  - FIX16 Windows 核验退出 0，`offline.status="ok"`、`live.status="ok"`。WSL 核验退出 0，
+    `offline.status="ok"`、`live.status="not_run"`。两者均核验六个用例和 41 项原收据产物摘要。
+    [Windows 日志](verify-fix16-windows.log) · [WSL 日志](verify-fix16-wsl.log)
+  - Git 核验比较当前及收据检出提交与 `23fb94a5` 的生产输入差异。`--skip-git-status` 跳过工作树扫描，
+    提交比较与归档重算照常执行。格式 1 收据保留原工作树的 CRLF 清单摘要，也可在等价 LF 检出上核验。
 - `verify-regressions.py`（[Windows 日志](verify-regressions-windows.log) / [WSL 日志](verify-regressions-wsl.log)）
   在临时副本上重放 27 项篡改/反例（含 `-O` 入口拒绝、归档摘要、候选清单字段、拒绝阶段、CLI
   stderr/stdout token、身份文件、缓存记录、夹具摘要、固定根条目改名/缺失、保护身份、清理标志、
   CRLF 日志、未索引/多余/缺失文件等）；Windows 与 WSL 均输出 `27 cases met their expected results`、
-  退出 0，`valid-copy` 基线副本退出 0。
+  退出 0，`valid-copy` 基线副本退出 0。FIX16 加入 C55–C63 的反例、等价 LF 检出和预检失败清理对照。
+  [Windows 回归](verify-fix16-regressions-windows.log) · [WSL 回归](verify-fix16-regressions-wsl.log)
 - 门禁：[check-docs.log](check-docs.log)、[check-usedocs.log](check-usedocs.log)、
   [check-layout.log](check-layout.log) 均为退出 0 且记录`通过：未发现 A0 规则问题。`；
   [diff-check.log](diff-check.log) 为空；[python-syntax-windows.log](python-syntax-windows.log)、
   [python-syntax-wsl.log](python-syntax-wsl.log) 为空（Windows 与 WSL `py_compile` 四个脚本均退出 0）；
   [git-head.log](git-head.log)、[git-status.log](git-status.log) 记录 HEAD 与仅新增本证据目录及既有
   `.codex-tmp/` 的 `git status`（`git diff --check` 无输出）。
+  FIX16 的两平台语法检查与仓库门禁见 [本轮日志](verify-fix16-gates.log)。
 
 ## 文件清单
 

@@ -1148,3 +1148,27 @@ Windows 与 WSL 的 `verify.py` 均退出 0，核验 10 条归档 CLI 回执。�
 60 份原始证据与 `c9aa38fd` 逐字节一致，独立复算 48 项 SHA-256 均匹配，含 16 个 trace 分片。目录共 100 个文件、4,314,034 B，最大文件 364,741 B，最大 trace 分片 166,406 B，单文件均小于 1 MiB。三份 Python 脚本、两份说明和五份新增日志均为 LF，review 两文件保留工作树 CRLF。两平台语法检查、本地文档门禁及 Git 差异检查通过。[原始收据](../../../23c/entry-20261215/r8-admit/summary.json)
 
 Workspace gates `50540810035` 待回填。原始 WSL SUB 回执继续作为 23C 受限证据，R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50540810035) · [结构化复审](review.json)
+
+## 23C-REVIEW-16 · 2026-12-20 · d9ef20cb
+
+**采纳为 23C 受限证据。** `d9ef20cb` 在 `23fb94a5` 上仅新增 `r8-win-inventory/` 的 61 个文件，共 1,032,549 B，最大为 `summary.json` 的 164,573 B。提交对象和工作树逐字节一致，文本为 UTF-8/LF，41 项索引摘要全部匹配。提交范围覆盖新增证据目录，旧证据、产品、仓库清单和限额均与父提交一致。原件链接可解析，`build-command.txt` 已跟踪，对应 `.cmd` 命中忽略规则。 [本轮原件](../../../23c/entry-20261215/r8-win-inventory/README.md)
+
+独立从 `23fb94a5` 重算 canonical-LF tar 和 CRLF 对照摘要，归档的 894 个文件与回执数量相符。以 HEAD blob 重建单行插入，逐字节匹配候选清单，四个固定根原顺序和其余字段均保持。构建命令全文、原始 Cargo 日志的源 HEAD/工具链/隔离 target 和成功退出、三份规范身份里的候选 core SHA-256 `790596ea…733f` 互相匹配。原候选与运行产物已清理，本轮用归档复核六次实际 CLI，并独立重跑收据核验和稀疏锁见证。 [候选清单](../../../23c/entry-20261215/r8-win-inventory/candidate-windows.json) · [构建命令](../../../23c/entry-20261215/r8-win-inventory/build-command.txt) · [构建日志](../../../23c/entry-20261215/r8-win-inventory/windows-core-build.log)
+
+Windows x64 `-O0 -sub --obf-seed 1` 的基线先 miss 后 hit，身份和 EXE SHA-256 一致。20,001 个空文件与 2,147,483,649 B 稀疏文件均返回 exit 2 / `X11-CLI-OBF-007` / `identity-resource-budget`，17 层返回 exit 2 / `X11-CLI-OBF-007` / `identity-directory-depth`。允许侧以 19,316 个空文件、16 个目录和 668 个固定节点达到 **20,000 节点、深度 16** 并成功发布。独立 Windows 对照重现稀疏文件分配 0 B、整段锁及另一句柄读取 0 B / WinError 33。原 CLI 阶段与源码中先检查元数据长度再 `File::open` 的顺序相符。本批稀疏文件证据限于元数据拒绝。 [六例收据](../../../23c/entry-20261215/r8-win-inventory/summary.json) · [节点和深度检查](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs#L237) · [字节限额](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L97)
+
+核对三次拒绝和基线 hit 前后的旧 EXE 摘要、嵌入身份和缓存两文件的 SHA-256、字节数及 mtime。三次拒绝后旧 EXE 都退出 0、输出 `310a`，各用例的前后快照均无 IR、BC 或 staging 残留。基线和允许侧的规范身份、CLI 发布 token、缓存 `success.json` 和 artifact 摘要一致。Windows 实盘重算四根的 **668 节点 / 665 文件 / 3 目录 / 955,074,140 B**、665 个文件摘要、95 个清单物料及 Runtime 摘要，并从 Git 重算历史身份，确认固定根和工具输入逐项相等。现场确认本批工作根、原中断工作根和构建备份均已清理。 [固定根库存](../../../23c/entry-20261215/r8-win-inventory/fixed-roots.json) · [清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
+
+Windows 与 WSL 的收据核验均退出 0，各完成 27 项回归，26 项按预期拒绝、1 项通过。核验输出及回归诊断与归档一致。WSL 按说明传 `--skip-git-status`，重算固定提交归档，Windows 实盘为 `not_run`。两平台四个脚本语法检查通过。另测错误摘要、候选根换序、阶段双改、身份、稀疏锁见证、残留 BC、构建参数和 Runtime 覆盖，均退出 1。`-O` 和 `-OO` 也退出 1。隔离副本中的 CLI 输入变更被默认模式拒绝，显式跳过状态和差异检查后通过。本轮另以提交差异确认实际检出的生产输入等价。 [Windows 核验](../../../23c/entry-20261215/r8-win-inventory/verify-windows.log) · [WSL 核验](../../../23c/entry-20261215/r8-win-inventory/verify-wsl.log) · [回归脚本](../../../23c/entry-20261215/r8-win-inventory/verify-regressions.py)
+
+- **C55 · 中。** 临时副本的候选清单加入重复 `link_directories` 键并更新摘要，Windows 核验仍通过。生成探针要求原始 blob 加一行所得的精确字节。核验器应比对重建字节。 [候选核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L291) · [探针字节检查](../../../23c/entry-20261215/r8-win-inventory/probe.py#L135)
+- **C56 · 中。** 分别修改 `build-command.txt` 的目标二进制和并发数、原始构建输出的 `VCToolsVersion`，重算摘要后两个副本均通过。核验器只检查命令片段和原始输出的成功标记。应核对完整命令及原始工具链输出。 [构建核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L408)
+- **C57 · 中。** 只替换三个 MSVC 目录名并保留子文件和总量，WSL 离线核验仍通过，Windows 实盘拒绝。离线核验应检查清单中每个子项的父目录存在。 [离线库存](../../../23c/entry-20261215/r8-win-inventory/verify.py#L319) · [实盘比对](../../../23c/entry-20261215/r8-win-inventory/verify.py#L829)
+- **C58 · 中。** 把各份基线状态中的 `success.json` 长度统一改为 1 B，保留 88,493 B 归档和原摘要，Windows 核验仍通过。原件缓存状态一致。EXE 状态只带 SHA-256，README 的命中后 EXE mtime 断言缺少记录。 [缓存核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L779) · [状态采样](../../../23c/entry-20261215/r8-win-inventory/probe.py#L446)
+- **C59 · 中。** 增加拒绝用例的未索引身份文件、改副本 `prepare.py`、改归档回归日志为失败文本，三个独立副本均通过。允许名单应来自实际索引，脚本须按副本核验。发布态回执需要明确约束归档核验日志。 [索引及文件检查](../../../23c/entry-20261215/r8-win-inventory/verify.py#L158)
+- **C60 · 低。** 交换 `inventory-entries` 与 `inventory-bytes` 的 stdout 并更新摘要，核验仍通过。额外的 EXE 运行参数和带发布声明的拒绝 `report` 也分别通过。应将每条原始响应绑定到用例请求，核对完整运行参数和拒绝响应结构。 [回执核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L657)
+- **C61 · 低。** 复现说明指向 `23fb94a5`，该提交无本批脚本。`d9ef20cb` 上按说明使用已有回执目录会被拒绝，使用空回执目录又会命中固定 HEAD 检查。干净的 LF 稀疏检出也因 Windows 原工作树清单的 CRLF 摘要被拒绝。复现文档需给出脚本和空回执的来源，核验应把原工作树换行作为历史记录。 [复现命令](../../../23c/entry-20261215/r8-win-inventory/commands.md) · [磁盘清单检查](../../../23c/entry-20261215/r8-win-inventory/verify.py#L282)
+- **C62 · 低。** 将两个清理记录中的 `snapshot` 改为同一运行根下的错误路径并更新摘要，核验仍通过。隔离的预检失败也留下测试运行根，复核后已清理。清理检查应绑定实际子路径，复现说明应反映清理块的覆盖范围。 [清理核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L811) · [探针预检](../../../23c/entry-20261215/r8-win-inventory/probe.py#L581)
+- **C63 · 低。** 删除基线进程表里的 Bun PID 对应项、清空 `not_run`，两个副本分别通过。应交叉核对采样进程并验证未覆盖项。原始 25 ms 为每轮休眠，按耗时和样本数折算平均约 57.36–58.13 ms。记录的是进程工作集的采样峰值。 [采样核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L592)
+
+R8 维持 `partially_closed`。Windows 根数和查找边界、实际累计读取、macOS 库存/查找 CLI、FLA、独立脚本引用和原生输入边界、阻塞 I/O 及整构建硬 RSS/时限仍待补证。R2/R3/R5 的高风险阻断及 R4/R7 的证据缺口继续开放。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断。完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50551259756` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50551259756) · [结构化复审](review.json)

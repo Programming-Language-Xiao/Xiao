@@ -1,4 +1,4 @@
-"""Replay receipt tampering/counterexample cases against verify.py in temporary copies."""
+"""Replay receipt counterexamples, including REVIEW-16, in temporary copies."""
 
 import argparse
 import hashlib
@@ -10,10 +10,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from uuid import uuid4
 
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[5]
+EVIDENCE_HEAD = "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+CHANGED_INPUT_HEAD = "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c"
 
 
 def save_json(path, value):
@@ -22,6 +26,13 @@ def save_json(path, value):
 
 def reindex(receipt, summary, name):
     summary["artifacts"][name] = hashlib.sha256((receipt / name).read_bytes()).hexdigest()
+
+
+def replace_once(path, before, after):
+    original = path.read_bytes()
+    if original.count(before) != 1:
+        raise RuntimeError(f"expected one mutation location in {path.name}")
+    path.write_bytes(original.replace(before, after, 1))
 
 
 def wrong_archive_and_stage(_, summary, rows):
@@ -202,11 +213,142 @@ def summary_complete(_, summary, __):
     summary["complete"] = False
 
 
-def write_payload_copy(receipt):
-    pass
+def change_candidate_bytes(receipt, summary, before, after):
+    name = "candidate-windows.json"
+    replace_once(receipt / name, before, after)
+    reindex(receipt, summary, name)
+    value = summary["artifacts"][name]
+    summary["candidate_manifest_sha256"] = value
+    summary["snapshot"].update(candidate_manifest_raw_sha256=value, candidate_manifest_lf_sha256=value)
 
 
-def replay(base, label, mutate, expected, diagnosis="", optimize=False):
+def wrong_build_command(receipt, summary, _):
+    name = "build-command.txt"
+    replace_once(receipt / name, b"--bin xiao-core -j 2", b"--bin other-core -j 8")
+    reindex(receipt, summary, name)
+
+
+def wrong_build_vctools(receipt, summary, _):
+    name = "windows-core-build.log"
+    replace_once(receipt / name, b"VCToolsVersion=14.52.37025\n", b"VCToolsVersion=99.00.00000\n")
+    reindex(receipt, summary, name)
+
+
+def wrong_fixed_directories(receipt, summary, _):
+    name = "fixed-roots.json"
+    path = receipt / name
+    fixed = json.loads(path.read_bytes())
+    directories = [entry for entry in fixed[0]["entries"] if entry["bytes"] is None]
+    if len(directories) != 3:
+        raise RuntimeError("expected three MSVC directories")
+    for entry in directories:
+        entry["name"] = "renamed-" + entry["name"]
+    fixed[0]["entries"].sort(key=lambda entry: entry["name"])
+    save_json(path, fixed)
+    reindex(receipt, summary, name)
+
+
+def wrong_cache_length(_, __, rows):
+    for case, row in rows.items():
+        if case != "entries-depth-admit":
+            for state in ("before", "after"):
+                for name, metadata in row[state]["cache_files"].items():
+                    if name.endswith("/success.json"):
+                        metadata["bytes"] = 1
+
+
+def stray_rejected_identity(receipt, _, __):
+    shutil.copyfile(receipt / "baseline-miss.identity.json", receipt / "inventory-bytes.identity.json")
+
+
+def wrong_receipt_script(receipt, summary, _):
+    name = "prepare.py"
+    path = receipt / name
+    path.write_bytes(path.read_bytes() + b"\n# changed receipt copy\n")
+    summary["supporting_artifacts"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def wrong_archived_regression_log(receipt, summary, _):
+    name = "verify-regressions-windows.log"
+    path = receipt / name
+    path.write_bytes(b"regressions failed\n")
+    summary["supporting_artifacts"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def swapped_cli_stdout(receipt, summary, _):
+    entries, sizes = "inventory-entries.stdout.log", "inventory-bytes.stdout.log"
+    a, b = (receipt / entries).read_bytes(), (receipt / sizes).read_bytes()
+    (receipt / entries).write_bytes(b)
+    (receipt / sizes).write_bytes(a)
+    reindex(receipt, summary, entries)
+    reindex(receipt, summary, sizes)
+
+
+def extra_exe_argument(_, __, rows):
+    rows["baseline-hit"]["run"]["argv"].append("--unexpected")
+
+
+def published_rejection(receipt, summary, _):
+    name = "inventory-bytes.stdout.log"
+    replace_once(receipt / name, b'"report":null', b'"report":{"published":true}')
+    reindex(receipt, summary, name)
+
+
+def wrong_disk_manifest_hash(_, summary, __):
+    summary["snapshot"]["original_manifest_disk_sha256"] = "0" * 64
+
+
+def wrong_cleanup_path(receipt, summary, _):
+    summary["cleanup"]["snapshot"] = summary["run_dir"] + "/wrong-source"
+    save_json(receipt / "cleanup.json", summary["cleanup"])
+    reindex(receipt, summary, "cleanup.json")
+
+
+def missing_bun_process(_, __, rows):
+    resource = rows["baseline-miss"]["resources"]
+    resource["processes"] = [proc for proc in resource["processes"] if proc["pid"] != resource["bun_pid"]]
+
+
+def changed_process_sample(_, __, rows):
+    rows["baseline-miss"]["resources"]["processes"][0]["read_operations"] += 1
+
+
+def synthetic_fresh_receipt(receipt, summary, rows):
+    """Exercise format 2 against a temporary copy without claiming a new CLI run."""
+    from probe import RECEIPT_SCRIPTS
+
+    old_name = summary["run_dir"].rsplit("/", 1)[1]
+    new_name = f"xiao-r8-win-inventory-{uuid4().hex[:8]}"
+    updated = json.loads(json.dumps(summary).replace(old_name, new_name))
+    summary.update(updated, schema_version=2, checkout_head=EVIDENCE_HEAD)
+    for name in ("candidate-windows.json", "build-command.txt", "windows-core-build.log", "cleanup.json"):
+        path = receipt / name
+        original = path.read_bytes()
+        changed = original.replace(old_name.encode(), new_name.encode())
+        if changed == original:
+            raise RuntimeError(f"no capture path in {name}")
+        path.write_bytes(changed)
+        reindex(receipt, summary, name)
+    digest = summary["artifacts"]["candidate-windows.json"]
+    summary["candidate_manifest_sha256"] = digest
+    summary["snapshot"].update(candidate_manifest_raw_sha256=digest, candidate_manifest_lf_sha256=digest)
+    for name in set(summary["supporting_artifacts"]) - set(RECEIPT_SCRIPTS):
+        (receipt / name).unlink()
+        del summary["supporting_artifacts"][name]
+    summary["scripts"] = {name: summary["supporting_artifacts"][name] for name in ("probe.py", "prepare.py")}
+    rows.update((row["case"], row) for row in summary["records"])
+    for case, row in rows.items():
+        response = json.loads((receipt / f"{case}.stdout.log").read_bytes())
+        row["request_id"] = response["request_id"]
+        row["resources"]["process_count"] = len(row["resources"]["processes"])
+
+
+def swapped_fresh_stdout(receipt, summary, rows):
+    synthetic_fresh_receipt(receipt, summary, rows)
+    swapped_cli_stdout(receipt, summary, rows)
+
+
+def replay(base, label, mutate, expected, diagnosis="", optimize=False, *, verifier=HERE / "verify.py"):
     receipt = base / label
     receipt.mkdir()
     for path in sorted(HERE.iterdir()):
@@ -217,7 +359,7 @@ def replay(base, label, mutate, expected, diagnosis="", optimize=False):
     mutate(receipt, summary, rows)
     save_json(receipt / "summary.json", summary)
     command = [sys.executable, "-B", *(["-O"] if optimize else []),
-               str(HERE / "verify.py"), "--receipt", str(receipt)]
+               str(verifier), "--receipt", str(receipt)]
     if sys.platform != "win32":
         command.append("--skip-git-status")
     quote = subprocess.list2cmdline if os.name == "nt" else shlex.join
@@ -237,6 +379,60 @@ def replay(base, label, mutate, expected, diagnosis="", optimize=False):
                   and diagnosis in result.stderr)
     if not passed:
         raise SystemExit(f"{label}: unexpected verification result")
+
+
+def check_clean_lf_checkout(base):
+    from probe import MANIFEST, PRODUCTION_INPUTS, check_checkout, git
+
+    checkout = base / "lf-checkout"
+    git(REPO, "clone", "--quiet", "--shared", "--no-checkout", "--", str(REPO), str(checkout))
+    git(checkout, "config", "core.autocrlf", "false")
+    git(checkout, "config", "core.eol", "lf")
+    evidence = HERE.relative_to(REPO)
+    patterns = ["/" + path for path in PRODUCTION_INPUTS]
+    git(checkout, "sparse-checkout", "set", "--no-cone", "--", *patterns, "/" + evidence.as_posix())
+    git(checkout, "checkout", "--quiet", "--detach", EVIDENCE_HEAD)
+    if git(checkout, "status", "--short") or b"\r" in (checkout / MANIFEST).read_bytes():
+        raise RuntimeError("expected a clean checkout with an LF manifest")
+    if check_checkout(checkout) != EVIDENCE_HEAD:
+        raise RuntimeError("prepare/probe input guard rejected the released evidence commit")
+    print("\nC61-probe-checkout-guard\naccepted clean LF evidence checkout " + EVIDENCE_HEAD, flush=True)
+    script_dir = checkout / evidence
+    for name in ("probe.py", "prepare.py", "verify.py", "verify-regressions.py"):
+        shutil.copyfile(HERE / name, script_dir / name)
+    replay(base, "C61-equivalent-clean-lf-checkout",
+           lambda _, s, __: s.update(checkout_head=EVIDENCE_HEAD), 0, verifier=script_dir / "verify.py")
+
+
+def check_preflight_cleanup(base):
+    label = "C62-probe-preflight-cleanup"
+    run = (Path("D:/Temp") if os.name == "nt" else base) / f"xiao-r8-win-inventory-{uuid4().hex[:8]}"
+    run = run.resolve()
+    if run.parent != (Path("D:/Temp") if os.name == "nt" else base).resolve():
+        raise RuntimeError(f"unexpected cleanup test root: {run}")
+    run.mkdir()
+    receipt = base / label
+    receipt.mkdir()
+    marker = receipt / "keep.txt"
+    marker.write_bytes(b"preexisting receipt\n")
+    if os.name == "nt":
+        command = [sys.executable, "-B", str(HERE / "probe.py"), "--run-dir", str(run), "--receipt", str(receipt)]
+    else:
+        code = ("from pathlib import Path; import sys; from probe import run_probe; "
+                "run_probe(Path(sys.argv[1]), Path(sys.argv[2]))")
+        command = [sys.executable, "-B", "-c", code, str(run), str(receipt)]
+    quote = subprocess.list2cmdline if os.name == "nt" else shlex.join
+    print(f"\n{label}\n+ {quote(command)}", flush=True)
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", cwd=HERE, timeout=60)
+        print(f"exit={result.returncode}")
+        if (result.returncode != 1 or "receipt directory must exist and be empty" not in result.stderr
+                or run.exists() or list(receipt.iterdir()) != [marker] or marker.read_bytes() != b"preexisting receipt\n"):
+            raise RuntimeError(f"preflight did not reject and clean up the test run: {result.stderr}")
+        print("preflight rejected the existing receipt; run_dir_absent=true; receipt intact")
+    finally:
+        if run.exists():
+            shutil.rmtree(run)
 
 
 def main():
@@ -287,12 +483,43 @@ def main():
         ("cleanup-mismatch", cleanup_mismatch, 1, "cleanup.json differs from summary cleanup"),
         ("build-log-header", build_log_header, 1, "build log header mismatch"),
         ("summary-incomplete", summary_complete, 1, "summary complete is not true"),
+        ("C55-duplicate-link-directories",
+         lambda r, s, _: change_candidate_bytes(r, s, b'  "link_directories": [\n',
+                                                b'  "link_directories": [],\n  "link_directories": [\n'),
+         1, "duplicate JSON key: link_directories"),
+        ("C55-noncanonical-candidate-bytes",
+         lambda r, s, _: change_candidate_bytes(r, s, b'  "link_directories": [\n',
+                                                b'  "link_directories":  [\n'),
+         1, "candidate manifest bytes differ"),
+        ("C56-build-target-and-jobs", wrong_build_command, 1, "build-command.txt differs"),
+        ("C56-raw-build-vctools", wrong_build_vctools, 1, "build output VCToolsVersion= mismatch"),
+        ("C57-renamed-msvc-directories", wrong_fixed_directories, 1, "fixed-root missing parent directory"),
+        ("C58-cache-receipt-one-byte", wrong_cache_length, 1, "cache success.json byte length mismatch"),
+        ("C59-unindexed-rejection-identity", stray_rejected_identity, 1, "unexpected evidence files"),
+        ("C59-modified-prepare-copy", wrong_receipt_script, 1, "receipt script SHA-256 mismatch: prepare.py"),
+        ("C59-failed-archived-regression-log", wrong_archived_regression_log, 1, "archived validation log differs"),
+        ("C60-swapped-cli-stdout", swapped_cli_stdout, 1, "CLI stdout differs from the archived request"),
+        ("C60-swapped-fresh-cli-stdout", swapped_fresh_stdout, 1, "CLI response does not match the recorded request"),
+        ("C60-extra-exe-argument", extra_exe_argument, 1, "executable run record mismatch"),
+        ("C60-published-rejection", published_rejection, 1, "inventory-bytes: error response mismatch"),
+        ("C61-checkout-production-diff", lambda _, s, __: s.update(checkout_head=CHANGED_INPUT_HEAD), 1,
+         "differs in production inputs"),
+        ("C61-invalid-historical-disk-manifest-hash", wrong_disk_manifest_hash, 1,
+         "original manifest disk SHA-256 mismatch"),
+        ("C61-synthetic-fresh-receipt", synthetic_fresh_receipt, 0),
+        ("C62-wrong-cleanup-snapshot", wrong_cleanup_path, 1, "cleanup path snapshot mismatch"),
+        ("C63-missing-bun-pid", missing_bun_process, 1, "Bun PID is missing"),
+        ("C63-modified-process-sample", changed_process_sample, 1, "sampled process evidence differs"),
+        ("C63-empty-not-run", lambda _, s, __: s.update(not_run={}), 1, "summary not_run keys or explanations mismatch"),
     ]
     temp_parent = Path("D:/Temp") if os.name == "nt" and Path("D:/Temp").is_dir() else None
     with tempfile.TemporaryDirectory(prefix="xiao-r8-win-regressions-", dir=temp_parent) as temporary:
+        base = Path(temporary).resolve()
         for scenario in scenarios:
-            replay(Path(temporary), *scenario)
-    print(f"\n{len(scenarios)} cases met their expected results; temporary receipts removed")
+            replay(base, *scenario)
+        check_clean_lf_checkout(base)
+        check_preflight_cleanup(base)
+    print(f"\n{len(scenarios) + 2} cases met their expected results; temporary receipts removed")
 
 
 if __name__ == "__main__":

@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+  "reviewed_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL independently verify the 10 archived CLI cases and meet all 34 regression expectations on each platform. C54 is closed for consecutive sparse reads, including across shards and passes. No new findings were identified. The original WSL evidence retains restricted 23C acceptance.",
+  "observation_delta": "The six archived Windows x64 SUB CLI cases support restricted 23C evidence. Windows rehashed 665 fixed files, 95 materials and Runtime. Windows and WSL each met all 27 regression expectations. C55-C63 record five medium and four low receipt-verifier and reproduction gaps. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows/macOS CLI, other pass coverage for this batch, individual native input and script-reference boundaries, blocking I/O and whole-build hard RSS/deadline remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Windows root-count, cumulative read and lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, whole-build hard RSS/deadline and receipt verifier gaps remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -5347,6 +5347,129 @@
         "R7",
         "R8"
       ]
+    },
+    {
+      "reviewed_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+      "producing_snapshot_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+      "evidence_commit": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "date": "2026-12-20",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "basis": "r8_windows_inventory_cli_reassessment",
+      "accepted_as": "restricted_23c_evidence",
+      "findings_closed": [],
+      "findings_opened": [
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63"
+      ],
+      "remaining_medium": [
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59"
+      ],
+      "remaining_low": [
+        "C60",
+        "C61",
+        "C62",
+        "C63"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "closed",
+        "C43": "closed",
+        "C44": "closed",
+        "C45": "closed",
+        "C46": "closed",
+        "C47": "closed",
+        "C48": "closed",
+        "C49": "closed",
+        "C50": "closed",
+        "C51": "closed",
+        "C52": "closed",
+        "C53": "closed",
+        "C54": "closed",
+        "C55": "open",
+        "C56": "open",
+        "C57": "open",
+        "C58": "open",
+        "C59": "open",
+        "C60": "open",
+        "C61": "open",
+        "C62": "open",
+        "C63": "open"
+      }
     }
   ],
   "reviewed_commits": [
@@ -5431,7 +5554,8 @@
     "522375a1",
     "41475556",
     "3cb1d924",
-    "7ef01ae5"
+    "7ef01ae5",
+    "d9ef20cb"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -6379,6 +6503,141 @@
       "assessment": "Across the concatenated trace, the verifier compares each sparse read's Decimal start time with the preceding read's start time plus its elapsed duration. Both platforms reject the REVIEW-15g overlap, cross-pass overlap, and one-microsecond overlaps across shards and at the short-read-to-EOF boundary. Exact adjacency is accepted. Tail metadata must still begin strictly after EOF completion.",
       "reassessed_at_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
       "reassessed_scope": "commit"
+    },
+    {
+      "id": "C55",
+      "severity": "medium",
+      "status": "open",
+      "type": "candidate_manifest_byte_binding",
+      "location": "r8-win-inventory/verify.py:291-312",
+      "condition": "The candidate is compared as parsed JSON while the producing probe requires the exact one-line insertion into the pinned blob.",
+      "minimal_repro": "Add a duplicate link_directories member to a temporary copy of the candidate and update the receipt digests.",
+      "observed": "Windows exits 0. The unmodified committed candidate equals the literal one-line insertion, and the root-reordering negative control is rejected.",
+      "impact": "The verifier can accept candidate bytes the generating probe would have rejected.",
+      "suggested_fix": "Reconstruct the exact candidate bytes from the pinned Git blob and the fixture root. Compare its bytes before accepting the recorded digests.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C56",
+      "severity": "medium",
+      "status": "open",
+      "type": "build_command_and_raw_log_binding",
+      "location": "r8-win-inventory/verify.py:408-474",
+      "condition": "The command exhibit is validated by substrings, and the toolchain header is checked separately from raw cargo output.",
+      "minimal_repro": "Independently substitute different binary and job arguments in the command exhibit or a different VCToolsVersion in the raw log. Reindex the changed exhibit.",
+      "observed": "Both copies exit 0 on Windows. The original command, header and raw log agree.",
+      "impact": "The verifier can accept a command or invocation witness that conflicts with the candidate build receipt.",
+      "suggested_fix": "Bind the complete build command and environment to the expected script. Parse the raw toolchain and completion lines and check them against the header.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C57",
+      "severity": "medium",
+      "status": "open",
+      "type": "offline_fixed_inventory_topology",
+      "location": "r8-win-inventory/verify.py:319-363",
+      "condition": "The offline verifier checks directory totals and matches file-name sets but leaves parent directory membership unchecked.",
+      "minimal_repro": "Replace the three recorded MSVC directory names while leaving the nested file paths and totals unchanged. Reindex the metadata file.",
+      "observed": "WSL exits 0 with live.status=not_run. Windows independently rejects the same change during live inventory comparison. The original tree has enclave, store and uwp with consistent child paths.",
+      "impact": "An impossible fixed-root tree can support the offline 20,000-node claim.",
+      "suggested_fix": "Check that every non-root parent is an inventoried directory. Preserve explicit offline and live results.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C58",
+      "severity": "medium",
+      "status": "open",
+      "type": "cache_protection_receipt_lengths",
+      "location": "r8-win-inventory/verify.py:501-518, 779-784 and probe.py:446-456",
+      "condition": "The recorded cache length only needs to be positive. The EXE state records a digest while the evidence README claims its mtime was preserved on the hit.",
+      "minimal_repro": "Set the baseline success.json byte count in all corresponding state snapshots to 1, retaining the valid archived payload and digest.",
+      "observed": "Windows exits 0. The original baseline success.json has 88,493 bytes. Cache SHA-256, bytes and mtime agree across the original states. No EXE mtime field is present.",
+      "impact": "The verifier can accept contradictory cache lengths, and the current receipt only supports content preservation for the EXE.",
+      "suggested_fix": "Check success.json length against the decoded payload. Record EXE mtime in the state or narrow the README claim.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C59",
+      "severity": "medium",
+      "status": "open",
+      "type": "receipt_artifact_set_and_script_digests",
+      "location": "r8-win-inventory/verify.py:158-198",
+      "condition": "All per-case identity/cache filename variants are allowed, and copied scripts are hashed by reading the verifier's original directory.",
+      "minimal_repro": "Independently add an unindexed identity file to a rejected case, replace prepare.py in the receipt copy, or replace the archived regression output with a failure line.",
+      "observed": "All three copies exit 0 on Windows. The archived verification and regression results match independent runs on both platforms.",
+      "impact": "The receipt can carry an unverified competing artifact or a script inconsistent with its recorded digest. Published verifier logs are not checked by the receipt verifier.",
+      "suggested_fix": "Allow only the actual indexed case artifacts and check copied scripts directly. Require and explicitly validate the verification logs in published-receipt mode.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C60",
+      "severity": "low",
+      "status": "open",
+      "type": "case_log_and_run_arguments_binding",
+      "location": "r8-win-inventory/verify.py:657-689",
+      "condition": "The verifier compares only argv[0] for the EXE run and accepts rejection stdout on code and phase.",
+      "minimal_repro": "Swap the entries and bytes rejection stdout receipts and reindex them. In separate copies, add an argument to the saved baseline and old-EXE invocations or add a publication claim to the rejected envelope's report.",
+      "observed": "Each copy exits 0 on Windows. The original invocations each contain one path, and the original rejection reports are null with distinct request IDs.",
+      "impact": "Rejection logs with the same phase can be attributed to the wrong case and logged invocation arguments can drift.",
+      "suggested_fix": "Bind each raw response to the per-run request ID. Validate the complete run argv and rejection response shape.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C61",
+      "severity": "low",
+      "status": "open",
+      "type": "reproduction_entry_and_manifest_line_endings",
+      "location": "r8-win-inventory/commands.md:3-32 and verify.py:282",
+      "condition": "Reproduction is documented on the pinned commit, but that tree lacks the scripts. The committed evidence directory already contains a receipt and the generating scripts require the pinned checkout.",
+      "minimal_repro": "Call the probe with the documented receipt directory and with an empty receipt at d9ef20cb. Independently verify from a clean sparse LF checkout.",
+      "observed": "The probe rejects the existing receipt and then rejects d9ef20cb with an empty receipt. Git confirms prepare.py is absent from 23fb94a5. The clean LF checkout reaches original manifest disk SHA-256 mismatch.",
+      "impact": "The documented generation entry cannot run directly from the committed evidence. A normalized equivalent checkout is rejected based on its disk line endings.",
+      "suggested_fix": "Document how to supply the scripts and an empty receipt when using the pinned inputs, or accept descendants after checking input equivalence. Treat recorded disk line endings as a property of the original run.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C62",
+      "severity": "low",
+      "status": "open",
+      "type": "cleanup_path_and_preflight_coverage",
+      "location": "r8-win-inventory/verify.py:811-838 and probe.py:581-776",
+      "condition": "Cleanup paths are tested by prefix and the probe cleanup finally block begins after preflight.",
+      "minimal_repro": "Use a wrong snapshot path under the real run directory in both copies of the cleanup receipt and reindex cleanup.json. Separately fail preflight with a temporary run directory.",
+      "observed": "Windows accepts the wrong snapshot path. The preflight test exits 1, leaving its empty test work directory until independent cleanup. The original successful and interrupted run paths and build backup are absent.",
+      "impact": "The verifier can accept incorrect cleanup path records, and the commands overstate cleanup on early failure.",
+      "suggested_fix": "Check exact expected cleanup paths and document or handle early exits before the cleanup block.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+    },
+    {
+      "id": "C63",
+      "severity": "low",
+      "status": "open",
+      "type": "sampling_and_coverage_metadata",
+      "location": "r8-win-inventory/verify.py:592-616, 874-910",
+      "condition": "Sample record checks do not bind bun_pid to the process list, and not_run is not validated.",
+      "minimal_repro": "Independently remove the process record for the declared baseline Bun PID or empty the not_run mapping.",
+      "observed": "Both copies exit 0 on Windows. The original records retain the sampler data and explicit unrun cases.",
+      "impact": "Published resource observations or scope statements can lose their supporting information while the verifier still reports success.",
+      "suggested_fix": "Cross-check the Bun PID and process counters. Validate the expected unrun case keys and keep them visible in verification output.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -6447,7 +6706,16 @@
     "C51": "closed",
     "C52": "closed",
     "C53": "closed",
-    "C54": "closed"
+    "C54": "closed",
+    "C55": "open",
+    "C56": "open",
+    "C57": "open",
+    "C58": "open",
+    "C59": "open",
+    "C60": "open",
+    "C61": "open",
+    "C62": "open",
+    "C63": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -6505,7 +6773,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review. Accept r8-admit for restricted WSL evidence. Continue Windows/macOS R8 CLI, script-reference and native input bounds, whole-build resources and evidence-verifier corrections."
+    "23C": "Accept the archived WSL r8-admit and Windows r8-win-inventory receipts for restricted 23C evidence. Continue Windows root-count, cumulative read and lookup CLI, macOS R8 CLI, script-reference and native input bounds, whole-build resources and verifier corrections. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
   },
   "final_23c_review": {
     "inputs": {
@@ -15427,6 +15695,342 @@
         "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, full CRT/ABI and fault/cache/lifecycle matrices, macOS 1B, internal resource counters, remaining final IR size cases and power loss",
         "R7 full TAPI validation and system dylib content closure",
         "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, script-reference and standalone input limits, blocking I/O, whole-build hard RSS/deadline."
+      ]
+    }
+  },
+  "r8_windows_inventory_cli_reassessment": {
+    "review": "23C-REVIEW-16",
+    "reviewed_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "7ef01ae5e62ad14a11aca0f04912c6ba7c40fdb3",
+    "evidence_commit": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+    "branch": "codex/23a-ollvm-probe",
+    "date": "2026-12-20",
+    "producing_snapshot_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory",
+      "files_added": 61,
+      "tracked_bytes": 1032549,
+      "per_file_limit_bytes_exclusive": 1048576,
+      "largest_file": {
+        "name": "summary.json",
+        "bytes": 164573
+      },
+      "evidence_text_encoding": "UTF-8",
+      "evidence_line_endings": "LF",
+      "review_worktree_line_endings": "CRLF",
+      "all_worktree_evidence_matches_commit_bytes": true,
+      "product_and_prior_evidence_changed": false,
+      "indexed_artifacts": 41,
+      "artifact_digests_match": true,
+      "commit_diff_check_exit": 0,
+      "archive_paths": [
+        ".cargo/config.toml",
+        "core/rust",
+        "stdlib"
+      ],
+      "source_files": 894,
+      "archive_sha256_canonical_lf": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9",
+      "archive_sha256_crlf": "9bfd0a4b9e4bf70f6f18402905af6f505dc8b5c352e039c2ef5b74e769378ac5",
+      "original_manifest_sha256": "7c44e6817c9704fcdcd00b0c36ad979f74544609db4549668eb65c1bc7f7938c",
+      "captured_manifest_disk_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+      "candidate_manifest_sha256": "d46f5a33311afec7046ca66ed25eb89d78e46397037e713fcf7480e87dcaaa37",
+      "candidate_manifest_is_exact_fixture_root_prepend": true,
+      "core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f",
+      "core_sha_binding": "Build receipt and all three success identities agree.",
+      "archived_core_bytes": 23026688,
+      "archived_core_pe_machine": "0x8664",
+      "archived_build_elapsed_seconds": 676.265,
+      "independent_candidate_rebuilt": false,
+      "independent_cli_matrix_rerun": false,
+      "committed_build_command_and_links_match": true,
+      "build_command_replaces_ignored_cmd": true
+    },
+    "fixed_inventory": {
+      "roots": 4,
+      "bytes": 955074140,
+      "depth": 1,
+      "directories": 3,
+      "files": 665,
+      "nodes": 668,
+      "files_per_root": [
+        162,
+        8,
+        480,
+        15
+      ],
+      "nodes_per_root": [
+        165,
+        8,
+        480,
+        15
+      ],
+      "bytes_per_root": [
+        725681236,
+        90623438,
+        111172390,
+        27597076
+      ],
+      "files_hashed_live": 665,
+      "manifest_materials_hashed_live": 95,
+      "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+      "historical_raw_identity_sha256": "e277d42acc74974b0cf395626b976fd207a61d20a6a6c78f9afd0361e66cf599",
+      "historical_canonical_identity_sha256": "5ae6a47b1c475eef05f828fcb89c71fe80ccffc60452815fafe3a773896c788e",
+      "historical_tools_and_fixed_root_identities_match": true
+    },
+    "archived_windows_bun_cli": {
+      "argv": [
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "results": [
+        {
+          "case": "baseline-miss",
+          "exit": 0,
+          "cache_hit": false,
+          "fixture_nodes": 0
+        },
+        {
+          "case": "baseline-hit",
+          "exit": 0,
+          "cache_hit": true,
+          "fixture_nodes": 0
+        },
+        {
+          "case": "inventory-entries",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "fixture_nodes": 20001
+        },
+        {
+          "case": "inventory-depth",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-directory-depth",
+          "fixture_depth": 17
+        },
+        {
+          "case": "inventory-bytes",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "metadata_bytes": 2147483649
+        },
+        {
+          "case": "entries-depth-admit",
+          "exit": 0,
+          "cache_hit": false,
+          "fixture_nodes": 19332,
+          "fixture_files": 19316,
+          "fixture_depth": 16,
+          "total_nodes": 20000
+        }
+      ],
+      "baseline_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9",
+      "baseline_exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2",
+      "admit_identity_sha256": "f44716e1fbe8cd6dedd635f4a09a89a52ed3386ca636d9b68c1cef05b7b26e10",
+      "admit_exe_sha256": "ca96b2188a5b1b579f90b65664b51a6feae46b18581004a164077d767edec56c",
+      "identity_token_and_cache_payloads_match": true,
+      "cli_stderr_bytes_each": 0,
+      "exe_exit_each": 0,
+      "exe_stdout_hex_each": "310a",
+      "rejected_exe_sha_and_embedded_identity_preserved": true,
+      "baseline_hit_and_rejection_cache_states_match": true,
+      "compared_cache_fields": [
+        "sha256",
+        "bytes",
+        "mtime_ns"
+      ],
+      "baseline_cache_success_json_bytes": 88493,
+      "exe_mtime_recorded": false,
+      "before_and_after_ir_and_staging_empty": true,
+      "sampling": {
+        "sleep_ms": 25,
+        "effective_mean_sample_interval_ms": [
+          57.355,
+          58.134
+        ],
+        "metric": "Sum of sampled process-tree working sets"
+      },
+      "independent_sparse_fixture_witness": {
+        "st_size": 2147483649,
+        "allocated_bytes": 0,
+        "file_attributes": 544,
+        "lock_length": 2147483649,
+        "witness_read_winerror": 33,
+        "witness_read_bytes": 0
+      },
+      "sparse_conclusion_basis": "Locked-file fixture, phase and pinned code's metadata length check before File::open. No path-specific read trace.",
+      "not_run": [
+        "Windows root-count and lookup boundaries",
+        "Windows cumulative content reads at 2 GiB",
+        "FLA",
+        "macOS CLI inventory/lookups",
+        "standalone native input and script-reference limits",
+        "blocking I/O interruption",
+        "whole-build hard RSS/deadline"
+      ]
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "archived_cli_cases": 6,
+        "receipt_files_hashed": 41,
+        "git_check": "head-lineage-ok-clean-production-and-only-evidence-and-codex-tmp-status",
+        "live": {
+          "bytes": 955074140,
+          "directories": 3,
+          "files_hashed": 665,
+          "materials_hashed": 95,
+          "nodes": 668,
+          "other_temp_run_dirs": [],
+          "roots": 4,
+          "run_dir_absent": true,
+          "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+          "status": "ok"
+        },
+        "regressions_exit": 0,
+        "cases": 27,
+        "negative_expectations": 26,
+        "positive_controls": 1,
+        "archived_verifier_output_matches": true,
+        "archived_regression_diagnostics_match": true,
+        "syntax_files": 4,
+        "syntax_exit": 0,
+        "temporary_receipts_removed": true
+      },
+      "wsl": {
+        "python": "3.14.4",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "archived_cli_cases": 6,
+        "receipt_files_hashed": 41,
+        "git_check": "head-lineage-ok-status-and-diff-skipped-by-flag",
+        "live": {
+          "reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal cannot be verified from this non-Windows host; missing is not treated as pass",
+          "status": "not_run"
+        },
+        "regressions_exit": 0,
+        "cases": 27,
+        "negative_expectations": 26,
+        "positive_controls": 1,
+        "archived_verifier_output_matches": true,
+        "archived_regression_diagnostics_match": true,
+        "syntax_files": 4,
+        "syntax_exit": 0,
+        "temporary_receipts_removed": true,
+        "git": "2.53.0",
+        "skip_git_status": true
+      }
+    },
+    "independent_counterexamples": {
+      "rejected_on_windows": [
+        "archive digest",
+        "indexed digest",
+        "candidate fixed-root reorder",
+        "phase altered in both summary and stdout",
+        "identity digest",
+        "changed sparse lock witness",
+        "retained BC",
+        "CLI optimization argument",
+        "Runtime environment override",
+        "Python -O",
+        "Python -OO"
+      ],
+      "fixed_directory_topology": {
+        "windows_exit": 1,
+        "wsl_exit": 0,
+        "wsl_live_status": "not_run"
+      },
+      "head_scope": {
+        "pinned_generation_inputs_unchanged": true,
+        "tracked_cli_drift_default_exit": 1,
+        "tracked_cli_drift_with_skip_exit": 0,
+        "clean_lf_checkout_exit": 1
+      },
+      "accepted_inconsistent_copies": [
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C62",
+        "C63"
+      ],
+      "cleanup": {
+        "original_run_dir_absent": true,
+        "interrupted_run_dir_absent": true,
+        "build_backup_absent": true,
+        "other_matching_run_dirs": [],
+        "independent_temp_dirs_removed": true
+      }
+    },
+    "new_findings": [
+      "C55",
+      "C56",
+      "C57",
+      "C58",
+      "C59",
+      "C60",
+      "C61",
+      "C62",
+      "C63"
+    ],
+    "remaining_medium": [
+      "C55",
+      "C56",
+      "C57",
+      "C58",
+      "C59"
+    ],
+    "remaining_low": [
+      "C60",
+      "C61",
+      "C62",
+      "C63"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50551259756,
+      "head_sha": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50551259756"
+    },
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure and material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, CRT/ABI and fault/cache/lifecycle matrices, macOS 1B and remaining resource/IR/power-loss cases",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 remaining per-platform CLI boundaries, standalone inputs, blocking I/O and hard whole-build resource bounds"
       ]
     }
   }

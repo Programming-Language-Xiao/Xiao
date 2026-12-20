@@ -1,0 +1,249 @@
+valid-copy
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/valid-copy --skip-git-status
+exit=0
+{"archive_sha256": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9", "artifacts_hashed": 41, "baseline_exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2", "baseline_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9", "batch": "23C-R8-WIN-INVENTORY", "cases": 6, "core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f", "fixed_totals": {"bytes": 955074140, "depth": 1, "directories": 3, "files": 665, "nodes": 668}, "git_check": "input-commits-ok-worktree-status-and-diff-skipped", "head": "23fb94a53fcea5f853c281175b1baee39d0b54e9", "identity_core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f", "live": {"reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal cannot be verified from this non-Windows host; missing is not treated as pass", "status": "not_run"}, "offline": {"status": "ok"}, "status": "ok", "supporting_artifacts_hashed": 19}
+
+optimized-receipt
++ /usr/bin/python3 -B -O /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/optimized-receipt --skip-git-status
+exit=1
+verification requires Python without optimization
+
+bad-archive-and-stage
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/bad-archive-and-stage --skip-git-status
+exit=1
+verification failed: source archive SHA-256 mismatch
+
+candidate-fixture-root
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/candidate-fixture-root --skip-git-status
+exit=1
+verification failed: candidate manifest differs from expected fixture-root prepend
+
+candidate-extra-field
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/candidate-extra-field --skip-git-status
+exit=1
+verification failed: candidate manifest changed fields: ['extra_field', 'link_directories']
+
+wrong-rejection-stage
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/wrong-rejection-stage --skip-git-status
+exit=1
+verification failed: inventory-depth: rejection exit/code/stage mismatch
+
+nonempty-cli-stderr
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/nonempty-cli-stderr --skip-git-status
+exit=1
+verification failed: inventory-entries: CLI stderr must be empty
+
+miss-token-cache-hit-flipped
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/miss-token-cache-hit-flipped --skip-git-status
+exit=1
+verification failed: baseline-miss: CLI publication token mismatch
+
+hit-token-published-flipped
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/hit-token-published-flipped --skip-git-status
+exit=1
+verification failed: baseline-hit: CLI publication token mismatch
+
+identity-file-digest
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/identity-file-digest --skip-git-status
+exit=1
+verification failed: baseline-miss: identity file SHA-256 mismatch
+
+cache-success-json
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/cache-success-json --skip-git-status
+exit=1
+verification failed: baseline-miss: cached success.json mismatch
+
+fixture-entries-sha
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/fixture-entries-sha --skip-git-status
+exit=1
+verification failed: inventory-entries: fixture entries SHA-256 mismatch
+
+fixed-root-missing-entry
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/fixed-root-missing-entry --skip-git-status
+exit=1
+verification failed: fixed-root totals mismatch: D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64
+
+fixed-root-renamed-entry
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/fixed-root-renamed-entry --skip-git-status
+exit=1
+verification failed: baseline-miss: identity root 1 names differ from fixed inventory
+
+summary-fixed-totals
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/summary-fixed-totals --skip-git-status
+exit=1
+verification failed: summary fixed_totals mismatch
+
+elapsed-zero
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/elapsed-zero --skip-git-status
+exit=1
+verification failed: baseline-hit: invalid elapsed_seconds
+
+rejection-cache-mtime
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/rejection-cache-mtime --skip-git-status
+exit=1
+verification failed: inventory-entries: rejection changed EXE or cache state
+
+protected-identity
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/protected-identity --skip-git-status
+exit=1
+verification failed: inventory-bytes: protected embedded identity mismatch
+
+gate-log-marker
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/gate-log-marker --skip-git-status
+exit=1
+verification failed: gate log lacks expected pass lines: check-docs.log
+
+stray-evidence-file
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/stray-evidence-file --skip-git-status
+exit=1
+verification failed: unexpected evidence files: ['stray.log']
+
+missing-indexed-artifact
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/missing-indexed-artifact --skip-git-status
+exit=1
+verification failed: indexed artifact missing: baseline-hit.run.stdout.log
+
+unindexed-artifact
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/unindexed-artifact --skip-git-status
+exit=1
+verification failed: artifact index set mismatch: missing=['baseline-hit.run.stdout.log'] extra=[]
+
+crlf-in-log
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/crlf-in-log --skip-git-status
+exit=1
+verification failed: CR byte found in evidence file: inventory-depth.stdout.log
+
+cleanup-removed-false
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/cleanup-removed-false --skip-git-status
+exit=1
+verification failed: cleanup flag not true: removed
+
+cleanup-mismatch
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/cleanup-mismatch --skip-git-status
+exit=1
+verification failed: cleanup.json differs from summary cleanup
+
+build-log-header
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/build-log-header --skip-git-status
+exit=1
+verification failed: build log header mismatch: ['batch 23C-R8-WIN-INVENTORY', 'source_head 23fb94a53fcea5f853c281175b1baee39d0b54e9', 'branch codex/23a-ollvm-probe', 'build_argv ["cargo", "+1.96.0-x86_64-pc-windows-msvc", "build", "--locked", "--offline", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "--bin", "xiao-core", "-j", "2"]', 'build_cwd D:/Temp/xiao-r8-win-inventory-7bfb8d0c/source', 'target_dir D:/Temp/xiao-r8-win-inventory-7bfb8d0c/target', 'target_mode isolated', 'target_reused_from_incomplete_attempt false', 'elapsed_seconds 676.265', 'exit 1', 'core_sha256 790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f', 'core_machine 0x8664']
+
+summary-incomplete
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/summary-incomplete --skip-git-status
+exit=1
+verification failed: summary complete is not true
+
+C55-duplicate-link-directories
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C55-duplicate-link-directories --skip-git-status
+exit=1
+verification failed: duplicate JSON key: link_directories
+
+C55-noncanonical-candidate-bytes
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C55-noncanonical-candidate-bytes --skip-git-status
+exit=1
+verification failed: candidate manifest bytes differ from pinned manifest with the fixture-root line inserted
+
+C56-build-target-and-jobs
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C56-build-target-and-jobs --skip-git-status
+exit=1
+verification failed: build-command.txt differs from expected build script
+
+C56-raw-build-vctools
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C56-raw-build-vctools --skip-git-status
+exit=1
+verification failed: build output VCToolsVersion= mismatch
+
+C57-renamed-msvc-directories
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C57-renamed-msvc-directories --skip-git-status
+exit=1
+verification failed: fixed-root missing parent directory: D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/enclave/libcmt.amd64.enclave.pdb
+
+C58-cache-receipt-one-byte
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C58-cache-receipt-one-byte --skip-git-status
+exit=1
+verification failed: baseline-miss: cache success.json byte length mismatch
+
+C59-unindexed-rejection-identity
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C59-unindexed-rejection-identity --skip-git-status
+exit=1
+verification failed: unexpected evidence files: ['inventory-bytes.identity.json']
+
+C59-modified-prepare-copy
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C59-modified-prepare-copy --skip-git-status
+exit=1
+verification failed: receipt script SHA-256 mismatch: prepare.py
+
+C59-failed-archived-regression-log
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C59-failed-archived-regression-log --skip-git-status
+exit=1
+verification failed: archived validation log differs from d9ef20cb: verify-regressions-windows.log
+
+C60-swapped-cli-stdout
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C60-swapped-cli-stdout --skip-git-status
+exit=1
+verification failed: inventory-entries: CLI stdout differs from the archived request
+
+C60-swapped-fresh-cli-stdout
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C60-swapped-fresh-cli-stdout --skip-git-status
+exit=1
+verification failed: inventory-entries: CLI response does not match the recorded request
+
+C60-extra-exe-argument
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C60-extra-exe-argument --skip-git-status
+exit=1
+verification failed: baseline-hit: executable run record mismatch
+
+C60-published-rejection
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C60-published-rejection --skip-git-status
+exit=1
+verification failed: inventory-bytes: error response mismatch
+
+C61-checkout-production-diff
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C61-checkout-production-diff --skip-git-status
+exit=1
+verification failed: recorded checkout_head 2e620d96eda67ad84ffadf9f42f412ade4ad9a1c: unavailable or differs in production inputs
+
+C61-invalid-historical-disk-manifest-hash
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C61-invalid-historical-disk-manifest-hash --skip-git-status
+exit=1
+verification failed: original manifest disk SHA-256 mismatch
+
+C61-synthetic-fresh-receipt
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C61-synthetic-fresh-receipt --skip-git-status
+exit=0
+{"archive_sha256": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9", "artifacts_hashed": 41, "baseline_exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2", "baseline_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9", "batch": "23C-R8-WIN-INVENTORY", "cases": 6, "core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f", "fixed_totals": {"bytes": 955074140, "depth": 1, "directories": 3, "files": 665, "nodes": 668}, "git_check": "input-commits-ok-worktree-status-and-diff-skipped", "head": "23fb94a53fcea5f853c281175b1baee39d0b54e9", "identity_core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f", "live": {"reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal cannot be verified from this non-Windows host; missing is not treated as pass", "status": "not_run"}, "offline": {"status": "ok"}, "status": "ok", "supporting_artifacts_hashed": 4}
+
+C62-wrong-cleanup-snapshot
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C62-wrong-cleanup-snapshot --skip-git-status
+exit=1
+verification failed: cleanup path snapshot mismatch
+
+C63-missing-bun-pid
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C63-missing-bun-pid --skip-git-status
+exit=1
+verification failed: baseline-miss: Bun PID is missing or has the wrong executable
+
+C63-modified-process-sample
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C63-modified-process-sample --skip-git-status
+exit=1
+verification failed: baseline-miss: sampled process evidence differs from the archived record
+
+C63-empty-not-run
++ /usr/bin/python3 -B /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C63-empty-not-run --skip-git-status
+exit=1
+verification failed: summary not_run keys or explanations mismatch
+
+C61-probe-checkout-guard
+accepted clean LF evidence checkout d9ef20cb9f247f40165d615f0a172bb1bb79af4c
+
+C61-equivalent-clean-lf-checkout
++ /usr/bin/python3 -B /tmp/xiao-r8-win-regressions-rh8k9sme/lf-checkout/docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --receipt /tmp/xiao-r8-win-regressions-rh8k9sme/C61-equivalent-clean-lf-checkout --skip-git-status
+exit=0
+{"archive_sha256": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9", "artifacts_hashed": 41, "baseline_exe_sha256": "0a94391c09936e7e04cf9098519cfb353f2236a01894546397591222de8101b2", "baseline_identity_sha256": "c5894847ac8d1453849cee99cd82e067065fcd36c24bc7ead827de40259630a9", "batch": "23C-R8-WIN-INVENTORY", "cases": 6, "core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f", "fixed_totals": {"bytes": 955074140, "depth": 1, "directories": 3, "files": 665, "nodes": 668}, "git_check": "input-commits-ok-worktree-status-and-diff-skipped", "head": "23fb94a53fcea5f853c281175b1baee39d0b54e9", "identity_core_sha256": "790596eaa8fd6f108486701ca42d2804122fc507c442e72bc9a097439375733f", "live": {"reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal cannot be verified from this non-Windows host; missing is not treated as pass", "status": "not_run"}, "offline": {"status": "ok"}, "status": "ok", "supporting_artifacts_hashed": 19}
+
+C62-probe-preflight-cleanup
++ /usr/bin/python3 -B -c 'from pathlib import Path; import sys; from probe import run_probe; run_probe(Path(sys.argv[1]), Path(sys.argv[2]))' /tmp/xiao-r8-win-regressions-rh8k9sme/xiao-r8-win-inventory-39493496 /tmp/xiao-r8-win-regressions-rh8k9sme/C62-probe-preflight-cleanup
+exit=1
+preflight rejected the existing receipt; run_dir_absent=true; receipt intact
+
+49 cases met their expected results; temporary receipts removed

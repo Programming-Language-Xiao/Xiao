@@ -33,6 +33,7 @@ MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json"
 SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
 CLI = "cli/ts/src/main.ts"
 ARCHIVE_PATHS = [".cargo/config.toml", "core/rust", "stdlib"]
+PRODUCTION_INPUTS = [*ARCHIVE_PATHS, "cli/ts", "package.json", "bun.lock", SOURCE]
 ARCHIVE_GIT_CONFIG = ["-c", "core.autocrlf=false", "-c", "core.eol=lf"]
 TOOLCHAIN = "1.96.0-x86_64-pc-windows-msvc"
 CARGO_ARGS = [
@@ -64,11 +65,18 @@ RSS_INTERVAL = 0.025
 MAGIC = b"XIAO-OBF-V1\0"
 TOOL_ENV = {"clang": "XIAO_CLANG", "llvm-as": "XIAO_LLVM_AS", "llc": "XIAO_LLC", "opt": "XIAO_OPT"}
 SPARSE_NAME = "sparse-2gib-plus-1.bin"
+RUN_NAME = r"xiao-r8-win-inventory-[0-9a-f]{8}"
 EMPTY_SHA = hashlib.sha256(b"").hexdigest()
-
-if not __debug__:
-    raise RuntimeError("Run the evidence scripts with assertions enabled")
-
+RECEIPT_SCRIPTS = ("probe.py", "prepare.py", "verify.py", "verify-regressions.py")
+NOT_RUN = {
+    "roots-64": "Requires a separate candidate core built from a 64-root manifest; not constructed; entries-depth-admit covers the same-core allowed side.",
+    "roots-65": "Requires a separate candidate core built from a 65-root manifest; not constructed.",
+    "inventory-bytes-content-read": "Sparse fixture is rejected on metadata length before content read; no >2 GiB content read path is exercised.",
+    "rss-hard-ceiling": "Process working-set polling only (lower bound); no hard ceiling measured.",
+    "blocking-io-interruption": "No blocked filesystem syscall fixture is constructed.",
+    "fla": "All cases use the task-specified equivalent -sub form; -fla is not run separately.",
+    "wsl-live-windows-roots": "Live Windows fixed-root recheck runs only on Windows; WSL verify reports not_run.",
+}
 
 def require(condition, message):
     if not condition:
@@ -111,25 +119,38 @@ def git(repo, *argv, timeout=180):
 
 def run_path(path):
     run = Path(path).resolve()
-    require(run.parent == Path("D:/Temp").resolve() and re.fullmatch(r"xiao-r8-win-inventory-[0-9a-f]{8}", run.name),
+    require(run.parent == Path("D:/Temp").resolve() and re.fullmatch(RUN_NAME, run.name),
             f"run dir must be D:/Temp/xiao-r8-win-inventory-<8hex>: {run}")
     return run
 
 
+def check_input_commit(repo, commit, label):
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError(f"{label} must name a full Git commit")
+    try:
+        resolved = git(repo, "rev-parse", "--verify", f"{commit}^{{commit}}").decode().strip()
+        if resolved == commit:
+            git(repo, "diff", "--quiet", "--no-ext-diff", HEAD, commit, "--", *PRODUCTION_INPUTS)
+            return
+    except RuntimeError as error:
+        raise ValueError(f"{label} {commit}: unavailable or differs in production inputs") from error
+    raise ValueError(f"{label} {commit}: expected a commit object")
+
+
 def check_checkout(repo):
     head = git(repo, "rev-parse", "HEAD").decode().strip()
-    require(head == HEAD, f"HEAD mismatch: {head}")
-    branch = git(repo, "branch", "--show-current").decode().strip()
-    require(branch == BRANCH, f"branch mismatch: {branch}")
-    status = git(repo, "status", "--porcelain", "--untracked-files=no").decode()
-    require(not status.strip(), f"tracked working tree is dirty:\n{status}")
-    dirty = subprocess.run(
-        ["git", "-C", str(repo), "diff", "--quiet", HEAD, "--",
-         ".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json", "bun.lock", SOURCE],
-        capture_output=True, timeout=120,
-    )
-    require(dirty.returncode == 0, "production inputs differ from HEAD")
+    check_input_commit(repo, head, "checkout HEAD")
+    git(repo, "-c", "core.safecrlf=false", "diff", "--quiet", "--no-ext-diff",
+        head, "--", *PRODUCTION_INPUTS)
     return head
+
+
+def candidate_manifest_bytes(original, fixture_root):
+    marker = b'  "link_directories": [\n'
+    if b"\r" in original or original.count(marker) != 1:
+        raise ValueError("canonical manifest must be LF with one link_directories insertion marker")
+    fixture_line = b"    " + json.dumps(fixture_root).encode("ascii") + b",\n"
+    return original.replace(marker, marker + fixture_line, 1)
 
 
 def snapshot_receipt(repo, run, candidate):
@@ -139,11 +160,7 @@ def snapshot_receipt(repo, run, candidate):
     require(archive_bytes == canonical_archive, "source.tar is not the canonical LF archive of HEAD")
     original = git(repo, "show", f"{HEAD}:{MANIFEST}")
     require(lf((repo / MANIFEST).read_bytes()) == original, "repository manifest differs from HEAD")
-    require(lf(original) == original and b"\r" not in original, "canonical manifest must be LF")
-    require(original.count(b'  "link_directories": [\n') == 1, "manifest link_directories marker count")
-    fixture_line = b"    " + json.dumps((run / "fixture").as_posix()).encode("ascii") + b",\n"
-    start = b'  "link_directories": [\n'
-    expected_candidate = original.replace(start, start + fixture_line, 1)
+    expected_candidate = candidate_manifest_bytes(original, (run / "fixture").as_posix())
     candidate_bytes = candidate.read_bytes()
     require(b"\r" not in candidate_bytes, "candidate manifest must be LF")
     require(candidate_bytes == expected_candidate, "candidate manifest is not original + prepended fixture root")
@@ -325,7 +342,7 @@ class Sampler:
         return {"sleep_ms": RSS_INTERVAL * 1000, "samples": self.samples,
                 "tree_sampled_peak_bytes": self.peak, "bun_pid": self.root,
                 "observed_read_transfer_bytes": sum(row.get("read_transfer_bytes", 0) for row in rows),
-                "processes": rows}
+                "process_count": len(rows), "processes": rows}
 
     def close_all(self):
         for handle, _ in self.processes.values():
@@ -578,21 +595,10 @@ def parse_build_log(raw_text):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", required=True, type=Path)
-    parser.add_argument("--receipt", required=True, type=Path)
-    args = parser.parse_args()
-    if not __debug__:
-        raise SystemExit("probe.py requires Python without optimization")
-    require(os.name == "nt" and platform.machine().upper() == "AMD64", platform.machine())
-    run, receipt = run_path(args.run_dir), args.receipt.resolve()
-    require(receipt.is_dir(), f"receipt directory must exist: {receipt}")
-    require(receipt != run and run not in receipt.parents, "receipt must not be inside the temporary run dir")
-    require(not (receipt / "summary.json").exists() and not (receipt / "cleanup.json").exists(),
-            f"receipt already has probe output: {receipt}")
+def capture(run, receipt):
+    require(receipt.is_dir() and not any(receipt.iterdir()), f"receipt directory must exist and be empty: {receipt}")
     repo = REPO
-    check_checkout(repo)
+    checkout_head = check_checkout(repo)
     fixture, scratch, core = run / "fixture", run / "tmp", run / "target/debug/xiao-core.exe"
     require(fixture.is_dir() and not list(fixture.iterdir()), f"fixture root must be empty: {fixture}")
     require(file_sha(RUNTIME) == RUNTIME_SHA, f"runtime SHA-256 mismatch: {RUNTIME}")
@@ -656,9 +662,7 @@ def main():
             "fixed roots already exceed inventory budgets")
     fixed_nodes = fixed_totals["nodes"]
 
-    write_json(receipt / "candidate-windows.json", candidate_manifest)
-    require((receipt / "candidate-windows.json").read_bytes() == candidate.read_bytes(),
-            "candidate-windows.json is not byte-identical to the built snapshot manifest")
+    shutil.copyfile(candidate, receipt / "candidate-windows.json")
     write_json(receipt / "fixed-roots.json", fixed)
     (receipt / "build-command.txt").write_bytes(lf((run / "build.cmd").read_bytes()))
     build_log_text = (
@@ -693,14 +697,14 @@ def main():
     bun_version = subprocess.check_output([bun, "--version"], env=env).decode().strip()
 
     summary = {
-        "schema_version": 1,
+        "schema_version": 2,
         "batch": "23C-R8-WIN-INVENTORY",
         "platform": platform.platform(),
         "platform_family": "windows-x86_64",
         "head": HEAD,
         "branch": BRANCH,
         "checkout_path": repo.as_posix(),
-        "checkout_head": check_checkout(repo),
+        "checkout_head": checkout_head,
         "python": platform.python_version(),
         "bun_path": bun,
         "bun": bun_version,
@@ -753,17 +757,9 @@ def main():
                    "observed processes; not path-specific and includes shared tool/DLL/loader and "
                    "memory-mapped/backing I/O. It can exceed 2 GiB even for metadata-only rejections "
                    "and is recorded only as a caveat, not used as a content-read bound."),
-            "process_discovery": "Toolhelp snapshot polled every ~25 ms; handles opened while alive.",
+            "process_discovery": "Toolhelp snapshot with a 25 ms sleep after each scan; handles opened while alive.",
         },
-        "not_run": {
-            "roots-64": "Requires a separate candidate core built from a 64-root manifest; not constructed; entries-depth-admit covers the same-core allowed side.",
-            "roots-65": "Requires a separate candidate core built from a 65-root manifest; not constructed.",
-            "inventory-bytes-content-read": "Sparse fixture is rejected on metadata length before content read; no >2 GiB content read path is exercised.",
-            "rss-hard-ceiling": "Process working-set polling only (lower bound); no hard ceiling measured.",
-            "blocking-io-interruption": "No blocked filesystem syscall fixture is constructed.",
-            "fla": "All cases use the task-specified equivalent -sub form; -fla is not run separately.",
-            "wsl-live-windows-roots": "Live Windows fixed-root recheck runs only on Windows; WSL verify reports not_run.",
-        },
+        "not_run": NOT_RUN,
         "records": [],
         "complete": False,
     }
@@ -830,7 +826,7 @@ def main():
             error = response.get("error") or {}
             code = error.get("code", response.get("code"))
             stage = error.get("phase")
-            row.update(code=code, stage=stage)
+            row.update(code=code, stage=stage, request_id=response["request_id"])
             if exe.is_file():
                 result = subprocess.run([str(exe)], cwd=work, env=case_env, capture_output=True, timeout=15)
                 (receipt / f"{name}.run.stdout.log").write_bytes(lf(result.stdout))
@@ -1093,7 +1089,7 @@ def main():
             cleanup["removal_error"] = repr(error)
         leftovers = sorted(
             path.as_posix() for path in Path("D:/Temp").iterdir()
-            if path.name.startswith("xiao-r8-win-inventory-")
+            if re.fullmatch(RUN_NAME, path.name)
         )
         cleanup.update(
             removed=not run.exists(),
@@ -1126,18 +1122,40 @@ def main():
                 require(b"\r" not in path.read_bytes(), f"CR found in evidence file: {name}")
                 artifacts[name] = file_sha(path)
         summary["artifacts"] = artifacts
-        scripts = {}
-        for name in ("probe.py", "prepare.py"):
-            path = Path(__file__).resolve().parent / name
-            if path.is_file():
-                scripts[name] = file_sha(path)
-        summary["scripts"] = scripts
+        supporting = {}
+        for name in RECEIPT_SCRIPTS:
+            copy = receipt / name
+            shutil.copyfile(Path(__file__).with_name(name), copy)
+            supporting[name] = file_sha(copy)
+        summary["supporting_artifacts"] = supporting
+        summary["scripts"] = {name: supporting[name] for name in ("probe.py", "prepare.py")}
         summary["complete"] = bool(body_ok and cleanup["removed"]
                                    and not cleanup["leftover_temp_directories"])
         save()
         if body_ok:
             require(cleanup["removed"] and not cleanup["leftover_temp_directories"],
                     f"cleanup incomplete: {cleanup}")
+
+
+def run_probe(run, receipt):
+    require(receipt != run and run not in receipt.parents, "receipt must not be inside the temporary run dir")
+    try:
+        capture(run, receipt)
+    finally:
+        # The capture's receipt writer also cleans up once case recording starts.
+        # Cover earlier failures, before there is a summary to write.
+        remove_tree(run)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", required=True, type=Path)
+    parser.add_argument("--receipt", required=True, type=Path)
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("probe.py requires Python without optimization")
+    require(os.name == "nt" and platform.machine().upper() == "AMD64", platform.machine())
+    run_probe(run_path(args.run_dir), args.receipt.resolve())
 
 
 if __name__ == "__main__":

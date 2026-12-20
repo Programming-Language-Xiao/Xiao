@@ -12,7 +12,7 @@ import hashlib
 import io
 import json
 import platform
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import shutil
 import subprocess
@@ -21,9 +21,20 @@ import tarfile
 
 sys.dont_write_bytecode = True
 
+from prepare import VCVARS, build_script
+from probe import (
+    NOT_RUN,
+    PRODUCTION_INPUTS,
+    RECEIPT_SCRIPTS,
+    RUN_NAME,
+    candidate_manifest_bytes,
+    check_input_commit,
+)
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 HEAD = "23fb94a53fcea5f853c281175b1baee39d0b54e9"
+EVIDENCE_COMMIT = "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
 BRANCH = "codex/23a-ollvm-probe"
 MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json"
 SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
@@ -64,17 +75,21 @@ PATH_ENV_KEYS = {
     "XIAO_CORE_PATH", "XIAO_RUNTIME_LIBRARY", "XIAO_CLANG", "XIAO_LLVM_AS", "XIAO_LLC",
     "XIAO_OPT", "TEMP", "TMP", "XIAO_HOME", "path_prefix",
 }
-EVIDENCE_FIXED = {
-    ".gitattributes", "probe.py", "prepare.py", "verify.py", "verify-regressions.py",
-    "README.md", "commands.md", "summary.json", "cleanup.json",
-    "candidate-windows.json", "fixed-roots.json", "build-command.txt", "windows-core-build.log",
+ARCHIVED_LOGS = {
     "check-docs.log", "check-usedocs.log", "check-layout.log", "diff-check.log",
     "git-head.log", "git-status.log", "python-syntax-windows.log", "python-syntax-wsl.log",
     "verify-windows.log", "verify-wsl.log",
     "verify-regressions-windows.log", "verify-regressions-wsl.log",
 }
-REQUIRED_EVIDENCE = EVIDENCE_FIXED - {"verify-windows.log", "verify-wsl.log",
-                                       "verify-regressions-windows.log", "verify-regressions-wsl.log"}
+ARCHIVED_SUPPORT = ARCHIVED_LOGS | set(RECEIPT_SCRIPTS) | {".gitattributes", "README.md", "commands.md"}
+FIX16_LOGS = {
+    "verify-fix16-windows.log", "verify-fix16-wsl.log", "verify-fix16-gates.log",
+    "verify-fix16-regressions-windows.log", "verify-fix16-regressions-wsl.log",
+}
+REVIEW_FILES = {
+    "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+    "docs/DevDocs/assets/23b/entry-20261213/review/review.json",
+}
 
 
 def require(condition, message):
@@ -103,6 +118,17 @@ def load(path):
     return json.loads(Path(path).read_bytes())
 
 
+def unique_json(data):
+    def unique_object(pairs):
+        value = {}
+        for key, entry in pairs:
+            require(key not in value, f"duplicate JSON key: {key}")
+            value[key] = entry
+        return value
+
+    return json.loads(data, object_pairs_hook=unique_object)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
@@ -120,6 +146,10 @@ def git(repo, *argv, timeout=240):
     require(result.returncode == 0, f"git {' '.join(argv[:6])} failed: "
             f"{result.stderr.decode('utf-8', 'replace')[:200]}")
     return result.stdout
+
+
+def archived_evidence(name):
+    return git(REPO, "show", f"{EVIDENCE_COMMIT}:{HERE.relative_to(REPO).as_posix()}/{name}")
 
 
 def totals(entries):
@@ -155,7 +185,7 @@ def windows_inventory(root):
     return sorted(entries, key=lambda entry: entry["name"])
 
 
-def check_artifacts_and_files(receipt, summary):
+def check_artifacts_and_files(receipt, summary, historical):
     expected_artifacts = {"candidate-windows.json", "fixed-roots.json", "build-command.txt",
                           "windows-core-build.log", "cleanup.json"}
     for record in summary.get("records", []):
@@ -163,39 +193,48 @@ def check_artifacts_and_files(receipt, summary):
         for suffix in (".fixture.json", ".stdout.log", ".stderr.log",
                        ".run.stdout.log", ".run.stderr.log"):
             expected_artifacts.add(case + suffix)
-        for key in ("identity_file", "cache_receipt"):
-            if record.get(key):
-                expected_artifacts.add(record[key])
+        if case in SUCCESS_CASES:
+            for key, suffix in (("identity_file", ".identity.json"), ("cache_receipt", ".success.json")):
+                name = record.get(key)
+                require(name in (case + suffix, case + suffix + ".gz.b64"), f"{case}: invalid {key} filename")
+                expected_artifacts.add(name)
     index = summary.get("artifacts")
     require(isinstance(index, dict), "summary artifacts index missing")
     require(set(index) == expected_artifacts,
             f"artifact index set mismatch: missing={sorted(expected_artifacts - set(index))} "
             f"extra={sorted(set(index) - expected_artifacts)}")
+    supporting = summary.get("supporting_artifacts")
+    require(isinstance(supporting, dict), "supporting artifacts index missing")
+    support_names = set(supporting)
+    if historical:
+        require(support_names in (ARCHIVED_SUPPORT, ARCHIVED_SUPPORT | FIX16_LOGS),
+                "archived supporting artifacts index set mismatch")
+    else:
+        require(support_names == set(RECEIPT_SCRIPTS), "capture supporting artifacts index set mismatch")
     actual = {}
-    for path in receipt.rglob("*"):
-        require(not path.is_symlink(), f"symlink in receipt: {path.name}")
-        if path.is_dir():
-            require(path.name != "__pycache__", f"unexpected __pycache__ in receipt: {path}")
-            continue
+    for path in receipt.iterdir():
+        require(path.is_file() and not path.is_symlink(), f"unexpected entry in receipt: {path.name}")
         data = path.read_bytes()
         require(len(data) < EVIDENCE_LIMIT, f"evidence file too large: {path.name} ({len(data)})")
         require(b"\r" not in data, f"CR byte found in evidence file: {path.name}")
         actual[path.name] = path
-    allowed = set(EVIDENCE_FIXED) | expected_artifacts | {
-        f"{case}{kind}" for case in CASE_ORDER
-        for kind in (".identity.json", ".identity.json.gz.b64", ".success.json", ".success.json.gz.b64")
-    }
+    allowed = {"summary.json"} | set(index) | support_names
     unexpected = set(actual) - allowed
     require(not unexpected, f"unexpected evidence files: {sorted(unexpected)}")
-    missing = REQUIRED_EVIDENCE - set(actual)
+    missing = support_names - set(actual)
     require(not missing, f"missing required evidence files: {sorted(missing)}")
     for name, digest_value in index.items():
         require(name in actual, f"indexed artifact missing: {name}")
         require(sha256(receipt / name) == digest_value, f"artifact SHA-256 mismatch: {name}")
-    scripts = summary.get("scripts")
-    expected_scripts = {name: sha256(HERE / name)
-                        for name in ("probe.py", "prepare.py")}
-    require(scripts == expected_scripts, "recorded script SHA-256 values do not match current scripts")
+    expected_scripts = (historical["scripts"] if historical else
+                        {name: supporting[name] for name in ("probe.py", "prepare.py")})
+    require(summary.get("scripts") == expected_scripts, "recorded capture script SHA-256 values mismatch")
+    for name in RECEIPT_SCRIPTS:
+        require(sha256(actual[name]) == supporting[name] == sha256(HERE / name),
+                f"receipt script SHA-256 mismatch: {name}")
+    if historical is None:
+        return
+
     for name, kind in (("check-docs.log", "docs"), ("check-usedocs.log", "usedocs"),
                        ("check-layout.log", "layout")):
         lines = actual[name].read_text(encoding="utf-8").splitlines()
@@ -211,7 +250,11 @@ def check_artifacts_and_files(receipt, summary):
         if line.strip():
             require(allowed_status_line(line),
                     f"git-status.log contains unexpected line: {line!r}")
-    return actual
+    for name in sorted(ARCHIVED_LOGS):
+        require(actual[name].read_bytes() == archived_evidence(name),
+                f"archived validation log differs from {EVIDENCE_COMMIT[:8]}: {name}")
+    for name in sorted(support_names - set(RECEIPT_SCRIPTS)):
+        require(sha256(actual[name]) == supporting[name], f"supporting artifact SHA-256 mismatch: {name}")
 
 
 def allowed_status_line(line):
@@ -226,44 +269,37 @@ def allowed_status_line(line):
     return False
 
 
-def check_git(receipt, summary, skip_git_status):
+def check_git(summary, skip_git_status):
     git_bin = shutil.which("git")
     require(git_bin, "git executable not found")
     head = git(REPO, "rev-parse", "HEAD").decode().strip()
-    lineage = subprocess.run(
-        ["git", "-C", str(REPO), "merge-base", "--is-ancestor", HEAD, head],
-        capture_output=True, timeout=60,
-    )
-    require(lineage.returncode == 0,
-            f"repository HEAD {head} is not the pinned commit or a descendant of {HEAD}")
-    stored_status = (receipt / "git-status.log").read_text(encoding="utf-8")
-    stored_lines = [line for line in stored_status.splitlines() if line.strip()]
-    for line in stored_lines:
-        require(allowed_status_line(line), f"git-status.log contains unexpected line: {line!r}")
+    check_input_commit(REPO, head, "current HEAD")
+    if summary.get("checkout_head") != head:
+        check_input_commit(REPO, summary.get("checkout_head"), "recorded checkout_head")
     if skip_git_status:
-        return "head-lineage-ok-status-and-diff-skipped-by-flag"
-    production = [".cargo/config.toml", "core/rust", "stdlib", "cli/ts", "package.json",
-                  "bun.lock", SOURCE]
-    for label, target in (("working tree", "HEAD"), ("pinned source", HEAD)):
-        diff = subprocess.run(
-            ["git", "-C", str(REPO), "diff", "--quiet", target, "--", *production],
-            capture_output=True, timeout=240,
-        )
-        require(diff.returncode == 0, f"production inputs differ from {label}")
+        return "input-commits-ok-worktree-status-and-diff-skipped"
+    diff = subprocess.run(
+        ["git", "-C", str(REPO), "-c", "core.safecrlf=false", "diff", "--quiet",
+         "--no-ext-diff", head, "--", *PRODUCTION_INPUTS],
+        capture_output=True, timeout=240,
+    )
+    require(diff.returncode == 0, "production inputs differ from working tree")
     status = git(REPO, "status", "--short").decode("utf-8", "replace")
     lines = [line for line in status.splitlines() if line.strip()]
     for line in lines:
-        require(allowed_status_line(line), f"git status contains unexpected change: {line!r}")
-    return "head-lineage-ok-clean-production-and-only-evidence-and-codex-tmp-status"
+        require(allowed_status_line(line) or (line.startswith(" M ") and line[3:] in REVIEW_FILES),
+                f"git status contains unexpected change: {line!r}")
+    return "input-commits-and-working-tree-ok"
 
 
 def check_snapshot_and_manifest(receipt, summary):
     archive = git(REPO, *ARCHIVE_GIT_CONFIG, "archive", "--format=tar", HEAD, "--", *ARCHIVE_PATHS)
     archive_sha = sha(archive)
     manifest_bytes = git(REPO, "show", f"{HEAD}:{MANIFEST}")
-    require(lf((REPO / MANIFEST).read_bytes()) == manifest_bytes,
+    crlf_manifest = manifest_bytes.replace(b"\n", b"\r\n")
+    require((REPO / MANIFEST).read_bytes() in (manifest_bytes, crlf_manifest),
             "repository manifest differs from HEAD")
-    manifest = json.loads(manifest_bytes)
+    manifest = unique_json(manifest_bytes)
     snapshot = summary.get("snapshot", {})
     require(snapshot.get("head") == HEAD, "snapshot head mismatch")
     require(snapshot.get("archive_sha256") == archive_sha
@@ -279,7 +315,7 @@ def check_snapshot_and_manifest(receipt, summary):
             "original CRLF archive SHA-256 mismatch")
     require(snapshot.get("original_manifest_sha256") == sha(manifest_bytes),
             "original manifest LF SHA-256 mismatch")
-    require(snapshot.get("original_manifest_disk_sha256") == sha256(REPO / MANIFEST),
+    require(snapshot.get("original_manifest_disk_sha256") in (sha(manifest_bytes), sha(crlf_manifest)),
             "original manifest disk SHA-256 mismatch")
     require(snapshot.get("line_endings") == "LF", "snapshot line endings must be LF")
     require(summary.get("fixed_manifest_sha256") == sha(manifest_bytes),
@@ -298,13 +334,15 @@ def check_snapshot_and_manifest(receipt, summary):
             "candidate manifest SHA-256 mismatch")
     require(sha(lf(candidate_bytes)) == snapshot.get("candidate_manifest_lf_sha256"),
             "candidate manifest LF SHA-256 mismatch")
-    candidate = json.loads(candidate_bytes)
+    candidate = unique_json(candidate_bytes)
     run_dir = summary.get("run_dir", "")
     fixture_root = run_dir + "/fixture"
     expected_candidate = dict(manifest, link_directories=[fixture_root, *fixed_roots])
     changed = sorted(key for key in set(manifest) | set(candidate) if manifest.get(key) != candidate.get(key))
     require(changed == ["link_directories"], f"candidate manifest changed fields: {changed}")
     require(candidate == expected_candidate, "candidate manifest differs from expected fixture-root prepend")
+    require(candidate_bytes == candidate_manifest_bytes(manifest_bytes, fixture_root),
+            "candidate manifest bytes differ from pinned manifest with the fixture-root line inserted")
     manifest_diff = summary.get("manifest_diff", {})
     require(manifest_diff.get("only_field") == "link_directories"
             and manifest_diff.get("original") == fixed_roots
@@ -316,7 +354,7 @@ def check_snapshot_and_manifest(receipt, summary):
     return manifest, candidate, fixed_roots, archive_sha
 
 
-def check_fixed_roots(receipt, summary, manifest, fixed_roots):
+def check_fixed_roots(receipt, summary, fixed_roots):
     path = receipt / "fixed-roots.json"
     fixed = load(path)
     require(isinstance(fixed, list) and len(fixed) == len(fixed_roots),
@@ -330,12 +368,16 @@ def check_fixed_roots(receipt, summary, manifest, fixed_roots):
         require(isinstance(entries, list) and entries == sorted(entries, key=lambda entry: entry["name"]),
                 f"fixed-roots entries not sorted: {root}")
         names = [entry["name"] for entry in entries]
-        require(len(names) == len(set(names)), f"duplicate fixed-root entry: {root}")
+        require(len(names) == len({name.casefold() for name in names}), f"duplicate fixed-root entry: {root}")
+        directories = {PurePosixPath(entry["name"]) for entry in entries if entry["bytes"] is None}
         for entry in entries:
             require(set(entry) == {"name", "bytes"}, f"invalid fixed-root entry: {entry}")
             name = entry["name"]
             pure = PurePosixPath(name)
-            require(not pure.is_absolute() and ".." not in pure.parts and name != "", f"unsafe fixed name: {name}")
+            require(not PureWindowsPath(name).anchor and "\\" not in name and pure.parts
+                    and ".." not in pure.parts and pure.as_posix() == name, f"unsafe fixed name: {name}")
+            require(pure.parent == PurePosixPath(".") or pure.parent in directories,
+                    f"fixed-root missing parent directory: {root}/{name}")
             require(entry["bytes"] is None or (type(entry["bytes"]) is int and entry["bytes"] >= 0),
                     f"invalid fixed-root size: {entry}")
         recalculated = totals(entries)
@@ -362,7 +404,41 @@ def check_fixed_roots(receipt, summary, manifest, fixed_roots):
     return fixed
 
 
-def check_inputs_and_build(receipt, summary, manifest):
+def check_build_output(raw, run_dir, fields, warmup):
+    lines = raw.splitlines()
+    vc_bin = (PureWindowsPath(VCVARS.as_posix()).parents[2] / "Tools" / "MSVC" /
+              fields["toolchain_vctools"] / "bin" / "Hostx64" / "x64")
+    require(lines[0] == f"source_head {HEAD}" and lines[-1] == "cargo_exit 0",
+            "build output source HEAD or cargo exit mismatch")
+    expected = (
+        ("source_head ", f"source_head {HEAD}"),
+        ("[vcvarsall.bat]", "[vcvarsall.bat] Environment initialized for: 'x64'"),
+        ("VCToolsVersion=", f"VCToolsVersion={fields['toolchain_vctools']}"),
+        ("WindowsSDKVersion=", "WindowsSDKVersion=" + fields["toolchain_windows_sdk"] + "\\"),
+        ("Cargo target: ", f"Cargo target: {PureWindowsPath(run_dir) / 'target'}"),
+        ("clang version ", warmup["clang"]["first_line"]),
+        ("Target: ", "Target: x86_64-pc-windows-msvc"),
+        ("InstalledDir: ", f"InstalledDir: {PureWindowsPath(LLVM_DIR) / 'bin'}"),
+        ("rustc ", fields["toolchain_rustc"]),
+        ("commit-hash: ", "commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96"),
+        ("host: ", "host: x86_64-pc-windows-msvc"),
+        ("release: ", "release: 1.96.0"),
+        ("LLVM version: ", "LLVM version: 22.1.2"),
+        ("cargo_exit ", "cargo_exit 0"),
+    )
+    for prefix, value in expected:
+        require([line for line in lines if line.startswith(prefix)] == [value],
+                f"build output {prefix.strip()} mismatch")
+    require(lines.count("23.1.7") == 1, "build output llvm-config version mismatch")
+    require(str(vc_bin / "link.exe") in lines and str(vc_bin / "cl.exe") in lines,
+            "build output MSVC linker/compiler paths mismatch")
+    require(sum(bool(re.fullmatch(r"\s+Finished .+ profile \[optimized \+ debuginfo\] target\(s\) in .+", line))
+                for line in lines) == 1, "build output lacks successful Cargo completion")
+    require("Compiling xiao-codegen-llvm" in raw or "Fresh xiao-codegen-llvm" in raw,
+            "build output does not mention xiao-codegen-llvm")
+
+
+def check_inputs_and_build(receipt, summary, manifest, historical):
     materials = {}
     for item in manifest["files"]:
         materials[item["path"]] = item["sha256"]
@@ -391,6 +467,12 @@ def check_inputs_and_build(receipt, summary, manifest):
             "invalid build elapsed time")
     require(build.get("argv") == CARGO_ARGS, "build argv mismatch")
     run_dir = summary["run_dir"]
+    command = build.get("command")
+    require(isinstance(command, list) and len(command) == 4
+            and PureWindowsPath(command[0]).is_absolute()
+            and PureWindowsPath(command[0]).name.lower() == "cmd.exe"
+            and command[1:3] == ["/d", "/c"] and norm(command[3]) == run_dir + "/build.cmd",
+            "build wrapper argv mismatch")
     require(norm(build.get("cwd", "")) == run_dir + "/source", "build cwd mismatch")
     require(norm(build.get("target_dir", "")) == run_dir + "/target", "build target_dir mismatch")
     require(build.get("target_mode") == "isolated", "build target_mode must be isolated")
@@ -409,7 +491,7 @@ def check_inputs_and_build(receipt, summary, manifest):
     log_bytes = (receipt / "windows-core-build.log").read_bytes()
     log_text = log_bytes.decode("utf-8")
     header, sep, raw = log_text.partition("--- build output (LF-normalized) ---\n")
-    require(sep == sep and raw, "build log header separator missing")
+    require(sep and raw, "build log header separator missing")
     lines = header.splitlines()
     expected_lines = [
         "batch 23C-R8-WIN-INVENTORY",
@@ -431,12 +513,9 @@ def check_inputs_and_build(receipt, summary, manifest):
     for line in lines[len(expected_lines):]:
         key, _, value = line.partition(" ")
         fields[key] = value
-    require(set(fields) == {"toolchain_vctools", "toolchain_windows_sdk",
-                            "toolchain_clang", "toolchain_rustc"}, f"build log toolchain header keys: {fields}")
-    require("Finished" in raw and "cargo_exit 0" in raw and f"source_head {HEAD}" in raw,
-            "build output lacks successful cargo markers")
-    require("Compiling xiao-codegen-llvm" in raw or "Fresh xiao-codegen-llvm" in raw,
-            "build output does not mention xiao-codegen-llvm")
+    require(len(lines) == len(expected_lines) + 4
+            and set(fields) == {"toolchain_vctools", "toolchain_windows_sdk",
+                                "toolchain_clang", "toolchain_rustc"}, f"build log toolchain header keys: {fields}")
     toolchain = summary.get("toolchain", {})
     require(toolchain.get("llvm") == "23.1.7" and toolchain.get("clang") == fields["toolchain_clang"],
             "toolchain clang mismatch")
@@ -445,7 +524,7 @@ def check_inputs_and_build(receipt, summary, manifest):
     require(toolchain.get("windows_sdk") == fields["toolchain_windows_sdk"],
             "toolchain Windows SDK mismatch")
     require(toolchain.get("rustc") == fields["toolchain_rustc"]
-            and toolchain["rustc"].startswith("rustc 1.96.0 "),
+            == "rustc 1.96.0 (ac68faa20 2026-05-25)",
             "toolchain rustc mismatch")
     require(toolchain.get("bun") == summary.get("bun")
             and toolchain.get("python") == summary.get("python"), "toolchain bun/python mismatch")
@@ -459,19 +538,20 @@ def check_inputs_and_build(receipt, summary, manifest):
         require(isinstance(record, dict) and record.get("exit") == 0
                 and isinstance(record.get("elapsed_seconds"), (int, float))
                 and record["elapsed_seconds"] > 0, f"warmup record invalid: {key}")
-    require(warmup["clang"]["version"] == "23.1.7" and warmup["llc"]["version"] == "23.1.7"
-            and warmup["opt"]["version"] == "23.1.7" and warmup["linker"]["version"] == "23.1.7",
+    require(all(warmup[key]["version"] == "23.1.7" for key in ("clang", "llvm-as", "llc", "opt", "linker")),
             "warmup LLVM tool version mismatch")
+    require(warmup["clang"]["first_line"].startswith("clang version 23.1.7 "), "warmup clang output mismatch")
     require(warmup["rustc"]["version"] == toolchain["rustc"], "warmup rustc version mismatch")
     require(toolchain.get("llc") == "23.1.7" and toolchain.get("opt") == "23.1.7"
             and toolchain.get("linker") == "23.1.7", "summary toolchain LLVM tools mismatch")
-    cmd_text = (receipt / "build-command.txt").read_text(encoding="utf-8")
-    require(f"echo source_head {HEAD}" in cmd_text, "build-command.txt lacks source_head")
-    require(f'set "CARGO_TARGET_DIR={run_dir}/target"' in cmd_text.replace("\\", "/"),
-            "build-command.txt target dir mismatch")
-    require("cargo +1.96.0-x86_64-pc-windows-msvc build --locked --offline" in cmd_text,
-            "build-command.txt cargo argv mismatch")
-    require("vcvars64.bat" in cmd_text, "build-command.txt lacks vcvars64")
+    command_bytes = (receipt / "build-command.txt").read_bytes()
+    require(command_bytes == lf(build_script(run_dir)), "build-command.txt differs from expected build script")
+    check_build_output(raw, run_dir, fields, warmup)
+    if historical:
+        require(sha(log_bytes) == historical["artifacts"]["windows-core-build.log"],
+                "raw build log differs from the archived execution")
+        require(sha(command_bytes) == historical["artifacts"]["build-command.txt"],
+                "build command differs from the archived execution")
     return tools
 
 
@@ -589,7 +669,7 @@ def check_fixture(receipt, case, row, fixed_nodes):
                 f"{case}: fixture metadata mismatch")
 
 
-def check_resources(case, row, require_core):
+def check_resources(case, row, bun, live_capture):
     resources = row.get("resources")
     require(isinstance(resources, dict), f"{case}: resources missing")
     require(resources.get("sleep_ms") == 25.0, f"{case}: RSS interval mismatch")
@@ -597,21 +677,37 @@ def check_resources(case, row, require_core):
             f"{case}: no RSS samples")
     require(type(resources.get("tree_sampled_peak_bytes")) is int
             and resources["tree_sampled_peak_bytes"] > 0, f"{case}: invalid RSS peak")
-    require(type(resources.get("bun_pid")) is int and resources["bun_pid"] > 0,
+    bun_pid = resources.get("bun_pid")
+    require(type(bun_pid) is int and bun_pid > 0,
             f"{case}: invalid bun pid")
     require(type(resources.get("observed_read_transfer_bytes")) is int
             and resources["observed_read_transfer_bytes"] >= 0, f"{case}: invalid read transfer counter")
     processes = resources.get("processes")
     require(isinstance(processes, list) and processes, f"{case}: process list empty")
+    pids = {}
     for proc in processes:
         require(isinstance(proc, dict) and type(proc.get("pid")) is int and proc["pid"] > 0
-                and isinstance(proc.get("exe"), str), f"{case}: invalid process record")
+                and isinstance(proc.get("exe"), str) and proc["exe"]
+                and set(proc) <= {"pid", "exe", "peak_working_set_bytes", "read_operations", "read_transfer_bytes"}
+                and ("read_operations" in proc) == ("read_transfer_bytes" in proc),
+                f"{case}: invalid process record")
+        require(proc["pid"] not in pids, f"{case}: duplicate observed PID {proc['pid']}")
+        pids[proc["pid"]] = PureWindowsPath(proc["exe"]).name.lower()
         for key in ("peak_working_set_bytes", "read_operations", "read_transfer_bytes"):
             if key in proc:
                 require(type(proc[key]) is int and proc[key] >= 0,
                         f"{case}: invalid process counter {key}")
-    if require_core:
-        require(any(Path(proc["exe"]).name.lower() == "xiao-core.exe" for proc in processes),
+    require(pids.get(bun_pid) == PureWindowsPath(bun).name.lower(),
+            f"{case}: Bun PID is missing or has the wrong executable")
+    require(list(pids) == sorted(pids), f"{case}: process list PID order mismatch")
+    if live_capture:
+        require(resources.get("process_count") == len(pids), f"{case}: process count mismatch")
+    require(sum(proc.get("read_transfer_bytes", 0) for proc in processes) ==
+            resources["observed_read_transfer_bytes"], f"{case}: process read counters differ from their aggregate")
+    require(resources["tree_sampled_peak_bytes"] <= sum(proc.get("peak_working_set_bytes", 0) for proc in processes),
+            f"{case}: sampled tree peak exceeds the observed process peaks")
+    if case not in REJECTIONS:
+        require("xiao-core.exe" in pids.values(),
                 f"{case}: candidate core process was not observed")
     require(0 < row["elapsed_seconds"] < 380, f"{case}: invalid elapsed_seconds")
 
@@ -652,18 +748,24 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
     check_state(row["before"], f"{case} before")
     check_state(row["after"], f"{case} after")
     check_fixture(receipt, case, row, fixed_nodes)
-    check_resources(case, row, case not in REJECTIONS)
+    check_resources(case, row, summary["bun_path"], summary["schema_version"] == 2)
     require(0 < row["elapsed_seconds"], f"{case}: elapsed must be positive")
 
     stdout_bytes = (receipt / f"{case}.stdout.log").read_bytes()
     stderr_bytes = (receipt / f"{case}.stderr.log").read_bytes()
     require(stderr_bytes == b"", f"{case}: CLI stderr must be empty")
-    response = json.loads(stdout_bytes.decode("utf-8"))
+    response = unique_json(stdout_bytes)
+    request_id = response.get("request_id")
+    require(isinstance(request_id, str) and re.fullmatch(r"build-[a-z0-9]+-[a-z0-9]+", request_id),
+            f"{case}: invalid CLI request ID")
+    if summary["schema_version"] == 2:
+        require(request_id == row.get("request_id"), f"{case}: CLI response does not match the recorded request")
     require(response.get("exit_code") == row["exit"], f"{case}: CLI exit mismatch")
     run = row.get("run")
     require(isinstance(run, dict) and set(run) == {"argv", "exit", "stdout_hex", "stderr_hex"},
             f"{case}: run record shape mismatch")
-    require(norm(run["argv"][0]) == expected_cwd + "/" + OUTPUT_NAME and run["exit"] == 0
+    require(isinstance(run["argv"], list) and len(run["argv"]) == 1
+            and norm(run["argv"][0]) == expected_cwd + "/" + OUTPUT_NAME and run["exit"] == 0
             and run["stdout_hex"] == "310a" and run["stderr_hex"] == "",
             f"{case}: executable run record mismatch")
     require((receipt / f"{case}.run.stdout.log").read_bytes() == bytes.fromhex(run["stdout_hex"]),
@@ -676,8 +778,15 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
         require(row.get("status") == "rejected", f"{case}: status must be rejected")
         require((row["exit"], row.get("code"), row.get("stage")) == (2, "X11-CLI-OBF-007", expected_stage),
                 f"{case}: rejection exit/code/stage mismatch")
-        require(response.get("type") == "error" and response.get("error", {}).get("code") == "X11-CLI-OBF-007"
-                and response["error"].get("phase") == expected_stage,
+        error = response.get("error")
+        require(set(response) == {"type", "request_id", "error", "report", "exit_code"}
+                and response.get("type") == "error" and response["report"] is None
+                and isinstance(error, dict)
+                and set(error) == {"code", "message_id", "message", "text", "phase", "next_step", "details"}
+                and error["code"] == "X11-CLI-OBF-007" and error["phase"] == expected_stage
+                and error["message_id"] == "x11.driver.native_build"
+                and isinstance(error["message"], str) and error["message"].strip()
+                and error["text"] == error["message"] and error["next_step"] is None and error["details"] == {},
                 f"{case}: error response mismatch")
         require("identity_file" not in row and "cache_hit" not in row and "cache_receipt" not in row,
                 f"{case}: rejection record has success fields")
@@ -692,7 +801,7 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
                 and row.get("staging_clean") is True, f"{case}: protection flags mismatch")
         require(row.get("protected_identity_sha256") == baseline["identity_sha256"],
                 f"{case}: protected embedded identity mismatch")
-        return
+        return request_id
 
     require(case in SUCCESS_CASES, f"unexpected case: {case}")
     require(row.get("status") == "success", f"{case}: status must be success")
@@ -780,7 +889,9 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
     expected_record = {"domain": "xiao.obfuscation.v1", "key": key, "exe_sha256": exe_sha,
                        "identity": identity, "success": True, "map_sha256": None}
     require(cache_payload == canonical(expected_record), f"{case}: cached success.json mismatch")
-    require(sha(cache_payload) == row["after"]["cache_files"][f"{key}/success.json"]["sha256"],
+    cache_state = row["after"]["cache_files"][f"{key}/success.json"]
+    require(len(cache_payload) == cache_state["bytes"], f"{case}: cache success.json byte length mismatch")
+    require(sha(cache_payload) == cache_state["sha256"],
             f"{case}: cache success.json digest mismatch")
     require(row.get("cache_receipt_path") == f"{key}/success.json"
             and row.get("cache_artifact_path") == f"{key}/artifact",
@@ -806,6 +917,7 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
                 f"{case}: admit work dir not clean before run")
         require(row.get("identity_matches_baseline") is False,
                 f"{case}: admit identity must differ from baseline")
+    return request_id
 
 
 def check_cleanup(receipt, summary):
@@ -813,9 +925,13 @@ def check_cleanup(receipt, summary):
     require(cleanup == summary.get("cleanup"), "cleanup.json differs from summary cleanup")
     run_dir = summary["run_dir"]
     require(cleanup.get("run_dir") == run_dir, "cleanup run_dir mismatch")
-    for key in ("fixture_root", "candidate_core", "snapshot", "isolated_cargo_target_dir",
-                "build_work_dir", "cli_work_dir", "cli_admit_work_dir"):
-        require(norm(cleanup.get(key, "")).startswith(run_dir + "/"), f"cleanup path {key} outside run_dir")
+    paths = {
+        "fixture_root": "fixture", "candidate_core": "target/debug/xiao-core.exe",
+        "snapshot": "source", "isolated_cargo_target_dir": "target", "build_work_dir": "source",
+        "cli_work_dir": "cli", "cli_admit_work_dir": "cli-admit",
+    }
+    for key, relative in paths.items():
+        require(norm(cleanup.get(key, "")) == f"{run_dir}/{relative}", f"cleanup path {key} mismatch")
     require(cleanup.get("shared_cargo_target_dir") is None and cleanup.get("shared_target_reused") is False,
             "cleanup shared target fields mismatch")
     for key in ("removed", "fixture_root_removed", "candidate_core_removed", "snapshot_removed",
@@ -864,7 +980,7 @@ def check_live(receipt, summary, manifest, fixed, baseline_identity, cleanup):
     require(lf((REPO / MANIFEST).read_bytes()) == git(REPO, "show", f"{HEAD}:{MANIFEST}"),
             "working manifest differs from HEAD")
     other_runs = sorted(path.name for path in Path("D:/Temp").iterdir()
-                        if path.name.startswith("xiao-r8-win-inventory-")
+                        if re.fullmatch(RUN_NAME, path.name)
                         and path.name != run_dir.name)
     return {"status": "ok", **stats, "materials_hashed": len(manifest["files"]),
             "runtime_sha256": RUNTIME_SHA, "run_dir_absent": True,
@@ -873,37 +989,46 @@ def check_live(receipt, summary, manifest, fixed, baseline_identity, cleanup):
 
 def check_receipt(receipt, skip_git_status=False):
     require(not sys.flags.optimize, "verification requires Python without optimization")
-    summary = load(receipt / "summary.json")
-    require(summary.get("schema_version") == 1, "summary schema_version mismatch")
+    summary = unique_json((receipt / "summary.json").read_bytes())
+    schema = summary.get("schema_version")
+    require(type(schema) is int and schema in (1, 2), "summary schema_version mismatch")
+    original = json.loads(archived_evidence("summary.json"))
+    historical = original if summary.get("run_dir") == original["run_dir"] else None
+    require((schema == 1) == (historical is not None), "summary schema does not match the archived or fresh run")
     require((summary.get("batch"), summary.get("head"), summary.get("branch"))
             == ("23C-R8-WIN-INVENTORY", HEAD, BRANCH), "summary batch/head/branch mismatch")
     require(summary.get("platform_family") == "windows-x86_64", "summary platform_family mismatch")
-    require(summary.get("checkout_head") == HEAD, "summary checkout_head mismatch")
-    require(norm(summary.get("checkout_path", "")) == "D:/project/Xiao/Xiao", "summary checkout_path mismatch")
+    checkout_path = summary.get("checkout_path", "")
+    require(PureWindowsPath(checkout_path).is_absolute() and ".." not in PureWindowsPath(checkout_path).parts,
+            "summary checkout_path mismatch")
     require(summary.get("complete") is True, "summary complete is not true")
     require(summary.get("budget_policy") == BUDGET_POLICY, "summary budget_policy mismatch")
     require(summary.get("limits") == LIMITS, "summary limits mismatch")
+    require(summary.get("not_run") == NOT_RUN, "summary not_run keys or explanations mismatch")
+    sampling = summary.get("rss_sampling", {})
+    require(sampling.get("sleep_ms") == 25.0 and "lower bound" in sampling.get("limits", ""),
+            "summary RSS sampling interval or lower-bound description mismatch")
     require(summary.get("python") == platform.python_version() or re.fullmatch(r"3\.\d+\.\d+", summary.get("python", "")),
             "summary python version mismatch")
     run_dir = summary.get("run_dir", "")
-    require(re.fullmatch(r"D:/Temp/xiao-r8-win-inventory-[0-9a-f]{8}", run_dir),
+    require(re.fullmatch(r"D:/Temp/" + RUN_NAME, run_dir),
             f"invalid run_dir: {run_dir}")
-    check_artifacts_and_files(receipt, summary)
-    git_check = check_git(receipt, summary, skip_git_status)
-    manifest, candidate, fixed_roots, archive_sha = check_snapshot_and_manifest(receipt, summary)
-    fixed = check_fixed_roots(receipt, summary, manifest, fixed_roots)
-    check_inputs_and_build(receipt, summary, manifest)
-    archived = check_historical(summary, manifest)
-    for path in receipt.iterdir():
-        require(path.is_file() and not path.is_symlink(), f"unexpected entry in receipt: {path.name}")
-
     records = summary.get("records")
     require(isinstance(records, list) and [record["case"] for record in records] == CASE_ORDER,
             "case set or order mismatch")
+    check_artifacts_and_files(receipt, summary, historical)
+    git_check = check_git(summary, skip_git_status)
+    manifest, _, fixed_roots, archive_sha = check_snapshot_and_manifest(receipt, summary)
+    fixed = check_fixed_roots(receipt, summary, fixed_roots)
+    check_inputs_and_build(receipt, summary, manifest, historical)
+    archived = check_historical(summary, manifest)
+
     rows = {record["case"]: record for record in records}
-    check_cleanup(receipt, summary)
+    archived_rows = {record["case"]: record for record in historical["records"]} if historical else {}
+    cleanup = check_cleanup(receipt, summary)
     fixed_nodes = FIXED_TOTALS["nodes"]
     baseline = {}
+    request_ids = set()
     for record in records:
         if record["case"] == "baseline-miss":
             payload = decode_payload(receipt / record["identity_file"])
@@ -911,21 +1036,30 @@ def check_receipt(receipt, skip_git_status=False):
                         "identity_sha256": record["identity_sha256"],
                         "exe_sha256": record["exe_sha256"],
                         "after": record["after"]}
-        check_case(receipt, summary, record, rows, manifest, fixed, archived, baseline, fixed_nodes)
+        request_id = check_case(receipt, summary, record, rows, manifest, fixed, archived, baseline, fixed_nodes)
+        case = record["case"]
+        require(request_id not in request_ids, f"{case}: repeated CLI request ID")
+        request_ids.add(request_id)
+        if historical:
+            name = f"{case}.stdout.log"
+            require(sha256(receipt / name) == historical["artifacts"][name],
+                    f"{case}: CLI stdout differs from the archived request")
+            require(record["resources"] == archived_rows[case]["resources"],
+                    f"{case}: sampled process evidence differs from the archived record")
     require(rows["baseline-miss"]["after"]["exe_sha256"] is not None, "baseline EXE missing")
     require(rows["baseline-hit"]["before"] == rows["baseline-hit"]["after"]
             == rows["baseline-miss"]["after"], "baseline hit state drift")
     for case in REJECTIONS:
         require(rows[case]["before"] == rows[case]["after"] == rows["baseline-miss"]["after"],
                 f"{case}: rejection state differs from baseline")
-    live = check_live(receipt, summary, manifest, fixed, baseline["identity"],
-                      summary["cleanup"])
+    live = check_live(receipt, summary, manifest, fixed, baseline["identity"], cleanup)
     return {
         "status": "ok",
         "head": HEAD,
         "batch": summary["batch"],
         "cases": len(records),
         "artifacts_hashed": len(summary["artifacts"]),
+        "supporting_artifacts_hashed": len(summary["supporting_artifacts"]),
         "archive_sha256": archive_sha,
         "core_sha256": summary["core_sha256"],
         "identity_core_sha256": baseline["identity"]["core_sha256"],
@@ -933,6 +1067,7 @@ def check_receipt(receipt, skip_git_status=False):
         "baseline_exe_sha256": rows["baseline-miss"]["exe_sha256"],
         "fixed_totals": FIXED_TOTALS,
         "git_check": git_check,
+        "offline": {"status": "ok"},
         "live": live,
     }
 
