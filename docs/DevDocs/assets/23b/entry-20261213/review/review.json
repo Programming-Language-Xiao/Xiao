@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "4c4e811598064094eb825ce6e56b04f8604e95fe",
+  "reviewed_head": "db4d46c327515156c0c48bbe369f1bc71e40292c",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL publication verification and 90/97 regressions pass. C97, C102 and C103 are closed. The raw verifier still accepts a stale namespace mtime after the exact cache entry is created (C104), reproduced on the parent and reviewed commits. The five archived WSL cases remain restricted 23C evidence.",
+  "observation_delta": "Windows and WSL publication verification and 95/102 regressions pass. C104 is closed. The raw verifier binds namespace mtime to the latest cache-creating miss and requires strict advancement when the exact cache entry is added. The reviewed scope has no new findings. The five archived WSL cases remain restricted 23C evidence.",
   "findings": [
     {
       "id": "R1",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS inventory and lookup CLI, Windows and macOS live script-reference and native-input CLI, exact admission at 4096 graph nodes, 32 script levels and 16384 tokens, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_wsl_exact512_c97_c102_c103_reassessment/reruns",
-  "input_inventory": "review.json#/r8_wsl_exact512_c97_c102_c103_reassessment/inputs",
+  "independent_checks": "review.json#/r8_wsl_exact512_c104_reassessment/reruns",
+  "input_inventory": "review.json#/r8_wsl_exact512_c104_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -6881,6 +6881,60 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50686350711"
       }
+    },
+    {
+      "review": "23C-REVIEW-36",
+      "date": "2026-12-21",
+      "reviewed_head": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "4c4e811598064094eb825ce6e56b04f8604e95fe",
+      "evidence_commit": "4de1806b2870f535c577c290f3d9fa102e9ac401",
+      "producing_snapshot_head": "9676ecabfdf0133a0c97bb75d04c7fce136f3b15",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL publication verification and 95/102 regressions pass. C104 is closed. The raw verifier binds namespace mtime to the latest cache-creating miss and requires strict advancement when the exact cache entry is added. The reviewed scope has no new findings. The five archived WSL cases remain restricted 23C evidence.",
+      "findings_closed": [
+        "C104"
+      ],
+      "findings_partially_closed": [],
+      "findings_opened": [],
+      "remaining_medium": [],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C95": "closed",
+        "C96": "closed",
+        "C97": "closed",
+        "C98": "closed",
+        "C99": "closed",
+        "C100": "closed",
+        "C101": "closed",
+        "C102": "closed",
+        "C103": "closed",
+        "C104": "closed"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50689423915,
+        "head_sha": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50689423915"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6985,7 +7039,8 @@
     "909852c9",
     "4de1806b",
     "9015366d",
-    "4c4e8115"
+    "4c4e8115",
+    "db4d46c3"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -8946,7 +9001,7 @@
     "C101": "closed",
     "C102": "closed",
     "C103": "closed",
-    "C104": "open"
+    "C104": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -24285,6 +24340,256 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50686350711"
+    }
+  },
+  "r8_wsl_exact512_c104_reassessment": {
+    "review": "23C-REVIEW-36",
+    "date": "2026-12-21",
+    "reviewed_head": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "4c4e811598064094eb825ce6e56b04f8604e95fe",
+    "evidence_commit": "4de1806b2870f535c577c290f3d9fa102e9ac401",
+    "producing_snapshot_head": "9676ecabfdf0133a0c97bb75d04c7fce136f3b15",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "tracked": 44,
+      "unchanged_vs_parent_and_original": 39,
+      "original_bytes": 768452,
+      "previous_bytes": 786833,
+      "reviewed_bytes": 788554,
+      "changed_sizes": {
+        "README.md": [
+          9250,
+          9412
+        ],
+        "commands.md": [
+          5416,
+          5612
+        ],
+        "summary.json": [
+          97562,
+          97562
+        ],
+        "verify-regressions.py": [
+          28427,
+          29644
+        ],
+        "verify.py": [
+          42706,
+          42852
+        ]
+      },
+      "largest": [
+        270377,
+        "exact-512mib.trace.gz.b64"
+      ],
+      "nonempty_utf8_lf_with_final_lf_and_no_bom": 36,
+      "empty": 8,
+      "publication_artifacts_unchanged_and_hash_match": 34,
+      "raw_capture_artifacts_unchanged": 33,
+      "publication_support_hash_match": 9,
+      "raw_capture_projection_sha256": "b3348c2198be460f734177625f88ff1ef069622dbe8038e56e42eb02898b3284",
+      "worktree_matches_all_current_git_blobs_on_both_platforms": true,
+      "summary_changes_only_four_support_digests": true,
+      "product_and_pinned_inputs_changed": false
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 5,
+          "artifacts_hashed": 34,
+          "support_hashed": 9,
+          "receipt_bytes": 788554,
+          "git_worktree": "ok",
+          "mode": "publication",
+          "live": {
+            "reason": "live WSL path and material checks require WSL",
+            "status": "not_run"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "temporary_removed": true,
+          "tests": 95
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 5,
+          "artifacts_hashed": 34,
+          "support_hashed": 9,
+          "receipt_bytes": 788554,
+          "git_worktree": "ok",
+          "mode": "publication",
+          "live": {
+            "cli_dependency_trees_hashed": 5,
+            "fixed_materials_hashed": 21,
+            "native_origins_hashed": 7,
+            "run_removed": true,
+            "status": "ok"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "temporary_removed": true,
+          "tests": 102
+        }
+      },
+      "shared_regressions": 95,
+      "wsl_only_regressions": 7,
+      "fresh_cargo_build_and_cli_capture": "not_run"
+    },
+    "documentation": {
+      "publication_commands_match_executed_commands": true,
+      "readme_regression_counts_match": true,
+      "local_doc_links": 21,
+      "powershell_blocks_syntax_ok": 1,
+      "bash_blocks_syntax_ok": 2,
+      "original_imported_files_compared_to_git": 44,
+      "revised_imported_files_compared_to_trusted_worktree": 44,
+      "revised_verifier_blob": "0f9e4906971cb7b3aeb6642e2d530ea451eba7d3",
+      "copied_cli_dependency_trees": 5,
+      "isolated_publication_verify": "ok",
+      "isolated_revised_raw_positive": {
+        "status": "ok",
+        "git_worktree": "ok",
+        "live": "ok"
+      },
+      "isolated_revised_raw_early_cache_mtime": {
+        "exit": 1,
+        "diagnostic": "cache mtime outside case window for the creating miss"
+      },
+      "recapture_checks_verifier_and_summary_against_trusted_worktree": true,
+      "original_verifier_blob": "9577e4a50d60404e61cb48c9e0e47f64b21f88fb"
+    },
+    "reassessed_findings": {
+      "C104": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact512/verify.py:284-286,378-379",
+        "evidence": "The namespace timestamp is checked against the inclusive window of the miss that most recently created a cache entry. The exact miss requires strict advancement. State chaining, immutable hit cache snapshots and refusal preservation carry the validated timestamp through subsequent snapshots.",
+        "stale_baseline_mtime_rejected_on_both_platforms": true,
+        "boundary_checks_pass_on_both_platforms": true,
+        "archived_namespace_mtime_ns": {
+          "baseline_after": 1797797081664711526,
+          "exact_start": 1797797109280056198,
+          "exact_after": 1797797160887640156,
+          "exact_end": 1797797160940160314,
+          "advance": 79222928630
+        }
+      }
+    },
+    "raw_snapshot_probes": {
+      "command": "verify.py --receipt <temporary raw receipt> --raw-capture --offline-only",
+      "windows": {
+        "exits": {
+          "original": 0,
+          "baseline start -1 ns": 1,
+          "baseline start +0 ns": 0,
+          "baseline end +0 ns": 0,
+          "baseline end +1 ns": 1,
+          "exact stale baseline": 1,
+          "exact start -1 ns": 1,
+          "exact start +0 ns": 0,
+          "exact end +0 ns": 0,
+          "exact end +1 ns": 1
+        },
+        "temporary_removed": true
+      },
+      "wsl": {
+        "exits": {
+          "original": 0,
+          "baseline start -1 ns": 1,
+          "baseline start +0 ns": 0,
+          "baseline end +0 ns": 0,
+          "baseline end +1 ns": 1,
+          "exact stale baseline": 1,
+          "exact start -1 ns": 1,
+          "exact start +0 ns": 0,
+          "exact end +0 ns": 0,
+          "exact end +1 ns": 1
+        },
+        "temporary_removed": true
+      },
+      "rejection_diagnostic": "cache namespace mtime outside creating miss window"
+    },
+    "cleanup": {
+      "archived_run": "/root/xiao-r8-exact512-0e512b81",
+      "archived_run_absent": true,
+      "archived_subpaths_absent": 19,
+      "archived_session_absent": true,
+      "prior_review_run_absent": true,
+      "root_packages_and_strace_absent": true,
+      "review_and_regression_temporary_paths_removed_both": true,
+      "asset_entries": 44,
+      "asset_pyc_leftovers": 0,
+      "preexisting_wsl_empty_session": "/root/r8-exact512-session-a2g1qz8s",
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "worktree_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "files_per_platform": 44,
+        "diagnostics": 0
+      },
+      "py_compile_files_per_platform": 5
+    },
+    "findings_closed": [
+      "C104"
+    ],
+    "findings_partially_closed": [],
+    "findings_opened": [],
+    "remaining_medium": [],
+    "remaining_low": [],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C95": "closed",
+      "C96": "closed",
+      "C97": "closed",
+      "C98": "closed",
+      "C99": "closed",
+      "C100": "closed",
+      "C101": "closed",
+      "C102": "closed",
+      "C103": "closed",
+      "C104": "closed"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50689423915,
+      "head_sha": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50689423915"
     }
   }
 }
