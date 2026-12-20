@@ -1,0 +1,31 @@
+@echo off
+setlocal
+echo source_head 6a03dfda744bb80205af922130cb3cdec94069c3
+echo candidate_roots 5
+echo snapshot_sha256 967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73
+echo candidate_manifest_sha256 5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29
+set "TEMP=D:\Temp\xiao-r8-win-bytes-23c80001\tmp"
+set "TMP=D:\Temp\xiao-r8-win-bytes-23c80001\tmp"
+set "PATH=D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin;%PATH%"
+set "CARGO_TARGET_DIR=D:\Temp\xiao-r8-win-bytes-23c80001\target"
+set "CARGO_PROFILE_DEV_OPT_LEVEL=1"
+set "CARGO_BUILD_JOBS=2"
+call "D:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat"
+if errorlevel 1 exit /b 1
+cd /d "D:\Temp\xiao-r8-win-bytes-23c80001\source"
+if errorlevel 1 exit /b 1
+where link.exe
+where cl.exe
+echo VCToolsVersion=%VCToolsVersion%
+echo WindowsSDKVersion=%WindowsSDKVersion%
+echo Cargo target: %CARGO_TARGET_DIR%
+llvm-config --version
+if errorlevel 1 exit /b 1
+clang --version
+if errorlevel 1 exit /b 1
+rustc +1.96.0-x86_64-pc-windows-msvc -Vv
+if errorlevel 1 exit /b 1
+cargo +1.96.0-x86_64-pc-windows-msvc build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core -j 2
+set "BUILD_EXIT=%ERRORLEVEL%"
+echo cargo_exit %BUILD_EXIT%
+exit /b %BUILD_EXIT%

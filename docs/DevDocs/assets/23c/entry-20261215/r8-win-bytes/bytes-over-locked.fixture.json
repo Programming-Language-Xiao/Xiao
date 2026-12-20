@@ -1,0 +1,78 @@
+{
+  "case": "bytes-over-locked",
+  "root": "D:/Temp/xiao-r8-win-bytes-23c80001/fixture",
+  "before": [
+    {
+      "name": "a-sparse.bin",
+      "bytes": 2147483648,
+      "allocation_bytes": 0,
+      "attributes": 544,
+      "volume": 11399751078939267527,
+      "file_id": 6755399442080498,
+      "mtime_ns": 1797753052286589600
+    },
+    {
+      "name": "z-tail.bin",
+      "bytes": 1,
+      "allocation_bytes": 1,
+      "attributes": 32,
+      "volume": 11399751078939267527,
+      "file_id": 6755399442080519,
+      "mtime_ns": 1797753052287590300
+    }
+  ],
+  "after": [
+    {
+      "name": "a-sparse.bin",
+      "bytes": 2147483648,
+      "allocation_bytes": 0,
+      "attributes": 544,
+      "volume": 11399751078939267527,
+      "file_id": 6755399442080498,
+      "mtime_ns": 1797753052286589600
+    },
+    {
+      "name": "z-tail.bin",
+      "bytes": 1,
+      "allocation_bytes": 1,
+      "attributes": 32,
+      "volume": 11399751078939267527,
+      "file_id": 6755399442080519,
+      "mtime_ns": 1797753052287590300
+    }
+  ],
+  "lock": {
+    "file": "D:/Temp/xiao-r8-win-bytes-23c80001/fixture/a-sparse.bin",
+    "offset": 2147483647,
+    "length": 1,
+    "lock_flags": 3,
+    "before_lock": {
+      "offset": 2147483647,
+      "ok": true,
+      "winerror": 0,
+      "read_bytes": 1,
+      "data_hex": "00"
+    },
+    "preceding_byte": {
+      "offset": 2147483646,
+      "ok": true,
+      "winerror": 0,
+      "read_bytes": 1,
+      "data_hex": "00"
+    },
+    "while_locked": {
+      "offset": 2147483647,
+      "ok": false,
+      "winerror": 33,
+      "read_bytes": 0,
+      "data_hex": ""
+    },
+    "after_unlock": {
+      "offset": 2147483647,
+      "ok": true,
+      "winerror": 0,
+      "read_bytes": 1,
+      "data_hex": "00"
+    }
+  }
+}

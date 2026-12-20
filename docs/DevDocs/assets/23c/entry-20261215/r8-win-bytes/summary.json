@@ -1,0 +1,1724 @@
+{
+  "schema_version": 2,
+  "batch": "23C-R8-WIN-BYTES",
+  "complete": true,
+  "head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+  "checkout_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+  "branch": "codex/23a-ollvm-probe",
+  "checkout_path": "D:/project/Xiao/Xiao",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "platform_family": "windows-x86_64",
+  "python": "3.12.10",
+  "bun_path": "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+  "bun": "1.4.5",
+  "run_dir": "D:/Temp/xiao-r8-win-bytes-23c80001",
+  "archive": {
+    "argv": [
+      "-c",
+      "core.autocrlf=false",
+      "-c",
+      "core.eol=lf",
+      "archive",
+      "--format=tar",
+      "6a03dfda744bb80205af922130cb3cdec94069c3",
+      "--",
+      ".cargo/config.toml",
+      "core/rust",
+      "stdlib"
+    ],
+    "sha256": "967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73",
+    "line_endings": "LF"
+  },
+  "original_manifest_sha256": "7c44e6817c9704fcdcd00b0c36ad979f74544609db4549668eb65c1bc7f7938c",
+  "worktree_manifest_sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd",
+  "fixed_totals": {
+    "nodes": 668,
+    "files": 665,
+    "directories": 3,
+    "bytes": 955074140,
+    "depth": 1
+  },
+  "materials_sha256": {
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\opt.exe": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53",
+    "D:\\Temp\\xiao-23b-observer-build\\Obfuscator.dll": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link.exe": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c",
+    "D:\\Program Dev\\msys64\\ucrt64\\lib\\cmake\\llvm\\LLVMConfig.cmake": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\edit.dll": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libarchive-13.dll": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libasprintf-0.dll": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libb2-1.dll": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbrotlicommon.dll": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbrotlidec.dll": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbrotlienc.dll": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libbz2-1.dll": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcharset-1.dll": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libclang-cpp.dll": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libclang.dll": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcppdap.dll": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcrypto-4-x64.dll": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libcurl-4.dll": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libexpat-1.dll": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libffi-8.dll": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgcc_s_seh-1.dll": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgmp-10.dll": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgmpxx-4.dll": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgnutls-30.dll": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgnutls-openssl-27.dll": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libgnutlsxx-30.dll": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libhogweed-7.dll": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libiconv-2.dll": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libidn2-0.dll": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libintl-8.dll": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libisl-23.dll": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libjsoncpp-27.dll": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libLLVM-23.dll": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libLTO.dll": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\liblz4.dll": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\liblzma-5.dll": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libmpc-3.dll": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libmpfr-6.dll": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libnettle-9.dll": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libnghttp2-14.dll": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libnghttp3-9.dll": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libngtcp2-16.dll": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libngtcp2_crypto_gnutls-8.dll": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libngtcp2_crypto_ossl-0.dll": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libp11-kit-0.dll": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-16-0.dll": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-32-0.dll": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-8-0.dll": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpcre2-posix-3.dll": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpkgconf-8.dll": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libpsl-5.dll": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libRemarks.dll": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\librhash.dll": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libssh2-1.dll": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libssl-4-x64.dll": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libstdc++-6.dll": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libtasn1-6.dll": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libunistring-5.dll": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libuv-1.dll": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libwinpthread-1.dll": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libxml2-16.dll": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libz-1.dll": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libzlibwapi.dll": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\libzstd.dll": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42",
+    "D:\\Program Dev\\msys64\\ucrt64\\bin\\zlib1.dll": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\libclang.dll": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\libiomp5md.dll": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\libomp.dll": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\LLVM-C.dll": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\LTO.dll": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db",
+    "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\Remarks.dll": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcmt.lib": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\oldnames.lib": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libvcruntime.lib": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64\\libucrt.lib": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\legacy_stdio_definitions.lib": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\vcruntime.lib": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64\\ucrt.lib": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\kernel32.lib": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ntdll.lib": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\userenv.lib": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ws2_32.lib": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\dbghelp.lib": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\bcrypt.lib": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\advapi32.lib": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\iphlpapi.lib": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\user32.lib": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\secur32.lib": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\crypt32.lib": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4",
+    "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\synchronization.lib": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a",
+    "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcpmt.lib": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+  },
+  "fixed_inputs_unchanged": true,
+  "source_path": "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "runtime_path": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+  "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+  "limits": {
+    "roots": 64,
+    "nodes": 20000,
+    "depth": 16,
+    "bytes": 2147483648
+  },
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "build": {
+    "checkout_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+    "archive_sha256": "967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73",
+    "snapshot_files_checked": 894,
+    "manifest_sha256": "5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29",
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\Temp\\xiao-r8-win-bytes-23c80001\\build.cmd"
+    ],
+    "argv": [
+      "cargo",
+      "+1.96.0-x86_64-pc-windows-msvc",
+      "build",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-driver",
+      "--bin",
+      "xiao-core",
+      "-j",
+      "2"
+    ],
+    "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/source",
+    "target_dir": "D:/Temp/xiao-r8-win-bytes-23c80001/target",
+    "target_mode": "isolated",
+    "reused_target": false,
+    "cargo_profile_dev_opt_level": 1,
+    "cargo_build_jobs": 2,
+    "exit": 0,
+    "elapsed_seconds": 859.891,
+    "core_path": "D:/Temp/xiao-r8-win-bytes-23c80001/target/debug/xiao-core.exe",
+    "core_sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+    "core_bytes": 23026688,
+    "core_machine": 34404,
+    "embedded_manifest_matches": true
+  },
+  "records": [
+    {
+      "case": "bytes-exact",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "--preload",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\r8-win-bytes\\request-id.ts",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/cli",
+      "environment": {
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\home",
+        "TEMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin",
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+        "XIAO_R8_WIN_BYTES_REQUEST_ID": "build-23c80001-bytes-exact"
+      },
+      "request_id": "build-23c80001-bytes-exact",
+      "exit": 0,
+      "elapsed_seconds": 48.078,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 777,
+        "tree_sampled_peak_bytes": 216911872,
+        "bun_pid": 67956,
+        "observed_read_transfer_bytes": 16553691466,
+        "process_count": 34,
+        "processes": [
+          {
+            "pid": 4848,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 40005632,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 36696,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9031680,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 47680,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12730368,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 53840,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34455552,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 54460,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8515584,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 60720,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8327168,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 63624,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25493504,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 67956,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 43417600,
+            "read_operations": 254,
+            "read_transfer_bytes": 38730537
+          },
+          {
+            "pid": 68844,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 71632,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 73488,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19456000,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 78016,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19447808,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 79140,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8327168,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 81300,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12734464,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 84672,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25415680,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 85084,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26238976,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 85900,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9019392,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 87300,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 90508,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20115456,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 90928,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 73568256,
+            "read_operations": 8,
+            "read_transfer_bytes": 31604
+          },
+          {
+            "pid": 92196,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9019392,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 93396,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44478464,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 93768,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19492864,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 93936,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24850432,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 93940,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9031680,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 94344,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21270528,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 95780,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8515584,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 98200,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8507392,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 99176,
+            "exe": "xiao-core.exe",
+            "image": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+            "peak_working_set_bytes": 166264832,
+            "read_operations": 72190,
+            "read_transfer_bytes": 16087430302
+          },
+          {
+            "pid": 99436,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34533376,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 99588,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9093120,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 100496,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14389248,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 101420,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16158720,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 101712,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9084928,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          }
+        ]
+      },
+      "candidate_core": {
+        "sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+        "bytes": 23026688,
+        "machine": 34404,
+        "manifest_sha256": "5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29"
+      },
+      "before": {
+        "exe_sha256": null,
+        "cache_files": {},
+        "ir_and_staging": [],
+        "exe_bytes": null,
+        "exe_mtime_ns": null,
+        "cache_directories": []
+      },
+      "after": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753012596096000,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "identity_sha256_before": null,
+      "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+      "exe_machine": 34404,
+      "code": null,
+      "stage": null,
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "cache_hit": false
+    },
+    {
+      "case": "bytes-exact-hit",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "--preload",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\r8-win-bytes\\request-id.ts",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/cli",
+      "environment": {
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\home",
+        "TEMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin",
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+        "XIAO_R8_WIN_BYTES_REQUEST_ID": "build-23c80001-bytes-exact-hit"
+      },
+      "request_id": "build-23c80001-bytes-exact-hit",
+      "exit": 0,
+      "elapsed_seconds": 31.375,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 500,
+        "tree_sampled_peak_bytes": 218386432,
+        "bun_pid": 65728,
+        "observed_read_transfer_bytes": 15750710224,
+        "process_count": 31,
+        "processes": [
+          {
+            "pid": 12768,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9089024,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 29752,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19496960,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 32088,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8515584,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 32204,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8515584,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 32252,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24813568,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 48040,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19451904,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 57432,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19443712,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 62496,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 65728,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 45064192,
+            "read_operations": 254,
+            "read_transfer_bytes": 38730540
+          },
+          {
+            "pid": 73172,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44498944,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 75084,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12640256,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 75524,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12845056,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 78316,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 79628,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26222592,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 80140,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9031680,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 83496,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16183296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 83500,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 87276,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9023488,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 89776,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34512896,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 89936,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9089024,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 91952,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8318976,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 92240,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9043968,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 92276,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21286912,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 94300,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9023488,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 94848,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14385152,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 95976,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8323072,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 95980,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39931904,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 96500,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8523776,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97592,
+            "exe": "xiao-core.exe",
+            "image": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+            "peak_working_set_bytes": 166072320,
+            "read_operations": 71865,
+            "read_transfer_bytes": 15284514717
+          },
+          {
+            "pid": 99344,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25460736,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 99732,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20115456,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          }
+        ]
+      },
+      "candidate_core": {
+        "sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+        "bytes": 23026688,
+        "machine": 34404,
+        "manifest_sha256": "5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29"
+      },
+      "before": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753012596096000,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "after": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753018055165400,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "identity_sha256_before": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+      "exe_machine": 34404,
+      "code": null,
+      "stage": null,
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "success",
+      "cache_hit": true
+    },
+    {
+      "case": "bytes-over",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "--preload",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\r8-win-bytes\\request-id.ts",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/cli",
+      "environment": {
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\home",
+        "TEMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin",
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+        "XIAO_R8_WIN_BYTES_REQUEST_ID": "build-23c80001-bytes-over"
+      },
+      "request_id": "build-23c80001-bytes-over",
+      "exit": 2,
+      "elapsed_seconds": 22.797,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 360,
+        "tree_sampled_peak_bytes": 216870912,
+        "bun_pid": 64852,
+        "observed_read_transfer_bytes": 10655658096,
+        "process_count": 31,
+        "processes": [
+          {
+            "pid": 548,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9035776,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 2532,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 5240,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8327168,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 8772,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39809024,
+            "read_operations": 8,
+            "read_transfer_bytes": 17885
+          },
+          {
+            "pid": 11040,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26222592,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 28628,
+            "exe": "xiao-core.exe",
+            "image": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+            "peak_working_set_bytes": 163889152,
+            "read_operations": 34507,
+            "read_transfer_bytes": 10189462765
+          },
+          {
+            "pid": 31972,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9240576,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 38560,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 38808,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12599296,
+            "read_operations": 3,
+            "read_transfer_bytes": 111250
+          },
+          {
+            "pid": 42116,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8519680,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 46608,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34422784,
+            "read_operations": 8,
+            "read_transfer_bytes": 17057
+          },
+          {
+            "pid": 60516,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19439616,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 64852,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 45580288,
+            "read_operations": 254,
+            "read_transfer_bytes": 38730364
+          },
+          {
+            "pid": 69032,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9093120,
+            "read_operations": 2,
+            "read_transfer_bytes": 5558272
+          },
+          {
+            "pid": 70344,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8327168,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 76140,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9027584,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 76848,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19431424,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 78360,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14389248,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 79708,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9023488,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 80508,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20123648,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 80720,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8523776,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 83388,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8503296,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 85080,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21270528,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 85964,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25464832,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          },
+          {
+            "pid": 87256,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9019392,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 90452,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16146432,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 94572,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12812288,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 95840,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9093120,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 96168,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8519680,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97692,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44523520,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 99452,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24842240,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          }
+        ]
+      },
+      "candidate_core": {
+        "sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+        "bytes": 23026688,
+        "machine": 34404,
+        "manifest_sha256": "5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29"
+      },
+      "before": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753018055165400,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "after": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753018055165400,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "identity_sha256_before": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+      "exe_machine": 34404,
+      "code": "X11-CLI-OBF-007",
+      "stage": "identity-resource-budget",
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "cache_unchanged": true,
+      "exe_unchanged": true,
+      "protected_identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "no_ir_or_staging": true
+    },
+    {
+      "case": "bytes-over-locked",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "--preload",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23c\\entry-20261215\\r8-win-bytes\\request-id.ts",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/cli",
+      "environment": {
+        "XIAO_CLANG": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+        "XIAO_LLVM_AS": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+        "XIAO_LLC": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+        "XIAO_OPT": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+        "XIAO_RUNTIME_LIBRARY": "D:\\Temp\\23c2b-fixture-windows\\xiao_runtime.lib",
+        "XIAO_HOME": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\home",
+        "TEMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "TMP": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp",
+        "NO_COLOR": "1",
+        "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-pc-windows-msvc",
+        "path_prefix": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin",
+        "XIAO_CORE_PATH": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+        "XIAO_R8_WIN_BYTES_REQUEST_ID": "build-23c80001-bytes-over-locked"
+      },
+      "request_id": "build-23c80001-bytes-over-locked",
+      "exit": 2,
+      "elapsed_seconds": 23.11,
+      "resources": {
+        "sleep_ms": 25.0,
+        "samples": 366,
+        "tree_sampled_peak_bytes": 216662016,
+        "bun_pid": 97508,
+        "observed_read_transfer_bytes": 10655820745,
+        "process_count": 31,
+        "processes": [
+          {
+            "pid": 9204,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8519680,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 24744,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9035776,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 28300,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9039872,
+            "read_operations": 2,
+            "read_transfer_bytes": 13855232
+          },
+          {
+            "pid": 29384,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12664832,
+            "read_operations": 4,
+            "read_transfer_bytes": 128401
+          },
+          {
+            "pid": 29936,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 34525184,
+            "read_operations": 9,
+            "read_transfer_bytes": 28573
+          },
+          {
+            "pid": 38524,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 16175104,
+            "read_operations": 1,
+            "read_transfer_bytes": 50728
+          },
+          {
+            "pid": 45064,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8507392,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 48172,
+            "exe": "rustc.exe",
+            "peak_working_set_bytes": 44589056,
+            "read_operations": 2,
+            "read_transfer_bytes": 38
+          },
+          {
+            "pid": 48244,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8519680,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 48756,
+            "exe": "llvm-as.exe",
+            "peak_working_set_bytes": 9236480,
+            "read_operations": 1,
+            "read_transfer_bytes": 3555
+          },
+          {
+            "pid": 54748,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9019392,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 55456,
+            "exe": "rustup.exe",
+            "peak_working_set_bytes": 12828672,
+            "read_operations": 4,
+            "read_transfer_bytes": 1127058
+          },
+          {
+            "pid": 55804,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 68100,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9031680,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 82428,
+            "exe": "xiao-core.exe",
+            "image": "D:\\Temp\\xiao-r8-win-bytes-23c80001\\target\\debug\\xiao-core.exe",
+            "peak_working_set_bytes": 163893248,
+            "read_operations": 34507,
+            "read_transfer_bytes": 10189442175
+          },
+          {
+            "pid": 83256,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 24891392,
+            "read_operations": 7,
+            "read_transfer_bytes": 17028
+          },
+          {
+            "pid": 83804,
+            "exe": "lld-link.exe",
+            "peak_working_set_bytes": 39911424,
+            "read_operations": 9,
+            "read_transfer_bytes": 33342
+          },
+          {
+            "pid": 85776,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 20140032,
+            "read_operations": 1,
+            "read_transfer_bytes": 13837
+          },
+          {
+            "pid": 85888,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19439616,
+            "read_operations": 2,
+            "read_transfer_bytes": 24375
+          },
+          {
+            "pid": 87260,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 21274624,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 90664,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8339456,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 91860,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8323072,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 94440,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9089024,
+            "read_operations": 3,
+            "read_transfer_bytes": 5620604
+          },
+          {
+            "pid": 96004,
+            "exe": "opt.exe",
+            "peak_working_set_bytes": 19451904,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 96828,
+            "exe": "llc.exe",
+            "peak_working_set_bytes": 14385152,
+            "read_operations": 1,
+            "read_transfer_bytes": 5709
+          },
+          {
+            "pid": 97336,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8515584,
+            "read_operations": 0,
+            "read_transfer_bytes": 0
+          },
+          {
+            "pid": 97508,
+            "exe": "bun.exe",
+            "peak_working_set_bytes": 45268992,
+            "read_operations": 254,
+            "read_transfer_bytes": 38730366
+          },
+          {
+            "pid": 97736,
+            "exe": "cmd.exe",
+            "peak_working_set_bytes": 9027584,
+            "read_operations": 2,
+            "read_transfer_bytes": 68124672
+          },
+          {
+            "pid": 99008,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 26304512,
+            "read_operations": 9,
+            "read_transfer_bytes": 134234756
+          },
+          {
+            "pid": 99304,
+            "exe": "conhost.exe",
+            "peak_working_set_bytes": 8511488,
+            "read_operations": 1,
+            "read_transfer_bytes": 6251
+          },
+          {
+            "pid": 101852,
+            "exe": "clang.exe",
+            "peak_working_set_bytes": 25464832,
+            "read_operations": 1,
+            "read_transfer_bytes": 29
+          }
+        ]
+      },
+      "candidate_core": {
+        "sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+        "bytes": 23026688,
+        "machine": 34404,
+        "manifest_sha256": "5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29"
+      },
+      "before": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753018055165400,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "after": {
+        "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "cache_files": {
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/artifact": {
+            "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+            "bytes": 1373184,
+            "mtime_ns": 1797753018055165400
+          },
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c/success.json": {
+            "sha256": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+            "bytes": 88592,
+            "mtime_ns": 1797753018057159200
+          }
+        },
+        "ir_and_staging": [],
+        "exe_bytes": 1373184,
+        "exe_mtime_ns": 1797753018055165400,
+        "cache_directories": [
+          "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c"
+        ]
+      },
+      "identity_sha256_before": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+      "exe_machine": 34404,
+      "code": "X11-CLI-OBF-003",
+      "stage": "identity-input-read",
+      "run": {
+        "argv": [
+          "D:\\Temp\\xiao-r8-win-bytes-23c80001\\cli\\sub-iterator"
+        ],
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "status": "rejected",
+      "cache_unchanged": true,
+      "exe_unchanged": true,
+      "protected_identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "no_ir_or_staging": true
+    }
+  ],
+  "warmup": {
+    "clang": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe\" --version",
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+      "exit": 0,
+      "elapsed_seconds": 0.656,
+      "stdout": "clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\nBuild config: +alloc:rpmalloc\n",
+      "stderr": ""
+    },
+    "llvm-as": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe\" --version",
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+      "exit": 0,
+      "elapsed_seconds": 0.094,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\n",
+      "stderr": ""
+    },
+    "llc": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe\" --version",
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+      "exit": 0,
+      "elapsed_seconds": 0.125,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\n  Default target: x86_64-pc-windows-msvc\n  Host CPU: znver5\n\n  Registered Targets:\n    aarch64    - AArch64 (little endian)\n    aarch64_32 - AArch64 (little endian ILP32)\n    aarch64_be - AArch64 (big endian)\n    arm        - ARM\n    arm64      - ARM64 (little endian)\n    arm64_32   - ARM64 (little endian ILP32)\n    armeb      - ARM (big endian)\n    bpf        - BPF (host endian)\n    bpfeb      - BPF (big endian)\n    bpfel      - BPF (little endian)\n    nvptx      - NVIDIA PTX 32-bit\n    nvptx64    - NVIDIA PTX 64-bit\n    riscv32    - 32-bit RISC-V\n    riscv32be  - 32-bit big endian RISC-V\n    riscv64    - 64-bit RISC-V\n    riscv64be  - 64-bit big endian RISC-V\n    thumb      - Thumb\n    thumbeb    - Thumb (big endian)\n    wasm32     - WebAssembly 32-bit\n    wasm64     - WebAssembly 64-bit\n    x86        - 32-bit X86: Pentium-Pro and above\n    x86-64     - 64-bit X86: EM64T and AMD64\n",
+      "stderr": ""
+    },
+    "opt": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\Program Dev\\msys64\\ucrt64\\bin\\opt.exe\" --version",
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+      "exit": 0,
+      "elapsed_seconds": 0.094,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\n  Default target: x86_64-w64-windows-gnu\n  Host CPU: znver5\n",
+      "stderr": ""
+    },
+    "linker": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link.exe\" --version",
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+      "exit": 0,
+      "elapsed_seconds": 0.109,
+      "stdout": "LLD 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)\n",
+      "stderr": ""
+    },
+    "rustc": {
+      "argv": "C:\\Windows\\system32\\cmd.exe /d /c call \"C:\\Users\\xiaoc\\.cargo\\bin\\rustc.EXE\" --version",
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+      "exit": 0,
+      "elapsed_seconds": 0.203,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n",
+      "stderr": ""
+    },
+    "clang-probe-compile": {
+      "argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-x",
+        "c",
+        "-c",
+        "probe.c",
+        "-o",
+        "probe.obj"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp/warmup-clang",
+      "exit": 0,
+      "elapsed_seconds": 0.656,
+      "stdout": "",
+      "stderr": ""
+    },
+    "clang-probe-link": {
+      "argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-x",
+        "c",
+        "probe.c",
+        "-o",
+        "probe.exe"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp/warmup-clang",
+      "exit": 0,
+      "elapsed_seconds": 1.235,
+      "stdout": "",
+      "stderr": ""
+    },
+    "rustc-native-static-libs": {
+      "argv": [
+        "C:\\Users\\xiaoc\\.cargo\\bin\\rustc.EXE",
+        "--crate-type=staticlib",
+        "--print=native-static-libs",
+        "--target=x86_64-pc-windows-msvc",
+        "-o",
+        "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp\\warmup-rust\\probe.lib",
+        "D:\\Temp\\xiao-r8-win-bytes-23c80001\\tmp\\warmup-rust\\probe.rs"
+      ],
+      "cwd": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp/warmup-rust",
+      "exit": 0,
+      "elapsed_seconds": 0.25,
+      "stdout": "",
+      "stderr": "note: link against the following native artifacts when linking against this static library. The order and any duplication can be significant on some platforms\n\nnote: native-static-libs: kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib /defaultlib:msvcrt\n\n"
+    }
+  },
+  "read_evidence": {
+    "method": "source-order+process-io+last-byte-lock",
+    "block_bytes": 65536,
+    "sources": {
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs": "9aa50a892083d7f7e6e3eb950e850e6863b1f812c55d3369ce33775712eba1c8",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs": "851df5aebd77061c61b369621c073d395e332eb93500da70a3e1c0e9843361c2",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs": "d02abfbf04e6c7c8ece96947e2af65969204a94a7fc683982b0e02c24c738b3a"
+    }
+  },
+  "not_run": {
+    "path-specific-windows-kernel-trace": "The lock is path-specific. GetProcessIoCounters covers the entire core, including preflight.",
+    "deadline-and-blocked-io": "No deadline or preemption fixture was run.",
+    "fla": "The CLI used -sub.",
+    "rss-hard-ceiling": "The process-tree working-set samples are a lower bound."
+  },
+  "cleanup": {
+    "run_dir": "D:/Temp/xiao-r8-win-bytes-23c80001",
+    "removed": true,
+    "paths": {
+      "fixture": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/fixture",
+        "removed": true
+      },
+      "snapshot": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/source",
+        "removed": true
+      },
+      "archive": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/source.tar",
+        "removed": true
+      },
+      "core": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/target/debug/xiao-core.exe",
+        "removed": true
+      },
+      "target": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/target",
+        "removed": true
+      },
+      "work": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/cli",
+        "removed": true
+      },
+      "cache": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/cli/.xiao-cache",
+        "removed": true
+      },
+      "scratch": {
+        "path": "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+        "removed": true
+      }
+    },
+    "leftovers": [],
+    "shared_target": null
+  },
+  "artifacts": {
+    "bytes-over.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-command.txt": "383c00737f57e97316418e4bbc7078e73e9e1e41ac3cd89f396d3a0575251d3e",
+    "bytes-over-locked.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-over.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-over-locked.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-windows.json": "5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29",
+    "bytes-exact-hit.success.json": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb",
+    "windows-core-build.log": "eca69897e74ab6823547625a5a3acd139acbd360163dc68ab4051ce067d78304",
+    "bytes-over-locked.identity.json": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+    "bytes-over-locked.stdout.log": "49c4588af1f170b0c925ee0cc4e775134658103c3aa821589b45fbbfa50a229a",
+    "bytes-exact.stdout.log": "bdcb06f3003c8231711515a659b4568caa3e7b553768cce335fb035841cbe26c",
+    "bytes-exact.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-exact-hit.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-exact.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-exact-hit.identity.json": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+    "bytes-over-locked.fixture.json": "60eedcf7e1195fcfcbca2cfd2053c5a6344e4974448237a3fe3051441d9ab219",
+    "fixed-roots.json": "9951b6cd65ac5faca3ca2d200774da8152d44271281b3f6927f7a3dabdad727a",
+    "bytes-exact-hit.stdout.log": "2a31074fcab1505afc8e2d8d331b20d48532c52545feb98494528c22ea2a32eb",
+    "bytes-over-locked.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifact-exact.exe.gz.b64": "21b19a7f2cd791f5d5a3e988fe0d30e1046ce32747c8a76f9db483435895278f",
+    "bytes-over.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes-over.fixture.json": "1704c111be66318cb1750486890d3600824b4772cd961da5c3bdaf3663cd1677",
+    "bytes-over.identity.json": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+    "cleanup.json": "497c51683770656354a451f7c1e4d8899a85d2a7a5ccc68ba5500fd97491ea17",
+    "bytes-exact-hit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes-exact-hit.fixture.json": "7079c0d308bdc9325652fa6ccbae62a185af0add294100253bf381d5836c03da",
+    "bytes-exact-hit.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "validation.json": "66a1cf1f1b5441238cfdbbcc4c08d04beb6aa894bb2dc1314db152c57a0925d7",
+    "bytes-exact.fixture.json": "492e5e7c49737a4bb7fbd2c206e1769bf6fc133e635c6612d702599c1c06389b",
+    "bytes-exact.identity.json": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+    "bytes-exact.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "bytes-over.stdout.log": "81ae5d4e048ed7c64690972458da83eabfc609624d1ccb33f3d15326bb377cc2",
+    "bytes-exact.success.json": "85b18c8f18b7c93ffece71cda06cc9823dc3b78b6b3a13395dbc1e6abe2da2bb"
+  },
+  "supporting_artifacts": {
+    "prepare.py": "e442ff7ed061b15e92de0ba184c041b31d53c4b3b8c2158cf92194c69e70f33d",
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "probe.py": "dae9e7fbe6236af8393cc1483e46cbdff0b0e73cf674a360e5e93eb2344de8b6",
+    "README.md": "b553e5aa0352d1a8509239f75555c4d1102cc6006a2d5b067593e631609387dc",
+    "commands.md": "dec53aa645ef6b6890379bfbd008a3bdbd0c094bc308a48e63d336c0a8f58617",
+    "request-id.ts": "fb6b91256f5733dcba08df15fa13e0a36e53361541f222f0568653c8c130b8b9",
+    "verify-regressions.py": "9f9f1d5900e482a8a020d5500fc6e60fb719491d0a29260119db787b1ab7a2d8",
+    "verify.py": "912be6ae750d57025c4993edfd967713d7695a99ad1965a1433639f3d40c040b"
+  }
+}

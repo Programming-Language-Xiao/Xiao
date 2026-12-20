@@ -1,0 +1,136 @@
+{"batch":"23C-R8-WIN-BYTES","build":{"archive_sha256":"967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73","argv":["cargo","+1.96.0-x86_64-pc-windows-msvc","build","--locked","--offline","--manifest-path","core/rust/Cargo.toml","-p","xiao-driver","--bin","xiao-core","-j","2"],"cargo_build_jobs":2,"cargo_profile_dev_opt_level":1,"checkout_head":"6a03dfda744bb80205af922130cb3cdec94069c3","command":["C:\\Windows\\system32\\cmd.exe","/d","/c","D:\\Temp\\xiao-r8-win-bytes-23c80001\\build.cmd"],"core_bytes":23026688,"core_machine":34404,"core_path":"D:/Temp/xiao-r8-win-bytes-23c80001/target/debug/xiao-core.exe","core_sha256":"6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b","cwd":"D:/Temp/xiao-r8-win-bytes-23c80001/source","elapsed_seconds":859.891,"embedded_manifest_matches":true,"exit":0,"manifest_sha256":"5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29","reused_target":false,"snapshot_files_checked":894,"target_dir":"D:/Temp/xiao-r8-win-bytes-23c80001/target","target_mode":"isolated"},"source_head":"6a03dfda744bb80205af922130cb3cdec94069c3"}
+source_head 6a03dfda744bb80205af922130cb3cdec94069c3
+candidate_roots 5
+snapshot_sha256 967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73
+candidate_manifest_sha256 5310a3d9d05e6ccc5e362dd6d2ff806f31c175a7bcfed1ce50715eb640842b29
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe
+D:\Program Dev\Git\usr\bin\link.exe
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+VCToolsVersion=14.52.37025
+WindowsSDKVersion=10.0.28000.0\
+Cargo target: D:\Temp\xiao-r8-win-bytes-23c80001\target
+23.1.7
+clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin
+Build config: +alloc:rpmalloc
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-pc-windows-msvc
+release: 1.96.0
+LLVM version: 22.1.2
+   Compiling serde_core v1.0.230
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling syn v3.0.5
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.18
+   Compiling serde_json v1.0.157
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling find-msvc-tools v0.1.14
+   Compiling memchr v2.8.3
+   Compiling shlex v2.0.1
+   Compiling cc v1.5.1
+   Compiling digest v0.10.7
+   Compiling xiao-runtime-abi v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-runtime-abi)
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling xiao-i18n v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-i18n)
+   Compiling xiao-source v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-source)
+   Compiling xiao-diagnostics v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-intrinsics v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-intrinsics)
+   Compiling xiao-syntax v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-syntax)
+   Compiling autocfg v1.5.1
+   Compiling xiao-types v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-types)
+   Compiling ring v0.17.14
+   Compiling xiao-lifetime v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-lifetime)
+   Compiling getrandom v0.2.17
+   Compiling zeroize v1.9.2
+   Compiling rustls-pki-types v1.15.1
+   Compiling num-traits v0.2.19
+   Compiling untrusted v0.9.0
+   Compiling libc v0.2.189
+   Compiling windows-link v0.2.1
+   Compiling windows-sys v0.61.2
+   Compiling xiao-modules v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-modules)
+   Compiling cmake v0.1.58
+   Compiling pkg-config v0.3.34
+   Compiling rustls v0.23.48
+   Compiling fs_extra v1.3.0
+   Compiling vcpkg v0.2.15
+   Compiling httparse v1.10.1
+   Compiling log v0.4.34
+   Compiling c-ares-sys v13.0.0
+   Compiling xiao-ir v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-ir)
+   Compiling rustls-webpki v0.103.17
+   Compiling libm v0.2.16
+   Compiling subtle v2.6.1
+   Compiling crc32fast v1.5.2
+   Compiling once_cell v1.21.4
+   Compiling num-integer v0.1.47
+   Compiling xiao-optimizer v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-optimizer)
+   Compiling webpki-roots v1.0.12
+   Compiling bigdecimal v0.4.11
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling hashbrown v0.17.2
+   Compiling simd-adler32 v0.3.10
+   Compiling equivalent v1.0.3
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling indexmap v2.14.2
+   Compiling num-bigint v0.4.8
+   Compiling c-types v6.0.0
+   Compiling c-ares v13.1.0
+   Compiling winnow v0.7.15
+   Compiling either v1.19.0
+   Compiling regex-syntax v0.8.12
+   Compiling toml_datetime v0.6.11
+   Compiling toml_edit v0.22.27
+   Compiling regex-automata v0.4.19
+   Compiling itertools v0.15.0
+   Compiling flate2 v1.1.10
+   Compiling xiao-standard-library v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-standard-library)
+   Compiling zlib-rs v0.6.9
+   Compiling bitflags v2.13.2
+   Compiling bytes v1.12.1
+   Compiling http v1.5.0
+   Compiling xiao-runtime v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-runtime)
+   Compiling windows-targets v0.52.6
+   Compiling xiao-bytecode v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-bytecode)
+   Compiling xiao-lock v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-lock)
+   Compiling base64 v0.23.1
+   Compiling ureq-proto v0.6.4
+   Compiling windows-sys v0.52.0
+   Compiling xiao-codegen-llvm v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-codegen-llvm)
+   Compiling xiao-config v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-config)
+   Compiling filetime v0.2.29
+   Compiling utf8-zero v0.8.1
+   Compiling percent-encoding v2.3.2
+   Compiling ureq v3.4.2
+   Compiling tar v0.4.46
+   Compiling xiao-artifacts v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-artifacts)
+   Compiling xiao-package v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-package)
+   Compiling xiao-runtime-http v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-runtime-http)
+   Compiling xiao-vm v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-vm)
+   Compiling xiao-xar v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-xar)
+   Compiling xiao-driver v0.1.0 (D:\Temp\xiao-r8-win-bytes-23c80001\source\core\rust\crates\xiao-driver)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 14m 14s
+cargo_exit 0
