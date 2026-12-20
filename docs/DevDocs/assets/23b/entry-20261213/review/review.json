@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "batch": "23B/23C-REVIEW",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "975189b538844085d6a79df2afde2c9c2911a2a4",
+  "reviewed_head": "b82b30757d536f2513cb6d63311022c724440404",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL each verified four archived cases and completed the same 126 regression checks in the same order. C82 is closed and no new findings were identified. All 33 indexed artifacts match 317a8430, and the 32 original capture artifacts match ba08eea7. The Windows SUB receipts remain restricted 23C evidence, with R8 partially closed.",
+  "observation_delta": "The four archived WSL SUB cases, the exact path-filtered syscall sequence, Git and live materials support restricted 23C evidence. Windows and WSL complete 245 and 248 checks respectively. Independently reproduced C83-C92 concern raw verification, reproducibility and cleanup. The published capture digest rejects the reindexed raw controls. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. C82 tracks millisecond rounding before the preparation deadline check. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. REVIEW-28 closes C82 for raw preparation timing. REVIEW-29 adds the archived WSL SUB standalone and script-expanded 512 MiB + 1 B length refusals. The original path trace and live material checks support restricted evidence. Remaining items include exact standalone admission, Windows/macOS script and native-input CLI, Windows lookup CLI, macOS inventory and lookup CLI, FLA, blocking I/O, and whole-build hard RSS and deadlines.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -199,7 +199,7 @@
     "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "R8 Windows/macOS inventory and lookup CLI, FLA for r8-admit, separate script-reference and standalone >512 MiB link-input cases, blocking I/O and whole-build RSS/deadline. WSL covers exact and over-limit roots, entries, depth, actual inventory bytes and lookups in the recorded fixture.",
+    "R8 Windows lookup CLI, macOS inventory and lookup CLI, FLA for r8-admit and r8-inputs, exact 512 MiB standalone admission in r8-inputs, Windows/macOS live script-reference and native-input CLI, blocking I/O, and whole-build RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB + 1 B refusals.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
   "independent_checks": "review.json#/r8_wsl_inventory_c38_c41_worktree_reassessment",
@@ -6427,6 +6427,78 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50643894058"
       }
+    },
+    {
+      "review": "23C-REVIEW-29",
+      "date": "2026-12-21",
+      "reviewed_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "975189b538844085d6a79df2afde2c9c2911a2a4",
+      "evidence_commit": "b82b30757d536f2513cb6d63311022c724440404",
+      "producing_snapshot_head": "9701d688802c2293c3d50499ade447acda4eb783",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "The four archived WSL SUB cases, the exact path-filtered syscall sequence, Git and live materials support restricted 23C evidence. Windows and WSL complete 245 and 248 checks respectively. Independently reproduced C83-C92 concern raw verification, reproducibility and cleanup. The published capture digest rejects the reindexed raw controls. R8 remains partially closed.",
+      "findings_closed": [],
+      "findings_opened": [
+        "C83",
+        "C84",
+        "C85",
+        "C86",
+        "C87",
+        "C88",
+        "C89",
+        "C90",
+        "C91",
+        "C92"
+      ],
+      "remaining_medium": [
+        "C83",
+        "C84",
+        "C85",
+        "C86",
+        "C87",
+        "C88",
+        "C89"
+      ],
+      "remaining_low": [
+        "C90",
+        "C91",
+        "C92"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C83": "open",
+        "C84": "open",
+        "C85": "open",
+        "C86": "open",
+        "C87": "open",
+        "C88": "open",
+        "C89": "open",
+        "C90": "open",
+        "C91": "open",
+        "C92": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50654503922,
+        "head_sha": "b82b30757d536f2513cb6d63311022c724440404",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50654503922"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6524,7 +6596,8 @@
     "fa51bad4",
     "daeabede",
     "317a8430",
-    "975189b5"
+    "975189b5",
+    "b82b3075"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -7987,6 +8060,156 @@
       "assessment": "prepare.py applies the 2,400 s cap to the raw monotonic clock difference before rounding to milliseconds. Windows and WSL simulated-clock runs accept 2,400.000 s and reject 2,400.0004 s with cleanup, even if wait(timeout=0) reports a successful child. Under the same harness the parent writes a successful 2400.0 s build receipt at 2,400.0004 s. Probe staging and raw verification reject the over-limit recorded value on both platforms.",
       "reassessed_at_head": "975189b538844085d6a79df2afde2c9c2911a2a4",
       "reassessed_scope": "commit"
+    },
+    {
+      "id": "C83",
+      "severity": "medium",
+      "status": "open",
+      "type": "pinned_checkout_and_relocation",
+      "location": "r8-inputs/commands.md:21-43,61-74, prepare.py:106-119, verify.py:41,731,982",
+      "condition": "The documented publication and acquisition entry points require the production HEAD, while the scripts first exist at the evidence HEAD. Raw verification also requires the original absolute checkout path.",
+      "minimal_repro": "At b82b3075 run the documented Windows and WSL publication commands and the WSL prepare command. In sparse clones at 9701d688 with the 34 committed files exported, verify the historical publication and raw layouts, then model a fresh capture by replacing its checkout path and both Bun argument lists with the clone location.",
+      "observed": "The documented commands exit 1 at the pinned production HEAD check. Both pinned clones accept the historical layouts with the worktree check enabled. The relocated WSL raw control exits 1 at checkout path differs.",
+      "impact": "The published entry point and an independently relocated fresh capture lack a working documented path after the evidence commit.",
+      "suggested_fix": "Document the archive verification invocation for the evidence commit. For fresh capture, describe how to export the scripts into a pinned checkout and bind the CLI paths to the validated checkout in raw mode.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C84",
+      "severity": "medium",
+      "status": "open",
+      "type": "trace_statx_length_semantics",
+      "location": "r8-inputs/verify.py:661-665,700-704",
+      "condition": "The trace witness searches for the decimal length as a substring and treats any result without a -1 prefix as success. It does not require a following query or attributes valid for a regular file.",
+      "minimal_repro": "Reindex a copy after replacing the case's post-core targets with STATX_INO results, keeping only no-follow queries, reporting 1536870913 B in the standalone stats, or reporting a directory in the script-expansion stats.",
+      "observed": "Both raw verifiers accept all six controls. Replacing the standalone sizes with 536870912 B is rejected in both modes. The original follow-statx lines returned 0 with STATX_ALL|STATX_MNT_ID, S_IFREG and stx_size=536870913.",
+      "impact": "Raw verification can accept metadata which does not establish the claimed length at the product's following metadata check.",
+      "suggested_fix": "Parse the relevant path argument, successful return, exact size, regular-file type and valid returned mask. Require the following metadata call at the claimed stage.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C85",
+      "severity": "medium",
+      "status": "open",
+      "type": "trace_process_and_run_binding",
+      "location": "r8-inputs/verify.py:646-650,755-756",
+      "condition": "A timestamp after the earliest apparent candidate exec is sufficient to enter core_events. The exec is not bound to the sampled core PID, and event timestamps are not bounded by the case's epoch window.",
+      "minimal_repro": "Independently change the standalone exec TID, assign the post-exec fixture events to an unrelated TID, or move the recorded case interval to epoch + 1 ns and preserve its duration.",
+      "observed": "Both raw verifiers accept each copy. The original execs match sampled core PIDs 1233 and 1309, the critical workers 1235 and 1311 appear in the respective core thread samples, and the original events are within their case windows.",
+      "impact": "Raw verification can count a different process's event or an event outside the measured invocation as the candidate's rejection witness.",
+      "suggested_fix": "Bind the successful candidate exec to its observed PID and time window, then establish the origin of the critical worker events.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C86",
+      "severity": "medium",
+      "status": "open",
+      "type": "trace_fd_read_sequence_and_timing",
+      "location": "r8-inputs/verify.py:620-645,674-699",
+      "condition": "Leaf verification sums returned bytes, accepts a zero anywhere, and sorts away the original per-thread order. It tolerates overlap up to 10 microseconds and does not validate request length or the successful open and close of the read descriptor.",
+      "minimal_repro": "Independently report a 65,536 B read from a 1 B request or an unopened fd, move the zero return to the first leaf read, swap two same-thread trace lines, or make adjacent reads overlap by 5 us.",
+      "observed": "Both raw verifiers accept all five copies and reject a 20 us overlap. The original same-thread events are ordered and non-overlapping, with 8,192 full reads, a 1 B read and terminal EOF on the opened leaf fd before the script open.",
+      "impact": "A raw receipt can meet the byte sum without demonstrating that one sequential inventory read completed before script expansion.",
+      "suggested_fix": "Check fd lifecycle, request and return values, terminal EOF and trace line order. Compare exact syscall completion and following start times.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C87",
+      "severity": "medium",
+      "status": "open",
+      "type": "raw_post_capture_core_unchecked",
+      "location": "r8-inputs/verify.py:1003-1018, probe.py:570-571,601",
+      "condition": "The verifier binds build, baseline identity and per-case candidate records but ignores summary.core_after.",
+      "minimal_repro": "Change core_after.sha256 or remove core_after from a raw-layout copy.",
+      "observed": "Both platforms accept either copy in raw mode. Published copies fail the fixed capture digest. In the original receipt the complete post-capture record equals the prepared core record.",
+      "impact": "The raw checker can confirm capture without a matching post-capture core measurement.",
+      "suggested_fix": "Require the recorded post-capture core path, digest, size, ELF fields and manifest result to match the prepared core record.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C88",
+      "severity": "medium",
+      "status": "open",
+      "type": "raw_elf_size_not_bound_to_identity",
+      "location": "r8-inputs/verify.py:565-582,866-874, probe.py:172-179",
+      "condition": "The verifier requires a positive EXE size and an equal cache artifact size. The reported size can be too small to contain the ELF header and the archived identity.",
+      "minimal_repro": "Set the EXE and artifact sizes in all present before/after states to 1 B. Retain the original digests, embedded identity and state-chain equality.",
+      "observed": "Both platforms accept the raw copy and reject the publication copy at the capture digest. The archived snapshots consistently report 7,689,176 B.",
+      "impact": "The raw verifier reports a coherent EXE and cache state even when the state could not represent an ELF embedding the identity.",
+      "suggested_fix": "Check the structural lower bound from the ELF and embedded identity representation, and compare known EXE digest and size where the archive provides them.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C89",
+      "severity": "medium",
+      "status": "open",
+      "type": "raw_strace_binary_provenance",
+      "location": "r8-inputs/verify.py:171-219,456-458, prepare.py:224-251",
+      "condition": "The staged tracer record requires a positive size and a digest-shaped string. The version checks use prefixes, and the extraction root does not bind the executable origin.",
+      "minimal_repro": "Independently set the recorded staged strace executable to the size and digest of a one-byte file, change the extraction root while leaving origins unchanged, or keep only the prepare version banner while retaining full warmup output.",
+      "observed": "Both platforms accept all three raw copies. The published originals have a 2,370,264 B staged strace, consistent recorded origins and identical full version output.",
+      "impact": "Raw verification can certify a tracer record inconsistent with the binary supposedly executed to obtain the syscall evidence.",
+      "suggested_fix": "Validate the staged executable size and origin, bind both full version observations, and anchor the captured fixed tracer build where the claim requires a fixed binary.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C90",
+      "severity": "low",
+      "status": "open",
+      "type": "raw_rss_cross_field_checks",
+      "location": "r8-inputs/verify.py:763-784, probe.py:330-390",
+      "condition": "Sampled tree RSS has a lower relation to per-process peaks, but the verifier omits the upper relation and the per-process sample count limit.",
+      "minimal_repro": "Raise the baseline-miss tree peak to 744233 KiB, one above the sum of its per-process peaks, or record 970 samples for one process in 969 polls.",
+      "observed": "Both platforms accept both raw copies. Published copies fail the capture digest. All four original records satisfy both relations.",
+      "impact": "Impossible sampling metrics can pass raw verification.",
+      "suggested_fix": "Bound tree peak by the sum of process peaks and each process sample count by the number of polls.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C91",
+      "severity": "low",
+      "status": "open",
+      "type": "cargo_wall_time_scope_in_commands",
+      "location": "r8-inputs/commands.md:23, prepare.py:295-302, verify.py:263-277",
+      "condition": "The command guide states a 2,400 s limit including the version probes and Cargo. The probes use their own limits and the 2,400 s timed call covers only Cargo.",
+      "minimal_repro": "Retain the recorded nonzero cargo and rustc version probe durations and set the raw build elapsed value to 2,400 s.",
+      "observed": "Both raw verifiers accept the copy even though the two recorded version probes add 0.464614375 s to the combined interval. The original Cargo measurement is 309.327762349 s and agrees with the 5m 09s completion line.",
+      "impact": "The stated total bound is stronger than what the collector and verifier implement.",
+      "suggested_fix": "Describe the actual Cargo-only limit and the separate version probe limits, or enforce the documented combined deadline.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+    },
+    {
+      "id": "C92",
+      "severity": "low",
+      "status": "open",
+      "type": "cleanup_and_live_scope",
+      "location": "r8-inputs/prepare.py:174-182, probe.py:629-634, verify.py:943-954",
+      "condition": "Cleanup and live checks require a global empty run glob in /root, even when the receipt names a different run.",
+      "minimal_repro": "Create two owned isolated roots. Clean the first while the second remains, then live-verify the historical receipt before cleaning the second.",
+      "observed": "WSL removes the first root, reports leftover run directories, preserves the other root, and refuses the historical live check until the other root is removed. The final live check passes.",
+      "impact": "An independent active run can cause successful cleanup to report failure, prevent one capture from publishing its cleanup receipt, and block live verification of an already-cleaned run.",
+      "suggested_fix": "Report removal against the owned run and its paths. Keep cross-run inventory informational or make the global check an explicit mode.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -8083,7 +8306,17 @@
     "C79": "closed",
     "C80": "closed",
     "C81": "closed",
-    "C82": "closed"
+    "C82": "closed",
+    "C83": "open",
+    "C84": "open",
+    "C85": "open",
+    "C86": "open",
+    "C87": "open",
+    "C88": "open",
+    "C89": "open",
+    "C90": "open",
+    "C91": "open",
+    "C92": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -8141,7 +8374,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Accept the archived WSL r8-admit, Windows r8-win-inventory, Windows r8-win-roots and Windows r8-win-bytes receipts for restricted 23C evidence. Continue Windows lookup CLI, macOS R8 CLI, script-reference and native input bounds, and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
+    "23C": "Accept the archived WSL r8-admit and r8-inputs receipts and the Windows r8-win-inventory, r8-win-roots and r8-win-bytes receipts for restricted 23C evidence. Continue Windows lookup CLI, macOS R8 CLI, the remaining native-input boundary matrix and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
   },
   "final_23c_review": {
     "inputs": {
@@ -21313,6 +21546,349 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50643894058"
+    }
+  },
+  "r8_wsl_inputs_cli_reassessment": {
+    "review": "23C-REVIEW-29",
+    "date": "2026-12-21",
+    "reviewed_head": "b82b30757d536f2513cb6d63311022c724440404",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "975189b538844085d6a79df2afde2c9c2911a2a4",
+    "evidence_commit": "b82b30757d536f2513cb6d63311022c724440404",
+    "producing_snapshot_head": "9701d688802c2293c3d50499ade447acda4eb783",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "branch": "codex/23a-ollvm-probe",
+      "parent_head": "9701d688802c2293c3d50499ade447acda4eb783",
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-inputs",
+      "additions_only": true,
+      "receipt_files": 34,
+      "receipt_total_bytes": 353326,
+      "largest_file": {
+        "path": "summary.json",
+        "bytes": 72127
+      },
+      "nonempty_utf8_lf_files": 26,
+      "empty_files": 8,
+      "files_with_bom_or_cr": 0,
+      "worktree_receipt_matches_reviewed_git_blobs": true,
+      "old_evidence_product_manifest_limits_unchanged": true,
+      "original_capture_artifacts": 24,
+      "original_supporting_artifacts": 4,
+      "published_artifacts": 25,
+      "published_supporting_artifacts": 8,
+      "original_capture_projection_sha256": "768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec",
+      "canonical_archive": {
+        "files": 894,
+        "bytes": 11223040,
+        "sha256": "527bddee72387353e824363bb0487a936dca3e9d87c188663671f1af5a66d5b0",
+        "all_file_blobs_match": true
+      },
+      "canonical_manifest_sha256": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+      "candidate_manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+      "candidate_manifest_changed_fields": [
+        "link_directories"
+      ],
+      "candidate_core_sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50",
+      "candidate_core_bytes": 97461928,
+      "cargo_elapsed_ns": 309327762349,
+      "cargo_finished": "5m 09s",
+      "cargo_exit": 0,
+      "target_mode": "isolated",
+      "candidate_core_bytes_recovered": false,
+      "fixed_materials_wsl_hashed": 21,
+      "native_origins_wsl_hashed": 7,
+      "baseline_inventory_logical_bytes": 3576136,
+      "script_inventory_logical_bytes": 540447049
+    },
+    "archived_cli": {
+      "platform": "WSL Ubuntu 26.04.1 LTS x86_64",
+      "bun": "1.4.5",
+      "args": [
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "cases": [
+        {
+          "name": "baseline-miss",
+          "exit": 0,
+          "cache_hit": false,
+          "elapsed_ns": 27804213957,
+          "core_pid": 1033,
+          "samples": 969
+        },
+        {
+          "name": "baseline-hit",
+          "exit": 0,
+          "cache_hit": true,
+          "elapsed_ns": 24866606652,
+          "core_pid": 1146,
+          "samples": 867
+        },
+        {
+          "name": "standalone-over",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "elapsed_ns": 23564516896,
+          "core_pid": 1233,
+          "samples": 821
+        },
+        {
+          "name": "script-over",
+          "exit": 2,
+          "code": "X11-CLI-OBF-007",
+          "stage": "identity-resource-budget",
+          "elapsed_ns": 27282080896,
+          "core_pid": 1309,
+          "samples": 953
+        }
+      ],
+      "baseline_elf": {
+        "bytes": 7689176,
+        "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+        "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+        "cache_success_bytes": 6933,
+        "hit_mtime_delta_ns": 25267645185,
+        "elf_archived": false,
+        "stated_encoded_size_mib_approx": 2.9,
+        "encoded_size_independently_recomputed": false
+      },
+      "all_run_exits": 0,
+      "all_run_stdout_hex": "310a",
+      "all_stderr_empty": true,
+      "rejected_snapshots_equal": true,
+      "ir_bc_staging_residue": [],
+      "sampled_tree_rss_is_lower_bound": true
+    },
+    "independent_trace_and_sparse_checks": {
+      "limit_bytes": 536870912,
+      "fixture_logical_bytes": 536870913,
+      "fixture_allocated_bytes": 4096,
+      "fixture_prefix_bytes": 1656,
+      "seek_data": 0,
+      "seek_hole": 4096,
+      "tail_seek_data": "ENXIO",
+      "wsl_fixtures_recreated": 2,
+      "script_bytes": 25,
+      "script_references": 1,
+      "standalone_trace": {
+        "syscalls": 16,
+        "detached_markers": 1,
+        "core_pid": 1233,
+        "witness_tid": 1235,
+        "follow_statx_start": "1797784524.056894",
+        "tracked_open_or_read": false
+      },
+      "script_trace": {
+        "syscalls": 8233,
+        "core_pid": 1309,
+        "witness_tid": 1311,
+        "leaf_successful_blocks": 8192,
+        "leaf_block_bytes": 65536,
+        "leaf_short_read": 1,
+        "leaf_reads": 8194,
+        "leaf_total_read_bytes": 536870913,
+        "leaf_close_end": "1797784551.404335",
+        "script_open_start": "1797784551.416237",
+        "script_eof_end": "1797784551.417554",
+        "script_close_end": "1797784551.418182",
+        "leaf_resolve_start": "1797784551.418396",
+        "leaf_rejection_statx_start": "1797784551.425208",
+        "leaf_open_count": 1,
+        "leaf_eof_return_bytes": 0
+      },
+      "all_syscalls_within_measured_case_windows": true,
+      "per_thread_line_order_and_exact_nonoverlap": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "publication_exit": 0,
+        "regressions_exit": 0,
+        "regressions": 245,
+        "live": "not_run"
+      },
+      "wsl": {
+        "python": "3.14.4",
+        "publication_exit": 0,
+        "regressions_exit": 0,
+        "regressions": 248,
+        "live": "ok"
+      },
+      "common_regressions_same_order": 245,
+      "regressions_temporary_removed": true,
+      "archive_worktree_scan_skipped_at_evidence_head": true,
+      "fixed_head_clone_each_platform": {
+        "published": true,
+        "raw_layout": true,
+        "git_worktree": "ok",
+        "committed_files_exported": 34,
+        "candidates_rebuilt": false
+      },
+      "documented_default_at_evidence_head": {
+        "windows_verify_exit": 1,
+        "wsl_verify_exit": 1,
+        "wsl_prepare_exit": 1,
+        "reason": "checkout is not the pinned production HEAD"
+      },
+      "independent_reindexed_controls_checked_on_both_platforms": true,
+      "python_O_and_OO_rejected_both_platforms": true,
+      "cargo_rebuild": "not_run",
+      "fresh_bun_cli_capture": "not_run",
+      "relocated_raw_capture_control_exit": 1
+    },
+    "documentation": {
+      "resolved_local_links": 7,
+      "evidence_lf": true,
+      "review_crlf": true,
+      "unarchived_elf_scope_disclosed": true
+    },
+    "cleanup": {
+      "original_run_absent": true,
+      "original_recorded_subpaths_absent": 16,
+      "known_extraction_and_receipt_temp_paths_absent": true,
+      "interrupted_probe_directories_absent": true,
+      "independent_enumeration_error_removed_run_and_preserved_receipt": true,
+      "parallel_owned_run_control_cleaned": true,
+      "temporary_replays_clones_fixtures_and_pyc_removed": true
+    },
+    "local_checks": {
+      "docs": 0,
+      "usedocs": 0,
+      "layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "worktree_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "git_version": "2.56.1.windows.2",
+        "files": 34,
+        "native_exit_per_file": 1,
+        "diagnostics": 0
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings": {
+      "C83": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/commands.md:21-43,61-74, prepare.py:106-119, verify.py:41,731,982",
+        "observed": "The documented commands exit 1 at the pinned production HEAD check. Both pinned clones accept the historical layouts with the worktree check enabled. The relocated WSL raw control exits 1 at checkout path differs."
+      },
+      "C84": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/verify.py:661-665,700-704",
+        "observed": "Both raw verifiers accept all six controls. Replacing the standalone sizes with 536870912 B is rejected in both modes. The original follow-statx lines returned 0 with STATX_ALL|STATX_MNT_ID, S_IFREG and stx_size=536870913."
+      },
+      "C85": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/verify.py:646-650,755-756",
+        "observed": "Both raw verifiers accept each copy. The original execs match sampled core PIDs 1233 and 1309, the critical workers 1235 and 1311 appear in the respective core thread samples, and the original events are within their case windows."
+      },
+      "C86": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/verify.py:620-645,674-699",
+        "observed": "Both raw verifiers accept all five copies and reject a 20 us overlap. The original same-thread events are ordered and non-overlapping, with 8,192 full reads, a 1 B read and terminal EOF on the opened leaf fd before the script open."
+      },
+      "C87": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/verify.py:1003-1018, probe.py:570-571,601",
+        "observed": "Both platforms accept either copy in raw mode. Published copies fail the fixed capture digest. In the original receipt the complete post-capture record equals the prepared core record."
+      },
+      "C88": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/verify.py:565-582,866-874, probe.py:172-179",
+        "observed": "Both platforms accept the raw copy and reject the publication copy at the capture digest. The archived snapshots consistently report 7,689,176 B."
+      },
+      "C89": {
+        "severity": "medium",
+        "status": "open",
+        "location": "r8-inputs/verify.py:171-219,456-458, prepare.py:224-251",
+        "observed": "Both platforms accept all three raw copies. The published originals have a 2,370,264 B staged strace, consistent recorded origins and identical full version output."
+      },
+      "C90": {
+        "severity": "low",
+        "status": "open",
+        "location": "r8-inputs/verify.py:763-784, probe.py:330-390",
+        "observed": "Both platforms accept both raw copies. Published copies fail the capture digest. All four original records satisfy both relations."
+      },
+      "C91": {
+        "severity": "low",
+        "status": "open",
+        "location": "r8-inputs/commands.md:23, prepare.py:295-302, verify.py:263-277",
+        "observed": "Both raw verifiers accept the copy even though the two recorded version probes add 0.464614375 s to the combined interval. The original Cargo measurement is 309.327762349 s and agrees with the 5m 09s completion line."
+      },
+      "C92": {
+        "severity": "low",
+        "status": "open",
+        "location": "r8-inputs/prepare.py:174-182, probe.py:629-634, verify.py:943-954",
+        "observed": "WSL removes the first root, reports leftover run directories, preserves the other root, and refuses the historical live check until the other root is removed. The final live check passes."
+      }
+    },
+    "findings_closed": [],
+    "new_findings": [
+      "C83",
+      "C84",
+      "C85",
+      "C86",
+      "C87",
+      "C88",
+      "C89",
+      "C90",
+      "C91",
+      "C92"
+    ],
+    "remaining_medium": [
+      "C83",
+      "C84",
+      "C85",
+      "C86",
+      "C87",
+      "C88",
+      "C89"
+    ],
+    "remaining_low": [
+      "C90",
+      "C91",
+      "C92"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50654503922,
+      "head_sha": "b82b30757d536f2513cb6d63311022c724440404",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50654503922"
     }
   }
 }

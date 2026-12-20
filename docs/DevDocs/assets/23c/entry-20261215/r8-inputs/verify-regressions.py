@@ -197,10 +197,18 @@ def change_trace(root, case, transform, update_meta=True):
         reseal(root, name)
 
 
-def append_trace_line(case, text):
+def append_fixture_call(root, case, call):
+    row = next(row for row in summary_of(root)["records"] if row["case"] == case)
+
     def transform(raw):
-        return raw + text.encode("utf-8") + b"\n"
-    return transform
+        tid, stamp, *_ = raw.splitlines()[-1].split()
+        start = verify.trace_time_ns(stamp.decode()) + 500_000
+        require(start < row["epoch_end_ns"], "no room for injected last syscall")
+        seconds, nanos = divmod(start, 10**9)
+        path = row["fixtures_before"][-1]["path"]
+        return raw + f"{tid.decode()} {seconds}.{nanos // 1_000:06d} {call.format(path=path)} <0.000100>\n".encode()
+
+    change_trace(root, case, transform)
 
 
 def remove_trace_lines(predicate):
@@ -583,13 +591,11 @@ def tests(summary):
         ("trace-unparsed", lambda root: change_trace(root, "standalone-over", lambda raw: b"garbage\n" + raw), "unparsed trace line"),
         ("trace-unfinished", lambda root: change_trace(root, "standalone-over", replace_trace(b"<0.000", b"<unfinished ...> <0.000")), "unrecombined syscall line"),
         ("trace-syscall", lambda root: change_trace(root, "script-over", replace_trace(b" close(", b" write(")), "unexpected traced syscall"),
-        ("trace-standalone-open", lambda root: change_trace(root, "standalone-over", append_trace_line(
-            "standalone-over", "9999 1799999999.000000 openat(AT_FDCWD, \"/root/xiao-r8-inputs-23c00001/cli/standalone-over.o\", O_RDONLY) = 3</root/xiao-r8-inputs-23c00001/cli/standalone-over.o> <0.000100>")),
-            "standalone fixture was opened"),
-        ("trace-standalone-read", lambda root: change_trace(root, "standalone-over", append_trace_line(
-            "standalone-over", "9999 1799999999.000000 read(3</root/xiao-r8-inputs-23c00001/cli/standalone-over.o>, \"\", 1) = 1 <0.000100>")),
-            "standalone fixture was read"),
-        ("trace-standalone-size", lambda root: change_trace(root, "standalone-over", replace_trace(str(LIMIT + 1).encode(), str(LIMIT).encode())), "standalone fixture metadata length rejection witness missing"),
+        ("trace-standalone-open", lambda root: append_fixture_call(root, "standalone-over",
+            'openat(AT_FDCWD, "{path}", O_RDONLY|O_CLOEXEC) = 3<{path}>'), "standalone fixture was opened"),
+        ("trace-standalone-read", lambda root: append_fixture_call(root, "standalone-over",
+            'read(3<{path}>, "", 1) = 1'), "standalone fixture was read"),
+        ("trace-standalone-size", lambda root: change_trace(root, "standalone-over", replace_trace(str(LIMIT + 1).encode(), str(LIMIT).encode())), "fixture statx size differs"),
         ("trace-core-missing", lambda root: change_trace(root, "standalone-over", remove_trace_lines(lambda line: " execve(" in line)), "candidate core execve is missing"),
         ("trace-script-open-count", lambda root: change_trace(root, "script-over", remove_trace_lines(
             lambda line: "openat(" in line and "referenced-input.a" in line)), "script open count differs"),
@@ -603,12 +609,11 @@ def tests(summary):
         ("trace-script-read-size", lambda root: change_trace(root, "script-over",
             replace_trace(b"referenced-input.a>, \"\"..., 65536) = 25 <", b"referenced-input.a>, \"\"..., 65536) = 24 <")),
             "script read bytes differ"),
-        ("trace-leaf-read-late", lambda root: change_trace(root, "script-over", append_trace_line(
-            "script-over", "9999 1799999999.000000 read(4</root/xiao-r8-inputs-23c00001/link-root/r8-leaf-over.o>, \"\", 1) = 0 <0.000100>")),
+        ("trace-leaf-read-late", lambda root: append_fixture_call(root, "script-over", 'read(4<{path}>, "", 1) = 0'),
             "leaf reads occurred during script expansion"),
         ("trace-expansion-witness", lambda root: change_trace(root, "script-over",
             lambda raw: raw.replace(f"stx_size={LIMIT + 1}".encode(), f"stx_size={LIMIT}".encode())),
-            "script expansion length-check metadata witness missing"),
+            "fixture statx size differs"),
         ("validation-missing", lambda root: remove_file(root, "validation.json"), "artifact index set"),
         ("validation-gate-output", lambda root: change_json_file(root, "validation.json", ("commands", "check:docs", "stdout"), "bad\n"), "check:docs: gate output differs"),
         ("validation-gate-exit", lambda root: change_json_file(root, "validation.json", ("commands", "new-evidence-diff-check", "exit"), 0), "new-evidence-diff-check gate exit differs"),
@@ -636,16 +641,182 @@ def raw_tests():
         ("raw-one-mib", lambda root: change_bytes(root, "baseline-miss.stderr.log", lambda _: b"x" * MAX_EVIDENCE, False), "must be smaller than 1 MiB"),
         ("raw-crlf", lambda root: change_bytes(root, "baseline-miss.stdout.log", lambda data: data.replace(b"\n", b"\r\n", 1), False), "line endings must be LF"),
         ("raw-fixture-size", lambda root: change_fixture(root, "script-over", 0, "bytes", 1), "script fixture metadata differs"),
-        ("raw-trace-open", lambda root: change_trace(root, "standalone-over", append_trace_line(
-            "standalone-over", "9999 1799999999.000000 openat(AT_FDCWD, \"/root/xiao-r8-inputs-23c00001/cli/standalone-over.o\", O_RDONLY) = 3</root/xiao-r8-inputs-23c00001/cli/standalone-over.o> <0.000100>")),
-            "standalone fixture was opened"),
-        ("raw-trace-leaf-late", lambda root: change_trace(root, "script-over", append_trace_line(
-            "script-over", "9999 1799999999.000000 read(4</root/xiao-r8-inputs-23c00001/link-root/r8-leaf-over.o>, \"\", 1) = 0 <0.000100>")),
+        ("raw-trace-open", lambda root: append_fixture_call(root, "standalone-over",
+            'openat(AT_FDCWD, "{path}", O_RDONLY|O_CLOEXEC) = 3<{path}>'), "standalone fixture was opened"),
+        ("raw-trace-leaf-late", lambda root: append_fixture_call(root, "script-over", 'read(4<{path}>, "", 1) = 0'),
             "leaf reads occurred during script expansion"),
         ("raw-elapsed-over", lambda root: change_summary(root, ("prepare", "build", "elapsed_ns"), 2400 * 10**9 + 1), "Cargo wall time must be positive and at most 2400 s"),
         ("raw-elapsed-exact", lambda root: change_summary(root, ("prepare", "build", "elapsed_ns"), 2400 * 10**9), None),
         ("raw-cargo-slow-wrapper", lambda root: change_summary(root, ("prepare", "build", "elapsed_ns"), 885_002_000_000), None),
         ("raw-cargo-over-wrapper", lambda root: change_summary(root, ("prepare", "build", "elapsed_ns"), 2399_999_600_000), None),
+    ]
+
+
+def relocate_checkout(root, path):
+    summary = summary_of(root)
+    old = summary["checkout_path"]
+    summary["checkout_path"] = path
+    for row in summary["records"]:
+        for field in ("argv", "launched_argv"):
+            row[field] = [path + arg[len(old):] if arg.startswith(old + "/") else arg for arg in row[field]]
+    write_summary(root, summary)
+
+
+def edit_trace_line(raw, select, update):
+    rows = raw.splitlines(keepends=True)
+    positions = [index for index, row in enumerate(rows) if select(row)]
+    require(positions, "no matching trace line")
+    index = positions[-1]
+    rows[index] = update(rows[index])
+    return b"".join(rows)
+
+
+def follow_statx_line(line):
+    return (b" statx(AT_FDCWD" in line and b"stx_size=536870913" in line
+            and b", AT_STATX_SYNC_AS_STAT, " in line)
+
+
+def edit_length_witness(root, case, old, new):
+    def transform(raw):
+        lines = raw.splitlines(keepends=True)
+        cutoff = next(index for index, line in enumerate(lines) if
+                      (b" execve(" in line if case == "standalone-over"
+                       else b" close(" in line and b"referenced-input.a>" in line))
+        return b"".join(line.replace(old, new, 1) if index > cutoff and follow_statx_line(line) else line
+                        for index, line in enumerate(lines))
+
+    change_trace(root, case, transform)
+
+
+def change_trace_thread(root, worker):
+    case = "standalone-over"
+    rss = summary_of(root)["records"][2]["rss"]
+    unrelated = str(max(rss["core_tids"]) + 10_000).encode()
+    select = follow_statx_line if worker else lambda line: b" execve(" in line
+    change_trace(root, case, lambda raw: edit_trace_line(raw, select, lambda line: unrelated + b" " + line.split(b" ", 1)[1]))
+
+
+def shift_case_window(root):
+    summary = summary_of(root)
+    row = summary["records"][2]
+    row["epoch_end_ns"] -= row["epoch_start_ns"] - 1
+    row["epoch_start_ns"] = 1
+    write_summary(root, summary)
+
+
+def first_leaf_reads(raw):
+    rows = raw.splitlines(keepends=True)
+    positions = [index for index, row in enumerate(rows) if b" read(" in row and b"r8-leaf-over.o>" in row]
+    require(len(positions) >= 2, "missing leaf read witnesses")
+    return rows, positions[:2]
+
+
+def swap_leaf_reads(raw):
+    rows, (first, second) = first_leaf_reads(raw)
+    rows[first], rows[second] = rows[second], rows[first]
+    return b"".join(rows)
+
+
+def overlap_leaf_reads(raw):
+    rows, (first, second) = first_leaf_reads(raw)
+    start = verify.trace_time_ns(rows[first].split()[1].decode())
+    following = verify.trace_time_ns(rows[second].split()[1].decode())
+    micros = (following - start) // 1_000 + 5
+    duration = f" <{micros // 1_000_000}.{micros % 1_000_000:06d}>\n".encode()
+    rows[first] = rows[first].rsplit(b" <", 1)[0] + duration
+    return b"".join(rows)
+
+
+def change_exe_sizes(root, size):
+    summary = summary_of(root)
+    for row in summary["records"]:
+        artifact = f"{probe.DOMAIN}/{row['identity_sha256']}/artifact"
+        for snapshot in (row["before"], row["after"]):
+            if snapshot["exe"] is not None:
+                snapshot["exe"]["bytes"] = snapshot["cache"][artifact]["bytes"] = size
+    write_summary(root, summary)
+
+
+def separate_version_budgets(root):
+    summary = summary_of(root)
+    build = summary["prepare"]["build"]
+    build["elapsed_ns"] = prepare.BUILD_TIMEOUT * 10**9
+    for row in build["version_probes"].values():
+        row["elapsed_ns"] = prepare.VERSION_TIMEOUT * 10**9
+    write_summary(root, summary)
+
+
+def review29_raw_tests(summary):
+    miss = summary["records"][0]
+    strace_banner = summary["prepare"]["strace"]["version"]["stdout"].splitlines()[0] + "\n"
+    return [
+        ("C83-unbound-checkout", lambda d: relocate_checkout(d, "/tmp/unrelated-checkout"), "checkout path"),
+        ("C83-cli-other-checkout", lambda d: change_row(d, "standalone-over", ("argv", 2), "/tmp/request-id.ts"),
+         "Bun argv"),
+        ("C83-traced-cli-other-checkout", lambda d: change_row(d, "standalone-over", ("launched_argv",),
+         [arg.replace(summary["checkout_path"], "/tmp/unrelated-checkout") for arg in summary["records"][2]["launched_argv"]]),
+         "traced argv"),
+        ("C84-standalone-size-substring", lambda d: edit_length_witness(d, "standalone-over",
+         b"stx_size=536870913", b"stx_size=1536870913"), "fixture statx size differs"),
+        ("C84-script-directory", lambda d: edit_length_witness(d, "script-over",
+         b"stx_mode=S_IFREG", b"stx_mode=S_IFDIR"), "regular file metadata"),
+        ("C84-statx-failed", lambda d: edit_length_witness(d, "standalone-over", b" = 0 <", b" = 1 <"),
+         "did not return successful metadata"),
+        ("C85-execve-outside-sampled-pid", lambda d: change_trace_thread(d, worker=False), "sampled core PID"),
+        ("C85-fixture-outside-core-threads", lambda d: change_trace_thread(d, worker=True), "sampled core thread"),
+        ("C85-epoch-plus-one", shift_case_window, "epoch timing differs"),
+        ("C85-epoch-duration-mismatch", lambda d: change_row(d, "script-over", ("epoch_end_ns",),
+          summary["records"][3]["epoch_end_ns"] + 10**9), "epoch timing differs"),
+        ("C85-trace-outside-case-window", lambda d: change_trace(d, "standalone-over",
+         lambda raw: edit_trace_line(raw, lambda line: b" execve(" in line,
+                                    lambda line: re.sub(rb"^[0-9]+ [0-9]+\.[0-9]+ ", b"1233 1.000000 ", line))),
+         "trace event outside the recorded case time window"),
+        ("C86-read-request-too-small", lambda d: change_trace(d, "script-over", lambda raw:
+         raw.replace(b'65536) = 65536', b'1) = 65536', 1)), "read result exceeds the requested length"),
+        ("C86-read-unopened-fd", lambda d: change_trace(d, "script-over", lambda raw:
+         edit_trace_line(raw, lambda line: b" read(" in line and b"r8-leaf-over.o>" in line,
+                         lambda line: line.replace(b"read(4<", b"read(77<", 1))), "open descriptor"),
+        ("C86-statx-unopened-fd", lambda d: change_trace(d, "script-over", lambda raw:
+         raw.replace(b" statx(4<", b" statx(77<", 1)), "fd metadata differs from the open descriptor"),
+        ("C86-standalone-unopened-fstat", lambda d: append_fixture_call(d, "standalone-over",
+         "fstat(3<{path}>, {{st_mode=S_IFREG|0444, st_size=536870913, ...}}) = 0"),
+         "unexpected standalone fixture access"),
+        ("C86-early-eof", lambda d: change_trace(d, "script-over", lambda raw:
+         edit_trace_line(raw, lambda line: b" read(" in line and b"r8-leaf-over.o>" in line and b") = 1 <" in line,
+                         lambda line: line.replace(b'""...', b'""').replace(b") = 1 <", b") = 0 <"))),
+         "inventory leaf read size differs"),
+        ("C86-swapped-same-thread-reads", lambda d: change_trace(d, "script-over", swap_leaf_reads),
+         "start precedes prior completion"),
+        ("C86-overlap-five-microseconds", lambda d: change_trace(d, "script-over", overlap_leaf_reads),
+         "start precedes prior completion"),
+        ("C87-core-after-digest", lambda d: change_summary(d, ("core_after", "sha256"), "0" * 64),
+         "post-capture core metadata"),
+        ("C87-core-after-missing", lambda d: remove_summary_key(d, ("core_after",)), "post-capture core metadata"),
+        ("C88-one-byte-elf-and-cache", lambda d: change_exe_sizes(d, 1), "too short for ELF and embedded identity"),
+        ("C88-known-exe-length", lambda d: change_exe_sizes(d, miss["after"]["exe"]["bytes"] + 1), "known EXE size"),
+        ("C89-one-byte-strace", lambda d: change_summary(d, ("prepare", "strace", "files", 0), {
+            **summary["prepare"]["strace"]["files"][0], "bytes": 1, "sha256": sha(b"x")}), "fixed strace staged bytes"),
+        ("C89-strace-source-root", lambda d: change_summary(d, ("prepare", "strace", "source_root"), "/tmp/wrong-strace"),
+         "strace staged origin"),
+        ("C89-strace-prepare-banner-only", lambda d: change_summary(d, ("prepare", "strace", "version", "stdout"),
+         strace_banner), "strace full version observations"),
+        ("C90-rss-tree-over-sum", lambda d: change_row(d, "baseline-miss", ("rss", "tree_peak_kib"),
+         1 + sum(row["peak_kib"] for row in miss["rss"]["processes"])), "tree RSS peak exceeds sum of process peaks"),
+        ("C90-rss-process-exceeds-polls", lambda d: change_row(d, "baseline-miss", ("rss", "processes", 0, "samples"),
+         miss["rss"]["samples"] + 1), "process samples exceed RSS polls"),
+        ("C91-cargo-version-timeout", lambda d: change_summary(d, ("prepare", "build", "version_probes", "cargo", "elapsed_ns"),
+         prepare.VERSION_TIMEOUT * 10**9 + 1), "cargo version probe record"),
+        ("C91-rustc-version-timeout", lambda d: change_summary(d, ("prepare", "build", "version_probes", "rustc", "elapsed_ns"),
+         prepare.VERSION_TIMEOUT * 10**9 + 1), "rustc version probe record"),
+        ("C91-separate-cargo-and-version-limits", separate_version_budgets, None),
+        *[(f"C84-{case}-statx-{label}", lambda d, case=case, old=old, new=new:
+           edit_length_witness(d, case, old, new), diagnosis) for case in REJECTIONS
+          for label, old, new, diagnosis in (
+              ("mask", b"STATX_ALL|STATX_MNT_ID", b"STATX_INO", "mask must include STATX_TYPE and STATX_SIZE"),
+              ("nofollow", b", AT_STATX_SYNC_AS_STAT, ", b", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, ",
+               "metadata length rejection witness missing" if case == "standalone-over"
+               else "script expansion length-check metadata witness missing"),
+          )],
     ]
 
 
@@ -708,6 +879,61 @@ def check_cleanup_entry(parent):
             if receipt.exists():
                 shutil.rmtree(receipt)
     return passed
+
+
+def check_parallel_run(summary):
+    if not (os.name == "posix" and "microsoft" in platform.release().lower()):
+        return []
+    runs = []
+    try:
+        for _ in range(2):
+            run = Path("/root") / f"xiao-r8-inputs-{uuid4().hex[:8]}"
+            run.mkdir(mode=0o700)
+            runs.append(run)
+            (run / prepare.MARKER).write_bytes(f"{BATCH}\n{run}\n".encode())
+        first, active = runs
+        sentinel = active / "active"
+        sentinel.touch()
+        record = prepare.clean_run(first)
+        require(record["removed"] is True and not record["leftovers"] and not first.exists()
+                and sentinel.is_file(), "cleanup affected a parallel run")
+        require(verify.check_live(summary, False)["status"] == "ok", "parallel run blocked archived live check")
+        try:
+            verify.check_live(summary | {"run_dir": str(active)}, False)
+        except ValueError as error:
+            require("isolated run directory remains" in str(error), f"unexpected live rejection: {error}")
+        else:
+            raise RuntimeError("live check accepted its own active run")
+        return ["C92-parallel-cleanup-and-live", "C92-live-rejects-own-run"]
+    finally:
+        for run in runs:
+            if run.exists():
+                prepare.clean_run(run)
+
+
+def check_relocated_checkout(receipt, parent):
+    with tempfile.TemporaryDirectory(prefix="xiao-r8-inputs-lf-",
+                                     dir=parent if os.name == "nt" else None) as temporary:
+        checkout = Path(temporary).resolve() / "checkout"
+        subprocess.run(["git", "clone", "--quiet", "--shared", "--no-checkout", "--config", "core.autocrlf=false",
+                        "--config", "core.eol=lf", "--", str(REPO), str(checkout)], check=True, timeout=180)
+        git = ["git", "-C", str(checkout)]
+        subprocess.run([*git, "sparse-checkout", "set", "--no-cone", "--",
+                        *("/" + path for path in prepare.PRODUCTION_INPUTS)], check=True, timeout=180)
+        subprocess.run([*git, "checkout", "--quiet", "--detach", HEAD], check=True, timeout=180)
+        scripts = checkout / prepare.ASSET_PATH
+        scripts.mkdir(parents=True)
+        for name in (*prepare.CAPTURE_SUPPORT, "verify.py"):
+            shutil.copyfile(HERE / name, scripts / name)
+        wsl_path = checkout.as_posix()
+        if os.name == "nt":
+            wsl_path = f"/mnt/{checkout.drive[0].lower()}{wsl_path[2:]}"
+        relocate_checkout(receipt, wsl_path)
+        command = [sys.executable, "-B", str(scripts / "verify.py"), "--receipt", str(receipt),
+                   "--raw-capture", "--offline-only"]
+        result = subprocess.run(command, cwd=checkout, capture_output=True, timeout=240)
+        require(result.returncode == 0 and unique_json(result.stdout)["git_worktree"] == "ok",
+                f"relocated raw checkout verification failed: {result.stdout!r} {result.stderr!r}")
 
 
 def main():
@@ -794,7 +1020,7 @@ def main():
                 raise RuntimeError(f"raw-{label}: tampered receipt was accepted")
             passed.append("raw-" + label)
 
-        for label, mutate, diagnosis in raw_tests():
+        for label, mutate, diagnosis in raw_tests() + review29_raw_tests(summary):
             reset()
             raw_copy(root)
             mutate(root)
@@ -821,6 +1047,11 @@ def main():
             raise RuntimeError("published capture digest drift was accepted")
         passed.append("capture-digest")
 
+        reset()
+        raw_copy(root)
+        check_relocated_checkout(root, parent)
+        passed.append("C83-relocated-raw-checkout")
+
         command = [sys.executable, "-B", str(HERE / "verify.py"), "--receipt", str(source),
                    "--offline-only", "--skip-git-status"]
         result = subprocess.run(command, cwd=REPO, capture_output=True, timeout=240)
@@ -841,6 +1072,7 @@ def main():
                 "optimized regressions accepted")
         passed.append("regressions-python-O-rejected")
         passed.extend(check_cleanup_entry(parent))
+        passed.extend(check_parallel_run(summary))
     require(not Path(temporary).exists(), "regression temporary directory remains")
     print(json.dumps({"status": "ok", "cases": len(passed), "checks": passed,
                       "temporary_removed": True, "platform": sys.platform},

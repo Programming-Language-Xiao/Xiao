@@ -1392,3 +1392,36 @@ README 与命令说明的 25 处本地链接均可解析，构建与四例耗时
 原 run、8 个记录子路径、前次中断目录和最终临时收据目录均不存在。两端回归报告 `temporary_removed=true`，临时克隆、对照、收据和 pyc 目录均已清除。两端各 4 份脚本的 `py_compile`、Windows 42 份证据的逐文件空白检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查均通过。两份复审文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
 
 Windows SUB 归档为 23C 受限证据，R8 为 `partially_closed`。复核结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收和发布授权均为 `false`，23E 阻断。Workspace gates `50643894058` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50643894058) · [结构化复审](review.json)
+
+## 23C-REVIEW-29 · 2026-12-21 · b82b3075
+
+**采纳 WSL SUB 四例归档为 23C 受限证据。新增 C83–C92，七项中严重度、三项低严重度。**
+
+`codex/23a-ollvm-probe` 的 `b82b3075` 以 `9701d688` 为直接父提交，全部差异为 `r8-inputs/` 的 34 个新增文件，共 353,326 B，最大为 72,127 B 的 `summary.json`。所有文件逐字节匹配 Git。26 份以 LF 结尾，8 份为空，无 BOM、CR 或超 1 MiB 文件。README 的 7 处本地链接均可解析。旧证据、产品、仓库清单、限额和 CLI 输入在父子提交间均相同。25 项发布产物和 8 项支持文件的摘要全部匹配，复算发布收据的原始采集摘要为 `768f4f09…60ec`。 [提交证据](../../../23c/entry-20261215/r8-inputs/README.md) · [归档索引](../../../23c/entry-20261215/r8-inputs/summary.json)
+
+从 `9701d688` 独立重算 canonical-LF tar，11,223,040 B、894 个普通文件逐项匹配 Git blob，摘要为 `527bddee…d5b0`。固定清单 `e0ae1dc1…a10f` 仅将 `link_directories` 的两根换成隔离根，重建候选字节摘要 `1b6c9ac3…8180`。Cargo 原日志的源 HEAD、快照路径、隔离 target、`-j 2`、成功完成行与 309.327762349 s 收据一致。97,461,928 B 候选 core 的 `29841038…0f50` 在构建、采后、四例记录和基线身份中一致。WSL 实盘重哈希 21 项固定物料与 7 个原生来源。固定搜索根为 7 文件、3,576,136 B，脚本侧加叶子后为 540,447,049 B。 [候选清单](../../../23c/entry-20261215/r8-inputs/candidate-linux.json) · [构建日志](../../../23c/entry-20261215/r8-inputs/cargo.log) · [收据](../../../23c/entry-20261215/r8-inputs/summary.json)
+
+独立 WSL 同型夹具两份均为 536,870,913 B，实际分配 4,096 B，ELF 前缀 1,656 B，`SEEK_DATA=0`、`SEEK_HOLE=4096`，尾部 `SEEK_DATA` 返回 `ENXIO`。脚本为 25 B，只有一个引用。解码原始 trace 后，standalone 的 16 个 syscall 与 1 个 detached 标记相符。core PID 1233 启动后，采样记录中的 TID 1235 以跟随 `statx` 返回普通文件长度 536,870,913 B，对该夹具无被跟踪的打开或读取。script 的 8,233 个 syscall 中，core PID 1309 对应的 TID 1311 打开叶子一次，连续读 8,192 × 65,536 B、1 B 和 EOF。叶子关闭完成于 `1797784551.404335`，脚本打开于 `1797784551.416237`。脚本读取 25 B、EOF 并关闭后，`1797784551.425208` 的跟随 `statx` 再次返回 536,870,913 B，其后没有叶子二次打开或读取。原件逐线程无重叠、在各自用例时窗内。该顺序与源码先用 2 GiB 预算清点库存、再用 512 MiB 预算展开 Runtime 的实现一致。 [standalone trace](../../../23c/entry-20261215/r8-inputs/standalone-over.trace.gz.b64) · [script trace](../../../23c/entry-20261215/r8-inputs/script-over.trace.gz.b64) · [链接身份顺序](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs#L228) · [元数据拒绝](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs#L97)
+
+四条 Bun 1.4.5 的请求 ID、JSON、退出码与原始流逐一对账。基线 miss→hit 成功发布，后两例均为 exit 2 / `X11-CLI-OBF-007` / `identity-resource-budget`。基线 EXE 为 7,689,176 B，摘要 `cdbd6d8e…a14c`，规范嵌入身份 `4ebe5454…3d0d` 与 CLI token、缓存键及 6,933 B 缓存成功记录一致。命中后 EXE mtime 前进 25,267,645,185 ns，缓存目录及两文件的状态一致。两次拒绝前后的 EXE、身份及缓存快照相等，四次运行均退出 0、stdout 为 `310a`、stderr 为空，快照无 IR、BC、staging 残留。四段耗时依次为 27.804、24.867、23.565 和 27.282 s。采样实际平均间隔约 28.63–28.70 ms，树 VmRSS 为采样下界。 [CLI 与状态链](../../../23c/entry-20261215/r8-inputs/summary.json) · [身份](../../../23c/entry-20261215/r8-inputs/baseline.identity.json) · [缓存](../../../23c/entry-20261215/r8-inputs/baseline.success.json)
+
+候选 core 和基线 ELF 均已随采集清理。证据 README 将基线 ELF 的省略归因于压缩并 base64 编码后约 2.9 MiB，超过单文件上限。采集端读取实际 ELF 并核对了唯一嵌入身份及缓存 artifact 字节。本轮独立复核范围为收据、系统调用和夹具，ELF 全文字节与压缩大小的复算、新 Cargo 构建和四例新 Bun CLI 采集均为 `not_run`。 [ELF 与范围说明](../../../23c/entry-20261215/r8-inputs/README.md#bun-cli-实测) · [采集端字节检查](../../../23c/entry-20261215/r8-inputs/probe.py#L570)
+
+Windows Python 3.12.10 与 WSL Python 3.14.4 使用 `--skip-git-status` 的发布核验均通过，Windows 实盘项为 `not_run`，WSL 实盘通过。两套固定 HEAD 稀疏检出各从 `b82b3075` 导出 34 份 LF 文件，打开工作树扫描后分别通过发布布局 25+8 项及原始布局 24+4 项。Windows 完成 245 项回归，WSL 完成同序的 245 项及 3 项清理，共 248 项，两端均报告临时目录已移除。反例涵盖重复键、索引漏项、LF/大小、可信支持文件、候选清单精确字节、生产 HEAD、预热命令、请求 ID、命中 mtime、缓存体积、Cargo 耗时、模式互斥和同路径新采集的模拟对照。两端拒绝 `-O` 与 `-OO`。独立枚举异常对照清除了拥有的 run 并保留原收据。C84–C91 的改写对照均在两端实测，相应发布副本均被固定采集摘要拦截。 [核验入口](../../../23c/entry-20261215/r8-inputs/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-inputs/verify-regressions.py)
+
+### 新问题
+
+- **C83 · 中 · 开放。** `b82b3075` 上按文档执行两端发布核验和 WSL prepare，均在固定 HEAD 检查退出 1，`9701d688` 尚无该批脚本。固定克隆导出原件后可核验历史收据。按克隆的实际位置同步更新新采集模拟收据中的 `checkout_path` 和两组 CLI 参数，原始模式仍以 `checkout path differs` 拒绝。文档需补齐提交后归档入口及固定检出的脚本来源，原始模式还需接受与该检出绑定的实际路径。 [复现命令](../../../23c/entry-20261215/r8-inputs/commands.md) · [HEAD 检查](../../../23c/entry-20261215/r8-inputs/prepare.py#L106) · [路径检查](../../../23c/entry-20261215/r8-inputs/verify.py#L982)
+- **C84 · 中 · 开放。** 长度见证按十进制子串匹配。把两例目标 `statx` 的返回掩码改为 `STATX_INO`、各自只保留不跟随查询、把 standalone 尺寸改为 1,536,870,913 B，或把展开侧文件改为目录，原始核验仍通过。需解析成功返回、跟随路径、普通文件类型、有效返回掩码与精确尺寸。 [长度见证](../../../23c/entry-20261215/r8-inputs/verify.py#L661)
+- **C85 · 中 · 开放。** 将候选 `execve` 的 TID 或核心夹具事件的 TID 移至采样外，分别可通过原始核验。把用例时窗移到 Unix epoch 后 1 ns 并维持耗时也通过。核验需要将见证绑定到本次候选 PID、确证的工作线程来源及用例时间范围。 [候选与时窗](../../../23c/entry-20261215/r8-inputs/verify.py#L646)
+- **C86 · 中 · 开放。** 协调重算 trace 索引后，原始模式接受 1 B 请求返回 65,536 B、记录中未打开的 fd、提前的 EOF、两条同线程记录交换，以及相邻 read 重叠 5 μs。20 μs 重叠对照被拒绝。需核对 fd 生命周期、请求和返回长度、EOF、原始行序与精确完成时刻。 [读取顺序](../../../23c/entry-20261215/r8-inputs/verify.py#L620)
+- **C87 · 中 · 开放。** 改错或删除 `summary.core_after`，原始模式仍通过。采集端在四例完成后重读 core，原始核验应要求采后 core 元数据与准备记录相同。 [采后记录](../../../23c/entry-20261215/r8-inputs/probe.py#L570) · [核验入口](../../../23c/entry-20261215/r8-inputs/verify.py#L1003)
+- **C88 · 中 · 开放。** 将所有关联快照的 EXE 和缓存 artifact 长度统一改为 1 B、保留身份及摘要，原始模式仍通过。快照需要满足 ELF 头和嵌入身份的最小尺寸，且应核对已知产物摘要对应的长度。 [快照核验](../../../23c/entry-20261215/r8-inputs/verify.py#L565) · [缓存核验](../../../23c/entry-20261215/r8-inputs/verify.py#L866)
+- **C89 · 中 · 开放。** 原始模式接受把暂存 strace 可执行文件登记为 1 B、单改解包根而保留来源，以及只保留准备阶段版本首行。原件记录的二进制为 2,370,264 B，两次完整版本输出相同。应绑定暂存路径、来源和可执行文件尺寸，并交叉核对完整版本输出。 [strace 核验](../../../23c/entry-20261215/r8-inputs/verify.py#L171)
+- **C90 · 低 · 开放。** baseline-miss 的树峰值改成 744,233 KiB，超过各进程各自峰值之和 1 KiB，原始模式通过。单进程样本数改成 970、总轮数仍为 969 也通过。原件四例均满足两项约束。 [采样计数](../../../23c/entry-20261215/r8-inputs/verify.py#L763)
+- **C91 · 低 · 开放。** 命令文档将 2,400 s 描述为含版本探测的上限。脚本给 Cargo 单独计时，两次版本调用各有独立上限。在原始副本保留两次探测的 0.464614375 s，将 Cargo 改为 2,400 s，核验仍通过。应对齐文档的计时范围与实际约束。 [文档](../../../23c/entry-20261215/r8-inputs/commands.md) · [计时实现](../../../23c/entry-20261215/r8-inputs/prepare.py#L295)
+- **C92 · 低 · 开放。** WSL 并行目录对照已移除自己负责的 run，因另一个活跃 run 仍存在而报告清理失败。在此期间，已清理的历史收据也不能通过实盘核验。第二个 run 被保留，单独清理后实盘恢复通过。清理和实盘检查应按收据绑定的运行目录报告。 [清理](../../../23c/entry-20261215/r8-inputs/prepare.py#L174) · [实盘检查](../../../23c/entry-20261215/r8-inputs/verify.py#L943)
+
+WSL 确认原 run、清理收据的 16 个子路径、文档所列原始 receipt、strace 解包与两个 .deb、pyc 和中断目录均不存在。本轮临时克隆、回归、反例、稀疏夹具和语法检查均已清理。每端四份脚本的 `py_compile` 通过。Windows 逐文件空白检查 34 份均为 exit 1 且诊断为空，提交差异与本地 `check:docs`、`check:usedocs`、`check:layout` 均通过。两份 review 文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-inputs/cleanup.json) · [采集门禁](../../../23c/entry-20261215/r8-inputs/validation.json)
+
+R8 为 `partially_closed`。512 MiB 恰好允许侧、本批 FLA、Windows/macOS 同类 CLI、阻塞 I/O 和整构建硬 RSS/时限待证。R2/R3/R5 为高风险阻断，R4/R7 的剩余覆盖待证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。Workspace gates `50654503922` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50654503922) · [结构化复审](review.json)

@@ -8,7 +8,7 @@
 
 私有根只含 7 个从 `/usr/lib/x86_64-linux-gnu` 复制并逐项校验 SHA-256 的固定原生文件：`libc.so`（`libc.so.6`）、`libdl.a`、`libgcc_s.so`（`libgcc_s.so.1`）、`libm.so`（`libm.so.6`）、`libpthread.a`、`librt.a`、`libutil.a`，合计 3,576,136 B。`Scrt1.o`、`crti.o`、`crtbeginS.o`、`crtendS.o`、`crtn.o` 仍由固定清单的显式路径绑定；B8 fixture Runtime `/root/23c2b-fixture-linux/libxiao_runtime.a` SHA-256 `1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9`，源 `sub-iterator.xiao` SHA-256 `b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8`。固定物料 21 项（14 项清单文件 + Bun、Runtime、Scrt1 与四个启动/终止对象）在运行前后复算。WSL live 核验重新哈希 21 项固定物料与 7 个原生来源文件。
 
-隔离构建使用 run 内 `CARGO_TARGET_DIR=<run>/target`（`target_mode=isolated`、`reused_target=false`），`-j 2`、`CARGO_PROFILE_DEV_OPT_LEVEL=1`、`--locked --offline`；Cargo exit 0，原始耗时 309.327762349 s（完成行 `5m 09s`），cargo `1.96.0 (30a34c682 2026-05-25)`、rustc `1.96.0 (ac68faa20 2026-05-25)`。候选 core 为 x86_64 ELF，97,461,928 B，SHA-256 `29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50`，嵌入候选清单恰好一次。[Cargo 日志](cargo.log)
+隔离构建使用 run 内 `CARGO_TARGET_DIR=<run>/target`（`target_mode=isolated`、`reused_target=false`），`-j 2`、`CARGO_PROFILE_DEV_OPT_LEVEL=1`、`--locked --offline`；Cargo exit 0，原始耗时 309.327762349 s（完成行 `5m 09s`，Cargo 调用独立上限 2,400 s），cargo `1.96.0 (30a34c682 2026-05-25)`、rustc `1.96.0 (ac68faa20 2026-05-25)`。候选 core 为 x86_64 ELF，97,461,928 B，SHA-256 `29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50`，嵌入候选清单恰好一次。[Cargo 日志](cargo.log)
 
 预热记录完整命令、cwd、stdout/stderr 与耗时：Bun `1.4.5`、clang `23.1.7`、llvm-as/llc/opt `23.1.7`、ld.lld `23.1.7`、rustc `1.96.0`、strace `6.19`、clang 编译/链接探针与 `rustc --crate-type=staticlib --print=native-static-libs`（`-lgcc_s -lutil -lrt -lpthread -lm -ldl -lc`）。strace 6.19 与 libunwind8 由 Ubuntu `.deb` 解包后复制到 `<run>/scratch/strace/usr`（9 个文件，记录来源与 SHA-256），探针与核验均绑定该版本输出。
 
@@ -37,20 +37,20 @@
 
 ## 路径级见证与采样口径
 
-- trace 使用固定 strace 6.19：`-ff -qq -ttt -T -s 0 -y -e trace=... -e signal=none -P <core> -P <fixture>... -o <run>/scratch/<case>.trace`。`verify.py` 解码 gzip+base64，要求规范化重编码逐字节一致、无未重组 `<unfinished`/`resumed>` 行，并允许 strace 在进程分离时写出的精确 `??? ( <detached ...>` 标记行（standalone trace 17 行 = 16 个系统调用事件 + 1 个 detached 标记；script trace 8,233 个事件）。`standalone-over` 断言 core `execve` 后存在带 `st_size=536,870,913` 的元数据调用且该夹具无任何 open/read；`script-over` 断言叶子仅打开 1 次、全部叶子读取发生在脚本打开前、正读取字节和恰为 536,870,913、脚本打开 1 次且读取 25 B，脚本读取完成后再次出现 `st_size=536,870,913` 元数据检查且无第二次 open/read。
-- 采样每轮扫描 `/proc` 中 CLI 进程树（按 PPid 关系并并入 image 精确等于候选 core 的进程，避免线程派生后挂接丢失）后休眠 25 ms；RSS 为 `/proc/<pid>/status` 的 `VmRSS` 之和，只给出峰值**下界**：会漏掉采样间隙尖峰、短命子进程、非驻留页与内核缓存。基线含 Bun 根进程；带 trace 的拒绝用例排除 strace 根进程（其开销计入墙钟）。耗时包含 CLI 发现/预检、优化、身份计算直至成功或失败点；带 trace 用例含 strace 开销。四次运行首末采样、样本数上限（`elapsed_ns // 25ms + 2`）、树峰值不低于任一进程峰值、core 进程唯一且 thread 列表、Bun 进程存在等均被离线核验。
+- trace 使用固定 strace 6.19：`-ff -qq -ttt -T -s 0 -y -e trace=... -e signal=none -P <core> -P <fixture>... -o <run>/scratch/<case>.trace`。`verify.py` 解码 gzip+base64，要求规范化重编码逐字节一致、无未重组 `<unfinished`/`resumed>` 行，并允许 strace 在进程分离时写出的精确 `??? ( <detached ...>` 标记行（standalone trace 17 行 = 16 个系统调用事件 + 1 个 detached 标记；script trace 8,233 个事件）。候选 `execve` 绑定采样中的 core PID，夹具调用绑定该 core 的线程集合与用例时窗。核验按每线程原始行序及微秒完成时刻检查相邻调用。拒绝见证必须为成功的跟随 `statx`，返回 TYPE/SIZE 有效掩码及普通文件的精确长度。`script-over` 还逐条绑定打开、fd 元数据、读取、EOF 与关闭，要求叶子关闭后才打开脚本，脚本关闭后再次检查叶子长度。
+- 采样每轮扫描 `/proc` 中 CLI 进程树（按 PPid 关系并并入 image 精确等于候选 core 的进程，避免线程派生后挂接丢失）后休眠 25 ms；RSS 为 `/proc/<pid>/status` 的 `VmRSS` 之和，只给出峰值**下界**：会漏掉采样间隙尖峰、短命子进程、非驻留页与内核缓存。基线含 Bun 根进程；带 trace 的拒绝用例排除 strace 根进程（其开销计入墙钟）。耗时包含 CLI 发现/预检、优化、身份计算直至成功或失败点；带 trace 用例含 strace 开销。四次运行首末采样、样本数上限（`elapsed_ns // 25ms + 2`）、树峰值介于最大单进程峰值和各进程峰值之和之间，同一 PID 的样本数不超过总轮数。core 进程唯一，线程列表和 Bun 进程均被核验。
 
 ## 核验、反例与模式
 
-`verify.py` 离线读取收据内全部扁平 UTF-8/LF 文件（每个严格小于 1MiB），禁止符号链接、嵌套文件、额外未绑定文件；重建 canonical archive 并逐字节核对候选清单、私有根、固定物料、strace 证据、预热命令、完整嵌入身份（配置、IR 摘要、工具身份、搜索库存、Runtime/native/前后输入、组件）、成功缓存、逐用例请求/环境/argv/响应/快照/保护状态、夹具元数据、trace 内容与语义、清理收据、状态链。发布模式额外核对 `validation.json` 与可信捕获摘要 `CAPTURE_SHA256`；`--raw-capture` 校验采集时原始格式（4 份采集支持脚本 + 24 个采集产物 + summary），两种模式互斥。README、commands、核验与采集脚本与可信检出逐字节比对。入口拒绝 `python -O`。WSL 默认 live 重新哈希固定物料与原生来源并确认隔离 run 目录已移除；Windows/离线模式报告 live 为 not_run。
+`verify.py` 离线读取收据内全部扁平 UTF-8/LF 文件（每个严格小于 1MiB），禁止符号链接、嵌套文件、额外未绑定文件；重建 canonical archive 并逐字节核对候选清单、私有根、固定物料、strace 证据、预热命令、完整嵌入身份（配置、IR 摘要、工具身份、搜索库存、Runtime/native/前后输入、组件）、成功缓存、逐用例请求/环境/argv/响应/快照/保护状态、夹具元数据、trace 内容与语义、清理收据、状态链。发布模式额外核对 `validation.json` 与可信捕获摘要 `CAPTURE_SHA256`；`--raw-capture` 校验采集时原始格式（4 份采集支持脚本 + 24 个采集产物 + summary），两种模式互斥。README、commands、核验与采集脚本与可信检出逐字节比对。归档采集摘要使用 `b82b3075` 的采集脚本摘要；当前脚本摘要单独核对。raw 按实际检出路径核对 CLI 绑定，并检查采后 core、ELF 最小尺寸及已知摘要对应长度、暂存 strace 文件与完整版本输出。入口拒绝 `python -O`。WSL 默认 live 重新哈希固定物料与原生来源并确认隔离 run 目录已移除；Windows/离线模式报告 live 为 not_run。
 
-`verify-regressions.py` 在 Windows 与 WSL 对收据副本执行正反例：正例发布/原始模式与同路径新鲜原始测量；反例覆盖重复键、HEAD/branch/平台、索引与未绑定文件、CRLF/1MiB/UTF-8/LF、候选清单、归档与 Cargo 日志/完成时间/源路径/工具链、strace 暂存与别名、固定物料、源绑定与顺序、预热命令与环境、身份全字段、成功缓存、逐用例响应/环境/RSS/快照/保护、夹具元数据与库存、trace 规范化与读写顺序（注入 standalone 打开/读取、脚本阶段二次打开/晚读/字节 off-by-one/长度见证缺失等）、清理、validation 门禁、可信支持文件绑定与捕获摘要。WSL 另测 `probe.run_probe` 非空收据/注入采集失败清理与 `prepare.clean_run`。两端均通过：Windows 245 项，WSL 248 项（含 3 项入口清理），输出 `status=ok, temporary_removed=true`。
+`verify-regressions.py` 在 Windows 与 WSL 对收据副本执行正反例：正例发布/原始模式与同路径新鲜原始测量；反例覆盖重复键、HEAD/branch/平台、索引与未绑定文件、CRLF/1MiB/UTF-8/LF、候选清单、归档与 Cargo 日志/完成时间/源路径/工具链、strace 暂存与别名、固定物料、源绑定与顺序、预热命令与环境、身份全字段、成功缓存、逐用例响应/环境/RSS/快照/保护、夹具元数据与库存、trace 规范化与读写顺序（注入 standalone 打开/读取、脚本阶段二次打开/晚读/字节 off-by-one/长度见证缺失等）、清理、validation 门禁、可信支持文件绑定与捕获摘要。WSL 另测 `probe.run_probe` 非空收据/注入采集失败清理与 `prepare.clean_run`。两端均通过：Windows 280 项，WSL 285 项（含 5 项 WSL 清理与实盘对照），输出 `status=ok, temporary_removed=true`。
 
 `check:docs`、`check:usedocs`、`check:layout` 均 exit 0（`通过：未发现 A0 规则问题。`）；普通 `git diff --check` 与两平台 `py_compile`（临时 cfile 放 D 盘后清除）均 exit 0；逐文件 `git diff --no-index --check` 均为 exit 1 且输出为空。门禁输出见 [validation.json](validation.json)。所有证据 <1MiB、UTF-8/LF。
 
 ## 清理与 not_run
 
-有效 run `/root/xiao-r8-inputs-23c00001` 的快照、source.tar、隔离 target、候选 core、链接搜索根、CLI 工作目录、夹具、缓存、strace 暂存与日志已删除，[cleanup.json](cleanup.json) 记录 16 项路径与空 leftovers。WSL 临时备份、strace 解包目录与 .deb、原始 receipt 副本、回归临时目录、pyc 缓存、Codex 中断遗留的空白 `/root/xiao-r8-rustc-lib-probe.*` 目录均在归档与核验后清理；`.codex-tmp/` 未删除。未 commit/push。
+有效 run `/root/xiao-r8-inputs-23c00001` 的快照、source.tar、隔离 target、候选 core、链接搜索根、CLI 工作目录、夹具、缓存、strace 暂存与日志已删除，[cleanup.json](cleanup.json) 记录 16 项路径与空 leftovers。WSL 临时备份、strace 解包目录与 .deb、原始 receipt 副本、回归临时目录、pyc 缓存、Codex 中断遗留的空白 `/root/xiao-r8-rustc-lib-probe.*` 目录均在归档与核验后清理；`.codex-tmp/` 未删除。清理和实盘核验只检查本收据对应的 run 和绑定子路径，可与其他活跃采集并行。未 commit/push。
 
 not_run：512MiB 恰好允许侧（`exact_512_mib`；预算还包含 Runtime、原生静态库与启动对象，精确 512MiB 单输入成功需改变产品/清单布局，可选用例未构造）、`-fla`（只跑 `-sub`）、Windows/macOS 实际 CLI（本批为 WSL x86_64）、RSS 硬上界（轮询只是下界）。此外未把 7,689,176 B 的 ELF 全文纳入归档（压缩+base64 超出 1MiB，已记录身份、成功缓存与 SHA-256，并由采集时真实读取核验）。
 

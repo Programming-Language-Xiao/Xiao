@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+from collections import Counter
 import copy
 from functools import cache
 import gzip
@@ -9,21 +10,22 @@ import io
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import platform
 import re
 import subprocess
 import sys
 import tarfile
+import zlib
 
 sys.dont_write_bytecode = True
 
 from prepare import (
     ARCHIVE_ARGS, BATCH, BUILD_TIMEOUT, BUN, CAPTURE_SUPPORT, CARGO, CLI, CLEANUP_PATHS,
     HEAD, HERE, INVENTORY_LIMIT, LIMIT, LOADER, MANIFEST, MAX_EVIDENCE, NATIVE_INPUTS,
-    NATIVE_PREFIX, REPO, RUN_PATTERN, RUNTIME, RUSTC, SOURCE, STRACE_LIBS,
-    STRACE_VERSION_PREFIX, candidate_manifest, canonical_archive, check_checkout, elf_x64,
-    file_sha, git, require, sha, unique_json,
+    NATIVE_PREFIX, PRODUCTION_INPUTS, REPO, RUN_PATTERN, RUNTIME, RUSTC, SOURCE, STRACE_LIBS,
+    STRACE_VERSION_PREFIX, VERSION_TIMEOUT, candidate_manifest, canonical_archive, checkout_git_location,
+    elf_x64, file_sha, git, require, sha, unique_json,
 )
 from probe import (
     BUDGET_POLICY, BUILD_ARGS, CASES, CLI_TIMEOUT, DOMAIN, ERROR_CODE, FIXTURE_SPEC,
@@ -33,13 +35,15 @@ from probe import (
 )
 
 CAPTURE_SHA256 = "768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec"
+EVIDENCE_HEAD = "b82b30757d536f2513cb6d63311022c724440404"
 KNOWN_CORE = {
     "core_sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50",
     "core_bytes": 97461928,
     "manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
 }
-CHECKOUT_WSL = "/mnt/d/project/Xiao/Xiao"
 RECEIPT_PATH = HERE.relative_to(REPO).as_posix()
+REVIEW_PATH = "docs/DevDocs/assets/23b/entry-20261213/review"
+REVIEW_FILES = {f"{REVIEW_PATH}/{name}" for name in ("README.md", "review.json")}
 DOCS = {"README.md", "commands.md"}
 PUBLISHED_SUPPORT = set(CAPTURE_SUPPORT) | DOCS | {"verify.py", "verify-regressions.py"}
 NATIVE_STATIC_LIB_NAMES = ("gcc_s", "util", "rt", "pthread", "m", "dl", "c")
@@ -80,7 +84,24 @@ GATES = {
 }
 SAFE_NAME = re.compile(r"^[A-Za-z0-9._+-]+$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
-TRACE_LINE = re.compile(r"^(\d+) (\d+\.\d+) ([a-z0-9_]+)\((.*)\) = (.*) <(\d+\.\d+)>$")
+TRACE_TIMESTAMP = r"[0-9]+\.[0-9]{6}"
+TRACE_LINE = re.compile(rf"([0-9]+) ({TRACE_TIMESTAMP}) ([a-z0-9_]+)\((.*)\) = (.*) <({TRACE_TIMESTAMP})>")
+TRACE_DETACHED = re.compile(rf"([0-9]+) ({TRACE_TIMESTAMP}) \?\?\?\( <detached \.\.\.>")
+# Linux statx result masks, including the groups printed by strace.
+STATX_FLAGS = {
+    "STATX_TYPE": 0x1, "STATX_MODE": 0x2, "STATX_NLINK": 0x4, "STATX_UID": 0x8,
+    "STATX_GID": 0x10, "STATX_ATIME": 0x20, "STATX_MTIME": 0x40, "STATX_CTIME": 0x80,
+    "STATX_INO": 0x100, "STATX_SIZE": 0x200, "STATX_BLOCKS": 0x400, "STATX_BTIME": 0x800,
+    "STATX_BASIC_STATS": 0x7ff, "STATX_ALL": 0xfff, "STATX_MNT_ID": 0x1000,
+    "STATX_DIOALIGN": 0x2000, "STATX_MNT_ID_UNIQUE": 0x4000, "STATX_SUBVOL": 0x8000,
+    "STATX_WRITE_ATOMIC": 0x10000, "STATX_DIO_READ_ALIGN": 0x20000,
+}
+STATX_ARGS = re.compile(r'(?P<base>AT_FDCWD|[0-9]+)(?:<(?P<base_path>/[^>]+)>)?, '
+                        r'"(?P<path>[^"]*)", (?P<flags>[^,]+), [^,]+, \{(?P<fields>.*)\}')
+OPEN_CALLS = {"open", "openat", "openat2"}
+READ_CALLS = {"read", "pread64", "readv", "preadv", "preadv2", "mmap", "sendfile", "copy_file_range", "splice"}
+PATH_METADATA_CALLS = {"stat", "lstat", "access", "readlink"}
+AT_METADATA_CALLS = {"statx", "newfstatat", "faccessat", "faccessat2", "readlinkat"}
 
 
 def canonical(value):
@@ -101,8 +122,18 @@ def digest_hex(value):
 
 
 @cache
-def blob(path):
-    return git("show", f"{HEAD}:{path}")
+def blob(path, commit=HEAD):
+    return git("show", f"{commit}:{path}")
+
+
+@cache
+def archived_capture():
+    return unique_json(blob(f"{RECEIPT_PATH}/summary.json", EVIDENCE_HEAD))
+
+
+@cache
+def source_epoch_ns():
+    return int(git("show", "-s", "--format=%ct", HEAD).strip()) * 10**9
 
 
 @cache
@@ -153,15 +184,37 @@ def check_indexes(files, summary, publication):
                 f"{name}: differs from the trusted checkout")
 
 
+@cache
+def check_production_commit(checkout):
+    git("diff", "--quiet", "--no-ext-diff", HEAD, checkout, "--", *PRODUCTION_INPUTS)
+
+
 def check_git(skip_git_status=False):
+    checkout = git("rev-parse", "HEAD").decode().strip()
+    check_production_commit(checkout)
     if skip_git_status:
         return "not_run"
-    check_checkout()
+    program, repo = checkout_git_location()
+    location = {"program": program, "repo": repo}
+    git("-c", "core.safecrlf=false", "diff", "--quiet", "--no-ext-diff", checkout, "--", *PRODUCTION_INPUTS, **location)
+    lines = git("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=normal",
+                "--no-renames", **location).decode().splitlines()
+    unexpected = [line for line in lines if line != "?? .codex-tmp/"
+                  and not line[3:].startswith(f"{RECEIPT_PATH}/")
+                  and not (line.startswith(" M ") and line[3:] in REVIEW_FILES)]
+    require(not unexpected, f"unexpected checkout status: {unexpected}")
     original = blob(MANIFEST)
     worktree = (REPO / MANIFEST).read_bytes()
     require(worktree in {original, original.replace(b"\n", b"\r\n")},
             "working-tree manifest differs from canonical HEAD blob")
     return "ok"
+
+
+def checkout_wsl_path():
+    if os.name == "nt":
+        require(re.fullmatch(r"[A-Za-z]:", REPO.drive), "raw checkout must map to a WSL drive path")
+        return f"/mnt/{REPO.drive[0].lower()}{REPO.as_posix()[2:]}"
+    return REPO.as_posix()
 
 
 def fixed_material_header(build):
@@ -173,8 +226,13 @@ def check_strace(prep, summary):
     strace = prep["strace"]
     require(isinstance(strace, dict) and sorted(strace) == ["files", "source_root", "version"],
             "strace preparation record fields")
-    require(isinstance(strace["source_root"], str) and strace["source_root"].startswith("/"),
+    source = PurePosixPath(strace["source_root"])
+    require(source.is_absolute() and ".." not in source.parts and source.as_posix() == strace["source_root"],
             "strace source root differs")
+    archived = archived_capture()["prepare"]["strace"]
+    reference = {
+        row["path"].split("/scratch/strace/", 1)[1]: row for row in archived["files"]
+    }
     rows = strace["files"]
     require(isinstance(rows, list) and rows, "strace staged file list missing")
     seen = set()
@@ -185,7 +243,7 @@ def check_strace(prep, summary):
                 "strace staged file fields")
         path = row["path"]
         prefix = f"{run}/scratch/strace/"
-        require(isinstance(path, str) and path.startswith(prefix) and ".." not in Path(path).parts,
+        require(isinstance(path, str) and path.startswith(prefix) and ".." not in PurePosixPath(path).parts,
                 "strace staged path differs")
         relative = path[len(prefix):]
         if relative == "usr/bin/strace":
@@ -199,21 +257,27 @@ def check_strace(prep, summary):
         require(path not in seen, "duplicate strace staged path")
         seen.add(path)
         origin = row["origin"]
-        require(isinstance(origin, str) and origin.startswith("/") and ".." not in Path(origin).parts,
+        require(isinstance(origin, str) and origin.startswith("/") and ".." not in PurePosixPath(origin).parts,
                 "strace origin path differs")
         require(positive(row["bytes"]) and digest_hex(row["sha256"]), "strace staged file metadata")
         if origin in origins:
             same(origins[origin], (row["bytes"], row["sha256"]), "strace alias content")
         origins[origin] = (row["bytes"], row["sha256"])
+        require(relative in reference, f"unexpected strace staged path: {path}")
+        original = reference[relative]
+        expected_origin = source / PurePosixPath(original["origin"]).relative_to(archived["source_root"])
+        same(origin, expected_origin.as_posix(), "strace staged origin")
+        same((row["bytes"], row["sha256"]), (original["bytes"], original["sha256"]), "fixed strace staged bytes")
     require(f"{run}/scratch/strace/usr/bin/strace" in seen, "strace binary was not staged")
     require(STRACE_REQUIRED_LIBS <= libs, "strace required libraries were not staged")
+    same(seen, {prefix + relative for relative in reference}, "fixed strace staged file set")
     expected_loader = [LOADER, "--library-path", f"{run}/scratch/strace/{STRACE_LIBS}",
                        f"{run}/scratch/strace/usr/bin/strace", "-V"]
     version = strace["version"]
     same(sorted(version), ["argv", "cwd", "elapsed_ns", "exit", "stderr", "stdout"], "strace version fields")
     same(version["argv"], expected_loader, "strace version command")
     require(version["cwd"] == f"{run}/scratch" and version["exit"] == 0
-            and positive(version["elapsed_ns"]) and version["elapsed_ns"] <= 30 * 10**9,
+            and positive(version["elapsed_ns"]) and version["elapsed_ns"] <= VERSION_TIMEOUT * 10**9,
             "strace version probe record")
     require(version["stdout"].startswith(STRACE_VERSION_PREFIX + "\n")
             and version["stderr"] == "", "strace version output")
@@ -273,7 +337,7 @@ def check_build(files, summary):
         same(sorted(row), ["argv", "cwd", "elapsed_ns", "exit", "stderr", "stdout"], f"{name} version fields")
         same(row["argv"], argv, f"{name} version command")
         require(row["cwd"] == f"{run}/source" and row["exit"] == 0
-                and positive(row["elapsed_ns"]) and row["elapsed_ns"] <= 30 * 10**9
+                and positive(row["elapsed_ns"]) and row["elapsed_ns"] <= VERSION_TIMEOUT * 10**9
                 and row["stderr"] == "", f"{name} version probe record")
     require(probes["cargo"]["stdout"].startswith("cargo 1.96.0"), "Cargo version output differs")
     require("rustc 1.96.0" in probes["rustc"]["stdout"]
@@ -454,6 +518,10 @@ def check_warmup(summary, manifest):
     require(logs["rustc"]["stdout"].startswith("rustc 1.96.0 (ac68faa20 2026-05-25)"),
             "rustc warmup version")
     require(logs["strace"]["stdout"].startswith(STRACE_VERSION_PREFIX + "\n"), "strace warmup version")
+    prepared_strace = summary["prepare"]["strace"]["version"]
+    same(logs["strace"]["stdout"], prepared_strace["stdout"], "strace full version observations")
+    same(prepared_strace["stdout"], archived_capture()["prepare"]["strace"]["version"]["stdout"],
+         "fixed strace full version output")
     for name in ("bun", "clang", "llvm-as", "llc", "opt", "linker", "rustc", "strace"):
         require(logs[name]["stderr"] == "", f"{name}: unexpected version stderr")
     for name in ("clang-compile", "clang-link"):
@@ -562,7 +630,7 @@ def check_identity(files, summary, manifest, candidate, build, prefix_bytes):
     return payload, identity, exe_sha
 
 
-def check_snapshot(value, identity_key, exe_sha):
+def check_snapshot(value, identity_key, exe_sha, min_exe_bytes):
     same(sorted(value), ["cache", "exe", "residue"], "snapshot fields")
     same(value["residue"], [], "snapshot residue")
     exe = value["exe"]
@@ -571,6 +639,10 @@ def check_snapshot(value, identity_key, exe_sha):
         require(exe["sha256"] == exe_sha and positive(exe["bytes"])
                 and exe["identity_sha256"] == identity_key and positive(exe["mtime_ns"])
                 and exe["mode"] == 0o755, "snapshot EXE differs")
+        require(exe["bytes"] >= min_exe_bytes, "snapshot EXE too short for ELF and embedded identity")
+        archived_exe = archived_capture()["records"][0]["after"]["exe"]
+        if exe_sha == archived_exe["sha256"]:
+            same(exe["bytes"], archived_exe["bytes"], "known EXE size")
     for name, row in value["cache"].items():
         require(isinstance(name, str) and ".." not in Path(name).parts, "cache key differs")
         if "mode" in row and "mtime_ns" in row and len(row) == 2:
@@ -580,128 +652,196 @@ def check_snapshot(value, identity_key, exe_sha):
             require(positive(row["bytes"]) and digest_hex(row["sha256"])
                     and row["mtime_ns"] > 0 and row["mode"] in (0o644, 0o755),
                     "cache file metadata differs")
+            if name == f"{DOMAIN}/{identity_key}/artifact":
+                require(exe is not None and row["sha256"] == exe_sha and row["bytes"] == exe["bytes"],
+                        "success cache metadata differs")
 
 
-def check_trace_rows(files, summary, row, manifest):
-    run = summary["run_dir"]
-    core = f"{run}/target/debug/xiao-core"
+def trace_time_ns(value):
+    seconds, micros = value.split(".")
+    return int(seconds) * 10**9 + int(micros) * 1_000
+
+
+def read_trace_events(files, row, filters):
     case = row["case"]
     data = files[f"{case}.trace.gz.b64"]
     require(data.endswith(b"\n") and data.count(b"\n") == 1, "trace evidence line differs")
     compressed = base64.b64decode(data.strip(), validate=True)
     require(base64.b64encode(compressed) + b"\n" == data, "trace evidence line differs")
-    raw = gzip.decompress(compressed)
-    canonical_gz = gzip.compress(raw, compresslevel=9, mtime=0)
-    # Python's gzip.compress stores the host OS byte in the gzip header; the deflate
-    # payload and all other header fields must still match exactly across platforms.
-    require(len(compressed) == len(canonical_gz) and compressed[:9] == canonical_gz[:9]
-            and compressed[10:] == canonical_gz[10:] and compressed[9] in (canonical_gz[9], 0xFF, 0x03),
-            "trace evidence bytes are not canonical gzip+base64")
+    with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as stream:
+        raw = stream.read(MAX_DECODED + 1)
     require(0 < len(raw) <= MAX_DECODED and raw.endswith(b"\n") and b"\r" not in raw,
             "trace size or line endings differ")
+    canonical_gz = gzip.compress(raw, compresslevel=9, mtime=0)
+    # gzip.compress may use a different OS byte across platforms.
+    require(compressed[:9] == canonical_gz[:9] and compressed[10:] == canonical_gz[10:]
+            and compressed[9] in (canonical_gz[9], 0xFF, 0x03),
+            "trace evidence bytes are not canonical gzip+base64")
     meta = row["trace"]
     same(sorted(meta), ["lines", "raw_bytes", "sha256"], "trace metadata fields")
     same(meta, {"raw_bytes": len(raw), "sha256": sha(raw), "lines": raw.count(b"\n")}, "trace metadata")
-    events = []
-    for order, line in enumerate(raw.splitlines()):
-        text = line.decode("utf-8")
-        require("<unfinished" not in text and "resumed>" not in text,
+    events, last_end = [], {}
+    syscalls = set(TRACE_SYSCALLS.split(","))
+    for line in raw.decode("utf-8").splitlines():
+        require("<unfinished" not in line and "resumed>" not in line,
                 "trace contains an unrecombined syscall line")
-        if re.fullmatch(r"\d+ \d+\.\d+ \?\?\?\( <detached \.\.\.>$", text):
-            continue
-        match = TRACE_LINE.fullmatch(text)
-        require(match is not None, "unparsed trace line")
-        tid, stamp, syscall, args, result, duration = match.groups()
-        require(syscall in TRACE_SYSCALLS.split(","), "unexpected traced syscall")
-        require(float(duration) >= 0, "negative syscall duration")
-        events.append({"tid": int(tid), "start": float(stamp), "duration": float(duration),
-                       "syscall": syscall, "args": args, "result": result, "order": order,
-                       "line": text})
-    events.sort(key=lambda event: (event["start"], event["order"]))
-    for tid in sorted({event["tid"] for event in events}):
-        previous = None
-        for event in [e for e in events if e["tid"] == tid]:
-            if previous is not None:
-                require(event["start"] + 1e-5 >= previous["start"] + previous["duration"],
-                        "trace syscall start precedes prior completion in one thread")
-            previous = event
-    fds = {}
-    for event in events:
-        event["paths"] = paths_of(event["args"]) | paths_of(event["result"])
-        syscall = event["syscall"]
-        if syscall in ("open", "openat", "openat2") and not event["result"].startswith("-1"):
-            match = re.match(r"^(\d+)(?:<([^>]*)>)?", event["result"])
-            if match and match[2]:
-                fds[(event["tid"], int(match[1]))] = match[2]
-        if syscall in ("read", "pread64", "readv", "preadv", "preadv2", "fstat", "close"):
-            match = re.match(r"^(\d+)", event["args"])
-            if match:
-                target = fds.get((event["tid"], int(match[1])))
-                if target:
-                    event["paths"].add(target)
-        if syscall == "close":
-            match = re.match(r"^(\d+)", event["args"])
-            if match:
-                fds.pop((event["tid"], int(match[1])), None)
-    core_exec = [event for event in events if event["syscall"] in ("execve", "execveat")
-                 and core in event["paths"] and not event["result"].startswith("-1")]
-    require(core_exec, "candidate core execve is missing from trace")
-    first_core = core_exec[0]["start"]
-    core_events = [event for event in events if event["start"] >= first_core]
-    if case == "standalone-over":
-        fixture = fixture_paths(run, case)[0]
-        touched = [event for event in events if fixture in event["paths"]]
-        require(touched, "standalone fixture absent from trace")
-        opens = [event for event in touched if event["syscall"] in ("open", "openat", "openat2")]
-        require(not opens, "standalone fixture was opened instead of rejected by metadata")
-        io_calls = [event for event in touched if event["syscall"] in (
-            "read", "pread64", "readv", "preadv", "preadv2", "mmap", "sendfile",
-            "copy_file_range", "splice")]
-        require(not io_calls, "standalone fixture was read")
-        sized = [event for event in core_events if fixture in event["paths"]
-                 and event["syscall"] in ("stat", "lstat", "statx", "newfstatat")
-                 and not event["result"].startswith("-1")
-                 and str(LIMIT + 1) in event["args"] + event["result"]]
-        require(sized, "standalone fixture metadata length rejection witness missing")
+        detached = TRACE_DETACHED.fullmatch(line)
+        if detached:
+            tid, stamp = detached.groups()
+            duration = "0.000000"
+        else:
+            match = TRACE_LINE.fullmatch(line)
+            require(match is not None, "unparsed trace line")
+            tid, stamp, syscall, args, result, duration = match.groups()
+            require(syscall in syscalls, "unexpected traced syscall")
+        tid, start = int(tid), trace_time_ns(stamp)
+        end = start + trace_time_ns(duration)
+        require(tid > 0 and row["epoch_start_ns"] <= start <= end <= row["epoch_end_ns"],
+                "trace event outside the recorded case time window")
+        require(start >= last_end.get(tid, 0),
+                "trace syscall start precedes prior completion in one thread")
+        last_end[tid] = end
+        if not detached:
+            paths = paths_of(args) | paths_of(result)
+            require(paths & filters, "trace syscall does not refer to a filtered path")
+            events.append({"tid": tid, "start": start, "end": end, "syscall": syscall,
+                           "args": args, "result": result, "paths": paths})
+    return events
+
+
+def check_fixture_statx(event, path, cwd, size, fd=None):
+    call = STATX_ARGS.fullmatch(event["args"])
+    require(event["result"] == "0" and call is not None, "fixture statx did not return successful metadata")
+    flags = call["flags"]
+    if fd is None:
+        require(call["base"] == "AT_FDCWD" and call["base_path"] in (None, cwd) and call["path"] == path
+                and flags in ("AT_STATX_SYNC_AS_STAT", "AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW"),
+                "fixture statx pathname or flags differ")
     else:
-        script, leaf = fixture_paths(run, case)
+        require(call["base"] == fd and call["base_path"] == path and call["path"] == ""
+                and flags == "AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH",
+                "fixture fd metadata differs from the open descriptor")
+    fields = call["fields"]
+    masks = re.findall(r"(?:^|, )stx_mask=([^,]+)", fields)
+    require(len(masks) == 1, "fixture statx must return one stx_mask")
+    mask = 0
+    for flag in masks[0].split("|"):
+        if flag in STATX_FLAGS:
+            mask |= STATX_FLAGS[flag]
+        else:
+            require(re.fullmatch(r"0x[0-9a-fA-F]{1,8}", flag), "invalid fixture statx mask")
+            mask |= int(flag, 16)
+    require(mask & 0x201 == 0x201, "fixture statx mask must include STATX_TYPE and STATX_SIZE")
+    modes = re.findall(r"(?:^|, )stx_mode=([^,]+)", fields)
+    require(len(modes) == 1 and re.fullmatch(r"S_IFREG(?:\|0[0-7]{3})?", modes[0]),
+            "fixture statx did not return regular file metadata")
+    require(re.findall(r"(?:^|, )stx_size=([^,]+)", fields) == [str(size)],
+            "fixture statx size differs from the exact logical length")
+    return flags == "AT_STATX_SYNC_AS_STAT"
+
+
+def fixture_metadata(events, path, cwd, size):
+    return [event for event in events if event["syscall"] == "statx"
+            and event["args"].startswith("AT_FDCWD") and check_fixture_statx(event, path, cwd, size)]
+
+
+def is_path_metadata(event):
+    return (event["syscall"] in PATH_METADATA_CALLS
+            or event["syscall"] in AT_METADATA_CALLS and event["args"].startswith("AT_FDCWD"))
+
+
+def check_fixture_reads(events, path, cwd, size, label, size_diagnosis):
+    operations = [event for event in events if not is_path_metadata(event)]
+    opens = [event for event in operations if event["syscall"] in OPEN_CALLS]
+    require(len(opens) == 1, f"{label} open count differs")
+    opening = opens[0]
+    fd = re.fullmatch(rf"([0-9]+)<{re.escape(path)}>", opening["result"])
+    require(opening["syscall"] == "openat" and fd is not None and re.fullmatch(
+        rf'AT_FDCWD(?:<{re.escape(cwd)}>)?, "{re.escape(path)}", O_RDONLY\|O_CLOEXEC', opening["args"]),
+        f"{label}: expected a successful read-only openat")
+    require(len(operations) >= 4 and operations[0] is opening and operations[-1]["syscall"] == "close"
+            and all(event["tid"] == opening["tid"] for event in operations),
+            f"{label}: fixture descriptor lifecycle differs")
+    descriptor = f"{fd[1]}<{path}>"
+    closing = operations[-1]
+    require(closing["args"] == descriptor and closing["result"] == "0", f"{label}: fixture close differs")
+    metadata = operations[1]
+    require(metadata["syscall"] == "statx", f"{label}: open descriptor metadata missing")
+    check_fixture_statx(metadata, path, cwd, size, fd[1])
+
+    offset = 0
+    reads = operations[2:-1]
+    read_args = re.compile(rf'{re.escape(descriptor)}, ""(?:\.\.\.)?, ([0-9]+)')
+    for index, event in enumerate(reads):
+        args = read_args.fullmatch(event["args"])
+        require(event["syscall"] == "read" and args is not None
+                and re.fullmatch(r"[0-9]+", event["result"]), f"{label}: read does not use the open descriptor")
+        requested, returned = int(args[1]), int(event["result"])
+        require(0 < requested <= 64 * 1024 and returned <= requested,
+                f"{label}: read result exceeds the requested length")
+        if index == len(reads) - 1:
+            require(returned == 0 and offset == size, size_diagnosis)
+        else:
+            require(returned > 0 and offset + returned <= size, size_diagnosis)
+        offset += returned
+    return opening, closing
+
+
+def check_trace_rows(files, summary, row):
+    run, case, cwd = summary["run_dir"], row["case"], row["cwd"]
+    core = f"{run}/target/debug/xiao-core"
+    fixtures = fixture_paths(run, case)
+    events = read_trace_events(files, row, {core, *fixtures})
+    executions = [event for event in events if event["syscall"] in ("execve", "execveat")]
+    require(len(executions) == 1 and executions[0]["syscall"] == "execve" and executions[0]["result"] == "0"
+            and re.fullmatch(rf'"{re.escape(core)}", \[\.\.\.\], 0x[0-9a-f]+ /\* [0-9]+ vars? \*/',
+                             executions[0]["args"]), "candidate core execve is missing or ambiguous in trace")
+    execution = executions[0]
+    rss = row["rss"]
+    require(execution["tid"] == rss["core_pid"], "candidate core execve does not match the sampled core PID")
+    require(execution["end"] <= row["epoch_start_ns"] + rss["last_sample_ns"],
+            "candidate core execve is after the RSS sampling window")
+    core_tids = set(rss["core_tids"])
+    core_events = []
+    for event in events:
+        if not event["paths"].intersection(fixtures):
+            continue
+        if event["tid"] in core_tids:
+            require(event["start"] >= max(execution["end"], row["epoch_start_ns"] + rss["first_sample_ns"]),
+                    "candidate fixture call precedes core execution or the RSS sampling window")
+            core_events.append(event)
+        else:
+            require(event["end"] <= execution["start"] and is_path_metadata(event),
+                    "fixture event does not belong to a sampled core thread")
+    if case == "standalone-over":
+        fixture = fixtures[0]
+        require(not any(event["syscall"] in OPEN_CALLS for event in core_events),
+                "standalone fixture was opened instead of rejected by metadata")
+        require(not any(event["syscall"] in READ_CALLS for event in core_events), "standalone fixture was read")
+        require(all(is_path_metadata(event) for event in core_events),
+                "unexpected standalone fixture access")
+        require(fixture_metadata(core_events, fixture, cwd, LIMIT + 1),
+                "standalone fixture metadata length rejection witness missing")
+    else:
+        script, leaf = fixtures
         script_events = [event for event in core_events if script in event["paths"]]
         leaf_events = [event for event in core_events if leaf in event["paths"]]
         require(script_events and leaf_events, "script or leaf fixture absent from trace")
-        script_opens = [event for event in script_events
-                        if event["syscall"] in ("open", "openat", "openat2")
-                        and not event["result"].startswith("-1")]
-        require(len(script_opens) == 1, "script open count differs")
-        script_reads = [event for event in script_events if event["syscall"] in ("read", "pread64")]
-        script_bytes = sum(int(event["result"].split()[0]) for event in script_reads
-                           if not event["result"].startswith("-1"))
-        require(script_bytes == len(SCRIPT), "script read bytes differ")
-        script_end = max(event["start"] + event["duration"] for event in script_reads)
-        leaf_opens = [event for event in leaf_events
-                      if event["syscall"] in ("open", "openat", "openat2")
-                      and not event["result"].startswith("-1")]
-        require(len(leaf_opens) == 1, "inventory leaf open count differs")
-        require(leaf_opens[0]["start"] < script_opens[0]["start"],
-                "search inventory did not read the leaf before script expansion")
-        leaf_reads = [event for event in leaf_events if event["syscall"] in ("read", "pread64")]
-        require(all(event["start"] < script_opens[0]["start"] for event in leaf_reads),
+        script_open, script_close = check_fixture_reads(
+            script_events, script, cwd, len(SCRIPT), "script", "script read bytes differ")
+        require(all(event["end"] <= script_open["start"] for event in leaf_events if event["syscall"] in READ_CALLS),
                 "leaf reads occurred during script expansion")
-        positive_reads = [int(event["result"].split()[0]) for event in leaf_reads
-                          if not event["result"].startswith("-1")]
-        require(sum(positive_reads) == LIMIT + 1
-                and all(0 < size <= 65536 for size in positive_reads if size > 0)
-                and 0 in positive_reads, "inventory leaf read size differs")
-        after_script = [event for event in leaf_events
-                        if event["start"] >= script_end - 1e-5]
-        require(not [event for event in after_script if event["syscall"] in (
-            "open", "openat", "openat2", "read", "pread64", "readv", "preadv", "preadv2",
-            "mmap", "sendfile", "copy_file_range", "splice")],
-            "script expansion opened or read the leaf after its rejected metadata check")
-        sized = [event for event in after_script
-                 if event["syscall"] in ("stat", "lstat", "statx", "newfstatat")
-                 and not event["result"].startswith("-1")
-                 and str(LIMIT + 1) in event["args"] + event["result"]]
-        require(sized, "script expansion length-check metadata witness missing")
+        leaf_open, leaf_close = check_fixture_reads(
+            leaf_events, leaf, cwd, LIMIT + 1, "inventory leaf", "inventory leaf read size differs")
+        require(leaf_close["end"] <= script_open["start"],
+                "search inventory did not finish reading the leaf before script expansion")
+        script_stats = fixture_metadata(script_events, script, cwd, len(SCRIPT))
+        leaf_stats = fixture_metadata(leaf_events, leaf, cwd, LIMIT + 1)
+        require(any(event["end"] <= leaf_open["start"] for event in leaf_stats)
+                and any(event["end"] <= script_open["start"] for event in script_stats),
+                "following metadata checks before fixture opens are missing")
+        require(any(event["start"] >= script_close["end"] for event in leaf_stats),
+                "script expansion length-check metadata witness missing")
     return {"events": len(events), "tids": len({event["tid"] for event in events})}
 
 
@@ -728,7 +868,8 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
     fixtures = fixture_paths(run, case)
     req_id = request_id(run, case)
     require(row["cwd"] == work and row["request_id"] == req_id, f"{case}: cwd or request ID differs")
-    same(row["argv"], [BUN, "--preload", f"{CHECKOUT_WSL}/{PRELOAD}", f"{CHECKOUT_WSL}/{CLI}", *BUILD_ARGS],
+    checkout = summary["checkout_path"]
+    same(row["argv"], [BUN, "--preload", f"{checkout}/{PRELOAD}", f"{checkout}/{CLI}", *BUILD_ARGS],
          f"{case} Bun argv")
     same(row["traced"], bool(fixtures), f"{case} trace flag")
     if fixtures:
@@ -751,8 +892,10 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
         "XIAO_RUNTIME_LIBRARY": expected_runtime, REQUEST_ENV: req_id,
     }, f"{case} environment")
     same(row["candidate_core"], candidate, f"{case} candidate core")
-    require(row["elapsed_ns"] > 0 and row["elapsed_ns"] <= CLI_TIMEOUT * 10**9, f"{case}: elapsed time differs")
-    require(row["epoch_start_ns"] > 0 and row["epoch_end_ns"] >= row["epoch_start_ns"],
+    require(positive(row["elapsed_ns"]) and row["elapsed_ns"] <= CLI_TIMEOUT * 10**9, f"{case}: elapsed time differs")
+    start, end = row["epoch_start_ns"], row["epoch_end_ns"]
+    require(positive(start) and positive(end) and source_epoch_ns() <= start <= end
+            and abs(end - start - row["elapsed_ns"]) <= POLL_NS,
             f"{case}: epoch timing differs")
     resources = row["rss"]
     same(sorted(resources), ["core_peak_kib", "core_pid", "core_tids", "first_sample_ns",
@@ -762,16 +905,27 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
             f"{case}: RSS method differs")
     require(positive(resources["samples"]) and resources["samples"] <= row["elapsed_ns"] // POLL_NS + 2,
             f"{case}: RSS sample count exceeds elapsed time and sleep interval")
-    require(0 <= resources["first_sample_ns"] <= resources["last_sample_ns"] <= row["elapsed_ns"],
+    first_sample, last_sample = resources["first_sample_ns"], resources["last_sample_ns"]
+    require(type(first_sample) is int and type(last_sample) is int
+            and 0 <= first_sample <= last_sample <= row["elapsed_ns"],
             f"{case}: invalid RSS sample timing")
-    require(resources["tree_peak_kib"] >= resources["core_peak_kib"] > 0, f"{case}: RSS peak differs")
+    require(last_sample - first_sample >= (resources["samples"] - 1) * POLL_NS,
+            f"{case}: sample count exceeds RSS sample window")
+    require(positive(resources["tree_peak_kib"]) and positive(resources["core_peak_kib"])
+            and resources["tree_peak_kib"] >= resources["core_peak_kib"], f"{case}: RSS peak differs")
     processes = resources["processes"]
     require(processes, f"{case}: process RSS rows missing")
     for process in processes:
         same(sorted(process), ["image", "peak_kib", "pid", "samples"], f"{case} process RSS fields")
-        require(positive(process["pid"]) and positive(process["samples"]) and process["peak_kib"] > 0
+        require(positive(process["pid"]) and positive(process["samples"]) and positive(process["peak_kib"])
                 and isinstance(process["image"], str) and process["image"].startswith("/"),
                 f"{case}: process RSS metadata differs")
+    process_keys = {(process["pid"], process["image"]) for process in processes}
+    require(len(process_keys) == len(processes), f"{case}: duplicate RSS process record")
+    samples_by_pid = Counter()
+    for process in processes:
+        samples_by_pid[process["pid"]] += process["samples"]
+    require(max(samples_by_pid.values()) <= resources["samples"], f"{case}: process samples exceed RSS polls")
     core_rows = [process for process in processes
                  if process["image"] == f"{run}/target/debug/xiao-core"]
     require(len(core_rows) == 1 and core_rows[0]["pid"] == resources["core_pid"]
@@ -779,7 +933,12 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
             f"{case}: expected one observed candidate core")
     require(resources["tree_peak_kib"] >= max(process["peak_kib"] for process in processes),
             f"{case}: tree RSS peak below a process peak")
-    require(resources["core_tids"] == sorted(resources["core_tids"]) and resources["core_tids"],
+    require(resources["tree_peak_kib"] <= sum(process["peak_kib"] for process in processes),
+            f"{case}: tree RSS peak exceeds sum of process peaks")
+    tids = resources["core_tids"]
+    require(isinstance(tids, list) and all(positive(tid) for tid in tids)
+            and tids == sorted(set(tids)) and resources["core_pid"] in tids
+            and not (set(tids) - {resources["core_pid"]}).intersection(samples_by_pid),
             f"{case}: core thread list differs")
     require(any(process["image"] == BUN for process in processes), f"{case}: Bun process missing")
     stdout = files[f"{case}.stdout.log"]
@@ -798,8 +957,11 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
                       "elapsed_ns": row["run"]["elapsed_ns"]}, f"{case} executable run")
     require(positive(row["run"]["elapsed_ns"]) and row["run"]["elapsed_ns"] <= 15 * 10**9,
             f"{case}: executable run timing differs")
-    check_snapshot(row["before"], key, exe_sha)
-    check_snapshot(row["after"], key, exe_sha)
+    min_exe_bytes = 64 + len(MAGIC) + 8 + len(payload) + 64
+    check_snapshot(row["before"], key, exe_sha, min_exe_bytes)
+    check_snapshot(row["after"], key, exe_sha, min_exe_bytes)
+    if row["before"]["exe"] is not None:
+        require(source_epoch_ns() <= row["before"]["exe"]["mtime_ns"] <= start, f"{case}: prior EXE mtime differs")
     cache_names = {"xiao.obfuscation.v1", f"xiao.obfuscation.v1/{key}",
                    f"xiao.obfuscation.v1/{key}/artifact", f"xiao.obfuscation.v1/{key}/success.json"}
     if case == "baseline-miss":
@@ -833,7 +995,7 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
                 and row["protected"] is row["cache_unchanged"] is row["exe_unchanged"]
                 is row["no_ir_or_staging"] is True, f"{case}: rejection protection differs")
         same(row["fixtures_before"], row["fixtures_after"], f"{case} before/after fixture")
-        trace = check_trace_rows(files, summary, row, manifest)
+        trace = check_trace_rows(files, summary, row)
         return {"trace": trace}
     same(sorted(response), ["artifact", "diagnostics", "events", "exit_code", "exit_name",
                            "metrics", "operation", "report", "request_id", "type", "value"],
@@ -863,6 +1025,7 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
                 and row["before"]["exe"]["mode"] == row["after"]["exe"]["mode"]
                 and row["after"]["exe"]["mtime_ns"] > row["before"]["exe"]["mtime_ns"],
                 f"{case}: cache hit changed the publication or cache")
+    require(start <= row["after"]["exe"]["mtime_ns"] <= end, f"{case}: published EXE mtime is outside the case window")
     require(set(row["after"]["cache"]) == cache_names, f"{case}: unexpected cache files")
     artifact_row = row["after"]["cache"][f"xiao.obfuscation.v1/{key}/artifact"]
     success_row = row["after"]["cache"][f"xiao.obfuscation.v1/{key}/success.json"]
@@ -903,6 +1066,8 @@ def check_fixture_rows(summary, manifest, base):
                         f"{case}: sparse fixture metadata differs")
             else:
                 raise ValueError(f"unexpected fixture path: {path}")
+            require(source_epoch_ns() <= value["mtime_ns"] <= row["epoch_start_ns"],
+                    f"{case}: fixture timestamp is outside the preparation window")
         expected_inventory = base + (LIMIT + 1 if case == "script-over" else 0)
         require(row["inventory_logical_bytes"] == expected_inventory
                 and expected_inventory < INVENTORY_LIMIT, f"{case}: inventory logical bytes differ")
@@ -947,8 +1112,8 @@ def check_live(summary, offline_only):
             and "microsoft" in platform.release().lower()):
         return {"status": "not_run", "reason": "live WSL path and material checks require WSL"}
     run = summary["run_dir"]
-    require(not Path(run).exists(), "isolated run directory remains")
-    require(not list(Path("/root").glob("xiao-r8-inputs-*")), "leftover isolated run directories remain")
+    require(not os.path.lexists(run), "isolated run directory remains")
+    require(all(not os.path.lexists(f"{run}/{rel}") for rel in CLEANUP_PATHS.values()), "run cleanup incomplete")
     for row in summary["fixed_materials"]:
         path = Path(row["path"])
         require(path.is_file() and file_sha(path) == row["sha256"]
@@ -964,8 +1129,10 @@ def check_live(summary, offline_only):
 def capture_digest(summary):
     captured = copy.deepcopy(summary)
     captured["artifacts"].pop("validation.json", None)
+    # Current script copies were already bound to the trusted checkout. Rebuild the historical capture.
+    original_support = archived_capture()["supporting_artifacts"]
     captured["supporting_artifacts"] = {
-        name: summary["supporting_artifacts"][name] for name in CAPTURE_SUPPORT}
+        name: original_support[name] for name in CAPTURE_SUPPORT}
     return sha(canonical(captured))
 
 
@@ -981,7 +1148,8 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
     run = summary["run_dir"]
     require(isinstance(run, str) and re.fullmatch(RUN_PATTERN, run) is not None,
             "invalid isolated run path")
-    same(summary["checkout_path"], CHECKOUT_WSL, "checkout path")
+    expected_checkout = archived_capture()["checkout_path"] if publication else checkout_wsl_path()
+    same(summary["checkout_path"], expected_checkout, "checkout path")
     same(summary["platform_family"], "wsl-linux-x86_64", "platform family")
     require(isinstance(summary["platform"], str) and summary["platform"].startswith("Linux-")
             and "microsoft" in summary["kernel"].lower() and "wsl2" in summary["kernel"].lower()
@@ -996,6 +1164,7 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
     same(summary["measurement"], MEASUREMENT, "measurement")
     same(summary["not_run"], NOT_RUN, "not_run")
     manifest, build, candidate = check_build(files, summary)
+    same(summary.get("core_after"), build["core"], "post-capture core metadata")
     check_fixed(summary, manifest, candidate, summary["prepare"]["inventory_base_bytes"])
     encoded_prefix = files["native-prefix.o.b64"]
     require(encoded_prefix.endswith(b"\n") and encoded_prefix.count(b"\n") == 1,
@@ -1017,6 +1186,8 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
         result = check_case(files, summary, manifest, row, payload, identity, exe_sha, candidate_core)
         if "trace" in result:
             traces[row["case"]] = result["trace"]
+    require(all(before["epoch_end_ns"] <= after["epoch_start_ns"] for before, after in zip(rows, rows[1:])),
+            "CLI case time windows overlap or are out of order")
     check_fixture_rows(summary, manifest, summary["prepare"]["inventory_base_bytes"])
     miss, hit, over, script = rows
     same(miss["before"], {"exe": None, "cache": {}, "residue": []}, "clean miss state")
@@ -1050,7 +1221,7 @@ def main():
     args = parser.parse_args()
     try:
         result = check_receipt(args.receipt.resolve(), args.skip_git_status, args.offline_only, args.raw_capture)
-    except (ValueError, RuntimeError, OSError, KeyError, IndexError, TypeError, EOFError,
+    except (ValueError, RuntimeError, OSError, KeyError, IndexError, TypeError, EOFError, zlib.error,
             subprocess.SubprocessError) as error:
         raise SystemExit(f"verification failed: {error}") from error
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))

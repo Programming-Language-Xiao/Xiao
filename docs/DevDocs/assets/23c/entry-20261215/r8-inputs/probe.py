@@ -289,11 +289,12 @@ def verify_build_on_disk(run):
 def verify_core_on_disk(run, prep, candidate):
     core = Path(core_path(run))
     data = core.read_bytes()
+    record = {"path": str(core), "bytes": len(data), "sha256": sha(data),
+              "elf_class": 64, "elf_machine": 62, "embedded_manifest_matches": True}
     require(core.resolve() == core and elf_x64(data) and len(data) >= 64 + len(candidate)
-            and data.count(candidate) == 1
-            and {"path": str(core), "bytes": len(data), "sha256": sha(data),
-                 "elf_class": 64, "elf_machine": 62, "embedded_manifest_matches": True} == prep["build"]["core"],
+            and data.count(candidate) == 1 and record == prep["build"]["core"],
             "prepared core differs")
+    return record
 
 
 def warmup(run, manifest):
@@ -555,6 +556,8 @@ def capture(run, receipt):
     require(elf_x64(prefix), "fixture prefix is not a native x86_64 object")
     put(receipt, "native-prefix.o.b64", base64.b64encode(prefix) + b"\n")
     smoke = warmup(run, manifest)
+    require(all(smoke["strace"][stream] == prep["strace"]["version"][stream]
+                for stream in ("stdout", "stderr")), "staged strace version changed after preparation")
     core_before = prep["build"]["core"]
     candidate = {"core_sha256": core_before["sha256"], "core_bytes": core_before["bytes"],
                  "manifest_sha256": prep["candidate_manifest_sha256"]}
@@ -567,7 +570,7 @@ def capture(run, receipt):
             and rows[1]["exe_sha256"] == rows[0]["exe_sha256"]
             and rows[1]["after"]["exe"]["mtime_ns"] > rows[0]["after"]["exe"]["mtime_ns"],
             "cache hit did not preserve cache or advance EXE mtime")
-    verify_core_on_disk(run, prep, candidate_bytes)
+    core_after = verify_core_on_disk(run, prep, candidate_bytes)
     require(materials(manifest) == fixed and root_inventory(run) == prep["private_root"]
             and (run / "cli/sub-iterator.xiao").read_bytes() == source,
             "fixed materials or search root changed")
@@ -598,7 +601,7 @@ def capture(run, receipt):
         "distribution": platform.freedesktop_os_release().get("PRETTY_NAME"),
         "python": platform.python_version(), "bun_path": BUN, "bun": bun_version,
         "run_dir": str(run),
-        "archive": prep["archive"], "prepare": prep, "core_after": core_before,
+        "archive": prep["archive"], "prepare": prep, "core_after": core_after,
         "fixed_materials": fixed, "records": rows, "warmup": smoke,
         "warmup_env": tool_environment(run, manifest),
         "fixture_source": {"path": NATIVE_PREFIX, "sha256": sha(prefix), "bytes": len(prefix)},

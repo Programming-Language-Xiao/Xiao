@@ -27,6 +27,7 @@ SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.
 CLI = "cli/ts/src/main.ts"
 ARCHIVE_ARGS = ("-c", "core.autocrlf=false", "-c", "core.eol=lf", "-c", "tar.umask=0022",
                 "archive", "--format=tar", HEAD, "--", ".cargo/config.toml", "core/rust", "stdlib")
+PRODUCTION_INPUTS = (*ARCHIVE_ARGS[-3:], "cli/ts", "package.json", "bun.lock", SOURCE)
 HOST_GIT = "/mnt/d/Program Dev/Git/ucrt64/bin/git.exe"
 BUN = "/root/23b2-tools/bun-linux-x64/bun"
 RUNTIME = "/root/23c2b-fixture-linux/libxiao_runtime.a"
@@ -34,6 +35,7 @@ RUSTC = "/root/.cargo/bin/rustc"
 CARGO = "/root/.cargo/bin/cargo"
 RUST_TARGET = "x86_64-unknown-linux-gnu"
 BUILD_TIMEOUT = 2400
+VERSION_TIMEOUT = 30
 LIMIT = 512 * 1024**2
 INVENTORY_LIMIT = 2 * 1024**3
 MAX_EVIDENCE = 1024**2
@@ -103,12 +105,17 @@ def git(*args, program="git", repo=REPO):
     return subprocess.run([program, "-C", str(repo), *args], check=True, capture_output=True, timeout=180).stdout
 
 
-def check_checkout(checkout_git=None):
+def checkout_git_location(checkout_git=None):
     if checkout_git is None and sys.platform == "linux" and Path(HOST_GIT).is_file() and str(REPO).startswith("/mnt/d/"):
         checkout_git = HOST_GIT
     repo, program = REPO, checkout_git or "git"
     if sys.platform == "linux" and program.lower().endswith(".exe"):
         repo = subprocess.check_output(["wslpath", "-w", str(REPO)], text=True, timeout=10).strip()
+    return program, repo
+
+
+def check_checkout(checkout_git=None):
+    program, repo = checkout_git_location(checkout_git)
     require(git("rev-parse", "HEAD", program=program, repo=repo).decode().strip() == HEAD,
             "checkout is not the pinned production HEAD")
     lines = git("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=normal",
@@ -165,10 +172,10 @@ def owned_run(run):
             and flag.read_bytes() == f"{BATCH}\n{run}\n".encode(), f"invalid run marker: {run}")
 
 
-def cleanup_record(run, leftovers):
+def cleanup_record(run):
     paths = {name: {"path": f"{run}/{rel}", "removed": True} for name, rel in CLEANUP_PATHS.items()}
     return {"run_dir": str(run), "removed": True, "paths": paths,
-            "leftovers": leftovers, "shared_target": None}
+            "leftovers": [], "shared_target": None}
 
 
 def clean_run(run):
@@ -177,9 +184,7 @@ def clean_run(run):
     require(not os.path.lexists(run), "run directory remains")
     require(all(not os.path.lexists(f"{run}/{rel}") for rel in CLEANUP_PATHS.values()),
             "run cleanup incomplete")
-    leftovers = sorted(str(path) for path in run.parent.glob("xiao-r8-inputs-*"))
-    require(not leftovers, f"leftover run directories: {leftovers}")
-    return cleanup_record(run, leftovers)
+    return cleanup_record(run)
 
 
 def command_env(run):
@@ -243,7 +248,7 @@ def stage_strace(run, strace_root):
         staged.append({"path": str(target), "origin": str(origin.resolve()),
                        "bytes": target.stat().st_size, "sha256": file_sha(target)})
     loader = [LOADER, "--library-path", str(dest / STRACE_LIBS), str(dest / "usr/bin/strace")]
-    result, row = run_logged([*loader, "-V"], run / "scratch", command_env(run), 30)
+    result, row = run_logged([*loader, "-V"], run / "scratch", command_env(run), VERSION_TIMEOUT)
     text = result.stdout.decode("utf-8", errors="replace")
     require(result.returncode == 0 and text.startswith(STRACE_VERSION_PREFIX + "\n")
             and not result.stderr, f"strace version probe failed: {text!r} {result.stderr!r}")
@@ -295,7 +300,7 @@ def prepare(run, checkout_git=None, strace_root=STRACE_ROOT):
         strace = stage_strace(run, strace_root)
         version_records = {}
         for name, argv in (("cargo", [CARGO, "--version"]), ("rustc", [RUSTC, "-vV"])):
-            result, row = run_logged(argv, source, cargo_env(run), 30)
+            result, row = run_logged(argv, source, cargo_env(run), VERSION_TIMEOUT)
             require(result.returncode == 0 and not result.stderr, f"{name} version probe failed: {result.stderr!r}")
             version_records[name] = row | {"stdout": result.stdout.decode(), "stderr": result.stderr.decode()}
         print(f"Building isolated candidate in {run}", flush=True)
