@@ -16,22 +16,46 @@ wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao --exec python3 -B 
 
 ## WSL 重新采集
 
-从 HEAD `9676ecabfdf0133a0c97bb75d04c7fce136f3b15` 的仓库根启动 WSL root Bash，保留该提交中的 `r8-inputs` 文件。当前证据文件同时用作可信输入。采集依赖固定 SDK、Bun、Runtime 和 rustup，包版本来自 `bun.lock`，用已有的 `node_modules/.bun` 依赖树。以下命令在 WSL ext4 中创建一个独占运行目录及外部收据，最后删除两处临时数据。需保留复现时的收据时，可在退出前将它复制到另外指定的归档位置。
+### 固定检出与证据导入
+
+在已有 `node_modules/.bun` 的仓库根启动 WSL root Bash。以下命令在 WSL ext4 中创建独立检出，将其 `codex/23a-ollvm-probe` 分支固定到 `9676ecab`，并保留该提交中的 `r8-inputs` 文件。`git archive` 从证据提交 `4de1806b` 导入本批的 44 个 Git 原件，供脚本执行及原始收据核验。五棵 CLI 依赖树按固定 `bun.lock` 的版本复制到独立检出的相同相对路径。
 
 ```bash
 set -euo pipefail
+repo=$(git rev-parse --show-toplevel)
+source_head=9676ecabfdf0133a0c97bb75d04c7fce136f3b15
+evidence_head=4de1806b2870f535c577c290f3d9fa102e9ac401
 assets=docs/DevDocs/assets/23c/entry-20261215/r8-exact512
 scratch=$(mktemp -d /root/r8-exact512-repro-XXXXXXXX)
+checkout="$scratch/checkout"
 run="/root/xiao-r8-exact512-$(python3 -B -c 'from uuid import uuid4; print(uuid4().hex[:8])')"
 cleanup() {
   if [[ -f "$run/.r8-exact512-owner" ]]; then
-    python3 -B "$assets/prepare.py" --run-dir "$run" --cleanup
+    python3 -B "$checkout/$assets/prepare.py" --run-dir "$run" --cleanup
   fi
   if [[ "$scratch" =~ ^/root/r8-exact512-repro-[a-zA-Z0-9]{8}$ && -d "$scratch" && ! -L "$scratch" ]]; then
+    cd "$repo"
     rm -rf -- "$scratch"
   fi
 }
 trap cleanup EXIT
+git clone --shared --no-checkout -c core.autocrlf=false -- "$repo" "$checkout"
+cd "$checkout"
+git switch -C codex/23a-ollvm-probe "$source_head"
+git archive --format=tar "$evidence_head" -- "$assets" | tar -xf -
+for dep in ansi-regex@6.3.0 emoji-regex@10.6.0 get-east-asian-width@1.7.0 string-width@7.2.0 strip-ansi@7.2.0; do
+  package=${dep%@*}
+  relative="node_modules/.bun/$dep/node_modules/$package"
+  mkdir -p "$(dirname "$relative")"
+  cp -a -- "$repo/$relative" "$relative"
+done
+```
+
+### 暂存 strace、采集和核验
+
+在同一 Bash 会话内继续执行。采集依赖固定 SDK、Bun、Runtime 和 rustup。准备脚本从暂存目录复制 strace 及其库，原始核验在采集所用的检出中运行，以核对收据记录的检出路径。Bash 退出时清理临时检出和收据。需保留复现收据时，可在退出前复制到另行指定的归档位置。
+
+```bash
 mkdir -m 700 "$scratch/packages" "$scratch/strace" "$scratch/receipt"
 (
   cd "$scratch/packages"

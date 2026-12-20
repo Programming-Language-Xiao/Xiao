@@ -23,9 +23,10 @@ CAPTURE_CORE = (
     97460912, "4bcea00329d6808eaa129fdf8c9fa40ad4f1ed6cb49edf348d7fbad3c7df0616",
 )
 PADDING_PREFIX = (448, "c949137f988d0f4d0c0711cf284918eca8d081aa55c47d059a7b45f2ba09ebcb")
-ELF_LENGTHS = {
-    "b91247a8a7209e4e1872ad1af9e3eeb3dea5c1e746b049a29557f25d87766a95": 7689176,
-    "c1f9fb6e8621deda20b4e73d573781763063992ad18124b08b8d50156d1c87b6": 7689592,
+# ELF byte length and gzip+base64 byte length, including the final LF.
+ELF_SIZES = {
+    "b91247a8a7209e4e1872ad1af9e3eeb3dea5c1e746b049a29557f25d87766a95": (7689176, 2885201),
+    "c1f9fb6e8621deda20b4e73d573781763063992ad18124b08b8d50156d1c87b6": (7689592, 2885241),
 }
 SUPPORT = set(prepare.CAPTURE_SUPPORT)
 PUBLICATION_SUPPORT = {"README.md", "commands.md", "verify.py", "verify-regressions.py"}
@@ -86,7 +87,8 @@ def verify_checkout(skip_status):
     lines = prepare.git("--no-optional-locks", "status", "--porcelain=v1", "--untracked-files=normal",
                         "--no-renames", **location).decode().splitlines()
     unexpected = [line for line in lines if line != "?? .codex-tmp/"
-                  and line != f"?? {ASSET}/" and not line[3:].startswith(f"{ASSET}/")]
+                  and not line[3:].startswith(f"{ASSET}/")
+                  and not (line.startswith(" M ") and line[3:] in checks.REVIEW_FILES)]
     require(not unexpected, f"unexpected checkout status: {unexpected}")
     return "ok"
 
@@ -258,7 +260,33 @@ def verify_measurement(row, traced, run):
             and any(process["image"] == prepare.BUN for process in processes), "sampled tree RSS or Bun process differs")
 
 
-def verify_case(files, row, manifest, plan, run, identities):
+def verify_snapshot(files, state, group, identities, earliest, latest):
+    payload, exe_sha = identities[group]
+    key = sha(payload)
+    min_exe = 64 + len(probe.common.MAGIC) + 8 + len(payload) + 64
+    checks.check_snapshot(state, key, exe_sha, min_exe)
+    exe = state["exe"]
+    if exe is None:
+        same(state["cache"], {}, "cache without a published ELF")
+        return
+    if exe_sha in ELF_SIZES:
+        same(exe["bytes"], ELF_SIZES[exe_sha][0], "known published ELF size")
+    require(earliest <= exe["mtime_ns"] <= latest, "published ELF mtime outside case window")
+    cache_key = f"{DOMAIN}/{key}"
+    artifact = state["cache"][f"{cache_key}/artifact"]
+    same(set(artifact), {"mode", "mtime_ns", "bytes", "sha256"}, "cache artifact regular-file fields")
+    same((artifact["bytes"], artifact["sha256"], artifact["mode"]),
+         (exe["bytes"], exe_sha, exe["mode"]), "cached and published ELF metadata")
+    success = files[f"{group}.success.json"][:-1]
+    record = state["cache"][f"{cache_key}/success.json"]
+    same(set(record), {"mode", "mtime_ns", "bytes", "sha256"}, "cache success regular-file fields")
+    same((record["sha256"], record["bytes"]), (sha(success), len(success)), "cache success metadata")
+    for name, meta in state["cache"].items():
+        require(positive(meta["mtime_ns"]) and earliest <= meta["mtime_ns"] <= latest,
+                f"cache mtime outside case window: {name}")
+
+
+def verify_case(files, row, manifest, plan, run, identities, capture_start):
     case, start, end = (row[key] for key in ("case", "epoch_start_ns", "epoch_end_ns"))
     same(set(row), {"case", "argv", "launched_argv", "cwd", "env", "request_id", "exit", "code", "stage",
                     "cache_hit", "traced", "trace", "stdout", "stderr", "elapsed_ns", "epoch_start_ns",
@@ -291,17 +319,10 @@ def verify_case(files, row, manifest, plan, run, identities):
     payload, exe_sha = identities[group]
     key = sha(payload)
     old_group = "baseline" if case == "exact-512mib" else group
-    old_payload, old_sha = identities[old_group]
     before, after = row["before"], row["after"]
-    min_exe = lambda data: 64 + len(probe.common.MAGIC) + 8 + len(data) + 64
-    checks.check_snapshot(before, sha(old_payload), old_sha, min_exe(old_payload))
-    checks.check_snapshot(after, key, exe_sha, min_exe(payload))
-    for state in (before["exe"], after["exe"]):
-        if state is not None and state["sha256"] in ELF_LENGTHS:
-            same(state["bytes"], ELF_LENGTHS[state["sha256"]], "known published ELF size")
-    if before["exe"]:
-        require(checks.source_epoch_ns() <= before["exe"]["mtime_ns"] <= start, f"{case} prior ELF mtime differs")
+    verify_snapshot(files, before, old_group, identities, capture_start, start)
     if case == "fla-over":
+        same(after["residue"], [], "snapshot residue")
         msg = "混淆构建失败；本次未报告发布成功"
         same(parse(stdout), {"type": "error", "request_id": req, "exit_code": 2, "report": None,
                               "error": {"code": probe.common.ERROR_CODE, "phase": probe.common.STAGE,
@@ -311,6 +332,7 @@ def verify_case(files, row, manifest, plan, run, identities):
              (2, probe.common.ERROR_CODE, probe.common.STAGE, None, None), f"{case} refusal fields")
         same(after, before, f"{case} old ELF, identity, cache and residue protection")
         return
+    verify_snapshot(files, after, group, identities, capture_start, end)
     hit = case.endswith("-hit")
     require(row["cache_hit"] is hit and type(row["exit"]) is int and row["exit"] == 0
             and row["code"] is row["stage"] is None,
@@ -335,9 +357,6 @@ def verify_case(files, row, manifest, plan, run, identities):
         baseline = f"{DOMAIN}/{sha(identities['baseline'][0])}"
         allowed.update((baseline, f"{baseline}/artifact", f"{baseline}/success.json"))
     same(set(after["cache"]), allowed, f"{case} cache path set")
-    success = files[f"{group}.success.json"][:-1]
-    record = after["cache"][f"{cached}/success.json"]
-    same((record["sha256"], record["bytes"]), (sha(success), len(success)), f"{case} cache success metadata")
     if hit:
         same(after["cache"], before["cache"], f"{case} immutable hit cache")
         same(exe, before["exe"] | {"mtime_ns": exe["mtime_ns"]}, f"{case} republished ELF")
@@ -350,17 +369,26 @@ def verify_case(files, row, manifest, plan, run, identities):
                 "cache namespace directory mtime went backwards")
 
 
-def core_execution(events, target):
-    executions = [event for event in events if event["syscall"] in ("execve", "execveat") and target in event["paths"]]
+def executable_event(executions, targets):
     require(len(executions) == 1, "candidate or linker execve count differs")
     event = executions[0]
+    paths = "|".join(re.escape(target) for target in sorted(targets))
     require(event["syscall"] == "execve" and event["result"] == "0" and re.fullmatch(
-        rf'"{re.escape(target)}", \[\.\.\.\], 0x[0-9a-f]+ /\* [0-9]+ vars? \*/', event["args"]),
+        rf'"(?:{paths})", \[\.\.\.\], 0x[0-9a-f]+ /\* [0-9]+ vars? \*/', event["args"]),
         "candidate or linker execve differs")
     return event
 
 
-def verify_reads(events, plan, cwd):
+def verify_fixture_mode(event, mode):
+    # The shared checker has already validated the statx call, type, size and mask syntax.
+    fields = checks.statx_top_level_fields(checks.STATX_ARGS.fullmatch(event["args"])["fields"])
+    mode_bit = checks.STATX_FLAGS["STATX_MODE"]
+    require(any((checks.STATX_FLAGS[flag] if flag in checks.STATX_FLAGS else int(flag, 16)) & mode_bit
+                for flag in fields["stx_mask"].split("|")), "fixture statx mask must include STATX_MODE")
+    same(fields["stx_mode"], f"S_IFREG|{mode:04o}", "fixture statx permissions")
+
+
+def verify_reads(events, plan, cwd, fixture_modes):
     """Account for each descriptor in strict inventory/graph order and charge each read result."""
     paths = {item["path"]: item["bytes"] for item in plan["graph"]}
     sequenced = sorted(events, key=lambda event: event["start"])
@@ -375,7 +403,10 @@ def verify_reads(events, plan, cwd):
         path = next(iter(filtered))
         if checks.is_path_metadata(event):
             if event["syscall"] == "statx" and event["args"].startswith("AT_FDCWD"):
-                if checks.check_fixture_statx(event, path, cwd, paths[path]):
+                follows = checks.check_fixture_statx(event, path, cwd, paths[path])
+                if path in fixture_modes:
+                    verify_fixture_mode(event, fixture_modes[path])
+                if follows:
                     following[path] = event
             continue
         chain = pending[path]
@@ -383,14 +414,18 @@ def verify_reads(events, plan, cwd):
         if event["syscall"] == "close":
             size = paths[path]
             opened, closed = checks.check_fixture_reads(chain, path, cwd, size, path, "charged read bytes differ")
+            if path in fixture_modes:
+                verify_fixture_mode(chain[1], fixture_modes[path])
             metadata = following.pop(path, None)
             if len(transactions) == fingerprint_index:
                 require(path == script["path"] and metadata is None
                         and [int(call["args"].rsplit(", ", 1)[1]) for call in chain[2:-1]] == [script["bytes"], 32],
                         "backend Runtime fingerprint read differs")
             else:
-                require(metadata is not None and metadata["end"] <= opened["start"]
+                require(metadata is not None and metadata["end"] < opened["start"]
                         and metadata["tid"] == opened["tid"], f"pre-open following length witness differs: {path}")
+                require(not transactions or transactions[-1][2]["end"] < metadata["start"],
+                        f"pre-open following statx precedes prior close: {path}")
             transactions.append((path, opened, closed, chain[2:-1]))
             pending[path] = []
     require(not any(pending.values()), "unclosed core input descriptor")
@@ -431,16 +466,33 @@ def verify_reads(events, plan, cwd):
     return phases, fingerprint_row
 
 
-def verify_trace(files, row, manifest, plan, run):
+def verify_core_statx(events, target, cwd, size, exec_start):
+    following = False
+    for event in events:
+        if event["syscall"] != "statx" or target not in event["paths"]:
+            continue
+        descriptor = re.match(r"([0-9]+)<", event["args"])
+        if descriptor:
+            checks.check_fixture_statx(event, target, cwd, size, descriptor[1])
+        else:
+            require(checks.check_fixture_statx(event, target, cwd, size), "candidate core following statx required")
+            following |= event["end"] <= exec_start
+    require(following, "candidate core following statx missing before execve")
+
+
+def verify_trace(files, row, manifest, plan, run, core_size):
     case, cwd, rss = (row[key] for key in ("case", "cwd", "rss"))
     _, _, _, filters = probe.case_command(run, case, manifest, plan)
-    alias = filters[1].rsplit("/", 1)[0] + "/lld" if case in probe.EXACT else None
-    events = checks.read_trace_events(files, row, set(filters) | ({alias} if alias else set()))
-    core = core_execution(events, filters[0])
+    linkers = {filters[1], filters[1].rsplit("/", 1)[0] + "/lld"} if case in probe.EXACT else set()
+    events = checks.read_trace_events(files, row, set(filters) | linkers)
+    executions = [event for event in events if event["syscall"] in ("execve", "execveat")]
+    core = executable_event([event for event in executions if filters[0] in event["paths"]], {filters[0]})
     require(core["tid"] == rss["core_pid"] and core["end"] <= row["epoch_start_ns"] + rss["last_sample_ns"],
             "candidate execve differs from sampled core")
+    verify_core_statx(events, filters[0], cwd, core_size, core["start"])
     tids = set(rss["core_tids"])
     paths = set(filters[2:] if case in probe.EXACT else filters[1:])
+    fixture_modes = {item["path"]: item["mode"] for item in row["fixtures_before"]}
     core_events, noncore_events = [], []
     for event in events:
         if not event["paths"] & paths:
@@ -458,6 +510,9 @@ def verify_trace(files, row, manifest, plan, run):
                 "over-limit Runtime was opened or accessed by an unexpected thread")
         require(checks.fixture_metadata(core_events, filters[1], cwd, prepare.LIMIT + 1),
                 "over-limit Runtime following statx witness missing")
+        for event in core_events:
+            if event["syscall"] == "statx":
+                verify_fixture_mode(event, fixture_modes[filters[1]])
         return result | {"metadata_only": True, "fixture_bytes_read": 0}
     clang = next(entry["path"] for entry in manifest["files"] if entry["role"] == "clang")
     crt = set(manifest["link_inputs_before"] + manifest["link_inputs_after"])
@@ -481,11 +536,12 @@ def verify_trace(files, row, manifest, plan, run):
                 require("O_RDONLY" in event["args"] and "O_RDWR" not in event["args"],
                         "startup input discovery open is not read-only")
         preflight.append(event)
-    phases, fingerprint = verify_reads(core_events, plan, cwd)
-    linker_execs = [event for event in events if event["syscall"] in ("execve", "execveat")
-                    and filters[1] in event["paths"]]
+    phases, fingerprint = verify_reads(core_events, plan, cwd, fixture_modes)
+    linker_execs = [event for event in executions if event["paths"] & linkers]
+    linker_pids = {pid for pid, image in sampled if image in linkers}
     if case == probe.EXACT[0]:
-        linker = core_execution(events, filters[1])
+        linker = executable_event(linker_execs, linkers)
+        require(linker["tid"] in linker_pids, "fixed linker execution was not sampled")
         require(phases[1]["last_close_ns"] <= linker["start"] < phases[2]["first_open_ns"],
                 "fixed linker does not run between the two identity computations")
         padding = plan["graph"][2]
@@ -511,7 +567,8 @@ def verify_trace(files, row, manifest, plan, run):
                 and closed["args"] == descriptor and closed["result"] == "0",
                 "fixed linker padding mmap witness differs")
     else:
-        require(not linker_execs and not link_calls, "cache hit unexpectedly accessed link inputs outside core")
+        require(not linker_execs and not linker_pids and not link_calls,
+                "cache hit unexpectedly accessed link inputs outside core")
     return result | {"passes": phases, "runtime_fingerprint": fingerprint,
                      "fixed_linker": bool(linker_execs), "preflight_calls": len(preflight)}
 
@@ -528,6 +585,15 @@ def verify_validation(files):
                                        "stdout": "通过：未发现 A0 规则问题。\n" if docs else "",
                                        "stderr": f"$ bun tools/repo-check/src/cli.ts {name.split(':')[1]}\n" if docs else ""},
              f"{name} gate")
+
+
+def verify_rustc_version(build, warmup):
+    prepared = build["version_probes"]["rustc"]["stdout"]
+    require(prepared.splitlines().count(f"host: {prepare.RUST_TARGET}") == 1,
+            "prepared rustc host differs from the x86_64 candidate")
+    same(prepared.partition("\n")[0] + "\n", warmup["rustc"]["stdout"], "prepared and warmup rustc version")
+    recorded = checks.archived_capture()["prepare"]["build"]["version_probes"]["rustc"]["stdout"]
+    same(prepared, recorded, "fixed rustc -vV output")
 
 
 def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
@@ -565,6 +631,7 @@ def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
         same((build["core"]["bytes"], sha(candidate)), CAPTURE_CORE[1:], "known candidate core size and manifest")
     checks.check_fixed(summary, manifest, candidate, summary["prepare"]["inventory_base_bytes"])
     checks.check_warmup(summary, manifest)
+    verify_rustc_version(build, summary["warmup"])
     verify_sources(summary)
     same([row["case"] for row in summary["records"]], list(probe.CASES), "CLI case order")
     plan, old, exact = verify_fixtures(files, summary, manifest)
@@ -575,10 +642,16 @@ def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
         same(last["after"], row["before"], "publication state chain")
         require(last["epoch_end_ns"] <= row["epoch_start_ns"], "case epoch windows overlap")
     traces = {}
+    elf_sizes = ELF_SIZES.copy()
+    capture_start = rows[0]["epoch_start_ns"]
     for row in rows:
-        verify_case(files, row, manifest, plan, run, identities)
+        verify_case(files, row, manifest, plan, run, identities, capture_start)
+        if row["publication"] is not None:
+            elf = row["publication"]
+            sizes = elf["bytes"], elf["gzip_base64_bytes"]
+            same(sizes, elf_sizes.setdefault(elf["sha256"], sizes), "ELF length and gzip+base64 size for the same SHA-256")
         if row["traced"]:
-            traces[row["case"]] = verify_trace(files, row, manifest, plan, run)
+            traces[row["case"]] = verify_trace(files, row, manifest, plan, run, build["core"]["bytes"])
     checks.check_cleanup(files, summary)
     if not raw:
         verify_validation(files)

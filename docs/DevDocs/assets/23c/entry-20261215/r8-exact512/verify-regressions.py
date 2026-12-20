@@ -13,7 +13,7 @@ from uuid import uuid4
 sys.dont_write_bytecode = True
 
 import verify as verifier
-from framework import BATCH, HERE, prepare
+from framework import BATCH, HEAD, HERE, REPO, prepare
 import probe
 
 parse = verifier.parse
@@ -130,10 +130,109 @@ def insert_fla_open(lines, row, summary):
     return lines + [f'{pid} {stamp} openat(AT_FDCWD, "{path}", O_RDONLY|O_CLOEXEC) = 5<{path}> <0.000001>']
 
 
-def insert_hit_linker(lines, row, _summary):
+def insert_hit_linker(lines, row, _summary, *, alias=False):
     linker = row["launched_argv"][row["launched_argv"].index("-P") + 3]
+    if alias:
+        linker = linker.rsplit("/", 1)[0] + "/lld"
     epoch, ns = divmod(row["epoch_end_ns"] - 1_000_000, 10**9)
     return lines + [f'2147000000 {epoch}.{ns // 1000:06d} execve("{linker}", [...], 0x88 /* 2 vars */) = 0 <0.000001>']
+
+
+def linker_on_unobserved_pid(lines, row, _summary):
+    linker = next(process for process in row["rss"]["processes"] if process["image"].endswith("/bin/lld"))
+    prefix = f"{linker['pid']} "
+    require(any(line.startswith(prefix) and " execve(" in line for line in lines), "missing linker execve")
+    return ["2147000000 " + line[len(prefix):] if line.startswith(prefix) else line for line in lines]
+
+
+def change_exact_cache_artifact(root, edit):
+    path = root / "summary.json"
+    summary = parse(path.read_bytes())
+    key = f'{probe.common.DOMAIN}/{summary["records"][2]["publication"]["identity_sha256"]}/artifact'
+    for row in summary["records"]:
+        for side in ("before", "after"):
+            cache = row[side]["cache"]
+            if key in cache:
+                cache[key] = edit(cache[key], summary)
+    write_json(path, summary)
+
+
+def core_statx(line, _row, summary):
+    return " statx(AT_FDCWD" in line and f'"{summary["prepare"]["build"]["core"]["path"]}",' in line
+
+
+def padding_statx(line, row, _summary):
+    return sampled(line, row) and " statx(AT_FDCWD" in line and f'/{probe.PADDING}", AT_STATX_SYNC_AS_STAT,' in line
+
+
+def padding_fd_statx(line, row, _summary):
+    return (sampled(line, row) and " statx(" in line and f"/{probe.PADDING}>" in line
+            and "AT_EMPTY_PATH" in line)
+
+
+def move_runtime_statx_into_inventory(lines, row, _summary):
+    metadata = next(index for index, line in enumerate(lines) if sampled(line, row)
+                    and " statx(AT_FDCWD" in line and '/exact-runtime.a", AT_STATX_SYNC_AS_STAT,' in line)
+    call = lines.pop(metadata)
+    closing = max(index for index, line in enumerate(lines[:metadata])
+                  if sampled(line, row) and " close(" in line and f"/{probe.PADDING}>" in line)
+    pid, stamp, call_text = call.split(" ", 2)
+    prior = lines[closing - 1].split()
+    previous_end = (verifier.checks.trace_time_ns(prior[1])
+                    + verifier.checks.trace_time_ns(prior[-1][1:-1]))
+    close_start = verifier.checks.trace_time_ns(lines[closing].split()[1])
+    duration = verifier.checks.trace_time_ns(call.split()[-1][1:-1])
+    require(prior[0] == pid and previous_end + 1_000 + duration <= close_start,
+            "no nonoverlapping window before the inventory padding close")
+    seconds, nanos = divmod(previous_end + 1_000, 10**9)
+    lines.insert(closing, f"{pid} {seconds}.{nanos // 1_000:06d} {call_text}")
+    return lines
+
+
+def change_rustc_details(root, change):
+    summary = parse((root / "summary.json").read_bytes())
+    fields = ("prepare", "build", "version_probes", "rustc", "stdout")
+    stdout = summary["prepare"]["build"]["version_probes"]["rustc"]["stdout"]
+    modified = change(stdout)
+    require(modified != stdout, "rustc details mutation did not take effect")
+    change_summary(root, fields, modified)
+
+
+def change_exact_compressed_size(root, *, both=False):
+    path = root / "summary.json"
+    summary = parse(path.read_bytes())
+    for row in summary["records"][2 if both else 3:4]:
+        row["publication"]["gzip_base64_bytes"] += 4
+    write_json(path, summary)
+
+
+def review33_tests():
+    yield "C95 detached capture checkout", lambda root: change_summary(root, ("branch",), ""), "schema, batch, checkout and completion"
+    yield "C96 hit invokes resolved linker", lambda root: change_trace(
+        root, HIT, lambda lines, row, summary: insert_hit_linker(lines, row, summary, alias=True)), "cache hit unexpectedly"
+    yield "C96 miss linker PID not sampled", lambda root: change_trace(root, MISS, linker_on_unobserved_pid), "fixed linker execution was not sampled"
+    yield "C97 cached ELF recorded as directory", lambda root: change_exact_cache_artifact(
+        root, lambda record, _: {name: record[name] for name in ("mode", "mtime_ns")}), "cache artifact regular-file fields"
+    yield "C97 cached ELF mtime after last case", lambda root: change_exact_cache_artifact(
+        root, lambda record, summary: record | {"mtime_ns": summary["records"][-1]["epoch_end_ns"] + 1000 * 10**9}), "cache mtime outside case window"
+    yield "C98 candidate core length in FLA trace", trace_line(FLA, core_statx,
+          lambda line: [re.sub(r"stx_size=[0-9]+", "stx_size=1", line, count=1)]), "statx size"
+    yield "C98 candidate core metadata nofollow", trace_line(FLA, core_statx,
+          lambda line: [line.replace(", AT_STATX_SYNC_AS_STAT, ", ", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, ")]), "candidate core following statx"
+    yield "C98 candidate core mask lacks size", trace_line(FLA, core_statx, missing_size_mask), "STATX_TYPE and STATX_SIZE"
+    yield "C99 prepared rustc commit", lambda root: change_rustc_details(
+        root, lambda value: re.sub(r"(?m)^commit-hash: [0-9a-f]+$", "commit-hash: deadbeef0", value)), "fixed rustc -vV output"
+    yield "C99 prepared rustc host", lambda root: change_rustc_details(
+        root, lambda value: value.replace("host: x86_64-", "host: aarch64-")), "prepared rustc host"
+    yield "C99 prepared rustc banner disagrees with warmup", lambda root: change_rustc_details(
+        root, lambda value: value.replace("(ac68faa20 ", "(deadbeef0 ", 1)), "prepared and warmup rustc version"
+    yield "C100 stale graph pre-open statx", lambda root: change_trace(root, MISS, move_runtime_statx_into_inventory), "pre-open following statx precedes prior close"
+    yield "C100 padding pathname permissions", trace_line(MISS, padding_statx,
+          lambda line: [line.replace("stx_mode=S_IFREG|0444", "stx_mode=S_IFREG|0666")]), "fixture statx permissions differ"
+    yield "C100 padding descriptor permissions", trace_line(MISS, padding_fd_statx,
+          lambda line: [line.replace("stx_mode=S_IFREG|0444", "stx_mode=S_IFREG|0666")]), "fixture statx permissions differ"
+    yield "C101 exact hit compression length", change_exact_compressed_size, "ELF length and gzip+base64 size"
+    yield "C101 exact miss and hit compression length", lambda root: change_exact_compressed_size(root, both=True), "ELF length and gzip+base64 size"
 
 
 def tests():
@@ -242,9 +341,43 @@ def owned_run():
     return run
 
 
+def wsl_repro_import():
+    commands = (HERE / "commands.md").read_text(encoding="utf-8")
+    section = commands.partition("### 固定检出与证据导入\n")[2]
+    bootstrap = section.partition("```bash\n")[2].partition("\n```")[0]
+    require(bootstrap, "C95 documented checkout and import commands missing")
+    check = r'''
+test "$(git rev-parse HEAD)" = "$1"
+test "$(git branch --show-current)" = codex/23a-ollvm-probe
+test -z "$(git ls-tree -r --name-only HEAD -- "$assets")"
+mapfile -t originals < <(git ls-tree -r --name-only "$2" -- "$assets")
+test "${#originals[@]}" -eq 44
+test "$(find "$assets" -type f | wc -l)" -eq 44
+for path in "${originals[@]}"; do
+  git show "$2:$path" | cmp -- - "$path"
+done
+python3 -B - "$assets" <<'PY'
+from pathlib import Path
+import sys
+
+assets = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(assets))
+from framework import prepare
+import probe
+
+prepare.check_checkout()
+summary = prepare.unique_json((assets / "summary.json").read_bytes())
+prepare.require(probe.cli_dependencies() == summary["cli_dependencies"], "copied CLI dependency trees differ")
+PY
+'''
+    result = subprocess.run(["bash", "-c", bootstrap + check, "r8-repro-import", HEAD,
+                             "4de1806b2870f535c577c290f3d9fa102e9ac401"],
+                            cwd=REPO, capture_output=True, text=True, timeout=180)
+    require(result.returncode == 0, f"C95 documented checkout and import failed: {result.stdout}{result.stderr}")
+    return 1
+
+
 def wsl_cleanup(root, summary):
-    if sys.platform != "linux" or "microsoft" not in platform.release().lower():
-        return 0
     run = owned_run()
     try:
         (run / prepare.MARKER).write_bytes(b"wrong owner marker\n")
@@ -337,7 +470,17 @@ def main():
             except ValueError as error:
                 raise ValueError(f"{label}: {error}") from error
             count += 1
-        count += wsl_cleanup(parent, parse(raw["summary.json"]))
+        for label, mutate, diagnosis in review33_tests():
+            install(raw)
+            mutate(root)
+            try:
+                expect_failure(lambda: verify(True), diagnosis)
+            except ValueError as error:
+                raise ValueError(f"{label}: {error}") from error
+            count += 1
+        if sys.platform == "linux" and "microsoft" in platform.release().lower():
+            count += wsl_repro_import()
+            count += wsl_cleanup(parent, parse(raw["summary.json"]))
     require(not parent.exists(), "regression temporary directory remains")
     print(prepare.json_bytes({"status": "ok", "tests": count, "temporary_removed": True}).decode(), end="")
 
