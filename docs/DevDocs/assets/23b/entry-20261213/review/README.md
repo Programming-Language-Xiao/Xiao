@@ -1376,3 +1376,19 @@ README 和命令说明的 25 处本地链接均可解析，构建和四例耗时
 原 run、8 个记录子路径和中断目录均不存在，两端回归返回 `temporary_removed=true`，临时克隆、独立对照和 pyc 目录均已清除。两端各 4 份脚本的 `py_compile`、Windows 42 份证据的逐文件空白检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查均通过。工作树仅修改 review 两文件，均保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
 
 Windows SUB 归档为 23C 受限证据，R8 为 `partially_closed`。结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收和发布授权均为 `false`，23E 阻断。Workspace gates `50638631393` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50638631393) · [结构化复审](review.json)
+
+## 23C-REVIEW-28 · 2026-12-20 · 975189b5
+
+**C82 关闭。本轮新增问题 0 项。**
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 上，`verify.py` 与 `verify-regressions.py` 均退出 0。每端核验 4 个归档用例、33 项产物和 8 项辅助文件，126 项回归的名称和顺序完全一致。Windows 实盘复核 665 个固定根文件、95 项物料及清理，兼容入口通过旧库存格式 1 的 6 例和 roots 格式 2 的 3 例。WSL 按文档使用 `--skip-git-status`，离线核验通过，Windows 实盘项为 `not_run`。 [核验命令](../../../23c/entry-20261215/r8-win-bytes/commands.md#windows-核验入口) · [回归脚本](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py)
+
+- **C82 · 关闭。** 准备脚本先检查未舍入的单调钟差，再写入毫秒精度的耗时。两端模拟时钟对照均接受 2,400.000 s。启动耗时 2,400.0002 s、模拟子进程在 `wait(timeout=0)` 返回成功时，父提交把 2,400.0004 s 写成 2,400.0 s，本提交在写入前拒绝并清理运行目录。两端的 probe 拒绝发布含该超限耗时的构建记录，`--raw-capture` 在同步构建头和日志摘要后仍退出 1。C80、C81 的边界对照继续通过。 [准备计时](../../../23c/entry-20261215/r8-win-bytes/prepare.py#L135) · [耗时回归](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py#L396)
+
+33 项索引产物与父提交 `317a8430` 逐字节一致，其中 32 份原始采集产物与 `ba08eea7` 一致，共 1,486,803 B。`summary.json` 仅更新 README、命令、prepare 与回归脚本的 4 项辅助摘要，恢复原始采集字段后摘要匹配。42 份证据共 1,681,321 B，最大文件 `artifact-exact.exe.gz.b64` 为 869,407 B，单文件均小于 1 MiB。全部为无 BOM 的 UTF-8 且无 CR，28 份以 LF 结尾，8 份为空，6 份规范 JSON 无末尾换行。 [证据索引](../../../23c/entry-20261215/r8-win-bytes/summary.json)
+
+README 与命令说明的 25 处本地链接均可解析，构建与四例耗时、核验入口及 126 项回归口径与实跑一致。Windows 按文档从工作树和 `ba08eea7` 各导出 6 个文件，两个固定检出各通过 4 例原始布局核验。新的 Cargo 构建和 Bun CLI 采集均记为 `not_run`。 [证据说明](../../../23c/entry-20261215/r8-win-bytes/README.md#核验与文件) · [复现命令](../../../23c/entry-20261215/r8-win-bytes/commands.md#windows-实际运行)
+
+原 run、8 个记录子路径、前次中断目录和最终临时收据目录均不存在。两端回归报告 `temporary_removed=true`，临时克隆、对照、收据和 pyc 目录均已清除。两端各 4 份脚本的 `py_compile`、Windows 42 份证据的逐文件空白检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查均通过。两份复审文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
+
+Windows SUB 归档为 23C 受限证据，R8 为 `partially_closed`。复核结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收和发布授权均为 `false`，23E 阻断。Workspace gates `50643894058` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50643894058) · [结构化复审](review.json)
