@@ -1282,3 +1282,15 @@ Windows 64 根允许和 65 根拒绝已获得独立实际 CLI 复跑。拒绝早
 Windows 实盘确认原运行目录及记录的 8 个子路径均已删除。两平台的回归副本、独立对照和语法检查临时目录均已清理。各 4 份 Python 脚本的语法检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。两份 review 文件保留 CRLF，变更仅限这两份文件。[清理收据](../../../23c/entry-20261215/r8-win-roots/cleanup.json)
 
 R8 仍为 `partially_closed`，归档三例继续作为 23C 受限证据。完整 23B、23C 签收和发布授权均为 `false`，23E 仍阻断。Workspace gates `50581103054` 待回填。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50581103054) · [结构化复审](review.json)
+
+## 23C-REVIEW-23 · 2026-12-20 · 8a7a4259
+
+**C73 关闭。本次改动范围内未发现新问题。** 发布模式继续将候选 core 元数据、完整 Cargo 日志、预热和进程采样与 `d10240ba` 比对。原始采集模式按本次收据核验文件集合、摘要、可信检出脚本、构建、采样和身份，支持复用已清理的运行目录。独立对照保留历史 `run_dir`，仅将 rustc 预热耗时从 0.203 s 改为 0.303 s，两平台运行 `--raw-capture` 均退出 0，Windows 实盘检查也通过。对照使用收据副本模拟新采集，未重新构建候选或运行 Bun CLI。[核验模式](../../../23c/entry-20261215/r8-win-roots/verify.py#L486)
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 上，`verify.py` 和 `verify-regressions.py` 均退出 0。每个平台核验了 3 个归档用例、30 份原始产物和 8 份辅助文件，63 项回归逐项一致，3 个有效副本通过，60 个反例按预期退出 1。发布收据的预热改动、发布收据传 `--raw-capture`、原始采集的脚本字节、摘要及身份不符均被拒绝。Windows 实盘复核了 665 个固定根文件、95 项固定物料和 Runtime，旧库存格式 1 的 6 例也通过。WSL 按文档使用 `--skip-git-status`，实盘状态为 `not_run`。[回归用例](../../../23c/entry-20261215/r8-win-roots/verify-regressions.py#L283) · [复现命令](../../../23c/entry-20261215/r8-win-roots/commands.md)
+
+30 份原始产物共 1,469,032 B，与 `d10240ba` 和父提交 `cdd004f8` 逐字节一致。`summary.json` 仅更新 README、命令说明和两份核验脚本的辅助摘要。证据目录共 39 个文件、1,623,586 B，最大文件 `artifact-64.exe.gz.b64` 为 869,412 B，均小于 1 MiB。文件均为无 BOM 的 UTF-8，无 CR 字节，28 份以 LF 结尾、6 份为空、5 份规范 JSON 无末尾换行。README 和命令说明的 31 处本地链接均可解析，归档核验命令、平台参数及 63 项回归口径均与实跑一致。[收据索引](../../../23c/entry-20261215/r8-win-roots/summary.json) · [证据说明](../../../23c/entry-20261215/r8-win-roots/README.md)
+
+Windows 实盘确认原运行目录及 8 个记录子路径均已删除。Windows 与 WSL 的回归、独立对照和语法检查临时目录均已清理。两平台各 4 份 Python 脚本语法检查通过，`check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。此次工作树只修改两份 review 文件，均保留 CRLF。[清理收据](../../../23c/entry-20261215/r8-win-roots/cleanup.json)
+
+R8 仍为 `partially_closed`，归档三例作为 23C 受限证据。完整 23B、23C 签收和发布授权均为 `false`，23E 仍阻断。Workspace gates `50583746054` 待回填。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50583746054) · [结构化复审](review.json)
