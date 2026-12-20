@@ -1,0 +1,1885 @@
+{
+  "archive": {
+    "argv": [
+      "-c",
+      "core.autocrlf=false",
+      "-c",
+      "core.eol=lf",
+      "-c",
+      "tar.umask=0022",
+      "archive",
+      "--format=tar",
+      "9701d688802c2293c3d50499ade447acda4eb783",
+      "--",
+      ".cargo/config.toml",
+      "core/rust",
+      "stdlib"
+    ],
+    "bytes": 11223040,
+    "files": 894,
+    "line_endings": "LF",
+    "sha256": "527bddee72387353e824363bb0487a936dca3e9d87c188663671f1af5a66d5b0"
+  },
+  "artifacts": {
+    "baseline-hit.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-hit.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "baseline-hit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-hit.stdout.log": "bfce136cc736cbcb694379ac3c6743a012c599c535bc52018e9091094bbaf831",
+    "baseline-miss.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-miss.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "baseline-miss.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-miss.stdout.log": "d28e8784ee92e37a546bca29687b1d60ab1213f7d91daa7fb798cbca348792b5",
+    "baseline.identity.json": "9d7085a212876a2e71858649fcb18d433ccea0ab221253b56525449729987c7a",
+    "baseline.success.json": "33319400394a98b52377d74e22e4eb7415fe76e40b251ec04175451c3aa3cc59",
+    "candidate-linux.json": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+    "cargo.log": "603f225375853873859c6da18f831418346b39ff351f16459ba4853839857422",
+    "cleanup.json": "4bd79b2445397eed4a8c4db8a8ef1cada62b697f879d8471e1f4534edff5e407",
+    "native-prefix.o.b64": "00694131e24c6269cf78496194dfaa3edd91e365f006972de3f825455a67be63",
+    "script-over.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "script-over.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "script-over.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "script-over.stdout.log": "aeef15bce31dce25ccb4cf4dc3f100436bbf811a1470da895f22aea9f598fd46",
+    "script-over.trace.gz.b64": "d893f9ec37c3130535b588ec5b1f8003602545cb4cce81d3076550b01d81b4ef",
+    "standalone-over.run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "standalone-over.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "standalone-over.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "standalone-over.stdout.log": "15b78d4a8c13e3e363d8e8ae425a9c4c1c81215758d9e23eeaad7465222712b7",
+    "standalone-over.trace.gz.b64": "c0d372ba7d0101c05be0883bf4471bee7ee79975789ac74aca7493e253b9c937",
+    "validation.json": "750cc919d66ef5760e022ee5623e9a70d9a1411078d9862ab7b30ff92dbbd46a"
+  },
+  "batch": "23C-R8-INPUTS",
+  "branch": "codex/23a-ollvm-probe",
+  "budget_policy": "23c-128x-64MiB-300s-1GiB-v1",
+  "bun": "1.4.5",
+  "bun_path": "/root/23b2-tools/bun-linux-x64/bun",
+  "checkout_head": "9701d688802c2293c3d50499ade447acda4eb783",
+  "checkout_path": "/mnt/d/project/Xiao/Xiao",
+  "cleanup": {
+    "leftovers": [],
+    "paths": {
+      "archive": {
+        "path": "/root/xiao-r8-inputs-23c00001/source.tar",
+        "removed": true
+      },
+      "cache": {
+        "path": "/root/xiao-r8-inputs-23c00001/cli/.xiao-cache",
+        "removed": true
+      },
+      "cargo_log": {
+        "path": "/root/xiao-r8-inputs-23c00001/scratch/cargo.log",
+        "removed": true
+      },
+      "core": {
+        "path": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "removed": true
+      },
+      "exe": {
+        "path": "/root/xiao-r8-inputs-23c00001/cli/sub-iterator",
+        "removed": true
+      },
+      "fixture_leaf": {
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/r8-leaf-over.o",
+        "removed": true
+      },
+      "fixture_script": {
+        "path": "/root/xiao-r8-inputs-23c00001/cli/referenced-input.a",
+        "removed": true
+      },
+      "fixture_standalone": {
+        "path": "/root/xiao-r8-inputs-23c00001/cli/standalone-over.o",
+        "removed": true
+      },
+      "link_root": {
+        "path": "/root/xiao-r8-inputs-23c00001/link-root",
+        "removed": true
+      },
+      "marker": {
+        "path": "/root/xiao-r8-inputs-23c00001/.r8-inputs-owner",
+        "removed": true
+      },
+      "prepare_record": {
+        "path": "/root/xiao-r8-inputs-23c00001/prepare.json",
+        "removed": true
+      },
+      "scratch": {
+        "path": "/root/xiao-r8-inputs-23c00001/scratch",
+        "removed": true
+      },
+      "source": {
+        "path": "/root/xiao-r8-inputs-23c00001/source",
+        "removed": true
+      },
+      "target": {
+        "path": "/root/xiao-r8-inputs-23c00001/target",
+        "removed": true
+      },
+      "trace_staging": {
+        "path": "/root/xiao-r8-inputs-23c00001/scratch/strace",
+        "removed": true
+      },
+      "work": {
+        "path": "/root/xiao-r8-inputs-23c00001/cli",
+        "removed": true
+      }
+    },
+    "removed": true,
+    "run_dir": "/root/xiao-r8-inputs-23c00001",
+    "shared_target": null
+  },
+  "complete": true,
+  "core_after": {
+    "bytes": 97461928,
+    "elf_class": 64,
+    "elf_machine": 62,
+    "embedded_manifest_matches": true,
+    "path": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+    "sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50"
+  },
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "fixed_materials": [
+    {
+      "bytes": 200042192,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+      "sha256": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26"
+    },
+    {
+      "bytes": 282510768,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+      "sha256": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e"
+    },
+    {
+      "bytes": 768536,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-config",
+      "sha256": "03f550cd18271470e1f2cc4f0e18820fabb037aae79cefef868a1e7323efa770"
+    },
+    {
+      "bytes": 7350616,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+      "sha256": "d311c0e27a5cd7def5b6f7d547f38689fb0276525ae66b34fb8d8e5657bb6cf8"
+    },
+    {
+      "bytes": 191081368,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+      "sha256": "8a31d39cfa7747aad4ebaae0a91c8b9ce11f6d573b530418cfdf5c09a93204e1"
+    },
+    {
+      "bytes": 1820184,
+      "path": "/root/23b-observer-build/Obfuscator.so",
+      "sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a"
+    },
+    {
+      "bytes": 23479,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/LLVMConfig.cmake",
+      "sha256": "bc67652e12f43f61f19f1ec06d97a4aa39bf7d60c3716e714c7c399bfcfb7886"
+    },
+    {
+      "bytes": 1198376,
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0"
+    },
+    {
+      "bytes": 121272,
+      "path": "/usr/lib/x86_64-linux-gnu/libz.so.1",
+      "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de"
+    },
+    {
+      "bytes": 2735712,
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "sha256": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768"
+    },
+    {
+      "bytes": 187120,
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+    },
+    {
+      "bytes": 2190608,
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476"
+    },
+    {
+      "bytes": 254864,
+      "path": "/lib64/ld-linux-x86-64.so.2",
+      "sha256": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df"
+    },
+    {
+      "bytes": 213120960,
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld",
+      "sha256": "ea939b4ca95599ad991cb6fe976ec3c63815ef719ac1956681cb7eda5ebfe668"
+    },
+    {
+      "bytes": 107394952,
+      "path": "/root/23b2-tools/bun-linux-x64/bun",
+      "sha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083"
+    },
+    {
+      "bytes": 52644464,
+      "path": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+      "sha256": "1ea926fa7d80e8a469b5b6f38f41a02f3f6545c04df85ce5682d114498cbabc9"
+    },
+    {
+      "bytes": 1656,
+      "path": "/usr/lib/x86_64-linux-gnu/Scrt1.o",
+      "sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082"
+    },
+    {
+      "bytes": 1192,
+      "path": "/usr/lib/x86_64-linux-gnu/crti.o",
+      "sha256": "077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3"
+    },
+    {
+      "bytes": 2744,
+      "path": "/usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o",
+      "sha256": "178f90d86c9bf8c3bf0746e288bed4af492c4b65397d54caf386a9b807d8e2c5"
+    },
+    {
+      "bytes": 1160,
+      "path": "/usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o",
+      "sha256": "b4b7d9001893f0baf4ebfbe12df8d5cf0dd7f69643a5caae04d956d1a443b246"
+    },
+    {
+      "bytes": 760,
+      "path": "/usr/lib/x86_64-linux-gnu/crtn.o",
+      "sha256": "a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f"
+    }
+  ],
+  "fixture_source": {
+    "bytes": 1656,
+    "path": "/usr/lib/x86_64-linux-gnu/Scrt1.o",
+    "sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082"
+  },
+  "fixture_spec": {
+    "leaf": "link-root/r8-leaf-over.o",
+    "leaf_name": "r8-leaf-over.o",
+    "prefix_path": "/usr/lib/x86_64-linux-gnu/Scrt1.o",
+    "script": "cli/referenced-input.a",
+    "script_bytes": 25,
+    "script_text": "INPUT ( r8-leaf-over.o )\n",
+    "sparse_bytes": 536870913,
+    "standalone": "cli/standalone-over.o"
+  },
+  "head": "9701d688802c2293c3d50499ade447acda4eb783",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "limits": {
+    "inventory_bytes": 2147483648,
+    "inventory_depth": 16,
+    "inventory_entries": 20000,
+    "link_input_bytes": 536870912,
+    "link_input_nodes": 4096,
+    "lookups": 65536,
+    "script_depth": 32,
+    "script_references": 4096,
+    "script_tokens": 16384,
+    "text_bytes": 1048576
+  },
+  "measurement": {
+    "allocated": "Sparse fixture allocation recorded as st_blocks * 512 on the WSL filesystem.",
+    "bytes": "Logical st_size; cumulative budgets use logical lengths.",
+    "rss": "Polled /proc/<pid>/status VmRSS across the CLI process tree every 25 ms sleep; lower bound. Traced runs exclude the strace root process from the tree total.",
+    "rss_limit": "not measured; polled RSS is a lower bound, not a ceiling",
+    "timing": "Monotonic wall time around the actual Bun CLI process; includes toolchain discovery and obfuscation; traced runs include strace overhead."
+  },
+  "not_run": {
+    "exact_512_mib": "Optional allowed-side case. The 512 MiB link-input budget also includes the Runtime, native static libraries and startup objects, so an exactly 512 MiB standalone success cannot be built without changing the product or manifest layout.",
+    "fla": "Only the requested -sub entry point was exercised.",
+    "rss_hard_limit": "Polling measures a peak lower bound, not a hard ceiling.",
+    "windows_macos_cli": "The candidate and traces were collected on WSL x86_64."
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "platform_family": "wsl-linux-x86_64",
+  "prepare": {
+    "archive": {
+      "argv": [
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "-c",
+        "tar.umask=0022",
+        "archive",
+        "--format=tar",
+        "9701d688802c2293c3d50499ade447acda4eb783",
+        "--",
+        ".cargo/config.toml",
+        "core/rust",
+        "stdlib"
+      ],
+      "bytes": 11223040,
+      "files": 894,
+      "line_endings": "LF",
+      "sha256": "527bddee72387353e824363bb0487a936dca3e9d87c188663671f1af5a66d5b0"
+    },
+    "batch": "23C-R8-INPUTS",
+    "build": {
+      "argv": [
+        "/root/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/root/xiao-r8-inputs-23c00001/source/core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--bin",
+        "xiao-core",
+        "-j",
+        "2"
+      ],
+      "core": {
+        "bytes": 97461928,
+        "elf_class": 64,
+        "elf_machine": 62,
+        "embedded_manifest_matches": true,
+        "path": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50"
+      },
+      "cwd": "/root/xiao-r8-inputs-23c00001/source",
+      "elapsed_ns": 309327762349,
+      "env": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+        "CARGO_TARGET_DIR": "/root/xiao-r8-inputs-23c00001/target",
+        "CARGO_TERM_COLOR": "never",
+        "HOME": "/root",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "RUSTC": "/root/.cargo/bin/rustc",
+        "TMPDIR": "/root/xiao-r8-inputs-23c00001/scratch"
+      },
+      "exit": 0,
+      "jobs": 2,
+      "opt_level": 1,
+      "profile": "dev",
+      "reused_target": false,
+      "target_mode": "isolated",
+      "version_probes": {
+        "cargo": {
+          "argv": [
+            "/root/.cargo/bin/cargo",
+            "--version"
+          ],
+          "cwd": "/root/xiao-r8-inputs-23c00001/source",
+          "elapsed_ns": 144227980,
+          "exit": 0,
+          "stderr": "",
+          "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n"
+        },
+        "rustc": {
+          "argv": [
+            "/root/.cargo/bin/rustc",
+            "-vV"
+          ],
+          "cwd": "/root/xiao-r8-inputs-23c00001/source",
+          "elapsed_ns": 320386395,
+          "exit": 0,
+          "stderr": "",
+          "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+        }
+      }
+    },
+    "candidate_manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+    "checkout_head": "9701d688802c2293c3d50499ade447acda4eb783",
+    "inventory_base_bytes": 3576136,
+    "original_manifest_sha256": "e0ae1dc108f4e10e2137483dbb40962c8cd1fab182ac784c5df37b8dbe57a10f",
+    "private_root": {
+      "libc.so": {
+        "bytes": 2190608,
+        "origin": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/libc.so",
+        "sha256": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476"
+      },
+      "libdl.a": {
+        "bytes": 8,
+        "origin": "/usr/lib/x86_64-linux-gnu/libdl.a",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/libdl.a",
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      },
+      "libgcc_s.so": {
+        "bytes": 187120,
+        "origin": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/libgcc_s.so",
+        "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+      },
+      "libm.so": {
+        "bytes": 1198376,
+        "origin": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/libm.so",
+        "sha256": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0"
+      },
+      "libpthread.a": {
+        "bytes": 8,
+        "origin": "/usr/lib/x86_64-linux-gnu/libpthread.a",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/libpthread.a",
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      },
+      "librt.a": {
+        "bytes": 8,
+        "origin": "/usr/lib/x86_64-linux-gnu/librt.a",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/librt.a",
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      },
+      "libutil.a": {
+        "bytes": 8,
+        "origin": "/usr/lib/x86_64-linux-gnu/libutil.a",
+        "path": "/root/xiao-r8-inputs-23c00001/link-root/libutil.a",
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      }
+    },
+    "run_dir": "/root/xiao-r8-inputs-23c00001",
+    "strace": {
+      "files": [
+        {
+          "bytes": 2370264,
+          "origin": "/root/r8-inputs-strace/usr/bin/strace",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/bin/strace",
+          "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+        },
+        {
+          "bytes": 22504,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0.0.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0",
+          "sha256": "189e953d953d351ebf7787a1a6bfdf4efacd491652995a264b2832a024775d5d"
+        },
+        {
+          "bytes": 22504,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0.0.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0.0.0",
+          "sha256": "189e953d953d351ebf7787a1a6bfdf4efacd491652995a264b2832a024775d5d"
+        },
+        {
+          "bytes": 18832,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0.0.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0",
+          "sha256": "d22b4d04f3379571e733c02611884d2d3e0c5e588637c96cc8a8df44b00801b5"
+        },
+        {
+          "bytes": 18832,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0.0.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0.0.0",
+          "sha256": "d22b4d04f3379571e733c02611884d2d3e0c5e588637c96cc8a8df44b00801b5"
+        },
+        {
+          "bytes": 67720,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8.2.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8",
+          "sha256": "e7cf258af27d39ff199342f4fb181218368df93238fb9d2ecf2eae52bf049b32"
+        },
+        {
+          "bytes": 67720,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8.2.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8.2.0",
+          "sha256": "e7cf258af27d39ff199342f4fb181218368df93238fb9d2ecf2eae52bf049b32"
+        },
+        {
+          "bytes": 72008,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind.so.8.2.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind.so.8",
+          "sha256": "ba50c4006ec13e89fc7065e1928345737d58e4f17c7f0ecff0914c3ac96e711f"
+        },
+        {
+          "bytes": 72008,
+          "origin": "/root/r8-inputs-strace/usr/lib/x86_64-linux-gnu/libunwind.so.8.2.0",
+          "path": "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu/libunwind.so.8.2.0",
+          "sha256": "ba50c4006ec13e89fc7065e1928345737d58e4f17c7f0ecff0914c3ac96e711f"
+        }
+      ],
+      "source_root": "/root/r8-inputs-strace",
+      "version": {
+        "argv": [
+          "/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu",
+          "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/bin/strace",
+          "-V"
+        ],
+        "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+        "elapsed_ns": 3818659,
+        "exit": 0,
+        "stderr": "",
+        "stdout": "strace -- version 6.19\nCopyright (c) 1991-2026 The strace developers <https://strace.io>.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nOptional features enabled: stack-trace=libunwind stack-demangle m32-mpers mx32-mpers\n"
+      }
+    }
+  },
+  "python": "3.14.4",
+  "read_evidence": {
+    "block_bytes": 65536,
+    "method": "source-order+path-filtered-strace+prepare-metadata-check",
+    "sources": {
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs": "d02abfbf04e6c7c8ece96947e2af65969204a94a7fc683982b0e02c24c738b3a",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs": "9aa50a892083d7f7e6e3eb950e850e6863b1f812c55d3369ce33775712eba1c8",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs": "50ea59899ebdf9641bab88ab14dd79dad44b975d807aeda66b7fa41a8f544cff",
+      "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs": "851df5aebd77061c61b369621c073d395e332eb93500da70a3e1c0e9843361c2"
+    }
+  },
+  "records": [
+    {
+      "after": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784471992879538,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "before": {
+        "cache": {},
+        "exe": null,
+        "residue": []
+      },
+      "cache_hit": false,
+      "candidate_core": {
+        "bytes": 97461928,
+        "manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+        "sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50"
+      },
+      "case": "baseline-miss",
+      "code": null,
+      "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+      "elapsed_ns": 27804213957,
+      "env": {
+        "HOME": "/root",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "PATH": "/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/root/xiao-r8-inputs-23c00001/scratch",
+        "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "XIAO_CORE_PATH": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "XIAO_HOME": "/root/xiao-r8-inputs-23c00001/cli/home",
+        "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "XIAO_R8_INPUTS_REQUEST_ID": "build-23c00001-baseline-miss",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+        "XIAO_RUSTC": "/root/.cargo/bin/rustc"
+      },
+      "epoch_end_ns": 1797784475540010222,
+      "epoch_start_ns": 1797784447735788200,
+      "exe_sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exe_sha256_before": null,
+      "exit": 0,
+      "fixtures_after": [],
+      "fixtures_before": [],
+      "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "identity_sha256_before": null,
+      "inventory_logical_bytes": 3576136,
+      "launched_argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "request_id": "build-23c00001-baseline-miss",
+      "rss": {
+        "core_peak_kib": 299204,
+        "core_pid": 1033,
+        "core_tids": [
+          1033,
+          1034,
+          1035,
+          1049,
+          1050,
+          1068,
+          1069
+        ],
+        "first_sample_ns": 648308,
+        "last_sample_ns": 27775166597,
+        "processes": [
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 59948,
+            "pid": 976,
+            "samples": 969
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 11284,
+            "pid": 1000,
+            "samples": 1
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 11288,
+            "pid": 1004,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 33220,
+            "pid": 1014,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 65340,
+            "pid": 1015,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 67712,
+            "pid": 1016,
+            "samples": 1
+          },
+          {
+            "image": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "peak_kib": 80404,
+            "pid": 1018,
+            "samples": 3
+          },
+          {
+            "image": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+            "peak_kib": 299204,
+            "pid": 1033,
+            "samples": 944
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 21984,
+            "pid": 1048,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/lld",
+            "peak_kib": 93848,
+            "pid": 1067,
+            "samples": 3
+          }
+        ],
+        "samples": 969,
+        "sleep_ns": 25000000,
+        "traced": false,
+        "tree_peak_kib": 357900
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-inputs-23c00001/cli/sub-iterator"
+        ],
+        "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+        "elapsed_ns": 2633244,
+        "exit": 0,
+        "stderr_hex": "",
+        "stdout_hex": "310a"
+      },
+      "stage": null,
+      "status": "success",
+      "stderr": "",
+      "stdout": "{\"type\":\"result\",\"request_id\":\"build-23c00001-baseline-miss\",\"operation\":\"build\",\"exit_code\":0,\"exit_name\":\"success\",\"diagnostics\":[],\"report\":null,\"events\":[],\"metrics\":null,\"value\":{\"kind\":\"obfuscation\",\"value\":\"{\\\"cache_hit\\\":false,\\\"domain\\\":\\\"xiao.obfuscation.v1\\\",\\\"identity_sha256\\\":\\\"4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d\\\",\\\"parameters_version\\\":1,\\\"passes\\\":[\\\"sub\\\"],\\\"pipeline\\\":\\\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\\\",\\\"published\\\":true}\"},\"artifact\":null}\n",
+      "trace": null,
+      "traced": false
+    },
+    {
+      "after": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784497260524723,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "before": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784471992879538,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "cache_hit": true,
+      "candidate_core": {
+        "bytes": 97461928,
+        "manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+        "sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50"
+      },
+      "case": "baseline-hit",
+      "code": null,
+      "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+      "elapsed_ns": 24866606652,
+      "env": {
+        "HOME": "/root",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "PATH": "/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/root/xiao-r8-inputs-23c00001/scratch",
+        "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "XIAO_CORE_PATH": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "XIAO_HOME": "/root/xiao-r8-inputs-23c00001/cli/home",
+        "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "XIAO_R8_INPUTS_REQUEST_ID": "build-23c00001-baseline-hit",
+        "XIAO_RUNTIME_LIBRARY": "/root/23c2b-fixture-linux/libxiao_runtime.a",
+        "XIAO_RUSTC": "/root/.cargo/bin/rustc"
+      },
+      "epoch_end_ns": 1797784500466947620,
+      "epoch_start_ns": 1797784475600334977,
+      "exe_sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exe_sha256_before": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exit": 0,
+      "fixtures_after": [],
+      "fixtures_before": [],
+      "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "identity_sha256_before": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "inventory_logical_bytes": 3576136,
+      "launched_argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "request_id": "build-23c00001-baseline-hit",
+      "rss": {
+        "core_peak_kib": 305696,
+        "core_pid": 1146,
+        "core_tids": [
+          1146,
+          1147,
+          1148,
+          1157,
+          1158,
+          1160,
+          1161,
+          1167,
+          1168
+        ],
+        "first_sample_ns": 792168,
+        "last_sample_ns": 24837992446,
+        "processes": [
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 60396,
+            "pid": 1089,
+            "samples": 866
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 9892,
+            "pid": 1113,
+            "samples": 1
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 8912,
+            "pid": 1117,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 65408,
+            "pid": 1128,
+            "samples": 2
+          },
+          {
+            "image": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "peak_kib": 7200,
+            "pid": 1130,
+            "samples": 1
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 11360,
+            "pid": 1131,
+            "samples": 1
+          },
+          {
+            "image": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "peak_kib": 76520,
+            "pid": 1131,
+            "samples": 3
+          },
+          {
+            "image": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+            "peak_kib": 305696,
+            "pid": 1146,
+            "samples": 841
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 27376,
+            "pid": 1156,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 22304,
+            "pid": 1166,
+            "samples": 1
+          }
+        ],
+        "samples": 867,
+        "sleep_ns": 25000000,
+        "traced": false,
+        "tree_peak_kib": 364372
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-inputs-23c00001/cli/sub-iterator"
+        ],
+        "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+        "elapsed_ns": 2371728,
+        "exit": 0,
+        "stderr_hex": "",
+        "stdout_hex": "310a"
+      },
+      "stage": null,
+      "status": "success",
+      "stderr": "",
+      "stdout": "{\"type\":\"result\",\"request_id\":\"build-23c00001-baseline-hit\",\"operation\":\"build\",\"exit_code\":0,\"exit_name\":\"success\",\"diagnostics\":[],\"report\":null,\"events\":[],\"metrics\":null,\"value\":{\"kind\":\"obfuscation\",\"value\":\"{\\\"cache_hit\\\":true,\\\"domain\\\":\\\"xiao.obfuscation.v1\\\",\\\"identity_sha256\\\":\\\"4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d\\\",\\\"parameters_version\\\":1,\\\"passes\\\":[\\\"sub\\\"],\\\"pipeline\\\":\\\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\\\",\\\"published\\\":true}\"},\"artifact\":null}\n",
+      "trace": null,
+      "traced": false
+    },
+    {
+      "after": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784497260524723,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "before": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784497260524723,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "cache_hit": null,
+      "cache_unchanged": true,
+      "candidate_core": {
+        "bytes": 97461928,
+        "manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+        "sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50"
+      },
+      "case": "standalone-over",
+      "code": "X11-CLI-OBF-007",
+      "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+      "elapsed_ns": 23564516896,
+      "env": {
+        "HOME": "/root",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "PATH": "/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/root/xiao-r8-inputs-23c00001/scratch",
+        "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "XIAO_CORE_PATH": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "XIAO_HOME": "/root/xiao-r8-inputs-23c00001/cli/home",
+        "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "XIAO_R8_INPUTS_REQUEST_ID": "build-23c00001-standalone-over",
+        "XIAO_RUNTIME_LIBRARY": "/root/xiao-r8-inputs-23c00001/cli/standalone-over.o",
+        "XIAO_RUSTC": "/root/.cargo/bin/rustc"
+      },
+      "epoch_end_ns": 1797784524093326972,
+      "epoch_start_ns": 1797784500528805568,
+      "exe_sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exe_sha256_before": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exe_unchanged": true,
+      "exit": 2,
+      "fixtures_after": [
+        {
+          "allocated_bytes": 4096,
+          "bytes": 536870913,
+          "first_data": 0,
+          "first_hole": 4096,
+          "mode": 292,
+          "mtime_ns": 1797784500495146971,
+          "path": "/root/xiao-r8-inputs-23c00001/cli/standalone-over.o",
+          "prefix_sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082",
+          "tail_is_hole": true
+        }
+      ],
+      "fixtures_before": [
+        {
+          "allocated_bytes": 4096,
+          "bytes": 536870913,
+          "first_data": 0,
+          "first_hole": 4096,
+          "mode": 292,
+          "mtime_ns": 1797784500495146971,
+          "path": "/root/xiao-r8-inputs-23c00001/cli/standalone-over.o",
+          "prefix_sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082",
+          "tail_is_hole": true
+        }
+      ],
+      "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "identity_sha256_before": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "inventory_logical_bytes": 3576136,
+      "launched_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/bin/strace",
+        "-ff",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-e",
+        "trace=execve,execveat,stat,statx,lstat,fstat,newfstatat,access,faccessat,faccessat2,readlink,readlinkat,open,openat,openat2,close,read,pread64,readv,preadv2,mmap,sendfile,copy_file_range,splice",
+        "-e",
+        "signal=none",
+        "-P",
+        "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "-P",
+        "/root/xiao-r8-inputs-23c00001/cli/standalone-over.o",
+        "-o",
+        "/root/xiao-r8-inputs-23c00001/scratch/standalone-over.trace",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "no_ir_or_staging": true,
+      "protected": true,
+      "request_id": "build-23c00001-standalone-over",
+      "rss": {
+        "core_peak_kib": 297512,
+        "core_pid": 1233,
+        "core_tids": [
+          1233,
+          1234,
+          1235,
+          1237,
+          1238,
+          1241,
+          1242,
+          1244,
+          1245,
+          1247,
+          1248
+        ],
+        "first_sample_ns": 676416,
+        "last_sample_ns": 23536039927,
+        "processes": [
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 58308,
+            "pid": 1177,
+            "samples": 820
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 53348,
+            "pid": 1193,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 60976,
+            "pid": 1193,
+            "samples": 7
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+            "peak_kib": 2784,
+            "pid": 1194,
+            "samples": 2
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 54456,
+            "pid": 1196,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+            "peak_kib": 20000,
+            "pid": 1196,
+            "samples": 8
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 10020,
+            "pid": 1204,
+            "samples": 3
+          },
+          {
+            "image": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "peak_kib": 18496,
+            "pid": 1204,
+            "samples": 3
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 55732,
+            "pid": 1204,
+            "samples": 1
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 56028,
+            "pid": 1214,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 71836,
+            "pid": 1214,
+            "samples": 10
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 56644,
+            "pid": 1215,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 65336,
+            "pid": 1215,
+            "samples": 34
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 67680,
+            "pid": 1216,
+            "samples": 9
+          },
+          {
+            "image": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "peak_kib": 9664,
+            "pid": 1217,
+            "samples": 17
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 11648,
+            "pid": 1218,
+            "samples": 4
+          },
+          {
+            "image": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "peak_kib": 84672,
+            "pid": 1218,
+            "samples": 29
+          },
+          {
+            "image": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+            "peak_kib": 297512,
+            "pid": 1233,
+            "samples": 680
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 21584,
+            "pid": 1236,
+            "samples": 6
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 21256,
+            "pid": 1240,
+            "samples": 5
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 23880,
+            "pid": 1243,
+            "samples": 6
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 22192,
+            "pid": 1246,
+            "samples": 6
+          }
+        ],
+        "samples": 821,
+        "sleep_ns": 25000000,
+        "traced": true,
+        "tree_peak_kib": 355328
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-inputs-23c00001/cli/sub-iterator"
+        ],
+        "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+        "elapsed_ns": 2505314,
+        "exit": 0,
+        "stderr_hex": "",
+        "stdout_hex": "310a"
+      },
+      "stage": "identity-resource-budget",
+      "status": "rejected",
+      "stderr": "",
+      "stdout": "{\"type\":\"error\",\"request_id\":\"build-23c00001-standalone-over\",\"error\":{\"code\":\"X11-CLI-OBF-007\",\"message_id\":\"x11.driver.native_build\",\"message\":\"\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f\",\"text\":\"\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f\",\"phase\":\"identity-resource-budget\",\"next_step\":null,\"details\":{}},\"report\":null,\"exit_code\":2}\n",
+      "trace": {
+        "lines": 17,
+        "raw_bytes": 3102,
+        "sha256": "5d3a2e33ff2fa0fff8f63706e0f3537b15abe6473d8aba8b67b84fd2cc234806"
+      },
+      "traced": true
+    },
+    {
+      "after": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784497260524723,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "before": {
+        "cache": {
+          "xiao.obfuscation.v1": {
+            "mode": 493,
+            "mtime_ns": 1797784475520830051
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d": {
+            "mode": 493,
+            "mtime_ns": 1797784475516830108
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/artifact": {
+            "bytes": 7689176,
+            "mode": 493,
+            "mtime_ns": 1797784475512830163,
+            "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+          },
+          "xiao.obfuscation.v1/4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d/success.json": {
+            "bytes": 6933,
+            "mode": 420,
+            "mtime_ns": 1797784475516830108,
+            "sha256": "a4eedc59de7d14fa351991f1ffe3ac2fa36633d741d24ebdca1e3c0a6c0de939"
+          }
+        },
+        "exe": {
+          "bytes": 7689176,
+          "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+          "mode": 493,
+          "mtime_ns": 1797784497260524723,
+          "sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c"
+        },
+        "residue": []
+      },
+      "cache_hit": null,
+      "cache_unchanged": true,
+      "candidate_core": {
+        "bytes": 97461928,
+        "manifest_sha256": "1b6c9ac3cd225dfea8e33a9c08b5fc56e822d7fe7eddc449d47ec77679dd8180",
+        "sha256": "29841038e774243b515b53bea0294abeea2b8d935a29a63023fc3c50a3650f50"
+      },
+      "case": "script-over",
+      "code": "X11-CLI-OBF-007",
+      "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+      "elapsed_ns": 27282080896,
+      "env": {
+        "HOME": "/root",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "PATH": "/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/root/xiao-r8-inputs-23c00001/scratch",
+        "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "XIAO_CORE_PATH": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "XIAO_HOME": "/root/xiao-r8-inputs-23c00001/cli/home",
+        "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "XIAO_R8_INPUTS_REQUEST_ID": "build-23c00001-script-over",
+        "XIAO_RUNTIME_LIBRARY": "/root/xiao-r8-inputs-23c00001/cli/referenced-input.a",
+        "XIAO_RUSTC": "/root/.cargo/bin/rustc"
+      },
+      "epoch_end_ns": 1797784551462290278,
+      "epoch_start_ns": 1797784524180204123,
+      "exe_sha256": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exe_sha256_before": "cdbd6d8e2d03d77de9045ab140c3d52f9b4c37ac12daf1431b7070bea87ea14c",
+      "exe_unchanged": true,
+      "exit": 2,
+      "fixtures_after": [
+        {
+          "allocated_bytes": 4096,
+          "bytes": 25,
+          "mode": 292,
+          "mtime_ns": 1797784524125280047,
+          "path": "/root/xiao-r8-inputs-23c00001/cli/referenced-input.a",
+          "sha256": "074d40c6560db658283fe28dc7dbe8c0c568b64b910829f86ef6728031675726"
+        },
+        {
+          "allocated_bytes": 4096,
+          "bytes": 536870913,
+          "first_data": 0,
+          "first_hole": 4096,
+          "mode": 292,
+          "mtime_ns": 1797784524125350128,
+          "path": "/root/xiao-r8-inputs-23c00001/link-root/r8-leaf-over.o",
+          "prefix_sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082",
+          "tail_is_hole": true
+        }
+      ],
+      "fixtures_before": [
+        {
+          "allocated_bytes": 4096,
+          "bytes": 25,
+          "mode": 292,
+          "mtime_ns": 1797784524125280047,
+          "path": "/root/xiao-r8-inputs-23c00001/cli/referenced-input.a",
+          "sha256": "074d40c6560db658283fe28dc7dbe8c0c568b64b910829f86ef6728031675726"
+        },
+        {
+          "allocated_bytes": 4096,
+          "bytes": 536870913,
+          "first_data": 0,
+          "first_hole": 4096,
+          "mode": 292,
+          "mtime_ns": 1797784524125350128,
+          "path": "/root/xiao-r8-inputs-23c00001/link-root/r8-leaf-over.o",
+          "prefix_sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082",
+          "tail_is_hole": true
+        }
+      ],
+      "identity_sha256": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "identity_sha256_before": "4ebe5454e3c73b37138cae9d6dc7b01abd22226f698c7d44bb4a906f0aac3d0d",
+      "inventory_logical_bytes": 540447049,
+      "launched_argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/bin/strace",
+        "-ff",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-s",
+        "0",
+        "-y",
+        "-e",
+        "trace=execve,execveat,stat,statx,lstat,fstat,newfstatat,access,faccessat,faccessat2,readlink,readlinkat,open,openat,openat2,close,read,pread64,readv,preadv2,mmap,sendfile,copy_file_range,splice",
+        "-e",
+        "signal=none",
+        "-P",
+        "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+        "-P",
+        "/root/xiao-r8-inputs-23c00001/cli/referenced-input.a",
+        "-P",
+        "/root/xiao-r8-inputs-23c00001/link-root/r8-leaf-over.o",
+        "-o",
+        "/root/xiao-r8-inputs-23c00001/scratch/script-over.trace",
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--preload",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261215/r8-inputs/request-id.ts",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "no_ir_or_staging": true,
+      "protected": true,
+      "request_id": "build-23c00001-script-over",
+      "rss": {
+        "core_peak_kib": 297596,
+        "core_pid": 1309,
+        "core_tids": [
+          1309,
+          1310,
+          1311,
+          1313,
+          1314,
+          1317,
+          1318,
+          1320,
+          1321,
+          1323,
+          1324
+        ],
+        "first_sample_ns": 681770,
+        "last_sample_ns": 27253760090,
+        "processes": [
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 58280,
+            "pid": 1254,
+            "samples": 952
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 53680,
+            "pid": 1269,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 60964,
+            "pid": 1269,
+            "samples": 7
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 54036,
+            "pid": 1270,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+            "peak_kib": 2164,
+            "pid": 1270,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+            "peak_kib": 20760,
+            "pid": 1272,
+            "samples": 9
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 11588,
+            "pid": 1280,
+            "samples": 3
+          },
+          {
+            "image": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "peak_kib": 26268,
+            "pid": 1280,
+            "samples": 3
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 55792,
+            "pid": 1280,
+            "samples": 1
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 56108,
+            "pid": 1290,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 71996,
+            "pid": 1290,
+            "samples": 10
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 56712,
+            "pid": 1291,
+            "samples": 1
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 65408,
+            "pid": 1291,
+            "samples": 34
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+            "peak_kib": 67688,
+            "pid": 1292,
+            "samples": 8
+          },
+          {
+            "image": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "peak_kib": 9684,
+            "pid": 1293,
+            "samples": 16
+          },
+          {
+            "image": "/root/.cargo/bin/rustup",
+            "peak_kib": 12580,
+            "pid": 1294,
+            "samples": 4
+          },
+          {
+            "image": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "peak_kib": 84760,
+            "pid": 1294,
+            "samples": 28
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 56652,
+            "pid": 1294,
+            "samples": 1
+          },
+          {
+            "image": "/root/23b2-tools/bun-linux-x64/bun",
+            "peak_kib": 57208,
+            "pid": 1309,
+            "samples": 1
+          },
+          {
+            "image": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+            "peak_kib": 297596,
+            "pid": 1309,
+            "samples": 814
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 22024,
+            "pid": 1312,
+            "samples": 6
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 22016,
+            "pid": 1316,
+            "samples": 6
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 21584,
+            "pid": 1319,
+            "samples": 6
+          },
+          {
+            "image": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+            "peak_kib": 21620,
+            "pid": 1322,
+            "samples": 6
+          }
+        ],
+        "samples": 953,
+        "sleep_ns": 25000000,
+        "traced": true,
+        "tree_peak_kib": 355876
+      },
+      "run": {
+        "argv": [
+          "/root/xiao-r8-inputs-23c00001/cli/sub-iterator"
+        ],
+        "cwd": "/root/xiao-r8-inputs-23c00001/cli",
+        "elapsed_ns": 2538136,
+        "exit": 0,
+        "stderr_hex": "",
+        "stdout_hex": "310a"
+      },
+      "stage": "identity-resource-budget",
+      "status": "rejected",
+      "stderr": "",
+      "stdout": "{\"type\":\"error\",\"request_id\":\"build-23c00001-script-over\",\"error\":{\"code\":\"X11-CLI-OBF-007\",\"message_id\":\"x11.driver.native_build\",\"message\":\"\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f\",\"text\":\"\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f\",\"phase\":\"identity-resource-budget\",\"next_step\":null,\"details\":{}},\"report\":null,\"exit_code\":2}\n",
+      "trace": {
+        "lines": 8233,
+        "raw_bytes": 990731,
+        "sha256": "9dff7901a7dac6f84f58c5d302b6b223deab2bd1e65fd0a31921f4279c47d96d"
+      },
+      "traced": true
+    }
+  ],
+  "run_dir": "/root/xiao-r8-inputs-23c00001",
+  "schema_version": 2,
+  "source_blobs": {
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs": "d02abfbf04e6c7c8ece96947e2af65969204a94a7fc683982b0e02c24c738b3a",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/identity_budget.rs": "9aa50a892083d7f7e6e3eb950e850e6863b1f812c55d3369ce33775712eba1c8",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs": "50ea59899ebdf9641bab88ab14dd79dad44b975d807aeda66b7fa41a8f544cff",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs": "851df5aebd77061c61b369621c073d395e332eb93500da70a3e1c0e9843361c2"
+  },
+  "source_path": "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao",
+  "source_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+  "supporting_artifacts": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "README.md": "d162f63c50e49944bd3fd934c10d84b06857d7e8f2221c3b3432596c1955cc65",
+    "commands.md": "3b49264a3dc401eff96b07124608a33f101b3b335d20a0b143612cb2bc1f3462",
+    "prepare.py": "3a99e390d00e93d8e1f77ff31a8b46a0420b4279e9f6aa44d99d82904be53ca3",
+    "probe.py": "2efa18e5848184086ec5f9fc02ea77ac6ec6ef978452c0fd8b4f478321eb63b3",
+    "request-id.ts": "afba4910d8906361052f4ab50323d7d3be0aae3239cc9a666a2b8005ab68204f",
+    "verify-regressions.py": "c77e1b1d10e7dcc5f01551c448109fe56ffb4744261a24345194720fc5a06f95",
+    "verify.py": "656efac463ef73e6e57a26998f0d3f0ff807c9264960888de131ae97ffba46ca"
+  },
+  "warmup": {
+    "bun": {
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 3379586,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "1.4.5\n"
+    },
+    "clang": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 10324324,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin\n"
+    },
+    "clang-compile": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-x",
+        "c",
+        "-c",
+        "warm.c",
+        "-o",
+        "warm.o"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 14435354,
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "clang-link": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-x",
+        "c",
+        "warm.c",
+        "-o",
+        "warm"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 49099820,
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "linker": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 7843598,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "LLD 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e) (compatible with GNU linkers)\n"
+    },
+    "llc": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 8098025,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver5\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    "llvm-as": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 3578178,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\n"
+    },
+    "opt": {
+      "argv": [
+        "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 9003385,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver5\n"
+    },
+    "rustc": {
+      "argv": [
+        "/root/.cargo/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 23994011,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n"
+    },
+    "rustc-native-static-libs": {
+      "argv": [
+        "/root/.cargo/bin/rustc",
+        "--crate-type=staticlib",
+        "--print=native-static-libs",
+        "--target=x86_64-unknown-linux-gnu",
+        "-o",
+        "warm.a",
+        "warm.rs"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 98983010,
+      "exit": 0,
+      "stderr": "note: link against the following native artifacts when linking against this static library. The order and any duplication can be significant on some platforms\n\nnote: native-static-libs: -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc\n\n",
+      "stdout": ""
+    },
+    "strace": {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/lib/x86_64-linux-gnu",
+        "/root/xiao-r8-inputs-23c00001/scratch/strace/usr/bin/strace",
+        "--version"
+      ],
+      "cwd": "/root/xiao-r8-inputs-23c00001/scratch",
+      "elapsed_ns": 3532452,
+      "exit": 0,
+      "stderr": "",
+      "stdout": "strace -- version 6.19\nCopyright (c) 1991-2026 The strace developers <https://strace.io>.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nOptional features enabled: stack-trace=libunwind stack-demangle m32-mpers mx32-mpers\n"
+    }
+  },
+  "warmup_env": {
+    "HOME": "/root",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "NO_COLOR": "1",
+    "PATH": "/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "TMPDIR": "/root/xiao-r8-inputs-23c00001/scratch",
+    "XIAO_CLANG": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+    "XIAO_CORE_PATH": "/root/xiao-r8-inputs-23c00001/target/debug/xiao-core",
+    "XIAO_HOME": "/root/xiao-r8-inputs-23c00001/cli/home",
+    "XIAO_LLC": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+    "XIAO_LLVM_AS": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+    "XIAO_OPT": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+    "XIAO_RUSTC": "/root/.cargo/bin/rustc"
+  }
+}

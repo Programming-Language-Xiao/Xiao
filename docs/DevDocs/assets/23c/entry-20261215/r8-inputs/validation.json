@@ -1,0 +1,51 @@
+{
+  "commands": {
+    "check:docs": {
+      "argv": "bun run check:docs",
+      "exit": 0,
+      "stderr": "$ bun tools/repo-check/src/cli.ts docs\n",
+      "stdout": "通过：未发现 A0 规则问题。\n"
+    },
+    "check:layout": {
+      "argv": "bun run check:layout",
+      "exit": 0,
+      "stderr": "$ bun tools/repo-check/src/cli.ts layout\n",
+      "stdout": "通过：未发现 A0 规则问题。\n"
+    },
+    "check:usedocs": {
+      "argv": "bun run check:usedocs",
+      "exit": 0,
+      "stderr": "$ bun tools/repo-check/src/cli.ts usedocs\n",
+      "stdout": "通过：未发现 A0 规则问题。\n"
+    },
+    "diff-check": {
+      "argv": "git diff --check",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "new-evidence-diff-check": {
+      "argv": "git -c core.safecrlf=false diff --no-index --check -- /dev/null <file>",
+      "exit": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    "py_compile": {
+      "argv": "python -B - (py_compile with temporary cfile paths on D:)",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "py_compile-wsl": {
+      "argv": "python3 -B - (py_compile with temporary cfile paths on D:)",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "git_status": [
+    "?? .codex-tmp/",
+    "?? docs/DevDocs/assets/23c/entry-20261215/r8-inputs/"
+  ],
+  "head": "9701d688802c2293c3d50499ade447acda4eb783"
+}
