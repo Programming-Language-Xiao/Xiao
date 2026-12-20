@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+  "reviewed_head": "317a8430f5a440e1d77bd0e963731126818f25bc",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL verified four archived cases and the same 116 regression checks per platform. Both rejected the previous C80 duration mismatch. C81 records a possible raw-verification refusal when wrapper startup takes longer than the verifier allowance. All 33 indexed artifacts match fa51bad4 and the 32 original capture artifacts match ba08eea7. The Windows SUB receipts support restricted 23C evidence and R8 is partially closed.",
+  "observation_delta": "Windows and WSL each verified four archived cases and completed the same 122 regression checks. C81 is closed. C82 records that the preparation timer rounds before enforcing the 2,400 s cap. All 33 indexed artifacts match daeabede, and the 32 original capture artifacts match ba08eea7. The Windows SUB receipts remain restricted 23C evidence, with R8 partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. C81 tracks a possible raw verification refusal when wrapper startup exceeds the time allowance. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. C82 tracks millisecond rounding before the preparation deadline check. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -6333,6 +6333,55 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50633791078"
       }
+    },
+    {
+      "review": "23C-REVIEW-27",
+      "date": "2026-12-20",
+      "reviewed_head": "317a8430f5a440e1d77bd0e963731126818f25bc",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+      "verifier_fix_commit": "317a8430f5a440e1d77bd0e963731126818f25bc",
+      "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL each verified four archived cases and completed the same 122 regression checks. C81 is closed. C82 records that the preparation timer rounds before enforcing the 2,400 s cap. All 33 indexed artifacts match daeabede, and the 32 original capture artifacts match ba08eea7. The Windows SUB receipts remain restricted 23C evidence, with R8 partially closed.",
+      "findings_closed": [
+        "C81"
+      ],
+      "findings_opened": [
+        "C82"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C82"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C80": "closed",
+        "C81": "closed",
+        "C82": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50638631393,
+        "head_sha": "317a8430f5a440e1d77bd0e963731126818f25bc",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50638631393"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6428,7 +6477,8 @@
     "8a7a4259",
     "ba08eea7",
     "fa51bad4",
-    "daeabede"
+    "daeabede",
+    "317a8430"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -7859,7 +7909,7 @@
     {
       "id": "C81",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "raw_capture_cargo_wrapper_allowance",
       "location": "r8-win-bytes/verify.py:40-41,195-198",
       "condition": "prepare.py times the outer cmd process, including vcvars and version probes, under the 2,400 s process wait timeout. probe.py publishes that measurement. The verifier separately limits the difference to 30 s plus precision and millisecond tolerance.",
@@ -7869,7 +7919,25 @@
       "suggested_fix": "Use a shared wrapper-time acceptance rule or record wrapper and Cargo timing separately in the capture.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "daeabede53c6b95d44bd727c8467607c8987830f"
+      "discovered_at_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+      "assessment": "prepare.py subtracts launch time from the shared 2,400 s deadline when waiting for cmd. probe.py and verify.py use the same bound for the recorded duration. Both platforms accept 885.002, 889.891, 900.000 and 2,400.000 s and reject 2,400.001 s and 852.998 s with Cargo's 14m 14s completion line. The C80 0.001 s mismatch still fails.",
+      "reassessed_at_head": "317a8430f5a440e1d77bd0e963731126818f25bc",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C82",
+      "severity": "low",
+      "status": "open",
+      "type": "prepare_elapsed_rounded_before_deadline_check",
+      "location": "r8-win-bytes/prepare.py:135-149",
+      "condition": "The outer timer is rounded to milliseconds before check_build_elapsed applies the upper bound. A zero-timeout wait can return 0 when cmd has already finished.",
+      "minimal_repro": "In a Windows prepare harness with a simulated clock, let the test child return exit 0 at a final measured elapsed time of 2400.0004 s. The case also succeeds when the launch consumes 2400.0002 s, leaving a zero-timeout wait for a completed child.",
+      "observed": "prepare produced build.json with elapsed_seconds 2400.0 at 2400.0004 s. At 2400.0006 s it rejected the build and removed the run directory. A separate real Windows cmd exited 0 when polled with wait(timeout=0) after its handle became signaled.",
+      "impact": "The measured successful build can exceed the documented upper bound by up to about half a millisecond. The archived 859.891 s measurement and C81's slow-wrapper compatibility are unaffected.",
+      "suggested_fix": "Enforce the cap on the unrounded monotonic elapsed time before rounding the duration for the receipt.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "317a8430f5a440e1d77bd0e963731126818f25bc"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -7965,7 +8033,8 @@
     "C78": "closed",
     "C79": "closed",
     "C80": "closed",
-    "C81": "open"
+    "C81": "closed",
+    "C82": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -20552,6 +20621,382 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50633791078"
+    }
+  },
+  "r8_windows_bytes_c81_reassessment": {
+    "review": "23C-REVIEW-27",
+    "date": "2026-12-20",
+    "reviewed_head": "317a8430f5a440e1d77bd0e963731126818f25bc",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+    "verifier_fix_commit": "317a8430f5a440e1d77bd0e963731126818f25bc",
+    "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+    "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes",
+      "changed_evidence_files": [
+        "README.md",
+        "commands.md",
+        "prepare.py",
+        "probe.py",
+        "summary.json",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "committed_review_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "indexed_artifacts_byte_exact_to_parent": 33,
+      "indexed_artifact_bytes": 1488218,
+      "indexed_supporting_artifacts": 8,
+      "original_capture_artifacts_byte_exact_to_evidence_commit": 32,
+      "original_capture_artifact_bytes": 1486803,
+      "worktree_receipt_matches_reviewed_git_blobs": true,
+      "summary_changed_keys": [
+        "supporting_artifacts"
+      ],
+      "supporting_hashes_changed": [
+        "README.md",
+        "commands.md",
+        "prepare.py",
+        "probe.py",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "original_capture_projection_sha256": "72aa6e28de691531e721b7ed67883a26f18aa7d45a5d85151434543d7f924058",
+      "receipt_files": 42,
+      "receipt_total_bytes": 1676980,
+      "largest_file": {
+        "path": "artifact-exact.exe.gz.b64",
+        "bytes": 869407
+      },
+      "changed_file_bytes": {
+        "README.md": 11845,
+        "commands.md": 7140,
+        "prepare.py": 7821,
+        "probe.py": 27229,
+        "summary.json": 72006,
+        "verify-regressions.py": 27745,
+        "verify.py": 34199
+      },
+      "all_files_below_one_mib": true,
+      "utf8_no_bom_no_cr": true,
+      "lf_terminated": 28,
+      "empty": 8,
+      "canonical_json_without_final_lf": 6
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 33,
+          "supporting_artifacts_hashed": 8,
+          "git_worktree": "ok",
+          "offline": "ok",
+          "live": {
+            "cleanup_verified": true,
+            "fixed_files_hashed": 665,
+            "materials_hashed": 95,
+            "status": "ok"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 122,
+          "temporary_removed": true
+        },
+        "compatibility": {
+          "inventory_format_1": {
+            "exit": 0,
+            "status": "ok",
+            "cases": 6,
+            "wrapper_git_worktree": "ok",
+            "live": "ok"
+          },
+          "roots_format_2": {
+            "exit": 0,
+            "status": "ok",
+            "cases": 3,
+            "wrapper_git_worktree": "ok",
+            "live": "ok"
+          }
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify_flags": [
+          "--skip-git-status"
+        ],
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 33,
+          "supporting_artifacts_hashed": 8,
+          "git_worktree": "not_run",
+          "offline": "ok",
+          "live": {
+            "reason": "Windows paths, allocation and cleanup checks require Windows",
+            "status": "not_run"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 122,
+          "temporary_removed": true
+        }
+      },
+      "same_ordered_regression_check_names": true,
+      "c81_raw_regression_checks": {
+        "unchanged_cargo_completion": "14m 14s",
+        "both_platforms": [
+          {
+            "check": "raw-C81-past-old-wrapper-limit",
+            "elapsed_seconds": 885.002,
+            "exit": 0
+          },
+          {
+            "check": "raw-C81-slow-wrapper",
+            "elapsed_seconds": 889.891,
+            "exit": 0
+          },
+          {
+            "check": "raw-C81-900-second-build",
+            "elapsed_seconds": 900,
+            "exit": 0
+          },
+          {
+            "check": "raw-C81-wall-time-limit",
+            "elapsed_seconds": 2400,
+            "exit": 0
+          },
+          {
+            "check": "raw-C81-wall-time-over-limit",
+            "elapsed_seconds": 2400.001,
+            "exit": 1,
+            "diagnostic": "Cargo wall time must be positive and at most 2400 s"
+          },
+          {
+            "check": "raw-C81-wall-shorter-than-cargo",
+            "elapsed_seconds": 852.998,
+            "exit": 1,
+            "diagnostic": "Cargo wall time differs from completion duration"
+          }
+        ]
+      }
+    },
+    "independent_controls": {
+      "receipt_cap_windows": [
+        {
+          "mode": "raw-limit",
+          "elapsed_seconds": 2400,
+          "exit": 0,
+          "live": "ok"
+        },
+        {
+          "mode": "publication-limit",
+          "elapsed_seconds": 2400,
+          "exit": 1,
+          "diagnostic": "published capture differs from the trusted capture digest"
+        }
+      ],
+      "receipt_cap_wsl": [
+        {
+          "mode": "raw-limit",
+          "elapsed_seconds": 2400,
+          "exit": 0,
+          "live": "not_run"
+        },
+        {
+          "mode": "publication-limit",
+          "elapsed_seconds": 2400,
+          "exit": 1,
+          "diagnostic": "published capture differs from the trusted capture digest"
+        }
+      ],
+      "prepare_windows_with_simulated_clock_and_process": {
+        "process_start_seconds": 0.25,
+        "observed": [
+          {
+            "clock_seconds": 2399.999,
+            "elapsed_seconds": 2399.999,
+            "initial_wait_timeout": 2399.75,
+            "prepared": true,
+            "taskkill_called": false
+          },
+          {
+            "clock_seconds": 2400,
+            "elapsed_seconds": 2400,
+            "initial_wait_timeout": 2399.75,
+            "prepared": true,
+            "taskkill_called": false
+          },
+          {
+            "clock_seconds": 2400.0004,
+            "elapsed_seconds": 2400,
+            "initial_wait_timeout": 2399.75,
+            "prepared": true,
+            "taskkill_called": false
+          },
+          {
+            "clock_seconds": 2400.0006,
+            "error": "Cargo wall time must be positive and at most 2400 s: 2400.001",
+            "failure_directory_removed": true,
+            "initial_wait_timeout": 2399.75,
+            "taskkill_called": false
+          },
+          {
+            "clock_seconds": null,
+            "error": "Command 'mock cmd' timed out after 0 seconds",
+            "failure_directory_removed": true,
+            "initial_wait_timeout": 0,
+            "taskkill_called": true
+          }
+        ],
+        "after_deadline_launch": {
+          "process_start_seconds": 2400.0002,
+          "clock_seconds": 2400.0004,
+          "elapsed_seconds": 2400,
+          "initial_wait_timeout": 0,
+          "prepared": true,
+          "taskkill_called": false
+        }
+      },
+      "windows_completed_cmd_exits_zero_on_zero_timeout": true,
+      "probe_duration_gate": [
+        {
+          "after_duration_gate": true,
+          "elapsed_seconds": 2400,
+          "message": "duration gate passed"
+        },
+        {
+          "after_duration_gate": false,
+          "elapsed_seconds": 2400.001,
+          "message": "Cargo wall time must be positive and at most 2400 s: 2400.001"
+        }
+      ]
+    },
+    "documentation": {
+      "readme_and_commands_local_links_resolved": 25,
+      "archived_build_outer_elapsed_seconds": 859.891,
+      "archived_cargo_completion": "14m 14s",
+      "archived_cli_elapsed_seconds": [
+        48.078,
+        31.375,
+        22.797,
+        23.11
+      ],
+      "windows_isolated_checkout_script_exports": [
+        {
+          "artifacts": 32,
+          "cases": 4,
+          "exported": 6,
+          "git_worktree": "ok",
+          "live": "ok",
+          "source": "worktree",
+          "support": 4
+        },
+        {
+          "artifacts": 32,
+          "cases": 4,
+          "exported": 6,
+          "git_worktree": "ok",
+          "live": "ok",
+          "source": "ba08eea7",
+          "support": 4
+        }
+      ],
+      "fresh_cargo_build": "not_run",
+      "fresh_bun_cli_capture": "not_run"
+    },
+    "cleanup": {
+      "archived_run_and_eight_recorded_subpaths_absent": true,
+      "interrupted_run_absent": true,
+      "temporary_dirs_removed": true,
+      "temporary_entries_remaining": 0,
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "modified_worktree_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "git_version": "2.56.1.windows.2",
+        "files": 42,
+        "native_exit_per_file": 1,
+        "diagnostics": 0
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings": {
+      "C81": {
+        "severity": "low",
+        "status": "closed",
+        "observed": "prepare.py subtracts launch time from the shared 2,400 s deadline when waiting for cmd. probe.py and verify.py use the same bound for the recorded duration. Both platforms accept 885.002, 889.891, 900.000 and 2,400.000 s and reject 2,400.001 s and 852.998 s with Cargo's 14m 14s completion line. The C80 0.001 s mismatch still fails."
+      },
+      "C82": {
+        "severity": "low",
+        "status": "open",
+        "observed": "prepare produced build.json with elapsed_seconds 2400.0 at 2400.0004 s. At 2400.0006 s it rejected the build and removed the run directory. A separate real Windows cmd exited 0 when polled with wait(timeout=0) after its handle became signaled.",
+        "impact": "The measured successful build can exceed the documented upper bound by up to about half a millisecond. The archived 859.891 s measurement and C81's slow-wrapper compatibility are unaffected.",
+        "location": "r8-win-bytes/prepare.py:135-149"
+      }
+    },
+    "findings_closed": [
+      "C81"
+    ],
+    "new_findings": [
+      "C82"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C82"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50638631393,
+      "head_sha": "317a8430f5a440e1d77bd0e963731126818f25bc",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50638631393"
     }
   }
 }

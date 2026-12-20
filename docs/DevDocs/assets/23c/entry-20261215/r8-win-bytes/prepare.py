@@ -144,8 +144,11 @@ def prepare(run):
                     subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)],
                                    check=False, capture_output=True, timeout=15)
                     process.wait(timeout=15)
-        elapsed = round(time.monotonic() - started, 3)
+        elapsed_raw = time.monotonic() - started
+        check_build_elapsed(elapsed_raw)
+        elapsed = round(elapsed_raw, 3)
         require(exit_code == 0, f"Cargo exit {exit_code} after {elapsed} s")
+        # Millisecond rounding can turn a very short positive duration into zero.
         check_build_elapsed(elapsed)
         core = core_path(run).read_bytes()
         require(prior.exe_machine(core) == 0x8664 and core.count(candidate) == 1,

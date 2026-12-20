@@ -1,7 +1,9 @@
 """Replay valid captures and reindexed counterexamples through the byte verifier."""
 
 import argparse
+from contextlib import redirect_stdout
 import copy
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -15,6 +17,7 @@ from uuid import uuid4
 sys.dont_write_bytecode = True
 
 import verify
+import prepare as bytes_prepare
 import probe as bytes_probe
 from prepare import HERE, REPO, prior, require, sha, unique_json
 from probe import ARTIFACT, BUILD_COMMAND, BUILD_LOG, BYTE_LIMIT, CANDIDATE, CASES, SUPPORT, build_log_header
@@ -305,6 +308,8 @@ def raw_cli_tests():
          "Cargo wall time must be positive and at most 2400 s"),
         ("C81-wall-shorter-than-cargo", lambda d: coherent_build_change(d, elapsed_seconds=852.998),
          "Cargo wall time differs from completion duration"),
+        ("C82-unrounded-wall-time", lambda d: coherent_build_change(d, elapsed_seconds=2400.0004),
+         "Cargo wall time must be positive and at most 2400 s"),
     ]
 
 
@@ -386,6 +391,76 @@ def check_failure_cleanup(parent):
         bytes_probe.capture, bytes_probe.run_path = original_capture, original_run_path
         if run.exists():
             shutil.rmtree(run)
+
+
+def check_prepare_timing(parent):
+    """Run prepare with a simulated clock and an already successful build process."""
+    root = parent.resolve()
+    at_limit, over_limit = root / "prepare-at-limit", root / "prepare-over-limit"
+    llvm = root / "llvm"
+    (llvm / "bin").mkdir(parents=True)
+    (llvm / "bin" / "llvm-config.exe").touch()
+    vcvars = root / "vcvars64.bat"
+    vcvars.touch()
+
+    def checked_run_path(path):
+        run = Path(path).resolve()
+        require(run in (at_limit, over_limit), f"unexpected simulated run path: {run}")
+        return run
+
+    def fake_build(_argv, *, cwd, **_options):
+        core = bytes_prepare.core_path(checked_run_path(cwd.parent))
+        core.parent.mkdir(parents=True)
+        core.write_bytes((cwd / bytes_prepare.MANIFEST).read_bytes())
+        return launcher.Popen.return_value
+
+    with (
+        patch.object(bytes_prepare, "check_checkout", return_value=bytes_prepare.HEAD),
+        patch.object(bytes_prepare, "run_path", checked_run_path),
+        patch.object(bytes_prepare.previous, "VCVARS", vcvars),
+        patch.object(prior, "LLVM", llvm),
+        patch.object(prior, "file_sha", return_value=prior.RUNTIME_SHA),
+        patch.object(prior, "materials_sha256"),
+        patch.object(prior, "exe_machine", return_value=0x8664),
+        patch.dict(os.environ, {"COMSPEC": r"C:\Windows\system32\cmd.exe"}),
+        patch.object(bytes_prepare, "subprocess") as launcher,
+        patch.object(bytes_prepare, "time") as clock,
+        redirect_stdout(StringIO()),
+    ):
+        launcher.Popen.side_effect = fake_build
+        process = launcher.Popen.return_value.__enter__.return_value
+        process.poll.return_value = process.wait.return_value = 0
+
+        clock.monotonic.side_effect = (0.0, 35.0, 2400.0)
+        bytes_prepare.prepare(at_limit)
+        process.wait.assert_called_once_with(timeout=2365.0)
+        build_file = at_limit / "build.json"
+        build = unique_json(build_file.read_bytes())
+        require(build["elapsed_seconds"] == 2400.0 and build["exit"] == 0, "prepare rejected the exact time limit")
+
+        # Even a process returned by wait(0) with exit 0 can have exceeded the wall-time budget.
+        process.wait.reset_mock()
+        clock.monotonic.side_effect = (0.0, 2400.0002, 2400.0004)
+        try:
+            bytes_prepare.prepare(over_limit)
+        except RuntimeError as error:
+            require("at most 2400 s: 2400.0004" in str(error), f"unexpected prepare rejection: {error}")
+        else:
+            raise RuntimeError("prepare accepted a build that exceeded the time limit before rounding")
+        process.wait.assert_called_once_with(timeout=0)
+        require(not over_limit.exists(), "over-limit prepare left a run directory")
+
+    build["elapsed_seconds"] = 2400.0004
+    write_json(build_file, build)
+    receipt = root / "prepare-timing-receipt"
+    receipt.mkdir()
+    try:
+        bytes_probe.stage_build(at_limit, receipt, b"", bytes_prepare.HEAD)
+    except RuntimeError as error:
+        require("at most 2400 s: 2400.0004" in str(error), f"unexpected probe rejection: {error}")
+    else:
+        raise RuntimeError("probe accepted a build record over the time limit")
+    require(not list(receipt.iterdir()), "probe published evidence for an over-limit build")
 
 
 def main():
@@ -479,6 +554,8 @@ def main():
         passed.append("python-O-rejected")
         check_failure_cleanup(parent)
         passed.extend(("nonempty-receipt-cleanup", "failed-capture-cleanup", "C77-preflight-permission-cleanup"))
+        check_prepare_timing(parent)
+        passed.extend(("C82-prepare-at-limit", "C82-prepare-rejects-before-rounding", "C82-probe-unrounded-wall-time"))
     require(not Path(temporary).exists(), "regression temporary directory remains")
     print(json.dumps({"status": "ok", "cases": len(passed), "checks": passed, "temporary_removed": True},
                      ensure_ascii=False, sort_keys=True))

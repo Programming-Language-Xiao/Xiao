@@ -2,7 +2,7 @@
 
 ## Windows 实际运行
 
-在包含 FIX26 的可信工作树根目录执行。`prepare.py` 和 `probe.py` 要求 HEAD 为 `6a03dfda`，本批脚本最早随证据提交 `ba08eea7` 入库。下面在 D 盘的隔离克隆检出固定源码，在原相对路径写入脚本字节，并验证所选版本的辅助索引。默认取可信工作树的 FIX26 脚本。将 `$scriptSource` 设为 `ba08eea7` 可经 `git show` 提取归档时的脚本并用同版本核验器验证。克隆内使用 `codex/23a-ollvm-probe` 分支名，供采集收据记录。
+在包含 FIX27 的可信工作树根目录执行。`prepare.py` 和 `probe.py` 要求 HEAD 为 `6a03dfda`，本批脚本最早随证据提交 `ba08eea7` 入库。下面在 D 盘的隔离克隆检出固定源码，在原相对路径写入脚本字节，并验证所选版本的辅助索引。默认取可信工作树的 FIX27 脚本。将 `$scriptSource` 设为 `ba08eea7` 可经 `git show` 提取归档时的脚本并用同版本核验器验证。克隆内使用 `codex/23a-ollvm-probe` 分支名，供采集收据记录。
 
 ~~~powershell
 $repo = (Get-Location).Path
@@ -92,10 +92,10 @@ python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes/verify.py --receip
 
 Windows live 成功输出包含 `"status": "ok"`、`"fixed_files_hashed": 665`、`"materials_hashed": 95` 和 `"cleanup_verified": true`。原始收据、回归副本和 pyc 放在 D 盘临时路径，归档完成后清除。
 
-Windows 发布核验、旧库存格式 1 和 roots 格式 2 核验均 exit 0。Windows 与 WSL 回归各 exit 0，其摘要如下。完整 checks 名称由脚本在终端输出。C80 用 `--raw-capture` 核验临时副本，其中将外层耗时改为 0.001 s、保留 `14m 14s` 完成行的反例须退出 1。C81 对照中，同一完成行的 885.002 s、889.891 s、900.000 s 和 2,400.000 s 外层耗时均通过，2,400.001 s 和 852.998 s 均退出 1。原 C80 的超时反例使用 2,401 s。
+Windows 发布核验、旧库存格式 1 和 roots 格式 2 核验均 exit 0。Windows 与 WSL 回归各 exit 0，其摘要如下。完整 checks 名称由脚本在终端输出。C80 用 `--raw-capture` 核验临时副本，其中将外层耗时改为 0.001 s、保留 `14m 14s` 完成行的反例须退出 1。C81 对照中，同一完成行的 885.002 s、889.891 s、900.000 s 和 2,400.000 s 外层耗时均通过，2,400.001 s 和 852.998 s 均退出 1。原 C80 的超时反例使用 2,401 s。C82 模拟子进程成功退出，准备脚本在 2,400.000 s 写入构建记录，在 2,400.0004 s 拒绝并清理。raw 副本的构建耗时改为 2,400.0004 s 后退出 1。
 
 ~~~json
-{"status":"ok","cases":122,"temporary_removed":true}
+{"status":"ok","cases":126,"temporary_removed":true}
 ~~~
 
 ## WSL 可移植核验
