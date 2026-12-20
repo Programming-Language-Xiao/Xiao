@@ -187,6 +187,33 @@ def review34_tests():
     yield "C102 cache artifact with a child", lambda root: forge_cache_tree(root, "artifact"), "cache path set"
 
 
+def change_exact_namespace_mtime(root, select_mtime):
+    path = root / "summary.json"
+    summary = parse(path.read_bytes())
+    rows = summary["records"]
+    miss = next(row for row in rows if row["case"] == MISS)
+    mtime = select_mtime(miss)
+    miss["after"]["cache"][probe.common.DOMAIN]["mtime_ns"] = mtime
+    for row in rows[rows.index(miss) + 1:]:
+        for side in ("before", "after"):
+            row[side]["cache"][probe.common.DOMAIN]["mtime_ns"] = mtime
+    write_json(path, summary)
+
+
+def review35_tests():
+    diagnosis = "cache namespace mtime outside creating miss window"
+    yield "C104 exact namespace retains baseline mtime", lambda root: change_exact_namespace_mtime(
+        root, lambda miss: miss["before"]["cache"][probe.common.DOMAIN]["mtime_ns"]
+    ), diagnosis
+    for boundary, offset, expected in (
+        ("start", -1, diagnosis), ("start", 0, None), ("end", 0, None), ("end", 1, diagnosis),
+    ):
+        yield f"C104 exact namespace at miss {boundary} {offset:+d} ns", (
+            lambda root, boundary=boundary, offset=offset: change_exact_namespace_mtime(
+                root, lambda miss: miss[f"epoch_{boundary}_ns"] + offset)
+        ), expected
+
+
 def core_statx(line, _row, summary):
     return " statx(AT_FDCWD" in line and f'"{summary["prepare"]["build"]["core"]["path"]}",' in line
 
@@ -526,7 +553,7 @@ def main():
         require(optimized.returncode == 1 and b"requires Python without optimization" in optimized.stderr,
                 "optimized verifier was not rejected")
         count += 8
-        for label, mutate, diagnosis in (*tests(), *review33_tests(), *review34_tests()):
+        for label, mutate, diagnosis in (*tests(), *review33_tests(), *review34_tests(), *review35_tests()):
             install(raw)
             mutate(root)
             try:

@@ -19,7 +19,7 @@
 | 基线 | 7,689,176 | `b91247a8a7209e4e1872ad1af9e3eeb3dea5c1e746b049a29557f25d87766a95` | `82d813bc2b68c992fd9cdb503a9abe78ad01459dad755f33bc09cfb860474433` |
 | 精确允许 | 7,689,592 | `c1f9fb6e8621deda20b4e73d573781763063992ad18124b08b8d50156d1c87b6` | `30ea8d9ee9e3a6aa1f98e3d9b3bb14115558ca1533e28bb9afc22098be737160` |
 
-两组命中均重新发布同字节 ELF，公开文件 mtime 前进，各缓存文件的长度、SHA-256、权限和 mtime 保持一致。精确构建新增独立缓存项，原基线缓存项保持一致。最后的拒绝保留精确发布的旧 ELF、嵌入身份及两项缓存，整个序列在工作目录和运行 scratch 中均无 `.ll`、`.bc` 或 `.xiao-obf-*` 残留。采集时读取了公开 ELF 与缓存 ELF 的实际字节，比较两者、解析嵌入身份并核对 CLI 和成功缓存记录。基线、精确 ELF 的 gzip + base64 分别为 2,885,201 B 和 2,885,241 B，归档保存身份、成功缓存、文件哈希和完整状态链。 [基线身份](baseline.identity.json) · [基线缓存](baseline.success.json) · [精确身份](exact.identity.json) · [精确缓存](exact.success.json)
+两组命中均重新发布同字节 ELF，公开文件 mtime 前进，各缓存文件的长度、SHA-256、权限和 mtime 保持一致。精确构建新增独立缓存项，父目录 mtime 推进到精确 miss 时窗内，原基线缓存项保持一致。最后的拒绝保留精确发布的旧 ELF、嵌入身份及两项缓存，整个序列在工作目录和运行 scratch 中均无 `.ll`、`.bc` 或 `.xiao-obf-*` 残留。采集时读取了公开 ELF 与缓存 ELF 的实际字节，比较两者、解析嵌入身份并核对 CLI 和成功缓存记录。基线、精确 ELF 的 gzip + base64 分别为 2,885,201 B 和 2,885,241 B，归档保存身份、成功缓存、文件哈希和完整状态链。 [基线身份](baseline.identity.json) · [基线缓存](baseline.success.json) · [精确身份](exact.identity.json) · [精确缓存](exact.success.json)
 
 ## 预算组成及路径级见证
 
@@ -42,9 +42,9 @@
 
 Rust canonical-LF Git 归档 11,223,040 B、894 个文件，SHA-256 `baf85284f7a02e428deabff9f85284e1a925f40737a3cb3178bb0f90b01b80e3`。候选清单只将 `link_directories` 替换为运行目录内的私有根。真实 CLI 从同一 HEAD 的另一份 LF Git 归档执行，复制了 Bun lock 指定的 5 个已有依赖树隔离运行。Cargo 用 `--locked --offline -j 2`、dev opt-level 1、独立 target，exit 0，耗时 302.793 s。x86_64 core 为 97,460,912 B，SHA-256 `e66fe2385065f35571c9c9b24e66b3f3fd825f043819dd0d774c075bc15040c3`，候选清单在其中恰好嵌入一次。运行前后复算 14 个清单文件、Bun、Runtime、5 个启动及终止对象和 7 个原生副本的摘要。strace 暂存记录各文件哈希及版本，预热记录 LLVM 23.1.7、Bun 1.4.5、strace 6.19、rustc 1.96.0 以及 clang 编译链接和 rustc 原生库发现。 [候选清单](candidate-linux.json) · [Cargo 日志](cargo.log) · [归档与预热记录](summary.json)
 
-核验复用固定 HEAD 中 `r8-inputs` 的候选、物料、ELF、采样和 trace 基础方法。原始采集与发布格式都有精确文件清单，逐件核对哈希，支持文件和文档绑定可信检出。发布格式还校验来源捕获摘要、文档门禁、`py_compile` 和普通及逐新增文件的 diff 检查。WSL live 复核 21 个固定物料、7 个原生来源、5 个 CLI 依赖树与固定链接器别名。原始采集及发布核验均通过，回归在 Windows 和 WSL 分别通过 90 项、97 项。整个归档为 UTF-8/LF，合计小于 1 MiB。 [门禁输出](validation.json) · [核验及复现命令](commands.md)
+核验复用固定 HEAD 中 `r8-inputs` 的候选、物料、ELF、采样和 trace 基础方法。原始采集与发布格式都有精确文件清单，逐件核对哈希，支持文件和文档绑定可信检出。发布格式还校验来源捕获摘要、文档门禁、`py_compile` 和普通及逐新增文件的 diff 检查。WSL live 复核 21 个固定物料、7 个原生来源、5 个 CLI 依赖树与固定链接器别名。原始采集及发布核验均通过，回归在 Windows 和 WSL 分别通过 95 项、102 项。整个归档为 UTF-8/LF，合计小于 1 MiB。 [门禁输出](validation.json) · [核验及复现命令](commands.md)
 
-重新采集从 `4de1806b` 将 44 个 Git 原件导入 `9676ecab` 的同名分支独立检出，再覆盖当前可信工作树的 44 份文件。暂存五棵 CLI 依赖树和 strace 后，从隔离检出运行修订版核验器。快照按身份键限定缓存目录与普通文件，各缓存项及其文件的 mtime 须落在创建该项的 miss 时窗内。回归覆盖导入后的修订版 raw 核验、缓存节点类型及 mtime 边界，也继续检查两种固定链接器路径及采样 PID、候选 core 的 `statx` 长度、rustc 版本、图读取的元数据时序与权限、相同 ELF 摘要的压缩长度。 [固定检出与证据导入](commands.md#固定检出与证据导入)
+重新采集从 `4de1806b` 将 44 个 Git 原件导入 `9676ecab` 的同名分支独立检出，再覆盖当前可信工作树的 44 份文件。暂存五棵 CLI 依赖树和 strace 后，从隔离检出运行修订版核验器。快照按身份键限定缓存目录与普通文件，各缓存项及其文件的 mtime 须落在创建该项的 miss 时窗内。命名空间 mtime 须落在最近一次创建缓存项的 miss 时窗内，新增精确项时须严格前进。回归覆盖导入后的修订版 raw 核验、缓存节点类型及 mtime 边界，也继续检查两种固定链接器路径及采样 PID、候选 core 的 `statx` 长度、rustc 版本、图读取的元数据时序与权限、相同 ELF 摘要的压缩长度。 [固定检出与证据导入](commands.md#固定检出与证据导入)
 
 隔离运行目录 `/root/xiao-r8-exact512-0e512b81` 的源码、CLI 快照、隔离 target、私有根、稀疏夹具、EXE、缓存和 trace 暂存均已删除。首次解包时在 WSL 根目录生成的 `/packages` 与 `/strace` 已迁入本批临时目录，随外部原始收据在核验与归档完成后清除。 [运行目录清理收据](cleanup.json)
 

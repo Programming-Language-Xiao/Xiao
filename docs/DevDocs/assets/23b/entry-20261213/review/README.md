@@ -1528,3 +1528,20 @@ R8 维持 `partially_closed`。本批覆盖 WSL 链接输入图的 512 MiB 允�
 WSL 确认归档 run 及 19 条子路径、原 session、`/packages`、`/strace` 和 REVIEW-33 的复跑 run 均已移除。两端无本轮核验、回归、编译或对照临时目录残留，证据目录仍只有 44 个原有路径。两端各 5 个脚本通过 `py_compile`，本地 docs、usedocs、layout 门禁通过。本轮执行归档核验、回归及隔离导入，完整 Cargo 构建与 CLI 重采集记为 `not_run`。仅追加两份复核记录并更新 JSON 当前状态，保留历史和原 CRLF，未 commit/push。 [清理收据](../../../23c/entry-20261215/r8-exact512/cleanup.json)
 
 结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50683031667` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50683031667)
+
+## 23C-REVIEW-35 · 2026-12-21 · 4c4e8115
+
+**C97 剩余、C102、C103 关闭。新增低严重度 C104，父提交也可复现。** 五例 WSL 归档继续作为 23C 受限证据。R8 为 `partially_closed`，23D 限文档，23E 阻断。
+
+- **C97（关闭）。** 基线和精确缓存项的目录、`artifact`、`success.json` 均按各自创建 miss 的时窗核验。Windows 和 WSL 各通过 24 个边界对照，接受开始及结束的纳秒边界，拒绝越界 1 ns。REVIEW-34 的原对照把精确缓存 ELF 的 mtime 置于其创建开始前 1 秒，父提交仍接受，`4c4e8115` 在两端均拒绝。 [缓存时窗核验](../../../23c/entry-20261215/r8-exact512/verify.py#L285)
+- **C102（关闭）。** 两端均拒绝把命名空间和身份目录登记为普通文件、把 `artifact` 或 `success.json` 登记为目录，以及在 `artifact` 下增加子节点。 [缓存路径及类型核验](../../../23c/entry-20261215/r8-exact512/verify.py#L278)
+- **C103（关闭）。** WSL 回归执行文档的隔离检出和导入块，逐字节比对 `4de1806b` 的 44 个原件，再覆盖并比对 `4c4e8115` 工作树的 44 份文件，复核 5 棵依赖树。从固定在 `9676ecab` 的同名分支隔离检出执行发布核验，再以修订版核验器（Git blob `af3b479e`）验证临时 raw 收据。正例通过工作树与实盘检查，提前 1 秒的反例退出 1。 [复现命令](../../../23c/entry-20261215/r8-exact512/commands.md#固定检出与证据导入) · [隔离核验回归](../../../23c/entry-20261215/r8-exact512/verify-regressions.py#L374)
+- **C104（低，开放）。** 创建精确缓存项时，生产代码将目录重命名到命名空间下，WSL 实测该操作推进父目录 mtime。`exact-512mib` 新增缓存项后的所有快照若仍沿用基线命名空间 mtime，两端 raw 在 `9015366d` 和 `4c4e8115` 均接受。现有检查沿用基线 miss 的开始作为下界，并要求该时间不超过当前快照的时窗上界且不倒退。原收据的命名空间 mtime 位于精确 miss 时窗内，发布核验也以固定采集摘要拒绝这一变动。 [快照时窗](../../../23c/entry-20261215/r8-exact512/verify.py#L284) · [状态转换](../../../23c/entry-20261215/r8-exact512/verify.py#L372) · [缓存发布](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs#L617)
+
+按文档运行四条命令，均 exit 0。Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 的 `verify.py` 各核验 5 例、34 项发布产物及 9 项支持文件，工作树检查通过。Windows 实盘项为 `not_run`。WSL 实盘复算 21 项固定物料、7 项原生来源、5 棵 CLI 依赖树并确认归档 run 已移除。`verify-regressions.py` 分别通过 **90 项、97 项**，各报告 `temporary_removed=true`。WSL 多出的 7 项为 3 项隔离导入和修订版 raw 检查、4 项清理对照。完整 Cargo 构建和 CLI 重采集记为 `not_run`。 [发布核验命令](../../../23c/entry-20261215/r8-exact512/commands.md#发布核验)
+
+两端的 44 份工作树文件均与 `4c4e8115` 的 Git 对象逐字节一致。相对 `9015366d` 和 `4de1806b` 均有 39 份文件逐字节一致，包含 33 项原始采集产物和 `validation.json`。归档只有 README、commands、summary 和两份核验脚本发生变化。`summary.json` 仅刷新四项支持摘要，原始采集投影 SHA-256 为 `b3348c2198be460f734177625f88ff1ef069622dbe8038e56e42eb02898b3284`。归档由 782,076 B 增至 **786,833 B**，最大单件 `exact-512mib.trace.gz.b64` 为 270,377 B。36 份非空文件为无 BOM、无 CR、以 LF 结尾的 UTF-8，另有 8 份空日志。文档 21 处本地链接和两个 Bash 块通过检查。两端各 5 个脚本通过 `py_compile`，各 44 份归档文件的逐件空白检查通过。本地 docs、usedocs、layout 门禁及 `git diff --check` 通过。 [归档说明](../../../23c/entry-20261215/r8-exact512/README.md) · [归档索引](../../../23c/entry-20261215/r8-exact512/summary.json)
+
+WSL 原 run 及收据记录的 19 个子路径、原 session、REVIEW-33 复跑 run、`/packages` 和 `/strace` 均不存在。另有复核前已存在的空目录 `/root/r8-exact512-session-a2g1qz8s`。两端本轮隔离检出、回归、临时对照及编译目录均已清理。复核文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-exact512/cleanup.json)
+
+结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50686350711` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50686350711)

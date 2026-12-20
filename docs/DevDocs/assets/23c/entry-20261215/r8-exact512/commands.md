@@ -12,13 +12,13 @@ wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao --exec python3 -B 
 wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao --exec python3 -B "$assets/verify-regressions.py"
 ```
 
-`--offline-only` 仅执行证据与固定源码核验。`--skip-git-status` 跳过工作树全量扫描，仍核对生产输入和产品清单。回归脚本在临时副本中刷新变动文件的索引哈希，再检查修改后的凭据是否被语义核验拒绝。覆盖长度 off-by-one、EOF 请求量、描述符、夹具分配和脚本、固定链接器 mmap、命中时意外调用链接器、拒绝侧打开、时间窗、发布与缓存状态链、证据绑定及 WSL 临时目录清理。
+`--offline-only` 仅执行证据与固定源码核验。`--skip-git-status` 跳过工作树全量扫描，仍核对生产输入和产品清单。回归脚本在临时副本中刷新变动文件的索引哈希，再检查修改后的凭据是否被语义核验拒绝。覆盖长度 off-by-one、EOF 请求量、描述符、夹具分配和脚本、固定链接器 mmap、命中时意外调用链接器、拒绝侧打开、时间窗、发布与缓存状态链、证据绑定及 WSL 临时目录清理。C104 在临时 raw 副本中将新增精确缓存项后的命名空间 mtime 改回基线值，核验须退出 1。精确 miss 开始和结束边界通过，两端越界 1 ns 的反例被拒绝。
 
 ## WSL 重新采集
 
 ### 固定检出与证据导入
 
-在包含 FIX34 的可信仓库工作树根启动 WSL root Bash，确保已有 `node_modules/.bun`。以下命令在 WSL ext4 中创建独立检出，将 `codex/23a-ollvm-probe` 固定到 `9676ecab`，并保留该提交中的 `r8-inputs` 文件。先从 `4de1806b` 导入 44 个 Git 原件，再用当前工作树的同一批 44 份文件覆盖隔离副本。覆盖包含 `verify.py`、`verify-regressions.py`、两个 Markdown 和匹配的 `summary.json`。复制五棵 CLI 依赖树后先执行发布核验，核对索引摘要、固定输入和实盘依赖。
+在包含 FIX35 的可信仓库工作树根启动 WSL root Bash，确保已有 `node_modules/.bun`。以下命令在 WSL ext4 中创建独立检出，将 `codex/23a-ollvm-probe` 固定到 `9676ecab`，并保留该提交中的 `r8-inputs` 文件。先从 `4de1806b` 导入 44 个 Git 原件，再用当前工作树的同一批 44 份文件覆盖隔离副本。覆盖包含 `verify.py`、`verify-regressions.py`、两个 Markdown 和匹配的 `summary.json`。复制五棵 CLI 依赖树后先执行发布核验，核对索引摘要、固定输入和实盘依赖。
 
 ```bash
 set -euo pipefail

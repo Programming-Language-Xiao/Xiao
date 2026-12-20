@@ -281,7 +281,9 @@ def verify_snapshot(files, state, group, identities, creation_windows, latest):
     same(set(cache), directories | {f"{entry}/{leaf}" for entry in entries for leaf in leaves}, "cache path set")
     for directory in sorted(directories):
         same(set(cache[directory]), {"mode", "mtime_ns"}, f"cache directory fields: {directory}")
-    require(earliest <= cache[DOMAIN]["mtime_ns"] <= latest, "cache mtime outside case window: namespace")
+    namespace_start, namespace_end = creation_windows[group]
+    require(namespace_start <= cache[DOMAIN]["mtime_ns"] <= min(namespace_end, latest),
+            f"cache namespace mtime outside creating miss window: {group}")
     for entry, (created, completed) in entries.items():
         for leaf in leaves:
             name = f"{entry}/{leaf}"
@@ -373,8 +375,8 @@ def verify_case(files, row, manifest, plan, run, identities, creation_windows):
         for name, meta in before["cache"].items():
             if name != DOMAIN:
                 same(after["cache"][name], meta, "preexisting baseline cache entry")
-        require(after["cache"][DOMAIN]["mtime_ns"] >= before["cache"][DOMAIN]["mtime_ns"],
-                "cache namespace directory mtime went backwards")
+        require(after["cache"][DOMAIN]["mtime_ns"] > before["cache"][DOMAIN]["mtime_ns"],
+                "cache namespace directory mtime did not advance when adding the exact entry")
 
 
 def executable_event(executions, targets):
