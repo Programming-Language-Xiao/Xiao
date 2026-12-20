@@ -1,0 +1,51 @@
+{
+  "commands": {
+    "check:docs": {
+      "argv": "bun run check:docs",
+      "exit": 0,
+      "stderr": "$ bun tools/repo-check/src/cli.ts docs\n",
+      "stdout": "\u901a\u8fc7\uff1a\u672a\u53d1\u73b0 A0 \u89c4\u5219\u95ee\u9898\u3002\n"
+    },
+    "check:layout": {
+      "argv": "bun run check:layout",
+      "exit": 0,
+      "stderr": "$ bun tools/repo-check/src/cli.ts layout\n",
+      "stdout": "\u901a\u8fc7\uff1a\u672a\u53d1\u73b0 A0 \u89c4\u5219\u95ee\u9898\u3002\n"
+    },
+    "check:usedocs": {
+      "argv": "bun run check:usedocs",
+      "exit": 0,
+      "stderr": "$ bun tools/repo-check/src/cli.ts usedocs\n",
+      "stdout": "\u901a\u8fc7\uff1a\u672a\u53d1\u73b0 A0 \u89c4\u5219\u95ee\u9898\u3002\n"
+    },
+    "diff-check": {
+      "argv": "git diff --check",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "new-evidence-diff-check": {
+      "argv": "git -c core.safecrlf=false diff --no-index --check -- /dev/null <file>",
+      "exit": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    "py_compile": {
+      "argv": "python -B - (py_compile with temporary cfile paths on D:)",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "py_compile-wsl": {
+      "argv": "python3 -B - (py_compile with temporary cfile paths on D:)",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "git_status": [
+    "?? .codex-tmp/",
+    "?? docs/DevDocs/assets/23c/entry-20261215/r8-exact512/"
+  ],
+  "head": "9676ecabfdf0133a0c97bb75d04c7fce136f3b15"
+}
