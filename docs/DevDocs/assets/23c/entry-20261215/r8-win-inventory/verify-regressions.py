@@ -1,4 +1,4 @@
-"""Replay receipt counterexamples through REVIEW-18 in temporary copies."""
+"""Replay receipt counterexamples through REVIEW-19 in temporary copies."""
 
 import argparse
 import hashlib
@@ -472,6 +472,52 @@ def check_clean_lf_checkout(base):
         shutil.copyfile(HERE / name, script_dir / name)
     replay(base, "C61-equivalent-clean-lf-checkout",
            lambda _, s, __: s.update(checkout_head=EVIDENCE_HEAD), 0, verifier=script_dir / "verify.py")
+    check_fresh_checkout_scripts(base, checkout, script_dir)
+
+
+def check_fresh_checkout_scripts(base, checkout, script_dir):
+    from probe import check_checkout
+
+    verifier = script_dir / "verify.py"
+    replay(base, "C67-original-format2-trusted-checkout", synthetic_fresh_receipt, 0, verifier=verifier)
+
+    def matching_script(receipt, summary, rows):
+        synthetic_fresh_receipt(receipt, summary, rows)
+        shutil.copyfile(trusted_script, receipt / name)
+        digest = hashlib.sha256(trusted_script.read_bytes()).hexdigest()
+        summary["supporting_artifacts"][name] = digest
+        if name in summary["scripts"]:
+            summary["scripts"][name] = digest
+
+    def stale_digest(receipt, summary, rows):
+        synthetic_fresh_receipt(receipt, summary, rows)
+        # Keep the receipt's original digest while making its bytes match the checkout.
+        shutil.copyfile(trusted_script, receipt / name)
+
+    def historical_copy(receipt, summary, rows):
+        shutil.copyfile(trusted_script, receipt / name)
+        summary["supporting_artifacts"][name] = hashlib.sha256(trusted_script.read_bytes()).hexdigest()
+
+    for name, historical_error in (
+        ("prepare.py", "supporting file differs from 497c232c: prepare.py"),
+        ("verify-regressions.py", "pinned supporting file SHA-256 mismatch: verify-regressions.py"),
+    ):
+        trusted_script = script_dir / name
+        original = trusted_script.read_bytes()
+        trusted_script.write_bytes(original + b"\n# REVIEW-19 trusted checkout consistency control\n")
+        try:
+            if check_checkout(checkout) != EVIDENCE_HEAD:
+                raise RuntimeError(f"input guard rejected trusted checkout change: {name}")
+            print(f"\nC67-input-guard-{name}\naccepted trusted checkout script change", flush=True)
+            replay(base, f"C67-consistent-format2-{name}", matching_script, 0, verifier=verifier)
+            replay(base, f"C67-checkout-mismatch-{name}", synthetic_fresh_receipt, 1,
+                   f"receipt script SHA-256 mismatch: {name}", verifier=verifier)
+            replay(base, f"C67-digest-mismatch-{name}", stale_digest, 1,
+                   f"receipt script SHA-256 mismatch: {name}", verifier=verifier)
+            replay(base, f"C67-format1-still-pinned-{name}", historical_copy, 1,
+                   historical_error, verifier=verifier)
+        finally:
+            trusted_script.write_bytes(original)
 
 
 def check_preflight_cleanup(base):
@@ -620,7 +666,7 @@ def main():
             replay(base, *scenario)
         check_clean_lf_checkout(base)
         check_preflight_cleanup(base)
-    print(f"\n{len(scenarios) + 2} cases met their expected results; temporary receipts removed")
+    print(f"\n{len(scenarios) + 11} cases met their expected results; temporary receipts removed")
 
 
 if __name__ == "__main__":

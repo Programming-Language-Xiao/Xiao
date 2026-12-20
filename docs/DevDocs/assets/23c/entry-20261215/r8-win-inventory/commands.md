@@ -1,6 +1,6 @@
 # 复现命令
 
-在 `codex/23a-ollvm-probe` 分支使用包含 FIX18 的检出或工作树，从仓库根目录执行。
+在 `codex/23a-ollvm-probe` 分支使用包含 FIX19 的检出或工作树，从仓库根目录执行。
 `d9ef20cb` 提供原始收据，`a0a101b4` 和 `497c232c` 分别提供 FIX16 和 FIX17 的归档日志。`23fb94a5` 固定生产快照，
 候选 core 始终由该提交归档构建。当前提交与收据中的 `checkout_head` 都须通过固定生产输入的 Git 差异检查。
 
@@ -44,7 +44,8 @@ clang 编译链接、rustc native-static-libs 探测），随后用真实 Bun CL
 探针负责清理传入的隔离运行根，包括预检失败。进入用例记录阶段后，探针还写出 `cleanup.json`。
 新收据采用格式 2。探针在启动 Bun 前按运行目录后缀和用例名生成请求 ID，并通过 `request-id.ts`
 预加载脚本将它写入实际发出的构建请求。探针记录实际 `checkout_head`、预设请求 ID 和进程数量，
-并复制和索引所用脚本。`verify.py --receipt` 可核验带这些记录的格式 2 收据。
+并复制和索引所用脚本。`verify.py --receipt` 可核验带这些记录的格式 2 收据，脚本副本及摘要须与
+运行核验器的可信检出一致。可信检出中脚本一致更新后生成的新收据按此规则核验。
 仓库内的格式 1 归档收据沿用原始 CLI stdout，可按下一节直接核验。
 
 以下 PowerShell 示例对应探针的 `baseline-miss` 子命令。运行时须已准备好 `$run/cli` 中的源码、
@@ -135,8 +136,11 @@ if ($LASTEXITCODE -ne 0) { throw "py_compile exited $LASTEXITCODE" }
 
 两平台的语法检查均将字节码写入临时目录并自动清理。离线核验在收据目录中读取文件并重用同一份字节
 进行摘要和内容检查。格式 1 收据的 FIX16 和 FIX17 日志分别与 `a0a101b4` 和 `497c232c` 的 Git 原件逐字节比对。
-说明文档与回归脚本使用核验器内固定的摘要，收据中的 `verify.py` 副本与实际运行的核验器比对。请从可信检出运行核验器。
-FIX18 的回归结果由脚本输出。以下链接是 FIX17 的 58 项归档结果。
+格式 1 的历史脚本使用 Git 原件，说明文档与回归脚本使用核验器内固定的摘要。格式 2 的脚本字节及摘要
+与可信检出逐项比对。收据中的 `verify.py` 副本与实际运行的核验器比对。请从包含 FIX19 的可信检出运行核验器。
+FIX19 的回归结果由脚本输出，预期为 `76 cases met their expected results`。其中 C67 在隔离 LF 检出中
+分别修改 `prepare.py`、`verify-regressions.py`，核验一致的模拟格式 2 收据，并拒绝脚本或摘要不一致的
+收据以及格式 1 改写。以下链接是 FIX17 的 58 项归档结果。
 [Windows 核验](verify-fix17-windows.log) · [WSL 核验](verify-fix17-wsl.log) ·
 [Windows 回归](verify-fix17-regressions-windows.log) · [WSL 回归](verify-fix17-regressions-wsl.log) ·
 [语法与门禁](verify-fix17-gates.log)

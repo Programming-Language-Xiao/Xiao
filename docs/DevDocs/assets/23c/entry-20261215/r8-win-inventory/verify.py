@@ -97,12 +97,12 @@ FIX17_LOGS = {
     "verify-fix17-regressions-windows.log", "verify-fix17-regressions-wsl.log",
 }
 FIX17_SUPPORT = {".gitattributes", "probe.py", "prepare.py", "request-id.ts"}
-# Pin the updated files independently of the receipt. The running verifier is
-# the reference for its own copy, so it does not need a recursive digest.
+# Pin format 1 supporting files independently of the receipt. The running
+# verifier is the reference for its own copy, so it needs no recursive digest.
 PINNED_SUPPORT_SHA256 = {
-    "README.md": "f22cbb747f42c8770df6b2b9793e64396862212f87b1198a483a24ea5337e271",
-    "commands.md": "7c76ad0051d2c70750c229d0709404392ccf202d166d1adda39a17cae8fbc029",
-    "verify-regressions.py": "8fbb59b7686cbc26d85c4b9021106c1b9e9ca12e6c343949cbc099ed0cd7f5bb",
+    "README.md": "a393e39e3035b9507bb1aef5f57e862ec5732c26a7b02e6ac008e530b544692a",
+    "commands.md": "aecc9e0f9c1381f573b3839d91a95ac5d19dde9156f3d533851c66a8b78caa8f",
+    "verify-regressions.py": "d0c8a39f3d3a04e4a52a82622b09adddf4b52abadb79a1f7139d13f85b9ab4c4",
 }
 REVIEW_FILES = {
     "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
@@ -258,15 +258,15 @@ def check_artifacts_and_files(files, summary, historical):
     for name in RECEIPT_SCRIPTS:
         require(sha(files[name]) == supporting[name] == sha256(HERE / name),
                 f"receipt script SHA-256 mismatch: {name}")
+    if historical is None:
+        return
+
     for name in sorted(FIX17_SUPPORT & support_names):
         require(files[name] == archived_evidence(name, FIX17_COMMIT),
                 f"supporting file differs from {FIX17_COMMIT[:8]}: {name}")
     for name, expected_sha in PINNED_SUPPORT_SHA256.items():
         if name in support_names:
             require(sha(files[name]) == expected_sha, f"pinned supporting file SHA-256 mismatch: {name}")
-    if historical is None:
-        return
-
     for name, kind in (("check-docs.log", "docs"), ("check-usedocs.log", "usedocs"),
                        ("check-layout.log", "layout")):
         lines = files[name].decode("utf-8").splitlines()

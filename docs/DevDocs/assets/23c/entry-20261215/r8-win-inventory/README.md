@@ -144,9 +144,10 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
   `D:/Temp/xiao-r8-win-inventory-88754cbb`、探针烟测目录与构建备份 `D:/Temp/xiao-r8-build-backup`
   均在收尾时删除；仓库内仅新增本证据目录。
 - 证据目录单文件均小于 1 MiB，文本和日志均为 LF。核验器按 `summary.json` 的产物索引和辅助文件索引
-  在收据目录内读取文件，复用同一份字节检查摘要和内容。格式 1 的 FIX16、FIX17 日志分别与
-  `a0a101b4`、`497c232c` 的 Git 原件逐字节比对。说明文档和回归脚本的摘要固定在核验器内。
-  `verify.py` 的收据副本与可信检出中实际运行的脚本比对。 [summary.json](summary.json)
+  在收据目录内读取文件，复用同一份字节检查摘要和内容。格式 1 保留历史脚本的 Git 字节约束，
+  FIX16、FIX17 日志分别与 `a0a101b4`、`497c232c` 的 Git 原件逐字节比对，说明文档和回归脚本的摘要
+  固定在核验器内。格式 2 以可信检出的脚本为准，逐一核对收据中的脚本字节与所记摘要。
+  两种格式均核对收据中的 `verify.py` 与实际运行的核验器。 [summary.json](summary.json)
 - `verify.py`（[Windows 日志](verify-windows.log) / [WSL 日志](verify-wsl.log)）离线重算 Git 归档、
   候选清单、固定根库存、基线/允许侧身份规范 JSON 与 CLI 发布 token、缓存 success.json/artifact、
   拒绝保护状态与 `summary.json.artifacts` 索引；Windows 另实盘重算 4 固定根 668 节点/665 文件/955,074,140 B、
@@ -169,6 +170,10 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
   [Windows 核验](verify-fix17-windows.log) · [WSL 核验](verify-fix17-wsl.log) ·
   [Windows 回归](verify-fix17-regressions-windows.log) · [WSL 回归](verify-fix17-regressions-wsl.log) ·
   [语法与门禁](verify-fix17-gates.log)
+- FIX19 将历史脚本、固定摘要与归档日志约束限定于格式 1。Windows 和 WSL 各重放 76 项，原有 67 项
+  保持预期结果。新增隔离 LF 检出对照，分别给 `prepare.py`、`verify-regressions.py` 追加注释后，
+  输入检查与脚本、摘要一致的模拟格式 2 收据通过；脚本或摘要不一致、格式 1 改写均退出 1。
+  格式 2 对照使用模拟收据，六例 CLI 结果沿用归档。本轮核验与回归结果由脚本 stdout 输出。
 - 门禁：[check-docs.log](check-docs.log)、[check-usedocs.log](check-usedocs.log)、
   [check-layout.log](check-layout.log) 均为退出 0 且记录`通过：未发现 A0 规则问题。`；
   [diff-check.log](diff-check.log) 为空；[python-syntax-windows.log](python-syntax-windows.log)、

@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "497c232cbb6090162534fa579fe0c99039d10982",
+  "reviewed_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL each met all 58 regression expectations for the archived Windows SUB receipts. C55, C59, C60, C61 and C64 are closed. C65 tracks FIX17 log content integrity and C66 tracks the inline Bun reproduction command. R8 remains partially closed.",
+  "observation_delta": "Windows and WSL each met all 67 regression expectations. C65 and C66 are closed. C67 records the format 2 rejection of receipts with matching, updated scripts in a trusted checkout. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -5706,6 +5706,119 @@
         "C65": "open",
         "C66": "open"
       }
+    },
+    {
+      "reviewed_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "497c232cbb6090162534fa579fe0c99039d10982",
+      "evidence_commit": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "producing_snapshot_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "date": "2026-12-20",
+      "basis": "r8_windows_inventory_c65_c66_reassessment",
+      "findings_closed": [
+        "C65",
+        "C66"
+      ],
+      "findings_opened": [
+        "C67"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C67"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "closed",
+        "C43": "closed",
+        "C44": "closed",
+        "C45": "closed",
+        "C46": "closed",
+        "C47": "closed",
+        "C48": "closed",
+        "C49": "closed",
+        "C50": "closed",
+        "C51": "closed",
+        "C52": "closed",
+        "C53": "closed",
+        "C54": "closed",
+        "C55": "closed",
+        "C56": "closed",
+        "C57": "closed",
+        "C58": "closed",
+        "C59": "closed",
+        "C60": "closed",
+        "C61": "closed",
+        "C62": "closed",
+        "C63": "closed",
+        "C64": "closed",
+        "C65": "closed",
+        "C66": "closed",
+        "C67": "open"
+      }
     }
   ],
   "reviewed_commits": [
@@ -5793,7 +5906,8 @@
     "7ef01ae5",
     "d9ef20cb",
     "a0a101b4",
-    "497c232c"
+    "497c232c",
+    "966b1657"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -6926,7 +7040,7 @@
     {
       "id": "C65",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "archived_validation_log_integrity",
       "location": "r8-win-inventory/verify.py:230,270,276",
       "condition": "The required FIX17 logs are compared against the receipt's supporting_artifacts index.",
@@ -6936,12 +7050,15 @@
       "suggested_fix": "Bind published FIX17 logs to a trusted Git copy or independently pinned digests.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "497c232cbb6090162534fa579fe0c99039d10982"
+      "discovered_at_head": "497c232cbb6090162534fa579fe0c99039d10982",
+      "assessment": "Windows and WSL reject rewriting any of the five FIX17 logs and updating its supporting digest. Removing one log and its digest also fails. The verifier compares the five logs with Git originals at 497c232c; an additional Windows receipt-copy check confirmed that reindexed verify-regressions.py and .gitattributes changes are rejected.",
+      "reassessed_at_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C66",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "format_2_reproduction_command",
       "location": "r8-win-inventory/commands.md:37",
       "condition": "The displayed Bun invocation omits the preload and environment used by the probe.",
@@ -6951,7 +7068,25 @@
       "suggested_fix": "Include the preloader and environment override in the displayed Bun invocation.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "497c232cbb6090162534fa579fe0c99039d10982"
+      "discovered_at_head": "497c232cbb6090162534fa579fe0c99039d10982",
+      "assessment": "The documented PowerShell block was executed twice with Bun 1.4.5 and the existing 23c4a core. Both responses used the prescribed build-<suffix>-baseline-miss ID, both executables exited 0 with LF-normalized stdout 310a, and the block restored the caller's directory and request-ID environment with both unset and pre-set initial states.",
+      "reassessed_at_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C67",
+      "severity": "low",
+      "status": "open",
+      "type": "format_2_capture_script_compatibility",
+      "location": "r8-win-inventory/verify.py:258,261,264,267",
+      "condition": "Historical script byte checks also run for format 2 after the receipt-copy comparison with the trusted checkout.",
+      "minimal_repro": "In an isolated equivalent LF checkout, append a comment to prepare.py or verify-regressions.py. Use the identical script bytes and matching digests in an otherwise passing synthetic format 2 receipt and verify from that checkout on Windows.",
+      "observed": "The control and the capture input guard passed. The matching prepare.py copy was rejected against 497c232c and the matching verify-regressions.py copy was rejected against the pinned digest.",
+      "impact": "A production-input-equivalent checkout can pass the capture guard and then fail verification of its new receipt after a capture script change.",
+      "suggested_fix": "Scope the historical Git and fixed-digest comparisons to format 1, keeping the trusted checkout comparison for format 2. Add a format 2 regression with matching updated checkout and receipt scripts.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -7031,8 +7166,9 @@
     "C62": "closed",
     "C63": "closed",
     "C64": "closed",
-    "C65": "open",
-    "C66": "open"
+    "C65": "closed",
+    "C66": "closed",
+    "C67": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -16875,6 +17011,313 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50563329947"
+    },
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure and material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, CRT/ABI and fault/cache/lifecycle matrices, macOS 1B and remaining resource/IR/power-loss cases",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 remaining per-platform CLI boundaries, standalone inputs, blocking I/O and hard whole-build resource bounds"
+      ]
+    }
+  },
+  "r8_windows_inventory_c65_c66_reassessment": {
+    "review": "23C-REVIEW-19",
+    "reviewed_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "497c232cbb6090162534fa579fe0c99039d10982",
+    "verifier_fix_commit": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+    "date": "2026-12-20",
+    "evidence_commit": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+    "producing_snapshot_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory",
+      "original_directory_files": 61,
+      "original_evidence_files_unchanged": 54,
+      "original_evidence_bytes": 713006,
+      "updated_existing_files_in_fix18": 5,
+      "added_files_in_fix18": 0,
+      "deleted_files_in_fix18": 0,
+      "directory_files": 72,
+      "tracked_bytes": 1154159,
+      "largest_file": {
+        "name": "summary.json",
+        "bytes": 167469
+      },
+      "per_file_limit_bytes_exclusive": 1048576,
+      "encoding": "UTF-8 without BOM",
+      "evidence_line_endings": "LF",
+      "review_worktree_line_endings": "CRLF",
+      "lf_terminated_evidence_files": 53,
+      "empty_evidence_files": 15,
+      "canonical_json_files_without_terminating_newline": [
+        "baseline-hit.identity.json",
+        "baseline-hit.success.json",
+        "baseline-miss.identity.json",
+        "baseline-miss.success.json"
+      ],
+      "all_worktree_evidence_matches_commit_bytes": true,
+      "production_inputs_match_producing_snapshot": true,
+      "summary_change": "Only the four existing supporting_artifacts digests for README.md, commands.md, verify-regressions.py and verify.py changed relative to FIX17.",
+      "original_indexed_artifacts": 41,
+      "indexed_supporting_artifacts": 30,
+      "all_digests_match": true,
+      "fix16_logs_match_git_bytes": true,
+      "fix17_logs_match_git_bytes": true,
+      "source_archive_sha256": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9",
+      "changed_evidence": {
+        "README.md": {
+          "bytes": 17993,
+          "sha256": "f22cbb747f42c8770df6b2b9793e64396862212f87b1198a483a24ea5337e271"
+        },
+        "commands.md": {
+          "bytes": 7585,
+          "sha256": "7c76ad0051d2c70750c229d0709404392ccf202d166d1adda39a17cae8fbc029"
+        },
+        "summary.json": {
+          "bytes": 167469,
+          "sha256": "25ce4e11c20b51babe9333b149c3e362e4333ddf2bf4348b04b159848a155bea"
+        },
+        "verify-regressions.py": {
+          "bytes": 27751,
+          "sha256": "8fbb59b7686cbc26d85c4b9021106c1b9e9ca12e6c343949cbc099ed0cd7f5bb"
+        },
+        "verify.py": {
+          "bytes": 64185,
+          "sha256": "2c2b4eae8196d8255dbbdf9108e72e28b4146d858f422fa848041c4f6258994d"
+        }
+      }
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "git": "2.56.1.windows.2",
+        "verify_command": "python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "offline": {
+          "status": "ok"
+        },
+        "live": {
+          "bytes": 955074140,
+          "directories": 3,
+          "files_hashed": 665,
+          "materials_hashed": 95,
+          "nodes": 668,
+          "other_temp_run_dirs": [],
+          "roots": 4,
+          "run_dir_absent": true,
+          "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+          "status": "ok"
+        },
+        "git_check": "input-commits-and-working-tree-ok",
+        "archived_cli_cases": 6,
+        "receipt_files_hashed": 41,
+        "supporting_files_hashed": 30,
+        "regression_command": "python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-regressions.py",
+        "regressions_exit": 0,
+        "regression_cases": 67,
+        "expected_rejections": 64,
+        "expected_passes": 3,
+        "syntax_compile_exit": 0,
+        "syntax_scripts": 4
+      },
+      "wsl": {
+        "python": "3.14.4",
+        "git": "2.53.0",
+        "distribution": "Ubuntu 26.04.1 LTS on WSL2",
+        "verify_command": "python3 -B docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py --skip-git-status",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "offline": {
+          "status": "ok"
+        },
+        "live": {
+          "reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal cannot be verified from this non-Windows host; missing is not treated as pass",
+          "status": "not_run"
+        },
+        "git_check": "input-commits-ok-worktree-status-and-diff-skipped",
+        "archived_cli_cases": 6,
+        "receipt_files_hashed": 41,
+        "supporting_files_hashed": 30,
+        "regression_command": "python3 -B docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-regressions.py",
+        "regressions_exit": 0,
+        "regression_cases": 67,
+        "expected_rejections": 64,
+        "expected_passes": 3,
+        "syntax_compile_exit": 0,
+        "syntax_scripts": 4
+      },
+      "regression_case_order_exit_codes_and_diagnostics_match": true
+    },
+    "archived_windows_bun_cli": {
+      "cases": 6,
+      "independent_candidate_rebuild": false,
+      "independent_cli_matrix_rerun": false,
+      "basis": "Reverified the original six archived CLI cases. The independent PowerShell sample used the existing 23c4a core."
+    },
+    "independent_checks": {
+      "archived_supporting_files": {
+        "platform": "windows",
+        "isolated_receipt_results": [
+          {
+            "file": "verify-regressions.py",
+            "exit": 1,
+            "diagnostic": "verification failed: receipt script SHA-256 mismatch: verify-regressions.py"
+          },
+          {
+            "file": ".gitattributes",
+            "exit": 1,
+            "diagnostic": "verification failed: supporting file differs from 497c232c: .gitattributes"
+          }
+        ],
+        "temporary_directory_removed": true
+      },
+      "bun_preload_smoke": {
+        "platform": "windows",
+        "bun": "1.4.5",
+        "powershell": "7.7.1",
+        "core": "D:/Temp/23c4a-core.exe",
+        "ran_documented_block": true,
+        "runs": [
+          {
+            "prior_request_id": null,
+            "expected_request_id": "build-b6c3aa01-baseline-miss",
+            "stdout_request_id": "build-b6c3aa01-baseline-miss",
+            "bun_exit": 0,
+            "exe_exit": 0,
+            "exe_stdout_hex": "310a",
+            "request_id_restored": true,
+            "directory_restored": true
+          },
+          {
+            "prior_request_id": "review19-original-value",
+            "expected_request_id": "build-c2b2435d-baseline-miss",
+            "stdout_request_id": "build-c2b2435d-baseline-miss",
+            "bun_exit": 0,
+            "exe_exit": 0,
+            "exe_stdout_hex": "310a",
+            "request_id_restored": true,
+            "directory_restored": true
+          }
+        ],
+        "temporary_directory_removed": true
+      },
+      "format_2_script_compatibility": {
+        "platform": "windows",
+        "checkout_head": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+        "lf_checkout": true,
+        "synthetic_receipt": true,
+        "capture_input_guard_accepts_comment_only_changes": true,
+        "receipt_and_checkout_script_bytes_match": true,
+        "cases": [
+          {
+            "case": "fresh format 2 control",
+            "exit": 0,
+            "status": "ok",
+            "diagnostic": ""
+          },
+          {
+            "case": "matching checkout and receipt: prepare.py",
+            "exit": 1,
+            "status": null,
+            "diagnostic": "verification failed: supporting file differs from 497c232c: prepare.py"
+          },
+          {
+            "case": "matching checkout and receipt: verify-regressions.py",
+            "exit": 1,
+            "status": null,
+            "diagnostic": "verification failed: pinned supporting file SHA-256 mismatch: verify-regressions.py"
+          }
+        ],
+        "temporary_directory_removed": true
+      }
+    },
+    "documentation": {
+      "readme_local_links_ok": 44,
+      "commands_local_links_ok": 5,
+      "verify_invocations_and_wsl_flags_match": true,
+      "archived_regression_counts": {
+        "original": 27,
+        "fix16": 49,
+        "fix17": 58
+      },
+      "fix18_regressions_rerun": 67,
+      "format_2_inline_bun_command_confirmed": true,
+      "format_2_script_compatibility_finding": "C67"
+    },
+    "cleanup": {
+      "original_run_and_recorded_children_absent": true,
+      "prior_interrupted_run_absent": true,
+      "build_backup_absent": true,
+      "windows_and_wsl_regression_temporary_roots_removed": true,
+      "preflight_failure_removed_run_and_preserved_receipt": true,
+      "documented_syntax_commands_removed_bytecode": true,
+      "legacy_fixed_pyc_and_receipt_pycache_absent": true,
+      "independent_temporary_checks_removed": true
+    },
+    "local_checks": {
+      "check_docs_exit": 0,
+      "check_usedocs_exit": 0,
+      "check_layout_exit": 0,
+      "git_diff_check_exit": 0,
+      "git_diff_cached_check_exit": 0,
+      "commit_diff_check_exit": 0
+    },
+    "findings": {
+      "C65": {
+        "status": "closed",
+        "source": "verify.py:243, 258, 261, 264, 291; verify-regressions.py:602",
+        "assessment": "Windows and WSL reject rewriting any of the five FIX17 logs and updating its supporting digest. Removing one log and its digest also fails. The verifier compares the five logs with Git originals at 497c232c; an additional Windows receipt-copy check confirmed that reindexed verify-regressions.py and .gitattributes changes are rejected."
+      },
+      "C66": {
+        "status": "closed",
+        "source": "commands.md:50, 61, 63; probe.py:802",
+        "assessment": "The documented PowerShell block was executed twice with Bun 1.4.5 and the existing 23c4a core. Both responses used the prescribed build-<suffix>-baseline-miss ID, both executables exited 0 with LF-normalized stdout 310a, and the block restored the caller's directory and request-ID environment with both unset and pre-set initial states."
+      },
+      "C67": {
+        "status": "open",
+        "severity": "low",
+        "source": "verify.py:258, 261, 264, 267; probe.py:146, 1136",
+        "assessment": "The new archival references for the capture scripts run before the format 2 exit from check_artifacts_and_files. In an isolated LF checkout at 966b1657, the capture input guard accepted a comment-only change. An otherwise valid synthetic format 2 receipt containing the matching checkout copy and recorded digest failed for prepare.py and, in a separate case, for verify-regressions.py. The pristine format 2 control passed.",
+        "remaining": "Scope the historical Git and fixed-digest comparisons to format 1, keeping the trusted checkout comparison for format 2. Add a format 2 regression with matching updated checkout and receipt scripts."
+      }
+    },
+    "findings_closed": [
+      "C65",
+      "C66"
+    ],
+    "new_findings": [
+      "C67"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C67"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50566899514,
+      "head_sha": "966b1657540036a98c2f8ff55f0be3fa4c4af604",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50566899514"
     },
     "residual_blockers": {
       "high": [
