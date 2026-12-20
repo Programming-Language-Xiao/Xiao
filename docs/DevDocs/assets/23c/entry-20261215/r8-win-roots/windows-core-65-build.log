@@ -1,0 +1,35 @@
+{"batch":"23C-R8-WIN-ROOTS","build":{"argv":["cargo","+1.96.0-x86_64-pc-windows-msvc","build","--locked","--offline","--manifest-path","core/rust/Cargo.toml","-p","xiao-driver","--bin","xiao-core","-j","2"],"build_command":"build-command-65.txt","cargo_build_jobs":2,"cargo_profile_dev_opt_level":1,"command":["C:\\Windows\\system32\\cmd.exe","/d","/c","D:\\Temp\\xiao-r8-win-roots-a8c22f07\\build-65.cmd"],"core_bytes":23030784,"core_machine":34404,"core_path":"D:/Temp/xiao-r8-win-roots-a8c22f07/cores/roots-65/xiao-core.exe","core_sha256":"c93a0efc75719ba0b2bbe2b2ae74e787781bc0374fbdd3679e6e75865b037ea0","cwd":"D:/Temp/xiao-r8-win-roots-a8c22f07/source","elapsed_seconds":95.61,"embedded_manifest_matches":true,"exit":0,"log":"windows-core-65-build.log","manifest":"candidate-windows-65.json","manifest_sha256":"9a027283ab1cda1cd1ae7344c0335b87c02071b8500327536c4e118281d5dc72","reused_isolated_target":true,"roots":65,"snapshot_files_checked":894,"target_dir":"D:/Temp/xiao-r8-win-roots-a8c22f07/target","target_mode":"isolated"},"source_head":"b844d8e0f9b5cd6e4601e0c20acc0813c02d4519"}
+source_head b844d8e0f9b5cd6e4601e0c20acc0813c02d4519
+candidate_roots 65
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe
+D:\Program Dev\Git\usr\bin\link.exe
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+VCToolsVersion=14.52.37025
+WindowsSDKVersion=10.0.28000.0\
+Cargo target: D:\Temp\xiao-r8-win-roots-a8c22f07\target
+23.1.7
+clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin
+Build config: +alloc:rpmalloc
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-pc-windows-msvc
+release: 1.96.0
+LLVM version: 22.1.2
+   Compiling xiao-codegen-llvm v0.1.0 (D:\Temp\xiao-r8-win-roots-a8c22f07\source\core\rust\crates\xiao-codegen-llvm)
+   Compiling xiao-package v0.1.0 (D:\Temp\xiao-r8-win-roots-a8c22f07\source\core\rust\crates\xiao-package)
+   Compiling xiao-xar v0.1.0 (D:\Temp\xiao-r8-win-roots-a8c22f07\source\core\rust\crates\xiao-xar)
+   Compiling xiao-driver v0.1.0 (D:\Temp\xiao-r8-win-roots-a8c22f07\source\core\rust\crates\xiao-driver)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1m 31s
+cargo_exit 0
