@@ -1321,3 +1321,24 @@ Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 实际运行 `verify.p
 Windows 实盘确认有效 run 根及收据列出的 8 个子路径、前次中断目录和最终临时收据目录均已清除。两端回归副本、独立对照和语法检查临时目录均已清理。两端各 4 份 Python 脚本的语法检查、`check:docs`、`check:usedocs`、`check:layout` 和 Git 提交差异检查通过。工作树只改这两份 review 文件，均保留 CRLF，既有 `.codex-tmp` 保留。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
 
 Windows 查找预算、macOS R8、FLA、脚本与原生输入、阻塞 I/O 和整构建硬资源边界仍待证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。Workspace gates `50601148185` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50601148185) · [结构化复审](review.json)
+
+## 23C-REVIEW-25 · 2026-12-20 · fa51bad4
+
+**C74–C79 全部关闭。新增低严重度 C80，涉及原始收据的 Cargo 耗时校验。**
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 上，`verify.py` 与 `verify-regressions.py` 均退出 0。每端核验 4 个归档用例、33 项产物与 8 项辅助文件。两端 109 项回归名称和顺序完全一致，含 83 个发布反例、17 个原始收据反例、2 个模式或解释器配置拒绝、4 个核验通过对照及 3 个清理场景。Windows 完成工作树检查，实盘复核 665 个固定根文件、95 项物料和 Runtime，兼容入口另通过旧库存 6 例和 roots 3 例。WSL 按文档使用 `--skip-git-status`，离线核验通过，Windows 实盘项为 `not_run`。 [核验器](../../../23c/entry-20261215/r8-win-bytes/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py) · [命令](../../../23c/entry-20261215/r8-win-bytes/commands.md)
+
+- **C74 · 关闭。** 在两个 Windows 隔离克隆中复跑文档的 LF 检出和按摘要导出步骤，分别从当前工作树和 `ba08eea7` 导出 6 份脚本及属性文件。在 `6a03dfda` 上两套准备与采集预检均通过。用归档产物重建原始布局，两版核验器各通过 4 例、32 项产物和 4 项辅助文件，Windows 实盘也通过。新 Cargo 构建和 Bun 四例采集记为 `not_run`。 [复现命令](../../../23c/entry-20261215/r8-win-bytes/commands.md#windows-实际运行)
+- **C75 · 关闭。** 两端原始模式都拒绝 1 B core、已知 core 摘要对应尺寸不符、x86 架构、缺少嵌入清单匹配标志、缺少 x64 vcvars 或 MSVC link/cl 路径，以及 Cargo target 不符。 [构建核验](../../../23c/entry-20261215/r8-win-bytes/verify.py#L138) · [原始反例](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py#L262)
+- **C76 · 关闭。** 核验以每轮休眠 25 ms 和实测墙钟时间限制采样次数，两端都以预期诊断拒绝首例 1,000,000 次采样的原始副本。 [采样核验](../../../23c/entry-20261215/r8-win-bytes/verify.py#L359)
+- **C77 · 关闭。** 两端在收据枚举注入 `PermissionError` 后均传播异常、删除隔离 run 并保留原有 sentinel。非空收据和采集中断的清理对照也通过。 [清理入口](../../../23c/entry-20261215/r8-win-bytes/probe.py#L515) · [清理回归](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py#L299)
+- **C78 · 关闭。** Git for Windows 逐一检查 42 份文件，均退出 1 且 stdout/stderr 为空。尾随空格对照退出 3 并报告诊断。`validation.json` 所载命令和退出值与实跑一致。 [门禁记录](../../../23c/entry-20261215/r8-win-bytes/validation.json#L38)
+- **C79 · 关闭。** 文档和收据把尾文件的 1 B 记为 `GetCompressedFileSizeW` 读数，并注明原采集的 `FILE_STANDARD_INFO.AllocationSize` 为 `not_run`。独立 D 盘 NTFS 对照再次测到尾文件逻辑长度 1 B、API 读数 1 B、`AllocationSize` 8 B，两种稀疏文件的两类分配读数均为 0 B。 [证据说明](../../../23c/entry-20261215/r8-win-bytes/README.md#夹具与读取顺序) · [测量口径](../../../23c/entry-20261215/r8-win-bytes/summary.json#L1724)
+
+**C80 · 低 · 开放。** 将原始布局副本的 `build.elapsed_seconds` 从 859.891 s 改为 0.001 s，同步日志头和日志摘要，保留 Cargo 完成行的 `14m 14s`。Windows 和 WSL 的 `--raw-capture` 均退出 0，Windows 实盘项也为 `ok`。构建断言分别校验正耗时和完成行格式，缺少二者的一致性检查。同样改写的发布副本在固定采集摘要处被拒绝，归档耗时仍为 859.891 s。 [构建断言](../../../23c/entry-20261215/r8-win-bytes/verify.py#L141) · [完成行断言](../../../23c/entry-20261215/r8-win-bytes/verify.py#L177) · [归档构建日志](../../../23c/entry-20261215/r8-win-bytes/windows-core-build.log)
+
+证据目录 42 份文件均与 `fa51bad4` 的 Git blob 一致。32 份原始采集产物共 1,486,803 B，与 `ba08eea7` 逐字节一致。`summary.json` 只更新验证摘要、五项辅助摘要及夹具测量说明，还原归档原始字段后得到同一采集摘要。894 个源码归档文件逐一匹配固定提交。README 与命令说明 25 处本地链接可解析，构建命令、四例运行记录、采样和读取计数与收据相符。独立解包的 1,373,184 B PE32+ x86_64 EXE 在 Windows 退出 0，stdout 为 `1\n`，stderr 为空。 [证据索引](../../../23c/entry-20261215/r8-win-bytes/summary.json) · [构建命令](../../../23c/entry-20261215/r8-win-bytes/build-command.txt)
+
+证据总大小 1,672,432 B，最大文件 `artifact-exact.exe.gz.b64` 为 869,407 B，单文件均小于 1 MiB。全部为无 BOM 的 UTF-8 且无 CR，28 份以 LF 结尾、8 份为空，6 份规范 JSON 无末尾换行。原运行目录、记录的 8 个子路径、前次中断目录和最终临时收据目录均已清理。本轮的克隆、回归副本、独立对照和语法检查目录均已清理。两端各 4 份 Python 脚本的语法检查及本地 `check:docs`、`check:usedocs`、`check:layout`、Git 差异检查通过。工作树仅修改两份 review 文件，均保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
+
+Windows SUB 归档作为 23C 受限证据，R8 为 `partially_closed`。结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收和发布授权均为 `false`，23E 阻断。Workspace gates `50628661007` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50628661007) · [结构化复审](review.json)

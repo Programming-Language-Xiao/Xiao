@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+  "reviewed_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL verified four archived byte-boundary cases and completed the same 97 regression checks on each platform. Windows verified 665 fixed-root files, 95 materials and Runtime, and independently ran the recovered EXE. Six findings concern acquisition reproducibility, raw receipt checks, exceptional cleanup and evidence wording. The archived Windows SUB receipts are restricted 23C evidence. R8 remains partially closed.",
+  "observation_delta": "Windows and WSL verified four archived cases and completed the same 109 regression checks on each platform. The 32 original capture artifacts are byte-identical to ba08eea7. C74-C79 are closed. C80 records a raw Cargo elapsed-time inconsistency accepted on both platforms. The archived Windows SUB receipts remain restricted 23C evidence and R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. C74-C79 track acquisition reproducibility, raw build and sample checks, exceptional cleanup, and evidence wording. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. C80 tracks a raw Cargo duration consistency gap. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -6227,6 +6227,64 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50601148185"
       }
+    },
+    {
+      "review": "23C-REVIEW-25",
+      "date": "2026-12-20",
+      "reviewed_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "verifier_fix_commit": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL verified four archived cases and completed the same 109 regression checks on each platform. The 32 original capture artifacts are byte-identical to ba08eea7. C74-C79 are closed. C80 records a raw Cargo elapsed-time inconsistency accepted on both platforms. The archived Windows SUB receipts remain restricted 23C evidence and R8 remains partially closed.",
+      "findings_closed": [
+        "C74",
+        "C75",
+        "C76",
+        "C77",
+        "C78",
+        "C79"
+      ],
+      "findings_opened": [
+        "C80"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C80"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C74": "closed",
+        "C75": "closed",
+        "C76": "closed",
+        "C77": "closed",
+        "C78": "closed",
+        "C79": "closed",
+        "C80": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50628661007,
+        "head_sha": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50628661007"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6320,7 +6378,8 @@
     "d10240ba",
     "cdd004f8",
     "8a7a4259",
-    "ba08eea7"
+    "ba08eea7",
+    "fa51bad4"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -7621,7 +7680,7 @@
     {
       "id": "C74",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "capture_command_checkout_prerequisite",
       "location": "r8-win-bytes/commands.md:5-9; prepare.py:96-98; probe.py:454-456",
       "condition": "The capture commands assume both the new scripts and the exact pinned checkout are present. The pinned parent commit does not contain the scripts.",
@@ -7631,12 +7690,15 @@
       "suggested_fix": "Document the isolated pinned checkout with the capture scripts supplied at the expected paths, or accept a checkout proven to have identical production inputs and record its actual HEAD.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "assessment": "Ran the documented clone, LF switch and digest-checked export with both script sources. Both fixed checkouts passed the preparation and capture checkout checks, and the corresponding verifier accepted a reconstructed raw-layout copy with Windows live checks.",
+      "reassessed_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C75",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "raw_capture_build_record_validation",
       "location": "r8-win-bytes/verify.py:125-166,323-324,480-485; verify-regressions.py:189,354-369",
       "condition": "Raw mode checks positive core size and matching receipt copies. Its Cargo parser allows the vcvars initialization and resolved linker/compiler path lines to be absent.",
@@ -7646,12 +7708,15 @@
       "suggested_fix": "Check PE-compatible core size and required setup/path records in raw mode. Cover both with raw regression cases.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "assessment": "Both platforms rejected the 1 B core, the size mismatch for the archived core digest, wrong architecture, missing embedded-manifest flag, missing x64 vcvars marker, missing MSVC link or cl path, and wrong Cargo target in raw mode.",
+      "reassessed_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C76",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "raw_sampling_elapsed_consistency",
       "location": "r8-win-bytes/verify.py:335,480-485; r8-win-roots/verify.py:271-276; r8-win-bytes/probe.py:102-128",
       "condition": "Raw resource checks require a positive sample count and 25 ms configured sleep. They omit the relationship between count and elapsed time.",
@@ -7661,12 +7726,15 @@
       "suggested_fix": "Check a conservative elapsed lower bound from the count and configured sleep, with allowance for timing precision. Add a raw-mode case.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "assessment": "The verifier relates the recorded sample count to elapsed time and the 25 ms sleep. Both platforms rejected the 1,000,000-sample raw control at the new assertion.",
+      "reassessed_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C77",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "probe_cleanup_before_try",
       "location": "r8-win-bytes/probe.py:514-524; verify-regressions.py:256-303",
       "condition": "The receipt directory enumeration occurs before the cleanup try/finally.",
@@ -7676,12 +7744,15 @@
       "suggested_fix": "Guard receipt inspection with cleanup after validating the run/path relationship. Cover an enumeration failure.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "assessment": "On both platforms an injected receipt enumeration PermissionError propagated, the isolated run was removed, and the original receipt marker remained byte-identical. Nonempty receipt and capture failure cleanup controls also passed.",
+      "reassessed_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C78",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "per_file_whitespace_exit_status",
       "location": "r8-win-bytes/README.md:53; commands.md:68; validation.json; verify.py:415-428",
       "condition": "The archived validation claims exit 0 for the documented git diff --no-index --check against /dev/null.",
@@ -7691,12 +7762,15 @@
       "suggested_fix": "Record the native exit and diagnostics or explicitly document and record a normalized status.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "assessment": "Git for Windows returned exit 1 and empty stdout and stderr for each of the 42 files. The trailing-whitespace control returned exit 3. The recorded argv, exit status, and regression expectation agree.",
+      "reassessed_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C79",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "tail_file_allocation_metric",
       "location": "r8-win-bytes/README.md:16; probe.py:267-295; bytes-over.fixture.json",
       "condition": "The README calls the ordinary tail file's GetCompressedFileSizeW value its actual NTFS allocation.",
@@ -7710,7 +7784,25 @@
       "references": [
         "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew",
         "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info"
-      ]
+      ],
+      "assessment": "README and summary identify the original tail's 1 B as the GetCompressedFileSizeW result and leave the original FILE_STANDARD_INFO AllocationSize unmeasured. The independent NTFS fixture measured 1 B logical length, 1 B by GetCompressedFileSizeW and 8 B by FILE_STANDARD_INFO.",
+      "reassessed_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C80",
+      "severity": "low",
+      "status": "open",
+      "type": "raw_capture_cargo_elapsed_consistency",
+      "location": "r8-win-bytes/verify.py:141-142,177-180",
+      "condition": "The Cargo wall-clock field is required to be positive. The Cargo completion line is checked for its form and position.",
+      "minimal_repro": "In a raw-layout copy, set build.elapsed_seconds to 0.001, make the build log header agree, and update the log digest in summary.json. Keep the Cargo completion line reporting 14m 14s.",
+      "observed": "Windows and WSL raw verification both exited 0. Windows live verification returned ok. The corresponding publication copy exited 1 at the trusted capture digest.",
+      "impact": "Raw verification can certify a build duration that contradicts the Cargo output. The archived receipt retains its original measured duration of 859.891 s.",
+      "suggested_fix": "Check that the recorded outer elapsed time is consistent with the duration on the Cargo completion line, accounting for rounding.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -7799,12 +7891,13 @@
     "C71": "closed",
     "C72": "closed",
     "C73": "closed",
-    "C74": "open",
-    "C75": "open",
-    "C76": "open",
-    "C77": "open",
-    "C78": "open",
-    "C79": "open"
+    "C74": "closed",
+    "C75": "closed",
+    "C76": "closed",
+    "C77": "closed",
+    "C78": "closed",
+    "C79": "closed",
+    "C80": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -19680,6 +19773,344 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50601148185"
+    }
+  },
+  "r8_windows_bytes_c74_c79_reassessment": {
+    "review": "23C-REVIEW-25",
+    "date": "2026-12-20",
+    "reviewed_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+    "verifier_fix_commit": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+    "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+    "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes",
+      "changed_evidence_files": [
+        "README.md",
+        "commands.md",
+        "probe.py",
+        "summary.json",
+        "validation.json",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "original_artifacts_byte_exact_to_evidence_commit": 32,
+      "original_artifact_bytes": 1486803,
+      "all_other_unchanged_files": 35,
+      "worktree_receipt_matches_reviewed_git_blobs": true,
+      "indexed_artifacts": 33,
+      "indexed_supporting_artifacts": 8,
+      "summary_changed_keys": [
+        "artifacts",
+        "supporting_artifacts",
+        "fixture_size_measurement"
+      ],
+      "original_capture_projection_sha256": "72aa6e28de691531e721b7ed67883a26f18aa7d45a5d85151434543d7f924058",
+      "source_files_checked_in_archive": 894,
+      "source_archive_bytes": 11223040,
+      "candidate_only_prepends_fixture_root": true,
+      "receipt_files": 42,
+      "receipt_total_bytes": 1672432,
+      "largest_file": {
+        "name": "artifact-exact.exe.gz.b64",
+        "bytes": 869407
+      },
+      "all_files_below_one_mib": true,
+      "utf8_no_bom_no_cr": true,
+      "lf_terminated": 28,
+      "empty": 8,
+      "canonical_json_without_final_lf": 6
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify_args": [],
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "mode": "publication",
+          "cases": 4,
+          "artifacts_hashed": 33,
+          "supporting_artifacts_hashed": 8,
+          "archive_sha256": "967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73",
+          "core_sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+          "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+          "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+          "fixed_totals": {
+            "nodes": 668,
+            "files": 665,
+            "directories": 3,
+            "bytes": 955074140,
+            "depth": 1
+          },
+          "offline": {
+            "status": "ok"
+          },
+          "git_worktree": "ok",
+          "live": {
+            "status": "ok",
+            "fixed_files_hashed": 665,
+            "materials_hashed": 95,
+            "cleanup_verified": true
+          }
+        },
+        "regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 109,
+          "unique_checks": 109,
+          "temporary_removed": true,
+          "wall_seconds": 94.249
+        },
+        "legacy_inventory": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 6
+        },
+        "legacy_roots": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 3
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify_args": [
+          "--skip-git-status"
+        ],
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "mode": "publication",
+          "cases": 4,
+          "artifacts_hashed": 33,
+          "supporting_artifacts_hashed": 8,
+          "archive_sha256": "967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73",
+          "core_sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+          "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+          "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+          "fixed_totals": {
+            "nodes": 668,
+            "files": 665,
+            "directories": 3,
+            "bytes": 955074140,
+            "depth": 1
+          },
+          "offline": {
+            "status": "ok"
+          },
+          "git_worktree": "not_run",
+          "live": {
+            "status": "not_run",
+            "reason": "Windows paths, allocation and cleanup checks require Windows"
+          }
+        },
+        "regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 109,
+          "unique_checks": 109,
+          "temporary_removed": true,
+          "wall_seconds": 520.578
+        }
+      },
+      "regressions": {
+        "same_ordered_checks": true,
+        "receipt_mutations_publication": 83,
+        "receipt_mutations_raw": 17,
+        "rejected_mode_or_optimization": 2,
+        "positive_verifications": 4,
+        "cleanup_scenarios": 3
+      }
+    },
+    "independent_controls": {
+      "pinned_checkout": {
+        "head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+        "branch": "codex/23a-ollvm-probe",
+        "script_sources": [
+          "worktree",
+          "ba08eea7"
+        ],
+        "exported_files_per_source": 6,
+        "materials_hashed_in_preflight": 95,
+        "prepare_and_probe_checkout_checks": "ok",
+        "raw_fixture": "reconstructed from archived capture artifacts with the matching exported support files",
+        "raw_exit_per_source": 0,
+        "raw_artifacts_hashed": 32,
+        "raw_supporting_artifacts_hashed": 4,
+        "raw_windows_live": "ok",
+        "fresh_cargo_build": "not_run",
+        "fresh_bun_byte_matrix": "not_run",
+        "temporary_removed": true
+      },
+      "archived_exe": {
+        "bytes": 1373184,
+        "machine": "x86_64 PE32+",
+        "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": "",
+        "temporary_removed": true
+      },
+      "ntfs_measurement": {
+        "sparse_logical_bytes": [
+          1192409508,
+          2147483648
+        ],
+        "sparse_get_compressed_file_size": [
+          0,
+          0
+        ],
+        "sparse_file_standard_info_allocation_size": [
+          0,
+          0
+        ],
+        "tail_logical_bytes": 1,
+        "tail_get_compressed_file_size": 1,
+        "tail_file_standard_info_allocation_size": 8,
+        "archived_tail_file_standard_info_allocation_size": "not_run",
+        "temporary_removed": true
+      },
+      "c80": {
+        "elapsed_seconds": 0.001,
+        "original_elapsed_seconds": 859.891,
+        "cargo_completion_line": "Finished `dev` profile [optimized + debuginfo] target(s) in 14m 14s",
+        "windows_raw": {
+          "exit": 0,
+          "status": "ok",
+          "live": "ok"
+        },
+        "wsl_raw": {
+          "exit": 0,
+          "status": "ok",
+          "live": "not_run"
+        },
+        "windows_publication": {
+          "exit": 1,
+          "diagnostic": "published capture differs from the trusted capture digest"
+        },
+        "temporary_removed": true
+      }
+    },
+    "documentation": {
+      "local_links": 25,
+      "all_local_links_resolve": true,
+      "archived_verification_commands_and_results_match": true,
+      "build_and_case_records_cross_checked": true,
+      "acquisition_checkout_steps_validated": true
+    },
+    "cleanup": {
+      "archived_run_and_eight_recorded_subpaths_absent": true,
+      "interrupted_run_absent": true,
+      "archived_final_temporary_receipt_absent": true,
+      "regression_clone_raw_control_exe_and_syntax_temps_removed": true,
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "modified_worktree_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "git_version": "2.56.1.windows.2",
+        "files": 42,
+        "native_exit_per_file": 1,
+        "diagnostics": 0,
+        "trailing_whitespace_control_exit": 3
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings": {
+      "C74": {
+        "severity": "medium",
+        "status": "closed",
+        "observed": "Ran the documented clone, LF switch and digest-checked export with both script sources. Both fixed checkouts passed the preparation and capture checkout checks, and the corresponding verifier accepted a reconstructed raw-layout copy with Windows live checks."
+      },
+      "C75": {
+        "severity": "medium",
+        "status": "closed",
+        "observed": "Both platforms rejected the 1 B core, the size mismatch for the archived core digest, wrong architecture, missing embedded-manifest flag, missing x64 vcvars marker, missing MSVC link or cl path, and wrong Cargo target in raw mode."
+      },
+      "C76": {
+        "severity": "low",
+        "status": "closed",
+        "observed": "The verifier relates the recorded sample count to elapsed time and the 25 ms sleep. Both platforms rejected the 1,000,000-sample raw control at the new assertion."
+      },
+      "C77": {
+        "severity": "low",
+        "status": "closed",
+        "observed": "On both platforms an injected receipt enumeration PermissionError propagated, the isolated run was removed, and the original receipt marker remained byte-identical. Nonempty receipt and capture failure cleanup controls also passed."
+      },
+      "C78": {
+        "severity": "low",
+        "status": "closed",
+        "observed": "Git for Windows returned exit 1 and empty stdout and stderr for each of the 42 files. The trailing-whitespace control returned exit 3. The recorded argv, exit status, and regression expectation agree."
+      },
+      "C79": {
+        "severity": "low",
+        "status": "closed",
+        "observed": "README and summary identify the original tail's 1 B as the GetCompressedFileSizeW result and leave the original FILE_STANDARD_INFO AllocationSize unmeasured. The independent NTFS fixture measured 1 B logical length, 1 B by GetCompressedFileSizeW and 8 B by FILE_STANDARD_INFO."
+      },
+      "C80": {
+        "severity": "low",
+        "status": "open",
+        "observed": "Windows and WSL raw verification both exited 0. Windows live verification returned ok. The corresponding publication copy exited 1 at the trusted capture digest."
+      }
+    },
+    "findings_closed": [
+      "C74",
+      "C75",
+      "C76",
+      "C77",
+      "C78",
+      "C79"
+    ],
+    "new_findings": [
+      "C80"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C80"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50628661007,
+      "head_sha": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50628661007"
     }
   }
 }

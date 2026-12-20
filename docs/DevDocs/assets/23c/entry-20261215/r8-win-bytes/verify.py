@@ -37,6 +37,8 @@ REVIEW_FILES = {f"{REVIEW_PATH}/{name}" for name in ("README.md", "review.json")
 INVENTORY_PATH = previous.INVENTORY_PATH
 # DOS header, PE signature, COFF header, PE32+ fixed optional header and one section header.
 PE32_PLUS_MIN_HEADERS = 64 + 4 + 20 + 112 + 40
+CARGO_BUILD_TIMEOUT_SECONDS = 2_400  # prepare.py's process.wait timeout
+BUILD_WRAPPER_ALLOWANCE_SECONDS = 30  # cmd, vcvars and tool version probes
 FIXTURE_SIZE_MEASUREMENT = {
     "bytes": "Logical file length used by the cumulative inventory byte budget.",
     "allocation_bytes": "GetCompressedFileSizeW returned 1 B for z-tail.bin.",
@@ -138,7 +140,8 @@ def check_build(files, summary):
             and PureWindowsPath(command[0]).is_absolute()
             and PureWindowsPath(command[0]).name.lower() == "cmd.exe"
             and command[1:] == ["/d", "/c", windows(f"{run}/build.cmd")], "Cargo launcher differs")
-    require(positive(build["elapsed_seconds"]) and base.digest(build["core_sha256"]),
+    elapsed = build["elapsed_seconds"]
+    require(type(elapsed) in (int, float) and 0 < elapsed < math.inf and base.digest(build["core_sha256"]),
             "invalid Cargo duration or core digest")
     require(type(build["core_bytes"]) is int and build["core_bytes"] >= PE32_PLUS_MIN_HEADERS + len(candidate),
             "candidate core size cannot hold PE32+ headers and the embedded manifest")
@@ -147,7 +150,7 @@ def check_build(files, summary):
         "manifest_sha256": sha(candidate), "command": command, "argv": prior.CARGO_ARGS,
         "cwd": f"{run}/source", "target_dir": f"{run}/target", "target_mode": "isolated",
         "reused_target": False, "cargo_profile_dev_opt_level": 1, "cargo_build_jobs": 2, "exit": 0,
-        "elapsed_seconds": build["elapsed_seconds"], "core_path": f"{run}/target/debug/xiao-core.exe",
+        "elapsed_seconds": elapsed, "core_path": f"{run}/target/debug/xiao-core.exe",
         "core_sha256": build["core_sha256"], "core_bytes": build["core_bytes"],
         "core_machine": 0x8664, "embedded_manifest_matches": True,
     }, "candidate build")
@@ -175,9 +178,24 @@ def check_build(files, summary):
     require([line.strip() for line in lines if line.lstrip().startswith("cargo_exit")] == ["cargo_exit 0"]
             and lines[-1] == "cargo_exit 0", "Cargo exit markers differ")
     finished = [line for line in lines if line.lstrip().startswith("Finished ")]
-    require(finished == [lines[-2]] and re.fullmatch(
-        r"\s*Finished \x60dev\x60 profile \[optimized \+ debuginfo\] target\(s\) in .+", lines[-2]),
-        "Cargo completion differs")
+    require(finished == [lines[-2]], "Cargo completion differs")
+    completion = re.fullmatch(
+        r"\s*Finished \x60dev\x60 profile \[optimized \+ debuginfo\] target\(s\) in "
+        r"(?:(?P<minutes>[1-9][0-9]?)m (?P<remainder>[0-5]?[0-9])"
+        r"|(?P<seconds>[0-9]{1,2}(?:\.[0-9]{1,2})?))s",
+        finished[0],
+    )
+    require(completion is not None, "Cargo completion duration format differs")
+    minutes = int(completion["minutes"] or 0)
+    seconds = completion["remainder"] or completion["seconds"]
+    cargo_seconds = minutes * 60 + float(seconds)
+    require(0 < cargo_seconds <= (CARGO_BUILD_TIMEOUT_SECONDS if minutes else 60),
+            "Cargo completion duration out of range")
+    # Cargo prints whole seconds for minutes, and prepare rounds its outer timer to milliseconds.
+    decimal_places = len(seconds.partition(".")[2])
+    rounding = 10 ** -decimal_places + 0.001
+    require(cargo_seconds - rounding <= elapsed <= cargo_seconds + rounding + BUILD_WRAPPER_ALLOWANCE_SECONDS,
+            f"Cargo wall time differs from completion duration: {elapsed} s vs {cargo_seconds:g} s")
     compiled = []
     for line in lines:
         if line.lstrip().startswith("Compiling xiao-"):

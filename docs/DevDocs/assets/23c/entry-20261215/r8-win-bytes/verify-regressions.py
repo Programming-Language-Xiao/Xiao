@@ -91,6 +91,15 @@ def coherent_build_change(root, **changes):
     change_bytes(root, BUILD_LOG, lambda data: build_log_header(build) + data.partition(b"\n")[2])
 
 
+def change_cargo_completion_time(root, duration):
+    change_build_log(root, b"target(s) in 14m 14s\n", b"target(s) in " + duration + b"\n")
+
+
+def short_cargo_build(root):
+    coherent_build_change(root, elapsed_seconds=6.5)
+    change_cargo_completion_time(root, b"0.60s")
+
+
 def drop_build_log_line(root, suffix):
     change_bytes(root, BUILD_LOG, lambda raw: b"".join(
         line for line in raw.splitlines(keepends=True) if not line.rstrip(b"\n").endswith(suffix)))
@@ -259,7 +268,7 @@ def tests(summary):
     return result
 
 
-def review24_raw_tests():
+def raw_cli_tests():
     msvc = b"\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\"
     return [
         ("C75-one-byte-core", lambda d: coherent_build_change(d, core_bytes=1), "candidate core size cannot hold"),
@@ -275,6 +284,19 @@ def review24_raw_tests():
          "Cargo target or host differs"),
         ("C76-excess-samples", mutation("summary.json", ("records", 0, "resources", "samples"), 1_000_000),
          "sample count exceeds elapsed time and sleep interval"),
+        ("C80-cargo-wall-too-short", lambda d: coherent_build_change(d, elapsed_seconds=0.001),
+         "Cargo wall time differs from completion duration"),
+        ("C80-cargo-wall-too-long", lambda d: coherent_build_change(d, elapsed_seconds=900.0),
+         "Cargo wall time differs from completion duration"),
+        ("C80-malformed-cargo-time", lambda d: change_cargo_completion_time(d, b"not-a-duration"),
+         "Cargo completion duration format differs"),
+        ("C80-cargo-seconds-overflow", lambda d: change_cargo_completion_time(d, b"14m 60s"),
+         "Cargo completion duration format differs"),
+        ("C80-cargo-time-beyond-timeout", lambda d: change_cargo_completion_time(d, b"40m 1s"),
+         "Cargo completion duration out of range"),
+        ("C80-zero-cargo-time", lambda d: change_cargo_completion_time(d, b"0.00s"),
+         "Cargo completion duration out of range"),
+        ("C80-seconds-only-cargo-time", short_cargo_build, None),
     ]
 
 
@@ -425,13 +447,17 @@ def main():
 
         raw_command = [sys.executable, "-B", str(HERE / "verify.py"), "--receipt", str(root),
                        "--skip-git-status", "--offline-only", "--raw-capture"]
-        for label, mutate, diagnosis in review24_raw_tests():
+        for label, mutate, diagnosis in raw_cli_tests():
             reset()
             raw_copy(root)
             mutate(root)
             result = subprocess.run(raw_command, cwd=REPO, capture_output=True, encoding="utf-8", timeout=240)
-            require(result.returncode == 1 and not result.stdout and diagnosis in result.stderr,
-                    f"{label}: expected raw exit 1 and {diagnosis!r}: {result.stdout!r} {result.stderr!r}")
+            if diagnosis is None:
+                require(result.returncode == 0 and unique_json(result.stdout)["status"] == "ok",
+                        f"{label}: expected raw success: {result.stdout!r} {result.stderr!r}")
+            else:
+                require(result.returncode == 1 and not result.stdout and diagnosis in result.stderr,
+                        f"{label}: expected raw exit 1 and {diagnosis!r}: {result.stdout!r} {result.stderr!r}")
             passed.append("raw-" + label)
 
         command = [sys.executable, "-B", str(HERE / "verify.py"), "--receipt", str(source), "--offline-only",
