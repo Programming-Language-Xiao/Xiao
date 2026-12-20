@@ -1294,3 +1294,30 @@ Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 上，`verify.py` 和 
 Windows 实盘确认原运行目录及 8 个记录子路径均已删除。Windows 与 WSL 的回归、独立对照和语法检查临时目录均已清理。两平台各 4 份 Python 脚本语法检查通过，`check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。此次工作树只修改两份 review 文件，均保留 CRLF。[清理收据](../../../23c/entry-20261215/r8-win-roots/cleanup.json)
 
 R8 仍为 `partially_closed`，归档三例作为 23C 受限证据。完整 23B、23C 签收和发布授权均为 `false`，23E 仍阻断。Workspace gates `50583746054` 待回填。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50583746054) · [结构化复审](review.json)
+
+## 23C-REVIEW-24 · 2026-12-20 · ba08eea7
+
+**新增 C74–C79，两项中严重度、四项低严重度。** 四个 Windows `-sub` 归档用例可作为 23C 受限证据，R8 仍为 `partially_closed`。
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 实际运行 `verify.py`、`verify-regressions.py`，四次均退出 0。每端核验 4 个用例、33 项产物和 8 项辅助文件。两端 97 项名称及顺序一致，含 81 个发布反例、8 个原始收据反例、2 个模式或解释器配置拒绝、4 个核验通过对照和 2 个清理场景。反例检查预期诊断，修改文件后按需重算索引。Windows 完成工作树检查，实盘重哈希 665 个固定根文件、95 项物料及 Runtime。旧库存格式 1 和 roots 格式 2 的兼容核验各通过 6 例和 3 例。WSL 按命令加 `--skip-git-status`，归档和固定输入提交比较通过，Windows 实盘项记为 `not_run`。 [核验器](../../../23c/entry-20261215/r8-win-bytes/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py) · [命令](../../../23c/entry-20261215/r8-win-bytes/commands.md)
+
+以父提交 `6a03dfda` 重算 canonical-LF 归档及 894 个文件的范围，候选清单仅在原 4 根前加夹具根。固定根库存与上一批的固定 Git 文件逐字节一致，为 668 节点、665 文件、3 目录、955,074,140 B。允许侧加 1,192,409,508 B 夹具，每轮 inventory 恰好 2 GiB。`bytes-exact`、`bytes-exact-hit` 均成功发布，命中后 EXE mtime 增加 5,459,069,400 ns，缓存字节和 mtime 保持。`bytes-over` 退出 2，返回 `OBF-007 / identity-resource-budget`。末字节锁对照退出 2，返回 `OBF-003 / identity-input-read`。两次拒绝均保留 EXE、身份和缓存，前后扫描未见 IR、BC 或 staging 残留。四条请求 ID、命令、退出、耗时、采样峰值和读取计数与收据对账一致。 [总收据](../../../23c/entry-20261215/r8-win-bytes/summary.json) · [构建日志](../../../23c/entry-20261215/r8-win-bytes/windows-core-build.log)
+
+独立还原 1,373,184 B 的 x64 PE EXE，Windows 运行退出 0，stdout 为 `1\n`、stderr 为空。独立稀疏夹具复核了末字节锁，偏移 2,147,483,647 在锁内报 Win32 33，相邻字节可读，解锁后读回 `00`。归档 CLI 的同一故障路径结合固定源码支持锁前至少成功读取 2,147,418,112 B，未锁侧的完整 2 GiB、EOF 和尾文件 metadata 拒绝由源码顺序与收据共同支持。`GetProcessIoCounters` 记录整个 core 进程的读取，逐路径 Windows 内核跟踪为 `not_run`。本次用已提交的摘要锚定归档，另以归档副本验证原始布局，原始收据已清理。独立实跑范围为验证脚本、归档 EXE 和末字节锁。 [末字节收据](../../../23c/entry-20261215/r8-win-bytes/bytes-over-locked.fixture.json) · [摘要核验](../../../23c/entry-20261215/r8-win-bytes/verify.py#L480)
+
+### 新问题
+
+- **C74 · 中 · 构建复现缺少检出步骤。** 在 `ba08eea7` 照命令执行 `prepare.py`，构建前退出 1，诊断为 `prepare must run at the pinned checkout`。指定的 `6a03dfda` 没有该脚本，`probe.py` 同样要求固定 HEAD。复现需要说明如何在固定检出中放置这批采集脚本。 [复现命令](../../../23c/entry-20261215/r8-win-bytes/commands.md#windows-实际运行) · [准备入口](../../../23c/entry-20261215/r8-win-bytes/prepare.py#L96) · [采集入口](../../../23c/entry-20261215/r8-win-bytes/probe.py#L454)
+- **C75 · 中 · 原始收据的构建断言偏宽。** 在隔离副本中协调改写构建、用例和日志头，将 x64 core 记为 1 B，重算日志摘要后 `--raw-capture` 仍退出 0，Windows 实盘核验也返回 `ok`。独立删去 vcvars 初始化、MSVC `link.exe` 和 `cl.exe` 路径行，原始模式仍通过。发布模式的固定摘要能拦截这类改写，自带的 `coherent-core-size` 走的也是该摘要断言。 [构建断言](../../../23c/entry-20261215/r8-win-bytes/verify.py#L125) · [回归用例](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py#L189)
+- **C76 · 低 · 原始收据未校验采样次数与耗时的关系。** 48.078 s 的首例被改为休眠间隔 25 ms、采样 1,000,000 次，原始副本仍通过，发布副本被固定摘要拒绝。 [采样循环](../../../23c/entry-20261215/r8-win-bytes/probe.py#L102) · [采样断言](../../../23c/entry-20261215/r8-win-roots/verify.py#L271)
+- **C77 · 低 · 收据预检的目录读取错误会留下隔离 run。** `receipt.iterdir()` 在 `try/finally` 之前执行。用真实临时目录注入 `PermissionError` 后，探针退出，原收据保留，run 仍存在，随后由本轮复核清除。自带回归覆盖目录非空和进入采集后抛错。 [清理入口](../../../23c/entry-20261215/r8-win-bytes/probe.py#L514) · [清理回归](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py#L256)
+- **C78 · 低 · 单文件空白检查退出码不一致。** Git 2.56.1.windows.2 按文档逐一执行 `git diff --no-index --check`，42 份均退出 1、诊断为空，尾随空格对照退出 3。`validation.json` 记为退出 0。普通提交 `git diff --check` 退出 0。 [命令](../../../23c/entry-20261215/r8-win-bytes/commands.md#仓库门禁) · [门禁收据](../../../23c/entry-20261215/r8-win-bytes/validation.json)
+- **C79 · 低 · 尾文件实际分配量措辞超出测量口径。** 归档的 1 B 为普通尾文件的 `GetCompressedFileSizeW` 返回值。D 盘独立同型夹具上，该 API 返回 1 B，`FILE_STANDARD_INFO` 同时报逻辑长度 1 B、分配长度 8 B。累计预算使用逻辑长度。 [夹具采集](../../../23c/entry-20261215/r8-win-bytes/probe.py#L267) · [GetCompressedFileSizeW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew) · [FILE_STANDARD_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info)
+
+### 原件、清理与门禁
+
+`ba08eea7` 只新增证据目录的 42 个文件，产品和旧证据在父、子提交间一致。本轮逐字节比对 Git 原件，42 份共 1,662,000 B，最大 `artifact-exact.exe.gz.b64` 为 869,407 B。全部小于 1 MiB，为无 BOM 的 UTF-8，且无 CR。28 份以 LF 结尾、8 份为空，6 份规范身份或缓存 JSON 无末尾换行。README 和命令说明的 25 处本地链接均可解析。 [证据索引](../../../23c/entry-20261215/r8-win-bytes/summary.json)
+
+Windows 实盘确认有效 run 根及收据列出的 8 个子路径、前次中断目录和最终临时收据目录均已清除。两端回归副本、独立对照和语法检查临时目录均已清理。两端各 4 份 Python 脚本的语法检查、`check:docs`、`check:usedocs`、`check:layout` 和 Git 提交差异检查通过。工作树只改这两份 review 文件，均保留 CRLF，既有 `.codex-tmp` 保留。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
+
+Windows 查找预算、macOS R8、FLA、脚本与原生输入、阻塞 I/O 和整构建硬资源边界仍待证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。Workspace gates `50601148185` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50601148185) · [结构化复审](review.json)

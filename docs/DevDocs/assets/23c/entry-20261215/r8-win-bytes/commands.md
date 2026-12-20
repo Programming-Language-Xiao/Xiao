@@ -2,14 +2,69 @@
 
 ## Windows 实际运行
 
-在仓库根目录的 PowerShell 中执行。run 名须符合脚本的 D 盘路径约束，receipt 为已创建的空目录。本次有效运行已经完成，run 由 probe 清除。
+在包含 FIX24 的可信工作树根目录执行。`prepare.py` 和 `probe.py` 要求 HEAD 为 `6a03dfda`，本批脚本最早随证据提交 `ba08eea7` 入库。下面在 D 盘的隔离克隆检出固定源码，在原相对路径写入脚本字节，并验证所选版本的辅助索引。默认取可信工作树的 FIX24 脚本。将 `$scriptSource` 设为 `ba08eea7` 可经 `git show` 提取归档时的脚本并用同版本核验器验证。克隆内使用 `codex/23a-ollvm-probe` 分支名，供采集收据记录。
 
 ~~~powershell
-python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes/prepare.py --run-dir D:/Temp/xiao-r8-win-bytes-23c80001
-python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes/probe.py --run-dir D:/Temp/xiao-r8-win-bytes-23c80001 --receipt D:/Temp/xiao-r8-bytes-final-receipt-23c80001
+$repo = (Get-Location).Path
+$assets = 'docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes'
+$suffix = [Guid]::NewGuid().ToString('N').Substring(0, 8)
+$checkout = "D:/Temp/xiao-r8-bytes-checkout-$suffix"
+$run = "D:/Temp/xiao-r8-win-bytes-$suffix"
+$capture = "D:/Temp/xiao-r8-bytes-receipt-$suffix"
+$scriptSource = 'worktree'  # Use 'ba08eea7' to reproduce with the archived scripts.
+
+git clone --shared --no-checkout -- $repo $checkout
+if ($LASTEXITCODE -ne 0) { throw "git clone exited $LASTEXITCODE" }
+git -C $checkout -c core.autocrlf=false -c core.eol=lf switch -C codex/23a-ollvm-probe 6a03dfda744bb80205af922130cb3cdec94069c3
+if ($LASTEXITCODE -ne 0) { throw "git switch exited $LASTEXITCODE" }
+
+$exportScripts = @'
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+import sys
+
+repo, checkout = map(Path, sys.argv[1:3])
+assets, source = sys.argv[3:5]
+
+def read_bundle(name):
+    path = f"{assets}/{name}"
+    if source == "worktree":
+        return (repo / path).read_bytes()
+    return subprocess.check_output(["git", "-C", str(repo), "show", f"{source}:{path}"])
+
+index = json.loads(read_bundle("summary.json"))["supporting_artifacts"]
+destination = checkout / assets
+destination.mkdir(parents=True)
+for name in (".gitattributes", "prepare.py", "probe.py", "request-id.ts", "verify.py", "verify-regressions.py"):
+    data = read_bundle(name)
+    if hashlib.sha256(data).hexdigest() != index[name]:
+        raise RuntimeError(f"script SHA-256 differs: {name}")
+    (destination / name).write_bytes(data)
+'@
+$exportScripts | python -B - $repo $checkout $assets $scriptSource
+if ($LASTEXITCODE -ne 0) { throw "script export exited $LASTEXITCODE" }
 ~~~
 
-prepare 的 Cargo exit 0，859.891 s。probe 四次实际 CLI 的输出如下。
+用新随机后缀创建的隔离 run 和空 receipt 执行实际采集。probe 清除 run，收据保存在克隆之外。
+
+~~~powershell
+Push-Location -LiteralPath $checkout
+try {
+    [void](New-Item -ItemType Directory -Path $capture -ErrorAction Stop)
+    python -B "$assets/prepare.py" --run-dir $run
+    if ($LASTEXITCODE -ne 0) { throw "prepare.py exited $LASTEXITCODE" }
+    python -B "$assets/probe.py" --run-dir $run --receipt $capture
+    if ($LASTEXITCODE -ne 0) { throw "probe.py exited $LASTEXITCODE" }
+    python -B "$assets/verify.py" --receipt $capture --raw-capture
+    if ($LASTEXITCODE -ne 0) { throw "verify.py exited $LASTEXITCODE" }
+} finally {
+    Pop-Location
+}
+~~~
+
+原始归档的 Cargo exit 0，859.891 s。probe 四次实际 CLI 的输出如下。
 
 ~~~text
 bytes-exact: exit 0 in 48.078 s
@@ -33,18 +88,14 @@ python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes/verify.py --receip
 python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes/verify.py --receipt docs/DevDocs/assets/23c/entry-20261215/r8-win-roots
 ~~~
 
-原始采集模式使用固定四个采集脚本及 32 个采集文件，另含 summary.json。它与归档模式共用内容和状态断言。归档模式增加文档、核验脚本与门禁，并核对原始采集摘要。
-
-~~~powershell
-python -B docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes/verify.py --receipt D:/Temp/xiao-r8-bytes-final-receipt-23c80001 --raw-capture
-~~~
+上节在同一隔离检出执行 `verify.py --receipt $capture --raw-capture`。原始采集模式使用四份采集支持文件及 32 个采集产物，另含 `summary.json`。它与归档模式共用内容和状态断言。归档模式增加文档、核验脚本与门禁。发布摘要从 `ba08eea7` 取采集时脚本摘要核对，收据中的修复版脚本另与可信检出逐字节比对。
 
 Windows live 成功输出包含 `"status": "ok"`、`"fixed_files_hashed": 665`、`"materials_hashed": 95` 和 `"cleanup_verified": true`。原始收据、回归副本和 pyc 放在 D 盘临时路径，归档完成后清除。
 
 Windows 发布核验、旧库存格式 1 和 roots 格式 2 核验均 exit 0。Windows 与 WSL 回归各 exit 0，其摘要如下。完整 checks 名称由脚本在终端输出。
 
 ~~~json
-{"status":"ok","cases":97,"temporary_removed":true}
+{"status":"ok","cases":109,"temporary_removed":true}
 ~~~
 
 ## WSL 可移植核验
@@ -59,12 +110,19 @@ WSL 主机使用 Python 3.14.4。离线检查输出 `"status": "ok"`，Windows l
 ## 仓库门禁
 
 ~~~powershell
+$assets = 'docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes'
 bun run check:docs
 bun run check:usedocs
 bun run check:layout
 git diff --check
+foreach ($file in (Get-ChildItem -LiteralPath $assets -Force -File)) {
+    $diagnostics = @(git -c core.safecrlf=false diff --no-index --check -- /dev/null $file.FullName 2>&1)
+    if ($LASTEXITCODE -ne 1 -or $diagnostics.Count -ne 0) {
+        throw "Whitespace check failed for $($file.Name): $diagnostics"
+    }
+}
 ~~~
 
-每个新证据文件另执行 `git -c core.safecrlf=false diff --no-index --check -- /dev/null <file>`。本批全部 Python 文件调用 py_compile.compile，将 cfile 放在 D 盘临时目录。Windows 和 WSL 各编译一次，临时目录随后清除。门禁命令说明、实际 stdout/stderr 与 exit 记入 validation。 [门禁收据](validation.json)
+逐文件空白检查与 `/dev/null` 比较。Git for Windows 实测 42 份文件各 exit 1，stdout/stderr 均为空，附加尾随空格的对照 exit 3 并产生诊断。`validation.json` 更正该项的命令和退出值。普通 `git diff --check` 仍为 exit 0。本批全部 Python 文件调用 `py_compile.compile`，将 `cfile` 放在临时目录。Windows 和 WSL 各编译一次，临时目录随后清除。 [门禁收据](validation.json)
 
 核验脚本和门禁通过终端输出结果，README、commands.md 逐字节比对可信检出，归档支持文件均列入 summary 索引。

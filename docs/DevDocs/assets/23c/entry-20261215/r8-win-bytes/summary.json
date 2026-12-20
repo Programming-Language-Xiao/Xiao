@@ -1704,7 +1704,7 @@
     "bytes-exact-hit.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "bytes-exact-hit.fixture.json": "7079c0d308bdc9325652fa6ccbae62a185af0add294100253bf381d5836c03da",
     "bytes-exact-hit.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
-    "validation.json": "66a1cf1f1b5441238cfdbbcc4c08d04beb6aa894bb2dc1314db152c57a0925d7",
+    "validation.json": "8a53dab6c369d3e67a1c5e4f7d97d01b32f0593fffafcbe213cd8b66679bd42d",
     "bytes-exact.fixture.json": "492e5e7c49737a4bb7fbd2c206e1769bf6fc133e635c6612d702599c1c06389b",
     "bytes-exact.identity.json": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
     "bytes-exact.run.stdout.log": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
@@ -1714,11 +1714,16 @@
   "supporting_artifacts": {
     "prepare.py": "e442ff7ed061b15e92de0ba184c041b31d53c4b3b8c2158cf92194c69e70f33d",
     ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
-    "probe.py": "dae9e7fbe6236af8393cc1483e46cbdff0b0e73cf674a360e5e93eb2344de8b6",
-    "README.md": "b553e5aa0352d1a8509239f75555c4d1102cc6006a2d5b067593e631609387dc",
-    "commands.md": "dec53aa645ef6b6890379bfbd008a3bdbd0c094bc308a48e63d336c0a8f58617",
+    "probe.py": "35be405290606059b78f8b4683793a7ae39cf62f587cd1590ab4be0cc60c7757",
+    "README.md": "c98330c4095f7e17a61ff305ff0eded9424b5e42e2b74aac6666a741c42d7b4f",
+    "commands.md": "e39dbcaea4256401d6bc46959dbcef097e77a50fb63d1a8d0bc3c85daece5659",
     "request-id.ts": "fb6b91256f5733dcba08df15fa13e0a36e53361541f222f0568653c8c130b8b9",
-    "verify-regressions.py": "9f9f1d5900e482a8a020d5500fc6e60fb719491d0a29260119db787b1ab7a2d8",
-    "verify.py": "912be6ae750d57025c4993edfd967713d7695a99ad1965a1433639f3d40c040b"
+    "verify-regressions.py": "f15aba3e6eb137f59f2eb47f9655d020ef90260c800c34b507a02b52be6d5454",
+    "verify.py": "437c2e9e9d4c52dd6be5e05a48e27d8a41201c82da41c8d28b2bb3fbfa9ef5f0"
+  },
+  "fixture_size_measurement": {
+    "bytes": "Logical file length used by the cumulative inventory byte budget.",
+    "allocation_bytes": "GetCompressedFileSizeW returned 1 B for z-tail.bin.",
+    "tail_file_standard_info_allocation_size": "not_run in the original capture"
   }
 }

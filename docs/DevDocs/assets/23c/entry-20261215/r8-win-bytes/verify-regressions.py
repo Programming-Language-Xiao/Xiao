@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 from uuid import uuid4
 
 sys.dont_write_bytecode = True
@@ -77,13 +78,22 @@ def change_build_log(root, old, new):
     change_bytes(root, BUILD_LOG, lambda data: data.replace(old, new, 1))
 
 
-def coherent_build_change(root):
+def coherent_build_change(root, **changes):
     summary = unique_json((root / "summary.json").read_bytes())
-    summary["build"]["core_bytes"] += 512
+    build = summary["build"]
+    if not changes:
+        changes = {"core_bytes": build["core_bytes"] + 512}
+    build.update(changes)
+    candidate_changes = {key.removeprefix("core_"): value for key, value in changes.items() if key.startswith("core_")}
     for row in summary["records"]:
-        row["candidate_core"]["bytes"] += 512
+        row["candidate_core"].update(candidate_changes)
     write_json(root / "summary.json", summary)
-    change_bytes(root, BUILD_LOG, lambda data: build_log_header(summary["build"]) + data.partition(b"\n")[2])
+    change_bytes(root, BUILD_LOG, lambda data: build_log_header(build) + data.partition(b"\n")[2])
+
+
+def drop_build_log_line(root, suffix):
+    change_bytes(root, BUILD_LOG, lambda raw: b"".join(
+        line for line in raw.splitlines(keepends=True) if not line.rstrip(b"\n").endswith(suffix)))
 
 
 def io_counter(root):
@@ -240,7 +250,32 @@ def tests(summary):
     for name in ("README.md", "commands.md", "verify.py", "verify-regressions.py", "probe.py", "request-id.ts"):
         result.append((f"trusted-{name}", lambda root, name=name: change_bytes(root, name, lambda raw: raw + b"\n"),
                        "trusted checkout"))
+    result.extend((
+        ("C78-wrong-no-index-exit", mutation("validation.json", ("commands", "new-evidence-diff-check", "exit"), 0),
+         "new-evidence-diff-check gate differs"),
+        ("C79-tail-allocation-claim", mutation("summary.json", ("fixture_size_measurement", "allocation_bytes"),
+         "z-tail.bin used exactly 1 B of NTFS allocation."), "fixture size measurement differs"),
+    ))
     return result
+
+
+def review24_raw_tests():
+    msvc = b"\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\"
+    return [
+        ("C75-one-byte-core", lambda d: coherent_build_change(d, core_bytes=1), "candidate core size cannot hold"),
+        ("C75-known-core-size", coherent_build_change, "known core metadata differs"),
+        ("C75-x86-core", lambda d: coherent_build_change(d, core_machine=0x14c), "candidate build differs"),
+        ("C75-missing-embedded-manifest", lambda d: coherent_build_change(d, embedded_manifest_matches=False),
+         "candidate build differs"),
+        ("C75-missing-vcvars", lambda d: drop_build_log_line(d, b"[vcvarsall.bat] Environment initialized for: 'x64'"),
+         "Cargo vcvars x64 initialization differs"),
+        ("C75-missing-msvc-link", lambda d: drop_build_log_line(d, msvc + b"link.exe"), "Cargo MSVC link.exe path differs"),
+        ("C75-missing-msvc-cl", lambda d: drop_build_log_line(d, msvc + b"cl.exe"), "Cargo MSVC cl.exe path differs"),
+        ("C75-wrong-cargo-target", lambda d: change_build_log(d, b"Cargo target: ", b"Wrong Cargo target: "),
+         "Cargo target or host differs"),
+        ("C76-excess-samples", mutation("summary.json", ("records", 0, "resources", "samples"), 1_000_000),
+         "sample count exceeds elapsed time and sleep interval"),
+    ]
 
 
 def raw_copy(root):
@@ -249,6 +284,7 @@ def raw_copy(root):
         (root / name).unlink()
     (root / "validation.json").unlink()
     summary["artifacts"].pop("validation.json")
+    summary.pop("fixture_size_measurement")
     summary["supporting_artifacts"] = {name: summary["supporting_artifacts"][name] for name in SUPPORT}
     write_json(root / "summary.json", summary)
 
@@ -281,6 +317,25 @@ def check_failure_cleanup(parent):
             )
             require(result.returncode != 0 and b"receipt directory must exist and be empty" in result.stderr
                     and not run.exists(), "normal probe entry did not clean up after preflight rejection")
+
+        original_iterdir = type(receipt).iterdir
+
+        def rejected_iterdir(path):
+            if path == receipt:
+                raise PermissionError("injected receipt enumeration failure")
+            return original_iterdir(path)
+
+        run.mkdir()
+        (run / "fixture").mkdir()
+        with patch.object(type(receipt), "iterdir", rejected_iterdir):
+            try:
+                bytes_probe.run_probe(run, receipt)
+            except PermissionError as error:
+                require(str(error) == "injected receipt enumeration failure", str(error))
+            else:
+                raise RuntimeError("injected receipt enumeration failure was accepted")
+        require(not run.exists() and list(receipt.iterdir()) == [marker]
+                and marker.read_bytes() == b"preexisting receipt\n", "permission failure left a run or changed the receipt")
         marker.unlink()
 
         def fail_capture(*_):
@@ -368,6 +423,17 @@ def main():
                 raise RuntimeError(f"raw-{label}: tampered receipt was accepted")
             passed.append("raw-" + label)
 
+        raw_command = [sys.executable, "-B", str(HERE / "verify.py"), "--receipt", str(root),
+                       "--skip-git-status", "--offline-only", "--raw-capture"]
+        for label, mutate, diagnosis in review24_raw_tests():
+            reset()
+            raw_copy(root)
+            mutate(root)
+            result = subprocess.run(raw_command, cwd=REPO, capture_output=True, encoding="utf-8", timeout=240)
+            require(result.returncode == 1 and not result.stdout and diagnosis in result.stderr,
+                    f"{label}: expected raw exit 1 and {diagnosis!r}: {result.stdout!r} {result.stderr!r}")
+            passed.append("raw-" + label)
+
         command = [sys.executable, "-B", str(HERE / "verify.py"), "--receipt", str(source), "--offline-only",
                    "--skip-git-status"]
         result = subprocess.run(command, cwd=REPO, capture_output=True, timeout=240)
@@ -378,7 +444,7 @@ def main():
         require(result.returncode != 0 and b"without optimization" in result.stderr, "optimized verifier accepted")
         passed.append("python-O-rejected")
         check_failure_cleanup(parent)
-        passed.extend(("nonempty-receipt-cleanup", "failed-capture-cleanup"))
+        passed.extend(("nonempty-receipt-cleanup", "failed-capture-cleanup", "C77-preflight-permission-cleanup"))
     require(not Path(temporary).exists(), "regression temporary directory remains")
     print(json.dumps({"status": "ok", "cases": len(passed), "checks": passed, "temporary_removed": True},
                      ensure_ascii=False, sort_keys=True))

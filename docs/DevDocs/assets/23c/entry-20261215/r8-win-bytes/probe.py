@@ -266,7 +266,7 @@ def create_sparse(path, length):
 
 def describe_fixture(fixture):
     kernel = ct.WinDLL("kernel32", use_last_error=True)
-    allocate = prior.api(kernel, "GetCompressedFileSizeW", wt.DWORD, wt.LPCWSTR, ct.POINTER(wt.DWORD))
+    compressed_size = prior.api(kernel, "GetCompressedFileSizeW", wt.DWORD, wt.LPCWSTR, ct.POINTER(wt.DWORD))
     rows = []
     for entry in prior.inventory(fixture):
         path = fixture / entry["name"]
@@ -274,9 +274,10 @@ def describe_fixture(fixture):
         require(stat.S_ISREG(info.st_mode), f"unexpected fixture entry: {path}")
         high = wt.DWORD()
         ct.set_last_error(0)
-        low = allocate(str(path), ct.byref(high))
+        low = compressed_size(str(path), ct.byref(high))
         if low == 0xFFFFFFFF and ct.get_last_error():
             raise ct.WinError(ct.get_last_error())
+        # Keep the receipt field name for the GetCompressedFileSizeW result.
         rows.append(entry | {"allocation_bytes": (high.value << 32) | low, "attributes": info.st_file_attributes,
                              "volume": info.st_dev, "file_id": info.st_ino, "mtime_ns": info.st_mtime_ns})
     return rows
@@ -513,9 +514,9 @@ def capture(run, receipt):
 
 def run_probe(run, receipt):
     require(run.is_dir() and receipt != run and run not in receipt.parents, "invalid run or receipt path")
-    empty_receipt = receipt.is_dir() and not any(receipt.iterdir())
-    summary = None
+    empty_receipt = False
     try:
+        empty_receipt = receipt.is_dir() and not any(receipt.iterdir())
         require(empty_receipt, "receipt directory must exist and be empty")
         summary = capture(run, receipt)
     finally:

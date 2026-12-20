@@ -1,6 +1,6 @@
 # 23C-R8-WIN-BYTES Windows 累计读取边界
 
-在固定 HEAD `6a03dfda744bb80205af922130cb3cdec94069c3` 上，用 Windows 11 x64 `10.0.26300`、Bun 1.4.5、Python 3.12.10 完成累计字节允许侧、缓存命中和超限拒绝，并追加末字节锁对照。实际执行使用 Bun CLI 的正常 build 入口和 `-O0 -sub --obf-seed 1 --json`。采样核对了每次实际 core 的完整路径。 [总收据](summary.json) · [复现命令](commands.md)
+在固定 HEAD `6a03dfda744bb80205af922130cb3cdec94069c3` 上，用 Windows 11 x64 `10.0.26300`、Bun 1.4.5、Python 3.12.10 完成累计字节允许侧、缓存命中和超限拒绝，并追加末字节锁对照。复现时在隔离检出中固定该源码提交，再按索引验证并复制采集脚本。实际执行使用 Bun CLI 的正常 build 入口和 `-O0 -sub --obf-seed 1 --json`。采样核对了每次实际 core 的完整路径。 [总收据](summary.json) · [复现命令](commands.md)
 
 ## 快照、候选与固定输入
 
@@ -13,7 +13,7 @@
 ## 夹具与读取顺序
 
 - 允许侧仅含 `a-sparse.bin`，长度 1,192,409,508 B。它与固定根相加为 2,147,483,648 B。成功构建和缓存命中各执行两轮 `link_identity`，每轮独立新建 inventory 预算，每轮 inventory 各自读取恰好 2 GiB。 [允许侧夹具](bytes-exact.fixture.json) · [命中夹具](bytes-exact-hit.fixture.json)
-- 超限侧依序为 2,147,483,648 B 的 `a-sparse.bin` 和 1 B 的 `z-tail.bin`。稀疏文件以 `FSCTL_SET_SPARSE`、`SetFilePointerEx`、`SetEndOfFile` 创建，两种长度的 NTFS 分配量均为 0 B，尾文件实际分配 1 B。before/after 保存长度、分配量、属性、卷号、文件 ID 和 mtime。 [超限夹具](bytes-over.fixture.json)
+- 超限侧依序为 2,147,483,648 B 的 `a-sparse.bin` 和 1 B 的 `z-tail.bin`。稀疏文件以 `FSCTL_SET_SPARSE`、`SetFilePointerEx`、`SetEndOfFile` 创建，两种长度的稀疏文件 `GetCompressedFileSizeW` 均返回 0 B，普通尾文件返回 1 B。before/after 保存逻辑长度、该 API 的读数（原字段 `allocation_bytes`）、属性、卷号、文件 ID 和 mtime。累计预算使用逻辑长度。REVIEW-24 的独立同型尾文件对照测得 `FILE_STANDARD_INFO.AllocationSize` 为 8 B，归档夹具没有测量此字段。 [超限夹具](bytes-over.fixture.json)
 - 源码先对 entries 排序，再逐文件做 metadata 长度检查并流式哈希。首次稀疏文件长度恰好等于剩余额度，因此按 64 KiB 块读满 2 GiB。额度归零后进行 1 B EOF 探针并得到 EOF，随后尾文件在 metadata 检查处触发 `identity-resource-budget`，早于尾文件的 `File::open` 以及固定根的内容哈希。尾文件的 1 B 内容在此路径上没有读入。4 个固定根的存在性与权限检查可能已在建立搜索根时发生。四份源码 Git blob 摘要写入总收据，verifier 核对检查顺序。
 
 ## Bun CLI 实测
@@ -44,13 +44,13 @@ GetProcessIoCounters 覆盖整个 core，包括工具链预检及其他读取，
 
 ## 核验与文件
 
-`verify.py` 校验 canonical-LF 归档、候选精确字节、Cargo 命令与完整工具链日志、固定根、95 项物料、两轮预算的源码顺序、EXE、身份、缓存、状态链、采样关系、完整预热命令和锁收据。发布收据通过独立保存的原始采集摘要绑定构建与测量数据，README、命令和脚本逐字节比对可信检出。`--raw-capture` 校验脚本实际产生的格式 2 原始收据，支持复用已经清理的 run 路径。格式 1 库存收据及旧 roots 发布收据交给固定 Git blob 校验过的旧 verifier，外层继续检查本批工作区。
+`verify.py` 校验 canonical-LF 归档、候选精确字节、Cargo 命令与完整工具链日志、固定根、95 项物料、两轮预算的源码顺序、EXE、身份、缓存、状态链、采样关系、完整预热命令和锁收据。发布收据通过独立保存的原始采集摘要绑定构建与测量数据，README、命令和脚本逐字节比对可信检出。`--raw-capture` 校验脚本实际产生的格式 2 原始收据，支持复用已经清理的 run 路径。采集时读取候选 core 验证 PE32+ x86_64 和嵌入清单。离线核验检查 core 记录的架构、容纳 PE 头和候选清单所需的最小尺寸，以及构建、用例和嵌入身份之间的摘要关系。已知归档 core 的同一摘要还绑定其原始尺寸。两种模式都检查 x64 vcvars、MSVC link/cl 路径、Cargo 退出和采样次数上限。格式 1 库存收据及旧 roots 发布收据交给固定 Git blob 校验过的旧 verifier，外层继续检查本批工作区。
 
 Windows live 核验通过。WSL 执行相同离线检查，Windows 实盘检查记为 not_run。WSL 默认工作区 Git diff 曾在 NTFS 挂载上超出 180 s，后续 WSL 命令显式使用 `--skip-git-status`，工作区由 Windows 完整核验。macOS 实际执行为 not_run，Windows 实盘校验在非 Windows 主机上不适用。
 
-`verify-regressions.py` 在 Windows 和 WSL 上各通过 97 项检查，输出 `status=ok, cases=97, temporary_removed=true`。反例重算索引后再核验，覆盖重复键、候选顺序、字节 off-by-one、稀疏分配量、尾文件顺序、锁位置及故障码、构建与预热命令、请求换位、读量、进程采样、缓存与 EXE mtime、未绑定日志、发布与原始采集模式，以及异常路径清理。两端发布核验均为 `status=ok, cases=4, artifacts_hashed=33, supporting_artifacts_hashed=8`。Windows 旧库存格式 1 和 roots 格式 2 兼容核验均为 `status=ok`。
+`verify-regressions.py` 在 Windows 和 WSL 上各通过 109 项检查，输出 `status=ok, cases=109, temporary_removed=true`。反例重算索引后再核验，覆盖重复键、候选顺序、字节 off-by-one、稀疏分配量、尾文件顺序、锁位置及故障码、构建与预热命令、请求换位、读量、进程采样、缓存与 EXE mtime、未绑定日志、发布与原始采集模式，以及异常路径清理。两端发布核验均为 `status=ok, cases=4, artifacts_hashed=33, supporting_artifacts_hashed=8`。Windows 旧库存格式 1 和 roots 格式 2 兼容核验均为 `status=ok`。
 
-`check:docs`、`check:usedocs`、`check:layout` 均 exit 0，stdout 为 `通过：未发现 A0 规则问题。`。Git diff 检查、逐个新文件空白检查、Windows 和 WSL 的 py_compile 均 exit 0，输出为空，临时 pyc 目录随即清除。 [门禁输出](validation.json)
+`check:docs`、`check:usedocs`、`check:layout` 均 exit 0，stdout 为 `通过：未发现 A0 规则问题。`。普通 `git diff --check` 与两平台 `py_compile` 均 exit 0，输出为空，临时 pyc 目录随即清除。逐文件 `git diff --no-index --check` 的通过口径为每份文件 exit 1、stdout/stderr 均为空。 [门禁输出](validation.json)
 
 所有证据均小于 1 MiB、UTF-8/LF，最大文件为 EXE gzip+base64 的 869,407 B。索引拒绝额外、缺失或未绑定文件。 [证据索引](summary.json)
 
@@ -69,4 +69,4 @@ Windows live 核验通过。WSL 执行相同离线检查，Windows 实盘检查�
 
 有效 run `D:/Temp/xiao-r8-win-bytes-23c80001` 的夹具、快照、tar、core、隔离 target、CLI 工作目录、缓存和 scratch 已删除，清理收据逐项记录路径。前次目录 `xiao-r8-win-bytes-c23b7a15` 在有效重建前已由原 prepare 进程清除，缺少成功收据，该次计入失败尝试。本批归档最终构建与实际调用，完整预热保存在 summary。初轮及最终原始 receipt 副本、门禁中转 JSON、回归临时目录均在归档后清除。 [清理收据](cleanup.json)
 
-其余 not_run 为 `-fla`、RSS 硬上界和 deadline / 阻塞 I/O 可抢占性。probe 在非空 receipt 拒绝及采集异常时均清除隔离 run，非空 receipt 原文件保留，summary 仅在全部采集成功且清理后生成。回归同时检查函数入口和 Windows 实际脚本入口的清理行为。为补齐这项保证，初轮采集后重新构建并重跑全部用例，最终归档采用加固后的脚本与实际数据。本批 Git 状态检查限定新增 r8-win-bytes 与既有 .codex-tmp。产品及旧证据逐项由 Git 核对。本次无 commit/push。
+其余 not_run 为 `-fla`、RSS 硬上界和 deadline / 阻塞 I/O 可抢占性。probe 在非空 receipt、预检目录读取异常及采集异常时均清除隔离 run，已有 receipt 文件保留，summary 仅在全部采集成功且清理后生成。回归同时检查函数入口和 Windows 实际脚本入口的清理行为。为补齐这项保证，初轮采集后重新构建并重跑全部用例，最终归档采用加固后的脚本与实际数据。FIX24 核验允许本证据目录的工作树变更、复审两文件既有的未暂存改动与 `.codex-tmp/`。产品及旧证据逐项由 Git 核对。本次无 commit/push。

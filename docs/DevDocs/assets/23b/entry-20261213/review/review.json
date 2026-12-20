@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "8a7a4259066cd478395cb97c39f3c5c4a8d47242",
+  "reviewed_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL verified three archived cases and met all 63 regression expectations on each platform. The 30 original artifacts match d10240ba byte for byte. Both platforms accepted the independent same-path raw control with the changed warmup duration. C73 is closed. The review found no new issues in the changed scope. R8 remains partially closed.",
+  "observation_delta": "Windows and WSL verified four archived byte-boundary cases and completed the same 97 regression checks on each platform. Windows verified 665 fixed-root files, 95 materials and Runtime, and independently ran the recovered EXE. Six findings concern acquisition reproducibility, raw receipt checks, exceptional cleanup and evidence wording. The archived Windows SUB receipts are restricted 23C evidence. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. Windows cumulative read and lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. C74-C79 track acquisition reproducibility, raw build and sample checks, exceptional cleanup, and evidence wording. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -6167,6 +6167,66 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50583746054"
       }
+    },
+    {
+      "review": "23C-REVIEW-24",
+      "date": "2026-12-20",
+      "reviewed_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "8a7a4259066cd478395cb97c39f3c5c4a8d47242",
+      "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL verified four archived byte-boundary cases and completed the same 97 regression checks on each platform. Windows verified 665 fixed-root files, 95 materials and Runtime, and independently ran the recovered EXE. Six findings concern acquisition reproducibility, raw receipt checks, exceptional cleanup and evidence wording. The archived Windows SUB receipts are restricted 23C evidence. R8 remains partially closed.",
+      "findings_closed": [],
+      "findings_opened": [
+        "C74",
+        "C75",
+        "C76",
+        "C77",
+        "C78",
+        "C79"
+      ],
+      "remaining_medium": [
+        "C74",
+        "C75"
+      ],
+      "remaining_low": [
+        "C76",
+        "C77",
+        "C78",
+        "C79"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C74": "open",
+        "C75": "open",
+        "C76": "open",
+        "C77": "open",
+        "C78": "open",
+        "C79": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50601148185,
+        "head_sha": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50601148185"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6259,7 +6319,8 @@
     "93090dbf",
     "d10240ba",
     "cdd004f8",
-    "8a7a4259"
+    "8a7a4259",
+    "ba08eea7"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -7556,6 +7617,100 @@
       "assessment": "Publication still binds the candidate core metadata, full Cargo logs, warmup and resource samples to d10240ba. The raw-capture mode checks the probe file set, indexed digests, trusted checkout scripts, and per-capture build, identity and sampling records regardless of run_dir. Both platforms accepted the reused-path control. Publication with a changed warmup or with --raw-capture was rejected, as were raw script, digest and identity mismatches.",
       "reassessed_at_head": "8a7a4259066cd478395cb97c39f3c5c4a8d47242",
       "reassessed_scope": "commit"
+    },
+    {
+      "id": "C74",
+      "severity": "medium",
+      "status": "open",
+      "type": "capture_command_checkout_prerequisite",
+      "location": "r8-win-bytes/commands.md:5-9; prepare.py:96-98; probe.py:454-456",
+      "condition": "The capture commands assume both the new scripts and the exact pinned checkout are present. The pinned parent commit does not contain the scripts.",
+      "minimal_repro": "Run the documented prepare.py entry on ba08eea7 and check the script path in Git at 6a03dfda.",
+      "observed": "Windows prepare exited 1 with 'prepare must run at the pinned checkout' before creating the run directory. Git returned 128 for the script path at 6a03dfda.",
+      "impact": "A clean checkout of the reviewed commit cannot start the advertised acquisition. The documented command needs an additional checkout and script setup.",
+      "suggested_fix": "Document the isolated pinned checkout with the capture scripts supplied at the expected paths, or accept a checkout proven to have identical production inputs and record its actual HEAD.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+    },
+    {
+      "id": "C75",
+      "severity": "medium",
+      "status": "open",
+      "type": "raw_capture_build_record_validation",
+      "location": "r8-win-bytes/verify.py:125-166,323-324,480-485; verify-regressions.py:189,354-369",
+      "condition": "Raw mode checks positive core size and matching receipt copies. Its Cargo parser allows the vcvars initialization and resolved linker/compiler path lines to be absent.",
+      "minimal_repro": "In separate raw-layout copies, record a 1-byte x64 core in all metadata, or remove the vcvars initialization and MSVC link/cl path lines. Recompute the log index entry.",
+      "observed": "Windows verify.py --raw-capture exited 0 with live=ok for the one-byte core. The raw verifier also accepted the missing toolchain lines. Publication rejected the missing-lines copy at its fixed capture digest. The built-in coherent-core-size case also relies on that digest.",
+      "impact": "Fresh raw receipts can certify impossible core metadata or incomplete toolchain logs. The archived publication binds the original values.",
+      "suggested_fix": "Check PE-compatible core size and required setup/path records in raw mode. Cover both with raw regression cases.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+    },
+    {
+      "id": "C76",
+      "severity": "low",
+      "status": "open",
+      "type": "raw_sampling_elapsed_consistency",
+      "location": "r8-win-bytes/verify.py:335,480-485; r8-win-roots/verify.py:271-276; r8-win-bytes/probe.py:102-128",
+      "condition": "Raw resource checks require a positive sample count and 25 ms configured sleep. They omit the relationship between count and elapsed time.",
+      "minimal_repro": "Set the first raw record to 1000000 samples while retaining the original 48.078 s and 25 ms sleep.",
+      "observed": "The Windows raw verifier returned ok. Publication rejected the record at the fixed capture digest. One million iterations with 25 ms sleep would require about 25000 s.",
+      "impact": "An internally impossible sampling record can pass verification of a fresh capture.",
+      "suggested_fix": "Check a conservative elapsed lower bound from the count and configured sleep, with allowance for timing precision. Add a raw-mode case.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+    },
+    {
+      "id": "C77",
+      "severity": "low",
+      "status": "open",
+      "type": "probe_cleanup_before_try",
+      "location": "r8-win-bytes/probe.py:514-524; verify-regressions.py:256-303",
+      "condition": "The receipt directory enumeration occurs before the cleanup try/finally.",
+      "minimal_repro": "Use a fresh valid run and a separate receipt directory that raises PermissionError during enumeration.",
+      "observed": "The Windows control injected PermissionError at Path.iterdir with real isolated directories. The call raised and left the run present. The receipt sentinel survived. The review removed the test directory.",
+      "impact": "A receipt ACL or filesystem error can strand a prepared run and its build tree. The archived run and the tested nonempty-receipt and in-capture failure paths cleaned up.",
+      "suggested_fix": "Guard receipt inspection with cleanup after validating the run/path relationship. Cover an enumeration failure.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+    },
+    {
+      "id": "C78",
+      "severity": "low",
+      "status": "open",
+      "type": "per_file_whitespace_exit_status",
+      "location": "r8-win-bytes/README.md:53; commands.md:68; validation.json; verify.py:415-428",
+      "condition": "The archived validation claims exit 0 for the documented git diff --no-index --check against /dev/null.",
+      "minimal_repro": "Run the exact command on the 42 committed evidence files and an isolated trailing-space control.",
+      "observed": "Git 2.56.1.windows.2 returned 1 with empty stdout/stderr for all 42 additions, including the empty files. The control returned 3 with a diagnostic. The ordinary reviewed-commit git diff --check returned 0.",
+      "impact": "The per-file receipt exit value cannot be reproduced on this host by the documented invocation. The files passed whitespace inspection.",
+      "suggested_fix": "Record the native exit and diagnostics or explicitly document and record a normalized status.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
+    },
+    {
+      "id": "C79",
+      "severity": "low",
+      "status": "open",
+      "type": "tail_file_allocation_metric",
+      "location": "r8-win-bytes/README.md:16; probe.py:267-295; bytes-over.fixture.json",
+      "condition": "The README calls the ordinary tail file's GetCompressedFileSizeW value its actual NTFS allocation.",
+      "minimal_repro": "Create the documented 1-byte non-sparse tail on D: and compare GetCompressedFileSizeW with FILE_STANDARD_INFO.",
+      "observed": "The collector returned 1 B for the tail. FILE_STANDARD_INFO reported EndOfFile=1 B and AllocationSize=8 B on the independent fixture. Both measures reported 0 B for the sparse control.",
+      "impact": "The archive verifies a 1-byte logical tail. The API value does not establish its historical allocation size.",
+      "suggested_fix": "Label the recorded API value or collect FILE_STANDARD_INFO.AllocationSize for allocation claims.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "references": [
+        "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew",
+        "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info"
+      ]
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -7643,7 +7798,13 @@
     "C70": "closed",
     "C71": "closed",
     "C72": "closed",
-    "C73": "closed"
+    "C73": "closed",
+    "C74": "open",
+    "C75": "open",
+    "C76": "open",
+    "C77": "open",
+    "C78": "open",
+    "C79": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -7701,7 +7862,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Accept the archived WSL r8-admit, Windows r8-win-inventory and Windows r8-win-roots receipts for restricted 23C evidence. Continue Windows cumulative read and lookup CLI, macOS R8 CLI, script-reference and native input bounds, and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
+    "23C": "Accept the archived WSL r8-admit, Windows r8-win-inventory, Windows r8-win-roots and Windows r8-win-bytes receipts for restricted 23C evidence. Continue Windows lookup CLI, macOS R8 CLI, script-reference and native input bounds, and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
   },
   "final_23c_review": {
     "inputs": {
@@ -19183,6 +19344,342 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50583746054"
+    }
+  },
+  "r8_windows_bytes_cli_reassessment": {
+    "review": "23C-REVIEW-24",
+    "date": "2026-12-20",
+    "reviewed_head": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "8a7a4259066cd478395cb97c39f3c5c4a8d47242",
+    "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+    "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes",
+      "only_added_files": 42,
+      "parent_tree_unchanged_outside_receipt_dir": true,
+      "worktree_receipt_matches_git_blobs": true,
+      "product_files_modified": false,
+      "previous_evidence_modified": false,
+      "source_files_checked_in_archive": 894,
+      "candidate_only_prepends_fixture_root": true,
+      "fixed_roots_byte_exact_to_pinned_inventory": true,
+      "receipt_files": 42,
+      "receipt_total_bytes": 1662000,
+      "largest_file": {
+        "name": "artifact-exact.exe.gz.b64",
+        "bytes": 869407
+      },
+      "all_files_below_one_mib": true,
+      "utf8_no_bom_no_cr": true,
+      "lf_terminated": 28,
+      "empty": 8,
+      "canonical_json_without_final_lf": 6
+    },
+    "archived_artifact": {
+      "exit": 0,
+      "bytes": 1373184,
+      "sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "temporary_removed": true,
+      "machine": "x86_64 PE32+",
+      "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+      "independent_windows_exe_smoke": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "archive_sha256": "967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73",
+          "artifacts_hashed": 33,
+          "batch": "23C-R8-WIN-BYTES",
+          "cases": 4,
+          "core_sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+          "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+          "fixed_totals": {
+            "bytes": 955074140,
+            "depth": 1,
+            "directories": 3,
+            "files": 665,
+            "nodes": 668
+          },
+          "git_worktree": "ok",
+          "head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+          "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+          "live": {
+            "cleanup_verified": true,
+            "fixed_files_hashed": 665,
+            "materials_hashed": 95,
+            "status": "ok"
+          },
+          "mode": "publication",
+          "offline": {
+            "status": "ok"
+          },
+          "status": "ok",
+          "supporting_artifacts_hashed": 8
+        },
+        "regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 97,
+          "unique_checks": 97,
+          "temporary_removed": true
+        },
+        "legacy_inventory": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 6
+        },
+        "legacy_roots": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 3
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify_args": [
+          "--skip-git-status"
+        ],
+        "verify": {
+          "exit": 0,
+          "archive_sha256": "967fb0244d82dd4b69379c07c200846d9cca87585ef7d447c02547415434dd73",
+          "artifacts_hashed": 33,
+          "batch": "23C-R8-WIN-BYTES",
+          "cases": 4,
+          "core_sha256": "6192bf2407b83bcfcf4a84f288282001023d0951f774b27b442e1a37413ad40b",
+          "exe_sha256": "1c64bb2146ecb42362f8452875191a5e5cb1fa5b80c9ec4a434b9f7531669321",
+          "fixed_totals": {
+            "bytes": 955074140,
+            "depth": 1,
+            "directories": 3,
+            "files": 665,
+            "nodes": 668
+          },
+          "git_worktree": "not_run",
+          "head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+          "identity_sha256": "b6670f4944b11d13b29b0d7a1bd010917f2237012763939456eb62bbf5e0980c",
+          "live": {
+            "reason": "Windows paths, allocation and cleanup checks require Windows",
+            "status": "not_run"
+          },
+          "mode": "publication",
+          "offline": {
+            "status": "ok"
+          },
+          "status": "ok",
+          "supporting_artifacts_hashed": 8
+        },
+        "regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 97,
+          "unique_checks": 97,
+          "temporary_removed": true
+        }
+      },
+      "regressions": {
+        "same_ordered_checks": true,
+        "receipt_mutations_publication": 81,
+        "receipt_mutations_raw": 8,
+        "rejected_mode_or_optimization": 2,
+        "positive_verifications": 4,
+        "cleanup_scenarios": 2,
+        "windows_nonempty_receipt_cli_entry_exercised": true,
+        "wsl_nonempty_receipt_function_entry_exercised": true
+      }
+    },
+    "evidence_assessment": {
+      "fixed_root_files_hashed_live": 665,
+      "fixed_materials_hashed_live": 95,
+      "runtime_hashed_live": true,
+      "fixture_exact_bytes": 1192409508,
+      "fixed_root_bytes": 955074140,
+      "inventory_budget_bytes": 2147483648,
+      "over_tail_bytes": 1,
+      "exact_and_hit_inventory_rounds_per_case": 2,
+      "cache_hit_exe_mtime_advance_ns": 5459069400,
+      "rejections_preserved_exe_identity_and_cache": true,
+      "windows_last_byte_lock_recreated": true,
+      "last_byte_lock_offset": 2147483647,
+      "last_byte_lock_winerror": 33,
+      "minimum_successful_stream_bytes_before_locked_block": 2147418112,
+      "estimated_sample_interval_ms_range": [
+        61.876,
+        63.325
+      ],
+      "core_io_scope": "whole observed process",
+      "capture_anchor": "A SHA-256 constant in the reviewed verifier matches the canonical archived raw summary and its artifact digest index.",
+      "original_raw_receipt_available": false,
+      "independent_candidate_build_or_bun_byte_matrix_rerun": false,
+      "windows_path_specific_kernel_trace": "not_run"
+    },
+    "independent_controls": {
+      "raw_copy": {
+        "exit": 0,
+        "artifacts_hashed": 32,
+        "supporting_artifacts_hashed": 4,
+        "windows_live": "ok"
+      },
+      "raw_one_byte_core": {
+        "exit": 0,
+        "windows_live": "ok"
+      },
+      "raw_missing_toolchain_output": {
+        "raw_status": "ok",
+        "publication_diagnostic": "published capture differs from the trusted capture digest"
+      },
+      "raw_impossible_sample_count": {
+        "raw_status": "ok",
+        "publication_diagnostic": "published capture differs from the trusted capture digest"
+      },
+      "prepare_from_reviewed_commit": {
+        "exit": 1,
+        "diagnostic": "prepare must run at the pinned checkout",
+        "run_path_absent": true
+      },
+      "receipt_enumeration_error": {
+        "simulated": true,
+        "run_left_by_probe": true,
+        "sentinel_preserved": true,
+        "run_removed_by_review": true
+      },
+      "ntfs_tail_metric": {
+        "get_compressed_file_size_bytes": 1,
+        "file_standard_info_allocation_bytes": 8,
+        "fixture_recreated": true
+      }
+    },
+    "documentation": {
+      "local_links": 25,
+      "all_local_links_resolve": true,
+      "archived_verification_commands_match": true,
+      "reported_archived_values_cross_checked": true,
+      "acquisition_checkout_prerequisite_missing": true
+    },
+    "cleanup": {
+      "windows_absent_recorded_paths": [
+        "D:/Temp/xiao-r8-win-bytes-23c80001",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/fixture",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/source",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/source.tar",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/target/debug/xiao-core.exe",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/target",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/cli",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/cli/.xiao-cache",
+        "D:/Temp/xiao-r8-win-bytes-23c80001/tmp",
+        "D:/Temp/xiao-r8-win-bytes-c23b7a15",
+        "D:/Temp/xiao-r8-bytes-final-receipt-23c80001"
+      ],
+      "regression_control_and_syntax_temps_removed": true,
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "modified_worktree_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "git_version": "2.56.1.windows.2",
+        "files": 42,
+        "native_exit_per_file": 1,
+        "diagnostics": 0,
+        "trailing_whitespace_control_exit": 3
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings": {
+      "C74": {
+        "severity": "medium",
+        "status": "open",
+        "observed": "Windows prepare exited 1 with 'prepare must run at the pinned checkout' before creating the run directory. Git returned 128 for the script path at 6a03dfda."
+      },
+      "C75": {
+        "severity": "medium",
+        "status": "open",
+        "observed": "Windows verify.py --raw-capture exited 0 with live=ok for the one-byte core. The raw verifier also accepted the missing toolchain lines. Publication rejected the missing-lines copy at its fixed capture digest. The built-in coherent-core-size case also relies on that digest."
+      },
+      "C76": {
+        "severity": "low",
+        "status": "open",
+        "observed": "The Windows raw verifier returned ok. Publication rejected the record at the fixed capture digest. One million iterations with 25 ms sleep would require about 25000 s."
+      },
+      "C77": {
+        "severity": "low",
+        "status": "open",
+        "observed": "The Windows control injected PermissionError at Path.iterdir with real isolated directories. The call raised and left the run present. The receipt sentinel survived. The review removed the test directory."
+      },
+      "C78": {
+        "severity": "low",
+        "status": "open",
+        "observed": "Git 2.56.1.windows.2 returned 1 with empty stdout/stderr for all 42 additions, including the empty files. The control returned 3 with a diagnostic. The ordinary reviewed-commit git diff --check returned 0."
+      },
+      "C79": {
+        "severity": "low",
+        "status": "open",
+        "observed": "The collector returned 1 B for the tail. FILE_STANDARD_INFO reported EndOfFile=1 B and AllocationSize=8 B on the independent fixture. Both measures reported 0 B for the sparse control."
+      }
+    },
+    "findings_closed": [],
+    "new_findings": [
+      "C74",
+      "C75",
+      "C76",
+      "C77",
+      "C78",
+      "C79"
+    ],
+    "remaining_medium": [
+      "C74",
+      "C75"
+    ],
+    "remaining_low": [
+      "C76",
+      "C77",
+      "C78",
+      "C79"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50601148185,
+      "head_sha": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50601148185"
     }
   }
 }

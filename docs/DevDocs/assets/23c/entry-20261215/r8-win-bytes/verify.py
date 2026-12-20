@@ -28,16 +28,26 @@ from probe import (
 )
 
 CAPTURE_SHA256 = "72aa6e28de691531e721b7ed67883a26f18aa7d45a5d85151434543d7f924058"
+EVIDENCE_HEAD = "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0"
 DOCS = {"README.md", "commands.md"}
 PUBLISHED_SUPPORT = set(SUPPORT) | DOCS | {"verify.py", "verify-regressions.py"}
 RECEIPT_PATH = HERE.relative_to(REPO).as_posix()
+REVIEW_PATH = "docs/DevDocs/assets/23b/entry-20261213/review"
+REVIEW_FILES = {f"{REVIEW_PATH}/{name}" for name in ("README.md", "review.json")}
 INVENTORY_PATH = previous.INVENTORY_PATH
+# DOS header, PE signature, COFF header, PE32+ fixed optional header and one section header.
+PE32_PLUS_MIN_HEADERS = 64 + 4 + 20 + 112 + 40
+FIXTURE_SIZE_MEASUREMENT = {
+    "bytes": "Logical file length used by the cumulative inventory byte budget.",
+    "allocation_bytes": "GetCompressedFileSizeW returned 1 B for z-tail.bin.",
+    "tail_file_standard_info_allocation_size": "not_run in the original capture",
+}
 GATES = {
     "check:docs": "bun run check:docs",
     "check:usedocs": "bun run check:usedocs",
     "check:layout": "bun run check:layout",
     "diff-check": "git diff --check",
-    "new-evidence-diff-check": "git diff --no-index --check",
+    "new-evidence-diff-check": "git -c core.safecrlf=false diff --no-index --check -- /dev/null <file>",
     "py_compile": "python -B - (py_compile with temporary cfile paths on D:)",
     "py_compile-wsl": "python3 -B - (py_compile with temporary cfile paths on D:)",
 }
@@ -103,9 +113,10 @@ def check_git(skip_git_status=False):
         return "not_run"
     git(REPO, "-c", "core.safecrlf=false", "diff", "--quiet", "--no-ext-diff", checkout, "--", *prior.PRODUCTION_INPUTS)
     lines = git(REPO, "status", "--porcelain=v1", "--untracked-files=normal", "--no-renames").decode().splitlines()
-    require(all(line == "?? .codex-tmp/" or
-                (line[:3] in {"?? ", " A ", "A  "} and line[3:].startswith(RECEIPT_PATH + "/"))
-                for line in lines), f"unexpected Git status entries: {lines}")
+    unexpected = [line for line in lines
+                  if line != "?? .codex-tmp/" and not line[3:].startswith(f"{RECEIPT_PATH}/")
+                  and not (line.startswith(" M ") and line[3:] in REVIEW_FILES)]
+    require(not unexpected, f"unexpected Git status entries: {unexpected}")
     return "ok"
 
 
@@ -127,8 +138,10 @@ def check_build(files, summary):
             and PureWindowsPath(command[0]).is_absolute()
             and PureWindowsPath(command[0]).name.lower() == "cmd.exe"
             and command[1:] == ["/d", "/c", windows(f"{run}/build.cmd")], "Cargo launcher differs")
-    require(positive(build["elapsed_seconds"]) and base.digest(build["core_sha256"])
-            and positive(build["core_bytes"], int), "invalid Cargo duration or core metadata")
+    require(positive(build["elapsed_seconds"]) and base.digest(build["core_sha256"]),
+            "invalid Cargo duration or core digest")
+    require(type(build["core_bytes"]) is int and build["core_bytes"] >= PE32_PLUS_MIN_HEADERS + len(candidate),
+            "candidate core size cannot hold PE32+ headers and the embedded manifest")
     same(build, {
         "checkout_head": HEAD, "archive_sha256": sha(archive_raw), "snapshot_files_checked": source_files,
         "manifest_sha256": sha(candidate), "command": command, "argv": prior.CARGO_ARGS,
@@ -141,11 +154,22 @@ def check_build(files, summary):
     require(files[BUILD_COMMAND] == build_script(run, sha(archive_raw), sha(candidate)), "Cargo command bytes differ")
     header, separator, output = files[BUILD_LOG].partition(b"\n")
     require(separator and header + separator == build_log_header(build), "Cargo log header differs")
-    lines = output.decode("utf-8").splitlines()
+    text = output.decode("utf-8")
+    lines = text.splitlines()
     markers = [f"source_head {HEAD}", "candidate_roots 5", f"snapshot_sha256 {sha(archive_raw)}",
                f"candidate_manifest_sha256 {sha(candidate)}"]
     require(lines[:4] == markers and all(lines.count(marker) == 1 for marker in markers), "Cargo log binding differs")
-    same(prior.parse_build_log(output.decode("utf-8")), base.SDK, "Cargo toolchain")
+    same(prior.parse_build_log(text), base.SDK, "Cargo toolchain")
+    initialized = "[vcvarsall.bat] Environment initialized for: 'x64'"
+    require(lines.count(initialized) == 1, "Cargo vcvars x64 initialization differs")
+    msvc = PureWindowsPath(previous.VCVARS.as_posix()).parents[2]
+    tool_dir = msvc / "Tools" / "MSVC" / base.SDK["vctools"] / "bin" / "Hostx64" / "x64"
+    positions = [lines.index(initialized)]
+    for tool in ("link.exe", "cl.exe"):
+        path = str(tool_dir / tool)
+        require(lines.count(path) == 1, f"Cargo MSVC {tool} path differs")
+        positions.append(lines.index(path))
+    require(positions == sorted(positions), "Cargo vcvars and MSVC tool order differs")
     require(lines.count("Cargo target: " + windows(f"{run}/target")) == 1
             and lines.count("host: x86_64-pc-windows-msvc") == 1, "Cargo target or host differs")
     require([line.strip() for line in lines if line.lstrip().startswith("cargo_exit")] == ["cargo_exit 0"]
@@ -333,7 +357,11 @@ def check_case(files, summary, manifest, row, artifact, payload, machine, identi
         "XIAO_CORE_PATH": core, REQUEST_ENV: req_id,
     }, f"{case} environment")
     base.check_resources(row, bun, core, None)
-    core_rows = [proc for proc in row["resources"]["processes"] if proc["exe"].lower() == "xiao-core.exe"]
+    resources = row["resources"]
+    # Allow one extra sample for the first unslept iteration and elapsed-time rounding.
+    max_samples = math.ceil(row["elapsed_seconds"] * 1000 / resources["sleep_ms"]) + 1
+    require(resources["samples"] <= max_samples, f"{case}: sample count exceeds elapsed time and sleep interval")
+    core_rows = [proc for proc in resources["processes"] if proc["exe"].lower() == "xiao-core.exe"]
     require(len(core_rows) == 1, f"{case}: expected one observed core")
     minimum = {"bytes-exact": 2 * BYTE_LIMIT, "bytes-exact-hit": 2 * BYTE_LIMIT,
                "bytes-over": BYTE_LIMIT, "bytes-over-locked": BYTE_LIMIT - BLOCK}[case]
@@ -420,7 +448,9 @@ def check_validation(files):
     same(sorted(report["commands"]), sorted(GATES), "validation command set")
     for name, command in GATES.items():
         row = report["commands"][name]
-        same(row, {"argv": command, "exit": 0, "stdout": row["stdout"], "stderr": row["stderr"]}, f"{name} gate")
+        exit_code = 1 if name == "new-evidence-diff-check" else 0
+        same(row, {"argv": command, "exit": exit_code, "stdout": row["stdout"], "stderr": row["stderr"]},
+             f"{name} gate")
         if name.startswith("check:"):
             require(row["stdout"] == "通过：未发现 A0 规则问题。\n"
                     and row["stderr"] == f"$ bun tools/repo-check/src/cli.ts {name.split(':')[1]}\n", f"{name}: gate output")
@@ -477,12 +507,19 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
     same(over["after"], locked["before"], "over-to-lock state")
     same(locked["before"], locked["after"], "lock protection")
     check_cleanup(files, summary)
+    original_capture = unique_json(blob(f"{RECEIPT_PATH}/summary.json", EVIDENCE_HEAD))
     if publication:
         check_validation(files)
+        same(summary["fixture_size_measurement"], FIXTURE_SIZE_MEASUREMENT, "fixture size measurement")
         captured = copy.deepcopy(summary)
         captured["artifacts"].pop("validation.json")
-        captured["supporting_artifacts"] = {name: captured["supporting_artifacts"][name] for name in SUPPORT}
+        captured.pop("fixture_size_measurement")
+        captured["supporting_artifacts"] = {name: original_capture["supporting_artifacts"][name] for name in SUPPORT}
         require(sha(prior.canonical(captured)) == CAPTURE_SHA256, "published capture differs from the trusted capture digest")
+    archived_build = original_capture["build"]
+    if build["core_sha256"] == archived_build["core_sha256"]:
+        fields = ("core_bytes", "core_machine", "manifest_sha256")
+        same([build[name] for name in fields], [archived_build[name] for name in fields], "known core metadata")
     live = ({"status": "not_run", "reason": "offline-only requested"} if offline_only
             else check_live(summary, manifest, fixed, identity))
     return {

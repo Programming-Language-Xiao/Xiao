@@ -36,8 +36,8 @@
       "stderr": ""
     },
     "new-evidence-diff-check": {
-      "argv": "git diff --no-index --check",
-      "exit": 0,
+      "argv": "git -c core.safecrlf=false diff --no-index --check -- /dev/null <file>",
+      "exit": 1,
       "stdout": "",
       "stderr": ""
     },
