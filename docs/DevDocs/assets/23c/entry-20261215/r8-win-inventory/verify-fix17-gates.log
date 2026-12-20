@@ -1,0 +1,35 @@
+$ windows commands.md py_compile block
+3.12.10 py_compile: ok; no xiao-pycheck.pyc, temporary directory or __pycache__
+exit=0
+
+$ wsl commands.md py_compile block
+3.14.4 py_compile: ok; no xiao-pycheck.pyc, temporary directory or __pycache__
+exit=0
+
+$ Windows request-id.ts preload with existing 23c4a-core.exe and fixed library directories
+core=D:\Temp\23c4a-core.exe; exit=0; request_id=build-f17ecafe-baseline-miss
+{"type":"result","request_id":"build-f17ecafe-baseline-miss","operation":"build","exit_code":0,"exit_name":"success","diagnostics":[],"report":null,"events":[],"metrics":null,"value":{"kind":"obfuscation","value":"{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"c9fcb9884f87e42fb5b1afc8f63160007da4992045a6d4f8e60588f6ecd8643d\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"},"artifact":null}
+published smoke artifact; executable exit=0 stdout=310a
+temporary smoke directory removed
+exit=0
+
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:usedocs
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+$ bun run check:layout
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+$ git diff --check
+exit=0
+
+$ git diff --cached --check
+exit=0

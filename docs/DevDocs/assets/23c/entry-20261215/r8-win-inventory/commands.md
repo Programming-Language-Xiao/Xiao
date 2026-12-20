@@ -1,7 +1,7 @@
 # 复现命令
 
-在 `codex/23a-ollvm-probe` 分支使用包含 FIX16 的检出或工作树，从仓库根目录执行。
-`d9ef20cb` 提供归档收据和初版脚本，复跑时使用 FIX16 的四份脚本。`23fb94a5` 固定生产快照，
+在 `codex/23a-ollvm-probe` 分支使用包含 FIX17 的检出或工作树，从仓库根目录执行。
+`d9ef20cb` 提供原始收据和初版脚本，`a0a101b4` 提供 FIX16 的归档日志。`23fb94a5` 固定生产快照，
 候选 core 始终由该提交归档构建。当前提交与收据中的 `checkout_head` 都须通过固定生产输入的 Git 差异检查。
 
 ## 1. 隔离快照与候选 core 构建（Windows x64）
@@ -43,8 +43,10 @@ clang 编译链接、rustc native-static-libs 探测），随后用真实 Bun CL
 `XIAO_CLANG`/`XIAO_LLVM_AS`/`XIAO_LLC`/`XIAO_OPT` 取 `windows.json` 固定路径、
 `XIAO_HOME` 位于隔离工作目录，`TEMP`/`TMP` 指向 `$run/tmp`。探针要求 `$capture` 是运行根以外的空目录。
 探针负责清理传入的隔离运行根，包括预检失败。进入用例记录阶段后，探针还写出 `cleanup.json`。
-新收据采用格式 2，记录实际 `checkout_head`、每例 CLI 请求 ID 和进程数量，并复制及索引四份执行脚本。
-既有回执目录请直接传给 `verify.py --receipt`。仓库内的格式 1 已归档收据可按下一节直接核验。
+新收据采用格式 2。探针在启动 Bun 前按运行目录后缀和用例名生成请求 ID，并通过 `request-id.ts`
+预加载脚本将它写入实际发出的构建请求。探针记录实际 `checkout_head`、预设请求 ID 和进程数量，
+并复制和索引所用脚本。`verify.py --receipt` 可核验带这些记录的格式 2 收据。
+仓库内的格式 1 归档收据沿用原始 CLI stdout，可按下一节直接核验。
 
 注意：Windows Bun CLI 对 `-o sub-iterator` 原样写入 `sub-iterator`（不追加 `.exe`），产物是
 PE32+ x86_64 可执行文件；旧证据 r8-revalidate-v2 的探针用 `-o ...candidate.exe`。本批按要求命令
@@ -61,7 +63,8 @@ python -B "$scripts/verify-regressions.py"
 `verify.py` 在 Windows 上重算 Git 归档/清单/固定根实际库存（668 节点、665 文件、955,074,140 B）、
 95 个固定物料、Runtime 与 665 个固定文件 SHA-256，并确认临时运行目录已删除；在 WSL 上运行时，
 这些 Windows 本机实盘检查显式报告 `live.status=not_run`，离线核验结果单独记录为 `offline.status=ok`。
-历史工作树清单摘要按原记录校验，当前清单可采用与固定 blob 等价的 LF 或 CRLF 字节。
+格式 1 的历史工作树 CRLF 清单摘要与 `d9ef20cb` 中的记录逐值比对。当前检出可采用
+与固定 blob 等价的 LF 或 CRLF 字节。
 
 WSL Ubuntu-26.04（在 `/mnt/d/project/Xiao/Xiao`）执行离线核验与语法检查。实测 WSL 的
 `git status`/`git diff` 在该 9p `/mnt/d` 工作树上超过 90 s 未返回，因此 WSL 使用
@@ -74,10 +77,17 @@ cd /mnt/d/project/Xiao/Xiao
 receipt=docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory
 python3 -B "$receipt/verify.py" --skip-git-status
 python3 -B "$receipt/verify-regressions.py"
-tmp=$(mktemp -d)
-python3 -B -c 'import py_compile,sys; [py_compile.compile(f, cfile=sys.argv[1]+"/"+f.replace("/","_")+".pyc", doraise=True) for f in sys.argv[2:]]' \
-  "$tmp" "$receipt/probe.py" "$receipt/prepare.py" "$receipt/verify.py" "$receipt/verify-regressions.py"
-rm -rf "$tmp"
+python3 -B - "$receipt" <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import py_compile
+import sys
+
+root = Path(sys.argv[1])
+with TemporaryDirectory(prefix="r8-win-fix17-pycompile-") as cache:
+    for name in ("probe.py", "prepare.py", "verify.py", "verify-regressions.py"):
+        py_compile.compile(str(root / name), cfile=str(Path(cache) / (name + "c")), doraise=True)
+PY
 ```
 
 ## 4. 门禁与日志归一
@@ -91,11 +101,24 @@ bun run check:layout
 git -c core.safecrlf=false diff --check
 git rev-parse HEAD
 git status --short
-# py_compile 通过 cfile 写入临时目录后删除，标准输出/错误为空
-python -B -c 'import py_compile; [py_compile.compile(f, cfile="D:/Temp/xiao-pycheck.pyc", doraise=True) for f in ["docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/probe.py", "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/prepare.py", "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py", "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-regressions.py"]]'
+$syntax = @'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import py_compile
+import sys
+
+root = Path(sys.argv[1])
+with TemporaryDirectory(prefix="r8-win-fix17-pycompile-", dir="D:/Temp") as cache:
+    for name in ("probe.py", "prepare.py", "verify.py", "verify-regressions.py"):
+        py_compile.compile(str(root / name), cfile=str(Path(cache) / (name + "c")), doraise=True)
+'@
+$syntax | python -B - $assets
+if ($LASTEXITCODE -ne 0) { throw "py_compile exited $LASTEXITCODE" }
 ```
 
-本轮输出以 LF 归档。离线核验按收据索引逐文件检查，并用 `d9ef20cb` 的 Git 原件复核旧回归日志及对应的 CLI 回执。
-[Windows 核验](verify-fix16-windows.log) · [WSL 核验](verify-fix16-wsl.log) ·
-[Windows 回归](verify-fix16-regressions-windows.log) · [WSL 回归](verify-fix16-regressions-wsl.log) ·
-[语法与门禁](verify-fix16-gates.log)
+两平台的语法检查均将字节码写入临时目录并自动清理。离线核验在收据目录中读取文件并重用同一份字节
+进行摘要和内容检查。格式 1 收据要求完整的 FIX16、FIX17 日志，FIX16 日志与 `a0a101b4` 的 Git 原件逐字节比对。
+本轮两平台各重放 58 项回归。输出以 LF 归档。
+[Windows 核验](verify-fix17-windows.log) · [WSL 核验](verify-fix17-wsl.log) ·
+[Windows 回归](verify-fix17-regressions-windows.log) · [WSL 回归](verify-fix17-regressions-wsl.log) ·
+[语法与门禁](verify-fix17-gates.log)

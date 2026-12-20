@@ -32,6 +32,8 @@ BRANCH = "codex/23a-ollvm-probe"
 MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json"
 SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
 CLI = "cli/ts/src/main.ts"
+REQUEST_PRELOAD = "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/request-id.ts"
+REQUEST_ID_ENV = "XIAO_R8_INVENTORY_REQUEST_ID"
 ARCHIVE_PATHS = [".cargo/config.toml", "core/rust", "stdlib"]
 PRODUCTION_INPUTS = [*ARCHIVE_PATHS, "cli/ts", "package.json", "bun.lock", SOURCE]
 ARCHIVE_GIT_CONFIG = ["-c", "core.autocrlf=false", "-c", "core.eol=lf"]
@@ -67,7 +69,7 @@ TOOL_ENV = {"clang": "XIAO_CLANG", "llvm-as": "XIAO_LLVM_AS", "llc": "XIAO_LLC",
 SPARSE_NAME = "sparse-2gib-plus-1.bin"
 RUN_NAME = r"xiao-r8-win-inventory-[0-9a-f]{8}"
 EMPTY_SHA = hashlib.sha256(b"").hexdigest()
-RECEIPT_SCRIPTS = ("probe.py", "prepare.py", "verify.py", "verify-regressions.py")
+RECEIPT_SCRIPTS = ("probe.py", "prepare.py", "verify.py", "verify-regressions.py", "request-id.ts")
 NOT_RUN = {
     "roots-64": "Requires a separate candidate core built from a 64-root manifest; not constructed; entries-depth-admit covers the same-core allowed side.",
     "roots-65": "Requires a separate candidate core built from a 65-root manifest; not constructed.",
@@ -122,6 +124,10 @@ def run_path(path):
     require(run.parent == Path("D:/Temp").resolve() and re.fullmatch(RUN_NAME, run.name),
             f"run dir must be D:/Temp/xiao-r8-win-inventory-<8hex>: {run}")
     return run
+
+
+def case_request_id(run_dir, case):
+    return f"build-{run_dir.rsplit('-', 1)[-1]}-{case}"
 
 
 def check_input_commit(repo, commit, label):
@@ -793,10 +799,12 @@ def capture(run, receipt):
             return work
 
         def case(name, work, hit=None, sparse=None, fixture_extra=None, expected_fixture=None):
-            argv = [bun, str(repo / CLI), *BUILD_ARGS]
+            argv = [bun, "--preload", str(repo / REQUEST_PRELOAD), str(repo / CLI), *BUILD_ARGS]
+            request_id = case_request_id(run.as_posix(), name)
             before = state(work, scratch)
             home = work / "home"
-            case_env = env | {"XIAO_HOME": str(home)}
+            case_overrides = {"XIAO_HOME": str(home), REQUEST_ID_ENV: request_id}
+            case_env = env | case_overrides
             fixture_entries = inventory(fixture)
             fixture_info = totals(fixture_entries) | {"entries_sha256": inventory_sha(fixture_entries)}
             if sparse:
@@ -814,19 +822,21 @@ def capture(run, receipt):
             after = state(work, scratch)
             exe = work / OUTPUT_NAME
             row = {"case": name, "argv": argv, "cwd": work.as_posix(),
-                   "environment": overrides | common_env | {"XIAO_HOME": str(home),
-                                                            "path_prefix": str(LLVM / "bin")},
+                   "environment": overrides | common_env | case_overrides | {"path_prefix": str(LLVM / "bin")},
+                   "request_id": request_id,
                    "exit": exit_code, "elapsed_seconds": elapsed, "resources": resource,
                    "fixture": fixture_info, "before": before, "after": after}
             summary["records"].append(row)
             save()
             response = json.loads(stdout)
+            require(response.get("request_id") == request_id,
+                    f"{name}: CLI response does not match the build request ID")
             require(response.get("exit_code") == exit_code,
                     f"{name}: CLI exit {exit_code} != response {response.get('exit_code')}")
             error = response.get("error") or {}
             code = error.get("code", response.get("code"))
             stage = error.get("phase")
-            row.update(code=code, stage=stage, request_id=response["request_id"])
+            row.update(code=code, stage=stage)
             if exe.is_file():
                 result = subprocess.run([str(exe)], cwd=work, env=case_env, capture_output=True, timeout=15)
                 (receipt / f"{name}.run.stdout.log").write_bytes(lf(result.stdout))

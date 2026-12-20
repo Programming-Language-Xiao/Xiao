@@ -1172,3 +1172,21 @@ Windows 与 WSL 的收据核验均退出 0，各完成 27 项回归，26 项按�
 - **C63 · 低。** 删除基线进程表里的 Bun PID 对应项、清空 `not_run`，两个副本分别通过。应交叉核对采样进程并验证未覆盖项。原始 25 ms 为每轮休眠，按耗时和样本数折算平均约 57.36–58.13 ms。记录的是进程工作集的采样峰值。 [采样核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L592)
 
 R8 维持 `partially_closed`。Windows 根数和查找边界、实际累计读取、macOS 库存/查找 CLI、FLA、独立脚本引用和原生输入边界、阻塞 I/O 及整构建硬 RSS/时限仍待补证。R2/R3/R5 的高风险阻断及 R4/R7 的证据缺口继续开放。结论维持 `restricted_23c_continuation_23d_documentation_only`，23E 阻断。完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50551259756` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50551259756) · [结构化复审](review.json)
+
+## 23C-REVIEW-17 · 2026-12-20 · a0a101b4
+
+**C56、C57、C58、C62、C63 关闭。C55、C59、C60、C61 保持开放。** REVIEW-16 中原有的错误收据反例在两平台均按预期拒绝。下列检查补充了原回归覆盖。
+
+- **C55 · 中，开放。** 候选清单的索引检查读取收据内文件，精确字节检查只约束文件名，可能读取收据外的同名文件。Windows 对照中，收据内清单与其快照摘要不符时退出 1，精确字节检查指向另存的正确同名文件时退出 0。原件仍与固定 blob 插入一行后的字节完全一致。[候选清单核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L328)
+- **C59 · 中，开放。** 旧验证日志已绑定 `d9ef20cb`，未索引身份和改动过的脚本副本均被拒绝。Windows 将 FIX16 回归日志改成失败文本并重算辅助索引后仍退出 0，删去全部五份 FIX16 日志及其索引也仍退出 0。已发布 FIX16 收据的日志完整性仍需核验。[辅助文件核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L206)
+- **C60 · 低，开放。** 格式 1 的原始 stdout 已按用例绑定，完整 EXE 参数和拒绝 `report` 也已验证。格式 2 的 ID 取自响应。Windows 格式 2 对照只交换条目和字节拒绝的 stdout 时退出 1，同时交换由响应写入的 ID 后退出 0。[记录生成](../../../23c/entry-20261215/r8-win-inventory/probe.py#L823) · [回执核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L758)
+- **C61 · 低，开放。** FIX16 的脚本入口、空收据目录及固定生产提交已写明。两平台接受等价 LF 检出并拒绝生产输入差异。Windows 把格式 1 的历史工作树 CRLF 摘要改成 LF 摘要后仍退出 0，历史记录应与 Git 原件绑定，当前检出仍可使用 LF 或 CRLF。[复现命令](../../../23c/entry-20261215/r8-win-inventory/commands.md) · [清单摘要核验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L295)
+- **C64 · 低，新增记录。** Windows 语法检查命令共用固定的 `D:/Temp/xiao-pycheck.pyc`，命令块缺少删除步骤。独立复核只替换输出位置，命令退出 0 后仍留有字节码，随后删除了临时目录。该命令在 `d9ef20cb` 已存在。[Windows 门禁命令](../../../23c/entry-20261215/r8-win-inventory/commands.md)
+
+Windows 和 WSL 的 `verify.py` 均退出 0，核验六条归档 CLI 回执、41 项产物及 24 项辅助摘要，输出 JSON 与 FIX16 归档一致。Windows 实盘核对 4 根、668 节点、665 文件、3 目录、955,074,140 B、95 项固定物料及 Runtime。WSL 按说明传 `--skip-git-status`，实盘为 `not_run`。两平台各完成 49 项回归，46 项按预期拒绝、3 项通过。用例及诊断与归档一致，格式 1 正例的辅助项计数为当前 24、归档 19，差额对应后来归档的五份 FIX16 日志。候选 core 与六例真实 CLI 沿用原始归档，本轮运行收据复核。[Windows 回归](../../../23c/entry-20261215/r8-win-inventory/verify-fix16-regressions-windows.log) · [WSL 回归](../../../23c/entry-20261215/r8-win-inventory/verify-fix16-regressions-wsl.log)
+
+54 份原证据共 713,006 B，与 `d9ef20cb` 逐字节一致。`summary.json` 仅追加 24 项辅助摘要索引。目录共 66 个文件、1,095,582 B，最大文件为 `summary.json` 的 166,866 B，均低于单文件 1 MiB。证据文件为 UTF-8，无 BOM 或 CR 字节。四份规范 JSON 按归档字节保留末尾无换行，review 两文件保留工作树 CRLF。README 与命令的参数、归档链接和 RSS 口径已核对。README 的 27 项对应旧日志，FIX16 链接对应 49 项。两平台各四份脚本通过语法检查，本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。[证据索引](../../../23c/entry-20261215/r8-win-inventory/summary.json) · [门禁记录](../../../23c/entry-20261215/r8-win-inventory/verify-fix16-gates.log)
+
+原运行根及其子路径、原中断运行根、构建备份和本轮临时副本均已清理。Windows 预检失败对照删除运行根并保留已有收据，WSL 通过 `run_probe` 复核同一清理逻辑。[清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
+
+Workspace gates `50558024557` 待回填。原始 Windows SUB 收据继续作为 23C 受限证据，R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50558024557) · [结构化复审](review.json)

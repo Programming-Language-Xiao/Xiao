@@ -15,6 +15,7 @@ import platform
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -26,15 +27,19 @@ from probe import (
     NOT_RUN,
     PRODUCTION_INPUTS,
     RECEIPT_SCRIPTS,
+    REQUEST_ID_ENV,
+    REQUEST_PRELOAD,
     RUN_NAME,
     candidate_manifest_bytes,
     check_input_commit,
+    case_request_id,
 )
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 HEAD = "23fb94a53fcea5f853c281175b1baee39d0b54e9"
 EVIDENCE_COMMIT = "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+FIX16_COMMIT = "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8"
 BRANCH = "codex/23a-ollvm-probe"
 MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json"
 SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
@@ -86,6 +91,10 @@ FIX16_LOGS = {
     "verify-fix16-windows.log", "verify-fix16-wsl.log", "verify-fix16-gates.log",
     "verify-fix16-regressions-windows.log", "verify-fix16-regressions-wsl.log",
 }
+FIX17_LOGS = {
+    "verify-fix17-windows.log", "verify-fix17-wsl.log", "verify-fix17-gates.log",
+    "verify-fix17-regressions-windows.log", "verify-fix17-regressions-wsl.log",
+}
 REVIEW_FILES = {
     "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
     "docs/DevDocs/assets/23b/entry-20261213/review/review.json",
@@ -114,10 +123,6 @@ def norm(value):
     return value.replace("\\", "/")
 
 
-def load(path):
-    return json.loads(Path(path).read_bytes())
-
-
 def unique_json(data):
     def unique_object(pairs):
         value = {}
@@ -133,11 +138,10 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
-def decode_payload(path):
-    data = Path(path).read_bytes()
-    if path.name.endswith(".gz.b64"):
+def decode_payload(files, name):
+    data = files[name]
+    if name.endswith(".gz.b64"):
         return gzip.decompress(base64.b64decode(data))
-    require(not path.name.endswith(".gz"), f"unsupported binary compressed identity: {path.name}")
     return data
 
 
@@ -148,8 +152,8 @@ def git(repo, *argv, timeout=240):
     return result.stdout
 
 
-def archived_evidence(name):
-    return git(REPO, "show", f"{EVIDENCE_COMMIT}:{HERE.relative_to(REPO).as_posix()}/{name}")
+def archived_evidence(name, commit=EVIDENCE_COMMIT):
+    return git(REPO, "show", f"{commit}:{HERE.relative_to(REPO).as_posix()}/{name}")
 
 
 def totals(entries):
@@ -185,7 +189,27 @@ def windows_inventory(root):
     return sorted(entries, key=lambda entry: entry["name"])
 
 
-def check_artifacts_and_files(receipt, summary, historical):
+def read_receipt_files(receipt):
+    root = receipt.resolve(strict=True)
+    require(root.is_dir(), f"invalid receipt directory: {receipt}")
+    files = {}
+    for path in root.iterdir():
+        name = path.name
+        require(not any(char in name for char in "/\\:"), f"invalid receipt filename: {name}")
+        metadata = path.lstat()
+        require(stat.S_ISREG(metadata.st_mode)
+                and not getattr(metadata, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                and path.resolve(strict=True).parent == root, f"unexpected entry in receipt: {name}")
+        require(metadata.st_size < EVIDENCE_LIMIT, f"evidence file too large: {name} ({metadata.st_size})")
+        with path.open("rb") as stream:
+            data = stream.read(EVIDENCE_LIMIT)
+        require(len(data) < EVIDENCE_LIMIT, f"evidence file too large: {name} ({len(data)})")
+        require(b"\r" not in data, f"CR byte found in evidence file: {name}")
+        files[name] = data
+    return files
+
+
+def check_artifacts_and_files(files, summary, historical):
     expected_artifacts = {"candidate-windows.json", "fixed-roots.json", "build-command.txt",
                           "windows-core-build.log", "cleanup.json"}
     for record in summary.get("records", []):
@@ -207,54 +231,50 @@ def check_artifacts_and_files(receipt, summary, historical):
     require(isinstance(supporting, dict), "supporting artifacts index missing")
     support_names = set(supporting)
     if historical:
-        require(support_names in (ARCHIVED_SUPPORT, ARCHIVED_SUPPORT | FIX16_LOGS),
+        require(support_names == ARCHIVED_SUPPORT | FIX16_LOGS | FIX17_LOGS,
                 "archived supporting artifacts index set mismatch")
     else:
         require(support_names == set(RECEIPT_SCRIPTS), "capture supporting artifacts index set mismatch")
-    actual = {}
-    for path in receipt.iterdir():
-        require(path.is_file() and not path.is_symlink(), f"unexpected entry in receipt: {path.name}")
-        data = path.read_bytes()
-        require(len(data) < EVIDENCE_LIMIT, f"evidence file too large: {path.name} ({len(data)})")
-        require(b"\r" not in data, f"CR byte found in evidence file: {path.name}")
-        actual[path.name] = path
     allowed = {"summary.json"} | set(index) | support_names
-    unexpected = set(actual) - allowed
+    unexpected = set(files) - allowed
     require(not unexpected, f"unexpected evidence files: {sorted(unexpected)}")
-    missing = support_names - set(actual)
+    missing = support_names - set(files)
     require(not missing, f"missing required evidence files: {sorted(missing)}")
     for name, digest_value in index.items():
-        require(name in actual, f"indexed artifact missing: {name}")
-        require(sha256(receipt / name) == digest_value, f"artifact SHA-256 mismatch: {name}")
+        require(name in files, f"indexed artifact missing: {name}")
+        require(sha(files[name]) == digest_value, f"artifact SHA-256 mismatch: {name}")
     expected_scripts = (historical["scripts"] if historical else
                         {name: supporting[name] for name in ("probe.py", "prepare.py")})
     require(summary.get("scripts") == expected_scripts, "recorded capture script SHA-256 values mismatch")
     for name in RECEIPT_SCRIPTS:
-        require(sha256(actual[name]) == supporting[name] == sha256(HERE / name),
+        require(sha(files[name]) == supporting[name] == sha256(HERE / name),
                 f"receipt script SHA-256 mismatch: {name}")
     if historical is None:
         return
 
     for name, kind in (("check-docs.log", "docs"), ("check-usedocs.log", "usedocs"),
                        ("check-layout.log", "layout")):
-        lines = actual[name].read_text(encoding="utf-8").splitlines()
+        lines = files[name].decode("utf-8").splitlines()
         require(lines == [f"$ bun tools/repo-check/src/cli.ts {kind}", "通过：未发现 A0 规则问题。"],
                 f"gate log lacks expected pass lines: {name}")
-    require(actual["diff-check.log"].read_bytes() == b"", "diff-check.log is not empty")
+    require(files["diff-check.log"] == b"", "diff-check.log is not empty")
     for name in ("python-syntax-windows.log", "python-syntax-wsl.log"):
-        require(actual[name].read_bytes() == b"", f"{name} is not empty")
-    head_log = actual["git-head.log"].read_text(encoding="utf-8")
+        require(files[name] == b"", f"{name} is not empty")
+    head_log = files["git-head.log"].decode("utf-8")
     require(head_log.strip() == HEAD and head_log.endswith("\n"), "git-head.log does not record HEAD")
-    status_log = actual["git-status.log"].read_text(encoding="utf-8")
+    status_log = files["git-status.log"].decode("utf-8")
     for line in status_log.splitlines():
         if line.strip():
             require(allowed_status_line(line),
                     f"git-status.log contains unexpected line: {line!r}")
     for name in sorted(ARCHIVED_LOGS):
-        require(actual[name].read_bytes() == archived_evidence(name),
+        require(files[name] == archived_evidence(name),
                 f"archived validation log differs from {EVIDENCE_COMMIT[:8]}: {name}")
+    for name in sorted(FIX16_LOGS):
+        require(files[name] == archived_evidence(name, FIX16_COMMIT),
+                f"FIX16 log differs from {FIX16_COMMIT[:8]}: {name}")
     for name in sorted(support_names - set(RECEIPT_SCRIPTS)):
-        require(sha256(actual[name]) == supporting[name], f"supporting artifact SHA-256 mismatch: {name}")
+        require(sha(files[name]) == supporting[name], f"supporting artifact SHA-256 mismatch: {name}")
 
 
 def allowed_status_line(line):
@@ -292,7 +312,7 @@ def check_git(summary, skip_git_status):
     return "input-commits-and-working-tree-ok"
 
 
-def check_snapshot_and_manifest(receipt, summary):
+def check_snapshot_and_manifest(files, summary, historical):
     archive = git(REPO, *ARCHIVE_GIT_CONFIG, "archive", "--format=tar", HEAD, "--", *ARCHIVE_PATHS)
     archive_sha = sha(archive)
     manifest_bytes = git(REPO, "show", f"{HEAD}:{MANIFEST}")
@@ -315,8 +335,12 @@ def check_snapshot_and_manifest(receipt, summary):
             "original CRLF archive SHA-256 mismatch")
     require(snapshot.get("original_manifest_sha256") == sha(manifest_bytes),
             "original manifest LF SHA-256 mismatch")
-    require(snapshot.get("original_manifest_disk_sha256") in (sha(manifest_bytes), sha(crlf_manifest)),
+    disk_digest = snapshot.get("original_manifest_disk_sha256")
+    require(disk_digest in (sha(manifest_bytes), sha(crlf_manifest)),
             "original manifest disk SHA-256 mismatch")
+    if historical:
+        require(disk_digest == historical["snapshot"]["original_manifest_disk_sha256"],
+                "historical manifest disk SHA-256 differs from the archived receipt")
     require(snapshot.get("line_endings") == "LF", "snapshot line endings must be LF")
     require(summary.get("fixed_manifest_sha256") == sha(manifest_bytes),
             "fixed manifest SHA-256 mismatch")
@@ -325,10 +349,9 @@ def check_snapshot_and_manifest(receipt, summary):
     fixed_roots = manifest.get("link_directories")
     require(len(fixed_roots) == 4 and len(set(fixed_roots)) == 4,
             f"expected 4 distinct fixed link_directories, found {len(fixed_roots)}")
-    candidate_path = receipt / summary.get("candidate_manifest", "")
-    require(candidate_path.name == "candidate-windows.json" and candidate_path.is_file(),
-            "candidate manifest missing")
-    candidate_bytes = candidate_path.read_bytes()
+    require(summary.get("candidate_manifest") == "candidate-windows.json",
+            "candidate manifest must name candidate-windows.json inside the receipt")
+    candidate_bytes = files["candidate-windows.json"]
     require(sha(candidate_bytes) == summary.get("candidate_manifest_sha256")
             == snapshot.get("candidate_manifest_raw_sha256"),
             "candidate manifest SHA-256 mismatch")
@@ -354,9 +377,8 @@ def check_snapshot_and_manifest(receipt, summary):
     return manifest, candidate, fixed_roots, archive_sha
 
 
-def check_fixed_roots(receipt, summary, fixed_roots):
-    path = receipt / "fixed-roots.json"
-    fixed = load(path)
+def check_fixed_roots(files, summary, fixed_roots):
+    fixed = json.loads(files["fixed-roots.json"])
     require(isinstance(fixed, list) and len(fixed) == len(fixed_roots),
             "fixed-roots.json root list mismatch")
     combined = {"nodes": 0, "files": 0, "directories": 0, "bytes": 0, "depth": 0}
@@ -438,7 +460,7 @@ def check_build_output(raw, run_dir, fields, warmup):
             "build output does not mention xiao-codegen-llvm")
 
 
-def check_inputs_and_build(receipt, summary, manifest, historical):
+def check_inputs_and_build(files, summary, manifest, historical):
     materials = {}
     for item in manifest["files"]:
         materials[item["path"]] = item["sha256"]
@@ -488,7 +510,7 @@ def check_inputs_and_build(receipt, summary, manifest, historical):
             "build core identity mismatch")
     require(type(build.get("core_bytes")) is int and build["core_bytes"] > 0, "invalid core size")
 
-    log_bytes = (receipt / "windows-core-build.log").read_bytes()
+    log_bytes = files["windows-core-build.log"]
     log_text = log_bytes.decode("utf-8")
     header, sep, raw = log_text.partition("--- build output (LF-normalized) ---\n")
     require(sep and raw, "build log header separator missing")
@@ -544,7 +566,7 @@ def check_inputs_and_build(receipt, summary, manifest, historical):
     require(warmup["rustc"]["version"] == toolchain["rustc"], "warmup rustc version mismatch")
     require(toolchain.get("llc") == "23.1.7" and toolchain.get("opt") == "23.1.7"
             and toolchain.get("linker") == "23.1.7", "summary toolchain LLVM tools mismatch")
-    command_bytes = (receipt / "build-command.txt").read_bytes()
+    command_bytes = files["build-command.txt"]
     require(command_bytes == lf(build_script(run_dir)), "build-command.txt differs from expected build script")
     check_build_output(raw, run_dir, fields, warmup)
     if historical:
@@ -618,8 +640,8 @@ def expected_fixture_entries(case, fixed_nodes):
     return entries
 
 
-def check_fixture(receipt, case, row, fixed_nodes):
-    fixture = load(receipt / f"{case}.fixture.json")
+def check_fixture(files, case, row, fixed_nodes):
+    fixture = json.loads(files[f"{case}.fixture.json"])
     require(fixture == row.get("fixture"), f"{case}: fixture file differs from summary record")
     entries = sorted(expected_fixture_entries(case, fixed_nodes), key=lambda entry: entry["name"])
     calc_totals = totals(entries)
@@ -712,17 +734,20 @@ def check_resources(case, row, bun, live_capture):
     require(0 < row["elapsed_seconds"] < 380, f"{case}: invalid elapsed_seconds")
 
 
-def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline, fixed_nodes):
+def check_case(files, summary, row, rows, manifest, fixed, archived, baseline, fixed_nodes):
     case = row["case"]
     manifest_tools = {item["role"]: item["path"] for item in manifest["files"]}
     run_dir = summary["run_dir"]
     expected_cwd = run_dir + ("/cli-admit" if case == "entries-depth-admit" else "/cli")
     require(norm(row.get("cwd", "")) == expected_cwd, f"{case}: cwd mismatch")
-    expected_argv = [summary["bun_path"], norm(summary["checkout_path"]) + "/" + CLI, *BUILD_ARGS]
-    require(row["argv"][0] == summary["bun_path"]
-            and norm(row["argv"][1]) == expected_argv[1]
-            and row["argv"][2:] == BUILD_ARGS,
-            f"{case}: CLI argv mismatch")
+    checkout = norm(summary["checkout_path"])
+    expected_argv = [summary["bun_path"]]
+    expected_request = None
+    if summary["schema_version"] == 2:
+        expected_argv += ["--preload", checkout + "/" + REQUEST_PRELOAD]
+        expected_request = case_request_id(run_dir, case)
+    expected_argv += [checkout + "/" + CLI, *BUILD_ARGS]
+    require(list(map(norm, row["argv"])) == list(map(norm, expected_argv)), f"{case}: CLI argv mismatch")
     expected_overrides = {
         "XIAO_CORE_PATH": run_dir + "/target/debug/xiao-core.exe",
         "XIAO_RUNTIME_LIBRARY": RUNTIME,
@@ -734,6 +759,8 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
         "RUSTUP_TOOLCHAIN": TOOLCHAIN, "XIAO_HOME": expected_cwd + "/home",
         "path_prefix": LLVM_DIR + "/bin",
     }
+    if expected_request is not None:
+        expected_env[REQUEST_ID_ENV] = expected_request
     actual_env = row.get("environment")
     require(isinstance(actual_env, dict) and set(actual_env) == set(expected_env),
             f"{case}: environment key mismatch")
@@ -747,19 +774,21 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
 
     check_state(row["before"], f"{case} before")
     check_state(row["after"], f"{case} after")
-    check_fixture(receipt, case, row, fixed_nodes)
+    check_fixture(files, case, row, fixed_nodes)
     check_resources(case, row, summary["bun_path"], summary["schema_version"] == 2)
     require(0 < row["elapsed_seconds"], f"{case}: elapsed must be positive")
 
-    stdout_bytes = (receipt / f"{case}.stdout.log").read_bytes()
-    stderr_bytes = (receipt / f"{case}.stderr.log").read_bytes()
+    stdout_bytes = files[f"{case}.stdout.log"]
+    stderr_bytes = files[f"{case}.stderr.log"]
     require(stderr_bytes == b"", f"{case}: CLI stderr must be empty")
     response = unique_json(stdout_bytes)
     request_id = response.get("request_id")
-    require(isinstance(request_id, str) and re.fullmatch(r"build-[a-z0-9]+-[a-z0-9]+", request_id),
-            f"{case}: invalid CLI request ID")
-    if summary["schema_version"] == 2:
-        require(request_id == row.get("request_id"), f"{case}: CLI response does not match the recorded request")
+    if expected_request is None:
+        require(isinstance(request_id, str) and re.fullmatch(r"build-[a-z0-9]+-[a-z0-9]+", request_id),
+                f"{case}: invalid CLI request ID")
+    else:
+        require(request_id == row.get("request_id") == expected_request,
+                f"{case}: CLI response does not match the recorded request for this case")
     require(response.get("exit_code") == row["exit"], f"{case}: CLI exit mismatch")
     run = row.get("run")
     require(isinstance(run, dict) and set(run) == {"argv", "exit", "stdout_hex", "stderr_hex"},
@@ -768,9 +797,9 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
             and norm(run["argv"][0]) == expected_cwd + "/" + OUTPUT_NAME and run["exit"] == 0
             and run["stdout_hex"] == "310a" and run["stderr_hex"] == "",
             f"{case}: executable run record mismatch")
-    require((receipt / f"{case}.run.stdout.log").read_bytes() == bytes.fromhex(run["stdout_hex"]),
+    require(files[f"{case}.run.stdout.log"] == bytes.fromhex(run["stdout_hex"]),
             f"{case}: run stdout log mismatch")
-    require((receipt / f"{case}.run.stderr.log").read_bytes() == bytes.fromhex(run["stderr_hex"]),
+    require(files[f"{case}.run.stderr.log"] == bytes.fromhex(run["stderr_hex"]),
             f"{case}: run stderr log mismatch")
 
     if case in REJECTIONS:
@@ -814,10 +843,7 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
             f"{case}: result response shape mismatch")
     hit = case == "baseline-hit"
     token = json.loads(response["value"]["value"])
-    identity_file = receipt / row["identity_file"]
-    require(row["identity_file"] in (f"{case}.identity.json", f"{case}.identity.json.gz.b64")
-            and identity_file.is_file(), f"{case}: invalid identity filename")
-    payload = decode_payload(identity_file)
+    payload = decode_payload(files, row["identity_file"])
     identity_key = sha(payload)
     require(identity_key == row["identity_sha256"], f"{case}: identity file SHA-256 mismatch")
     identity = json.loads(payload)
@@ -882,10 +908,7 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
             f"{case}: cache file set mismatch")
     require(row["after"]["cache_files"][f"{key}/artifact"]["sha256"] == exe_sha,
             f"{case}: cache artifact differs from EXE")
-    cache_receipt = receipt / row["cache_receipt"]
-    require(row["cache_receipt"] in (f"{case}.success.json", f"{case}.success.json.gz.b64")
-            and cache_receipt.is_file(), f"{case}: invalid cache receipt filename")
-    cache_payload = decode_payload(cache_receipt)
+    cache_payload = decode_payload(files, row["cache_receipt"])
     expected_record = {"domain": "xiao.obfuscation.v1", "key": key, "exe_sha256": exe_sha,
                        "identity": identity, "success": True, "map_sha256": None}
     require(cache_payload == canonical(expected_record), f"{case}: cached success.json mismatch")
@@ -920,8 +943,8 @@ def check_case(receipt, summary, row, rows, manifest, fixed, archived, baseline,
     return request_id
 
 
-def check_cleanup(receipt, summary):
-    cleanup = load(receipt / "cleanup.json")
+def check_cleanup(files, summary):
+    cleanup = json.loads(files["cleanup.json"])
     require(cleanup == summary.get("cleanup"), "cleanup.json differs from summary cleanup")
     run_dir = summary["run_dir"]
     require(cleanup.get("run_dir") == run_dir, "cleanup run_dir mismatch")
@@ -942,7 +965,7 @@ def check_cleanup(receipt, summary):
     return cleanup
 
 
-def check_live(receipt, summary, manifest, fixed, baseline_identity, cleanup):
+def check_live(summary, manifest, fixed, baseline_identity, cleanup):
     if sys.platform != "win32":
         return {"status": "not_run",
                 "reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal "
@@ -989,7 +1012,8 @@ def check_live(receipt, summary, manifest, fixed, baseline_identity, cleanup):
 
 def check_receipt(receipt, skip_git_status=False):
     require(not sys.flags.optimize, "verification requires Python without optimization")
-    summary = unique_json((receipt / "summary.json").read_bytes())
+    files = read_receipt_files(receipt)
+    summary = unique_json(files["summary.json"])
     schema = summary.get("schema_version")
     require(type(schema) is int and schema in (1, 2), "summary schema_version mismatch")
     original = json.loads(archived_evidence("summary.json"))
@@ -1016,33 +1040,33 @@ def check_receipt(receipt, skip_git_status=False):
     records = summary.get("records")
     require(isinstance(records, list) and [record["case"] for record in records] == CASE_ORDER,
             "case set or order mismatch")
-    check_artifacts_and_files(receipt, summary, historical)
+    check_artifacts_and_files(files, summary, historical)
     git_check = check_git(summary, skip_git_status)
-    manifest, _, fixed_roots, archive_sha = check_snapshot_and_manifest(receipt, summary)
-    fixed = check_fixed_roots(receipt, summary, fixed_roots)
-    check_inputs_and_build(receipt, summary, manifest, historical)
+    manifest, _, fixed_roots, archive_sha = check_snapshot_and_manifest(files, summary, historical)
+    fixed = check_fixed_roots(files, summary, fixed_roots)
+    check_inputs_and_build(files, summary, manifest, historical)
     archived = check_historical(summary, manifest)
 
     rows = {record["case"]: record for record in records}
     archived_rows = {record["case"]: record for record in historical["records"]} if historical else {}
-    cleanup = check_cleanup(receipt, summary)
+    cleanup = check_cleanup(files, summary)
     fixed_nodes = FIXED_TOTALS["nodes"]
     baseline = {}
     request_ids = set()
     for record in records:
         if record["case"] == "baseline-miss":
-            payload = decode_payload(receipt / record["identity_file"])
+            payload = decode_payload(files, record["identity_file"])
             baseline = {"identity": json.loads(payload),
                         "identity_sha256": record["identity_sha256"],
                         "exe_sha256": record["exe_sha256"],
                         "after": record["after"]}
-        request_id = check_case(receipt, summary, record, rows, manifest, fixed, archived, baseline, fixed_nodes)
+        request_id = check_case(files, summary, record, rows, manifest, fixed, archived, baseline, fixed_nodes)
         case = record["case"]
         require(request_id not in request_ids, f"{case}: repeated CLI request ID")
         request_ids.add(request_id)
         if historical:
             name = f"{case}.stdout.log"
-            require(sha256(receipt / name) == historical["artifacts"][name],
+            require(sha(files[name]) == historical["artifacts"][name],
                     f"{case}: CLI stdout differs from the archived request")
             require(record["resources"] == archived_rows[case]["resources"],
                     f"{case}: sampled process evidence differs from the archived record")
@@ -1052,7 +1076,7 @@ def check_receipt(receipt, skip_git_status=False):
     for case in REJECTIONS:
         require(rows[case]["before"] == rows[case]["after"] == rows["baseline-miss"]["after"],
                 f"{case}: rejection state differs from baseline")
-    live = check_live(receipt, summary, manifest, fixed, baseline["identity"], cleanup)
+    live = check_live(summary, manifest, fixed, baseline["identity"], cleanup)
     return {
         "status": "ok",
         "head": HEAD,
@@ -1079,7 +1103,7 @@ def main():
     parser.add_argument("--receipt", type=Path, default=HERE)
     parser.add_argument("--skip-git-status", action="store_true")
     args = parser.parse_args()
-    for script in ("probe.py", "prepare.py", "verify.py", "verify-regressions.py"):
+    for script in RECEIPT_SCRIPTS:
         path = HERE / script
         if path.is_file():
             data = path.read_bytes()

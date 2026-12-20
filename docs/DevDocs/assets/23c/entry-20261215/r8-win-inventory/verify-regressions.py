@@ -1,4 +1,4 @@
-"""Replay receipt counterexamples, including REVIEW-16, in temporary copies."""
+"""Replay receipt counterexamples through REVIEW-17 in temporary copies."""
 
 import argparse
 import hashlib
@@ -313,9 +313,48 @@ def changed_process_sample(_, __, rows):
     rows["baseline-miss"]["resources"]["processes"][0]["read_operations"] += 1
 
 
+def outside_candidate(receipt, summary, rows, *, absolute):
+    name = "candidate-windows.json"
+    original = receipt / name
+    outside = receipt.parent / (receipt.name + "-external")
+    outside.mkdir()
+    correct = outside / name
+    shutil.copyfile(original, correct)
+    original.write_bytes(original.read_bytes() + b"\n")
+    reindex(receipt, summary, name)
+    summary["candidate_manifest"] = str(correct) if absolute else f"../{outside.name}/{name}"
+
+
+def rewritten_fix16_logs(receipt, summary, _):
+    from verify import FIX16_LOGS
+
+    for name in FIX16_LOGS:
+        data = b"validation failed\n"
+        (receipt / name).write_bytes(data)
+        summary["supporting_artifacts"][name] = hashlib.sha256(data).hexdigest()
+
+
+def remove_supporting_files(receipt, summary, names):
+    for name in names:
+        (receipt / name).unlink()
+        del summary["supporting_artifacts"][name]
+
+
+def removed_fix16_logs(receipt, summary, _):
+    from verify import FIX16_LOGS
+
+    remove_supporting_files(receipt, summary, FIX16_LOGS)
+
+
+def removed_fix17_logs(receipt, summary, _):
+    from verify import FIX17_LOGS
+
+    remove_supporting_files(receipt, summary, FIX17_LOGS)
+
+
 def synthetic_fresh_receipt(receipt, summary, rows):
     """Exercise format 2 against a temporary copy without claiming a new CLI run."""
-    from probe import RECEIPT_SCRIPTS
+    from probe import RECEIPT_SCRIPTS, REQUEST_ID_ENV, REQUEST_PRELOAD, case_request_id
 
     old_name = summary["run_dir"].rsplit("/", 1)[1]
     new_name = f"xiao-r8-win-inventory-{uuid4().hex[:8]}"
@@ -338,14 +377,31 @@ def synthetic_fresh_receipt(receipt, summary, rows):
     summary["scripts"] = {name: summary["supporting_artifacts"][name] for name in ("probe.py", "prepare.py")}
     rows.update((row["case"], row) for row in summary["records"])
     for case, row in rows.items():
-        response = json.loads((receipt / f"{case}.stdout.log").read_bytes())
-        row["request_id"] = response["request_id"]
+        name = f"{case}.stdout.log"
+        response = json.loads((receipt / name).read_bytes())
+        request_id = case_request_id(summary["run_dir"], case)
+        replace_once(receipt / name, response["request_id"].encode(), request_id.encode())
+        reindex(receipt, summary, name)
+        row["argv"][1:1] = ["--preload", summary["checkout_path"] + "/" + REQUEST_PRELOAD]
+        row["request_id"] = request_id
+        row["environment"][REQUEST_ID_ENV] = request_id
         row["resources"]["process_count"] = len(row["resources"]["processes"])
 
 
 def swapped_fresh_stdout(receipt, summary, rows):
     synthetic_fresh_receipt(receipt, summary, rows)
     swapped_cli_stdout(receipt, summary, rows)
+
+
+def swapped_fresh_stdout_and_id(receipt, summary, rows):
+    swapped_fresh_stdout(receipt, summary, rows)
+    entries, sizes = rows["inventory-entries"], rows["inventory-bytes"]
+    entries["request_id"], sizes["request_id"] = sizes["request_id"], entries["request_id"]
+
+
+def replaced_historical_manifest_digest(_, summary, __):
+    snapshot = summary["snapshot"]
+    snapshot["original_manifest_disk_sha256"] = snapshot["original_manifest_sha256"]
 
 
 def replay(base, label, mutate, expected, diagnosis="", optimize=False, *, verifier=HERE / "verify.py"):
@@ -398,7 +454,9 @@ def check_clean_lf_checkout(base):
         raise RuntimeError("prepare/probe input guard rejected the released evidence commit")
     print("\nC61-probe-checkout-guard\naccepted clean LF evidence checkout " + EVIDENCE_HEAD, flush=True)
     script_dir = checkout / evidence
-    for name in ("probe.py", "prepare.py", "verify.py", "verify-regressions.py"):
+    from probe import RECEIPT_SCRIPTS
+
+    for name in RECEIPT_SCRIPTS:
         shutil.copyfile(HERE / name, script_dir / name)
     replay(base, "C61-equivalent-clean-lf-checkout",
            lambda _, s, __: s.update(checkout_head=EVIDENCE_HEAD), 0, verifier=script_dir / "verify.py")
@@ -511,6 +569,22 @@ def main():
         ("C63-missing-bun-pid", missing_bun_process, 1, "Bun PID is missing"),
         ("C63-modified-process-sample", changed_process_sample, 1, "sampled process evidence differs"),
         ("C63-empty-not-run", lambda _, s, __: s.update(not_run={}), 1, "summary not_run keys or explanations mismatch"),
+        ("C55-absolute-external-candidate", lambda r, s, rows: outside_candidate(r, s, rows, absolute=True),
+         1, "candidate manifest must name candidate-windows.json inside the receipt"),
+        ("C55-parent-external-candidate", lambda r, s, rows: outside_candidate(r, s, rows, absolute=False),
+         1, "candidate manifest must name candidate-windows.json inside the receipt"),
+        ("C59-rewritten-fix16-logs-with-new-digests", rewritten_fix16_logs, 1, "FIX16 log differs from a0a101b4"),
+        ("C59-removed-fix16-logs-and-digests", removed_fix16_logs, 1, "archived supporting artifacts index set mismatch"),
+        ("C59-removed-one-fix16-log-and-digest",
+         lambda r, s, _: remove_supporting_files(r, s, ("verify-fix16-gates.log",)),
+         1, "archived supporting artifacts index set mismatch"),
+        ("C59-removed-fix17-logs-and-digests", removed_fix17_logs, 1, "archived supporting artifacts index set mismatch"),
+        ("C59-removed-supporting-doc-and-digest", lambda r, s, _: remove_supporting_files(r, s, ("commands.md",)),
+         1, "archived supporting artifacts index set mismatch"),
+        ("C60-swapped-fresh-stdout-and-request-ids", swapped_fresh_stdout_and_id,
+         1, "inventory-entries: CLI response does not match the recorded request for this case"),
+        ("C61-historical-disk-manifest-sha-replaced-with-lf", replaced_historical_manifest_digest,
+         1, "historical manifest disk SHA-256 differs from the archived receipt"),
     ]
     temp_parent = Path("D:/Temp") if os.name == "nt" and Path("D:/Temp").is_dir() else None
     with tempfile.TemporaryDirectory(prefix="xiao-r8-win-regressions-", dir=temp_parent) as temporary:

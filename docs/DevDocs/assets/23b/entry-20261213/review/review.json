@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+  "reviewed_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The six archived Windows x64 SUB CLI cases support restricted 23C evidence. Windows rehashed 665 fixed files, 95 materials and Runtime. Windows and WSL each met all 27 regression expectations. C55-C63 record five medium and four low receipt-verifier and reproduction gaps. R8 remains partially closed.",
+  "observation_delta": "Windows and WSL each met all 49 regression expectations for the archived Windows SUB receipts. C56, C57, C58, C62 and C63 are closed. C55, C59, C60 and C61 retain receipt validation gaps. C64 records a Windows syntax command cleanup gap. R8 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -5470,6 +5470,124 @@
         "C62": "open",
         "C63": "open"
       }
+    },
+    {
+      "reviewed_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "evidence_commit": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "producing_snapshot_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "date": "2026-12-20",
+      "basis": "r8_windows_inventory_c55_c63_reassessment",
+      "findings_closed": [
+        "C56",
+        "C57",
+        "C58",
+        "C62",
+        "C63"
+      ],
+      "findings_opened": [
+        "C64"
+      ],
+      "remaining_medium": [
+        "C55",
+        "C59"
+      ],
+      "remaining_low": [
+        "C60",
+        "C61",
+        "C64"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "partially_closed",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed",
+        "C1": "closed",
+        "C2": "closed",
+        "C3": "closed",
+        "C4": "closed",
+        "C5": "closed",
+        "C6": "closed",
+        "C7": "closed",
+        "C8": "closed",
+        "C9": "closed",
+        "C10": "closed",
+        "C11": "closed",
+        "C12": "closed",
+        "C13": "closed",
+        "C14": "closed",
+        "C15": "closed",
+        "C16": "closed",
+        "C17": "closed",
+        "C18": "closed",
+        "C19": "closed",
+        "C20": "closed",
+        "C21": "closed",
+        "C22": "closed",
+        "C23": "closed",
+        "C24": "closed",
+        "C25": "closed",
+        "C26": "closed",
+        "C27": "closed",
+        "C28": "closed",
+        "C29": "closed",
+        "C30": "closed",
+        "C31": "closed",
+        "C32": "closed",
+        "C33": "closed",
+        "C34": "closed",
+        "C35": "closed",
+        "C36": "closed",
+        "C37": "closed",
+        "C38": "closed",
+        "C39": "closed",
+        "C40": "closed",
+        "C41": "closed",
+        "C42": "closed",
+        "C43": "closed",
+        "C44": "closed",
+        "C45": "closed",
+        "C46": "closed",
+        "C47": "closed",
+        "C48": "closed",
+        "C49": "closed",
+        "C50": "closed",
+        "C51": "closed",
+        "C52": "closed",
+        "C53": "closed",
+        "C54": "closed",
+        "C55": "open",
+        "C56": "closed",
+        "C57": "closed",
+        "C58": "closed",
+        "C59": "open",
+        "C60": "open",
+        "C61": "open",
+        "C62": "closed",
+        "C63": "closed",
+        "C64": "open"
+      }
     }
   ],
   "reviewed_commits": [
@@ -5555,7 +5673,8 @@
     "41475556",
     "3cb1d924",
     "7ef01ae5",
-    "d9ef20cb"
+    "d9ef20cb",
+    "a0a101b4"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -6517,12 +6636,15 @@
       "suggested_fix": "Reconstruct the exact candidate bytes from the pinned Git blob and the fixture root. Compare its bytes before accepting the recorded digests.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject the original duplicate key and a noncanonical whitespace change. The artifact index and the canonical byte check can read different files. In a Windows control, a mismatching indexed file failed with the local candidate path and passed when the receipt named a separate, byte-correct file with the same basename. Use the same receipt-local candidate-windows.json for the index, snapshot digests and canonical byte comparison.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C56",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "build_command_and_raw_log_binding",
       "location": "r8-win-inventory/verify.py:408-474",
       "condition": "The command exhibit is validated by substrings, and the toolchain header is checked separately from raw cargo output.",
@@ -6532,12 +6654,15 @@
       "suggested_fix": "Bind the complete build command and environment to the expected script. Parse the raw toolchain and completion lines and check them against the header.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject changed binary and job arguments and a changed raw VCToolsVersion. The wrapper is compared byte for byte. Raw toolchain and Cargo completion lines are checked, and the historical wrapper and log are anchored to the original receipt.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C57",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "offline_fixed_inventory_topology",
       "location": "r8-win-inventory/verify.py:319-363",
       "condition": "The offline verifier checks directory totals and matches file-name sets but leaves parent directory membership unchecked.",
@@ -6547,12 +6672,15 @@
       "suggested_fix": "Check that every non-root parent is an inventoried directory. Preserve explicit offline and live results.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject the renamed MSVC directories during offline verification. Each non-root parent must be an inventoried directory. Windows independently matched the live tree, including enclave, store and uwp.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C58",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "cache_protection_receipt_lengths",
       "location": "r8-win-inventory/verify.py:501-518, 779-784 and probe.py:446-456",
       "condition": "The recorded cache length only needs to be positive. The EXE state records a digest while the evidence README claims its mtime was preserved on the hit.",
@@ -6562,7 +6690,10 @@
       "suggested_fix": "Check success.json length against the decoded payload. Record EXE mtime in the state or narrow the README claim.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject a reported baseline success.json length of 1 B. The original canonical payload is 88,493 B. The verifier binds the decoded bytes and digest to the cache state. The README attributes mtime preservation to the cache files and records the EXE digest.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C59",
@@ -6577,7 +6708,10 @@
       "suggested_fix": "Allow only the actual indexed case artifacts and check copied scripts directly. Require and explicitly validate the verification logs in published-receipt mode.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject a stray rejection identity, a changed receipt copy of prepare.py, and an altered REVIEW-16 regression log. The five FIX16 logs are checked only against the mutable supporting index and the verifier permits the older 19-entry set. Windows accepted a reindexed FIX16 log reporting failure and also accepted the receipt with all five FIX16 logs omitted. Validate the presence and content of the FIX16 logs for the published FIX16 receipt while keeping the older format available where needed.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C60",
@@ -6592,7 +6726,10 @@
       "suggested_fix": "Bind each raw response to the per-run request ID. Validate the complete run argv and rejection response shape.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject swapped archived stdout, a stdout-only format 2 swap, extra EXE arguments, and a non-null rejection report. Format 2 records the expected request ID from the response itself. In a Windows format 2 control, moving the response-derived IDs with the two rejection logs passed verification. Bind the case to an independently recorded request ID or a separate witness taken at invocation.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C61",
@@ -6607,12 +6744,15 @@
       "suggested_fix": "Document how to supply the scripts and an empty receipt when using the pinned inputs, or accept descendants after checking input equivalence. Treat recorded disk line endings as a property of the original run.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms accept an equivalent LF checkout and a synthetic format 2 receipt, and reject a production-input change and an unrecognized disk manifest digest. Windows accepts a0a101b4 in the prepare/probe input guard. The Windows verifier also accepts the archived format 1 record with its captured CRLF disk-manifest digest replaced by the canonical LF digest. Check the captured format 1 digest against the Git original while allowing either equivalent line ending in the current checkout.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C62",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "cleanup_path_and_preflight_coverage",
       "location": "r8-win-inventory/verify.py:811-838 and probe.py:581-776",
       "condition": "Cleanup paths are tested by prefix and the probe cleanup finally block begins after preflight.",
@@ -6622,12 +6762,15 @@
       "suggested_fix": "Check exact expected cleanup paths and document or handle early exits before the cleanup block.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject a cleanup snapshot path under the wrong subdirectory. The Windows probe entry point and the WSL run_probe control removed the preflight test run and preserved its nonempty receipt. The original run root, recorded child paths, prior interrupted run and build backup are absent.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C63",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "sampling_and_coverage_metadata",
       "location": "r8-win-inventory/verify.py:592-616, 874-910",
       "condition": "Sample record checks do not bind bun_pid to the process list, and not_run is not validated.",
@@ -6637,7 +6780,26 @@
       "suggested_fix": "Cross-check the Bun PID and process counters. Validate the expected unrun case keys and keep them visible in verification output.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
+      "discovered_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+      "assessment": "Both platforms reject a missing Bun PID, changed archived process evidence and empty not_run. The verifier checks the PID, process counters and the complete coverage mapping. Original elapsed times divided by sample counts give 57.36 to 58.13 ms per sample. The README describes the 25 ms sleep and the sampled working-set peak.",
+      "reassessed_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C64",
+      "severity": "low",
+      "status": "open",
+      "type": "windows_syntax_command_cleanup",
+      "location": "r8-win-inventory/commands.md:94-95",
+      "condition": "The Windows syntax command writes four compilations successively to one fixed .pyc path. Its comment describes deletion and the command block has no deletion step.",
+      "minimal_repro": "Run the documented Windows py_compile command with only its output path redirected to an isolated temporary directory.",
+      "observed": "Exit 0 leaves xiao-pycheck.pyc in the temporary directory. The independent check used a temporary directory and confirmed removal afterwards.",
+      "impact": "Following the published command leaves bytecode in D:/Temp and may overwrite a preexisting file at that fixed path.",
+      "suggested_fix": "Use a unique temporary directory or file and delete the generated bytecode after compilation.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "also_present_at_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -6708,14 +6870,15 @@
     "C53": "closed",
     "C54": "closed",
     "C55": "open",
-    "C56": "open",
-    "C57": "open",
-    "C58": "open",
+    "C56": "closed",
+    "C57": "closed",
+    "C58": "closed",
     "C59": "open",
     "C60": "open",
     "C61": "open",
-    "C62": "open",
-    "C63": "open"
+    "C62": "closed",
+    "C63": "closed",
+    "C64": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -16021,6 +16184,268 @@
     "full_23c_acceptance": false,
     "release_authorized": false,
     "stage_23e_allowed": false,
+    "residual_blockers": {
+      "high": [
+        "R2 dependency and material closure and material-change cache matrix",
+        "R3 trusted-local TOCTOU and rustc executable identity",
+        "R5 provenance, licensing, signature trust roots and named final review"
+      ],
+      "medium": [
+        "R4 Windows and macOS EH loader negatives, cross-module C++ unwind, CRT/ABI and fault/cache/lifecycle matrices, macOS 1B and remaining resource/IR/power-loss cases",
+        "R7 full TAPI validation and system dylib content closure",
+        "R8 remaining per-platform CLI boundaries, standalone inputs, blocking I/O and hard whole-build resource bounds"
+      ]
+    }
+  },
+  "r8_windows_inventory_c55_c63_reassessment": {
+    "review": "23C-REVIEW-17",
+    "reviewed_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+    "verifier_fix_commit": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+    "date": "2026-12-20",
+    "evidence_commit": "d9ef20cb9f247f40165d615f0a172bb1bb79af4c",
+    "producing_snapshot_head": "23fb94a53fcea5f853c281175b1baee39d0b54e9",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory",
+      "original_directory_files": 61,
+      "original_evidence_files_unchanged": 54,
+      "original_evidence_bytes": 713006,
+      "updated_existing_files": 7,
+      "added_files": 5,
+      "directory_files": 66,
+      "tracked_bytes": 1095582,
+      "per_file_limit_bytes_exclusive": 1048576,
+      "largest_file": {
+        "name": "summary.json",
+        "bytes": 166866
+      },
+      "encoding": "UTF-8 without BOM",
+      "evidence_line_endings": "LF",
+      "review_worktree_line_endings": "CRLF",
+      "canonical_json_files_without_terminating_newline": [
+        "baseline-hit.identity.json",
+        "baseline-hit.success.json",
+        "baseline-miss.identity.json",
+        "baseline-miss.success.json"
+      ],
+      "empty_evidence_files": 15,
+      "all_worktree_evidence_matches_commit_bytes": true,
+      "other_prior_evidence_and_product_inputs_changed": false,
+      "summary_change": "appended supporting_artifacts only",
+      "original_indexed_artifacts": 41,
+      "indexed_supporting_artifacts": 24,
+      "all_digests_match": true,
+      "source_archive_files": 894,
+      "source_archive_sha256": "dc8bd43fee26fdd3c451fc0a8b6e1382177949933f99b42aeacc8fbc7329ffc9",
+      "sha256_changed_evidence": {
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/README.md": "dfb86b8d0d8247dca5f0b15c9c5cd5cc719c10ff9a08010f9e86994b32ca2011",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/commands.md": "2124246cc507a43dae8fdbcf014bbb3e80996fdec34ccb093e6340d96332a535",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/prepare.py": "db46e172906e81fcd8d92b2d012ab65e16ee36bd5e869adf186c565cece1c7f7",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/probe.py": "a5f0884de89f9d3bfa799dcd840a1386e1dd757664fb6624d9bc904defb68e74",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/summary.json": "49e6e75838e35d245e7a8a84ef2cc3e349ee0e78db3abe14fd6bad8b642701e5",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-gates.log": "c7a76da075744993f1c700cece73d45eec9f5322e9d6c1c0628d4da378d95ae0",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-regressions-windows.log": "2a73773a28702814b06bda216c07f67459e36f22ccd80532878da52a0cdd467d",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-regressions-wsl.log": "42e47f7c4d05dee7bb5db4725282ab3364cfc3e304c33f11f69775f3c2423b1e",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-windows.log": "d5f4c2f93bceda88809d4836f7d1ed65e3e2fae80518a65dd8b9617b8f162500",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-wsl.log": "c0f76bf1ab8987e2d444f4dc750aea03f132b12f0842c208774908fa02df022e",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-regressions.py": "5ded368a3a83c54ea2a13f310cd420e44228a7c7a7c9c83d83dc19f2df86c158",
+        "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify.py": "7377379e67eb37918ea854c20674cc8a70fd01fbdae3650650738932e9a34b49"
+      }
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "git": "2.56.1.windows.2",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "archived_cli_cases": 6,
+        "receipt_files_hashed": 41,
+        "supporting_files_hashed": 24,
+        "git_check": "input-commits-and-working-tree-ok",
+        "offline": {
+          "status": "ok"
+        },
+        "live": {
+          "bytes": 955074140,
+          "directories": 3,
+          "files_hashed": 665,
+          "materials_hashed": 95,
+          "nodes": 668,
+          "other_temp_run_dirs": [],
+          "roots": 4,
+          "run_dir_absent": true,
+          "runtime_sha256": "4c9e131d28e99b0145936381257a99653ad3a8547a2dd24aae7364f9e9e31cb7",
+          "status": "ok"
+        },
+        "regressions_exit": 0,
+        "cases": 49,
+        "negative_expectations": 46,
+        "positive_controls": 3,
+        "verify_output_matches_archive": true,
+        "regression_case_results_and_diagnostics_match_archive": true,
+        "historical_positive_archive_supporting_count": 19,
+        "historical_positive_current_supporting_count": 24,
+        "syntax_files": 4,
+        "syntax_exit": 0,
+        "temporary_receipts_removed": true,
+        "verify_log": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-windows.log",
+        "regressions_log": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-regressions-windows.log"
+      },
+      "wsl": {
+        "python": "3.14.4",
+        "git": "2.53.0",
+        "verify_exit": 0,
+        "verify_status": "ok",
+        "archived_cli_cases": 6,
+        "receipt_files_hashed": 41,
+        "supporting_files_hashed": 24,
+        "git_check": "input-commits-ok-worktree-status-and-diff-skipped",
+        "offline": {
+          "status": "ok"
+        },
+        "live": {
+          "reason": "Windows fixed roots, manifest materials, Runtime and run-dir removal cannot be verified from this non-Windows host; missing is not treated as pass",
+          "status": "not_run"
+        },
+        "regressions_exit": 0,
+        "cases": 49,
+        "negative_expectations": 46,
+        "positive_controls": 3,
+        "verify_output_matches_archive": true,
+        "regression_case_results_and_diagnostics_match_archive": true,
+        "historical_positive_archive_supporting_count": 19,
+        "historical_positive_current_supporting_count": 24,
+        "syntax_files": 4,
+        "syntax_exit": 0,
+        "temporary_receipts_removed": true,
+        "verify_log": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-wsl.log",
+        "regressions_log": "docs/DevDocs/assets/23c/entry-20261215/r8-win-inventory/verify-fix16-regressions-wsl.log"
+      }
+    },
+    "archived_windows_bun_cli": {
+      "cases": 6,
+      "independent_candidate_rebuild": false,
+      "independent_cli_matrix_rerun": false,
+      "basis": "Rechecked the original six archived receipts and their indexed evidence."
+    },
+    "documentation": {
+      "local_links_resolve": true,
+      "verify_and_regression_command_parameters_match": true,
+      "readme_regression_counts": "27 describes the original archive. The FIX16 links point to 49-case logs.",
+      "clean_lf_checkout_accepted": true,
+      "windows_probe_checkout_guard_head": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "fresh_receipt_regression_is_synthetic": true,
+      "windows_syntax_cleanup_finding": "C64"
+    },
+    "cleanup": {
+      "original_run_and_recorded_children_absent": true,
+      "prior_interrupted_run_absent": true,
+      "build_backup_absent": true,
+      "windows_and_wsl_regression_temporary_roots_removed": true,
+      "preflight_failure_removed_run_and_preserved_receipt": true,
+      "independent_temporary_checks_removed": true,
+      "no_shared_cargo_target_for_this_receipt": true
+    },
+    "local_checks": {
+      "check_docs_exit": 0,
+      "check_usedocs_exit": 0,
+      "check_layout_exit": 0,
+      "git_diff_check_exit": 0,
+      "git_diff_cached_check_exit": 0,
+      "commit_diff_check_exit": 0
+    },
+    "findings": {
+      "C55": {
+        "status": "open",
+        "source": "verify.py:328-345",
+        "assessment": "Both platforms reject the original duplicate key and a noncanonical whitespace change. The artifact index and the canonical byte check can read different files. In a Windows control, a mismatching indexed file failed with the local candidate path and passed when the receipt named a separate, byte-correct file with the same basename.",
+        "remaining": "Use the same receipt-local candidate-windows.json for the index, snapshot digests and canonical byte comparison."
+      },
+      "C56": {
+        "status": "closed",
+        "source": "verify.py:407-438, 547-554",
+        "assessment": "Both platforms reject changed binary and job arguments and a changed raw VCToolsVersion. The wrapper is compared byte for byte. Raw toolchain and Cargo completion lines are checked, and the historical wrapper and log are anchored to the original receipt."
+      },
+      "C57": {
+        "status": "closed",
+        "source": "verify.py:357-393",
+        "assessment": "Both platforms reject the renamed MSVC directories during offline verification. Each non-root parent must be an inventoried directory. Windows independently matched the live tree, including enclave, store and uwp."
+      },
+      "C58": {
+        "status": "closed",
+        "source": "verify.py:885-895 and README.md:112-115",
+        "assessment": "Both platforms reject a reported baseline success.json length of 1 B. The original canonical payload is 88,493 B. The verifier binds the decoded bytes and digest to the cache state. The README attributes mtime preservation to the cache files and records the EXE digest."
+      },
+      "C59": {
+        "status": "open",
+        "source": "verify.py:206-257",
+        "assessment": "Both platforms reject a stray rejection identity, a changed receipt copy of prepare.py, and an altered REVIEW-16 regression log. The five FIX16 logs are checked only against the mutable supporting index and the verifier permits the older 19-entry set. Windows accepted a reindexed FIX16 log reporting failure and also accepted the receipt with all five FIX16 logs omitted.",
+        "remaining": "Validate the presence and content of the FIX16 logs for the published FIX16 receipt while keeping the older format available where needed."
+      },
+      "C60": {
+        "status": "open",
+        "source": "probe.py:811-829 and verify.py:754-790, 1039-1047",
+        "assessment": "Both platforms reject swapped archived stdout, a stdout-only format 2 swap, extra EXE arguments, and a non-null rejection report. Format 2 records the expected request ID from the response itself. In a Windows format 2 control, moving the response-derived IDs with the two rejection logs passed verification.",
+        "remaining": "Bind the case to an independently recorded request ID or a separate witness taken at invocation."
+      },
+      "C61": {
+        "status": "open",
+        "source": "commands.md:3-46 and verify.py:295-319",
+        "assessment": "Both platforms accept an equivalent LF checkout and a synthetic format 2 receipt, and reject a production-input change and an unrecognized disk manifest digest. Windows accepts a0a101b4 in the prepare/probe input guard. The Windows verifier also accepts the archived format 1 record with its captured CRLF disk-manifest digest replaced by the canonical LF digest.",
+        "remaining": "Check the captured format 1 digest against the Git original while allowing either equivalent line ending in the current checkout."
+      },
+      "C62": {
+        "status": "closed",
+        "source": "probe.py:1140-1147 and verify.py:923-941",
+        "assessment": "Both platforms reject a cleanup snapshot path under the wrong subdirectory. The Windows probe entry point and the WSL run_probe control removed the preflight test run and preserved its nonempty receipt. The original run root, recorded child paths, prior interrupted run and build backup are absent."
+      },
+      "C63": {
+        "status": "closed",
+        "source": "verify.py:672-712, 1007, 1046 and README.md:114-124",
+        "assessment": "Both platforms reject a missing Bun PID, changed archived process evidence and empty not_run. The verifier checks the PID, process counters and the complete coverage mapping. Original elapsed times divided by sample counts give 57.36 to 58.13 ms per sample. The README describes the 25 ms sleep and the sampled working-set peak."
+      }
+    },
+    "findings_closed": [
+      "C56",
+      "C57",
+      "C58",
+      "C62",
+      "C63"
+    ],
+    "new_findings": [
+      "C64"
+    ],
+    "remaining_medium": [
+      "C55",
+      "C59"
+    ],
+    "remaining_low": [
+      "C60",
+      "C61",
+      "C64"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50558024557,
+      "head_sha": "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50558024557"
+    },
     "residual_blockers": {
       "high": [
         "R2 dependency and material closure and material-change cache matrix",

@@ -144,7 +144,8 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
   `D:/Temp/xiao-r8-win-inventory-88754cbb`、探针烟测目录与构建备份 `D:/Temp/xiao-r8-build-backup`
   均在收尾时删除；仓库内仅新增本证据目录。
 - 证据目录单文件均小于 1 MiB，文本和日志均为 LF。核验器按 `summary.json` 的产物索引和辅助文件索引
-  检查文件集合及摘要。 [summary.json](summary.json)
+  在收据目录内读取文件，复用同一份字节检查摘要和内容。格式 1 要求完整的 FIX16、FIX17 日志，
+  其中 FIX16 日志与 `a0a101b4` 的 Git 原件逐字节一致。 [summary.json](summary.json)
 - `verify.py`（[Windows 日志](verify-windows.log) / [WSL 日志](verify-wsl.log)）离线重算 Git 归档、
   候选清单、固定根库存、基线/允许侧身份规范 JSON 与 CLI 发布 token、缓存 success.json/artifact、
   拒绝保护状态与 `summary.json.artifacts` 索引；Windows 另实盘重算 4 固定根 668 节点/665 文件/955,074,140 B、
@@ -153,13 +154,20 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
     `offline.status="ok"`、`live.status="not_run"`。两者均核验六个用例和 41 项原收据产物摘要。
     [Windows 日志](verify-fix16-windows.log) · [WSL 日志](verify-fix16-wsl.log)
   - Git 核验比较当前及收据检出提交与 `23fb94a5` 的生产输入差异。`--skip-git-status` 跳过工作树扫描，
-    提交比较与归档重算照常执行。格式 1 收据保留原工作树的 CRLF 清单摘要，也可在等价 LF 检出上核验。
+    提交比较与归档重算照常执行。格式 1 的历史 CRLF 清单摘要绑定 `d9ef20cb`，等价的 LF 或 CRLF
+    工作树均可核验。
 - `verify-regressions.py`（[Windows 日志](verify-regressions-windows.log) / [WSL 日志](verify-regressions-wsl.log)）
   在临时副本上重放 27 项篡改/反例（含 `-O` 入口拒绝、归档摘要、候选清单字段、拒绝阶段、CLI
   stderr/stdout token、身份文件、缓存记录、夹具摘要、固定根条目改名/缺失、保护身份、清理标志、
   CRLF 日志、未索引/多余/缺失文件等）；Windows 与 WSL 均输出 `27 cases met their expected results`、
   退出 0，`valid-copy` 基线副本退出 0。FIX16 加入 C55–C63 的反例、等价 LF 检出和预检失败清理对照。
   [Windows 回归](verify-fix16-regressions-windows.log) · [WSL 回归](verify-fix16-regressions-wsl.log)
+- FIX17 在 Windows 和 WSL 各重放 58 项，包含收据外清单、日志缺失或改写、格式 2 响应和请求 ID
+  同时换位、历史清单摘要改写。格式 2 在发出请求前绑定用例 ID，格式 1 沿用原始响应。
+  两平台语法检查的字节码均写入临时目录并自动清理。
+  [Windows 核验](verify-fix17-windows.log) · [WSL 核验](verify-fix17-wsl.log) ·
+  [Windows 回归](verify-fix17-regressions-windows.log) · [WSL 回归](verify-fix17-regressions-wsl.log) ·
+  [语法与门禁](verify-fix17-gates.log)
 - 门禁：[check-docs.log](check-docs.log)、[check-usedocs.log](check-usedocs.log)、
   [check-layout.log](check-layout.log) 均为退出 0 且记录`通过：未发现 A0 规则问题。`；
   [diff-check.log](diff-check.log) 为空；[python-syntax-windows.log](python-syntax-windows.log)、
@@ -171,7 +179,7 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
 ## 文件清单
 
 - 脚本： [probe.py](probe.py)、[prepare.py](prepare.py)、[verify.py](verify.py)、
-  [verify-regressions.py](verify-regressions.py)
+  [verify-regressions.py](verify-regressions.py)、[Bun 请求 ID 预加载脚本](request-id.ts)
 - 说明与汇总：[README.md](README.md)、[commands.md](commands.md)、[summary.json](summary.json)、
   [cleanup.json](cleanup.json)、[candidate-windows.json](candidate-windows.json)、
   [fixed-roots.json](fixed-roots.json)、[build-command.txt](build-command.txt)、[windows-core-build.log](windows-core-build.log)
