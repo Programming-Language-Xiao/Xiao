@@ -1425,3 +1425,21 @@ Windows Python 3.12.10 与 WSL Python 3.14.4 使用 `--skip-git-status` 的发�
 WSL 确认原 run、清理收据的 16 个子路径、文档所列原始 receipt、strace 解包与两个 .deb、pyc 和中断目录均不存在。本轮临时克隆、回归、反例、稀疏夹具和语法检查均已清理。每端四份脚本的 `py_compile` 通过。Windows 逐文件空白检查 34 份均为 exit 1 且诊断为空，提交差异与本地 `check:docs`、`check:usedocs`、`check:layout` 均通过。两份 review 文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-inputs/cleanup.json) · [采集门禁](../../../23c/entry-20261215/r8-inputs/validation.json)
 
 R8 为 `partially_closed`。512 MiB 恰好允许侧、本批 FLA、Windows/macOS 同类 CLI、阻塞 I/O 和整构建硬 RSS/时限待证。R2/R3/R5 为高风险阻断，R4/R7 的剩余覆盖待证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。Workspace gates `50654503922` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50654503922) · [结构化复审](review.json)
+
+## 23C-REVIEW-30 · 2026-12-21 · 548c8cef
+
+**C85–C89、C91–C92 关闭，C83、C84、C90 部分关闭，新增低严重度 C93。** 四例 WSL SUB 继续作为 23C 受限证据。R8 部分关闭，23D 限文档，23E 阻塞。
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 的 `verify.py` 均通过，核验 4 例、25 项发布产物及 8 项支持文件。Windows 实盘为 `not_run`。WSL 按文档使用 `--skip-git-status`，以及另行启用工作树扫描，均复算 21 项固定物料、7 项原生来源并确认收据对应 run 已移除。两端的 `verify-regressions.py` 分别通过 280、285 项，前 280 项同序，均报告 `temporary_removed=true`。WSL 另通过非空收据、采集异常、prepare 清理、并行 run 及自身 run 残留五项对照。 [核验入口](../../../23c/entry-20261215/r8-inputs/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-inputs/verify-regressions.py)
+
+24 项原始采集产物及 `validation.json` 与 `b82b3075` 逐字节一致，共 93,301 B。`summary.json` 仅更新 6 个支持文件摘要，原始采集投影 SHA-256 为 `768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec`。34 份文件共 375,530 B，26 份为 UTF-8/LF 且有末尾 LF，8 份为空，最大为 `verify.py` 的 72,557 B，全部小于 1 MiB。两端各通过 4 个脚本的 `py_compile` 和逐文件空白检查，本地三项文档门禁及 `git diff --check` 通过。归档 run 及 16 条绑定子路径均已删除，复核临时副本、检出和编译缓存已清除，工作树中的 `.codex-tmp/` 为本轮前已有。
+
+- **C83（中，部分关闭）。** FIX29 发布命令与两端 raw 路径重绑通过。WSL 按文档把 34 份文件导入 `9701d688` 稀疏检出后，当前版本的发布实盘和 `prepare.check_checkout()` 均通过。切换 `bundle=b82b3075` 后，旧核验器的全局 glob 会把文档创建的 `/root/xiao-r8-inputs-repro.*` 当成 run 残留，退出 1（`leftover isolated run directories remain`）。只替换临时目录前缀后，旧版默认发布核验、工作树扫描及实盘全部通过。 [复现命令](../../../23c/entry-20261215/r8-inputs/commands.md)
+- **C84（中，部分关闭）。** 原掩码、跟随标志、文件类型、尺寸及返回值反例均被拒绝。字段匹配未区分结构层级，两端 raw 仍接受仅在嵌套结构中报告目标 `stx_size` 的 standalone 与脚本展开长度见证。 [statx 核验](../../../23c/entry-20261215/r8-inputs/verify.py#L712)
+- **C85–C86（关闭）。** 候选 `execve` 与采样 PID 一致，夹具调用绑定采样线程及用例时间范围。原描述符、返回大于请求、提前 EOF、同线程乱序和 5 μs 重叠反例均被拒绝。 [读取与时序核验](../../../23c/entry-20261215/r8-inputs/verify.py#L753)
+- **C87–C89（关闭）。** 采后 core 记录必须与准备记录一致。EXE 与缓存 artifact 受尺寸下限、相互一致性及已知摘要对应长度约束。核验逐项绑定 9 份暂存 strace 文件的路径、来源、长度和摘要，并比对两阶段的完整版本输出。 [采后 core](../../../23c/entry-20261215/r8-inputs/verify.py#L1167) · [EXE](../../../23c/entry-20261215/r8-inputs/verify.py#L633) · [strace](../../../23c/entry-20261215/r8-inputs/verify.py#L224)
+- **C90（低，部分关闭）。** 原树峰值与采样次数反例均被拒绝。新上限仍会累加同一 PID 切换程序前后的多个峰值。`baseline-hit` 按 PID 取峰值后求和的上界为 583,704 KiB，按程序记录求和为 595,064 KiB。两端 raw 接受 583,705 KiB。 [RSS 核验](../../../23c/entry-20261215/r8-inputs/verify.py#L919)
+- **C91–C92（关闭）。** Cargo 独立限 2,400 s，准备阶段版本探测各限 30 s，探针预热各限 60 s，文档与实现一致。WSL 并行对照确认清理及实盘只按收据绑定的 run 执行。 [采集命令](../../../23c/entry-20261215/r8-inputs/commands.md) · [清理](../../../23c/entry-20261215/r8-inputs/prepare.py#L181)
+- **C93（低，开放）。** 两端 raw 接受同一工作线程已记录 `detached` 后的夹具 `statx`，并将其作为长度见证。分离标记目前只参与时序比较。C84、C90、C93 的改写副本在发布模式均被固定采集摘要拒绝。 [trace 解析](../../../23c/entry-20261215/r8-inputs/verify.py#L665)
+
+本轮用原始归档和临时对照验证，重新 Cargo 构建和 Bun CLI 采集均记为 `not_run`。仅追加本目录两份 review 记录，未 commit/push。Xiao workspace gates `50662767182` 待回填。 [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50662767182)

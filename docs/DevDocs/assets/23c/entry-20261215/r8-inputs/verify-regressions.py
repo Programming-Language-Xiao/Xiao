@@ -820,6 +820,63 @@ def review29_raw_tests(summary):
     ]
 
 
+def detach_fixture_thread(raw, *, terminal):
+    def insert_marker(line):
+        tid, stamp, *_ = line.split()
+        start = verify.trace_time_ns(stamp.decode())
+        if terminal:
+            duration = line.rsplit(b" <", 1)[1].removesuffix(b">\n")
+            mark = start + verify.trace_time_ns(duration.decode()) + 1_000
+        else:
+            mark = start - 1_000
+        seconds, nanos = divmod(mark, 10**9)
+        marker = tid + f" {seconds}.{nanos // 1_000:06d} ???( <detached ...>\n".encode()
+        return line + marker if terminal else marker + line
+
+    return edit_trace_line(raw, follow_statx_line, insert_marker)
+
+
+def review30_raw_tests():
+    cases = []
+    for case in REJECTIONS:
+        for field, value, diagnosis in (
+            ("size", b"536870913", "fixture statx size differs"),
+            ("mask", b"STATX_ALL|STATX_MNT_ID", "fixture statx must return one stx_mask"),
+        ):
+            top = b"stx_" + field.encode() + b"=" + value
+            nested = b"stx_atime={tv_sec=0, " + top + b", tv_nsec=0}"
+            cases.append((f"C84-{case}-nested-{field}", lambda d, case=case, top=top, nested=nested:
+                          edit_length_witness(d, case, top, nested), diagnosis))
+        cases.append((f"C93-{case}-statx-after-detach", lambda d, case=case: change_trace(
+            d, case, lambda raw: detach_fixture_thread(raw, terminal=False)), "trace record after detached marker"))
+    cases.extend([
+        ("C84-nested-mode", lambda d: edit_length_witness(d, "standalone-over",
+         b"stx_mode=S_IFREG|0444", b"stx_atime={tv_sec=0, stx_mode=S_IFREG|0444, tv_nsec=0}"),
+         "regular file metadata"),
+        ("C84-unbalanced-statx-fields", lambda d: edit_length_witness(d, "standalone-over",
+         b"stx_size=536870913", b"stx_atime={tv_sec=0], stx_size=536870913"), "unbalanced statx metadata"),
+        ("C84-top-level-size-with-nested-timestamp", lambda d: edit_length_witness(d, "standalone-over",
+         b"stx_size=536870913", b"stx_atime={tv_sec=0, tv_nsec=0}, stx_size=536870913"), None),
+        ("C90-rss-at-pid-maximum-sum", lambda d: change_row(d, "baseline-hit", ("rss", "tree_peak_kib"), 583_704), None),
+        ("C90-rss-one-kib-over-pid-maximum-sum", lambda d: change_row(d, "baseline-hit",
+         ("rss", "tree_peak_kib"), 583_705), "tree RSS peak exceeds sum of process peaks"),
+        ("C93-terminal-detach", lambda d: change_trace(d, "standalone-over",
+         lambda raw: detach_fixture_thread(raw, terminal=True)), None),
+        ("C93-duplicate-detach", lambda d: change_trace(d, "standalone-over",
+         lambda raw: detach_fixture_thread(detach_fixture_thread(raw, terminal=True), terminal=True)),
+         "trace record after detached marker"),
+    ])
+    return cases
+
+
+def check_reproduction_scratch(commands):
+    templates = re.findall(r"(?m)^scratch=\$\(mktemp -d (/[a-zA-Z0-9._/-]+X{6,})\)$", commands)
+    require(len(templates) == 1, "expected one documented scratch template")
+    require(not templates[0].startswith("/root/xiao-r8-inputs-"),
+            "reproduction scratch matches the legacy run glob")
+    return templates[0]
+
+
 def check_cleanup_entry(parent):
     if not (os.name == "posix" and platform.system() == "Linux"
             and "microsoft" in platform.release().lower()):
@@ -1020,7 +1077,7 @@ def main():
                 raise RuntimeError(f"raw-{label}: tampered receipt was accepted")
             passed.append("raw-" + label)
 
-        for label, mutate, diagnosis in raw_tests() + review29_raw_tests(summary):
+        for label, mutate, diagnosis in raw_tests() + review29_raw_tests(summary) + review30_raw_tests():
             reset()
             raw_copy(root)
             mutate(root)
@@ -1051,6 +1108,19 @@ def main():
         raw_copy(root)
         check_relocated_checkout(root, parent)
         passed.append("C83-relocated-raw-checkout")
+
+        commands = (HERE / "commands.md").read_text(encoding="utf-8")
+        template = check_reproduction_scratch(commands)
+        passed.append("C83-documented-reproduction-scratch")
+        legacy_commands = commands.replace(f"scratch=$(mktemp -d {template})",
+                                           "scratch=$(mktemp -d /root/xiao-r8-inputs-repro-XXXXXXXX)", 1)
+        try:
+            check_reproduction_scratch(legacy_commands)
+        except ValueError as error:
+            require("matches the legacy run glob" in str(error), f"unexpected scratch rejection: {error}")
+        else:
+            raise RuntimeError("legacy reproduction scratch was accepted")
+        passed.append("C83-legacy-scratch-prefix-rejected")
 
         command = [sys.executable, "-B", str(HERE / "verify.py"), "--receipt", str(source),
                    "--offline-only", "--skip-git-status"]

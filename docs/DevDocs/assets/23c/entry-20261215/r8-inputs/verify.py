@@ -98,6 +98,7 @@ STATX_FLAGS = {
 }
 STATX_ARGS = re.compile(r'(?P<base>AT_FDCWD|[0-9]+)(?:<(?P<base_path>/[^>]+)>)?, '
                         r'"(?P<path>[^"]*)", (?P<flags>[^,]+), [^,]+, \{(?P<fields>.*)\}')
+STATX_FIELD_TOKENS = re.compile(r""" "(?:\\.|[^"\\])*" | '(?:\\.|[^'\\])*' | [\[\](){},'"] """, re.X)
 OPEN_CALLS = {"open", "openat", "openat2"}
 READ_CALLS = {"read", "pread64", "readv", "preadv", "preadv2", "mmap", "sendfile", "copy_file_range", "splice"}
 PATH_METADATA_CALLS = {"stat", "lstat", "access", "readlink"}
@@ -681,6 +682,7 @@ def read_trace_events(files, row, filters):
     same(sorted(meta), ["lines", "raw_bytes", "sha256"], "trace metadata fields")
     same(meta, {"raw_bytes": len(raw), "sha256": sha(raw), "lines": raw.count(b"\n")}, "trace metadata")
     events, last_end = [], {}
+    detached_tids = set()
     syscalls = set(TRACE_SYSCALLS.split(","))
     for line in raw.decode("utf-8").splitlines():
         require("<unfinished" not in line and "resumed>" not in line,
@@ -698,15 +700,45 @@ def read_trace_events(files, row, filters):
         end = start + trace_time_ns(duration)
         require(tid > 0 and row["epoch_start_ns"] <= start <= end <= row["epoch_end_ns"],
                 "trace event outside the recorded case time window")
+        require(tid not in detached_tids, f"trace record after detached marker for TID {tid}")
         require(start >= last_end.get(tid, 0),
                 "trace syscall start precedes prior completion in one thread")
         last_end[tid] = end
-        if not detached:
-            paths = paths_of(args) | paths_of(result)
-            require(paths & filters, "trace syscall does not refer to a filtered path")
-            events.append({"tid": tid, "start": start, "end": end, "syscall": syscall,
-                           "args": args, "result": result, "paths": paths})
+        if detached:
+            detached_tids.add(tid)
+            continue
+        paths = paths_of(args) | paths_of(result)
+        require(paths & filters, "trace syscall does not refer to a filtered path")
+        events.append({"tid": tid, "start": start, "end": end, "syscall": syscall,
+                       "args": args, "result": result, "paths": paths})
     return events
+
+
+def statx_top_level_fields(text):
+    fields = {}
+    closing = []
+    pairs = {"{": "}", "[": "]", "(": ")"}
+    start = 0
+    for match in STATX_FIELD_TOKENS.finditer(text + ","):
+        token = match[0]
+        require(token not in ('"', "'"), "unterminated quoted statx metadata")
+        if token in pairs:
+            closing.append(pairs[token])
+        elif token in ("}", "]", ")"):
+            require(closing and closing.pop() == token, "unbalanced statx metadata")
+        elif token == "," and not closing:
+            end = match.start()
+            field = text[start:end].strip()
+            start = end + 1
+            if field == "..." and end == len(text):
+                continue
+            name, separator, value = field.partition("=")
+            require(separator and re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", name) and value,
+                    "invalid top-level statx field")
+            require(name not in fields, f"duplicate top-level statx field: {name}")
+            fields[name] = value.strip()
+    require(not closing, "unbalanced statx metadata")
+    return fields
 
 
 def check_fixture_statx(event, path, cwd, size, fd=None):
@@ -721,21 +753,19 @@ def check_fixture_statx(event, path, cwd, size, fd=None):
         require(call["base"] == fd and call["base_path"] == path and call["path"] == ""
                 and flags == "AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH",
                 "fixture fd metadata differs from the open descriptor")
-    fields = call["fields"]
-    masks = re.findall(r"(?:^|, )stx_mask=([^,]+)", fields)
-    require(len(masks) == 1, "fixture statx must return one stx_mask")
+    fields = statx_top_level_fields(call["fields"])
+    require("stx_mask" in fields, "fixture statx must return one stx_mask at the top level")
     mask = 0
-    for flag in masks[0].split("|"):
+    for flag in fields["stx_mask"].split("|"):
         if flag in STATX_FLAGS:
             mask |= STATX_FLAGS[flag]
         else:
             require(re.fullmatch(r"0x[0-9a-fA-F]{1,8}", flag), "invalid fixture statx mask")
             mask |= int(flag, 16)
     require(mask & 0x201 == 0x201, "fixture statx mask must include STATX_TYPE and STATX_SIZE")
-    modes = re.findall(r"(?:^|, )stx_mode=([^,]+)", fields)
-    require(len(modes) == 1 and re.fullmatch(r"S_IFREG(?:\|0[0-7]{3})?", modes[0]),
+    require(re.fullmatch(r"S_IFREG(?:\|0[0-7]{3})?", fields.get("stx_mode", "")),
             "fixture statx did not return regular file metadata")
-    require(re.findall(r"(?:^|, )stx_size=([^,]+)", fields) == [str(size)],
+    require(fields.get("stx_size") == str(size),
             "fixture statx size differs from the exact logical length")
     return flags == "AT_STATX_SYNC_AS_STAT"
 
@@ -923,18 +953,21 @@ def check_case(files, summary, manifest, row, payload, identity, exe_sha, candid
     process_keys = {(process["pid"], process["image"]) for process in processes}
     require(len(process_keys) == len(processes), f"{case}: duplicate RSS process record")
     samples_by_pid = Counter()
+    peaks_by_pid = {}
     for process in processes:
-        samples_by_pid[process["pid"]] += process["samples"]
+        pid = process["pid"]
+        samples_by_pid[pid] += process["samples"]
+        peaks_by_pid[pid] = max(peaks_by_pid.get(pid, 0), process["peak_kib"])
     require(max(samples_by_pid.values()) <= resources["samples"], f"{case}: process samples exceed RSS polls")
     core_rows = [process for process in processes
                  if process["image"] == f"{run}/target/debug/xiao-core"]
     require(len(core_rows) == 1 and core_rows[0]["pid"] == resources["core_pid"]
             and core_rows[0]["peak_kib"] == resources["core_peak_kib"],
             f"{case}: expected one observed candidate core")
-    require(resources["tree_peak_kib"] >= max(process["peak_kib"] for process in processes),
+    require(resources["tree_peak_kib"] >= max(peaks_by_pid.values()),
             f"{case}: tree RSS peak below a process peak")
-    require(resources["tree_peak_kib"] <= sum(process["peak_kib"] for process in processes),
-            f"{case}: tree RSS peak exceeds sum of process peaks")
+    require(resources["tree_peak_kib"] <= sum(peaks_by_pid.values()),
+            f"{case}: tree RSS peak exceeds sum of process peaks by PID")
     tids = resources["core_tids"]
     require(isinstance(tids, list) and all(positive(tid) for tid in tids)
             and tids == sorted(set(tids)) and resources["core_pid"] in tids

@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "b82b30757d536f2513cb6d63311022c724440404",
+  "reviewed_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The four archived WSL SUB cases, the exact path-filtered syscall sequence, Git and live materials support restricted 23C evidence. Windows and WSL complete 245 and 248 checks respectively. Independently reproduced C83-C92 concern raw verification, reproducibility and cleanup. The published capture digest rejects the reindexed raw controls. R8 remains partially closed.",
+  "observation_delta": "Windows and WSL verify the four original WSL SUB cases and pass 280 and 285 regression checks. C85-C89 and C91-C92 are closed. C83, C84 and C90 are partially closed and C93 is open. The original 25 published artifacts are byte-identical to b82b3075. Publication verification rejects the added raw inconsistencies by the fixed capture digest. The archive remains restricted 23C evidence and R8 is partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -6499,6 +6499,78 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50654503922"
       }
+    },
+    {
+      "review": "23C-REVIEW-30",
+      "date": "2026-12-21",
+      "reviewed_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "verifier_fix_commit": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "evidence_commit": "b82b30757d536f2513cb6d63311022c724440404",
+      "producing_snapshot_head": "9701d688802c2293c3d50499ade447acda4eb783",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL verify the four original WSL SUB cases and pass 280 and 285 regression checks. C85-C89 and C91-C92 are closed. C83, C84 and C90 are partially closed and C93 is open. The original 25 published artifacts are byte-identical to b82b3075. Publication verification rejects the added raw inconsistencies by the fixed capture digest. The archive remains restricted 23C evidence and R8 is partially closed.",
+      "findings_closed": [
+        "C85",
+        "C86",
+        "C87",
+        "C88",
+        "C89",
+        "C91",
+        "C92"
+      ],
+      "findings_partially_closed": [
+        "C83",
+        "C84",
+        "C90"
+      ],
+      "findings_opened": [
+        "C93"
+      ],
+      "remaining_medium": [
+        "C83",
+        "C84"
+      ],
+      "remaining_low": [
+        "C90",
+        "C93"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C83": "partially_closed",
+        "C84": "partially_closed",
+        "C85": "closed",
+        "C86": "closed",
+        "C87": "closed",
+        "C88": "closed",
+        "C89": "closed",
+        "C90": "partially_closed",
+        "C91": "closed",
+        "C92": "closed",
+        "C93": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50662767182,
+        "head_sha": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50662767182"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6597,7 +6669,8 @@
     "daeabede",
     "317a8430",
     "975189b5",
-    "b82b3075"
+    "b82b3075",
+    "548c8cef"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -8064,7 +8137,7 @@
     {
       "id": "C83",
       "severity": "medium",
-      "status": "open",
+      "status": "partially_closed",
       "type": "pinned_checkout_and_relocation",
       "location": "r8-inputs/commands.md:21-43,61-74, prepare.py:106-119, verify.py:41,731,982",
       "condition": "The documented publication and acquisition entry points require the production HEAD, while the scripts first exist at the evidence HEAD. Raw verification also requires the original absolute checkout path.",
@@ -8074,12 +8147,15 @@
       "suggested_fix": "Document the archive verification invocation for the evidence commit. For fresh capture, describe how to export the scripts into a pinned checkout and bind the CLI paths to the validated checkout in raw mode.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "The documented FIX29 publication entry points and the relocated raw checkout work. The WSL sparse export verifies 34 files and passes prepare.check_checkout at 9701d688. With bundle=b82b3075 the same documented scratch prefix is caught by the old verifier's global run scan. Changing only the scratch prefix restores exit 0 with the worktree and live checks enabled.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C84",
       "severity": "medium",
-      "status": "open",
+      "status": "partially_closed",
       "type": "trace_statx_length_semantics",
       "location": "r8-inputs/verify.py:661-665,700-704",
       "condition": "The trace witness searches for the decimal length as a substring and treats any result without a -1 prefix as success. It does not require a following query or attributes valid for a regular file.",
@@ -8089,12 +8165,15 @@
       "suggested_fix": "Parse the relevant path argument, successful return, exact size, regular-file type and valid returned mask. Require the following metadata call at the claimed stage.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "Both platforms reject the earlier no-follow, mask, wrong-size, file-type and result controls. The field searches ignore brace depth. In both rejection cases a malformed result with the exact size only inside a nested structure still supplies the raw length witness on Windows and WSL. The fixed publication digest rejects both copies.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C85",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "trace_process_and_run_binding",
       "location": "r8-inputs/verify.py:646-650,755-756",
       "condition": "A timestamp after the earliest apparent candidate exec is sufficient to enter core_events. The exec is not bound to the sampled core PID, and event timestamps are not bounded by the case's epoch window.",
@@ -8104,12 +8183,15 @@
       "suggested_fix": "Bind the successful candidate exec to its observed PID and time window, then establish the origin of the critical worker events.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "The candidate execve TID must match the sampled core PID. Fixture calls are tied to the sampled threads, with a separate path-metadata allowance before execution. The captured epoch window binds event times. Both platforms reject the previous outside-thread and epoch controls.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C86",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "trace_fd_read_sequence_and_timing",
       "location": "r8-inputs/verify.py:620-645,674-699",
       "condition": "Leaf verification sums returned bytes, accepts a zero anywhere, and sorts away the original per-thread order. It tolerates overlap up to 10 microseconds and does not validate request length or the successful open and close of the read descriptor.",
@@ -8119,12 +8201,15 @@
       "suggested_fix": "Check fd lifecycle, request and return values, terminal EOF and trace line order. Compare exact syscall completion and following start times.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "Raw tests reject a return larger than the request, an unopened descriptor, early EOF, reordered lines in one thread and a 5 microsecond overlap. The inventory and script reads require successful open, fd metadata, terminal EOF and close in order. C93 tracks the separate detach-marker issue.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C87",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "raw_post_capture_core_unchecked",
       "location": "r8-inputs/verify.py:1003-1018, probe.py:570-571,601",
       "condition": "The verifier binds build, baseline identity and per-case candidate records but ignores summary.core_after.",
@@ -8134,12 +8219,15 @@
       "suggested_fix": "Require the recorded post-capture core path, digest, size, ELF fields and manifest result to match the prepared core record.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "The probe records metadata from its post-capture disk read. Both verifiers require the record to equal preparation metadata and reject the missing and changed versions.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C88",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "raw_elf_size_not_bound_to_identity",
       "location": "r8-inputs/verify.py:565-582,866-874, probe.py:172-179",
       "condition": "The verifier requires a positive EXE size and an equal cache artifact size. The reported size can be too small to contain the ELF header and the archived identity.",
@@ -8149,12 +8237,15 @@
       "suggested_fix": "Check the structural lower bound from the ELF and embedded identity representation, and compare known EXE digest and size where the archive provides them.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "EXE snapshots have an ELF and embedded-identity minimum. The cache artifact must agree with the EXE, whose known digest also pins its byte length. Both platforms reject the 1 B and wrong known-size controls.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C89",
       "severity": "medium",
-      "status": "open",
+      "status": "closed",
       "type": "raw_strace_binary_provenance",
       "location": "r8-inputs/verify.py:171-219,456-458, prepare.py:224-251",
       "condition": "The staged tracer record requires a positive size and a digest-shaped string. The version checks use prefixes, and the extraction root does not bind the executable origin.",
@@ -8164,12 +8255,15 @@
       "suggested_fix": "Validate the staged executable size and origin, bind both full version observations, and anchor the captured fixed tracer build where the claim requires a fixed binary.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "The verifier binds the nine staged strace files to the source root, archived sizes and digests. It compares the complete preparation and warmup version output to each other and to the archived output. Both platforms reject the source, size and truncated-banner controls.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C90",
       "severity": "low",
-      "status": "open",
+      "status": "partially_closed",
       "type": "raw_rss_cross_field_checks",
       "location": "r8-inputs/verify.py:763-784, probe.py:330-390",
       "condition": "Sampled tree RSS has a lower relation to per-process peaks, but the verifier omits the upper relation and the per-process sample count limit.",
@@ -8179,12 +8273,15 @@
       "suggested_fix": "Bound tree peak by the sum of process peaks and each process sample count by the number of polls.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "The previous peak-sum and poll-count controls fail on both platforms. The new peak sum still counts different images under one PID separately, although Sampler.sample can count a PID only once per poll. A baseline-hit raw copy reporting 583705 KiB passes on both platforms even though the sum of per-PID maxima is 583704 KiB. The per-image sum is 595064 KiB. The fixed publication digest rejects the copy.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C91",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "cargo_wall_time_scope_in_commands",
       "location": "r8-inputs/commands.md:23, prepare.py:295-302, verify.py:263-277",
       "condition": "The command guide states a 2,400 s limit including the version probes and Cargo. The probes use their own limits and the 2,400 s timed call covers only Cargo.",
@@ -8194,12 +8291,15 @@
       "suggested_fix": "Describe the actual Cargo-only limit and the separate version probe limits, or enforce the documented combined deadline.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "The documented 2400 s limit applies to Cargo. Preparation version probes use independent 30 s limits and warmup calls use 60 s each. Both raw verifiers accept the separate maxima and reject an over-limit Cargo or Rust version probe.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C92",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "cleanup_and_live_scope",
       "location": "r8-inputs/prepare.py:174-182, probe.py:629-634, verify.py:943-954",
       "condition": "Cleanup and live checks require a global empty run glob in /root, even when the receipt names a different run.",
@@ -8209,7 +8309,25 @@
       "suggested_fix": "Report removal against the owned run and its paths. Keep cross-run inventory informational or make the global check an explicit mode.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404"
+      "discovered_at_head": "b82b30757d536f2513cb6d63311022c724440404",
+      "assessment": "FIX29 checks only the run and paths bound to the receipt. In WSL the parallel test cleaned its own run, preserved a second active run, verified the archived receipt while that run was present and rejected live verification for the active run itself.",
+      "reassessed_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C93",
+      "severity": "low",
+      "status": "open",
+      "type": "trace_events_after_thread_detach",
+      "location": "r8-inputs/verify.py:665-710",
+      "condition": "A detached marker participates in the timestamp check but does not terminate the per-TID event stream.",
+      "minimal_repro": "Check a temporary indexed standalone-over receipt where the worker's detach precedes its last following statx. Preserve the timestamps' monotonic order.",
+      "observed": "Windows and WSL accept the raw copy. The modified publication is rejected by the fixed capture digest. The untouched archive has one detached marker and no following events for that TID.",
+      "impact": "Raw verification can count a fixture observation presented after strace stopped tracing that thread.",
+      "suggested_fix": "Make a detached marker terminal for its TID and reject later events for that TID.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -8307,16 +8425,17 @@
     "C80": "closed",
     "C81": "closed",
     "C82": "closed",
-    "C83": "open",
-    "C84": "open",
-    "C85": "open",
-    "C86": "open",
-    "C87": "open",
-    "C88": "open",
-    "C89": "open",
-    "C90": "open",
-    "C91": "open",
-    "C92": "open"
+    "C83": "partially_closed",
+    "C84": "partially_closed",
+    "C85": "closed",
+    "C86": "closed",
+    "C87": "closed",
+    "C88": "closed",
+    "C89": "closed",
+    "C90": "partially_closed",
+    "C91": "closed",
+    "C92": "closed",
+    "C93": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -21889,6 +22008,305 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50654503922"
+    }
+  },
+  "r8_wsl_inputs_c83_c92_reassessment": {
+    "review": "23C-REVIEW-30",
+    "date": "2026-12-21",
+    "reviewed_head": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "b82b30757d536f2513cb6d63311022c724440404",
+    "verifier_fix_commit": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+    "evidence_commit": "b82b30757d536f2513cb6d63311022c724440404",
+    "producing_snapshot_head": "9701d688802c2293c3d50499ade447acda4eb783",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-inputs",
+      "changed_receipt_files_bytes": {
+        "README.md": 13690,
+        "commands.md": 6699,
+        "prepare.py": 15832,
+        "probe.py": 32451,
+        "summary.json": 72127,
+        "verify-regressions.py": 68079,
+        "verify.py": 72557
+      },
+      "published_artifacts_byte_identical_to_parent": 25,
+      "published_artifact_bytes": 93301,
+      "capture_artifacts_byte_identical_to_parent": 24,
+      "capture_artifact_bytes": 91889,
+      "published_supporting_artifacts": 8,
+      "summary_changed_keys": [
+        "supporting_artifacts"
+      ],
+      "supporting_digests_changed": [
+        "README.md",
+        "commands.md",
+        "prepare.py",
+        "probe.py",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "capture_projection_sha256": "768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec",
+      "receipt_files": 34,
+      "total_bytes": 375530,
+      "largest": {
+        "file": "verify.py",
+        "bytes": 72557
+      },
+      "all_files_strictly_below_one_mib": true,
+      "utf8_lf_without_bom_or_cr": 26,
+      "empty_files": 8,
+      "worktree_receipt_matches_reviewed_git_blobs": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 25,
+          "supporting_artifacts_hashed": 8,
+          "offline": "ok",
+          "git_worktree": "ok",
+          "live": {
+            "status": "not_run"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 280,
+          "temporary_removed": true,
+          "relocated_raw_checkout": true
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 25,
+          "supporting_artifacts_hashed": 8,
+          "offline": "ok",
+          "git_worktree": "not_run",
+          "live": {
+            "status": "ok",
+            "fixed_materials_hashed": 21,
+            "native_origins_hashed": 7,
+            "run_removed": true
+          },
+          "flags": [
+            "--skip-git-status"
+          ]
+        },
+        "default_verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 25,
+          "supporting_artifacts_hashed": 8,
+          "offline": "ok",
+          "git_worktree": "ok",
+          "live": {
+            "status": "ok",
+            "fixed_materials_hashed": 21,
+            "native_origins_hashed": 7,
+            "run_removed": true
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 285,
+          "temporary_removed": true,
+          "relocated_raw_checkout": true
+        }
+      },
+      "shared_regressions_in_identical_order": 280,
+      "wsl_only_checks": [
+        "nonempty-receipt",
+        "capture-failure",
+        "prepare-clean-run",
+        "C92-parallel-cleanup-and-live",
+        "C92-live-rejects-own-run"
+      ],
+      "canonical_archive": {
+        "files": 894,
+        "bytes": 11223040,
+        "sha256": "527bddee72387353e824363bb0487a936dca3e9d87c188663671f1af5a66d5b0"
+      },
+      "syscall_events": {
+        "standalone_over": 16,
+        "script_over": 8233
+      }
+    },
+    "documentation": {
+      "local_links_resolved": 8,
+      "publication_and_regression_commands_verified": true,
+      "fixed_head_exports_wsl": {
+        "worktree": {
+          "files": 34,
+          "publication_exit": 0,
+          "git_worktree": "ok",
+          "live": "ok",
+          "prepare_checkout_precondition": "ok",
+          "prepare_and_probe_cli_help": "ok"
+        },
+        "original": {
+          "files": 34,
+          "bundle": "b82b30757d536f2513cb6d63311022c724440404",
+          "documented_scratch_prefix": "/root/xiao-r8-inputs-repro.",
+          "publication_exit": 1,
+          "diagnostic": "leftover isolated run directories remain",
+          "alternate_scratch_prefix": "/root/xiao-r8-repro-review30.",
+          "alternate_publication_exit": 0,
+          "alternate_git_worktree": "ok",
+          "alternate_live": "ok"
+        }
+      },
+      "cargo_limit_seconds": 2400,
+      "preparation_version_probe_limit_seconds": 30,
+      "warmup_call_limit_seconds": 60,
+      "local_apt_candidates": {
+        "strace": "6.19+ds-0ubuntu5",
+        "libunwind8": "1.8.3-0ubuntu1"
+      },
+      "fresh_cargo_build": "not_run",
+      "fresh_bun_cli_capture": "not_run"
+    },
+    "independent_controls": {
+      "platforms": [
+        "Windows",
+        "WSL"
+      ],
+      "method": "Use temporary copies of the archived receipt, preserving the trusted local scripts. Where a trace changes, recompute its trace metadata and receipt index. Run the same receipt verifier in raw and publication modes.",
+      "unmodified_raw_and_publication": "ok",
+      "nested_statx_fields": {
+        "cases": [
+          "standalone-over",
+          "script-over"
+        ],
+        "raw": "ok",
+        "publication": "rejected_by_capture_digest"
+      },
+      "rss_by_pid": {
+        "case": "baseline-hit",
+        "reported_kib": 583705,
+        "sum_of_pid_maxima_kib": 583704,
+        "sum_of_image_peaks_kib": 595064,
+        "raw": "ok",
+        "publication": "rejected_by_capture_digest"
+      },
+      "after_thread_detach": {
+        "case": "standalone-over",
+        "raw": "ok",
+        "publication": "rejected_by_capture_digest"
+      }
+    },
+    "cleanup": {
+      "archived_run": "/root/xiao-r8-inputs-23c00001",
+      "archived_run_absent": true,
+      "bound_subpaths_absent": 16,
+      "archived_strace_extraction_absent": true,
+      "current_regression_and_review_temporaries_removed": true,
+      "relevant_temporary_entries_remaining": 0,
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "modified_worktree_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "worktree_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "files": 34,
+        "platforms": [
+          "Windows",
+          "WSL"
+        ],
+        "native_exit_per_file": 1,
+        "diagnostics": 0
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings_closed": [
+      "C85",
+      "C86",
+      "C87",
+      "C88",
+      "C89",
+      "C91",
+      "C92"
+    ],
+    "findings_partially_closed": [
+      "C83",
+      "C84",
+      "C90"
+    ],
+    "findings_opened": [
+      "C93"
+    ],
+    "remaining_medium": [
+      "C83",
+      "C84"
+    ],
+    "remaining_low": [
+      "C90",
+      "C93"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C83": "partially_closed",
+      "C84": "partially_closed",
+      "C85": "closed",
+      "C86": "closed",
+      "C87": "closed",
+      "C88": "closed",
+      "C89": "closed",
+      "C90": "partially_closed",
+      "C91": "closed",
+      "C92": "closed",
+      "C93": "open"
+    },
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50662767182,
+      "head_sha": "548c8cef8fbc2a43124567f64cb0ebf1cc2e4963",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50662767182"
     }
   }
 }

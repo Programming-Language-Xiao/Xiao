@@ -2,7 +2,7 @@
 
 ## 1. 发布归档核验
 
-从仓库根执行。当前 FIX29 检出支持 `b82b3075` 及生产输入等价的后续检出。核验固定源码提交 `9701d688` 的归档，并检查当前提交的快照、CLI、包和样例输入与该提交一致。Windows 运行离线项，WSL 默认复核实盘固定物料。
+从仓库根执行。当前 FIX30 检出支持 `b82b3075` 及生产输入等价的后续检出。核验固定源码提交 `9701d688` 的归档，并检查当前提交的快照、CLI、包和样例输入与该提交一致。Windows 运行离线项，WSL 默认复核实盘固定物料。
 
 ```powershell
 $assets = 'docs/DevDocs/assets/23c/entry-20261215/r8-inputs'
@@ -14,13 +14,13 @@ wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao -- python3 -B "$as
 
 ## 2. 固定源码检出与脚本导出
 
-在 WSL Ubuntu-26.04 的 root Bash 中，从 `/mnt/d/project/Xiao/Xiao` 执行。采集要求 HEAD 为 `9701d688`，本批文件首次入库于 `b82b3075`。隔离 LF 检出按 Git 文件清单复制 34 份证据，并逐项核对选定版本的 25 项产物与 8 项支持摘要。默认复制可信工作树中的 FIX29 版本。把 `bundle` 设为 `b82b3075` 可从 Git 原样导出初版，在固定检出中运行该副本的 `verify.py` 核验初版发布归档。
+在 WSL Ubuntu-26.04 的 root Bash 中，从 `/mnt/d/project/Xiao/Xiao` 执行。采集要求 HEAD 为 `9701d688`，本批文件首次入库于 `b82b3075`。隔离 LF 检出按 Git 文件清单复制 34 份证据，并逐项核对选定版本的 25 项产物与 8 项支持摘要。默认复制可信工作树中的 FIX30 版本。把 `bundle` 设为 `b82b3075` 可从 Git 原样导出初版，再运行代码块末尾的命令复核初版归档。临时检出放在 `/root/r8-inputs-repro-*`，避开初版核验器扫描的 `/root/xiao-r8-inputs-*`。
 
 ```bash
 set -euo pipefail
 repo=$(pwd -P)
 assets=docs/DevDocs/assets/23c/entry-20261215/r8-inputs
-scratch=$(mktemp -d /root/xiao-r8-inputs-repro.XXXXXXXX)
+scratch=$(mktemp -d /root/r8-inputs-repro-XXXXXXXX)
 checkout="$scratch/checkout"
 bundle=worktree
 
@@ -59,11 +59,13 @@ for name, raw in data.items():
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(raw)
 PY
+
+python3 -B "$checkout/$assets/verify.py"
 ```
 
 ## 3. WSL 实际采集与 raw 核验
 
-使用上节的 FIX29 脚本。将指定版本的 Ubuntu 包解包进隔离临时目录。采集和核验以暂存相对路径、解包来源、文件摘要及完整版本输出绑定 strace。
+使用上节按 `bundle=worktree` 导出的 FIX30 脚本。将指定版本的 Ubuntu 包解包进隔离临时目录。采集和核验以暂存相对路径、解包来源、文件摘要及完整版本输出绑定 strace。
 
 ```bash
 mkdir "$scratch/packages" "$scratch/strace"
@@ -97,7 +99,7 @@ python -B "$assets/verify-regressions.py"
 wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao -- python3 -B "$assets/verify-regressions.py"
 ```
 
-回归对临时收据重新计算相关摘要并检查预期诊断。FIX29 在 Windows 和 WSL 分别为 280、285 项，包含固定检出路径重绑、statx、线程和时窗、描述符和读取、采后 core、ELF 与缓存、暂存 strace、RSS、独立版本时限及 WSL 并行清理。终端列出各用例及 `temporary_removed`。
+回归对临时收据重新计算相关摘要并检查预期诊断。FIX30 在 Windows 和 WSL 分别为 295、300 项，包含固定检出路径重绑、statx、线程和时窗、描述符和读取、采后 core、ELF 与缓存、暂存 strace、RSS、独立版本时限及 WSL 并行清理。新增对照覆盖复现目录前缀、嵌套 statx 字段、逐 PID 峰值和 detached 后的事件。终端列出各用例及 `temporary_removed`。
 
 ## 5. 语法、文档门禁与状态检查
 
