@@ -1238,3 +1238,29 @@ Windows（Python 3.12.10）与 WSL Ubuntu 26.04.1（Python 3.14.4）的 `verify.
 原运行根与子路径、先前中断目录和构建备份均已清理。两平台的回归副本、隔离 LF 检出和语法检查目录均已清理。预检失败对照删除了临时运行根并保留既有收据。两平台各 4 份 Python 脚本的语法检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。[清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
 
 Workspace gates `50571063922` 待回填。原始 Windows SUB 收据继续作为 23C 受限证据。R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50571063922) · [结构化复审](review.json)
+
+## 23C-REVIEW-21 · 2026-12-20 · d10240ba
+
+**原始三例可采纳为 23C 受限证据。新增 C68、C69（中）和 C70–C72（低）。** Windows 与 WSL 均通过原始核验和 39 项回归，各含 1 项通过、38 项按预期拒绝。独立追加的 28 项对照在两平台结果一致，16 个无效副本被拒绝，9 个无效副本被接受，3 个有效对照通过。将下列五类改写叠加到一个发布收据后，Windows 实盘核验仍退出 0，全部 39 项回归也通过。[核验器](../../../23c/entry-20261215/r8-win-roots/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-win-roots/verify-regressions.py)
+
+- **C68 · 中，开放。** 分别把临时收据的 README 换成指向缺失文件的链接、把命令说明换成 `exit 9`，同步更新辅助摘要，两平台均退出 0。发布模式要求两份文档存在，内容摘要仍取自同一收据。应将发布文档与可信检出中的副本比对，并加入重算摘要后的内容改写回归。[辅助文件核验](../../../23c/entry-20261215/r8-win-roots/verify.py#L96)
+- **C69 · 中，开放。** 把 65 根 core 的摘要改为 64 个 `1`、尺寸改为 1 B，同步修改构建记录、用例和日志头并重算日志摘要，两平台均退出 0，Windows 实盘也通过。64 根 core 尺寸同步改为 1 B 的另一副本也通过。另将 Cargo 编译路径改为 `wrong-source`，在末尾成功记录前插入 `cargo_exit 17`，重算摘要后仍通过。现有候选换位回归首先命中日志头不一致。归档模式应绑定可信候选元数据与构建日志，并验证退出记录和源码路径的内部一致性，补充同步改写的反例。[构建核验](../../../23c/entry-20261215/r8-win-roots/verify.py#L126) · [换位回归](../../../23c/entry-20261215/r8-win-roots/verify-regressions.py#L69)
+- **C70 · 低，开放。** 将 hit 发布后及随后拒绝前后的 EXE mtime 一起改成 miss 的 mtime，或再提前 1 ns，两平台均退出 0，Windows 实盘也接受未更新时间的副本。核验只要求正数及拒绝阶段状态相等，应补核文档所述的 hit 发布时间变化。原始收据和本轮实际复跑均观察到 EXE mtime 增加。[状态链核验](../../../23c/entry-20261215/r8-win-roots/verify.py#L370)
+- **C71 · 低，开放。** 将拒绝用例的树工作集采样峰值改为 `616,882,177 B`，超过全部进程各自峰值之和 `616,882,176 B`，两平台仍退出 0。Windows 仅改单个峰值字段的对照也通过。应交叉核对树采样峰值与进程峰值总和。原始记录满足该关系，耗时除以采样数为 59.07–61.46 ms，配置休眠为 25 ms。[资源核验](../../../23c/entry-20261215/r8-win-roots/verify.py#L235)
+- **C72 · 低，开放。** 把 rustc 版本预热的 `argv` 改成 `not a command`，把 native-static-libs 的程序名改为 `not-an-executable`、版本标记改为 `not-run`，两平台仍退出 0。Windows 将三个字段逐一单独修改也均退出 0。应校验完整预热调用、两次 rustc 程序的关系和探测标记，并逐字段加入反例。[预热核验](../../../23c/entry-20261215/r8-win-roots/verify.py#L217)
+
+`d10240ba` 的父提交为 `b844d8e0`，提交只新增本批 39 个文件，共 **1,612,345 B**，最大文件为 `artifact-64.exe.gz.b64` 的 869,412 B，单文件均小于 1 MiB。提交对象与工作树逐字节一致，全部为无 BOM 的 UTF-8 且无 CR 字节。28 份文件以 LF 结尾，6 份为空，5 份规范身份或缓存 JSON 保留末尾无换行。旧证据、产品、仓库 manifest 和限额与父提交逐项相同。README 与命令文档共 31 处本地链接可解析，30 项产物和 8 项辅助摘要均匹配。[本批说明](../../../23c/entry-20261215/r8-win-roots/README.md) · [索引](../../../23c/entry-20261215/r8-win-roots/summary.json)
+
+独立重算 canonical-LF tar 得到 `6faf17b4…3f1f`，11,223,040 B，894 个普通文件逐项匹配 Git blob。每份候选清单删除各自追加的字节后，均等于固定 HEAD 的 `windows.json`。64 根候选追加 `roots-64/00` 至 `59`，65 根候选追加 `roots-65/00` 至 `60`。两份候选的前 60 个夹具路径各用自己的组目录，65 侧另有 60 号根。4 个固定根的顺序一致，生产输入与上一批 Windows 库存基线等价。[64 根清单](../../../23c/entry-20261215/r8-win-roots/candidate-windows-64.json) · [65 根清单](../../../23c/entry-20261215/r8-win-roots/candidate-windows-65.json)
+
+归档 EXE 解包为 1,374,208 B 的 PE32+ x86_64，SHA-256 为 `48d6eedd7630f11f7caeb5d039d035b267fd4d98ac2ac3f291fa43d90d5e7923`。身份摘要 `dbb374c2…4113` 与三份身份原件、CLI token、缓存键和 `success.json` 相互匹配。身份中前 4 个根等于历史库存身份，另有 60 个空根。独立运行归档 EXE 退出 0，stdout 为 `310a`，stderr 为空。原始候选 core 已由采集清理删除，其摘要和清单绑定依据构建收据、日志及 64 根 EXE 身份交叉核对。[归档 EXE](../../../23c/entry-20261215/r8-win-roots/artifact-64.exe.gz.b64) · [身份](../../../23c/entry-20261215/r8-win-roots/roots-64.identity.json)
+
+本轮在 `d10240ba` 按文档新建隔离运行目录，完整重建两份 23,030,784 B 的 PE32+ x86_64 core，耗时分别为 696.093 s、98.641 s。逐一检查嵌入的候选清单字节，并在实际 Bun 进程树中观察各自完整 core 路径。三例耗时为 43.890 s、26.360 s、48.078 s，分别得到成功 miss、成功 hit 和 exit 2 / `X11-CLI-OBF-007` / `identity-resource-budget`。三例中的 EXE 运行均退出 0、stdout 为 `310a`、stderr 为空。新身份仅 `core_sha256` 字段与归档不同，新旧 EXE 在嵌入身份之前的字节一致，两份候选清单替换运行目录后与归档逐字节一致。新收据的 `--raw-capture` 核验和 36 项回归均通过，含 1 项通过与 35 项拒绝。[复现入口](../../../23c/entry-20261215/r8-win-roots/commands.md)
+
+Windows 核验实盘确认 4 根、668 节点、665 文件、3 目录、955,074,140 B、95 项固定物料及 Runtime。原始和新收据均保留 hit 之后 EXE、身份及缓存的拒绝保护，缓存文件摘要、长度和 mtime 在 hit 与拒绝期间一致，工作目录和 scratch 无 IR/BC/staging 残留。WSL 离线核验通过，其 Windows 实盘检查记为 `not_run`。新入口复用旧库存核验器也通过格式 1 的 6 个归档用例、41 项产物和 30 项辅助摘要。[库存](../../../23c/entry-20261215/r8-win-roots/fixed-roots.json) · [旧收据入口](../../../23c/entry-20261215/r8-win-inventory/summary.json)
+
+独立反例还拒绝了错误摘要、生产输入不同的提交、错误阶段、缩短身份、缓存成功标记改写、拒绝后的缓存时间变化、清单 `..` 路径、core 环境覆盖、CLI seed 与 EXE 参数改写、额外索引文件、收据子目录、清理路径改写及 `-OO`。自带回归另覆盖 `-O`、重复键、LF、单文件限额、请求 ID、真实空根状态及缺失文件。非空收据预检失败保留既有 sentinel 并删除测试运行根，采集预检失败也删除运行根并写入清理收据。[严格核验](../../../23c/entry-20261215/r8-win-roots/verify.py)
+
+原始运行根与全部记录子路径、本轮候选、隔离 target、工作目录和缓存均确认删除。新收据、两平台反例和回归副本、归档 EXE 烟测目录、语法检查目录及本轮辅助脚本也已清理。两平台各 4 份 Python 脚本语法检查通过，本地 `check:docs`、`check:usedocs`、`check:layout` 与 Git 差异检查通过。review 两文件保留 CRLF，本轮工作树变更限于这两份复审文件。[清理原件](../../../23c/entry-20261215/r8-win-roots/cleanup.json)
+
+Windows 64 根允许和 65 根拒绝已获得独立实际 CLI 复跑。拒绝早于根权限检查、规范化和库存遍历的顺序由固定源码核对，逐路径 Windows 内核跟踪为 `not_run`。FLA、64 根叠加条目/深度上限、Windows 累计读取和查找边界、macOS 库存与查找、独立脚本与原生输入、阻塞 I/O 和整构建硬资源边界继续待证。R8 为 `partially_closed`，R2/R3/R5 为高风险阻断，R4/R7 的其余闭包和矩阵待证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收与发布授权均为 `false`。Workspace gates `50576249172` 待回填。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50576249172) · [结构化复审](review.json)

@@ -28,6 +28,9 @@ from probe import (
 )
 
 DOCS = {"README.md", "commands.md"}
+EVIDENCE_HEAD = "d10240ba1fb6c00d41f6691df1b319679f329432"
+REVIEW_PATH = "docs/DevDocs/assets/23b/entry-20261213/review"
+REVIEW_FILES = {f"{REVIEW_PATH}/{name}" for name in ("README.md", "review.json")}
 GATES = {
     "check:docs": "bun run check:docs",
     "check:usedocs": "bun run check:usedocs",
@@ -102,7 +105,7 @@ def check_indexes(files, summary, publication):
     for index in ("artifacts", "supporting_artifacts"):
         for name, expected_sha in summary[index].items():
             require(sha(files[name]) == expected_sha, f"{name}: digest differs")
-    for name in SUPPORT:
+    for name in sorted(supporting):
         require(files[name] == (HERE / name).read_bytes() and files[name].endswith(b"\n"),
                 f"{name}: differs from the running trusted checkout")
 
@@ -117,13 +120,15 @@ def check_git(summary, skip_git_status):
     if skip_git_status:
         return "not_run"
     git(REPO, "-c", "core.safecrlf=false", "diff", "--quiet", "--no-ext-diff", checkout, "--", *prior.PRODUCTION_INPUTS)
-    allowed = {f"?? {RECEIPT_PATH}/", "?? .codex-tmp/"}
-    status = git(REPO, "status", "--porcelain=v1", "--untracked-files=normal").decode().splitlines()
-    require(set(status) <= allowed, f"unexpected git status entries: {sorted(set(status) - allowed)}")
+    status = git(REPO, "status", "--porcelain=v1", "--untracked-files=normal", "--no-renames").decode().splitlines()
+    unexpected = [line for line in status
+                  if line != "?? .codex-tmp/" and not line[3:].startswith(f"{RECEIPT_PATH}/")
+                  and not (line.startswith(" M ") and line[3:] in REVIEW_FILES)]
+    require(not unexpected, f"unexpected git status entries: {unexpected}")
     return "ok"
 
 
-def check_build(files, run, original, count, build, source_files):
+def check_build(files, run, original, count, build, source_files, archived_build):
     require(positive(build["elapsed_seconds"]) and positive(build["core_bytes"], int)
             and digest(build["core_sha256"]), f"roots-{count}: invalid build duration or core")
     command = build["command"]
@@ -145,21 +150,42 @@ def check_build(files, run, original, count, build, source_files):
         "build_command": f"build-command-{count}.txt", "log": f"windows-core-{count}-build.log",
     }, f"roots-{count} build")
     require(files[build["build_command"]] == build_script(run, count), f"roots-{count}: build command differs")
-    header, separator, raw = files[build["log"]].partition(b"\n")
+    log = files[build["log"]]
+    header, separator, raw = log.partition(b"\n")
     require(separator and header + separator == build_log_header(build), f"roots-{count}: build log header differs")
     text = raw.decode("utf-8")
     same(prior.parse_build_log(text), SDK, f"roots-{count} toolchain")
     markers = [
         f"source_head {HEAD}", f"candidate_roots {count}", f"Cargo target: {windows(run + '/target')}",
-        "23.1.7", "host: x86_64-pc-windows-msvc", "cargo_exit 0",
+        "23.1.7", "host: x86_64-pc-windows-msvc",
     ]
     lines = text.splitlines()
-    require(all(lines.count(marker) == 1 for marker in markers) and lines[-1] == "cargo_exit 0",
+    require(lines[:2] == markers[:2] and all(lines.count(marker) == 1 for marker in markers),
             f"roots-{count}: build log markers differ")
-    require(len(re.findall(r"(?m)^\s*Finished .+$", text)) == 1, f"roots-{count}: Cargo completion missing")
+    exit_line = f"cargo_exit {build['exit']}"
+    require([line.strip() for line in lines if line.lstrip().startswith("cargo_exit")] == [exit_line]
+            and lines[-1] == exit_line, f"roots-{count}: Cargo exit records differ")
+    finished = [line for line in lines if line.lstrip().startswith("Finished ")]
+    require(finished == [lines[-2]]
+            and re.fullmatch(r"\s*Finished `dev` profile \[optimized \+ debuginfo\] target\(s\) in .+", lines[-2]),
+            f"roots-{count}: Cargo completion differs")
+    compiled = []
+    for line in lines:
+        if line.lstrip().startswith("Compiling xiao-"):
+            match = re.fullmatch(r"\s*Compiling (xiao-[\w-]+) v\S+ \((.+)\)", line)
+            require(match is not None, f"roots-{count}: invalid Cargo compilation record")
+            crate, path = match.groups()
+            require(path == windows(f"{build['cwd']}/core/rust/crates/{crate}"),
+                    f"roots-{count}: Cargo source path differs for {crate}")
+            compiled.append(crate)
     for crate in ("xiao-codegen-llvm", "xiao-driver"):
-        require(len(re.findall(rf"(?m)^\s*Compiling {crate} v[^\n]+$", text)) == 1,
-                f"roots-{count}: Cargo did not recompile {crate}")
+        require(compiled.count(crate) == 1, f"roots-{count}: Cargo did not recompile {crate}")
+    if archived_build is not None:
+        fields = ("core_sha256", "core_bytes")
+        same([build[key] for key in fields], [archived_build[key] for key in fields],
+             f"roots-{count} archived core SHA-256 and size")
+        require(log == git_blob(f"{RECEIPT_PATH}/{build['log']}", EVIDENCE_HEAD),
+                f"roots-{count}: build log differs from the Git archive")
     return build
 
 
@@ -204,6 +230,7 @@ def check_fixed(files, summary, manifest):
 def check_warmup(summary, manifest):
     logs = summary["warmup"]
     tools = {row["role"]: row["path"] for row in manifest["files"]}
+    launcher = summary["builds"][0]["command"][0]
     first_lines = {
         "clang": "clang version 23.1.7 ",
         "llvm-as": "LLVM (http://llvm.org/):",
@@ -219,20 +246,29 @@ def check_warmup(summary, manifest):
                 f"{name}: warmup timing or exit")
         if name in versioned:
             require(row["version"] == SDK["clang"] and row["first_line"].startswith(first_lines[name])
-                    and row["argv"].endswith(f' /d /c call "{windows(tools[name])}" --version'),
-                    f"{name}: warmup tool path or version")
+                    and row["argv"] == f'{launcher} /d /c call "{windows(tools[name])}" --version',
+                    f"{name}: warmup command or version differs")
     require(logs["rustc"]["version"] == SDK["rustc"]
             and prior.tool_version(logs["rustc"]["first_line"]) == SDK["rustc"], "warmup rustc version")
     for mode in ("compile", "link"):
         require(logs[f"clang-probe-{mode}"]["version"] == "probe", "warmup clang probe marker")
-    same(logs["rustc-native-static-libs"]["argv"][1:], [
+    native = logs["rustc-native-static-libs"]
+    argv = native["argv"]
+    require(isinstance(argv, list) and argv and isinstance(argv[0], str), "warmup rustc native-static-libs argv differs")
+    rustc = PureWindowsPath(argv[0])
+    require(rustc.is_absolute() and rustc.name.lower() == "rustc.exe" and ".." not in rustc.parts
+            and not any(char in argv[0] for char in '"\r\n'), "warmup rustc executable differs")
+    require(logs["rustc"]["argv"] == f'{launcher} /d /c call "{rustc}" --version',
+            "warmup rustc version command differs")
+    same(argv[1:], [
         "--crate-type=staticlib", "--print=native-static-libs", "--target=x86_64-pc-windows-msvc",
         "-o", windows(f"{summary['run_dir']}/tmp/warmup-rust/probe.lib"),
         windows(f"{summary['run_dir']}/tmp/warmup-rust/probe.rs"),
     ], "warmup rustc native-static-libs arguments")
+    require(native["version"] == "native-static-libs-warmup", "warmup rustc native-static-libs marker differs")
 
 
-def check_resources(row, bun, core):
+def check_resources(row, bun, core, archived_resources):
     case = row["case"]
     data = row["resources"]
     require(positive(row["elapsed_seconds"]) and row["elapsed_seconds"] < 381
@@ -256,6 +292,10 @@ def check_resources(row, bun, core):
                 for proc in processes), f"{case}: Bun process missing")
     core_images = [proc.get("image") for proc in processes if proc["exe"].lower() == "xiao-core.exe"]
     require(core_images and set(core_images) == {core}, f"{case}: recorded core image differs")
+    require(data["tree_sampled_peak_bytes"] <= sum(proc.get("peak_working_set_bytes", 0) for proc in processes),
+            f"{case}: tree sampled peak exceeds sum of process peaks")
+    if archived_resources is not None:
+        same(data, archived_resources, f"{case} archived resource sampling")
 
 
 def check_artifact(files):
@@ -290,7 +330,8 @@ def check_identity(raw, archived, fixed, builds, summary):
     return identity
 
 
-def check_case(files, summary, manifest, builds, case, row, artifact, raw_identity, machine, identity):
+def check_case(files, summary, manifest, builds, case, row, artifact, raw_identity, machine, identity,
+               archived_resources):
     run, checkout, bun = summary["run_dir"], summary["checkout_path"], summary["bun_path"]
     work = f"{run}/cli"
     count = CASES[case]
@@ -314,7 +355,7 @@ def check_case(files, summary, manifest, builds, case, row, artifact, raw_identi
         "RUSTUP_TOOLCHAIN": TOOLCHAIN, "path_prefix": windows(LLVM.as_posix() + "/bin"),
         "XIAO_CORE_PATH": core, REQUEST_ENV: req_id,
     }, f"{case} environment")
-    check_resources(row, bun, core)
+    check_resources(row, bun, core, archived_resources)
 
     fixtures = [{"path": path, "entries": []} for path in fixture_paths(run, count)]
     same(unique_json(files[f"{case}.fixture.json"]), {"case": case, "root_count": count, "fixed_count": 4,
@@ -445,6 +486,9 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
     publication = not raw_capture
     check_indexes(files, summary, publication)
     working_tree = check_git(summary, skip_git_status)
+    historical = unique_json(git_blob(f"{RECEIPT_PATH}/summary.json", EVIDENCE_HEAD))
+    if raw_capture and run != historical["run_dir"]:
+        historical = None
     archive = git(REPO, *archive_args())
     same(summary["archive"], {"argv": archive_args(), "sha256": sha(archive), "line_endings": "LF"}, "Git archive")
     original = git_blob(MANIFEST)
@@ -463,22 +507,28 @@ def check_receipt(receipt, skip_git_status=False, offline_only=False, raw_captur
             and summary["inventory_probe_sha256"] == sha(git_blob(f"{INVENTORY_PATH}/probe.py")), "fixed input binding differs")
     manifest = unique_json(original)
     fixed, archived = check_fixed(files, summary, manifest)
-    check_warmup(summary, manifest)
     check_guard(summary)
 
     require([build["roots"] for build in summary["builds"]] == list(COUNTS), "candidate build order differs")
-    builds = {count: check_build(files, run, original, count, build, source_files)
+    archived_builds = {build["roots"]: build for build in historical["builds"]} if historical else {}
+    builds = {count: check_build(files, run, original, count, build, source_files, archived_builds.get(count))
               for count, build in zip(COUNTS, summary["builds"])}
     require(builds[64]["core_sha256"] != builds[65]["core_sha256"], "candidate core hashes must differ")
+    check_warmup(summary, manifest)
+    if historical:
+        same(summary["warmup"], historical["warmup"], "archived toolchain warmup")
     artifact, raw_identity, machine = check_artifact(files)
     identity = check_identity(raw_identity, archived, fixed, builds, summary)
     rows = summary["records"]
     require([row["case"] for row in rows] == list(CASES), "CLI case order differs")
+    archived_resources = {row["case"]: row["resources"] for row in historical["records"]} if historical else {}
     for case, row in zip(CASES, rows):
-        check_case(files, summary, manifest, builds, case, row, artifact, raw_identity, machine, identity)
+        check_case(files, summary, manifest, builds, case, row, artifact, raw_identity, machine, identity,
+                   archived_resources.get(case))
     miss, hit, reject = rows
     same(miss["before"], STATE, "clean miss state")
     same(hit["before"], miss["after"], "miss to hit state")
+    require(hit["after"]["exe_mtime_ns"] > miss["after"]["exe_mtime_ns"], "hit EXE mtime must advance")
     same(hit["after"]["cache_files"], hit["before"]["cache_files"], "cache hit file and mtime preservation")
     same(reject["before"], hit["after"], "hit to rejection state")
     same(reject["after"], reject["before"], "rejection EXE/cache byte and mtime preservation")

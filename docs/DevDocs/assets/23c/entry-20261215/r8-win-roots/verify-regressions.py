@@ -1,9 +1,10 @@
-"""Replay positive and tampered copies of the Windows roots receipt."""
+"""Replay positive and tampered Windows roots receipts through REVIEW-21."""
 
 import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,7 @@ import tempfile
 sys.dont_write_bytecode = True
 
 from prepare import HERE, REPO, require, sha, unique_json, write_json
+from probe import build_log_header
 
 
 def update_json(root, name, change, reseal=True):
@@ -109,6 +111,58 @@ def fake_toolchain(root):
                  lambda raw: raw.replace(b"VCToolsVersion=14.52.37025", b"VCToolsVersion=14.52.99999"))
 
 
+def change_core_metadata(root, count, **changes):
+    path = root / "summary.json"
+    summary = unique_json(path.read_bytes())
+    build = next(item for item in summary["builds"] if item["roots"] == count)
+    build.update(changes)
+    for row in summary["records"]:
+        if row["candidate_roots"] == count:
+            row["candidate_core"].update({key.removeprefix("core_"): value for key, value in changes.items()})
+    log = root / build["log"]
+    raw = build_log_header(build) + log.read_bytes().partition(b"\n")[2]
+    log.write_bytes(raw)
+    summary["artifacts"][log.name] = sha(raw)
+    write_json(path, summary)
+
+
+def change_hit_mtime(root, offset):
+    def change(summary):
+        miss, hit, reject = summary["records"]
+        mtime = miss["after"]["exe_mtime_ns"] + offset
+        for state in (hit["after"], reject["before"], reject["after"]):
+            state["exe_mtime_ns"] = mtime
+
+    update_json(root, "summary.json", change)
+
+
+def exceed_process_peaks(root):
+    def change(summary):
+        resources = summary["records"][2]["resources"]
+        resources["tree_sampled_peak_bytes"] = 1 + sum(
+            proc.get("peak_working_set_bytes", 0) for proc in resources["processes"])
+
+    update_json(root, "summary.json", change)
+
+
+def change_process_peak(root):
+    def change(summary):
+        summary["records"][2]["resources"]["processes"][0]["peak_working_set_bytes"] += 1
+
+    update_json(root, "summary.json", change)
+
+
+def change_both_rustc_paths(root):
+    def change(summary):
+        warmup = summary["warmup"]
+        argv = warmup["rustc-native-static-libs"]["argv"]
+        rustc = r"D:\Temp\other-toolchain\rustc.exe"
+        warmup["rustc"]["argv"] = warmup["rustc"]["argv"].replace(argv[0], rustc)
+        argv[0] = rustc
+
+    update_json(root, "summary.json", change)
+
+
 def tests():
     candidate64 = "candidate-windows-64.json"
     candidate65 = "candidate-windows-65.json"
@@ -151,6 +205,26 @@ def tests():
         ("summary-duplicate-key", lambda d: update_bytes(d, "summary.json", lambda b: b.replace(b'"schema_version": 2,', b'"schema_version": 2, "schema_version": 2,'), reseal=False), "duplicate JSON key: schema_version"),
         ("root-receipt-demoted-to-format-1", lambda d: update_json(d, "summary.json", lambda s: s.update(schema_version=1)), "schema, batch, head, branch or completion differs"),
         ("trusted-script-resealed", lambda d: update_bytes(d, "prepare.py", lambda b: b + b"# altered\n"), "differs from the running trusted checkout"),
+        ("C69-wrong-cargo-source", lambda d: update_bytes(d, "windows-core-65-build.log",
+         lambda b: b.replace(br"\source\core\rust\crates", br"\wrong-source\core\rust\crates")),
+         "Cargo source path differs"),
+        ("C69-conflicting-cargo-exit", lambda d: update_bytes(d, "windows-core-65-build.log",
+         lambda b: re.sub(rb"(?m)^([ \t]*Finished )", rb"cargo_exit 17\n\1", b, count=1)),
+         "Cargo exit records differ"),
+        ("C70-equal-hit-exe-mtime", lambda d: change_hit_mtime(d, 0), "hit EXE mtime must advance"),
+        ("C70-earlier-hit-exe-mtime", lambda d: change_hit_mtime(d, -1), "hit EXE mtime must advance"),
+        ("C71-tree-peak-over-process-sum", exceed_process_peaks, "tree sampled peak exceeds sum of process peaks"),
+        ("C72-rustc-version-command", lambda d: update_json(d, "summary.json",
+         lambda s: s["warmup"]["rustc"].update(argv="not a command")), "warmup rustc version command differs"),
+        ("C72-native-program-name", lambda d: update_json(d, "summary.json",
+         lambda s: s["warmup"]["rustc-native-static-libs"]["argv"].__setitem__(0, "not-an-executable")),
+         "warmup rustc executable differs"),
+        ("C72-native-rustc-path", lambda d: update_json(d, "summary.json",
+         lambda s: s["warmup"]["rustc-native-static-libs"]["argv"].__setitem__(0, r"D:\Temp\other-toolchain\rustc.exe")),
+         "warmup rustc version command differs"),
+        ("C72-native-version-marker", lambda d: update_json(d, "summary.json",
+         lambda s: s["warmup"]["rustc-native-static-libs"].update(version="not-run")),
+         "warmup rustc native-static-libs marker differs"),
     ]
     return cases
 
@@ -176,6 +250,21 @@ def main():
              lambda s: s["commands"]["check:docs"].update(stdout="fake pass\n")), "validation output"),
             ("missing-validation", lambda d: remove_file(d, "validation.json"), "artifact index set differs"),
             ("publication-stripped-to-raw", strip_publication, "artifact index set differs"),
+            ("C68-readme-reindexed", lambda d: update_bytes(d, "README.md", lambda b: b"[missing](missing.md)\n"),
+             "README.md: differs from the running trusted checkout"),
+            ("C68-commands-reindexed", lambda d: update_bytes(d, "commands.md", lambda b: b"exit 9\n"),
+             "commands.md: differs from the running trusted checkout"),
+            ("C69-65-core-sha-and-size", lambda d: change_core_metadata(d, 65, core_sha256="1" * 64, core_bytes=1),
+             "roots-65 archived core SHA-256 and size differs"),
+            ("C69-65-core-sha", lambda d: change_core_metadata(d, 65, core_sha256="1" * 64),
+             "roots-65 archived core SHA-256 and size differs"),
+            ("C69-64-core-size", lambda d: change_core_metadata(d, 64, core_bytes=1),
+             "roots-64 archived core SHA-256 and size differs"),
+            ("C69-archived-log-body", lambda d: update_bytes(d, "windows-core-64-build.log",
+             lambda b: b.replace(b"Thread model: posix", b"Thread model: fabricated")),
+             "roots-64: build log differs from the Git archive"),
+            ("C71-archived-process-peak", change_process_peak, "roots-65 archived resource sampling differs"),
+            ("C72-archived-rustc-path-replaced", change_both_rustc_paths, "archived toolchain warmup differs"),
         ]
     work_parent = "D:/Temp" if os.name == "nt" else None
     with tempfile.TemporaryDirectory(prefix="xiao-r8-roots-regressions-", dir=work_parent) as scratch:
@@ -197,7 +286,7 @@ def main():
                 require(result.returncode == 0 and unique_json(result.stdout)["offline"]["status"] == "ok",
                         f"{name}: expected offline success: {result.stderr}")
             else:
-                require(result.returncode == 1 and expected in result.stderr,
+                require(result.returncode == 1 and not result.stdout and expected in result.stderr,
                         f"{name}: exit {result.returncode}, expected {expected!r}: {result.stderr}")
             print(f"{name}: exit {result.returncode}", flush=True)
     print(f"{len(cases)} cases met their expected results")
