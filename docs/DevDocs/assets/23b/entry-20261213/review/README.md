@@ -1461,3 +1461,17 @@ Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 的 `verify.py` 均通
 两端各 4 份脚本通过 `py_compile`，34 份文件的逐文件空白检查均为 exit 1 且诊断为空。三项本地文档门禁与 `git diff --check` 通过。WSL 的归档 run、16 条绑定子路径、strace 解包目录及本轮回归、临时收据、稀疏检出和编译缓存均已清理。新 Cargo 构建和 Bun CLI 采集记为 `not_run`。
 
 本轮仅更新本目录的两份复核文件，保留历史及 CRLF，未 commit 或 push。Xiao workspace gates `50667078191` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50667078191)
+
+## 23C-REVIEW-32 · 2026-12-21 · 909852c9
+
+**C94 关闭。本轮复核未发现新增问题。** README 将精确标记改为 `???( <detached ...>`，与原始 trace 和 `TRACE_DETACHED` 一致。`standalone-over` 的 17 行包含 16 个系统调用事件和 1 个 detached 标记，`script-over` 的 8,233 行均为系统调用事件。两端解析原件通过，在内存副本中换回旧拼写 `??? ( <detached ...>` 后均报告 `unparsed trace line`。 [README 示例](../../../23c/entry-20261215/r8-inputs/README.md#路径级见证与采样口径) · [trace 解析](../../../23c/entry-20261215/r8-inputs/verify.py#L89)
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 实跑 `verify.py` 与 `verify-regressions.py`，均退出 0。两端各核验 4 例、25 项发布产物和 8 项支持文件，分别通过 295、300 项回归，共同的 295 项名称和顺序一致。Windows 实盘项为 `not_run`。WSL 有无 `--skip-git-status` 均通过，各复核 21 项固定物料、7 项原生来源和归档 run 已移除。 [核验命令](../../../23c/entry-20261215/r8-inputs/commands.md) · [回归脚本](../../../23c/entry-20261215/r8-inputs/verify-regressions.py)
+
+25 项发布产物共 93,301 B，与 `b82b3075` 逐字节一致。其中 24 项原始采集产物共 91,889 B。收据内的提交差异限于 README 减少 1 B 和 `summary.json` 同步其辅助 SHA-256，原始采集摘要仍为 `768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec`。34 份文件均与 `909852c9` 的 Git blob 一致，共 381,300 B，最大为 `verify.py` 的 73,906 B，单文件均小于 1 MiB。全部为无 BOM、无 CR 的 UTF-8，26 份以 LF 结尾，8 份为空。 [产物索引](../../../23c/entry-20261215/r8-inputs/summary.json)
+
+README 和命令说明的 8 处本地链接均可解析。WSL 按文档向 `9701d688` 的隔离检出分别导出工作树版本与 `b82b3075` 版本，各 34 份，默认核验、工作树检查与实盘检查均通过。3 个 Bash 命令块语法检查通过。两端各 4 份脚本通过 `py_compile`，34 份证据的逐文件空白检查均为 exit 1 且无诊断。本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。新 Cargo 构建和 Bun CLI 采集记为 `not_run`。
+
+WSL 归档 run、绑定的 16 条子路径及 strace 解包目录已清理。两端回归均报告 `temporary_removed=true`，复现检出和编译缓存也已清除。既有 `.codex-tmp/` 保留。 [清理收据](../../../23c/entry-20261215/r8-inputs/cleanup.json)
+
+四例 WSL SUB 作为 23C 受限证据，R8 部分关闭，23D 限文档，23E 阻塞。本目录两份复核文件已追加记录，保留历史与 CRLF，未 commit 或 push。Xiao workspace gates `50670604708` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50670604708)

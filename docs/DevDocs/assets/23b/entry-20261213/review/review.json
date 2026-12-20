@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "ae3f41271ec97ec0679ff16a7f7513dc801f973b",
+  "reviewed_head": "909852c9cec396645f3448397a8adc9d028c945f",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL verify the original four WSL SUB cases and pass 295 and 300 regression checks. C83, C84, C90 and C93 are closed. C94 records the inherited README spelling of the detached marker. All 25 published artifacts match b82b3075 byte for byte. The archive remains restricted 23C evidence and R8 is partially closed.",
+  "observation_delta": "C94 is closed. The corrected README marker matches the original trace and parser, and the README supporting digest matches the committed bytes. Windows and WSL verify four archived cases and pass 295 and 300 regression checks. All 25 published artifacts match b82b3075 byte for byte. No new findings were identified in the reviewed change. The archive remains restricted 23C evidence and R8 is partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -6633,6 +6633,60 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50667078191"
       }
+    },
+    {
+      "review": "23C-REVIEW-32",
+      "date": "2026-12-21",
+      "reviewed_head": "909852c9cec396645f3448397a8adc9d028c945f",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "ae3f41271ec97ec0679ff16a7f7513dc801f973b",
+      "evidence_commit": "b82b30757d536f2513cb6d63311022c724440404",
+      "producing_snapshot_head": "9701d688802c2293c3d50499ade447acda4eb783",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "C94 is closed. The corrected README marker matches the original trace and parser, and the README supporting digest matches the committed bytes. Windows and WSL verify four archived cases and pass 295 and 300 regression checks. All 25 published artifacts match b82b3075 byte for byte. No new findings were identified in the reviewed change. The archive remains restricted 23C evidence and R8 is partially closed.",
+      "findings_closed": [
+        "C94"
+      ],
+      "findings_partially_closed": [],
+      "findings_opened": [],
+      "remaining_medium": [],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C83": "closed",
+        "C84": "closed",
+        "C85": "closed",
+        "C86": "closed",
+        "C87": "closed",
+        "C88": "closed",
+        "C89": "closed",
+        "C90": "closed",
+        "C91": "closed",
+        "C92": "closed",
+        "C93": "closed",
+        "C94": "closed"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50670604708,
+        "head_sha": "909852c9cec396645f3448397a8adc9d028c945f",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50670604708"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6733,7 +6787,8 @@
     "975189b5",
     "b82b3075",
     "548c8cef",
-    "ae3f4127"
+    "ae3f4127",
+    "909852c9"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -8413,7 +8468,7 @@
     {
       "id": "C94",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "documentation_mismatch",
       "location": "r8-inputs/README.md:40, verify.py:89",
       "condition": "The README gives ??? ( <detached ...> as the exact marker. The recorded line and TRACE_DETACHED use ???( <detached ...>.",
@@ -8422,7 +8477,10 @@
       "suggested_fix": "Remove the space between ??? and ( in the literal example.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "ae3f41271ec97ec0679ff16a7f7513dc801f973b"
+      "discovered_at_head": "ae3f41271ec97ec0679ff16a7f7513dc801f973b",
+      "assessment": "909852c9 changes the literal to ???( <detached ...>, matching the archived line and TRACE_DETACHED exactly. Both platforms accept the original trace and reject the previous spelling in an in-memory copy with unparsed trace line. The supporting digest matches the README and the capture projection matches b82b3075.",
+      "reassessed_at_head": "909852c9cec396645f3448397a8adc9d028c945f",
+      "reassessed_scope": "commit"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -8531,7 +8589,7 @@
     "C91": "closed",
     "C92": "closed",
     "C93": "closed",
-    "C94": "open"
+    "C94": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -22622,6 +22680,207 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50667078191"
+    }
+  },
+  "r8_wsl_inputs_c94_reassessment": {
+    "review": "23C-REVIEW-32",
+    "date": "2026-12-21",
+    "reviewed_head": "909852c9cec396645f3448397a8adc9d028c945f",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "ae3f41271ec97ec0679ff16a7f7513dc801f973b",
+    "evidence_commit": "b82b30757d536f2513cb6d63311022c724440404",
+    "producing_snapshot_head": "9701d688802c2293c3d50499ade447acda4eb783",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-inputs",
+      "changed_receipt_files_bytes": {
+        "README.md": 13959,
+        "summary.json": 72127
+      },
+      "published_artifacts_byte_identical_to_b82b3075": 25,
+      "published_artifact_bytes": 93301,
+      "capture_artifact_count": 24,
+      "capture_artifact_bytes": 91889,
+      "published_supporting_artifacts": 8,
+      "summary_changed_keys": [
+        "supporting_artifacts"
+      ],
+      "supporting_digests_changed": [
+        "README.md"
+      ],
+      "readme_sha256": "7fd3b597c9ab49bf9815fa810f149e19ce4375fa7c2ca5c1073f4ac2634fa13d",
+      "capture_projection_sha256": "768f4f091c29ab79b873edf9c2328c4b583bdc786fe4546168d517e5e65d60ec",
+      "receipt_files": 34,
+      "total_bytes": 381300,
+      "largest": {
+        "file": "verify.py",
+        "bytes": 73906
+      },
+      "all_files_strictly_below_one_mib": true,
+      "utf8_lf_without_bom_or_cr": 26,
+      "empty_files": 8,
+      "worktree_receipt_matches_reviewed_git_blobs": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 25,
+          "supporting_artifacts_hashed": 8,
+          "offline": "ok",
+          "git_worktree": "ok",
+          "live": {
+            "reason": "live WSL path and material checks require WSL",
+            "status": "not_run"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 295,
+          "temporary_removed": true,
+          "relocated_raw_checkout": true
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 25,
+          "supporting_artifacts_hashed": 8,
+          "offline": "ok",
+          "git_worktree": "not_run",
+          "live": {
+            "fixed_materials_hashed": 21,
+            "native_origins_hashed": 7,
+            "run_removed": true,
+            "status": "ok"
+          },
+          "flags": [
+            "--skip-git-status"
+          ]
+        },
+        "default_verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 25,
+          "supporting_artifacts_hashed": 8,
+          "offline": "ok",
+          "git_worktree": "ok",
+          "live": {
+            "fixed_materials_hashed": 21,
+            "native_origins_hashed": 7,
+            "run_removed": true,
+            "status": "ok"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 300,
+          "temporary_removed": true,
+          "relocated_raw_checkout": true
+        }
+      },
+      "shared_regressions_in_identical_order": 295,
+      "wsl_only_checks": [
+        "nonempty-receipt",
+        "capture-failure",
+        "prepare-clean-run",
+        "C92-parallel-cleanup-and-live",
+        "C92-live-rejects-own-run"
+      ],
+      "canonical_archive": {
+        "files": 894,
+        "bytes": 11223040,
+        "sha256": "527bddee72387353e824363bb0487a936dca3e9d87c188663671f1af5a66d5b0"
+      },
+      "syscall_events": {
+        "standalone_over": 16,
+        "script_over": 8233
+      }
+    },
+    "documentation": {
+      "local_links_resolved": 8,
+      "publication_and_regression_commands_verified": true,
+      "bash_blocks_syntax_checked": 3,
+      "fixed_head_export": {
+        "head": "9701d688802c2293c3d50499ade447acda4eb783",
+        "files_per_bundle": 34,
+        "documented_scratch_template": "/root/r8-inputs-repro-XXXXXXXX",
+        "worktree_publication_exit": 0,
+        "legacy_publication_exit": 0,
+        "git_worktree_and_live": "ok",
+        "prepare_checkout_precondition": "ok",
+        "prepare_and_probe_cli_help": "ok"
+      },
+      "detached_marker": {
+        "readme_literal": "???( <detached ...>",
+        "previous_readme_literal": "??? ( <detached ...>",
+        "archived_trace_line": "1213 1797784502.164600 ???( <detached ...>",
+        "standalone_trace_lines": 17,
+        "old_spelling_parser_diagnostic": {
+          "windows": "unparsed trace line",
+          "wsl": "unparsed trace line"
+        }
+      },
+      "fresh_cargo_build": "not_run",
+      "fresh_bun_cli_capture": "not_run",
+      "open_documentation_findings": []
+    },
+    "cleanup": {
+      "archived_run": "/root/xiao-r8-inputs-23c00001",
+      "archived_run_absent": true,
+      "bound_subpaths_absent": 16,
+      "archived_strace_source_absent": true,
+      "archived_package_names_absent": true,
+      "current_regression_and_review_temporaries_removed": true,
+      "relevant_temporary_entries_remaining": 0,
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "worktree_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "files_per_platform": 34,
+        "native_exit_per_file": 1,
+        "diagnostics": 0
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings_closed": [
+      "C94"
+    ],
+    "findings_opened": [],
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50670604708,
+      "head_sha": "909852c9cec396645f3448397a8adc9d028c945f",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50670604708"
     }
   }
 }
