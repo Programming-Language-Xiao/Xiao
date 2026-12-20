@@ -1190,3 +1190,23 @@ Windows 和 WSL 的 `verify.py` 均退出 0，核验六条归档 CLI 回执、41
 原运行根及其子路径、原中断运行根、构建备份和本轮临时副本均已清理。Windows 预检失败对照删除运行根并保留已有收据，WSL 通过 `run_probe` 复核同一清理逻辑。[清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
 
 Workspace gates `50558024557` 待回填。原始 Windows SUB 收据继续作为 23C 受限证据，R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50558024557) · [结构化复审](review.json)
+
+## 23C-REVIEW-18 · 2026-12-20 · 497c232c
+
+**C55、C59、C60、C61、C64 关闭。新增 C65（中）、C66（低）。**
+
+- **C55 · 关闭。** 摘要、解析和精确字节比对共用收据内的 `candidate-windows.json`。两平台均拒绝指向外部同名文件的绝对路径和父目录相对路径，也拒绝重复键和非规范字节。[收据文件读取](../../../23c/entry-20261215/r8-win-inventory/verify.py#L192) · [候选清单检查](../../../23c/entry-20261215/r8-win-inventory/verify.py#L352)
+- **C59 · 关闭。** 五份 FIX16 日志全部必需，并与 `a0a101b4` 逐字节比对。两平台均拒绝重新索引过的 FIX16 失败日志、缺少任意一份 FIX16 日志的收据，以及删除全部 FIX17 日志或必需文档的副本。FIX17 日志的内容校验见 C65。[辅助文件索引](../../../23c/entry-20261215/r8-win-inventory/verify.py#L230) · [归档日志比对](../../../23c/entry-20261215/r8-win-inventory/verify.py#L270)
+- **C60 · 关闭。** 格式 2 在启动 Bun 前按运行目录后缀和用例名生成请求 ID。核验器重新推导预期 ID，并比对启动参数、环境变量、用例记录和响应。两平台均拒绝同阶段拒绝响应及记录 ID 一起换位。Windows 用既有 core 跑通 Bun 预加载，响应返回预设 ID，生成的可执行文件退出 0、stdout 为 `310a`。[探针调用](../../../23c/entry-20261215/r8-win-inventory/probe.py#L802) · [预加载脚本](../../../23c/entry-20261215/r8-win-inventory/request-id.ts#L4) · [回执校验](../../../23c/entry-20261215/r8-win-inventory/verify.py#L762)
+- **C61 · 关闭。** 格式 1 的历史 CRLF 清单摘要与 `d9ef20cb` 原件绑定。两平台拒绝将它替换为规范 LF 摘要，同时接受等价的干净 LF 检出。Windows 主核验也接受本工作树的 CRLF 清单。[历史清单摘要](../../../23c/entry-20261215/r8-win-inventory/verify.py#L318) · [复现说明](../../../23c/entry-20261215/r8-win-inventory/commands.md#3-离线实盘核验与反例)
+- **C64 · 关闭。** Windows 与 WSL 分别执行文档块，四份 Python 脚本语法检查均退出 0，临时目录自动删除。`D:/Temp/xiao-pycheck.pyc` 与收据目录 `__pycache__` 均无残留。[Windows 语法检查](../../../23c/entry-20261215/r8-win-inventory/commands.md#4-门禁与日志归一) · [WSL 语法检查](../../../23c/entry-20261215/r8-win-inventory/commands.md#3-离线实盘核验与反例)
+- **C65 · 中，开放。** FIX17 日志均为必需项，内容摘要来自同一收据。独立 Windows 副本将 FIX17 回归日志替换为失败内容，单改日志退出 1，同步更新对应辅助摘要后退出 0。已发布 FIX17 日志需要与可信 Git 原件或独立固定的摘要比对。[辅助文件摘要检查](../../../23c/entry-20261215/r8-win-inventory/verify.py#L276)
+- **C66 · 低，开放。** `commands.md` 展示的 Bun 命令缺少 `--preload` 和 `XIAO_R8_INVENTORY_REQUEST_ID`。Windows 对照中，示例命令返回 CLI 自行生成的 ID，按探针参数执行则返回预设 ID。文档中的 `probe.py` 入口可生成格式 2 所需的 ID。[命令示例](../../../23c/entry-20261215/r8-win-inventory/commands.md#2-实际-bun-cli-用例) · [实际调用](../../../23c/entry-20261215/r8-win-inventory/probe.py#L802)
+
+Windows（Python 3.12.10）和 WSL Ubuntu 26.04（Python 3.14.4）的 `verify.py` 均退出 0，离线核对六条归档 CLI 回执、41 项产物及 30 项辅助摘要。Windows 实盘核对 4 根、668 节点、665 文件、3 目录、955,074,140 B、95 项固定物料与 Runtime。WSL 按文档传 `--skip-git-status`，提交差异与归档重算照常执行，Windows 实盘项为 `not_run`。两平台各完成 58 项回归，其中 55 项按预期拒绝、3 项通过。此次复核复用归档候选 core 的原始收据，独立 Bun 烟测使用既有 core。[Windows 回归](../../../23c/entry-20261215/r8-win-inventory/verify-fix17-regressions-windows.log) · [WSL 回归](../../../23c/entry-20261215/r8-win-inventory/verify-fix17-regressions-wsl.log)
+
+54 份原始证据共 713,006 B，与 `d9ef20cb` 逐字节一致。`summary.json` 仅变动辅助索引，相比 FIX16 新增 6 项、更新 5 项。收据目录 72 个文件共 1,150,858 B，最大文件 `summary.json` 为 167,469 B，所有文件均低于 1 MiB。文件为 UTF-8，无 BOM 或 CR 字节。15 个文件为空，53 个以 LF 结尾，四份规范 JSON 保留末尾无换行。README 与命令文档的 49 处本地链接可解析，核验参数及 27／49／58 项回归口径与归档相符。两份 review 文件保留工作树 CRLF。[证据索引](../../../23c/entry-20261215/r8-win-inventory/summary.json)
+
+原运行目录及其子路径、先前中断目录和构建备份均已复查。两平台的临时回执、LF 检出和语法检查目录，以及 Windows 独立验证和 Bun 烟测的临时目录均已清理。预检失败对照删除了本轮临时运行根，并保留既有收据。本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。[清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
+
+Workspace gates `50563329947` 待回填。原始 Windows SUB 收据作为 23C 受限证据，R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50563329947) · [结构化复审](review.json)

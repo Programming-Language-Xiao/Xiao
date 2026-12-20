@@ -40,6 +40,7 @@ REPO = HERE.parents[5]
 HEAD = "23fb94a53fcea5f853c281175b1baee39d0b54e9"
 EVIDENCE_COMMIT = "d9ef20cb9f247f40165d615f0a172bb1bb79af4c"
 FIX16_COMMIT = "a0a101b4511b7b2db4f96f5bcee5cf0381cd0dc8"
+FIX17_COMMIT = "497c232cbb6090162534fa579fe0c99039d10982"
 BRANCH = "codex/23a-ollvm-probe"
 MANIFEST = "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json"
 SOURCE = "docs/DevDocs/assets/23c/entry-20261214/semantics/sources/sub-iterator.xiao"
@@ -94,6 +95,14 @@ FIX16_LOGS = {
 FIX17_LOGS = {
     "verify-fix17-windows.log", "verify-fix17-wsl.log", "verify-fix17-gates.log",
     "verify-fix17-regressions-windows.log", "verify-fix17-regressions-wsl.log",
+}
+FIX17_SUPPORT = {".gitattributes", "probe.py", "prepare.py", "request-id.ts"}
+# Pin the updated files independently of the receipt. The running verifier is
+# the reference for its own copy, so it does not need a recursive digest.
+PINNED_SUPPORT_SHA256 = {
+    "README.md": "f22cbb747f42c8770df6b2b9793e64396862212f87b1198a483a24ea5337e271",
+    "commands.md": "7c76ad0051d2c70750c229d0709404392ccf202d166d1adda39a17cae8fbc029",
+    "verify-regressions.py": "8fbb59b7686cbc26d85c4b9021106c1b9e9ca12e6c343949cbc099ed0cd7f5bb",
 }
 REVIEW_FILES = {
     "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
@@ -249,6 +258,12 @@ def check_artifacts_and_files(files, summary, historical):
     for name in RECEIPT_SCRIPTS:
         require(sha(files[name]) == supporting[name] == sha256(HERE / name),
                 f"receipt script SHA-256 mismatch: {name}")
+    for name in sorted(FIX17_SUPPORT & support_names):
+        require(files[name] == archived_evidence(name, FIX17_COMMIT),
+                f"supporting file differs from {FIX17_COMMIT[:8]}: {name}")
+    for name, expected_sha in PINNED_SUPPORT_SHA256.items():
+        if name in support_names:
+            require(sha(files[name]) == expected_sha, f"pinned supporting file SHA-256 mismatch: {name}")
     if historical is None:
         return
 
@@ -273,6 +288,9 @@ def check_artifacts_and_files(files, summary, historical):
     for name in sorted(FIX16_LOGS):
         require(files[name] == archived_evidence(name, FIX16_COMMIT),
                 f"FIX16 log differs from {FIX16_COMMIT[:8]}: {name}")
+    for name in sorted(FIX17_LOGS):
+        require(files[name] == archived_evidence(name, FIX17_COMMIT),
+                f"FIX17 log differs from {FIX17_COMMIT[:8]}: {name}")
     for name in sorted(support_names - set(RECEIPT_SCRIPTS)):
         require(sha(files[name]) == supporting[name], f"supporting artifact SHA-256 mismatch: {name}")
 

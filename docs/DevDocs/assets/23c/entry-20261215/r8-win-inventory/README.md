@@ -144,8 +144,9 @@ PE32+ x86_64（`0x8664`），旧/新产物运行均退出 0、stdout 为 `1\n`�
   `D:/Temp/xiao-r8-win-inventory-88754cbb`、探针烟测目录与构建备份 `D:/Temp/xiao-r8-build-backup`
   均在收尾时删除；仓库内仅新增本证据目录。
 - 证据目录单文件均小于 1 MiB，文本和日志均为 LF。核验器按 `summary.json` 的产物索引和辅助文件索引
-  在收据目录内读取文件，复用同一份字节检查摘要和内容。格式 1 要求完整的 FIX16、FIX17 日志，
-  其中 FIX16 日志与 `a0a101b4` 的 Git 原件逐字节一致。 [summary.json](summary.json)
+  在收据目录内读取文件，复用同一份字节检查摘要和内容。格式 1 的 FIX16、FIX17 日志分别与
+  `a0a101b4`、`497c232c` 的 Git 原件逐字节比对。说明文档和回归脚本的摘要固定在核验器内。
+  `verify.py` 的收据副本与可信检出中实际运行的脚本比对。 [summary.json](summary.json)
 - `verify.py`（[Windows 日志](verify-windows.log) / [WSL 日志](verify-wsl.log)）离线重算 Git 归档、
   候选清单、固定根库存、基线/允许侧身份规范 JSON 与 CLI 发布 token、缓存 success.json/artifact、
   拒绝保护状态与 `summary.json.artifacts` 索引；Windows 另实盘重算 4 固定根 668 节点/665 文件/955,074,140 B、

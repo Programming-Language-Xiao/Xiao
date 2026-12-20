@@ -1,4 +1,4 @@
-"""Replay receipt counterexamples through REVIEW-17 in temporary copies."""
+"""Replay receipt counterexamples through REVIEW-18 in temporary copies."""
 
 import argparse
 import hashlib
@@ -352,6 +352,18 @@ def removed_fix17_logs(receipt, summary, _):
     remove_supporting_files(receipt, summary, FIX17_LOGS)
 
 
+def rewrite_supporting_file(receipt, summary, name):
+    data = (receipt / name).read_bytes() + b"\n# validation failed\n"
+    (receipt / name).write_bytes(data)
+    summary["supporting_artifacts"][name] = hashlib.sha256(data).hexdigest()
+
+
+def rewrite_fix17_log(receipt, summary, name):
+    data = b"validation failed\n"
+    (receipt / name).write_bytes(data)
+    summary["supporting_artifacts"][name] = hashlib.sha256(data).hexdigest()
+
+
 def synthetic_fresh_receipt(receipt, summary, rows):
     """Exercise format 2 against a temporary copy without claiming a new CLI run."""
     from probe import RECEIPT_SCRIPTS, REQUEST_ID_ENV, REQUEST_PRELOAD, case_request_id
@@ -498,6 +510,8 @@ def main():
         raise SystemExit("verify-regressions.py requires Python without optimization")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
+    from verify import FIX17_LOGS
+
     scenarios = [
         ("valid-copy", lambda *_: None, 0, ""),
         ("optimized-receipt", wrong_archive_and_stage, 1,
@@ -585,7 +599,20 @@ def main():
          1, "inventory-entries: CLI response does not match the recorded request for this case"),
         ("C61-historical-disk-manifest-sha-replaced-with-lf", replaced_historical_manifest_digest,
          1, "historical manifest disk SHA-256 differs from the archived receipt"),
+        ("C65-removed-one-fix17-log-and-digest",
+         lambda r, s, _: remove_supporting_files(r, s, ("verify-fix17-wsl.log",)),
+         1, "archived supporting artifacts index set mismatch"),
     ]
+    scenarios.extend(
+        (f"C65-reindexed-{name}", lambda r, s, _, log=name: rewrite_fix17_log(r, s, log),
+         1, f"FIX17 log differs from 497c232c: {name}")
+        for name in sorted(FIX17_LOGS)
+    )
+    scenarios.extend(
+        (f"C65-reindexed-{name}", lambda r, s, _, file=name: rewrite_supporting_file(r, s, file),
+         1, f"{'receipt script' if name == 'verify.py' else 'pinned supporting file'} SHA-256 mismatch: {name}")
+        for name in ("README.md", "commands.md", "verify.py")
+    )
     temp_parent = Path("D:/Temp") if os.name == "nt" and Path("D:/Temp").is_dir() else None
     with tempfile.TemporaryDirectory(prefix="xiao-r8-win-regressions-", dir=temp_parent) as temporary:
         base = Path(temporary).resolve()
