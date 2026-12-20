@@ -42,9 +42,9 @@
 
 Rust canonical-LF Git 归档 11,223,040 B、894 个文件，SHA-256 `baf85284f7a02e428deabff9f85284e1a925f40737a3cb3178bb0f90b01b80e3`。候选清单只将 `link_directories` 替换为运行目录内的私有根。真实 CLI 从同一 HEAD 的另一份 LF Git 归档执行，复制了 Bun lock 指定的 5 个已有依赖树隔离运行。Cargo 用 `--locked --offline -j 2`、dev opt-level 1、独立 target，exit 0，耗时 302.793 s。x86_64 core 为 97,460,912 B，SHA-256 `e66fe2385065f35571c9c9b24e66b3f3fd825f043819dd0d774c075bc15040c3`，候选清单在其中恰好嵌入一次。运行前后复算 14 个清单文件、Bun、Runtime、5 个启动及终止对象和 7 个原生副本的摘要。strace 暂存记录各文件哈希及版本，预热记录 LLVM 23.1.7、Bun 1.4.5、strace 6.19、rustc 1.96.0 以及 clang 编译链接和 rustc 原生库发现。 [候选清单](candidate-linux.json) · [Cargo 日志](cargo.log) · [归档与预热记录](summary.json)
 
-核验复用固定 HEAD 中 `r8-inputs` 的候选、物料、ELF、采样和 trace 基础方法。原始采集与发布格式都有精确文件清单，逐件核对哈希，支持文件和文档绑定可信检出。发布格式还校验来源捕获摘要、文档门禁、`py_compile` 和普通及逐新增文件的 diff 检查。WSL live 复核 21 个固定物料、7 个原生来源、5 个 CLI 依赖树与固定链接器别名。原始采集及发布核验均通过，回归在 Windows 和 WSL 分别通过 85 项、90 项。整个归档为 UTF-8/LF，合计小于 1 MiB。 [门禁输出](validation.json) · [核验及复现命令](commands.md)
+核验复用固定 HEAD 中 `r8-inputs` 的候选、物料、ELF、采样和 trace 基础方法。原始采集与发布格式都有精确文件清单，逐件核对哈希，支持文件和文档绑定可信检出。发布格式还校验来源捕获摘要、文档门禁、`py_compile` 和普通及逐新增文件的 diff 检查。WSL live 复核 21 个固定物料、7 个原生来源、5 个 CLI 依赖树与固定链接器别名。原始采集及发布核验均通过，回归在 Windows 和 WSL 分别通过 90 项、97 项。整个归档为 UTF-8/LF，合计小于 1 MiB。 [门禁输出](validation.json) · [核验及复现命令](commands.md)
 
-重新采集从 `4de1806b` 将 44 个 Git 原件导入 `9676ecab` 的同名分支独立检出，再暂存五棵 CLI 依赖树和 strace。回归覆盖该导入步骤和 detached HEAD 收据，并检查两种固定链接器路径及采样 PID、缓存 ELF 的文件类型与时间窗、候选 core 的 `statx` 长度、rustc 准备与预热记录、图读取的元数据时序与夹具权限，以及相同 ELF 摘要的压缩长度。 [固定检出与证据导入](commands.md#固定检出与证据导入)
+重新采集从 `4de1806b` 将 44 个 Git 原件导入 `9676ecab` 的同名分支独立检出，再覆盖当前可信工作树的 44 份文件。暂存五棵 CLI 依赖树和 strace 后，从隔离检出运行修订版核验器。快照按身份键限定缓存目录与普通文件，各缓存项及其文件的 mtime 须落在创建该项的 miss 时窗内。回归覆盖导入后的修订版 raw 核验、缓存节点类型及 mtime 边界，也继续检查两种固定链接器路径及采样 PID、候选 core 的 `statx` 长度、rustc 版本、图读取的元数据时序与权限、相同 ELF 摘要的压缩长度。 [固定检出与证据导入](commands.md#固定检出与证据导入)
 
 隔离运行目录 `/root/xiao-r8-exact512-0e512b81` 的源码、CLI 快照、隔离 target、私有根、稀疏夹具、EXE、缓存和 trace 暂存均已删除。首次解包时在 WSL 根目录生成的 `/packages` 与 `/strace` 已迁入本批临时目录，随外部原始收据在核验与归档完成后清除。 [运行目录清理收据](cleanup.json)
 

@@ -18,7 +18,7 @@ wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao --exec python3 -B 
 
 ### 固定检出与证据导入
 
-在已有 `node_modules/.bun` 的仓库根启动 WSL root Bash。以下命令在 WSL ext4 中创建独立检出，将其 `codex/23a-ollvm-probe` 分支固定到 `9676ecab`，并保留该提交中的 `r8-inputs` 文件。`git archive` 从证据提交 `4de1806b` 导入本批的 44 个 Git 原件，供脚本执行及原始收据核验。五棵 CLI 依赖树按固定 `bun.lock` 的版本复制到独立检出的相同相对路径。
+在包含 FIX34 的可信仓库工作树根启动 WSL root Bash，确保已有 `node_modules/.bun`。以下命令在 WSL ext4 中创建独立检出，将 `codex/23a-ollvm-probe` 固定到 `9676ecab`，并保留该提交中的 `r8-inputs` 文件。先从 `4de1806b` 导入 44 个 Git 原件，再用当前工作树的同一批 44 份文件覆盖隔离副本。覆盖包含 `verify.py`、`verify-regressions.py`、两个 Markdown 和匹配的 `summary.json`。复制五棵 CLI 依赖树后先执行发布核验，核对索引摘要、固定输入和实盘依赖。
 
 ```bash
 set -euo pipefail
@@ -43,17 +43,25 @@ git clone --shared --no-checkout -c core.autocrlf=false -- "$repo" "$checkout"
 cd "$checkout"
 git switch -C codex/23a-ollvm-probe "$source_head"
 git archive --format=tar "$evidence_head" -- "$assets" | tar -xf -
+mapfile -t bundle_paths < <(git ls-tree -r --name-only "$evidence_head" -- "$assets")
+test "${#bundle_paths[@]}" -eq 44
+for path in "${bundle_paths[@]}"; do
+  test -f "$repo/$path"
+  test ! -L "$repo/$path"
+  cp -- "$repo/$path" "$path"
+done
 for dep in ansi-regex@6.3.0 emoji-regex@10.6.0 get-east-asian-width@1.7.0 string-width@7.2.0 strip-ansi@7.2.0; do
   package=${dep%@*}
   relative="node_modules/.bun/$dep/node_modules/$package"
   mkdir -p "$(dirname "$relative")"
   cp -a -- "$repo/$relative" "$relative"
 done
+python3 -B "$assets/verify.py"
 ```
 
 ### 暂存 strace、采集和核验
 
-在同一 Bash 会话内继续执行。采集依赖固定 SDK、Bun、Runtime 和 rustup。准备脚本从暂存目录复制 strace 及其库，原始核验在采集所用的检出中运行，以核对收据记录的检出路径。Bash 退出时清理临时检出和收据。需保留复现收据时，可在退出前复制到另行指定的归档位置。
+在同一 Bash 会话内继续执行。采集依赖固定 SDK、Bun、Runtime 和 rustup。准备脚本从暂存目录复制 strace 及其库，原始核验使用已覆盖的修订版脚本，在采集所用的检出中运行，以核对收据记录的检出路径。执行前比对脚本及汇总与可信工作树。更新工作树后，从上一节重新导入。Bash 退出时清理临时检出和收据。需保留复现收据时，可在退出前复制到另行指定的归档位置。
 
 ```bash
 mkdir -m 700 "$scratch/packages" "$scratch/strace" "$scratch/receipt"
@@ -65,6 +73,8 @@ dpkg-deb -x "$scratch/packages/strace_6.19+ds-0ubuntu5_amd64.deb" "$scratch/stra
 dpkg-deb -x "$scratch/packages/libunwind8_1.8.3-0ubuntu1_amd64.deb" "$scratch/strace"
 python3 -B "$assets/prepare.py" --run-dir "$run" --strace-root "$scratch/strace"
 python3 -B "$assets/probe.py" --run-dir "$run" --receipt "$scratch/receipt"
+cmp -- "$repo/$assets/verify.py" "$assets/verify.py"
+cmp -- "$repo/$assets/summary.json" "$assets/summary.json"
 python3 -B "$assets/verify.py" --receipt "$scratch/receipt" --raw-capture
 ```
 

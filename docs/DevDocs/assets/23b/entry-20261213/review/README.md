@@ -1505,3 +1505,26 @@ Windows Python 3.12.10 和 WSL Python 3.14.4 的默认发布核验均退出 0。
 原始运行根及清理收据所绑的 19 个子路径、原 session、strace/包/收据目录及 `/packages`、`/strace` 均已移除。复跑的 run、隔离检出、外部收据和两端临时对照已清理。两端各 5 个脚本通过 `py_compile`，Bash 复现块语法检查通过，逐文件空白检查每端 44 项均为 exit 1 且无诊断。三项本地文档门禁和 Git 差异检查通过。此次工作树只追加两份 review 记录，原有 CRLF 和 `.codex-tmp/` 保留，未 commit 或 push。 [清理收据](../../../23c/entry-20261215/r8-exact512/cleanup.json) · [原采集门禁](../../../23c/entry-20261215/r8-exact512/validation.json)
 
 R8 维持 `partially_closed`。本批覆盖 WSL 链接输入图的 512 MiB 允许侧与 FLA 字节拒绝，4096 节点、32 层、16,384 令牌的精确允许侧、Windows/macOS 同类 CLI、阻塞 I/O 及整构建硬 RSS 和时限继续待证。结论为 `restricted_23c_continuation_23d_documentation_only`，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50676666110` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50676666110)
+
+## 23C-REVIEW-34 · 2026-12-21 · 9015366d
+
+**C95、C96、C98–C101 关闭。C97 部分关闭。新增低严重度 C102、C103。** 五例 WSL 归档继续作为 23C 受限证据。R8 为 `partially_closed`，23D 限文档，23E 阻断。
+
+从提交 `9015366d` 的工作树按文档运行四条命令。Windows Python 3.12.10、WSL Ubuntu-26.04 Python 3.14.4 的 `verify.py` 均 exit 0，各核验 5 例、34 项发布产物和 9 项支持文件，工作树检查通过。WSL 实盘复算 21 项固定物料、7 项原生来源和 5 棵 CLI 依赖树，并确认归档 run 已移除。Windows 的实盘项为 `not_run`。两端 `verify-regressions.py` 分别通过 **85 项、90 项**，各自报告 `temporary_removed=true`。WSL 额外执行文档隔离导入和四项清理回归。 [核验器](../../../23c/entry-20261215/r8-exact512/verify.py) · [回归](../../../23c/entry-20261215/r8-exact512/verify-regressions.py)
+
+两端分别比对当前工作树与 44 份 Git blob，全部逐字节一致。对比 `4de1806b` 的 34 项发布产物及索引摘要全同，39 个文件原样保留。证据目录内五个变化文件为 README、commands、summary 和两份核验脚本。summary 仅更新四项支持摘要，原始采集投影 SHA-256 仍为 `b3348c2198be460f734177625f88ff1ef069622dbe8038e56e42eb02898b3284`。归档由 768,452 B 增至 **782,076 B**，最大单件 `exact-512mib.trace.gz.b64` 为 270,377 B。36 个非空文件为无 BOM、无 CR 且以 LF 结尾的 UTF-8，另有 8 个空日志。文档 21 处本地链接和两个 Bash 块均通过检查。 [归档说明](../../../23c/entry-20261215/r8-exact512/README.md) · [归档索引](../../../23c/entry-20261215/r8-exact512/summary.json)
+
+- **C95（关闭）。** 按文档在 WSL 隔离检出中将同名分支固定到 `9676ecab`，逐字节导入 `4de1806b` 的 44 个文件，核对了 5 棵依赖树。raw 的 detached 分支对照被拒绝。 [复现命令](../../../23c/entry-20261215/r8-exact512/commands.md#固定检出与证据导入) · [导入回归](../../../23c/entry-20261215/r8-exact512/verify-regressions.py#L344)
+- **C96（关闭）。** 链接器识别 `ld.lld` 和解析后的 `lld`。命中侧拒绝链接器执行，miss 要求执行 PID 与采样链接器进程一致。相关回归在两端通过。 [链接器核验](../../../23c/entry-20261215/r8-exact512/verify.py#L539)
+- **C97（中，部分关闭）。** 缓存 ELF 要求普通文件字段，并与公开 ELF 核对长度、SHA-256 和权限。目录形式和采集结束后的 mtime 均被拒绝。独立临时对照仅把精确项缓存 ELF 的 mtime 改为创建该项的 `exact-512mib` 开始前 1 秒，两端 raw 仍通过。核验用 `baseline-miss` 的开始时间作下界，生产实现是在当前 miss 内写入缓存文件。 [快照核验](../../../23c/entry-20261215/r8-exact512/verify.py#L263) · [缓存写入](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs#L589)
+- **C98（关闭）。** 候选 core 要有执行前的跟随 `statx` 见证，长度与构建记录一致。错误尺寸、nofollow 及缺少尺寸掩码的对照均被拒绝。 [core 长度核验](../../../23c/entry-20261215/r8-exact512/verify.py#L469)
+- **C99（关闭）。** 准备阶段 `rustc -vV` 比对固定记录和 x86_64 host，首行与预热版本一致。提交、host 和版本不一致的对照均被拒绝。 [rustc 核验](../../../23c/entry-20261215/r8-exact512/verify.py#L590)
+- **C100（关闭）。** 跟随 `statx` 绑定对应读取线程和打开前时窗，并要求发生于前一描述符关闭后。夹具路径及描述符的 `statx` 权限与快照核对。原时序、路径权限和描述符权限反例均被拒绝。 [读取核验](../../../23c/entry-20261215/r8-exact512/verify.py#L382)
+- **C101（关闭）。** 相同 ELF 摘要绑定 ELF 长度和 gzip+base64 长度。改变精确 hit 长度或同时改变已知摘要对应的 miss、hit 长度，均被拒绝。 [压缩长度核验](../../../23c/entry-20261215/r8-exact512/verify.py#L645)
+
+- **C102（低，开放）。** 两端 raw 接受缓存命名空间带普通文件字段且仍含子目录和文件的快照。允许路径集合与其节点类型尚未绑定。 [快照核验](../../../23c/entry-20261215/r8-exact512/verify.py#L263) · [共享字段核验](../../../23c/entry-20261215/r8-inputs/verify.py#L634)
+- **C103（低，开放）。** 复现命令导入 `4de1806b` 的 44 个原件后直接从该目录运行 raw 核验。实际执行的核验器为 blob `9577e4a5`，本轮复核的版本为 `af2e373a`。按文档完成重采集只会运行前版 raw 检查。 [复现命令](../../../23c/entry-20261215/r8-exact512/commands.md#固定检出与证据导入)
+
+WSL 确认归档 run 及 19 条子路径、原 session、`/packages`、`/strace` 和 REVIEW-33 的复跑 run 均已移除。两端无本轮核验、回归、编译或对照临时目录残留，证据目录仍只有 44 个原有路径。两端各 5 个脚本通过 `py_compile`，本地 docs、usedocs、layout 门禁通过。本轮执行归档核验、回归及隔离导入，完整 Cargo 构建与 CLI 重采集记为 `not_run`。仅追加两份复核记录并更新 JSON 当前状态，保留历史和原 CRLF，未 commit/push。 [清理收据](../../../23c/entry-20261215/r8-exact512/cleanup.json)
+
+结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50683031667` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50683031667)

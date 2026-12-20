@@ -157,6 +157,36 @@ def change_exact_cache_artifact(root, edit):
     write_json(path, summary)
 
 
+def forge_cache_tree(root, node):
+    path = root / "summary.json"
+    summary = parse(path.read_bytes())
+    namespace = probe.common.DOMAIN
+    entry = f'{namespace}/{summary["records"][2]["publication"]["identity_sha256"]}'
+    name = {"namespace": namespace, "entry": entry, "artifact": f"{entry}/artifact"}[node]
+    for row in summary["records"]:
+        for side in ("before", "after"):
+            cache = row[side]["cache"]
+            if name not in cache:
+                continue
+            if node == "artifact":
+                cache[f"{name}/child"] = cache[name].copy()
+            else:
+                cache[name].update(bytes=1, sha256=sha(b"x"))
+    write_json(path, summary)
+
+
+def review34_tests():
+    yield "C97 exact cache mtime before creating miss", lambda root: change_exact_cache_artifact(
+        root, lambda record, summary: record | {"mtime_ns": summary["records"][2]["epoch_start_ns"] - 10**9}
+    ), "cache mtime outside case window"
+    yield "C97 exact cache mtime at creating miss start", lambda root: change_exact_cache_artifact(
+        root, lambda record, summary: record | {"mtime_ns": summary["records"][2]["epoch_start_ns"]}
+    ), None
+    yield "C102 cache namespace recorded as file", lambda root: forge_cache_tree(root, "namespace"), "cache directory fields"
+    yield "C102 cache entry recorded as file", lambda root: forge_cache_tree(root, "entry"), "cache directory fields"
+    yield "C102 cache artifact with a child", lambda root: forge_cache_tree(root, "artifact"), "cache path set"
+
+
 def core_statx(line, _row, summary):
     return " statx(AT_FDCWD" in line and f'"{summary["prepare"]["build"]["core"]["path"]}",' in line
 
@@ -346,7 +376,10 @@ def wsl_repro_import():
     section = commands.partition("### 固定检出与证据导入\n")[2]
     bootstrap = section.partition("```bash\n")[2].partition("\n```")[0]
     require(bootstrap, "C95 documented checkout and import commands missing")
-    check = r'''
+    import_command = 'git archive --format=tar "$evidence_head" -- "$assets" | tar -xf -'
+    before, separator, after = bootstrap.partition(import_command)
+    require(separator, "C95 documented original archive import missing")
+    originals_check = r'''
 test "$(git rev-parse HEAD)" = "$1"
 test "$(git branch --show-current)" = codex/23a-ollvm-probe
 test -z "$(git ls-tree -r --name-only HEAD -- "$assets")"
@@ -356,9 +389,18 @@ test "$(find "$assets" -type f | wc -l)" -eq 44
 for path in "${originals[@]}"; do
   git show "$2:$path" | cmp -- - "$path"
 done
+'''
+    revised_check = r'''
+test "$(find "$assets" -type f | wc -l)" -eq 44
+for path in "${originals[@]}"; do
+  cmp -- "$repo/$path" "$path"
+done
 python3 -B - "$assets" <<'PY'
 from pathlib import Path
+import runpy
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 assets = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(assets))
@@ -368,13 +410,35 @@ import probe
 prepare.check_checkout()
 summary = prepare.unique_json((assets / "summary.json").read_bytes())
 prepare.require(probe.cli_dependencies() == summary["cli_dependencies"], "copied CLI dependency trees differ")
+
+suite = runpy.run_path(str(assets / "verify-regressions.py"))
+raw = suite["raw_archive"](suite["read_archive"]())
+body = prepare.unique_json(raw["summary.json"])
+body["checkout_path"] = Path.cwd().as_posix()
+raw["summary.json"] = prepare.json_bytes(body)
+with TemporaryDirectory(prefix="r8-exact512-revised-raw-", dir=Path.cwd().parent) as folder:
+    receipt = Path(folder)
+    for name, data in raw.items():
+        (receipt / name).write_bytes(data)
+    command = [sys.executable, "-B", str(assets / "verify.py"), "--receipt", folder, "--raw-capture"]
+    good = subprocess.run(command, capture_output=True, timeout=180)
+    prepare.require(good.returncode == 0, f"revised raw positive control failed: {good.stderr!r}")
+    report = prepare.unique_json(good.stdout)
+    prepare.require(report["status"] == report["git_worktree"] == report["live"]["status"] == "ok",
+                    "revised raw verification did not pass the live checks")
+    _, mutate, diagnosis = next(suite["review34_tests"]())
+    mutate(receipt)
+    bad = subprocess.run(command, capture_output=True, timeout=180)
+    prepare.require(bad.returncode == 1 and not bad.stdout and diagnosis.encode() in bad.stderr,
+                    f"revised raw verifier failed to reject the early cache mtime: {bad.stderr!r}")
 PY
 '''
-    result = subprocess.run(["bash", "-c", bootstrap + check, "r8-repro-import", HEAD,
+    script = before + separator + "\n" + originals_check + after + "\n" + revised_check
+    result = subprocess.run(["bash", "-c", script, "r8-repro-import", HEAD,
                              "4de1806b2870f535c577c290f3d9fa102e9ac401"],
-                            cwd=REPO, capture_output=True, text=True, timeout=180)
-    require(result.returncode == 0, f"C95 documented checkout and import failed: {result.stdout}{result.stderr}")
-    return 1
+                            cwd=REPO, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    require(result.returncode == 0, f"C95/C103 documented checkout and import failed: {result.stdout}{result.stderr}")
+    return 3
 
 
 def wsl_cleanup(root, summary):
@@ -462,19 +526,14 @@ def main():
         require(optimized.returncode == 1 and b"requires Python without optimization" in optimized.stderr,
                 "optimized verifier was not rejected")
         count += 8
-        for label, mutate, diagnosis in tests():
+        for label, mutate, diagnosis in (*tests(), *review33_tests(), *review34_tests()):
             install(raw)
             mutate(root)
             try:
-                expect_failure(lambda: verify(True), diagnosis)
-            except ValueError as error:
-                raise ValueError(f"{label}: {error}") from error
-            count += 1
-        for label, mutate, diagnosis in review33_tests():
-            install(raw)
-            mutate(root)
-            try:
-                expect_failure(lambda: verify(True), diagnosis)
+                if diagnosis is None:
+                    require(verify(True)["status"] == "ok", "raw positive control failed")
+                else:
+                    expect_failure(lambda: verify(True), diagnosis)
             except ValueError as error:
                 raise ValueError(f"{label}: {error}") from error
             count += 1

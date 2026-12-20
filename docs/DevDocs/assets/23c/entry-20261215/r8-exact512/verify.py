@@ -260,7 +260,7 @@ def verify_measurement(row, traced, run):
             and any(process["image"] == prepare.BUN for process in processes), "sampled tree RSS or Bun process differs")
 
 
-def verify_snapshot(files, state, group, identities, earliest, latest):
+def verify_snapshot(files, state, group, identities, creation_windows, latest):
     payload, exe_sha = identities[group]
     key = sha(payload)
     min_exe = 64 + len(probe.common.MAGIC) + 8 + len(payload) + 64
@@ -271,22 +271,36 @@ def verify_snapshot(files, state, group, identities, earliest, latest):
         return
     if exe_sha in ELF_SIZES:
         same(exe["bytes"], ELF_SIZES[exe_sha][0], "known published ELF size")
+    earliest = creation_windows["baseline"][0]
     require(earliest <= exe["mtime_ns"] <= latest, "published ELF mtime outside case window")
+    cache = state["cache"]
+    groups = ("baseline", "exact") if group == "exact" else ("baseline",)
+    entries = {f"{DOMAIN}/{sha(identities[name][0])}": creation_windows[name] for name in groups}
+    directories = {DOMAIN, *entries}
+    leaves = ("artifact", "success.json")
+    same(set(cache), directories | {f"{entry}/{leaf}" for entry in entries for leaf in leaves}, "cache path set")
+    for directory in sorted(directories):
+        same(set(cache[directory]), {"mode", "mtime_ns"}, f"cache directory fields: {directory}")
+    require(earliest <= cache[DOMAIN]["mtime_ns"] <= latest, "cache mtime outside case window: namespace")
+    for entry, (created, completed) in entries.items():
+        for leaf in leaves:
+            name = f"{entry}/{leaf}"
+            label = "artifact" if leaf == "artifact" else "success"
+            same(set(cache[name]), {"mode", "mtime_ns", "bytes", "sha256"}, f"cache {label} regular-file fields")
+        for name in (entry, *(f"{entry}/{leaf}" for leaf in leaves)):
+            mtime = cache[name]["mtime_ns"]
+            require(positive(mtime) and created <= mtime <= min(completed, latest),
+                    f"cache mtime outside case window for the creating miss: {name}")
     cache_key = f"{DOMAIN}/{key}"
-    artifact = state["cache"][f"{cache_key}/artifact"]
-    same(set(artifact), {"mode", "mtime_ns", "bytes", "sha256"}, "cache artifact regular-file fields")
+    artifact = cache[f"{cache_key}/artifact"]
     same((artifact["bytes"], artifact["sha256"], artifact["mode"]),
          (exe["bytes"], exe_sha, exe["mode"]), "cached and published ELF metadata")
     success = files[f"{group}.success.json"][:-1]
-    record = state["cache"][f"{cache_key}/success.json"]
-    same(set(record), {"mode", "mtime_ns", "bytes", "sha256"}, "cache success regular-file fields")
+    record = cache[f"{cache_key}/success.json"]
     same((record["sha256"], record["bytes"]), (sha(success), len(success)), "cache success metadata")
-    for name, meta in state["cache"].items():
-        require(positive(meta["mtime_ns"]) and earliest <= meta["mtime_ns"] <= latest,
-                f"cache mtime outside case window: {name}")
 
 
-def verify_case(files, row, manifest, plan, run, identities, capture_start):
+def verify_case(files, row, manifest, plan, run, identities, creation_windows):
     case, start, end = (row[key] for key in ("case", "epoch_start_ns", "epoch_end_ns"))
     same(set(row), {"case", "argv", "launched_argv", "cwd", "env", "request_id", "exit", "code", "stage",
                     "cache_hit", "traced", "trace", "stdout", "stderr", "elapsed_ns", "epoch_start_ns",
@@ -320,7 +334,7 @@ def verify_case(files, row, manifest, plan, run, identities, capture_start):
     key = sha(payload)
     old_group = "baseline" if case == "exact-512mib" else group
     before, after = row["before"], row["after"]
-    verify_snapshot(files, before, old_group, identities, capture_start, start)
+    verify_snapshot(files, before, old_group, identities, creation_windows, start)
     if case == "fla-over":
         same(after["residue"], [], "snapshot residue")
         msg = "混淆构建失败；本次未报告发布成功"
@@ -332,7 +346,7 @@ def verify_case(files, row, manifest, plan, run, identities, capture_start):
              (2, probe.common.ERROR_CODE, probe.common.STAGE, None, None), f"{case} refusal fields")
         same(after, before, f"{case} old ELF, identity, cache and residue protection")
         return
-    verify_snapshot(files, after, group, identities, capture_start, end)
+    verify_snapshot(files, after, group, identities, creation_windows, end)
     hit = case.endswith("-hit")
     require(row["cache_hit"] is hit and type(row["exit"]) is int and row["exit"] == 0
             and row["code"] is row["stage"] is None,
@@ -351,12 +365,6 @@ def verify_case(files, row, manifest, plan, run, identities, capture_start):
     require(type(recorded["gzip_base64_bytes"]) is int
             and prepare.MAX_EVIDENCE < recorded["gzip_base64_bytes"] <= 2 * exe["bytes"],
             f"{case} omitted large ELF size differs")
-    cached = f"{DOMAIN}/{key}"
-    allowed = {DOMAIN, cached, f"{cached}/artifact", f"{cached}/success.json"}
-    if group == "exact":
-        baseline = f"{DOMAIN}/{sha(identities['baseline'][0])}"
-        allowed.update((baseline, f"{baseline}/artifact", f"{baseline}/success.json"))
-    same(set(after["cache"]), allowed, f"{case} cache path set")
     if hit:
         same(after["cache"], before["cache"], f"{case} immutable hit cache")
         same(exe, before["exe"] | {"mtime_ns": exe["mtime_ns"]}, f"{case} republished ELF")
@@ -643,9 +651,10 @@ def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
         require(last["epoch_end_ns"] <= row["epoch_start_ns"], "case epoch windows overlap")
     traces = {}
     elf_sizes = ELF_SIZES.copy()
-    capture_start = rows[0]["epoch_start_ns"]
+    creation_windows = {group: (miss["epoch_start_ns"], miss["epoch_end_ns"])
+                        for group, miss in (("baseline", rows[0]), ("exact", rows[2]))}
     for row in rows:
-        verify_case(files, row, manifest, plan, run, identities, capture_start)
+        verify_case(files, row, manifest, plan, run, identities, creation_windows)
         if row["publication"] is not None:
             elf = row["publication"]
             sizes = elf["bytes"], elf["gzip_base64_bytes"]
