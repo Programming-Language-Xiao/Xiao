@@ -22,7 +22,7 @@ sys.dont_write_bytecode = True
 
 from prepare import (
     BATCH, HEAD, HERE, MANIFEST, REPO, archive_args, build_script, candidate_bytes,
-    check_checkout, core_path, git, lf, previous, prior, require, run_path, sha, unique_json,
+    check_build_elapsed, check_checkout, core_path, git, lf, previous, prior, require, run_path, sha, unique_json,
 )
 
 SOURCE = prior.SOURCE
@@ -158,6 +158,7 @@ def inventory_totals(fixed):
 
 def stage_build(run, receipt, original, checkout):
     build = unique_json((run / "build.json").read_bytes())
+    check_build_elapsed(build["elapsed_seconds"])
     archive = run / "source.tar"
     archive_raw = git(REPO, *archive_args())
     archive_sha = sha(archive_raw)

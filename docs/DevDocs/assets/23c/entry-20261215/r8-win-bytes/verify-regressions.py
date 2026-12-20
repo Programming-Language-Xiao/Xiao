@@ -286,8 +286,8 @@ def raw_cli_tests():
          "sample count exceeds elapsed time and sleep interval"),
         ("C80-cargo-wall-too-short", lambda d: coherent_build_change(d, elapsed_seconds=0.001),
          "Cargo wall time differs from completion duration"),
-        ("C80-cargo-wall-too-long", lambda d: coherent_build_change(d, elapsed_seconds=900.0),
-         "Cargo wall time differs from completion duration"),
+        ("C80-cargo-wall-too-long", lambda d: coherent_build_change(d, elapsed_seconds=2401.0),
+         "Cargo wall time must be positive and at most 2400 s"),
         ("C80-malformed-cargo-time", lambda d: change_cargo_completion_time(d, b"not-a-duration"),
          "Cargo completion duration format differs"),
         ("C80-cargo-seconds-overflow", lambda d: change_cargo_completion_time(d, b"14m 60s"),
@@ -297,6 +297,14 @@ def raw_cli_tests():
         ("C80-zero-cargo-time", lambda d: change_cargo_completion_time(d, b"0.00s"),
          "Cargo completion duration out of range"),
         ("C80-seconds-only-cargo-time", short_cargo_build, None),
+        ("C81-past-old-wrapper-limit", lambda d: coherent_build_change(d, elapsed_seconds=885.002), None),
+        ("C81-slow-wrapper", lambda d: coherent_build_change(d, elapsed_seconds=889.891), None),
+        ("C81-900-second-build", lambda d: coherent_build_change(d, elapsed_seconds=900.0), None),
+        ("C81-wall-time-limit", lambda d: coherent_build_change(d, elapsed_seconds=2400.0), None),
+        ("C81-wall-time-over-limit", lambda d: coherent_build_change(d, elapsed_seconds=2400.001),
+         "Cargo wall time must be positive and at most 2400 s"),
+        ("C81-wall-shorter-than-cargo", lambda d: coherent_build_change(d, elapsed_seconds=852.998),
+         "Cargo wall time differs from completion duration"),
     ]
 
 

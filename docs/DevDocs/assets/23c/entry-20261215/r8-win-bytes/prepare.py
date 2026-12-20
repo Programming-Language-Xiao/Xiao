@@ -18,6 +18,7 @@ REPO = HERE.parents[5]
 HEAD = "6a03dfda744bb80205af922130cb3cdec94069c3"
 BATCH = "23C-R8-WIN-BYTES"
 RUN_NAME = r"xiao-r8-win-bytes-[0-9a-f]{8}"
+BUILD_TIMEOUT_SECONDS = 2_400
 
 
 def load_previous(batch, filename):
@@ -93,6 +94,11 @@ def core_path(run):
     return Path(run) / "target/debug/xiao-core.exe"
 
 
+def check_build_elapsed(elapsed):
+    require(type(elapsed) in (int, float) and 0 < elapsed <= BUILD_TIMEOUT_SECONDS,
+            f"Cargo wall time must be positive and at most {BUILD_TIMEOUT_SECONDS} s: {elapsed!r}")
+
+
 def prepare(run):
     checkout = check_checkout()
     require(checkout == HEAD, "prepare must run at the pinned checkout")
@@ -131,7 +137,8 @@ def prepare(run):
             argv, cwd=run / "source", stdout=log, stderr=subprocess.STDOUT
         ) as process:
             try:
-                exit_code = process.wait(timeout=2400)
+                remaining = BUILD_TIMEOUT_SECONDS - (time.monotonic() - started)
+                exit_code = process.wait(timeout=max(0, remaining))
             finally:
                 if process.poll() is None:
                     subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)],
@@ -139,6 +146,7 @@ def prepare(run):
                     process.wait(timeout=15)
         elapsed = round(time.monotonic() - started, 3)
         require(exit_code == 0, f"Cargo exit {exit_code} after {elapsed} s")
+        check_build_elapsed(elapsed)
         core = core_path(run).read_bytes()
         require(prior.exe_machine(core) == 0x8664 and core.count(candidate) == 1,
                 "candidate must be x86_64 PE with exactly one embedded candidate manifest")

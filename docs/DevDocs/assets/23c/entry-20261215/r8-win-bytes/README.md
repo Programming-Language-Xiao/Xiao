@@ -44,11 +44,11 @@ GetProcessIoCounters 覆盖整个 core，包括工具链预检及其他读取，
 
 ## 核验与文件
 
-`verify.py` 校验 canonical-LF 归档、候选精确字节、Cargo 命令与完整工具链日志、固定根、95 项物料、两轮预算的源码顺序、EXE、身份、缓存、状态链、采样关系、完整预热命令和锁收据。发布收据通过独立保存的原始采集摘要绑定构建与测量数据，README、命令和脚本逐字节比对可信检出。`--raw-capture` 校验脚本实际产生的格式 2 原始收据，支持复用已经清理的 run 路径。采集时读取候选 core 验证 PE32+ x86_64 和嵌入清单。离线核验检查 core 记录的架构、容纳 PE 头和候选清单所需的最小尺寸，以及构建、用例和嵌入身份之间的摘要关系。已知归档 core 的同一摘要还绑定其原始尺寸。两种模式都检查 x64 vcvars、MSVC link/cl 路径、Cargo 退出及耗时关系、采样次数上限。Cargo 完成行的分秒或秒数转换为秒后，与 `prepare.py` 的外层墙钟时间比对。两端允许显示精度与毫秒舍入误差，墙钟时间的上界另给 cmd、vcvars 和版本探测留 30 s。归档的 `14m 14s` 为 854 s，对应的外层记录是 859.891 s。格式 1 库存收据及旧 roots 发布收据交给固定 Git blob 校验过的旧 verifier，外层继续检查本批工作区。
+`verify.py` 校验 canonical-LF 归档、候选精确字节、Cargo 命令与完整工具链日志、固定根、95 项物料、两轮预算的源码顺序、EXE、身份、缓存、状态链、采样关系、完整预热命令和锁收据。发布收据通过独立保存的原始采集摘要绑定构建与测量数据，README、命令和脚本逐字节比对可信检出。`--raw-capture` 校验脚本实际产生的格式 2 原始收据，支持复用已经清理的 run 路径。采集时读取候选 core 验证 PE32+ x86_64 和嵌入清单。离线核验检查 core 记录的架构、容纳 PE 头和候选清单所需的最小尺寸，以及构建、用例和嵌入身份之间的摘要关系。已知归档 core 的同一摘要还绑定其原始尺寸。两种模式都检查 x64 vcvars、MSVC link/cl 路径、Cargo 退出及耗时关系、采样次数上限。Cargo 完成行的分秒或秒数转换为秒后，与 `prepare.py` 的外层墙钟时间比对，墙钟时间须覆盖 Cargo 耗时，计入显示精度与毫秒舍入误差。准备、采集和核验共用 2,400 s 总上界，包含 cmd 启动、vcvars、版本探测与 Cargo。等待子进程时使用剩余预算。归档的 `14m 14s` 为 854 s，对应的外层记录是 859.891 s。格式 1 库存收据及旧 roots 发布收据交给固定 Git blob 校验过的旧 verifier，外层继续检查本批工作区。
 
 Windows live 核验通过。WSL 执行相同离线检查，Windows 实盘检查记为 not_run。WSL 默认工作区 Git diff 曾在 NTFS 挂载上超出 180 s，后续 WSL 命令显式使用 `--skip-git-status`，工作区由 Windows 完整核验。macOS 实际执行为 not_run，Windows 实盘校验在非 Windows 主机上不适用。
 
-`verify-regressions.py` 在 Windows 和 WSL 上各通过 116 项检查，输出 `status=ok, cases=116, temporary_removed=true`。C80 对照包括同步修改构建头并重算日志摘要的 0.001 s 反例、异常完成行和有效的小数秒格式。反例重算索引后再核验，覆盖重复键、候选顺序、字节 off-by-one、稀疏分配量、尾文件顺序、锁位置及故障码、构建与预热命令、请求换位、读量、进程采样、缓存与 EXE mtime、未绑定日志、发布与原始采集模式，以及异常路径清理。两端发布核验均为 `status=ok, cases=4, artifacts_hashed=33, supporting_artifacts_hashed=8`。Windows 旧库存格式 1 和 roots 格式 2 兼容核验均为 `status=ok`。
+`verify-regressions.py` 在 Windows 和 WSL 上各通过 122 项检查，输出 `status=ok, cases=122, temporary_removed=true`。C80 对照包括同步修改构建头并重算日志摘要的 0.001 s 反例、异常完成行和有效的小数秒格式。C81 保留 `14m 14s` 完成行，验证较慢的外层启动和 2,400 s 边界，并拒绝 2,400.001 s 及短于 Cargo 耗时的记录。反例重算索引后再核验，覆盖重复键、候选顺序、字节 off-by-one、稀疏分配量、尾文件顺序、锁位置及故障码、构建与预热命令、请求换位、读量、进程采样、缓存与 EXE mtime、未绑定日志、发布与原始采集模式，以及异常路径清理。两端发布核验均为 `status=ok, cases=4, artifacts_hashed=33, supporting_artifacts_hashed=8`。Windows 旧库存格式 1 和 roots 格式 2 兼容核验均为 `status=ok`。
 
 `check:docs`、`check:usedocs`、`check:layout` 均 exit 0，stdout 为 `通过：未发现 A0 规则问题。`。普通 `git diff --check` 与两平台 `py_compile` 均 exit 0，输出为空，临时 pyc 目录随即清除。逐文件 `git diff --no-index --check` 的通过口径为每份文件 exit 1、stdout/stderr 均为空。 [门禁输出](validation.json)
 

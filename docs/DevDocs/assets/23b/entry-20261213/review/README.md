@@ -1342,3 +1342,20 @@ Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 上，`verify.py` 与 
 证据总大小 1,672,432 B，最大文件 `artifact-exact.exe.gz.b64` 为 869,407 B，单文件均小于 1 MiB。全部为无 BOM 的 UTF-8 且无 CR，28 份以 LF 结尾、8 份为空，6 份规范 JSON 无末尾换行。原运行目录、记录的 8 个子路径、前次中断目录和最终临时收据目录均已清理。本轮的克隆、回归副本、独立对照和语法检查目录均已清理。两端各 4 份 Python 脚本的语法检查及本地 `check:docs`、`check:usedocs`、`check:layout`、Git 差异检查通过。工作树仅修改两份 review 文件，均保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
 
 Windows SUB 归档作为 23C 受限证据，R8 为 `partially_closed`。结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收和发布授权均为 `false`，23E 阻断。Workspace gates `50628661007` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50628661007) · [结构化复审](review.json)
+
+## 23C-REVIEW-26 · 2026-12-20 · daeabede
+
+**C80 关闭。新增低严重度 C81，涉及慢启动时的原始收据核验。**
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 上，`verify.py` 与 `verify-regressions.py` 均退出 0。两端发布核验各覆盖 4 例、33 项产物和 8 项辅助文件，116 项回归名称和顺序一致。Windows 通过工作树检查，实盘复核 665 个固定根文件、95 项物料及清理，另通过旧库存格式 1 的 6 例和 roots 格式 2 的 3 例。WSL 按文档加 `--skip-git-status`，离线核验通过，Windows 实盘项为 `not_run`。 [核验入口](../../../23c/entry-20261215/r8-win-bytes/commands.md#windows-核验入口) · [回归脚本](../../../23c/entry-20261215/r8-win-bytes/verify-regressions.py)
+
+- **C80 · 关闭。** 在临时副本中把外层耗时改为 0.001 s，同步构建日志头和日志摘要，保留 Cargo 完成行的 `14m 14s`。Windows 和 WSL 的原始及发布模式均退出 1，并在耗时断言报告 `0.001 s vs 854 s`。两端原始模式都接受归档的 859.891 s，也接受 Cargo 为 `0.60s`、外层为 6.5 s 的对照。 [耗时断言](../../../23c/entry-20261215/r8-win-bytes/verify.py#L181) · [归档日志](../../../23c/entry-20261215/r8-win-bytes/windows-core-build.log)
+- **C81 · 低 · 开放。** 采集从启动 cmd 前开始计时，包含 vcvars 和版本探测，整个进程的等待上限为 2,400 s。核验器另将这部分开销限定在 30 s 加舍入误差，慢启动的成功采集可能无法通过原始核验。保留 `14m 14s` 的模拟副本在两端都接受 885.000 s，拒绝 885.002 s 和 889.891 s。 [采集计时](../../../23c/entry-20261215/r8-win-bytes/prepare.py#L128) · [核验上界](../../../23c/entry-20261215/r8-win-bytes/verify.py#L195)
+
+33 项索引产物与 `fa51bad4` 逐字节一致，其中 32 份原始采集产物与 `ba08eea7` 一致，共 1,486,803 B。`summary.json` 只更新 README、commands 和两份核验脚本的辅助摘要，还原原始采集字段后摘要一致。42 份证据共 1,675,587 B，最大文件 `artifact-exact.exe.gz.b64` 为 869,407 B，单文件均小于 1 MiB。全部为无 BOM 的 UTF-8 且无 CR。28 份以 LF 结尾，8 份为空，6 份是无末尾换行的规范 JSON。 [证据索引](../../../23c/entry-20261215/r8-win-bytes/summary.json)
+
+README 与命令说明的 25 处本地链接均可解析，构建和四例耗时与收据相符。两套脚本来源均按文档在 Windows 上隔离检出 `6a03dfda`，逐份校验后导出 6 个文件并通过原始布局核验。候选 Cargo 构建和 Bun 四例新采集记为 `not_run`。 [复现命令](../../../23c/entry-20261215/r8-win-bytes/commands.md#windows-实际运行)
+
+确认原 run、8 个记录子路径及中断目录均已清理，两端回归返回 `temporary_removed=true`，独立核验与语法检查临时目录均已清除。Windows Git 逐份空白检查均为 exit 1 且无诊断，两端各 4 份脚本的 `py_compile`、本地 `check:docs`、`check:usedocs`、`check:layout` 和提交差异检查均通过。两份复审文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-win-bytes/cleanup.json)
+
+Windows SUB 归档为 23C 受限证据，R8 为 `partially_closed`。结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收和发布授权均为 `false`，23E 阻断。Workspace gates `50633791078` 待回填。 [本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50633791078) · [结构化复审](review.json)

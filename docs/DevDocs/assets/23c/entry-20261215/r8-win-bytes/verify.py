@@ -17,8 +17,8 @@ import tarfile
 sys.dont_write_bytecode = True
 
 from prepare import (
-    BATCH, HEAD, HERE, MANIFEST, REPO, RUN_NAME, archive_args, build_script, candidate_bytes,
-    check_input_commit, git, load_previous, previous, prior, require, sha, unique_json,
+    BATCH, BUILD_TIMEOUT_SECONDS, HEAD, HERE, MANIFEST, REPO, RUN_NAME, archive_args, build_script, candidate_bytes,
+    check_build_elapsed, check_input_commit, git, load_previous, previous, prior, require, sha, unique_json,
 )
 from probe import (
     ARTIFACT, BLOCK, BUILD_COMMAND, BUILD_LOG, BYTE_LIMIT, CANDIDATE, CASES, CLEANUP_PATHS,
@@ -37,8 +37,6 @@ REVIEW_FILES = {f"{REVIEW_PATH}/{name}" for name in ("README.md", "review.json")
 INVENTORY_PATH = previous.INVENTORY_PATH
 # DOS header, PE signature, COFF header, PE32+ fixed optional header and one section header.
 PE32_PLUS_MIN_HEADERS = 64 + 4 + 20 + 112 + 40
-CARGO_BUILD_TIMEOUT_SECONDS = 2_400  # prepare.py's process.wait timeout
-BUILD_WRAPPER_ALLOWANCE_SECONDS = 30  # cmd, vcvars and tool version probes
 FIXTURE_SIZE_MEASUREMENT = {
     "bytes": "Logical file length used by the cumulative inventory byte budget.",
     "allocation_bytes": "GetCompressedFileSizeW returned 1 B for z-tail.bin.",
@@ -141,8 +139,8 @@ def check_build(files, summary):
             and PureWindowsPath(command[0]).name.lower() == "cmd.exe"
             and command[1:] == ["/d", "/c", windows(f"{run}/build.cmd")], "Cargo launcher differs")
     elapsed = build["elapsed_seconds"]
-    require(type(elapsed) in (int, float) and 0 < elapsed < math.inf and base.digest(build["core_sha256"]),
-            "invalid Cargo duration or core digest")
+    check_build_elapsed(elapsed)
+    require(base.digest(build["core_sha256"]), "invalid Cargo core digest")
     require(type(build["core_bytes"]) is int and build["core_bytes"] >= PE32_PLUS_MIN_HEADERS + len(candidate),
             "candidate core size cannot hold PE32+ headers and the embedded manifest")
     same(build, {
@@ -189,12 +187,12 @@ def check_build(files, summary):
     minutes = int(completion["minutes"] or 0)
     seconds = completion["remainder"] or completion["seconds"]
     cargo_seconds = minutes * 60 + float(seconds)
-    require(0 < cargo_seconds <= (CARGO_BUILD_TIMEOUT_SECONDS if minutes else 60),
+    require(0 < cargo_seconds <= (BUILD_TIMEOUT_SECONDS if minutes else 60),
             "Cargo completion duration out of range")
     # Cargo prints whole seconds for minutes, and prepare rounds its outer timer to milliseconds.
     decimal_places = len(seconds.partition(".")[2])
     rounding = 10 ** -decimal_places + 0.001
-    require(cargo_seconds - rounding <= elapsed <= cargo_seconds + rounding + BUILD_WRAPPER_ALLOWANCE_SECONDS,
+    require(cargo_seconds - rounding <= elapsed,
             f"Cargo wall time differs from completion duration: {elapsed} s vs {cargo_seconds:g} s")
     compiled = []
     for line in lines:

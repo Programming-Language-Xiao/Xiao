@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-20",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+  "reviewed_head": "daeabede53c6b95d44bd727c8467607c8987830f",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL verified four archived cases and completed the same 109 regression checks on each platform. The 32 original capture artifacts are byte-identical to ba08eea7. C74-C79 are closed. C80 records a raw Cargo elapsed-time inconsistency accepted on both platforms. The archived Windows SUB receipts remain restricted 23C evidence and R8 remains partially closed.",
+  "observation_delta": "Windows and WSL verified four archived cases and the same 116 regression checks per platform. Both rejected the previous C80 duration mismatch. C81 records a possible raw-verification refusal when wrapper startup takes longer than the verifier allowance. All 33 indexed artifacts match fa51bad4 and the 32 original capture artifacts match ba08eea7. The Windows SUB receipts support restricted 23C evidence and R8 is partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. C80 tracks a raw Cargo duration consistency gap. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. C81 tracks a possible raw verification refusal when wrapper startup exceeds the time allowance. Windows lookup CLI, macOS inventory and lookup CLI, FLA, individual native input and script-reference bounds, blocking I/O, and whole-build hard RSS/deadline remain open.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -6285,6 +6285,54 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50628661007"
       }
+    },
+    {
+      "review": "23C-REVIEW-26",
+      "date": "2026-12-20",
+      "reviewed_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "verifier_fix_commit": "daeabede53c6b95d44bd727c8467607c8987830f",
+      "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+      "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Windows and WSL verified four archived cases and the same 116 regression checks per platform. Both rejected the previous C80 duration mismatch. C81 records a possible raw-verification refusal when wrapper startup takes longer than the verifier allowance. All 33 indexed artifacts match fa51bad4 and the 32 original capture artifacts match ba08eea7. The Windows SUB receipts support restricted 23C evidence and R8 is partially closed.",
+      "findings_closed": [
+        "C80"
+      ],
+      "findings_opened": [
+        "C81"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C81"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C80": "closed",
+        "C81": "open"
+      },
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50633791078,
+        "head_sha": "daeabede53c6b95d44bd727c8467607c8987830f",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50633791078"
+      }
     }
   ],
   "reviewed_commits": [
@@ -6379,7 +6427,8 @@
     "cdd004f8",
     "8a7a4259",
     "ba08eea7",
-    "fa51bad4"
+    "fa51bad4",
+    "daeabede"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -7792,7 +7841,7 @@
     {
       "id": "C80",
       "severity": "low",
-      "status": "open",
+      "status": "closed",
       "type": "raw_capture_cargo_elapsed_consistency",
       "location": "r8-win-bytes/verify.py:141-142,177-180",
       "condition": "The Cargo wall-clock field is required to be positive. The Cargo completion line is checked for its form and position.",
@@ -7802,7 +7851,25 @@
       "suggested_fix": "Check that the recorded outer elapsed time is consistent with the duration on the Cargo completion line, accounting for rounding.",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "discovered_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024"
+      "discovered_at_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+      "assessment": "Windows and WSL raw and publication verification reject the 0.001 s wall-clock value against the 14m 14s Cargo completion line at the duration assertion after the log header and digest have been updated. Both platforms accept the archived 859.891 s pair and the 0.60s Cargo completion with 6.5 s outer elapsed time.",
+      "reassessed_at_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C81",
+      "severity": "low",
+      "status": "open",
+      "type": "raw_capture_cargo_wrapper_allowance",
+      "location": "r8-win-bytes/verify.py:40-41,195-198",
+      "condition": "prepare.py times the outer cmd process, including vcvars and version probes, under the 2,400 s process wait timeout. probe.py publishes that measurement. The verifier separately limits the difference to 30 s plus precision and millisecond tolerance.",
+      "minimal_repro": "Use a raw-layout copy with the original 14m 14s completion line. Set elapsed_seconds to 889.891 s in the summary and log header, and update the log digest to model an extra 30 s in the wrapper compared with the archived timing.",
+      "observed": "On both platforms the 885.000 s control passed. The 885.002 s and 889.891 s controls exited 1 at the Cargo wall-time assertion. These are simulated raw receipts.",
+      "impact": "A fresh capture whose cmd, vcvars or version-probe overhead exceeds the verifier allowance can finish successfully and then fail documented raw verification.",
+      "suggested_fix": "Use a shared wrapper-time acceptance rule or record wrapper and Cargo timing separately in the capture.",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "discovered_at_head": "daeabede53c6b95d44bd727c8467607c8987830f"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -7897,7 +7964,8 @@
     "C77": "closed",
     "C78": "closed",
     "C79": "closed",
-    "C80": "open"
+    "C80": "closed",
+    "C81": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -20111,6 +20179,379 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50628661007"
+    }
+  },
+  "r8_windows_bytes_c80_reassessment": {
+    "review": "23C-REVIEW-26",
+    "date": "2026-12-20",
+    "reviewed_head": "daeabede53c6b95d44bd727c8467607c8987830f",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "fa51bad48e68bb3e1d72ed9a0be095daf68c9024",
+    "verifier_fix_commit": "daeabede53c6b95d44bd727c8467607c8987830f",
+    "evidence_commit": "ba08eea73c8231f88e8c30c8ce74d5a6e754cbe0",
+    "producing_snapshot_head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-win-bytes",
+      "changed_evidence_files": [
+        "README.md",
+        "commands.md",
+        "summary.json",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "committed_review_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "indexed_artifacts_byte_exact_to_parent": 33,
+      "indexed_supporting_artifacts": 8,
+      "original_capture_artifacts_byte_exact_to_evidence_commit": 32,
+      "original_capture_artifact_bytes": 1486803,
+      "worktree_receipt_matches_reviewed_git_blobs": true,
+      "summary_changed_keys": [
+        "supporting_artifacts"
+      ],
+      "supporting_hashes_changed": [
+        "README.md",
+        "commands.md",
+        "verify-regressions.py",
+        "verify.py"
+      ],
+      "original_capture_projection_sha256": "72aa6e28de691531e721b7ed67883a26f18aa7d45a5d85151434543d7f924058",
+      "source_archive_bytes": 11223040,
+      "source_archive_rehashed": true,
+      "receipt_files": 42,
+      "receipt_total_bytes": 1675587,
+      "largest_file": {
+        "path": "artifact-exact.exe.gz.b64",
+        "bytes": 869407
+      },
+      "changed_file_bytes": {
+        "README.md": 11601,
+        "commands.md": 6951,
+        "summary.json": 72006,
+        "verify-regressions.py": 27012,
+        "verify.py": 34424
+      },
+      "all_files_below_one_mib": true,
+      "utf8_no_bom_no_cr": true,
+      "lf_terminated": 28,
+      "empty": 8,
+      "canonical_json_without_final_lf": 6
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 33,
+          "supporting_artifacts_hashed": 8,
+          "git_worktree": "ok",
+          "offline": "ok",
+          "live": {
+            "cleanup_verified": true,
+            "fixed_files_hashed": 665,
+            "materials_hashed": 95,
+            "status": "ok"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 116,
+          "temporary_removed": true
+        },
+        "compatibility": {
+          "inventory_format_1": {
+            "exit": 0,
+            "status": "ok",
+            "cases": 6,
+            "wrapper_git_worktree": "ok",
+            "live": "ok"
+          },
+          "roots_format_2": {
+            "exit": 0,
+            "status": "ok",
+            "cases": 3,
+            "wrapper_git_worktree": "ok",
+            "live": "ok"
+          }
+        }
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "verify_flags": [
+          "--skip-git-status"
+        ],
+        "verify": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 4,
+          "artifacts_hashed": 33,
+          "supporting_artifacts_hashed": 8,
+          "git_worktree": "not_run",
+          "offline": "ok",
+          "live": {
+            "reason": "Windows paths, allocation and cleanup checks require Windows",
+            "status": "not_run"
+          }
+        },
+        "verify_regressions": {
+          "exit": 0,
+          "status": "ok",
+          "cases": 116,
+          "temporary_removed": true
+        }
+      },
+      "regressions": {
+        "same_check_names_and_order": true,
+        "unique_checks_per_platform": 116,
+        "c80_expected_rejections": 6,
+        "c80_positive_controls": 1,
+        "c80_checks": [
+          "raw-C80-cargo-wall-too-short",
+          "raw-C80-cargo-wall-too-long",
+          "raw-C80-malformed-cargo-time",
+          "raw-C80-cargo-seconds-overflow",
+          "raw-C80-cargo-time-beyond-timeout",
+          "raw-C80-zero-cargo-time",
+          "raw-C80-seconds-only-cargo-time"
+        ]
+      },
+      "fresh_candidate_cargo_build": "not_run",
+      "fresh_bun_byte_matrix": "not_run",
+      "macos": "not_run"
+    },
+    "independent_controls": {
+      "c80": {
+        "archived_elapsed_seconds": 859.891,
+        "mismatched_elapsed_seconds": 0.001,
+        "cargo_completion": "14m 14s",
+        "windows_raw": {
+          "elapsed": 0.001,
+          "cargo_completion": "14m 14s",
+          "exit": 1,
+          "diagnostic": "verification failed: Cargo wall time differs from completion duration: 0.001 s vs 854 s"
+        },
+        "wsl_raw": {
+          "elapsed": 0.001,
+          "cargo_completion": "14m 14s",
+          "exit": 1,
+          "diagnostic": "verification failed: Cargo wall time differs from completion duration: 0.001 s vs 854 s"
+        },
+        "windows_publication": {
+          "exit": 1,
+          "diagnostic": "verification failed: Cargo wall time differs from completion duration: 0.001 s vs 854 s",
+          "temporary_removed": true
+        },
+        "wsl_publication": {
+          "exit": 1,
+          "diagnostic": "verification failed: Cargo wall time differs from completion duration: 0.001 s vs 854 s",
+          "temporary_removed": true
+        },
+        "positive_raw_windows": [
+          {
+            "elapsed": 859.891,
+            "cargo_completion": "14m 14s",
+            "exit": 0,
+            "live": "ok"
+          },
+          {
+            "elapsed": 6.5,
+            "cargo_completion": "0.60s",
+            "exit": 0,
+            "live": "ok"
+          }
+        ],
+        "positive_raw_wsl": [
+          {
+            "elapsed": 859.891,
+            "cargo_completion": "14m 14s",
+            "exit": 0,
+            "live": "not_run"
+          },
+          {
+            "elapsed": 6.5,
+            "cargo_completion": "0.60s",
+            "exit": 0,
+            "live": "not_run"
+          }
+        ]
+      },
+      "c81": {
+        "receipt_basis": "Simulated wrapper delay on reconstructed raw-layout copies",
+        "windows": [
+          {
+            "elapsed": 885,
+            "cargo_completion": "14m 14s",
+            "exit": 0,
+            "live": "ok"
+          },
+          {
+            "elapsed": 885.002,
+            "cargo_completion": "14m 14s",
+            "exit": 1,
+            "diagnostic": "verification failed: Cargo wall time differs from completion duration: 885.002 s vs 854 s"
+          },
+          {
+            "elapsed": 889.891,
+            "cargo_completion": "14m 14s",
+            "exit": 1,
+            "diagnostic": "verification failed: Cargo wall time differs from completion duration: 889.891 s vs 854 s"
+          }
+        ],
+        "wsl": [
+          {
+            "elapsed": 885,
+            "cargo_completion": "14m 14s",
+            "exit": 0,
+            "live": "not_run"
+          },
+          {
+            "elapsed": 885.002,
+            "cargo_completion": "14m 14s",
+            "exit": 1,
+            "diagnostic": "verification failed: Cargo wall time differs from completion duration: 885.002 s vs 854 s"
+          },
+          {
+            "elapsed": 889.891,
+            "cargo_completion": "14m 14s",
+            "exit": 1,
+            "diagnostic": "verification failed: Cargo wall time differs from completion duration: 889.891 s vs 854 s"
+          }
+        ]
+      },
+      "pinned_checkout_windows": {
+        "sources": {
+          "worktree": {
+            "exported": [
+              ".gitattributes",
+              "prepare.py",
+              "probe.py",
+              "request-id.ts",
+              "verify-regressions.py",
+              "verify.py"
+            ],
+            "checkout": {
+              "head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+              "materials": 95
+            },
+            "raw_exit": 0,
+            "artifacts": 32,
+            "supporting": 4,
+            "live": "ok"
+          },
+          "ba08eea7": {
+            "exported": [
+              ".gitattributes",
+              "prepare.py",
+              "probe.py",
+              "request-id.ts",
+              "verify-regressions.py",
+              "verify.py"
+            ],
+            "checkout": {
+              "head": "6a03dfda744bb80205af922130cb3cdec94069c3",
+              "materials": 95
+            },
+            "raw_exit": 0,
+            "artifacts": 32,
+            "supporting": 4,
+            "live": "ok"
+          }
+        },
+        "temporary_removed": true
+      }
+    },
+    "documentation": {
+      "local_links": 25,
+      "all_local_links_resolve": true,
+      "documented_verify_commands_and_results_match": true,
+      "archived_build_and_case_times_match": true,
+      "both_documented_script_sources_validated": true
+    },
+    "cleanup": {
+      "archived_run_and_eight_recorded_subpaths_absent": true,
+      "interrupted_run_absent": true,
+      "temporary_dirs_removed": true,
+      "codex_tmp_preexisting": true,
+      "review_worktree_line_endings": "CRLF",
+      "modified_worktree_files": [
+        "docs/DevDocs/assets/23b/entry-20261213/review/README.md",
+        "docs/DevDocs/assets/23b/entry-20261213/review/review.json"
+      ],
+      "commit_or_push": false
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "git_version": "2.56.1.windows.2",
+        "files": 42,
+        "native_exit_per_file": 1,
+        "diagnostics": 0
+      },
+      "py_compile": {
+        "windows": 4,
+        "wsl": 4
+      }
+    },
+    "findings": {
+      "C80": {
+        "severity": "low",
+        "status": "closed",
+        "observed": "Windows and WSL raw and publication verification reject the 0.001 s wall-clock value against the 14m 14s Cargo completion line at the duration assertion after the log header and digest have been updated. Both platforms accept the archived 859.891 s pair and the 0.60s Cargo completion with 6.5 s outer elapsed time."
+      },
+      "C81": {
+        "severity": "low",
+        "status": "open",
+        "observed": "On both platforms the 885.000 s control passed. The 885.002 s and 889.891 s controls exited 1 at the Cargo wall-time assertion. These are simulated raw receipts.",
+        "impact": "A fresh capture whose cmd, vcvars or version-probe overhead exceeds the verifier allowance can finish successfully and then fail documented raw verification."
+      }
+    },
+    "findings_closed": [
+      "C80"
+    ],
+    "new_findings": [
+      "C81"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C81"
+    ],
+    "r8_status": "partially_closed",
+    "open_high": [
+      "R2",
+      "R3",
+      "R5"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50633791078,
+      "head_sha": "daeabede53c6b95d44bd727c8467607c8987830f",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50633791078"
     }
   }
 }
