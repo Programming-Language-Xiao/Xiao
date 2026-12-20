@@ -1226,3 +1226,15 @@ Windows（Python 3.12.10）与 WSL Ubuntu 26.04.1（Python 3.14.4）的 `verify.
 原运行根和子路径、先前中断目录及构建备份均已确认清理。两平台的回归副本、LF 检出和语法检查目录，以及本轮隔离核验与 Bun 烟测目录均已清理。预检失败对照删除临时运行根并保留已有收据。两平台各 4 份 Python 脚本的语法检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查均通过。[清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
 
 Workspace gates `50566899514` 待回填。原始 Windows SUB 收据作为 23C 受限证据。R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 继续阻断，完整 23B、23C 签收及发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50566899514) · [结构化复审](review.json)
+
+## 23C-REVIEW-20 · 2026-12-20 · 93090dbf
+
+**C67 关闭。本轮未发现新问题。** 格式 2 逐一核对收据所记摘要、收据中的五份脚本与可信检出中的脚本。隔离 LF 检出分别修改 `prepare.py` 和 `verify-regressions.py`，采集入口检查和脚本、摘要一致的模拟格式 2 收据均通过。脚本或摘要不一致均被拒绝，格式 1 改写仍分别触发历史 Git 字节比对和固定摘要检查。[核验分支](../../../23c/entry-20261215/r8-win-inventory/verify.py#L255) · [C67 回归](../../../23c/entry-20261215/r8-win-inventory/verify-regressions.py#L478)
+
+Windows（Python 3.12.10）与 WSL Ubuntu 26.04.1（Python 3.14.4）的 `verify.py` 均退出 0，各离线核验 6 个归档 CLI 用例、41 项产物与 30 项辅助摘要。Windows 实盘核对 4 个固定根、668 个节点、665 个文件、3 个目录、955,074,140 B、95 项固定物料和 Runtime。WSL 按文档使用 `--skip-git-status`，实盘为 `not_run`。两平台的 `verify-regressions.py` 均完成 76 项，6 项通过、70 项按预期拒绝，逐项退出码与诊断相符。新增 C67 的 9 项使用模拟格式 2 收据和格式 1 对照，六例 CLI 沿用原始归档。[核验器](../../../23c/entry-20261215/r8-win-inventory/verify.py) · [回归脚本](../../../23c/entry-20261215/r8-win-inventory/verify-regressions.py)
+
+54 份原始证据共 713,006 B，与 `d9ef20cb` 逐字节一致。FIX16、FIX17 各 5 份日志分别与 `a0a101b4`、`497c232c` 一致。本次更新证据目录内的 5 个文件，`summary.json` 仅更新 4 项辅助摘要。目录共 72 个文件、1,157,753 B，最大文件 `summary.json` 为 167,469 B，单文件均低于 1 MiB。全部为无 BOM 的 UTF-8 且无 CR 字节，53 个文件以 LF 结尾，15 个文件为空，4 份规范 JSON 保留末尾无换行。两份 review 文件保留工作树 CRLF。README 和命令文档的 49 处本地链接可解析，核验命令、平台参数和 27、49、58 项归档回归口径相符。[证据说明](../../../23c/entry-20261215/r8-win-inventory/README.md) · [复现命令](../../../23c/entry-20261215/r8-win-inventory/commands.md) · [证据索引](../../../23c/entry-20261215/r8-win-inventory/summary.json)
+
+原运行根与子路径、先前中断目录和构建备份均已清理。两平台的回归副本、隔离 LF 检出和语法检查目录均已清理。预检失败对照删除了临时运行根并保留既有收据。两平台各 4 份 Python 脚本的语法检查、本地 `check:docs`、`check:usedocs`、`check:layout` 和 Git 差异检查通过。[清理收据](../../../23c/entry-20261215/r8-win-inventory/cleanup.json)
+
+Workspace gates `50571063922` 待回填。原始 Windows SUB 收据继续作为 23C 受限证据。R8 为 `partially_closed`，结论为 `restricted_23c_continuation_23d_documentation_only`。23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。[本轮 CI](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50571063922) · [结构化复审](review.json)
