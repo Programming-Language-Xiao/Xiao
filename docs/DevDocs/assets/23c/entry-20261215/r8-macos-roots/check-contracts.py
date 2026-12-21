@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from functools import cache
 from pathlib import Path, PurePosixPath
 from unittest.mock import patch
 
@@ -15,10 +16,11 @@ sys.dont_write_bytecode = True
 import yaml
 
 from finalize import collect
-from roots_contract import (ARCHIVE_FILES, ASSETS, BATCH, CANDIDATE_LOG, CANDIDATES, CASES,
+from roots_contract import (ARCHIVE_FILES, ASSETS, BATCH, BUILD_MINUTES, CANDIDATE_LOG, CANDIDATES, CASES,
                             CONTEXT_ENV, CORE_BUILD_PREFIX, CORE_LOGS, DENIED, DOMAIN, FILE_LIMIT,
-                            FIXED, HEAD, HERE, LOG_LIMIT, ORDER, PRELOAD, PROFILES, PUSH_BRANCH, RECIPE,
-                            REPO, REPOSITORY, ROOT_PREFIX, RSS_INTERVAL, RUNTIME, SCHEMA, SOURCE,
+                            FIXED, HEAD, HERE, JOB_MINUTES, LOG_LIMIT, MANIFEST, ORDER, PRELOAD, PROFILES,
+                            PUSH_BRANCH, RECIPE, REPO, REPOSITORY, REQUEST_ENV, ROOT_PREFIX, RSS_INTERVAL,
+                            RUNTIME, SAMPLE, SCHEMA, SOURCE,
                             STEPS, TRUSTED_FIELDS, WORKFLOW, candidate, cli_argv, common_overrides, core_path,
                             core_record, fingerprint, fixture_paths, inventory, json_bytes, load,
                             parse_json, progress, request_id, require, require_lf,
@@ -41,10 +43,16 @@ MAC_ROOT = PurePosixPath(f"/Users/runner/work/_temp/{ROOT_PREFIX}90001-1.AbCd00"
 MACHO = bytes.fromhex("cffaedfe0c0000010000000002000000") + bytes(16)
 
 
-def script(name):
+def script(name, mutation=None):
     spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    if mutation is None:
+        spec.loader.exec_module(module)
+    else:
+        source = Path(spec.origin).read_text(encoding="utf-8")
+        old, new = mutation
+        require(source.count(old) == 1, f"missing or ambiguous mutation target: {old}")
+        exec(compile(source.replace(old, new), spec.origin, "exec"), module.__dict__)
     return module
 
 
@@ -96,7 +104,7 @@ def check_workflow(text):
     require(set(workflow["jobs"]) == {"macos-r8-roots-arm64"}, "workflow jobs")
     job = workflow["jobs"]["macos-r8-roots-arm64"]
     require(set(job) == {"runs-on", "timeout-minutes", "env", "steps"}
-            and job["runs-on"] == "macos-15" and job["timeout-minutes"] == "120"
+            and job["runs-on"] == "macos-15" and job["timeout-minutes"] == str(JOB_MINUTES)
             and job["env"] == {"CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
                                "PYTHONDONTWRITEBYTECODE": "1", "R8_SCRIPTS": ASSETS}, "runner settings")
 
@@ -112,7 +120,7 @@ def check_workflow(text):
     require(len(steps) == len(actions) + len(STEP_RUNS), "workflow step count")
     for index, expected in actions.items():
         require(steps[index] == expected, f"workflow action: {expected['uses']}")
-    timeouts = dict(zip((*STEPS, "finalize"), ("5", "32", "40", "25", "3", "3", "3"), strict=True))
+    timeouts = dict(zip((*STEPS, "finalize"), ("5", "32", str(BUILD_MINUTES), "25", "3", "3", "3"), strict=True))
     scripts = [step for index, step in enumerate(steps) if index not in actions]
     for step, (phase, digest) in zip(scripts, STEP_RUNS.items(), strict=True):
         contract = {"id": phase, "shell": "bash"}
@@ -128,10 +136,21 @@ def check_workflow(text):
     return scripts
 
 
-def check_workflow_cases():
-    data = (REPO / WORKFLOW).read_bytes()
+def workflow_text(data):
+    # Git can expand the YAML to CRLF on Windows. Never normalize receipt bytes.
+    if b"\r\n" in data:
+        require(data.count(b"\r\n") == data.count(b"\n"), "mixed workflow line endings")
+        data = data.replace(b"\r\n", b"\n")
     require_lf(data, WORKFLOW)
-    text = data.decode("utf-8")
+    require(len(data) < FILE_LIMIT and data.endswith(b"\n"), "workflow LF and size")
+    return data.decode("utf-8")
+
+
+def check_workflow_cases():
+    text = workflow_text((REPO / WORKFLOW).read_bytes())
+    require(workflow_text(text.replace("\n", "\r\n").encode()) == text, "workflow CRLF checkout")
+    reject(lambda: workflow_text(b"one\r\ntwo\n"), "mixed workflow")
+    reject(lambda: workflow_text(b"one\rtwo\n"), "CR in receipt")
     for step in check_workflow(text):
         accepted(run(["bash", "-n"], input=step["run"].encode()))
     for original, replacement, expected in (
@@ -140,6 +159,7 @@ def check_workflow_cases():
         ("  workflow_dispatch:\n", "", "workflow triggers"),
         ("runs-on: macos-15", "runs-on: macos-15-intel", "runner settings"),
         ("timeout-minutes: 120", "timeout-minutes: 119", "runner settings"),
+        ("timeout-minutes: 40", "timeout-minutes: 41", "build: workflow step metadata"),
         ("  contents: read", "  contents: write", "workflow settings"),
         ("  contents: read", "  contents: read\n  contents: read", "duplicate workflow key"),
         ("actions/upload-artifact@v6", "actions/upload-artifact@v5", "workflow action"),
@@ -194,14 +214,15 @@ def break_archive(bundle, name, change):
     edit(bundle / "index.json", lambda index: index.update({name: fingerprint((bundle / name).read_bytes())}))
 
 
-def fixture(root, verifier):
+@cache
+def prior(name):
+    old = HERE.with_name("r8-macos-inventory").relative_to(REPO).as_posix() + "/macos-v1"
+    return inventory.git_blob(REPO, f"{old}/{name}", HEAD)
+
+
+def fixture(root, verifier, *, manifest_change=None, sdk_change=None):
     # Read the pinned historical material shapes and SDK inventory from Git.
     # The new summary, logs, metadata and Mach-O bytes below are synthetic.
-    old = HERE.with_name("r8-macos-inventory").relative_to(REPO).as_posix() + "/macos-v1"
-
-    def prior(name):
-        return inventory.git_blob(REPO, f"{old}/{name}", HEAD)
-
     receipt = root / "receipt"
     (receipt / "setup").mkdir(parents=True)
     (receipt / "cases").mkdir()
@@ -214,11 +235,13 @@ def fixture(root, verifier):
     _, source, guard = verifier.pinned_source(REPO)
     write(receipt / SOURCE, source)
     write(receipt / ORDER, guard)
-    (receipt / "setup/snapshot.log").write_bytes(b"Extracted pinned snapshot\n")
+    (receipt / "setup/snapshot.log").write_bytes(b"")  # The source commit already exists locally.
     for name in (FIXED, "setup/host.json", "setup/linker-identity.json", "setup/source-identity.json",
                  "setup/fixed-runtime-formula-closure.json", "setup/brew-dependency-scope.json",
                  "setup/prepare.log", "setup/bun-install.log", "setup/runtime-build.log"):
         (receipt / name).write_bytes(translated(name))
+    if manifest_change:
+        edit(receipt / FIXED, manifest_change)
     fixed = load(receipt / FIXED)
     fixed_digest = sha(receipt / FIXED)
     edit(receipt / "setup/host.json", lambda host: host.update(manifest_sha256=fixed_digest))
@@ -246,7 +269,12 @@ def fixture(root, verifier):
     identity = parse_json(prior("identity.json"))
     link = identity["runtime_link_inputs"]
     link["sdk_crt_search_inputs"] = [{"files": []}] * 63 + link["sdk_crt_search_inputs"][-1:]
+    if sdk_change:
+        files = link["sdk_crt_search_inputs"][-1]["files"]
+        sdk_change(files)
+        files.sort(key=lambda item: item["name"].split("/"))
     identity["core_sha256"] = cores["64"]["sha256"]
+    identity["tools"]["parameters_version"] = fixed["parameters_version"]
     payload = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     key = sha_bytes(payload)
     exe = sha_bytes(MACHO + payload)
@@ -255,6 +283,8 @@ def fixture(root, verifier):
                                      "success": True, "exe_sha256": exe, "map_sha256": None})
     runtime = {"sha256": link["archives"][0]["sha256"], "bytes": 4096, "arch": "arm64"}
     write(receipt / RUNTIME, runtime)
+    with (receipt / "setup/runtime-build.log").open("ab") as log:
+        log.write(("R8 Runtime build: " + json.dumps(runtime) + "\n").encode())
     write(receipt / "cleanup.json", {"work": str(work), "removed": True})
 
     cache_key = f"{DOMAIN}/{key}"
@@ -367,6 +397,8 @@ def check_raw_cases(root, receipt, verify, ci):
     cases = (
         (summary, lambda data: data.update(schema_version=2), "capture summary schema"),
         (summary, lambda data: data.update(schema_version=True), "capture summary schema"),
+        (CANDIDATES["64"], lambda data: data.update(schema_version=True), "manifest version"),
+        (CANDIDATES["65"], lambda data: data.update(parameters_version=1.0), "manifest version"),
         (summary, lambda data: data["cores"]["65"].update(bytes=True), "core format, size"),
         (summary, lambda data: data["cores"]["65"].update(embedded_manifest_sha256="a" * 64), "embedded candidate digest"),
         (summary, lambda data: data["argv"].append("--emit-llvm"), "actual Bun CLI build arguments"),
@@ -422,6 +454,97 @@ def check_raw_cases(root, receipt, verify, ci):
     reject(lambda: verify.verify(trial, REPO, ci), "request ID")
 
 
+def check_manifests_and_sdk(root, verify, ci):
+    # Generate all dependent digests, case responses and cache metadata from the changed inputs.
+    for key in ("schema_version", "parameters_version"):
+        for index, value in enumerate((True, 1.0, -1, 256, 2)):
+            trial = fixture(root / f"{key}-{index}", verify, manifest_change=lambda data: data.update({key: value}))
+            reject(lambda: verify.verify(trial, REPO, ci), "manifest version")
+
+    def add(name):
+        return lambda files: files.append({"name": name, "sha256": "a" * 64})
+
+    def remove_resolv(files):
+        files.remove(next(item for item in files if item["name"] == "libresolv.tbd"))
+
+    for index, (manifest_change, sdk_change, expected) in enumerate((
+        (None, add("crti.o"), "startup probe and inventory"),
+        (None, add("crtn.o"), "startup probe and inventory"),
+        (None, remove_resolv, "libresolv.tbd"),
+        (lambda data: data.update(http_link_inputs=[]), None, "libresolv.tbd"),
+        (None, add("libc.dylib"), "ambiguous SDK library"),
+    )):
+        trial = fixture(root / f"sdk-{index}", verify, manifest_change=manifest_change, sdk_change=sdk_change)
+        reject(lambda: verify.verify(trial, REPO, ci), expected)
+    extra = root / "legal-sdk"
+    fixture(extra, verify, sdk_change=add("libc.a"))
+    verify_and_pack(extra, verify, ci)
+    absent = root / "no-resolv"
+    fixture(absent, verify, manifest_change=lambda data: data.update(http_link_inputs=[]), sdk_change=remove_resolv)
+    verify_and_pack(absent, verify, ci)
+
+
+def check_materials_and_nodes(root, receipt, verify, ci):
+    trial = copy_receipt(root, receipt, "material-alias") / "receipt"
+    summary = load(trial / "summary.json")
+    old = summary["cores"]["65"]["sha256"].encode()
+    for name in ("summary.json", "probe.log", CORE_LOGS["65"]):
+        path = trial / name
+        path.write_bytes(path.read_bytes().replace(old, summary["runtime"]["sha256"].encode()))
+    reject(lambda: verify.verify(trial, REPO, ci), "distinct core and Runtime")
+    for size, expected in ((9, "native Runtime archive"), (4098, "Runtime build record")):
+        trial = copy_receipt(root, receipt, f"runtime-{size}") / "receipt"
+        edit(trial / RUNTIME, lambda data: data.update(bytes=size))
+        edit(trial / "summary.json", lambda data: data["runtime"].update(bytes=size))
+        reject(lambda: verify.verify(trial, REPO, ci), expected)
+    trial = copy_receipt(root, receipt, "missing-runtime-record") / "receipt"
+    log = trial / "setup/runtime-build.log"
+    log.write_bytes(log.read_bytes().split(b"R8 Runtime build: ")[0])
+    reject(lambda: verify.verify(trial, REPO, ci), "Runtime build record")
+
+    for target in ("exe", "artifact"):
+        trial = copy_receipt(root, receipt, "inode-" + target) / "receipt"
+        summary = load(trial / "summary.json")
+        for row in summary["records"]:
+            for state in (row["before"], row["after"]):
+                cache = state["cache_metadata"]
+                if not cache:
+                    continue
+                key = state["cache_dirs"][-1]
+                if target == "artifact":
+                    cache[key + "/artifact"]["inode"] = cache[key + "/success.json"]["inode"]
+                elif state["exe"]["inode"] == 7:
+                    state["exe"]["inode"] = cache[key + "/success.json"]["inode"]
+        write(trial / "summary.json", summary)
+        reject(lambda: verify.verify(trial, REPO, ci), "distinct snapshot inodes")
+
+
+def check_source_and_build_logs(root, receipt, verify, ci):
+    trial = copy_receipt(root, receipt, "source-and-build") / "receipt"
+    fetch = f"From https://github.com/{REPOSITORY}\n * branch              {HEAD} -> FETCH_HEAD\n".encode()
+    (trial / "setup/snapshot.log").write_bytes(fetch)
+    require(verify.verify(trial, REPO, ci)["complete"], "pinned fetch")
+    fixed = load(trial / FIXED)
+    for name, old, new, expected in (
+        ("setup/snapshot.log", HEAD.encode(), b"1" * 40, "snapshot fetch"),
+        ("setup/prepare.log", fixed["applied_content_tree_sha256"].encode(), b"a" * 64, "observer materialization"),
+        ("setup/prepare.log", fixed["source_commit"].encode(), b"a" * 40, "observer fetch"),
+        ("setup/prepare.log", b"Clang 23.1.7", b"Clang 23.1.8", "Clang version"),
+        ("setup/prepare.log", b"CXX compiler identification is Clang 23", b"CXX compiler identification is Clang 22",
+         "Clang version"),
+        (CORE_LOGS["64"], b"xiao-driver v0.1.0", b"xiao-driver v0.1.1", "Cargo source"),
+        (CORE_LOGS["65"], b"xiao-codegen-llvm v0.1.0", b"other v0.1.0", "semantic log records"),
+        ("setup/runtime-build.log", b"xiao-runtime v0.1.0", b"xiao-runtime v0.2.0", "Cargo source"),
+        (CORE_LOGS["65"], b"1m 30s", b"41m 1s", "Cargo time budget"),
+        (CORE_LOGS["65"], b"1m 30s", b"39m 1s", "Cargo time budget"),
+    ):
+        path = trial / name
+        original = path.read_bytes()
+        replace(path, old, new)
+        reject(lambda: verify.verify(trial, REPO, ci), expected)
+        path.write_bytes(original)
+
+
 def check_logs(root, receipt, verify, ci):
     # Cover both sides of the block boundary in the inherited complete-log scan.
     prefix, suffix = b" Finished \x60dev\x60 profile [", b"] target(s) in a moment\n"
@@ -435,17 +558,30 @@ def check_logs(root, receipt, verify, ci):
     log = large / "receipt" / CORE_LOGS["65"]
     original = log.read_bytes()
     ordinary = b"progress\n" * 8_000
+    for name in ("setup/prepare.log", "setup/runtime-build.log"):
+        path = large / "receipt" / name
+        path.write_bytes(ordinary + path.read_bytes() + ordinary)
     log.write_bytes(ordinary + progress_line(block) + progress_line(block + 1) + long_progress + original + ordinary)
     bundle, result = verify_and_pack(large, verify, ci)
     data = log.read_bytes()
     entry = result["log_excerpts"][CORE_LOGS["65"]]
     require(entry["bytes"] == len(data) and entry["sha256"] == sha_bytes(data)
-            and len(entry["records"]) == 3 and all(offset > inventory.LOG_BLOCK for offset, _ in entry["records"])
+            and len(entry["records"]) == 4 and all(offset > inventory.LOG_BLOCK for offset, _ in entry["records"])
             and (bundle / CORE_LOGS["65"]).stat().st_size < FILE_LIMIT, "full log and middle record offsets")
     broken_ledger = root / "broken-ledger"
     shutil.copytree(bundle, broken_ledger)
     break_archive(broken_ledger, "ci.json", lambda meta: meta["log_excerpts"][CORE_LOGS["65"]].update(full_scan_passed=False))
     reject(lambda: archive_verify(verify, broken_ledger, ci), "invalid excerpt ledger")
+
+    def corrupt_fetch(meta):
+        records = meta["log_excerpts"]["setup/prepare.log"]["records"]
+        row = next(row for row in records if "-> FETCH_HEAD" in row[1])
+        row[1] = row[1].replace(load(receipt / FIXED)["source_commit"], "1" * 40)
+
+    broken_fetch = root / "broken-fetch"
+    shutil.copytree(bundle, broken_fetch)
+    break_archive(broken_fetch, "ci.json", corrupt_fetch)
+    reject(lambda: archive_verify(verify, broken_fetch, ci), "observer fetch")
 
     for n, (name, extra, expected) in enumerate((
         (CORE_LOGS["64"], b" " * (LOG_LIMIT + 10) + b"error[E9999]: hidden in the full log\n", "error diagnostic"),
@@ -518,6 +654,139 @@ def check_archives(root, receipt, verify, ci):
     reject(lambda: archive_verify(verify, upload, ci), "incomplete CI run")
 
 
+def check_calls(root, receipt, prepare, probe):
+    """Run the build and probe entry functions up to their macOS process boundaries."""
+    work, setup = root / "work", root / "receipt"
+    source, target = work / "source", work / "target"
+    manifest, sample = source / MANIFEST, source / SAMPLE
+    for path in (manifest, sample, target / "debug/xiao-core", target / "release/libxiao_runtime.a"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    (work / "roots").mkdir(mode=0o700)
+    (setup / "setup").mkdir(parents=True)
+    for name in (FIXED, CANDIDATE_LOG, *CANDIDATES.values()):
+        shutil.copyfile(receipt / name, setup / name)
+    shutil.copyfile(setup / FIXED, manifest)
+    sample.write_bytes(b"sample")
+    write(setup / SOURCE, {"sample_sha256": sha(sample)})
+    builds = []
+
+    def build_process(argv, **kwargs):
+        require(kwargs["cwd"] == source and kwargs["env"]["CARGO_TARGET_DIR"] == str(target)
+                and kwargs["check"], "build isolation")
+        builds.append((argv, sha(manifest)))
+        if "xiao-driver" in argv:
+            binary = target / "debug/xiao-core"
+            binary.write_bytes(MACHO + manifest.read_bytes())
+            binary.chmod(0o700)
+        if "xiao-runtime" in argv:
+            (target / "release/libxiao_runtime.a").write_bytes(b"!<arch>\n" + bytes(4088))
+        os.utime(manifest, (1, 1))  # Model elapsed compilation time on coarse clocks.
+
+    with patch.object(subprocess, "run", side_effect=build_process), patch.object(
+            subprocess, "check_output", side_effect=["rustc\n", "arm64\n"]):
+        prepare.build(REPO, work, setup)
+    cargo = ["cargo", "build", "--locked", "--manifest-path", "core/rust/Cargo.toml"]
+    driver = cargo + ["--config", "profile.dev.package.sha2.opt-level=3",
+                      "-p", "xiao-driver", "--bin", "xiao-core", "-j", "2"]
+    fixed = sha(setup / FIXED)
+    require(builds == [(["bun", "install", "--frozen-lockfile"], fixed),
+                       (driver, sha(setup / CANDIDATES["64"])), (driver, sha(setup / CANDIDATES["65"])),
+                       (cargo + ["--release", "-p", "xiao-runtime", "--lib", "-j", "2"], fixed)],
+            "actual Bun or Cargo invocation")
+    require((setup / "setup/runtime-build.log").read_bytes().startswith(b"R8 Runtime build: "),
+            "missing inline Runtime build record")
+
+    # Simulate the Darwin permission boundary even under Windows or UID 0.
+    events = []
+    parent = work / "roots"
+    original = parent.stat().st_mode & 0o777
+    first = parent / "00"
+
+    def guarded(operation):
+        def access(path, *args, **kwargs):
+            if path == first:
+                events.append((operation.__name__, path))
+                raise PermissionError(DENIED["stat_errno"], "sealed")
+            return operation(path, *args, **kwargs)
+        return access
+
+    def cli_process(prefix, argv, cli, env):
+        case = prefix.name
+        events.append(("CLI", case, env["XIAO_CORE_PATH"]))
+        require(cli == work / "cli" and argv == [
+            "bun", "--preload", str(work / "request-id.ts"), str(source / "cli/ts/src/main.ts"),
+            "build", "sub-iterator.xiao", "-o", "sub-iterator", "-O0", "-sub", "--obf-seed", "1", "--json",
+        ] and env[REQUEST_ENV] == request_id(work, case)
+            and env["XIAO_RUNTIME_LIBRARY"] == str(target / "release/libxiao_runtime.a"),
+            "actual CLI arguments, Runtime or request")
+        if case != "roots-65":
+            payload = b"{}"
+            key = sha_bytes(payload)
+            binary = MACHO + probe.inventory_probe.MAGIC + len(payload).to_bytes(8, "little") + payload + key.encode()
+            (cli / "sub-iterator").write_bytes(binary)
+            entry = cli / ".xiao-cache" / DOMAIN / key
+            entry.mkdir(parents=True, exist_ok=True)
+            (entry / "success.json").write_bytes(payload)
+            (entry / "artifact").write_bytes(binary)
+        return {"exit": 2 if case == "roots-65" else 0, "seconds": 1, "timed_out": False, "rss_peak_bytes": 1024}
+
+    with (patch.object(subprocess, "check_output", side_effect=[str(source), "arm64\n"]),
+          patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0)),
+          patch.object(shutil, "which", return_value="bun"),
+          patch.object(probe.inventory_probe, "check_materials"),
+          patch.object(probe.inventory_probe, "cli_run", side_effect=cli_process),
+          patch.object(probe, "inspect_roots", return_value={}),
+          patch.object(os, "stat", guarded(os.stat)),
+          patch.object(os, "scandir", guarded(os.scandir)),
+          patch.object(Path, "chmod", autospec=True, side_effect=lambda p, mode: events.append((p, mode))),
+          patch.object(sys, "stdout")):
+        probe.probe(root)
+    core64, core65 = (str(work / "cores" / profile / "xiao-core") for profile in ("64", "65"))
+    denied = [("stat", first), ("scandir", first)]
+    require(events == [("CLI", "roots-64", core64), ("CLI", "roots-64-hit", core64),
+                       (parent, 0), *denied, ("CLI", "roots-65", core65), *denied, (parent, original)],
+            "actual CLI core selection or access control")
+
+
+def check_call_cases(root, receipt):
+    prepare, probe = "prepare-macos-roots", "probe-macos-roots"
+    check_calls(root / "calls", receipt, script(prepare), script(probe))
+    for index, change in enumerate((('"--locked", ', ''), (', "--frozen-lockfile"', ''))):
+        reject(lambda: check_calls(root / f"build-{index}", receipt, script(prepare, change), script(probe)),
+               "actual Bun or Cargo invocation")
+    for index, change in enumerate((
+        ('"XIAO_CORE_PATH": str(core)', '"XIAO_CORE_PATH": str(core_path(work, "64"))'),
+        ("parent.chmod(0)", "parent.chmod(0o700)"),
+    )):
+        reject(lambda: check_calls(root / f"probe-{index}", receipt, script(prepare), script(probe, change)),
+               "actual CLI core selection or access control")
+
+
+def check_residue_scan(root):
+    probe = script("probe-macos-roots")
+    cli = root / "scan"
+    tmp = cli / "tmp"
+    tmp.mkdir(parents=True)
+    for name in ("x.ll", "x.bc", ".xiao-obf-stage"):
+        (tmp / name).touch()
+    output = cli / "sub-iterator"
+    require(len(probe.state(cli, output)[0]["residue"]) == 3, "missing staging files")
+    scandir = os.scandir
+
+    def denied(path):
+        if Path(path) == tmp:
+            raise PermissionError("denied cli/tmp")
+        return scandir(path)
+
+    with patch.object(os, "scandir", side_effect=denied):
+        try:
+            probe.state(cli, output)
+        except PermissionError as error:
+            require("denied cli/tmp" in str(error), "expected traversal error")
+        else:
+            raise ValueError("accepted unreadable cli/tmp as empty")
+
+
 def check_cleanup(root, ci):
     isolated = root / MAC_ROOT.name
     work = isolated / "work"
@@ -553,10 +822,26 @@ def check_entrypoints(root):
                 "unprivileged Darwin arm64")
 
 
+def check_handoff():
+    url = f"https://github.com/{REPOSITORY}/actions/runs/50807949487"
+
+    def validate(text):
+        first, _, future = text.partition("## 后续重采条件")
+        require(f"]({url})" in first and "已移除" in first and "workflow_dispatch" in first
+                and "C121" in future and "run URL" in future, "first run or recollection handoff")
+
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    validate(readme)
+    validate((HERE / "commands.md").read_text(encoding="utf-8"))
+    reject(lambda: validate(readme.replace(url, "")), "first run")
+    reject(lambda: validate(readme.partition("## 后续重采条件")[0]), "recollection handoff")
+
+
 def main():
     require_unoptimized()
     check_workflow_cases()
-    for path in (*[p for p in HERE.iterdir() if p.is_file()], REPO / WORKFLOW):
+    check_handoff()
+    for path in (p for p in HERE.iterdir() if p.is_file()):
         data = path.read_bytes()
         require_lf(data, path)
         require(len(data) < FILE_LIMIT and data.endswith(b"\n"), f"{path}: LF and size")
@@ -567,11 +852,16 @@ def main():
         receipt = fixture(root, verify)
         check_snapshot_source(root, verify, receipt, ci)
         check_raw_cases(root, receipt, verify, ci)
+        check_manifests_and_sdk(root, verify, ci)
+        check_materials_and_nodes(root, receipt, verify, ci)
+        check_source_and_build_logs(root, receipt, verify, ci)
         check_logs(root, receipt, verify, ci)
         check_archives(root, receipt, verify, ci)
+        check_residue_scan(root)
+        check_call_cases(root, receipt)
         check_cleanup(root, ci)
         check_entrypoints(root)
-    print("23C-R8-MACOS-ROOTS contract passed (synthetic receipts, no macOS CLI run)")
+    print("23C-R8-MACOS-ROOTS contract passed (C137-C146, synthetic receipts, no macOS CLI run)")
 
 
 if __name__ == "__main__":

@@ -6,26 +6,30 @@ import os
 import re
 import subprocess
 import sys
+from decimal import Decimal
 from functools import cache
 from pathlib import Path, PurePosixPath
 
 sys.dont_write_bytecode = True
 
-from roots_contract import (ARCHIVE_FILES, BATCH, CANDIDATE_LOG, CANDIDATES, CASES, CLI_TIMEOUT,
+from roots_contract import (ARCHIVE_FILES, BATCH, BUILD_MINUTES, CANDIDATE_LOG, CANDIDATES, CASES, CLI_TIMEOUT,
                             CONTEXT_ENV, CORE_BUILD_PREFIX, CORE_LOGS, DATA, DENIED, DOMAIN,
-                            FIXED, HEAD, HERE, LOGS, LOG_LIMIT, MANIFEST, ORDER, PIPELINE, POLICY, PRELOAD,
-                            PROFILES, REPO, RSS_INTERVAL, RUNTIME, SCHEMA, SOURCE, STEPS, TARGET, TRUSTED_FIELDS,
-                            bounded, check_context, check_manifest, cli_argv, common_overrides, context,
-                            core_path, expected_source, fingerprint, fixture_paths, git_blob, guard_source,
+                            FIXED, HEAD, HERE, JOB_MINUTES, LOGS, LOG_LIMIT, MANIFEST, MIN_RUNTIME_BYTES, ORDER,
+                            PIPELINE, POLICY, PRELOAD, PROFILES, REPO, REPOSITORY, RSS_INTERVAL, RUNTIME,
+                            RUNTIME_PREFIX, SCHEMA, SOURCE, STEPS, TARGET, TRUSTED_FIELDS,
+                            bounded, check_context, check_manifest, checked_records, cli_argv, common_overrides, context,
+                            core_path, expected_source, extra_record, fingerprint, fixture_paths, git_blob, guard_source,
                             inventory, inventory_module, is_absolute_path, is_sha, json_bytes, load,
                             matches_run, parse_json, progress, receipt_file, request_id, require,
-                            require_unoptimized, runner_root, semantic_name, sha, sha_bytes, write)
+                            require_unoptimized, runner_root, scan_log, semantic_name, sha, sha_bytes, write)
 
 checks = inventory_module("verify-macos-r8.py", "r8_inventory_verify")
 # The runner fetches only this batch's commit. Read reused recipe inputs from it.
 checks.git_blob = git_blob
+checks.checked_log_records = checked_records
 same = checks.same
 STRUCTURED_LOGS = {"setup/tools.txt", CANDIDATE_LOG, "probe.log"}
+FIRST_RUNTIME_LOG_SHA256 = "9e75509030af6da088ff293c012e7dd75743bfa4bbf2125c70bf3f4ed980f240"
 
 
 @cache
@@ -77,24 +81,64 @@ def read_logs(receipt, archived_excerpts):
             data = bounded(path)
             logs[name] = checks.check_excerpt(kind, data, entry, legacy=False)
         else:
-            data, entry, records = inventory.scan_log(path, kind, successful=True)
+            data, entry, records = scan_log(path, kind, successful=True)
             require(entry is None or archived_excerpts is None, f"{name}: unindexed log excerpt")
-            logs[name] = inventory.checked_log_records(kind, records, legacy=False) if entry else data
+            logs[name] = checked_records(kind, records, legacy=False) if entry else data
         if entry is not None:
             excerpts[name] = entry
         digests[name] = fingerprint(data, entry)
     return logs, excerpts, digests
 
 
+def check_source_logs(logs, receipt, work, fixed):
+    def git_lines(name):
+        return [line.decode().split() for line in logs[name].splitlines() if extra_record(name, line)]
+
+    snapshot = git_lines("setup/snapshot.log")
+    require(not snapshot or snapshot == [["From", f"https://github.com/{REPOSITORY}"],
+            ["*", "branch", HEAD, "->", "FETCH_HEAD"]], "snapshot fetch origin or commit")
+    commit = fixed["source_commit"]
+    lines = git_lines("setup/prepare.log")
+    require(len(lines) == 6, "observer fetch and checkout count")
+    for offset, source in ((0, "https://github.com/und3ath/xollvm"), (3, str(work / "prepare-work/fixed-source"))):
+        origin, fetch, checkout = lines[offset:offset + 3]
+        require(origin == ["From", source] and fetch == ["*", "branch", commit, "->", "FETCH_HEAD"]
+                and checkout[:4] == ["HEAD", "is", "now", "at"] and len(checkout) >= 5
+                and len(checkout[4]) >= 7 and commit.startswith(checkout[4]), "observer fetch or checkout")
+    prepare = logs["setup/prepare.log"].splitlines()
+    records = [parse_json(line) for line in prepare if line.startswith(b'{"commit":')]
+    patches = [{"path": name, "archived_sha256": digest, "lf_application_sha256": digest}
+               for name, digest in zip(("xollvm-cmake.patch", "xollvm-observation.patch"), fixed["patches"], strict=True)]
+    same(records, [{
+        "commit": commit, "patches": patches, "strict_apply": True, "ignore_whitespace": False,
+        "checkout": "git init; core.autocrlf=false; core.eol=lf; fetch fixed commit; checkout --detach FETCH_HEAD",
+        "lf_tree_sha256": "33ee3d779686e2b990aa184ae548b53a61de541bc01e4f84777bfb0e627babeb",
+        "final_materialization": "explicit CRLF for unchanged files including CMake, LF for six observation files; "
+                                 "after strict LF patch application",
+        "final_identity": load(receipt / "setup/source-identity.json"),
+    }], "observer materialization or source identity")
+    for lang in ("C", "CXX"):
+        require(f"-- The {lang} compiler identification is Clang {fixed['llvm']}".encode() in prepare,
+                f"observer {lang} Clang version")
+
+
 def check_build_log(log, work, package, profile):
     cleaned = inventory.COLOR.sub(b"", log)
-    path = str(work / "source/core/rust/crates" / package).encode()
-    pattern = rb"^[ \t]+Compiling " + package.encode() + rb" v[^\s]+ \(" + re.escape(path) + rb"\)$"
-    compiled = re.search(pattern, cleaned, re.M)
+    packages = ("xiao-codegen-llvm", package) if package == "xiao-driver" else (package,)
+    position = 0
+    for crate in packages:
+        path = work / "source/core/rust/crates" / crate
+        line = f"Compiling {crate} v0.1.0 ({path})".encode()
+        compiled = re.search(rb"^[ \t]+" + re.escape(line) + rb"$", cleaned[position:], re.M)
+        require(compiled is not None, f"{crate}: Cargo source or version")
+        position += compiled.end()
     finished = list(re.finditer(rb"^[ \t]*" + inventory.CARGO_FINISH, cleaned, re.M))
-    require(compiled is not None and len(finished) == 1 and finished[0]["profile"] == profile.encode()
-            and compiled.end() <= finished[0].start(), f"{package}: Cargo source or completion ({profile})")
-    return cleaned, finished[0].end()
+    require(len(finished) == 1 and finished[0]["profile"] == profile.encode()
+            and position <= finished[0].start(), f"{package}: Cargo source or completion ({profile})")
+    elapsed = finished[0][0].split(inventory.CARGO_ELAPSED_SEPARATOR)[-1].decode()
+    seconds = sum(Decimal(part[:-1]) * {"h": 3600, "m": 60, "s": 1}[part[-1]] for part in elapsed.split())
+    require(0 < seconds <= BUILD_MINUTES * 60, f"{package}: Cargo time budget")
+    return cleaned, finished[0].end(), seconds
 
 
 def check_inputs(receipt, repo, summary, work, logs):
@@ -108,9 +152,11 @@ def check_inputs(receipt, repo, summary, work, logs):
     for profile, proposed in candidates.items():
         check_manifest(template, fixed, proposed, work, profile, sdk)
     tools, rustc = checks.check_toolchain(receipt, repo, summary, work, fixed, logs, legacy=False)
+    check_source_logs(logs, receipt, work, fixed)
     startup = checks.check_startup(logs, sdk, fixed)
     require(isinstance(summary["cores"], dict) and set(summary["cores"]) == set(PROFILES), "candidate core profiles")
     preparation = []
+    cargo_seconds = 0
     for profile, proposed in candidates.items():
         path = receipt / CANDIDATES[profile]
         payload = path.read_bytes()
@@ -122,7 +168,8 @@ def check_inputs(receipt, repo, summary, work, logs):
                 and type(core["bytes"]) is int and core["bytes"] >= 32 + len(payload)
                 and core["format"] == "Mach-O arm64" and is_sha(core["sha256"])
                 and core["embedded_manifest_sha256"] == digest, f"roots-{profile}: core format, size or embedded candidate digest")
-        log, finished = check_build_log(logs[CORE_LOGS[profile]], work, "xiao-driver", "dev")
+        log, finished, seconds = check_build_log(logs[CORE_LOGS[profile]], work, "xiao-driver", "dev")
+        cargo_seconds += seconds
         marker = CORE_BUILD_PREFIX.encode()
         record = checks.log_json(log, marker, CORE_LOGS[profile])
         require(log.index(marker) >= finished, f"roots-{profile}: core record precedes Cargo completion")
@@ -132,11 +179,24 @@ def check_inputs(receipt, repo, summary, work, logs):
     require(summary["cores"]["64"]["sha256"] != summary["cores"]["65"]["sha256"], "candidate core digests must differ")
     require(logs[CANDIDATE_LOG] == "".join(preparation).encode(), "candidate.log contradicts the manifest digests")
 
-    check_build_log(logs["setup/runtime-build.log"], work, "xiao-runtime", "release")
+    log, finished, seconds = check_build_log(logs["setup/runtime-build.log"], work, "xiao-runtime", "release")
+    require(cargo_seconds + seconds <= min(BUILD_MINUTES, JOB_MINUTES) * 60, "total Cargo time budget")
     runtime = load(receipt / RUNTIME)
     require(set(runtime) == {"sha256", "bytes", "arch"} and is_sha(runtime["sha256"])
-            and type(runtime["bytes"]) is int and runtime["bytes"] > 8 and runtime["arch"] == "arm64", "native Runtime archive")
+            and type(runtime["bytes"]) is int and runtime["bytes"] >= MIN_RUNTIME_BYTES
+            and runtime["bytes"] % 2 == 0 and runtime["arch"] == "arm64", "native Runtime archive")
+    require(all(runtime["sha256"] != core["sha256"] for core in summary["cores"].values()),
+            "expected distinct core and Runtime digests")
     same(summary["runtime"], runtime, "Runtime record differs from probe input")
+    if sha_bytes(logs["setup/runtime-build.log"]) == FIRST_RUNTIME_LOG_SHA256:
+        # The original run has no inline record. Bind only that exact log to its reviewed Runtime.
+        built = {"sha256": "2a5eaca06dc0a89a9941f17bda0619d014a5d80dc9e67d2f886ff303221f5d64",
+                 "bytes": 35_613_080, "arch": "arm64"}
+    else:
+        marker = RUNTIME_PREFIX.encode()
+        built = checks.log_json(log, marker, "setup/runtime-build.log: Runtime build record")
+        require(log.index(marker) >= finished, "Runtime build record precedes Cargo completion")
+    same(runtime, built, "Runtime build record differs from Runtime receipt")
     bun_log = logs["setup/bun-install.log"]
     require(bun_log.startswith(b"bun install v1.4.5 ") and re.search(rb"^\d+ packages? installed \[", bun_log, re.M),
             "locked Bun installation log")
@@ -188,6 +248,14 @@ def baseline_state(receipt, summary, source, manifest, startup):
     checks.check_sdk(link | {"sdk_crt_search_inputs": roots[-2:]},
                      manifest | {"link_directories": manifest["link_directories"][-2:]},
                      startup, summary["runtime"]["sha256"], legacy=False)
+    files = {item["name"]: item["sha256"] for item in roots[-1]["files"]}
+    same({name: files[name] for name in ("crt1.o", "crti.o", "crtn.o") if name in files},
+         startup, "SDK startup probe and inventory disagree")
+    require(("libresolv.tbd" in files) == bool(manifest["http_link_inputs"]), "SDK libresolv.tbd and HTTP inputs")
+    for name in checks.NATIVE_LIBRARIES:
+        # Equal digests can be aliases. A different dylib at the same tier cannot be one.
+        dylib = files.get(f"lib{name}.dylib")
+        require(dylib is None or dylib == files[f"lib{name}.tbd"], f"ambiguous SDK library: -l{name}")
 
     success_file = receipt / "success.json"
     success = load(success_file)
@@ -230,6 +298,8 @@ def check_cases(receipt, summary, work, baseline, guard, logs):
         same(row["before"], previous, f"{case}: prior EXE, identity, cache or staging state")
         after, before = row["after"], row["before"]
         checks.check_snapshot(after, baseline, success_bytes, identity_bytes, case, has_inode=True)
+        nodes = [after["exe"], *after["cache_metadata"].values()]
+        require(len({node["inode"] for node in nodes}) == len(nodes), f"{case}: expected distinct snapshot inodes")
         if rejected:
             same(after, before, f"{case}: rejection changed EXE/cache metadata")
         elif case == "roots-64-hit":

@@ -19,6 +19,46 @@ from roots_contract import (BATCH, CANDIDATES, CASES, DENIED, DOMAIN, FIXED, MAN
 inventory_probe = inventory_module("probe-macos-r8.py", "r8_inventory_probe")
 
 
+def state(cli, output):
+    # scandir propagates traversal failures, including those inside the cache.
+    device = cli.stat().st_dev
+    cache = cli / ".xiao-cache"
+    nodes, files, directories, residue = {}, {}, [], []
+    binary = exe = None
+
+    def visit(directory):
+        nonlocal binary, exe
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                path = Path(entry.path)
+                info = path.lstat()
+                require(info.st_dev == device, f"CLI snapshot spans devices: {path}")
+                is_dir = stat.S_ISDIR(info.st_mode)
+                if path.suffix in (".ll", ".bc") or path.name.startswith(".xiao-obf-"):
+                    residue.append(path.relative_to(cli).as_posix())
+                if path.is_relative_to(cache):
+                    name = path.relative_to(cache).as_posix()
+                    if is_dir:
+                        if path != cache:
+                            directories.append(name)
+                    else:
+                        require(path != cache and stat.S_ISREG(info.st_mode), f"invalid cache node: {path}")
+                        files[name] = sha(path)
+                    nodes[name] = inventory_probe.node_metadata(info, "directory" if is_dir else "file")
+                elif path == output:
+                    binary = inventory_probe.executable(path)
+                    exe = inventory_probe.node_metadata(info, "file")
+                if is_dir:
+                    visit(path)
+
+    visit(cli)
+    payload = inventory_probe.identity(binary) if binary is not None else None
+    return {"exe_sha256": sha_bytes(binary) if binary is not None else None,
+            "identity_sha256": sha_bytes(payload) if payload is not None else None,
+            "cache_dirs": sorted(directories), "cache_files": files, "residue": sorted(residue),
+            "exe": exe, "cache_metadata": nodes}, payload
+
+
 def inspect_roots(work, profile):
     parent = work / "roots"
     info = parent.lstat()
@@ -124,9 +164,9 @@ def probe(root):
             started = time.monotonic()
             row["fixture_before"] = inspect_roots(work, profile)
             row["fixture_seconds"] = time.monotonic() - started
-            row["before"], _ = inventory_probe.state(cli, output)
+            row["before"], _ = state(cli, output)
             run_case(case, profile, row, prefix, argv, cli, case_env, work)
-            row["after"], payload = inventory_probe.state(cli, output)
+            row["after"], payload = state(cli, output)
             row["fixture_after"] = inspect_roots(work, profile)
             require(payload is not None, f"{case}: no executable after CLI exit {row['exit']}")
             if case == "roots-64":

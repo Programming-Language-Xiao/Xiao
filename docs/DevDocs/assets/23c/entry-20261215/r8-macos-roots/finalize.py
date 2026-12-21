@@ -9,8 +9,8 @@ import tempfile
 from pathlib import Path
 
 from roots_contract import (BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, bounded, check_context, context,
-                            fingerprint, inventory, isolated_work, json_bytes, load, receipt_file, reject_keys, require,
-                            require_lf, require_unoptimized, runner_root, semantic_name, sha_bytes, write)
+                            fingerprint, isolated_work, json_bytes, load, receipt_file, reject_keys, require,
+                            require_lf, require_unoptimized, runner_root, scan_log, semantic_name, sha_bytes, write)
 
 OUTCOMES = {"success", "failure", "cancelled", "skipped", "not_run"}
 
@@ -53,7 +53,7 @@ def pack(root, ci_context, outcomes, *, successful, pack_error=False):
             try:
                 if name in LOGS or name == "verify.log" or (not successful and name.endswith(".log")):
                     receipt_file(path)
-                    data, entry, _ = inventory.scan_log(path, semantic_name(name), successful=successful)
+                    data, entry, _ = scan_log(path, semantic_name(name), successful=successful)
                 else:
                     data = bounded(path)
                 stage(name, data)

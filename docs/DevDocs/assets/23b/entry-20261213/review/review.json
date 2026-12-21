@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+  "reviewed_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The REVIEW-47 C136 reproduction passes raw verification, collection and trusted-index archive verification on Windows and WSL. Short and oversized genuine duplicate Cargo completions still fail in all three entry points. Additional boundary checks found no new issue in the reviewed change. C121 remains partially closed. Run 50727279833 remains restricted 23C evidence.",
+  "observation_delta": "The GitHub ZIP digest and all 43 files match 6127f8e1 and the worktree. Accept run 50807949487 as restricted macOS arm64 SUB evidence for 64-root miss/hit and 65-root rejection. C137-C143 (medium) and C144-C146 (low) cover fresh-receipt validation, collection, reproducibility and handoff. Changed bundles were rejected against the original external index. C121 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. REVIEW-28 closes C82 for raw preparation timing. REVIEW-29 adds the archived WSL SUB standalone and script-expanded 512 MiB + 1 B length refusals. The original path trace and live material checks support restricted evidence. REVIEW-33 adds the WSL SUB exact 512 MiB input graph on miss and hit and the FLA 512 MiB plus one-byte metadata refusal. A fresh isolated WSL recapture reproduced all five cases. REVIEW-37 adds archived WSL SUB exact admission and cache hits at 4096 graph nodes, 32 script layers, and 16384 tokens, with one-over refusals for each. The independent verification from the producing snapshot supports restricted evidence. REVIEW-43 adds the GitHub macOS arm64 SUB baseline miss/hit and three inventory refusals for entries, depth and metadata length. The original artifact is restricted evidence. Remaining work includes Windows and macOS native-input and script CLI, Windows lookup CLI, macOS exact inventory admission and root/lookup CLI, broader FLA coverage, blocking I/O and whole-build hard RSS and deadlines.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. REVIEW-28 closes C82 for raw preparation timing. REVIEW-29 adds the archived WSL SUB standalone and script-expanded 512 MiB + 1 B length refusals. The original path trace and live material checks support restricted evidence. REVIEW-33 adds the WSL SUB exact 512 MiB input graph on miss and hit and the FLA 512 MiB plus one-byte metadata refusal. A fresh isolated WSL recapture reproduced all five cases. REVIEW-37 adds archived WSL SUB exact admission and cache hits at 4096 graph nodes, 32 script layers, and 16384 tokens, with one-over refusals for each. The independent verification from the producing snapshot supports restricted evidence. REVIEW-43 adds the GitHub macOS arm64 SUB baseline miss/hit and three inventory refusals for entries, depth and metadata length. The original artifact is restricted evidence. REVIEW-49 adds the macOS arm64 SUB 64-root miss/hit and 65-root refusal from run 50807949487 as restricted evidence. Remaining work includes Windows and macOS native-input and script CLI, Windows lookup CLI, macOS exact inventory admission and lookup CLI, broader FLA coverage, blocking I/O and whole-build hard RSS and deadlines.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS exact inventory admission and root/lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run. The macOS inventory receipt covers the SUB baseline and three above-limit refusals.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_macos_inventory_c136_reassessment/reruns",
-  "input_inventory": "review.json#/r8_macos_inventory_c136_reassessment/inputs",
+  "independent_checks": "review.json#/r8_macos_roots_cli_reassessment/reruns",
+  "input_inventory": "review.json#/r8_macos_roots_cli_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -7767,6 +7767,108 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50796558148"
       }
+    },
+    {
+      "review": "23C-REVIEW-49",
+      "date": "2026-12-21",
+      "reviewed_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+      "parent_commit": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+      "evidence_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "producing_workflow_head": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+      "producing_snapshot_head": "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "The GitHub ZIP digest and all 43 files match 6127f8e1 and the worktree. Accept run 50807949487 as restricted macOS arm64 SUB evidence for 64-root miss/hit and 65-root rejection. C137-C143 (medium) and C144-C146 (low) cover fresh-receipt validation, collection, reproducibility and handoff. Changed bundles were rejected against the original external index. C121 remains partially closed.",
+      "findings_closed": [],
+      "findings_partially_closed": [
+        "C121"
+      ],
+      "findings_opened": [
+        "C137",
+        "C138",
+        "C139",
+        "C140",
+        "C141",
+        "C142",
+        "C143",
+        "C144",
+        "C145",
+        "C146"
+      ],
+      "remaining_medium": [
+        "C121",
+        "C137",
+        "C138",
+        "C139",
+        "C140",
+        "C141",
+        "C142",
+        "C143"
+      ],
+      "remaining_low": [
+        "C144",
+        "C145",
+        "C146"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C115": "closed",
+        "C116": "closed",
+        "C117": "closed",
+        "C118": "closed",
+        "C119": "closed",
+        "C120": "closed",
+        "C121": "partially_closed",
+        "C122": "closed",
+        "C123": "closed",
+        "C124": "closed",
+        "C125": "closed",
+        "C126": "closed",
+        "C127": "closed",
+        "C128": "closed",
+        "C129": "closed",
+        "C130": "closed",
+        "C131": "closed",
+        "C132": "closed",
+        "C133": "closed",
+        "C134": "closed",
+        "C135": "closed",
+        "C136": "closed",
+        "C137": "open",
+        "C138": "open",
+        "C139": "open",
+        "C140": "open",
+        "C141": "open",
+        "C142": "open",
+        "C143": "open",
+        "C144": "open",
+        "C145": "open",
+        "C146": "open"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50811081936,
+        "head_sha": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50811081936"
+      }
     }
   ],
   "reviewed_commits": [
@@ -7885,7 +7987,9 @@
     "4bcd6cae",
     "75a1a7bf",
     "aa1137b4",
-    "a79fb794"
+    "a79fb794",
+    "7f7bd905",
+    "6127f8e1"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -10154,6 +10258,136 @@
       "assessment": "On both hosts, the 65,536 and 65,537 B REVIEW-47 progress lines pass raw, collect and trusted-index archive verification in both build logs. The contract also accepts 65,792 B of ordinary progress with padding inside profile details. Short and 65,792 B genuine duplicate completions exit 1 at all three entry points. The scanner evaluates the full Cargo completion grammar at LF or EOF, and archive verification uses the same scanner for complete logs.",
       "reassessed_at_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
       "reassessed_scope": "commit"
+    },
+    {
+      "id": "C137",
+      "severity": "medium",
+      "type": "manifest_accepts_non_integer_schema",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/r8_contract.py:167-173; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py:173-180; core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs:23,128-131",
+      "minimal_repro": "Replace schema_version 1 with true or 1.0 in the fixed and both candidate manifests. Update the fixed digest in host and summary, candidate.log and both embedded digest records in summary and Cargo logs.",
+      "observed": "Both variants pass raw, collect and test-index verification on both hosts. Integer 2 fails. The originals use integer 1.",
+      "impact": "Python dictionary equality equates values that are not interchangeable for the Rust u8 schema. Compare the pinned template with type-sensitive equality.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C138",
+      "severity": "medium",
+      "type": "sdk_inventory_disagrees_with_probes_and_resolution",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py:262-281,325-361; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:183-190; docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py:121-122,133-142; core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs:181-226",
+      "minimal_repro": "Independently add sorted crti.o despite exists=false, remove libresolv.tbd while retaining http_link_inputs, or add libc.dylib with a digest different from libc.tbd. Rebind identity, success, key paths, cache digests and lengths, and both responses. Also clear http_link_inputs in all manifests while retaining libresolv.tbd and refresh manifest digests as in C137.",
+      "observed": "All four pass all three functions on both hosts. A benign additional SDK file passes and ../test fails. The original has crt1.o and libresolv.tbd, no crti.o, crtn.o or competing libc.dylib.",
+      "impact": "Join negative and positive probes and the resolver input to inventory in both directions. Distinct files in the same native search tier contradict the recorded unambiguous -lc selection. Do not freeze the SDK count.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C139",
+      "severity": "medium",
+      "type": "incompatible_core_and_runtime_materials",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:119-140; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py:187-200",
+      "minimal_repro": "Give core 65 the Runtime SHA-256 in summary.cores, its case, probe.log and the matching build log. Separately set Runtime bytes to 9 in runtime.json and summary.",
+      "observed": "Both pass all three functions on both hosts. One digest then describes a 56875848 B Mach-O and a 35613080 B ar file. The second leaves just one byte beyond the ar magic. The original hashes differ.",
+      "impact": "Check size and format by digest and require space for a Runtime archive member. The live probe also checks the header and lipo.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C140",
+      "severity": "medium",
+      "type": "source_and_build_logs_not_reconciled",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:89-112,126-142; docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/r8_contract.py:82-88; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/macos-v1/setup/prepare.log:106",
+      "minimal_repro": "In separate copies change the applied_content_tree_sha256 prefix in prepare.log from 4f52 to 0f52, the fetched SHA in snapshot.log, Clang identification to 15.0.0, xiao-driver version to 9.9.9, or the 65-root xiao-codegen-llvm compile line to xiao-wrong.",
+      "observed": "All five pass all three functions on both hosts. The originals name 6abf4c8c, the pinned observer final_identity, Clang 23.1.7 and both local crates at 0.1.0.",
+      "impact": "Compare emitted identities, versions and affected package records across full logs and excerpt ledgers. A locally available commit need not cause a fetch.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C141",
+      "severity": "medium",
+      "type": "unreadable_staging_subtree_reported_clean",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/probe-macos-r8.py:109-139; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:127-130",
+      "minimal_repro": "Run the imported state() helper on WSL Python 3.14.4 as UID 65534 with an owned cli/tmp containing hidden.ll, hidden.bc and .xiao-obf-stage. Test directory mode 0700, 000 and 0700.",
+      "observed": "Residue counts are 3, 0, 3. The middle iterdir raises PermissionError but state() succeeds with residue=[]. This is a collector test, not an observed omission in the GitHub run.",
+      "impact": "Path.rglob can silently skip a subtree. Propagate traversal errors or report an incomplete inspection.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C142",
+      "severity": "medium",
+      "type": "contract_skips_delegated_build_and_probe_operations",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/check-contracts.py:87-128,197-243,328-352,556-574; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/prepare-macos-roots.py:62-85; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:56-67,115-128",
+      "minimal_repro": "In an isolated LF checkout remove Cargo --locked and Bun --frozen-lockfile together. Separately make the probe always select core 64 in XIAO_CORE_PATH and change the seal from chmod(0) to chmod(0o700).",
+      "observed": "Windows check-contracts.py exits 0 for both trials. Neutralizing the workflow shell calls to probe, cleanup or verify is rejected. The original scripts use both locks, select the per-case core and seal the parent.",
+      "impact": "Workflow shell digests do not test delegated Python operations. Exercise build and probe with captured arguments and access checks instead of relying solely on synthetic output.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C143",
+      "severity": "medium",
+      "type": "autocrlf_checkout_breaks_workflow_contract",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/check-contracts.py:131-135,556-562; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/.gitattributes:1-2; .github/workflows/ollvm-macos-r8-roots.yml:1; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/commands.md:10",
+      "minimal_repro": "Use a disposable index at 6127f8e1 and checkout-index with core.autocrlf=true on Windows for the workflow, attributes, roots and inventory files. Run the documented self-check, then restore only the workflow with core.autocrlf=false.",
+      "observed": "The YAML gains 150 CRLF endings and the contract exits 1 at require_lf. Restoring only the YAML yields exit 0. All 53 roots files are byte-stable and trusted verification passes in the CRLF checkout.",
+      "impact": "The roots-local attributes do not cover .github/workflows. Pin LF for this workflow and document refresh for existing checkouts.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C144",
+      "severity": "low",
+      "type": "incompatible_simultaneous_inode_claims",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py:400-419; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:230-239",
+      "minimal_repro": "Use the success.json inode for the hit EXE and subsequent rejection snapshots. Separately use that inode for the cache artifact in every populated snapshot. Keep lengths, timestamps and hashes.",
+      "observed": "Both pass all three functions on both hosts despite simultaneous sizes 1467024 and 138198. Real snapshots have six distinct inodes each. Unchanged EXE inode on hit fails and new inode with equal mtime passes.",
+      "impact": "Record device identity or establish a shared volume and check same-device inode consistency without requiring increasing mtime.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C145",
+      "severity": "low",
+      "type": "cargo_elapsed_exceeds_workflow_timeout",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:89-97; .github/workflows/ollvm-macos-r8-roots.yml:80-92; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/macos-v1/setup/core-65-build.log:5",
+      "minimal_repro": "Replace the 65-root Cargo completion time 13.47s with 41m 1s, preserving the profile, compilation and core record.",
+      "observed": "All three functions accept this on both hosts despite the 40 minute build timeout. Original times are 1m 28s, 13.47s and 1m 41s within the 206 second GitHub build step.",
+      "impact": "Check the sequential durations against the outer timeout with allowance for display precision.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C146",
+      "severity": "low",
+      "type": "post_import_handoff_still_describes_first_push",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/README.md:5-10,34; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/commands.md:24-51; .github/workflows/ollvm-macos-r8-roots.yml:3-4",
+      "minimal_repro": "Compare the first-run section, final handoff paragraph and import checklist with the reviewed workflow.",
+      "observed": "The first-run section reports push removal but the final handoff still describes a future push and import. The required run URL is absent from the batch README. Its eight local links resolve.",
+      "impact": "Label the one-time procedure as historical, register the run URL and distinguish future dispatch from the completed import. The default-branch prerequisite remains tracked under C121.",
+      "status": "open",
+      "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": []
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -10304,7 +10538,17 @@
     "C133": "closed",
     "C134": "closed",
     "C135": "closed",
-    "C136": "closed"
+    "C136": "closed",
+    "C137": "open",
+    "C138": "open",
+    "C139": "open",
+    "C140": "open",
+    "C141": "open",
+    "C142": "open",
+    "C143": "open",
+    "C144": "open",
+    "C145": "open",
+    "C146": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -10362,7 +10606,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Accept the archived WSL r8-admit, r8-inputs, r8-exact512 and r8-exact-graph receipts and the Windows r8-win-inventory, r8-win-roots and r8-win-bytes receipts for restricted 23C evidence. Accept the macOS r8-macos-inventory original GitHub artifact for restricted 23C evidence. Continue Windows lookup CLI, macOS exact inventory admission and root/lookup CLI, the remaining native-input boundary matrix and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
+    "23C": "Accept the archived WSL r8-admit, r8-inputs, r8-exact512 and r8-exact-graph receipts and the Windows r8-win-inventory, r8-win-roots and r8-win-bytes receipts for restricted 23C evidence. Accept the original macOS r8-macos-inventory and r8-macos-roots GitHub artifacts for restricted 23C evidence. Continue Windows lookup CLI, macOS exact inventory admission and lookup CLI, the remaining native-input boundary matrix and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
   },
   "final_23c_review": {
     "inputs": {
@@ -28992,6 +29236,491 @@
       "The five actual macOS CLI cases came from run 50727279833. The current contract was exercised with disposable receipts on Windows and WSL.",
       "The macOS runner was not revisited. Workspace gates 50796558148 are pending backfill.",
       "The two review files retain their history and working-copy CRLF. No commit or push was made."
+    ]
+  },
+  "r8_macos_roots_cli_reassessment": {
+    "review": "23C-REVIEW-49",
+    "date": "2026-12-21",
+    "reviewed_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+    "parent_commit": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+    "evidence_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+    "producing_workflow_head": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+    "producing_snapshot_head": "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "basis": "The GitHub ZIP digest and all 43 files match 6127f8e1 and the worktree. Accept run 50807949487 as restricted macOS arm64 SUB evidence for 64-root miss/hit and 65-root rejection. C137-C143 (medium) and C144-C146 (low) cover fresh-receipt validation, collection, reproducibility and handoff. Changed bundles were rejected against the original external index. C121 remains partially closed.",
+    "findings_closed": [],
+    "findings_partially_closed": [
+      "C121"
+    ],
+    "findings_opened": [
+      "C137",
+      "C138",
+      "C139",
+      "C140",
+      "C141",
+      "C142",
+      "C143",
+      "C144",
+      "C145",
+      "C146"
+    ],
+    "remaining_medium": [
+      "C121",
+      "C137",
+      "C138",
+      "C139",
+      "C140",
+      "C141",
+      "C142",
+      "C143"
+    ],
+    "remaining_low": [
+      "C144",
+      "C145",
+      "C146"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C115": "closed",
+      "C116": "closed",
+      "C117": "closed",
+      "C118": "closed",
+      "C119": "closed",
+      "C120": "closed",
+      "C121": "partially_closed",
+      "C122": "closed",
+      "C123": "closed",
+      "C124": "closed",
+      "C125": "closed",
+      "C126": "closed",
+      "C127": "closed",
+      "C128": "closed",
+      "C129": "closed",
+      "C130": "closed",
+      "C131": "closed",
+      "C132": "closed",
+      "C133": "closed",
+      "C134": "closed",
+      "C135": "closed",
+      "C136": "closed",
+      "C137": "open",
+      "C138": "open",
+      "C139": "open",
+      "C140": "open",
+      "C141": "open",
+      "C142": "open",
+      "C143": "open",
+      "C144": "open",
+      "C145": "open",
+      "C146": "open"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50811081936,
+      "head_sha": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50811081936"
+    },
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/macos-v1",
+      "changed_paths_vs_parent": {
+        "added_receipt_files": 43,
+        "added_receipt_bytes": 439852,
+        "modified": [
+          "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/README.md",
+          ".github/workflows/ollvm-macos-r8-roots.yml"
+        ],
+        "deleted_files": 0
+      },
+      "old_evidence_tree_entries_checked": 35288,
+      "old_evidence_tree_list_sha256": "596d0832296c32b256497c839c2f8af7bbca9114a23afea01186c3b85e3bdd9b",
+      "tree_scope": "git ls-tree -r -z under docs/DevDocs/assets excluding r8-macos-roots/; identical at source, parent and review head",
+      "old_evidence_and_product_unchanged_vs_parent": true,
+      "github_zip_git_blob_worktree_byte_matches": 43,
+      "largest_file": {
+        "path": "success.json",
+        "bytes": 138198
+      },
+      "all_files_below_1_mib": true,
+      "artifact_index_entries": 42,
+      "raw_file_entries": 39,
+      "index_sha256": "58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6",
+      "batch_files": 53,
+      "batch_bytes": 534665,
+      "encoding": {
+        "utf8_no_bom_no_cr": true,
+        "nonempty_final_lf": 35,
+        "empty": 6,
+        "single_line_no_final_lf": [
+          "identity.json",
+          "success.json"
+        ]
+      },
+      "pinned_source_tar": {
+        "bytes": 12349440,
+        "regular_files": 1029,
+        "crlf_files": 0,
+        "sha256": "530528ee4403c1dee90685941ef6080af5148d1d1f1328b03f4a4b5fa93fd487",
+        "all_regular_files_match_git_blobs": true
+      },
+      "production_manifest_template_sha256": "fe2aa997c38234f7154c3d6572e82ab22090e675219bdc912fb9dbed356ab749",
+      "sample_sha256": "b8fa3bb30e95a430781c20d10426c452094b3e2c3dc5910ce4633d3bfbd713e8",
+      "guard": {
+        "max_roots": 64,
+        "code": "X11-CLI-OBF-007",
+        "phase": "identity-resource-budget",
+        "inputs": {
+          "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs",
+          "sha256": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+          "lines": {
+            "limit": 19,
+            "guard": 33,
+            "path_validation": 39,
+            "canonicalize": 42,
+            "guard_call": 239,
+            "collect": 244,
+            "read_dir": 284
+          }
+        },
+        "tools": {
+          "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs",
+          "sha256": "851df5aebd77061c61b369621c073d395e332eb93500da70a3e1c0e9843361c2",
+          "lines": {
+            "embedded": 124,
+            "manifest_roots": 221,
+            "inventory": 238
+          }
+        },
+        "build": {
+          "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs",
+          "sha256": "d02abfbf04e6c7c8ece96947e2af65969204a94a7fc683982b0e02c24c738b3a",
+          "lines": {
+            "link_identity": 505,
+            "cache_lookup": 544,
+            "publish": 587
+          }
+        }
+      },
+      "inventory_helpers_matched_pinned_blobs": 3,
+      "fixed_manifest_sha256": "620906c421f2d3f4df223075657e47d23301905a9a0bfd4b46b27aa71d62fed5",
+      "candidate_diff": "Exact fixed JSON except link_directories: roots/00..61 or 00..62, fixture, SDK usr/lib.",
+      "candidate_manifest_sha256": {
+        "64": "c8013d48adf7ce6be523be9a5a0589bcf7b621738843f1c362a1840e56dc5d7f",
+        "65": "86106f8d9de746bfa6ffe7b81c76d2bea7f1bd6c180b5b39f8754e340e31fcf1"
+      },
+      "candidate_bytes": [
+        10410,
+        10496
+      ],
+      "core": {
+        "64": {
+          "sha256": "7c8c2bd701ef1ffbffc345cff757af8c4ec1a97b1ed02685cd306e3f62be9960",
+          "bytes": 56875848,
+          "format": "Mach-O arm64",
+          "embedded_manifest_sha256": "c8013d48adf7ce6be523be9a5a0589bcf7b621738843f1c362a1840e56dc5d7f"
+        },
+        "65": {
+          "sha256": "de85350ad58df0e58796a0e62ff38cf660944d31ac4d81bc0628221d2119f2be",
+          "bytes": 56875848,
+          "format": "Mach-O arm64",
+          "embedded_manifest_sha256": "86106f8d9de746bfa6ffe7b81c76d2bea7f1bd6c180b5b39f8754e340e31fcf1"
+        }
+      },
+      "core_check": "Build and pre-probe check arm64 Mach-O magic/type, matching bytes present and opposite bytes absent. Cargo and summary records agree; end-of-probe hashes checked. No archived binary.",
+      "runtime": {
+        "sha256": "2a5eaca06dc0a89a9941f17bda0619d014a5d80dc9e67d2f886ff303221f5d64",
+        "bytes": 35613080,
+        "arch": "arm64"
+      },
+      "toolchain": {
+        "macos": "15.8.3",
+        "xcode": "16.4",
+        "rustc": "1.96.0 ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+        "cargo": "1.96.0",
+        "bun": "1.4.5",
+        "llvm": "23.1.7_1",
+        "lld": "23.1.7",
+        "lld_sha256": "28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd",
+        "observer_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+        "applied_tree": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+        "preparation_final_identity_and_both_patches_match": true,
+        "manifest_files": 19,
+        "dependency_rows": 10,
+        "brew_scope": {
+          "runtime_formula_closure_verified": true,
+          "build_test_formula_closure_verified": false,
+          "frozen_closure_sha256": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17",
+          "checked_formulae": [
+            "lld",
+            "llvm",
+            "lz4",
+            "xz",
+            "z3",
+            "zstd"
+          ],
+          "boundary": "Runtime dependency edges recursively traversed and pinned; no runtime metadata auto-acceptance or install fallback."
+        },
+        "cargo_locked": true,
+        "bun_frozen_lockfile": true,
+        "request_preload_sha256": "13cb6a6dfdc31b6d5bdd1e65cc7be2885ebffcdab5e359062e02bfc0d11a2ca4"
+      }
+    },
+    "producing_ci": {
+      "workflow": "OLLVM 23 macOS arm64 R8 search roots probe",
+      "run": 50807949487,
+      "job_id": 156798402736,
+      "job": "macos-r8-roots-arm64",
+      "head_sha": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+      "event": "push",
+      "attempt": 1,
+      "ref": "refs/heads/codex/23a-ollvm-probe",
+      "repository": "Programming-Language-Xiao/Xiao",
+      "workflow_ref": "Programming-Language-Xiao/Xiao/.github/workflows/ollvm-macos-r8-roots.yml@refs/heads/codex/23a-ollvm-probe",
+      "image": "macos-15-arm64/20261215.0602",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at_utc": "2026-12-21T13:10:34Z",
+      "completed_at_utc": "2026-12-21T13:17:44Z",
+      "steps": {
+        "snapshot": "success",
+        "prepare": "success",
+        "build": "success",
+        "probe": "success",
+        "cleanup": "success",
+        "verify": "success",
+        "finalize": "success",
+        "upload": "success"
+      },
+      "run_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50807949487",
+      "job_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50807949487/job/156798402736",
+      "artifact": {
+        "id": 17441765562,
+        "name": "ollvm-macos-r8-roots-50807949487-1",
+        "zip_bytes": 127045,
+        "zip_sha256": "045b5b6864abbb355dde4c5626fe7fe81835c79b626a1a1159533dfed8840ab8",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50807949487/artifacts/17441765562",
+        "crc_ok": true,
+        "unique_entries": 43,
+        "omitted": {},
+        "log_excerpts": {},
+        "pack_error": false
+      }
+    },
+    "cli": {
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "--preload",
+        "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/request-id.ts",
+        "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/source/cli/ts/src/main.ts",
+        "build",
+        "sub-iterator.xiao",
+        "-o",
+        "sub-iterator",
+        "-O0",
+        "-sub",
+        "--obf-seed",
+        "1",
+        "--json"
+      ],
+      "identity_sha256": "cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e",
+      "exe_sha256": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+      "exe_bytes": 1467024,
+      "success_sha256": "db916e31eaace7b4b1b46b079bae94ec890de964aa6d97c7477e019df62c7330",
+      "sdk_inventory": {
+        "empty_roots": 63,
+        "files": 1030,
+        "startup": [
+          "crt1.o"
+        ],
+        "native": [
+          "-lSystem",
+          "-lc",
+          "-lm"
+        ]
+      },
+      "cases": [
+        {
+          "case": "roots-64",
+          "profile": "64",
+          "request_id": "build-39c6871598ce-roots-64",
+          "exit": 0,
+          "cache_hit": false,
+          "code": null,
+          "phase": null,
+          "guard": null,
+          "empty_fixture_roots": 63,
+          "exe_inode": 3654344,
+          "run_exit": 0,
+          "seconds": 18.144371750000005,
+          "rss_samples": 122,
+          "rss_peak_bytes": 404160512
+        },
+        {
+          "case": "roots-64-hit",
+          "profile": "64",
+          "request_id": "build-39c6871598ce-roots-64-hit",
+          "exit": 0,
+          "cache_hit": true,
+          "code": null,
+          "phase": null,
+          "guard": null,
+          "empty_fixture_roots": 63,
+          "exe_inode": 3654523,
+          "run_exit": 0,
+          "seconds": 17.20010658299998,
+          "rss_samples": 121,
+          "rss_peak_bytes": 382025728
+        },
+        {
+          "case": "roots-65",
+          "profile": "65",
+          "request_id": "build-39c6871598ce-roots-65",
+          "exit": 2,
+          "cache_hit": null,
+          "code": "X11-CLI-OBF-007",
+          "phase": "identity-resource-budget",
+          "guard": {
+            "path": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/roots/00",
+            "sealed_mode": 0,
+            "before_cli": {
+              "stat_errno": 13,
+              "scandir_errno": 13
+            },
+            "after_cli": {
+              "stat_errno": 13,
+              "scandir_errno": 13
+            },
+            "restored_mode": 448
+          },
+          "empty_fixture_roots": 64,
+          "exe_inode": 3654523,
+          "run_exit": 0,
+          "seconds": 11.501749666999956,
+          "rss_samples": 84,
+          "rss_peak_bytes": 332693504
+        }
+      ],
+      "hit_republished_same_bytes_and_identity": true,
+      "hit_cache_including_metadata_unchanged": true,
+      "rejection_before_equals_after": true,
+      "all_run_stdout_hex": "310a",
+      "all_stderr_empty": true,
+      "reported_residue": [],
+      "rss_interval_seconds": 0.05,
+      "rss_lower_bound": true
+    },
+    "workflow_contract": {
+      "path": ".github/workflows/ollvm-macos-r8-roots.yml",
+      "reviewed_trigger": "workflow_dispatch",
+      "temporary_push_removed": true,
+      "other_workflow_bytes_unchanged": true,
+      "runner_label": "macos-15",
+      "job_timeout_minutes": 120,
+      "default_branch": "main",
+      "github_main_contents_http": {
+        "roots": 404,
+        "inventory": 404
+      },
+      "manual_dispatch_attempted": false,
+      "actionlint": "1.7.7",
+      "actionlint_exit": 0
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "git": "2.56.1.windows.2",
+        "pyyaml": "6.0.4",
+        "archive_verify_exit": 0,
+        "contract_exit": 0,
+        "python_scripts_compiled": 6
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "git": "2.53.0",
+        "pyyaml": "6.0.3",
+        "archive_verify_exit": 0,
+        "contract_exit": 0,
+        "python_scripts_compiled": 6
+      },
+      "complete": true,
+      "archive_stdout_matches_verify_log_both_hosts": true,
+      "raw_verify_function_matches_verification_json_both_hosts": true,
+      "method": "Disposable copies of the original. Call verify() with original CI context, write both verification outputs, collect() with success outcomes, then verify_archive() with the test index and original context. Changed bundles fail against the download index. This is not a raw runner CLI invocation.",
+      "raw_negative_controls_per_host": 25,
+      "rejections": [
+        "SDK traversal",
+        "CLI operation",
+        "guard errno",
+        "RSS peak and count/time",
+        "source guard location",
+        "cleanup",
+        "Runtime override",
+        "candidate order and duplicate key",
+        "LLD resolution",
+        "rustc commit",
+        "rejection phase",
+        "stderr",
+        "replacement on refusal",
+        "residue",
+        "cache ctime",
+        "embedded digest",
+        "source archive",
+        "same inode hit",
+        "cross-block diagnostic",
+        "CRLF",
+        "request swap",
+        "duplicate fixed JSON key",
+        "oversized genuine duplicate completion"
+      ],
+      "context_field_mismatches_rejected_per_host": 5,
+      "macho_controls": "Both profiles accepted their own synthetic header and manifest; wrong, both, absent and invalid header rejected.",
+      "positive_controls": [
+        "extra valid SDK entry",
+        "new inode with equal mtime",
+        "ordinary long Finished progress",
+        "full log over 1 MiB through excerpt round trip",
+        "unlisted raw diagnostic excluded"
+      ],
+      "contract_coverage": "LF runs also exercised optimization rejection, stale artifacts, CI and index errors, failure diagnostics and cleanup confinement. See C142 and C143 for separate Windows trials.",
+      "local_readme_links_resolved": 8,
+      "commands_links": 0,
+      "commit_diff_check_exit": 0
+    },
+    "cleanup": {
+      "historical_runner_work": {
+        "work": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work",
+        "removed": true
+      },
+      "cleanup_step": "success",
+      "runner_live_check": "not_run",
+      "local_temporary_directories_removed": true,
+      "existing_untracked_preserved": [
+        ".codex-tmp/",
+        ".qoderignore"
+      ]
+    },
+    "scope_limits": [
+      "The three CLI runs came from GitHub. No independent macOS run, core or EXE rebuild, live runner inspection or syscall trace. EACCES before and after the CLI corroborates the pinned source order.",
+      "No macOS exact inventory or lookup admission, general TAPI/system dylib closure, hard whole-build resource guarantee or release authorization. Workspace gates 50811081936 pending backfill."
     ]
   }
 }

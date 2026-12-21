@@ -10,7 +10,7 @@ import tarfile
 from pathlib import Path
 
 from roots_contract import (CANDIDATE_LOG, CANDIDATES, CORE_BUILD_PREFIX, CORE_LOGS, FIXED,
-                            HEAD, MANIFEST, ORDER, PROFILES, RUNTIME, SAMPLE, SOURCE, archive,
+                            HEAD, MANIFEST, ORDER, PROFILES, RUNTIME, RUNTIME_PREFIX, SAMPLE, SOURCE, archive,
                             candidate, check_manifest, core_path, core_record, fixture_paths,
                             git_blob, guard_source, isolated_work, load, parse_json, require, require_unoptimized,
                             runner_root, runtime_record, sha, source_record, write)
@@ -109,9 +109,14 @@ def build(_repo, work, receipt):
             logged(CORE_LOGS[profile], compile_core)
     finally:
         manifest.write_bytes(fixed)
-    logged("setup/runtime-build.log",
-           lambda log: run([*cargo, "--release", "-p", "xiao-runtime", "--lib", "-j", "2"], log))
-    write(receipt / RUNTIME, runtime_record(target / "release/libxiao_runtime.a"))
+
+    def compile_runtime(log):
+        run([*cargo, "--release", "-p", "xiao-runtime", "--lib", "-j", "2"], log)
+        runtime = runtime_record(target / "release/libxiao_runtime.a")
+        write(receipt / RUNTIME, runtime)
+        log.write((RUNTIME_PREFIX + json.dumps(runtime) + "\n").encode())
+
+    logged("setup/runtime-build.log", compile_runtime)
 
 
 def main():

@@ -19,11 +19,31 @@ bun run check:layout
 git diff --check
 ```
 
-合同自检对完整原始日志、受信索引和归档上下文做往返校验。反例包括根数量和顺序错误、候选/core 错配、拒绝阶段错误、同 inode 的伪命中、状态或残留变化、请求 ID 错绑、错误 CI 上下文、重复 JSON 键、非法行尾、跨块 Cargo 错误、诊断打包及清理越界。
+合同自检涵盖 REVIEW-49 反例、合法 SDK 增项、无 fetch 的本地快照、完整日志和摘录的归档往返。构建与采集测试在临时目录执行脚本函数，模拟外部进程及权限边界，不运行真实 macOS CLI。
 
-## 中枢推送与导入
+Windows 的 `core.autocrlf=true` 可能把工作流检出为 CRLF。自检只在内存中将整份 YAML 的一致 CRLF 转为 LF，仍拒绝混合行尾、孤立 CR 和成功收据内的 CR。已有检出可直接自检。如需刷新为 LF，先核对 `git status --short -- "$workflow"` 为空，再执行以下命令，仅从索引刷新该文件。
 
-1. 将本目录的准备文件与 `$workflow` 提交并推送到 `codex/23a-ollvm-probe`，记录准备提交 SHA。等候该工作流结束，记录 GitHub run ID、attempt、SHA、branch、event 与结论。若中枢选择手动采集，GitHub 需要先在默认分支识别这个工作流。
+```bash
+git -c core.autocrlf=false -c core.eol=lf checkout-index --force -- "$workflow"
+git ls-files --eol -- "$workflow"
+python -B "$assets/check-contracts.py"
+```
+
+## 首跑回验（已结束）
+
+[首跑 50807949487](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50807949487) 的收据已导入，临时 `push` 触发已移除，工作流仅保留 `workflow_dispatch`。以下参数来自 REVIEW-49 独立复核的下载索引和 GitHub 上下文，仅用于这次首跑。
+
+```bash
+python -B "$assets/verify-macos-roots.py" --repo . --receipt "$assets/macos-v1" \
+  --trusted-index-sha256 58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6 \
+  --trusted-run-id 50807949487 --trusted-run-attempt 1 \
+  --trusted-sha 7f7bd905e45d61c11045d215d5ce86fd1d075512 \
+  --trusted-ref refs/heads/codex/23a-ollvm-probe --trusted-event push
+```
+
+## 后续重采条件
+
+1. C121 仍部分关闭。手动重采需先确认默认分支识别工作流。若另获授权临时恢复 `push`，仅限 `codex/23a-ollvm-probe` 与合同限定路径。记录 run URL、ID、attempt、SHA、branch、event 和各步结论。
 2. 从已确认的 run 获取指定 artifact 的 ID 和 GitHub 公布的 `sha256:` 摘要。先校验原始 ZIP，再提取 `index.json` 的 SHA-256。下面的 `run_id`、`run_attempt`、`artifact_id`、`archive_digest`、`run_sha`、`run_ref` 和 `run_event` 使用这一步独立确认的值。推送采集的 `run_ref` 为 `refs/heads/codex/23a-ollvm-probe`。
 
    ```bash
@@ -47,5 +67,5 @@ git diff --check
      --trusted-run-attempt "$run_attempt" --trusted-sha "$run_sha" \
      --trusted-ref "$run_ref" --trusted-event "$run_event"
    ```
-3. 核对 artifact 名为 `ollvm-macos-r8-roots-${run_id}-${run_attempt}`、GitHub 结论为 `success`、六个采集/核验步骤均为 `success` 且 `verification.json.complete=true`。将通过核验的白名单收据追加导入 `$assets/macos-v1/`，登记 run URL、提交、attempt、ZIP 摘要和索引摘要。若运行失败，保留诊断件与实际步骤状态，按失败结果登记该次运行。
-4. 成功收据导入后从 `$workflow` 移除临时 `push` 块及其注释，保留 `workflow_dispatch`，在中枢的导入提交前重跑本地自检和 `actionlint`。
+3. 核对 artifact 名为 `ollvm-macos-r8-roots-${run_id}-${run_attempt}`、GitHub 结论为 `success`、六个采集和核验步骤均为 `success` 且 `verification.json.complete=true`。把核验通过的白名单收据另存新批次，登记 artifact ID、ZIP 摘要和索引摘要，保留 `macos-v1/` 原件。失败时保留诊断件与实际步骤状态并登记失败结果。
+4. 如使用临时 `push`，采集结束后撤除该触发块和注释，保留 `workflow_dispatch`，再运行本地自检和 `actionlint`。

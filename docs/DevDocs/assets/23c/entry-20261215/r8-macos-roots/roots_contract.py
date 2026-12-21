@@ -21,8 +21,13 @@ HEAD = "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26"
 REPOSITORY = "Programming-Language-Xiao/Xiao"
 PUSH_BRANCH = "codex/23a-ollvm-probe"
 ROOT_PREFIX = "23c-r8-macos-roots-"
+BUILD_MINUTES = 40
+JOB_MINUTES = 120
+RUNTIME_PREFIX = "R8 Runtime build: "
+# ar global header, one member header and at least one 64-bit Mach-O header.
+MIN_RUNTIME_BYTES = 8 + 60 + 32
 
-# Use the reviewed inventory helpers without changing their constants or legacy behavior.
+# Load the reviewed inventory helpers into a private module for this batch.
 INVENTORY = HERE.with_name("r8-macos-inventory")
 INVENTORY_DIGESTS = {
     "r8_contract.py": "f326ae3eafb528af8ded59ff02ce402b9f850f040a8d11033522a320d55643b1",
@@ -55,6 +60,17 @@ CASES = {"roots-64": "64", "roots-64-hit": "64", "roots-65": "65"}
 PROFILES = tuple(dict.fromkeys(CASES.values()))
 CANDIDATES = {profile: f"setup/candidate-macos-{profile}.json" for profile in PROFILES}
 CORE_LOGS = {profile: f"setup/core-{profile}-build.log" for profile in PROFILES}
+# Extend only our private copy of the scanner. Preserve new records even in the
+# middle of a log that is too large for the artifact.
+inventory.LOG_RECORDS = {
+    **inventory.LOG_RECORDS,
+    "setup/core-build.log": (("codegen", rb"Compiling xiao-codegen-llvm "),
+                             *inventory.LOG_RECORDS["setup/core-build.log"]),
+    "setup/prepare.log": (*inventory.LOG_RECORDS["setup/prepare.log"],
+                          ("observer", rb'\{"commit":'),
+                          ("clang", rb"-- The C compiler identification is "),
+                          ("clang++", rb"-- The CXX compiler identification is ")),
+}
 SOURCE = "setup/source.json"
 ORDER = "setup/root-guard.json"
 RUNTIME = "setup/runtime.json"
@@ -171,6 +187,11 @@ def candidate(fixed, work, profile):
 
 
 def check_manifest(template, fixed, proposed, work, profile, sdk):
+    for manifest in (fixed, proposed):
+        for key in ("schema_version", "parameters_version"):
+            value = manifest[key]
+            require(type(value) is int and 0 <= value <= 255 and value == template[key],
+                    f"roots-{profile}: invalid manifest version: {key}")
     baseline = inventory.with_fixture(fixed, work / "fixture")
     inventory.check_manifests(template, fixed, baseline, work / "fixture", sdk)
     expected = candidate(fixed, work, profile)
@@ -193,11 +214,13 @@ def core_record(path, manifest, other_manifest):
 
 def runtime_record(path):
     require(stat.S_ISREG(path.lstat().st_mode), "Runtime must be a regular archive")
+    size = path.stat().st_size
+    require(size >= MIN_RUNTIME_BYTES and size % 2 == 0, "native Runtime archive size")
     with path.open("rb") as handle:
         require(handle.read(8) == b"!<arch>\n", "Runtime archive header")
     arch = subprocess.check_output(["/usr/bin/lipo", "-archs", path], text=True, timeout=30).strip()
     require(arch == "arm64", "Runtime archive architecture")
-    return {"sha256": sha(path), "bytes": path.stat().st_size, "arch": arch}
+    return {"sha256": sha(path), "bytes": size, "arch": arch}
 
 
 def cli_argv(bun, work):
@@ -221,6 +244,46 @@ def progress(row):
 
 def semantic_name(name):
     return "setup/core-build.log" if name in CORE_LOGS.values() else name
+
+
+# Git records repeat across checkouts. The original Runtime log predates the
+# inline build record. Neither fits the shared scanner's exactly-once rules.
+EXTRA_RECORDS = {
+    "setup/snapshot.log": (b"From ", b"* branch "),
+    "setup/prepare.log": (b"From ", b"* branch ", b"HEAD is now at "),
+    "setup/runtime-build.log": (RUNTIME_PREFIX.encode(),),
+}
+
+
+def extra_record(name, line):
+    return line.lstrip().startswith(EXTRA_RECORDS.get(name, ()))
+
+
+def scan_log(path, kind, *, successful):
+    data, entry, records = inventory.scan_log(path, kind, successful=successful)
+    if successful and entry and kind in EXTRA_RECORDS:
+        # Bind additional offsets to the same complete bytes as the primary scan.
+        digest = hashlib.sha256()
+        extra = []
+        with path.open("rb") as handle:
+            start = True
+            while line := handle.readline(inventory.LOG_BLOCK + 1):
+                digest.update(line)
+                if start and extra_record(kind, line):
+                    require(len(line) <= inventory.LOG_BLOCK and len(extra) < 6, f"{kind}: excess source or build records")
+                    extra.append([handle.tell() - len(line), line.decode()])
+                start = line.endswith(b"\n")
+        require(digest.hexdigest() == entry["sha256"], f"{kind}: log changed during scan")
+        entry["records"] = records = sorted(records + extra)
+    return data, entry, records
+
+
+def checked_records(name, records, legacy):
+    base = [row for row in records if not extra_record(name, row[1].encode())]
+    if len(base) == len(records):
+        return inventory.checked_log_records(name, records, legacy)
+    inventory.checked_log_records(name, base, legacy)
+    return b"".join(line.encode().removesuffix(b"\n") + b"\n" for _, line in records)
 
 
 def context(env):
