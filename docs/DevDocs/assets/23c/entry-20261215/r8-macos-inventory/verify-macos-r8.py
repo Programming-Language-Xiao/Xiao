@@ -13,10 +13,10 @@ sys.dont_write_bytecode = True
 from r8_contract import (BATCH, CANDIDATE, CASES, CLI_FLAGS, CLI_TIMEOUT, COLOR, CORE_BUILD_PREFIX,
                          DATA, DOMAIN, EXCERPT_MARKER, EXPECTED_CODE, FILE_LIMIT, FIXED, HEAD,
                          LOG_BLOCK, LOG_ERROR, LOG_LIMIT, LOGS, MANIFEST, MAX_BYTES, MAX_DEPTH,
-                         MAX_ENTRIES, PIPELINE, POLICY, PRELOAD, RECIPE, RSS_INTERVAL, SAMPLE,
+                         MAX_ENTRIES, MTIME_SCHEMA, PIPELINE, POLICY, PRELOAD, RECIPE, RSS_INTERVAL, SAMPLE,
                          SCHEMA, SETUP_LOGS, STEPS, STRUCTURED_LOGS, TARGET, TOOL_OVERRIDES, UPSTREAM,
                          archive_sha, check_manifests, checked_log_records, git_blob, is_absolute_path,
-                         is_sha, json_bytes, load, parse_json, reject_keys, request_id, require,
+                         is_sha, json_bytes, load, parse_json, reject_keys, request_id, require, require_lf,
                          require_unoptimized, scan_log, sha, sha_bytes, write)
 
 HERE = Path(__file__).resolve().parent
@@ -62,6 +62,7 @@ def bounded(path):
     regular(path)
     require(path.stat().st_size < FILE_LIMIT, f"receipt file size: {path}")
     data = path.read_bytes()
+    require_lf(data, path)
     reject_keys(data, path)
     return data
 
@@ -69,8 +70,6 @@ def bounded(path):
 def check_artifact(receipt):
     require(receipt.is_dir() and not receipt.is_symlink(), "receipt must be a directory")
     raw_index = bounded(receipt / "index.json")
-    lf_hint = "CRLF in receipt; see README.md for refreshing macos-v1 in an existing checkout"
-    require(b"\r\n" not in raw_index, f"index.json: {lf_hint}")
     index = parse_json(raw_index)
     expected = {*DATA, *LOGS, "verification.json", "ci.json"}
     files = {path.relative_to(receipt).as_posix() for path in receipt.rglob("*")
@@ -79,7 +78,6 @@ def check_artifact(receipt):
             "missing, unindexed or unexpected artifact file")
     for name, meta in index.items():
         data = bounded(receipt / name)
-        require(b"\r\n" not in data, f"{name}: {lf_hint}")
         same(meta, {"bytes": len(data), "sha256": sha_bytes(data)}, f"artifact digest: {name}")
     ci = load(receipt / "ci.json")
     require(isinstance(ci, dict) and set(ci) == set(ARCHIVE_RUN), "CI fields")
@@ -108,6 +106,7 @@ def check_excerpt(name, data, entry, legacy):
                 and isinstance(record[1], str), f"{name}: invalid semantic log record")
         offset, text = record
         line = text.encode("utf-8")
+        require_lf(line, name)
         end_of_line = offset + len(line)
         require(end <= offset < end_of_line <= size and len(line) <= LOG_BLOCK and
                 b"\n" not in line.removesuffix(b"\n") and (line.endswith(b"\n") or end_of_line == size),
@@ -394,17 +393,18 @@ def baseline_state(receipt, summary, source, manifest, startup, legacy):
             }}
 
 
-def check_snapshot(snapshot, baseline, success_bytes, identity_bytes, case):
+def check_snapshot(snapshot, baseline, success_bytes, identity_bytes, case, has_inode):
     exe, cache = snapshot["exe"], snapshot["cache_metadata"]
     same({k: v for k, v in snapshot.items() if k not in ("exe", "cache_metadata")}, baseline,
          f"{case}: EXE, identity, cache or staging changed")
     require(set(cache) == {".", *baseline["cache_dirs"], *baseline["cache_files"]}, f"{case}: cache metadata paths")
     for name, info in [(None, exe), *cache.items()]:
         is_file = name is None or name in baseline["cache_files"]
-        fields = {"type", "inode", "ctime_ns", "mtime_ns"}
+        timestamps = ("inode", "ctime_ns", "mtime_ns") if has_inode else ("mtime_ns",)
+        fields = {"type", *timestamps}
         require(isinstance(info, dict) and set(info) == (fields | {"bytes"} if is_file else fields)
                 and info["type"] == ("file" if is_file else "directory")
-                and all(type(info[key]) is int and info[key] > 0 for key in ("inode", "ctime_ns", "mtime_ns")),
+                and all(type(info[key]) is int and info[key] > 0 for key in timestamps),
                 f"{case}: invalid node type, inode or timestamps: {name}")
         if is_file:
             require(type(info["bytes"]) is int and info["bytes"] > 0, f"{case}: invalid file size")
@@ -444,9 +444,15 @@ def check_response(raw, row, stage, request, baseline):
         }, f"{case}: CLI request ID or rejection structure")
 
 
-def check_cases(receipt, summary, baseline, logs, legacy):
+def check_cases(receipt, summary, baseline, logs, schema):
     rows = summary["records"]
     require([row["case"] for row in rows] == list(CASES), "missing or duplicate case")
+    legacy = schema is None
+    # Both published schema 2 layouts exist. Infer which one the first
+    # published snapshot uses, and require that layout throughout the receipt.
+    has_inode = schema == SCHEMA or (
+        schema == MTIME_SCHEMA and "inode" in rows[0]["after"]["exe"]
+    )
     previous = EMPTY if legacy else EMPTY | {"exe": None, "cache_metadata": {}}
     success_bytes = (receipt / "success.json").stat().st_size
     identity_bytes = (receipt / "identity.json").stat().st_size
@@ -473,14 +479,15 @@ def check_cases(receipt, summary, baseline, logs, legacy):
         if legacy:
             same(row["after"], baseline, f"{case}: EXE, identity, cache or staging changed")
         else:
-            check_snapshot(row["after"], baseline, success_bytes, identity_bytes, case)
+            check_snapshot(row["after"], baseline, success_bytes, identity_bytes, case, has_inode)
             if stage is not None:
                 same(row["after"], row["before"], f"{case}: rejection changed EXE/cache metadata")
             elif case == "baseline-hit":
                 same(row["after"]["cache_metadata"], row["before"]["cache_metadata"], "cache hit changed cache metadata")
                 before, after = row["before"]["exe"], row["after"]["exe"]
-                require(after["bytes"] == before["bytes"] and
-                        (after["inode"] != before["inode"] or after["mtime_ns"] > before["mtime_ns"]),
+                replaced = (after["inode"] != before["inode"] if has_inode
+                            else after["mtime_ns"] > before["mtime_ns"])
+                require(after["bytes"] == before["bytes"] and replaced,
                         "cache hit did not republish EXE")
         previous = row["after"]
 
@@ -512,12 +519,13 @@ def verify(receipt, repo, *, archived_excerpts=None):
     summary = load(receipt / "summary.json")
     fields = {"batch", "complete", "system", "arch", "work", "sdk", "argv", "overrides", "core",
               "runtime_sha256", "fixed_manifest_sha256", "rss", "records"}
+    schema = summary.get("schema_version")
     legacy = "schema_version" not in summary
     if legacy:
         require(set(summary) == fields and summary["work"] == LEGACY_WORK, "archived summary or run path")
     else:
         require(set(summary) == fields | {"schema_version", "request_preload_sha256"}
-                and type(summary["schema_version"]) is int and summary["schema_version"] == SCHEMA,
+                and type(schema) is int and schema in (MTIME_SCHEMA, SCHEMA),
                 "capture summary schema")
     require(summary["batch"] == BATCH and summary["complete"] is True
             and (summary["system"], summary["arch"]) == ("Darwin", "arm64"), "macOS arm64 probe incomplete")
@@ -530,7 +538,7 @@ def verify(receipt, repo, *, archived_excerpts=None):
     logs, excerpts = read_logs(receipt, archived_excerpts, legacy)
     source, manifest, startup = check_inputs(receipt, repo, summary, work, logs, legacy)
     baseline = baseline_state(receipt, summary, source, manifest, startup, legacy)
-    check_cases(receipt, summary, baseline, logs, legacy)
+    check_cases(receipt, summary, baseline, logs, schema)
     result = {"batch": BATCH, "source_commit": HEAD, "complete": True, "cases": list(CASES),
               "identity_sha256": baseline["identity_sha256"], "exe_sha256": baseline["exe_sha256"]}
     if excerpts:
@@ -562,7 +570,7 @@ def verify_archive(receipt, repo, trusted_index=None):
                 and "\0" not in ref and subprocess.run(["git", "check-ref-format", ref], cwd=repo, timeout=30,
                                                         capture_output=True).returncode == 0, "invalid CI branch ref")
         summary = load(receipt / "summary.json")
-        require(summary.get("schema_version") == SCHEMA
+        require(summary.get("schema_version") in (MTIME_SCHEMA, SCHEMA)
                 and re.fullmatch(rf"23c-r8-macos-{ci['run_id']}-{ci['run_attempt']}\.[A-Za-z0-9]+",
                                  PurePosixPath(summary["work"]).parent.name), "capture schema or CI run path")
     return verify(receipt, repo, archived_excerpts=ci["log_excerpts"])
@@ -584,7 +592,7 @@ def main():
         result = verify_archive(args.receipt, args.repo.resolve(), args.trusted_index_sha256)
     if args.output is not None:
         write(args.output, result)
-    print(json.dumps(result))
+    sys.stdout.buffer.write((json.dumps(result) + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":

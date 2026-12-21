@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from r8_contract import (BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, json_bytes, load, reject_keys,
-                         require, require_unoptimized, scan_log, sha_bytes, write)
+                         require, require_lf, require_unoptimized, scan_log, sha_bytes, write)
 
 
 def cleanup(root):
@@ -35,6 +35,7 @@ def collect(root, env):
 
         def stage(name, data):
             require(len(data) < FILE_LIMIT, f"{name}: archive file size")
+            require_lf(data, name)
             reject_keys(data, name)
             target = staging / name
             target.parent.mkdir(parents=True, exist_ok=True)

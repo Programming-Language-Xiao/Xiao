@@ -38,11 +38,13 @@ bun cli/ts/src/main.ts build sub-iterator.xiao -o sub-iterator -O0 -sub --obf-se
 
 拒绝用例复用基线输出路径。每次记录运行前后的 EXE、嵌入身份 SHA-256、缓存目录和逐文件摘要，并执行旧 EXE。收据同时检查 `.ll`、`.bc` 与 `.xiao-obf-*` 残留，记录夹具创建和 CLI 墙钟时间、夹具清理，以及 `/bin/ps` 按 PID/PPID 采集的进程树 RSS 样本。50 ms 是两次扫描间的休眠时间。采样峰值是下界，短命进程和瞬时峰值可能落在采样间隙。覆盖范围为基线和三项超限。64 搜索根、65,536 次查找和条目/深度边界的允许侧沿用各自已有证据。
 
-首跑归档通过固定请求 ID 核对五条 CLI 响应，发布保护依据内容摘要。新版采集在发起请求前以 `--preload` 设置用例 ID，在构建日志中记录 core 的 SHA-256、尺寸、嵌入清单和完整 `rustc -vV`。新版快照记录 EXE 与缓存节点的类型、inode、纳秒 mtime 和 ctime，以及文件尺寸，拒绝符号链接。hit 要求同字节 EXE 的 inode 更换或 mtime 前进，且缓存快照保持一致。拒绝前后 EXE 和缓存的完整快照必须相同。首跑未采集 core 尺寸、inode 或这些时间戳。SDK 库存的 1,030 项计数绑定首跑，schema 2 按名称、排序、摘要和链接身份校验库存。
+首跑归档通过固定请求 ID 核对五条 CLI 响应，发布保护依据内容摘要。新版采集在发起请求前以 `--preload` 设置用例 ID，在构建日志中记录 core 的 SHA-256、尺寸、嵌入清单和完整 `rustc -vV`。schema 3 快照记录 EXE 与缓存节点的类型、inode、纳秒 mtime 和 ctime，以及文件尺寸，拒绝符号链接。hit 要求同字节 EXE 的 inode 更换，允许保留 mtime，且缓存快照须保持一致。拒绝前后 EXE 和缓存的完整快照必须相同。
+
+首跑未采集 core 尺寸、inode 或这些时间戳。父版 54c7629f 的 schema 2 收据只有 mtime，沿用命中时 mtime 前进的历史规则。含 inode 和 ctime 的 schema 2 收据按 inode 核验命中。首跑 SDK 库存固定为 1,030 项，schema 2 和 3 按名称、排序、摘要和链接身份校验库存。
 
 ## 自检与交接
 
-- 自检需要 Python 3.12+、Git、PATH 中的 Bash（Windows 可用 Git Bash）以及 Python 环境中的 PyYAML。可在所用 Python 环境运行 `python -m pip install PyYAML`。从仓库根运行 `python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/check-contracts.py`。合同和核验入口均拒绝 Python `-O`/`-OO`。仓库门禁需要 Bun，工作流检查使用 `actionlint`。 [本地合同](check-contracts.py)
+- 自检需要 Python 3.12+、Git、PATH 中的 Bash（Windows 可用 Git Bash）以及 Python 环境中的 PyYAML。可在所用 Python 环境运行 `python -m pip install PyYAML`。从仓库根运行 `python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/check-contracts.py`。WSL 使用 python3 执行上述 Python 命令。合同和核验入口均拒绝 Python `-O`/`-OO`。仓库门禁需要 Bun，工作流检查使用 `actionlint`。 [本地合同](check-contracts.py)
 - 专题分支仅保留 `workflow_dispatch`，默认分支 `main` 尚无此工作流，手动触发暂不可用。重采集需经授权将工作流引入默认分支，或经授权在单独的采集提交上配置临时 `push`，登记 run 后恢复仅手动触发。运行总时限为 120 分钟。 [工作流](../../../../../../.github/workflows/ollvm-macos-r8.yml) · [GitHub 手动触发条件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)
 - 成功时 `ci.json` 的六个步骤均为 `success`，`verification.json` 的 `complete` 为 `true`。登记新收据时，先从 GitHub 核对 run、提交、attempt、采集分支及 artifact ZIP 的可信摘要。新版接受合法的 `refs/heads/<branch>`。从已验 ZIP 的 `index.json` 取得 SHA-256，再运行下列命令。首跑归档可直接使用上面的 `macos-v1` 命令。失败运行按实际状态和日志登记。
 
@@ -50,4 +52,4 @@ bun cli/ts/src/main.ts build sub-iterator.xiao -o sub-iterator -O0 -sub --obf-se
   python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py --repo . --receipt <下载目录> --trusted-index-sha256 <已验证的索引摘要>
   ```
 
-- raw 核验和打包分块扫描完整日志，检查必需行、错误诊断并计算原始摘要。超过 128 KiB 的准备日志保留首尾摘录和必需行的原始字节偏移，即使这些行落在中段。归档核验依据受信索引核对 CI 与核验台账、摘录摘要和必需行。清理步骤删除本次快照、候选 core、Runtime、夹具和 CLI 缓存，由中枢追加导入已核验的收据。
+- raw 核验、打包和归档核验统一拒绝 CRLF 和单独的 CR。raw 核验和打包分块扫描完整日志，检查必需行、错误诊断并计算原始摘要。普通进度行可跨多个读取块。超过 128 KiB 的准备日志保留首尾摘录和必需行的原始字节偏移，即使这些行落在中段。归档核验依据受信索引核对 CI 与核验台账、摘录摘要和必需行。仅保留旧摘录、缺少完整扫描台账的归档，需要使用保留的原始日志重新核验和打包。清理步骤删除本次快照、候选 core、Runtime、夹具和 CLI 缓存，由中枢追加导入已核验的收据。

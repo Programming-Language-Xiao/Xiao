@@ -17,8 +17,8 @@ import yaml
 
 from finalize import cleanup, collect
 from r8_contract import (CANDIDATE, CASES, CORE_BUILD_PREFIX, DOMAIN, EXCERPT_MARKER, FILE_LIMIT, FIXED,
-                         HEAD, LOG_LIMIT, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, MAX_LOOKUPS, MAX_ROOTS,
-                         PRELOAD, SCHEMA, STEPS, core_record, git_blob, json_bytes, load, parse_json,
+                         HEAD, LOG_BLOCK, LOG_LIMIT, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, MAX_LOOKUPS,
+                         MAX_ROOTS, MTIME_SCHEMA, PRELOAD, SCHEMA, STEPS, core_record, git_blob, json_bytes, load, parse_json,
                          request_id, require, require_unoptimized, sha, sha_bytes, write)
 
 HERE = Path(__file__).resolve().parent
@@ -240,7 +240,8 @@ def fixture(root, verify):
                 state.update(exe=None, cache_metadata={})
                 continue
             published = index > 1 or (index == 1 and side == "after")
-            state["exe"] = {"type": "file", "bytes": exe_size, "inode": 200, "ctime_ns": mtime + 2 if published else mtime,
+            state["exe"] = {"type": "file", "bytes": exe_size, "inode": 201 if published else 200,
+                            "ctime_ns": mtime + 2 if published else mtime,
                             "mtime_ns": mtime + 2 if published else mtime}
             state["cache_metadata"] = {
                 name: {"type": "directory", "inode": 100 + i, "mtime_ns": mtime, "ctime_ns": mtime}
@@ -508,6 +509,141 @@ def archive_env(verify, ref="refs/heads/main"):
             "GITHUB_RUN_ATTEMPT": "1", "RUNNER_OS": "macOS", "RUNNER_ARCH": "ARM64"}
 
 
+def pack_verified(root, verify):
+    receipt = root / "receipt"
+    result = verify.verify(receipt, REPO)
+    write(receipt / "verification.json", result)
+    write(receipt / "verify.log", result)
+    collect(root, archive_env(verify))
+    return root / "upload"
+
+
+def check_schema_compatibility(root, receipt):
+    revision = "54c7629f"
+    scripts = root / "parent" / ASSETS
+    scripts.mkdir(parents=True)
+    for name in ("check-contracts.py", "r8_contract.py", "verify-macos-r8.py", "finalize.py", "request-id.ts"):
+        (scripts / name).write_bytes(git_blob(REPO, f"{ASSETS}/{name}", revision))
+    shutil.copytree(ORIGINAL, scripts / "macos-v1")
+    prior = root / "parent-capture"
+    generate = """
+from pathlib import Path
+import os
+import runpy
+import sys
+
+scripts, capture, repo = map(Path, sys.argv[1:])
+sys.path.insert(0, str(scripts))
+checks = runpy.run_path(str(scripts / "check-contracts.py"))
+verify = checks["script"]("verify-macos-r8")
+receipt = checks["fixture"](capture, verify)
+proof = verify.verify(receipt, repo)
+checks["write"](receipt / "verify.log", proof)
+checks["write"](receipt / "verification.json", proof)
+checks["collect"](capture, os.environ)
+bundle = capture / "upload"
+checks["require"](verify.verify_archive(bundle, repo, checks["sha"](bundle / "index.json")) == proof,
+                  "parent archive verification")
+"""
+    verify = script("verify-macos-r8")
+    result = checked([sys.executable, "-B", "-c", generate, str(scripts), str(prior), str(REPO)],
+                     env=os.environ | archive_env(verify, verify.ARCHIVE_RUN["ref"]))
+    require(result.returncode == 0, f"parent fixture: {result.stderr!r}")
+    old = prior / "receipt"
+    summary = load(old / "summary.json")
+    require(summary["schema_version"] == MTIME_SCHEMA
+            and set(summary["records"][0]["after"]["exe"]) == {"type", "bytes", "mtime_ns"},
+            "expected parent schema 2 without inode/ctime")
+    bundle = prior / "upload"
+    for target, options in ((old, ["--raw"]), (bundle, ["--trusted-index-sha256", sha(bundle / "index.json")])):
+        result = cli(target, REPO, *options)
+        require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True,
+                f"parent schema 2 {options[0]}: {result.stderr!r}")
+    print("C131 54c7629f schema 2 without inode/ctime: parent and current raw/verified archive exit 0")
+
+    edit(old, "summary.json", lambda summary: summary.update(schema_version=SCHEMA))
+    result = cli(old, REPO, "--raw")
+    require(result.returncode == 1 and b"invalid node type, inode or timestamps" in result.stderr,
+            "schema 3 accepted schema 2 metadata")
+    print("rejected C131 schema 3 missing inode/ctime")
+
+    late = root / "schema-2-with-inode"
+    late_raw = late / "receipt"
+    shutil.copytree(receipt, late_raw)
+    edit(late_raw, "summary.json", lambda summary: summary.update(schema_version=MTIME_SCHEMA))
+    bundle = pack_verified(late, verify)
+    result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+    require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+    print("C131 schema 2 with inode/ctime: raw and verified archive exit 0")
+
+
+def check_log_line_endings(root, receipt, verify):
+    capture = root / "log-line-endings"
+    raw = capture / "receipt"
+    shutil.copytree(receipt, raw)
+    bundle = pack_verified(capture, verify)
+    name = "setup/snapshot.log"
+    original = (raw / name).read_bytes()
+    require(original.count(b"\n") >= 2, "expected multiline snapshot log")
+    for label, replacement in (("CRLF", b"\r\n"), ("bare CR", b"\r")):
+        invalid = original.replace(b"\n", replacement, 1)
+        failed = root / f"line-ending-{label}"
+        failed_raw = failed / "receipt"
+        shutil.copytree(raw, failed_raw)
+        (failed_raw / name).write_bytes(invalid)
+        result = cli(failed_raw, REPO, "--raw")
+        require(result.returncode == 1 and not result.stdout and b"expected LF" in result.stderr,
+                f"{label} raw log: {result.stderr!r}")
+        rejects(f"C132 {label} during packing", lambda: collect(failed, archive_env(verify)), "expected LF")
+        require(not (failed / "upload").exists(), "invalid log was packed")
+        failed_archive = failed / "altered-archive"
+        shutil.copytree(bundle, failed_archive)
+        (failed_archive / name).write_bytes(invalid)
+        reindex(failed_archive, name)
+        result = cli(failed_archive, REPO, "--trusted-index-sha256", sha(failed_archive / "index.json"))
+        require(result.returncode == 1 and not result.stdout and b"expected LF" in result.stderr,
+                f"{label} archived log: {result.stderr!r}")
+        print(f"C132 {label} in snapshot.log: raw and archive exit 1, packing rejected")
+
+
+def check_long_lines(root, receipt, verify):
+    capture = root / "long-progress"
+    raw = capture / "receipt"
+    shutil.copytree(receipt, raw)
+    log = raw / CORE_LOG
+    original = log.read_bytes()
+    progress = b" " * LOG_BLOCK + b"ordinary compiler progress\n"
+    continued = b"\t " * LOG_BLOCK + b"Finished copying build inputs\n"
+    log.write_bytes(progress + continued + original)
+    result = cli(raw, REPO, "--raw")
+    require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+    bundle = pack_verified(capture, verify)
+    result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+    require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+    print(f"C133 long indented progress ({len(progress)} and {len(continued)} B): raw, pack and archive passed")
+
+    for label, data, message in (
+        ("split-error", b" " * LOG_BLOCK + b"\x1b[31merror:\x1b[0m " + b"x" * LOG_BLOCK + b"\n" + original,
+         "error diagnostic in full log"),
+        ("continued-error", b" " * (2 * LOG_BLOCK) + b"error[E0308]: long indented diagnostic\n" + original,
+         "error diagnostic in full log"),
+        ("long-semantic-record", b" " * LOG_BLOCK + b"Compiling xiao-driver v0.1.0 (...)\n" + original,
+         "oversized semantic log line"),
+        ("missing-compile", progress + b"".join(line for line in original.splitlines(keepends=True)
+                                                if not (b"Compiling" in line and b"xiao-driver v" in line)),
+         "semantic log records"),
+    ):
+        failed = root / label
+        failed_raw = failed / "receipt"
+        shutil.copytree(receipt, failed_raw)
+        (failed_raw / CORE_LOG).write_bytes(data)
+        result = cli(failed_raw, REPO, "--raw", "--output", str(failed_raw / "verification.json"))
+        require(result.returncode == 1 and not result.stdout and message.encode() in result.stderr
+                and not (failed_raw / "verification.json").exists(), f"C133 {label}: {result.stderr!r}")
+        rejects(f"C133 {label} during packing", lambda: collect(failed, archive_env(verify)), message)
+        print(f"C133 {label}: raw exit 1")
+
+
 def check_archive_refs(root, bundle):
     for index, (ref, expected) in enumerate((
         ("refs/heads/main", 0), ("refs/heads/r8/recapture", 0), ("refs/tags/recapture", 1),
@@ -722,8 +858,6 @@ def check_snapshots(root, receipt, verify):
         ("reject same-byte cache replacement", lambda s: touch(s, -1, "cache", field="inode", delta=1), "rejection changed EXE/cache metadata"),
         ("reject cache ctime", lambda s: touch(s, -1, "cache", field="ctime_ns", delta=1), "rejection changed EXE/cache metadata"),
         ("reject cache directory in place of file", lambda s: touch(s, -1, "cache", kind="directory"), "invalid node type"),
-        ("hit EXE unchanged inode and mtime", lambda s: touch(s, 1, "exe", delta=-2), "cache hit did not republish"),
-        ("hit EXE earlier mtime", lambda s: touch(s, 1, "exe", delta=-3), "cache hit did not republish"),
         ("hit cache mtime", lambda s: touch(s, 1, "cache", delta=10**9), "cache hit changed cache metadata"),
     )):
         target = root / f"state-{index}"
@@ -731,7 +865,8 @@ def check_snapshots(root, receipt, verify):
         edit(target, "summary.json", change)
         rejects(f"C124 {label}", lambda: verify.verify(target, REPO), message)
 
-    hit_receipt = root / "hit-with-preserved-mtime"
+    hit = root / "hit-with-preserved-mtime"
+    hit_receipt = hit / "receipt"
     shutil.copytree(receipt, hit_receipt)
     summary = load(hit_receipt / "summary.json")
     success = load(hit_receipt / "success.json")
@@ -757,15 +892,41 @@ def check_snapshots(root, receipt, verify):
     require(second["exe_sha256"] == first["exe_sha256"] and second["exe"]["mtime_ns"] == first["exe"]["mtime_ns"]
             and second["exe"]["inode"] != first["exe"]["inode"] and second != first, "C128 replacement metadata")
     rows = summary["records"]
-    rows[0]["after"] = rows[1]["before"] = first
-    rows[1]["after"] = second
-    for row in rows[2:]:
-        row["before"] = row["after"] = second
-    write(hit_receipt / "summary.json", summary)
+
+    def record_hit(before, after):
+        rows[0]["after"] = rows[1]["before"] = before
+        rows[1]["after"] = after
+        for row in rows[2:]:
+            row["before"] = row["after"] = after
+        write(hit_receipt / "summary.json", summary)
+
+    record_hit(first, second)
     result = cli(hit_receipt, REPO, "--raw")
     require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True,
             f"C128 preserved-mtime hit not verified: {result.stderr!r}")
     print("C124/C128 same-byte copy and rename: mtime preserved, inode changed, raw hit exit 0")
+    bundle = pack_verified(hit, verify)
+    stamp = second["exe"]["mtime_ns"] + 2 * 10**9
+    os.utime(output, ns=(stamp, stamp))
+    touched, _ = probe.state(cli_dir, output)
+    require(touched["exe"]["inode"] == second["exe"]["inode"]
+            and touched["exe"]["mtime_ns"] > second["exe"]["mtime_ns"]
+            and touched["exe_sha256"] == second["exe_sha256"]
+            and touched["cache_metadata"] == second["cache_metadata"], "C124 mtime-only fixture")
+    record_hit(second, touched)
+    for target, options in ((hit_receipt, ["--raw"]), (bundle, ["--trusted-index-sha256"])):
+        if target == bundle:
+            shutil.copyfile(hit_receipt / "summary.json", bundle / "summary.json")
+            reindex(bundle, "summary.json")
+            options.append(sha(bundle / "index.json"))
+        result = cli(target, REPO, *options)
+        require(result.returncode == 1 and not result.stdout and b"cache hit did not republish EXE" in result.stderr,
+                f"C124 mtime-only {options[0]}: {result.stderr!r}")
+    print("C124 only advance EXE mtime by 2 s: inode unchanged, raw and verified archive exit 1")
+    record_hit(second, second)
+    rejects("C124 hit without EXE replacement", lambda: verify.verify(hit_receipt, REPO), "cache hit did not republish")
+
+    record_hit(first, second)
     shutil.copy2(artifact, replacement)
     replacement.replace(output)
     replaced, _ = probe.state(cli_dir, output)
@@ -811,7 +972,7 @@ def check_sdk_count(root, receipt, verify):
     entry = {"name": "zz-review-44.tbd", "sha256": sha_bytes(b"SDK inventory fixture")}
     rewrite_identity(target, load(target / "summary.json"), lambda identity: inventory(identity).append(entry))
     require(verify.verify(target, REPO)["complete"] is True, "valid SDK inventory growth")
-    print("C130 schema 2 SDK: 1031 valid ordered files passed")
+    print(f"C130 schema {SCHEMA} SDK: 1031 valid ordered files passed")
     for label, change, message in (
         ("path traversal", lambda rows: rows[-1].update(name="../invalid"), "invalid or duplicate SDK inventory name"),
         ("out of order", lambda rows: rows.insert(0, rows.pop()), "SDK inventory order"),
@@ -844,6 +1005,9 @@ def main():
         check_echo(root, verify_step)
         check_snapshots(root, current, verify)
         check_sdk_count(root, current, verify)
+        check_schema_compatibility(root, current)
+        check_log_line_endings(root, current, verify)
+        check_long_lines(root, current, verify)
 
         owned = root / "owned"
         (owned / "work").mkdir(parents=True)

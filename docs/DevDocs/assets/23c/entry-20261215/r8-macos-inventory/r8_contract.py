@@ -31,7 +31,8 @@ DOMAIN = "xiao.obfuscation.v1"
 POLICY = "23c-128x-64MiB-300s-1GiB-v1"
 PIPELINE = "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1"
 TARGET = "triple=aarch64-apple-darwin;pointer_width=64;endian=Little;format=MachO"
-SCHEMA = 2
+MTIME_SCHEMA = 2
+SCHEMA = 3
 REQUEST_ENV = "XIAO_R8_MACOS_REQUEST_ID"
 PRELOAD = "cli/ts/r8-macos-request-id.ts"
 CORE_BUILD_PREFIX = "R8 core build: "
@@ -53,8 +54,10 @@ MAX_LOOKUPS = 65_536
 FILE_LIMIT = 1024**2
 LOG_LIMIT = 128 * 1024
 LOG_BLOCK = LOG_LIMIT // 2
+LOG_PREFIX_LIMIT = 64
 EXCERPT_MARKER = b"\n[... log excerpt ...]\n"
 COLOR = re.compile(rb"\x1b\[[0-9;]*m")
+PARTIAL_COLOR = re.compile(rb"\x1b(?:\[[0-9;]*)?\Z")
 LOG_ERROR = re.compile(rb"^[ \t]*error(?:\[|:)", re.M)
 KEY_BEGIN = b"-----BEGIN "
 KEY_PREFIX = re.compile(rb"-----BEGIN ([A-Z0-9 ]*-{0,4})\Z")
@@ -73,9 +76,9 @@ STRUCTURED_LOGS = ("setup/tools.txt", "probe.log", "verify.log")
 LOG_RECORDS = {
     "setup/prepare.log": (("startup", rb"SDK startup object probe: "),),
     "setup/bun-install.log": (("bun", rb"bun install "), ("installed", rb"\d+ packages? installed \[")),
-    "setup/core-build.log": (("compiled", rb" +Compiling xiao-driver "), ("finished", rb" +Finished "),
+    "setup/core-build.log": (("compiled", rb"Compiling xiao-driver "), ("finished", rb"Finished \x60"),
                              ("core", CORE_BUILD_PREFIX.encode())),
-    "setup/runtime-build.log": (("compiled", rb" +Compiling xiao-runtime "), ("finished", rb" +Finished ")),
+    "setup/runtime-build.log": (("compiled", rb"Compiling xiao-runtime "), ("finished", rb"Finished \x60")),
 }
 CASE_FILES = tuple(f"cases/{case}.{suffix}" for case in CASES for suffix in (
     "stdout.log", "stderr.log", "rss.json", "run.stdout.log", "run.stderr.log",
@@ -214,6 +217,7 @@ def core_record(path, manifest_bytes):
 
 
 def log_record_kind(name, line):
+    line = line.lstrip(b" \t")
     return next((kind for kind, prefix in LOG_RECORDS.get(name, ()) if re.match(prefix, line)), None)
 
 
@@ -227,6 +231,25 @@ def checked_log_records(name, records, legacy):
     return b"".join(line.encode("utf-8").removesuffix(b"\n") + b"\n" for _, line in records)
 
 
+def long_line_prefix(prefix, escape, part):
+    data = escape + part
+    pending = PARTIAL_COLOR.search(data)
+    escape = b""
+    if pending:
+        escape = pending[0][:2]
+        data = data[:pending.start()]
+    prefix = (prefix + COLOR.sub(b"", data)).lstrip(b" \t")
+    # Bun's package count is the only variable-length token in these prefixes.
+    prefix = re.sub(rb"^[0-9]+", b"1", prefix)
+    return prefix[:LOG_PREFIX_LIMIT], escape
+
+
+def require_lf(data, name):
+    if b"\r" in data:
+        ending = "CRLF" if b"\r\n" in data else "CR"
+        raise ValueError(f"{name}: {ending} in receipt; expected LF (see README.md for refreshing macos-v1)")
+
+
 def scan_log(path, name, *, successful, legacy=False):
     """Read the full log once, retaining its bounded excerpt and semantic records."""
     digest = hashlib.sha256()
@@ -234,8 +257,10 @@ def scan_log(path, name, *, successful, legacy=False):
     head, tail, key_tail = bytearray(), bytearray(), b""
     records = {}
     line_start = True
+    prefix, escape = b"", b""
     with path.open("rb") as handle:
-        for part in iter(lambda: handle.readline(LOG_BLOCK), b""):
+        for part in iter(lambda: handle.readline(LOG_BLOCK + 1), b""):
+            require_lf(part, name)
             digest.update(part)
             window = key_tail + part
             reject_keys(window, name)
@@ -249,21 +274,23 @@ def scan_log(path, name, *, successful, legacy=False):
             tail.extend(part)
             del tail[:-LOG_BLOCK]
 
-            if line_start and successful:
-                clean = COLOR.sub(b"", part)
-                require(LOG_ERROR.match(clean) is None, f"{name}: error diagnostic in full log")
-                kind = log_record_kind(name, clean)
-                truncated = len(part) == LOG_BLOCK and not part.endswith(b"\n")
-                if truncated:
-                    # A long ordinary line is skipped. Fail closed if its leading
-                    # token could still be a diagnostic or required record.
-                    start = clean.lstrip(b" \t")
-                    require(kind is None and len(start) >= 32 and b"\x1b" not in start[:32],
-                            f"{name}: oversized diagnostic or semantic log line")
-                if kind is not None:
-                    require(kind not in records, f"{name}: duplicate semantic log record: {kind}")
-                    records[kind] = [size, part.decode("utf-8")]
+            if successful:
+                if line_start and len(part) <= LOG_BLOCK:
+                    clean = COLOR.sub(b"", part)
+                    require(LOG_ERROR.match(clean) is None, f"{name}: error diagnostic in full log")
+                    kind = log_record_kind(name, clean)
+                    if kind is not None:
+                        require(kind not in records, f"{name}: duplicate semantic log record: {kind}")
+                        records[kind] = [size, part.decode("utf-8")]
+                # A long line is only significant if its first token is a
+                # diagnostic or a required record. Keep looking past whitespace.
+                elif len(prefix) < LOG_PREFIX_LIMIT:
+                    prefix, escape = long_line_prefix(prefix, escape, part)
+                    require(LOG_ERROR.match(prefix) is None, f"{name}: error diagnostic in full log")
+                    require(log_record_kind(name, prefix) is None, f"{name}: oversized semantic log line")
             line_start = part.endswith(b"\n")
+            if line_start:
+                prefix, escape = b"", b""
             size += len(part)
 
     selected = list(records.values())
