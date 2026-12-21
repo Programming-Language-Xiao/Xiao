@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tracemalloc
 from pathlib import Path, PurePosixPath
 
 sys.dont_write_bytecode = True
@@ -239,12 +240,15 @@ def fixture(root, verify):
                 state.update(exe=None, cache_metadata={})
                 continue
             published = index > 1 or (index == 1 and side == "after")
-            state["exe"] = {"type": "file", "bytes": exe_size, "mtime_ns": mtime + 2 if published else mtime}
+            state["exe"] = {"type": "file", "bytes": exe_size, "inode": 200, "ctime_ns": mtime + 2 if published else mtime,
+                            "mtime_ns": mtime + 2 if published else mtime}
             state["cache_metadata"] = {
-                name: {"type": "directory", "mtime_ns": mtime} for name in [".", *state["cache_dirs"]]
+                name: {"type": "directory", "inode": 100 + i, "mtime_ns": mtime, "ctime_ns": mtime}
+                for i, name in enumerate([".", *state["cache_dirs"]])
             } | {
-                name: {"type": "file", "mtime_ns": mtime, "bytes": exe_size if name.endswith("artifact")
-                       else (receipt / "success.json").stat().st_size} for name in state["cache_files"]
+                name: {"type": "file", "inode": 110 + i, "mtime_ns": mtime, "ctime_ns": mtime,
+                       "bytes": exe_size if name.endswith("artifact") else (receipt / "success.json").stat().st_size}
+                for i, name in enumerate(state["cache_files"])
             }
         progress.append(f"{case} {row['exit']} {row['seconds']} {row['rss_peak_bytes']} {req}")
     (receipt / "probe.log").write_bytes(("\n".join(progress) + "\n").encode())
@@ -457,21 +461,109 @@ def check_autocrlf(root):
 
     git("config", "core.autocrlf", "true")
     git("config", "core.safecrlf", "false")
-    git("read-tree", ARCHIVE_COMMIT)
-    names = git("ls-tree", "-rz", "--name-only", ARCHIVE_COMMIT, "--", f"{ASSETS}/macos-v1/")
-    files = names.decode().rstrip("\0").split("\0")
+    git("sparse-checkout", "set", "--no-cone", f"/{ASSETS}/")
+    git("switch", "--quiet", "--detach", ARCHIVE_COMMIT)
+    files = git("ls-files", "-z", "--", f"{ASSETS}/macos-v1").decode().rstrip("\0").split("\0")
     require(len(files) == 49, "fixed archived file count")
-    git("checkout-index", "--force", "-z", "--stdin", input=names)
     suspect = target / ASSETS / "macos-v1"
-    require(b"\r\n" in (suspect / "index.json").read_bytes() and cli(suspect, target).returncode == 1,
-            "C120 autocrlf pre-fix control did not fail")
-    shutil.copyfile(HERE / ".gitattributes", target / ASSETS / ".gitattributes")
-    git("checkout-index", "--force", "-z", "--stdin", input=names)
+    require(b"\r\n" in (suspect / "index.json").read_bytes(), "C120 old checkout must contain CRLF")
+    git("switch", "--quiet", "--detach", "54c7629f")
+    upgraded = cli(suspect, target)
+    require(upgraded.returncode == 1 and b"CRLF in receipt" in upgraded.stderr and b"README.md" in upgraded.stderr,
+            "C126 upgraded autocrlf checkout did not report the refresh hint")
+
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    refresh = [shlex.split(line) for line in readme.splitlines()
+               if line.startswith(("git diff --cached", "git diff --exit-code", "git rm --cached",
+                                   "git restore --source=HEAD", "git ls-files --eol --"))]
+    require(len(refresh) == 5, "README receipt refresh commands")
+    sample = suspect / "setup/source.json"
+    original = sample.read_bytes()
+    sample.write_bytes(original + b"edited evidence\n")
+    result = checked(["git", "-C", str(target), *refresh[1][1:]])
+    require(result.returncode == 1, "README refresh guard accepted changed evidence content")
+    sample.write_bytes(original)
+    for _, *args in refresh:
+        eol = git(*args)
+    require(sum(b"w/lf" in line or b"w/none" in line for line in eol.splitlines()) == 49
+            and b"w/crlf" not in eol, "README refresh left CRLF")
     for name in files:
         require((target / name).read_bytes() == git_blob(REPO, name, ARCHIVE_COMMIT), name)
     result = cli(suspect, target)
     require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr.decode(errors="replace"))
-    print("C120 core.autocrlf=true: pre-fix exit 1; 49 byte-identical files and archive exit 0 with attributes")
+    print("C126 core.autocrlf=true upgrade: exit 1 with refresh hint; README refresh restored 49 original files, exit 0")
+    fresh = root / "fresh-files"
+    fresh.mkdir()
+    names = b"\0".join(name.encode() for name in files) + b"\0"
+    git("checkout-index", f"--prefix={fresh.as_posix()}/", "-z", "--stdin", input=names)
+    require(all((fresh / name).read_bytes() == (target / name).read_bytes() for name in files)
+            and cli(fresh / ASSETS / "macos-v1", target).returncode == 0,
+            "C120 checkout with attributes")
+
+
+def archive_env(verify, ref="refs/heads/main"):
+    return {**{f"{phase.upper()}_OUTCOME": "success" for phase in STEPS},
+            "GITHUB_SHA": "1" * 40, "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF": ref,
+            "GITHUB_REPOSITORY": verify.ARCHIVE_RUN["repository"], "GITHUB_RUN_ID": "90001",
+            "GITHUB_RUN_ATTEMPT": "1", "RUNNER_OS": "macOS", "RUNNER_ARCH": "ARM64"}
+
+
+def check_archive_refs(root, bundle):
+    for index, (ref, expected) in enumerate((
+        ("refs/heads/main", 0), ("refs/heads/r8/recapture", 0), ("refs/tags/recapture", 1),
+        ("refs/heads/r8//recapture", 1), ("refs/heads/bad..branch", 1), ("refs/heads/-branch", 1),
+        ("refs/heads/HEAD", 1),
+    )):
+        target = root / f"branch-{index}"
+        shutil.copytree(bundle, target)
+        edit(target, "ci.json", lambda ci: ci.update(ref=ref))
+        reindex(target, "ci.json")
+        result = cli(target, REPO, "--trusted-index-sha256", sha(target / "index.json"))
+        require(result.returncode == expected and (parse_json(result.stdout)["complete"] is True if expected == 0
+                else not result.stdout and b"invalid CI branch ref" in result.stderr), f"{ref}: {result.stderr!r}")
+        print(f"C127 {ref}: archive exit {result.returncode}")
+
+
+def large_build_log(path, raw, size, *, middle_compile=False, middle_error=False, omit_compile=False):
+    lines = raw.splitlines(keepends=True)
+    compiled = [line for line in lines if b"Compiling" in line and b"xiao-driver v" in line]
+    require(len(compiled) == 1, "unique compile fixture")
+    index = lines.index(compiled[0])
+    if middle_compile or omit_compile:
+        lines.pop(index)
+    else:
+        index += 1
+    head, tail = b"".join(lines[:index]), b"".join(lines[index:])
+    block = b"p" * (64 * 1024)
+
+    def pad(out, end):
+        remaining = end - out.tell() - 1
+        require(remaining >= 0, "oversized log fixture records")
+        while remaining:
+            length = min(len(block), remaining)
+            out.write(block[:length])
+            remaining -= length
+        out.write(b"\n")
+
+    with path.open("wb") as out:
+        out.write(head)
+        pad(out, size // 2)
+        if middle_compile:
+            out.write(compiled[0])
+        if middle_error:
+            out.write(b"\x1b[31merror:\x1b[0m synthetic failure in the middle of Cargo output\n")
+        pad(out, size - len(tail))
+        out.write(tail)
+    require(path.stat().st_size == size, "long log fixture size")
+
+
+def allocation_peak(action):
+    tracemalloc.start()
+    try:
+        result = action()
+        return result, tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
 
 
 def check_excerpts(root, receipt, verify):
@@ -480,31 +572,32 @@ def check_excerpts(root, receipt, verify):
     shutil.copytree(receipt, raw)
     path = raw / CORE_LOG
     before = path.read_bytes()
-    pad = FILE_LIMIT - len(before)
-    require(pad > 1, "fixture already oversized")
-    split = before.index(CORE_BUILD_PREFIX.encode())
-    path.write_bytes(before[:split] + b"p" * (pad - 1) + b"\n" + before[split:])
+    large_build_log(path, before, FILE_LIMIT, middle_compile=True)
     result = cli(raw, REPO, "--raw", "--output", str(raw / "verification.json"))
     require(result.returncode == 0, result.stderr.decode(errors="replace"))
     (raw / "verify.log").write_bytes(result.stdout.replace(b"\r\n", b"\n"))
     proof = parse_json(result.stdout)
     entry = proof["log_excerpts"][CORE_LOG]
-    require(entry["bytes"] == FILE_LIMIT and entry["sha256"] == sha(path), "raw log ledger")
-    env = {f"{phase.upper()}_OUTCOME": "success" for phase in STEPS}
-    env.update(GITHUB_SHA="1" * 40, GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_REF=verify.ARCHIVE_RUN["ref"],
-               GITHUB_REPOSITORY=verify.ARCHIVE_RUN["repository"], GITHUB_RUN_ID="90001", GITHUB_RUN_ATTEMPT="1",
-               RUNNER_OS="macOS", RUNNER_ARCH="ARM64")
+    require(entry["bytes"] == FILE_LIMIT and entry["sha256"] == sha(path) and entry["full_scan_passed"] is True
+            and entry["records"][0][0] == FILE_LIMIT // 2 and "Compiling" in entry["records"][0][1], "raw log ledger")
+    env = archive_env(verify)
     (raw / "unbound.log").write_bytes(b"this file must not be archived\n")
     collect(capture, env)
     bundle = capture / "upload"
     index_digest = sha(bundle / "index.json")
     require(verify.verify_archive(bundle, REPO, index_digest) == proof and not (bundle / "unbound.log").exists(),
             "packaged result differs from raw verification")
-    require((bundle / CORE_LOG).stat().st_size == LOG_LIMIT + len(EXCERPT_MARKER), "log excerpt size")
-    print(f"C122 {FILE_LIMIT}-byte raw log: exit 0; {LOG_LIMIT + len(EXCERPT_MARKER)}-byte verified archive excerpt")
+    excerpt_size = LOG_LIMIT + len(EXCERPT_MARKER)
+    require((bundle / CORE_LOG).stat().st_size == excerpt_size
+            and b"Compiling " + b"xiao-driver" not in verify.COLOR.sub(b"", (bundle / CORE_LOG).read_bytes()),
+            "compile line must only occur in the omitted middle")
+    print(f"C122/C125 {FILE_LIMIT}-byte raw log, required line in middle: raw and archive exit 0, excerpt={excerpt_size} B")
+    check_archive_refs(root, bundle)
 
     for kind, message in (("size", "invalid excerpt ledger"), ("original digest", "CI verification receipt"),
-                          ("marker", "invalid excerpt length or marker"), ("missing ledger", "unindexed log excerpt")):
+                          ("marker", "invalid excerpt length or marker"), ("missing ledger", "unindexed log excerpt"),
+                          ("not scanned", "invalid excerpt ledger"), ("missing record", "semantic log records"),
+                          ("shifted visible record", "differs from visible excerpt")):
         target = root / f"excerpt-{kind}"
         shutil.copytree(bundle, target)
         ci = load(target / "ci.json")
@@ -515,6 +608,12 @@ def check_excerpts(root, receipt, verify):
             record["sha256"] = "f" * 64
         elif kind == "missing ledger":
             ci["log_excerpts"].clear()
+        elif kind == "not scanned":
+            record["full_scan_passed"] = False
+        elif kind == "missing record":
+            record["records"].pop(0)
+        elif kind == "shifted visible record":
+            record["records"][-2][0] -= 1
         else:
             replace_bytes(target, CORE_LOG, EXCERPT_MARKER, b" " * len(EXCERPT_MARKER))
             record["excerpt_sha256"] = sha(target / CORE_LOG)
@@ -528,6 +627,51 @@ def check_excerpts(root, receipt, verify):
     rejects("private key in selected log", lambda: collect(capture, env), "private key")
     path.write_bytes(before + EXCERPT_MARKER)
     rejects("C122 excerpt marker in raw log", lambda: verify.verify(raw, REPO), "unexpected excerpt marker")
+
+    for label, options, message in (
+        ("middle error", {"middle_error": True}, "error diagnostic in full log"),
+        ("missing compile line", {"omit_compile": True}, "semantic log records"),
+    ):
+        failed = root / label.replace(" ", "-")
+        failed_raw = failed / "receipt"
+        shutil.copytree(receipt, failed_raw)
+        large_build_log(failed_raw / CORE_LOG, before, FILE_LIMIT, **options)
+        result = cli(failed_raw, REPO, "--raw", "--output", str(failed_raw / "verification.json"))
+        require(result.returncode == 1 and not result.stdout and message.encode() in result.stderr
+                and not (failed_raw / "verification.json").exists(), f"{label}: {result.stderr!r}")
+        write(failed_raw / "verification.json", proof)
+        (failed_raw / "verify.log").write_bytes(json_bytes(proof))
+        rejects(f"C125 {label} during successful packaging", lambda: collect(failed, env), message)
+        require(not (failed / "upload").exists(), "failed packaging produced a successful artifact")
+        (failed_raw / "verification.json").unlink()
+        (failed_raw / "verify.log").write_bytes(result.stderr.replace(b"\r\n", b"\n"))
+        collect(failed, env | {"VERIFY_OUTCOME": "failure"})
+        failed_bundle = failed / "upload"
+        # Even reindexing the failed artifact with a fabricated success outcome
+        # cannot turn an unverified excerpt into a successful receipt.
+        edit(failed_bundle, "ci.json", lambda ci: ci["outcomes"].update(verify="success"))
+        write(failed_bundle / "verification.json", proof)
+        reindex(failed_bundle, "ci.json", "verification.json")
+        rejects(f"C125 {label} in archive without full scan", lambda: verify.verify_archive(
+            failed_bundle, REPO, sha(failed_bundle / "index.json")), "invalid excerpt ledger")
+        print(f"C125 {label}: raw exit 1")
+
+    large = root / "32mib-build"
+    large_raw = large / "receipt"
+    shutil.copytree(receipt, large_raw)
+    large_build_log(large_raw / CORE_LOG, before, 32 * FILE_LIMIT, middle_compile=True)
+    result, raw_peak = allocation_peak(lambda: verify.verify(large_raw, REPO))
+    require(result["complete"] is True and result["log_excerpts"][CORE_LOG]["bytes"] == 32 * FILE_LIMIT,
+            "large log was not verified in full")
+    write(large_raw / "verification.json", result)
+    (large_raw / "verify.log").write_bytes(json_bytes(result))
+    _, pack_peak = allocation_peak(lambda: collect(large, env))
+    require(max(raw_peak, pack_peak) < 4 * FILE_LIMIT, f"C129 Python allocation peaks: {raw_peak}/{pack_peak} B")
+    large_bundle = large / "upload"
+    require((large_bundle / CORE_LOG).stat().st_size == excerpt_size
+            and verify.verify_archive(large_bundle, REPO, sha(large_bundle / "index.json")) == result,
+            "32 MiB archive verification")
+    print(f"C129 32 MiB log: Python tracemalloc peaks raw={raw_peak} B pack={pack_peak} B, excerpt={excerpt_size} B")
 
     partial = root / "partial"
     (partial / "receipt/setup").mkdir(parents=True)
@@ -562,20 +706,23 @@ def check_echo(root, verify_step):
 
 
 def check_snapshots(root, receipt, verify):
-    def touch(summary, case, node, *, kind=None, delta=0):
+    def touch(summary, case, node, *, kind=None, field="mtime_ns", delta=0):
         state = summary["records"][case]["after"]
         item = state["exe"] if node == "exe" else next(
             item for path, item in state["cache_metadata"].items() if path.endswith("/success.json"))
         if kind is not None:
             item["type"] = kind
-        item["mtime_ns"] += delta
+        item[field] += delta
 
     for index, (label, change, message) in enumerate((
         ("reject EXE mtime", lambda s: touch(s, -1, "exe", delta=10**9), "rejection changed EXE/cache metadata"),
         ("reject EXE symlink", lambda s: touch(s, -1, "exe", kind="symlink"), "invalid node type"),
+        ("reject same-byte EXE replacement", lambda s: touch(s, -1, "exe", field="inode", delta=1), "rejection changed EXE/cache metadata"),
         ("reject cache mtime", lambda s: touch(s, -1, "cache", delta=10**9), "rejection changed EXE/cache metadata"),
+        ("reject same-byte cache replacement", lambda s: touch(s, -1, "cache", field="inode", delta=1), "rejection changed EXE/cache metadata"),
+        ("reject cache ctime", lambda s: touch(s, -1, "cache", field="ctime_ns", delta=1), "rejection changed EXE/cache metadata"),
         ("reject cache directory in place of file", lambda s: touch(s, -1, "cache", kind="directory"), "invalid node type"),
-        ("hit EXE unchanged mtime", lambda s: touch(s, 1, "exe", delta=-2), "cache hit did not republish"),
+        ("hit EXE unchanged inode and mtime", lambda s: touch(s, 1, "exe", delta=-2), "cache hit did not republish"),
         ("hit EXE earlier mtime", lambda s: touch(s, 1, "exe", delta=-3), "cache hit did not republish"),
         ("hit cache mtime", lambda s: touch(s, 1, "cache", delta=10**9), "cache hit changed cache metadata"),
     )):
@@ -584,26 +731,60 @@ def check_snapshots(root, receipt, verify):
         edit(target, "summary.json", change)
         rejects(f"C124 {label}", lambda: verify.verify(target, REPO), message)
 
+    hit_receipt = root / "hit-with-preserved-mtime"
+    shutil.copytree(receipt, hit_receipt)
+    summary = load(hit_receipt / "summary.json")
+    success = load(hit_receipt / "success.json")
     probe = script("probe-macos-r8")
     cli_dir = root / "state-disk"
-    cache_dir = cli_dir / ".xiao-cache"
+    cache_dir = cli_dir / ".xiao-cache" / DOMAIN / success["key"]
     cache_dir.mkdir(parents=True)
     output = cli_dir / "sub-iterator"
     payload = (receipt / "identity.json").read_bytes()
     binary = MACHO_HEADER + probe.MAGIC + len(payload).to_bytes(8, "little") + payload + sha_bytes(payload).encode()
     output.write_bytes(binary)
-    (cache_dir / "artifact").write_bytes(binary)
+    timestamp = 1_797_800_000_000_000_000
+    os.utime(output, ns=(timestamp, timestamp))
+    artifact = cache_dir / "artifact"
+    shutil.copy2(output, artifact)
+    write(hit_receipt / "success.json", success | {"exe_sha256": sha_bytes(binary)})
+    shutil.copyfile(hit_receipt / "success.json", cache_dir / "success.json")
     first, _ = probe.state(cli_dir, output)
     replacement = cli_dir / "replacement"
-    replacement.write_bytes(binary)
+    shutil.copy2(artifact, replacement)
+    replacement.replace(output)
+    second, _ = probe.state(cli_dir, output)
+    require(second["exe_sha256"] == first["exe_sha256"] and second["exe"]["mtime_ns"] == first["exe"]["mtime_ns"]
+            and second["exe"]["inode"] != first["exe"]["inode"] and second != first, "C128 replacement metadata")
+    rows = summary["records"]
+    rows[0]["after"] = rows[1]["before"] = first
+    rows[1]["after"] = second
+    for row in rows[2:]:
+        row["before"] = row["after"] = second
+    write(hit_receipt / "summary.json", summary)
+    result = cli(hit_receipt, REPO, "--raw")
+    require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True,
+            f"C128 preserved-mtime hit not verified: {result.stderr!r}")
+    print("C124/C128 same-byte copy and rename: mtime preserved, inode changed, raw hit exit 0")
+    shutil.copy2(artifact, replacement)
+    replacement.replace(output)
+    replaced, _ = probe.state(cli_dir, output)
+    require(replaced["exe_sha256"] == second["exe_sha256"] and replaced["exe"]["mtime_ns"] == second["exe"]["mtime_ns"]
+            and replaced["exe"]["inode"] != second["exe"]["inode"], "C128 preserved-mtime rejection fixture")
+    rows[-1]["after"] = replaced
+    write(hit_receipt / "summary.json", summary)
+    result = cli(hit_receipt, REPO, "--raw")
+    require(result.returncode == 1 and not result.stdout and b"rejection changed EXE/cache metadata" in result.stderr,
+            f"C128 rejection replacement: {result.stderr!r}")
+    print("C128 same-byte copy and rename during rejection: raw exit 1")
+    shutil.copy2(artifact, replacement)
     stamp = output.stat().st_mtime_ns + 10**9
     os.utime(replacement, ns=(stamp, stamp))
     replacement.replace(output)
-    second, _ = probe.state(cli_dir, output)
-    require(second["exe_sha256"] == first["exe_sha256"] and second["exe"]["mtime_ns"] > first["exe"]["mtime_ns"]
-            and second != first, "C124 same-byte replacement was not visible")
-    print("C124 same-byte EXE replacement changed real snapshot mtime")
-    for path in (output, cache_dir / "artifact"):
+    third, _ = probe.state(cli_dir, output)
+    require(third["exe_sha256"] == second["exe_sha256"] and third["exe"]["mtime_ns"] > second["exe"]["mtime_ns"]
+            and third != second, "C124 same-byte replacement was not visible")
+    for path in (output, artifact):
         old = root / f"symlink-target-{path.name}"
         path.rename(old)
         try:
@@ -619,6 +800,31 @@ def check_snapshots(root, receipt, verify):
             if path.is_symlink():
                 path.unlink()
             old.rename(path)
+
+
+def check_sdk_count(root, receipt, verify):
+    target = root / "sdk-size"
+    shutil.copytree(receipt, target)
+    def inventory(identity):
+        return identity["runtime_link_inputs"]["sdk_crt_search_inputs"][1]["files"]
+
+    entry = {"name": "zz-review-44.tbd", "sha256": sha_bytes(b"SDK inventory fixture")}
+    rewrite_identity(target, load(target / "summary.json"), lambda identity: inventory(identity).append(entry))
+    require(verify.verify(target, REPO)["complete"] is True, "valid SDK inventory growth")
+    print("C130 schema 2 SDK: 1031 valid ordered files passed")
+    for label, change, message in (
+        ("path traversal", lambda rows: rows[-1].update(name="../invalid"), "invalid or duplicate SDK inventory name"),
+        ("out of order", lambda rows: rows.insert(0, rows.pop()), "SDK inventory order"),
+        ("invalid digest", lambda rows: rows[-1].update(sha256="invalid"), "invalid SDK inventory file record"),
+    ):
+        trial = root / f"sdk-{label}"
+        shutil.copytree(target, trial)
+        rewrite_identity(trial, load(trial / "summary.json"), lambda identity: change(inventory(identity)))
+        rejects(f"C130 SDK {label}", lambda: verify.verify(trial, REPO), message)
+    historical = root / "legacy-sdk-size"
+    shutil.copytree(ORIGINAL, historical)
+    rewrite_identity(historical, load(historical / "summary.json"), lambda identity: inventory(identity).append(entry))
+    rejects("C130 legacy count change", lambda: verify.verify(historical, REPO), "1030 files")
 
 
 def main():
@@ -637,6 +843,7 @@ def main():
         check_excerpts(root, current, verify)
         check_echo(root, verify_step)
         check_snapshots(root, current, verify)
+        check_sdk_count(root, current, verify)
 
         owned = root / "owned"
         (owned / "work").mkdir(parents=True)

@@ -10,13 +10,14 @@ from pathlib import Path, PurePosixPath
 
 sys.dont_write_bytecode = True
 
-from r8_contract import (BATCH, CANDIDATE, CASES, CLI_FLAGS, CLI_TIMEOUT, CORE_BUILD_PREFIX, DATA,
-                         DOMAIN, EXCERPT_MARKER, EXPECTED_CODE, FILE_LIMIT, FIXED, HEAD, LOG_LIMIT,
-                         LOGS, MANIFEST, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, PIPELINE, POLICY, PRELOAD,
-                         RECIPE, RSS_INTERVAL, SAMPLE, SCHEMA, SETUP_LOGS, STEPS, TARGET, TOOL_OVERRIDES,
-                         UPSTREAM, archive_sha, check_manifests, excerpt_log, git_blob, is_absolute_path,
+from r8_contract import (BATCH, CANDIDATE, CASES, CLI_FLAGS, CLI_TIMEOUT, COLOR, CORE_BUILD_PREFIX,
+                         DATA, DOMAIN, EXCERPT_MARKER, EXPECTED_CODE, FILE_LIMIT, FIXED, HEAD,
+                         LOG_BLOCK, LOG_ERROR, LOG_LIMIT, LOGS, MANIFEST, MAX_BYTES, MAX_DEPTH,
+                         MAX_ENTRIES, PIPELINE, POLICY, PRELOAD, RECIPE, RSS_INTERVAL, SAMPLE,
+                         SCHEMA, SETUP_LOGS, STEPS, STRUCTURED_LOGS, TARGET, TOOL_OVERRIDES, UPSTREAM,
+                         archive_sha, check_manifests, checked_log_records, git_blob, is_absolute_path,
                          is_sha, json_bytes, load, parse_json, reject_keys, request_id, require,
-                         require_unoptimized, sha, sha_bytes, write)
+                         require_unoptimized, scan_log, sha, sha_bytes, write)
 
 HERE = Path(__file__).resolve().parent
 CI_FIELDS = {
@@ -68,6 +69,8 @@ def bounded(path):
 def check_artifact(receipt):
     require(receipt.is_dir() and not receipt.is_symlink(), "receipt must be a directory")
     raw_index = bounded(receipt / "index.json")
+    lf_hint = "CRLF in receipt; see README.md for refreshing macos-v1 in an existing checkout"
+    require(b"\r\n" not in raw_index, f"index.json: {lf_hint}")
     index = parse_json(raw_index)
     expected = {*DATA, *LOGS, "verification.json", "ci.json"}
     files = {path.relative_to(receipt).as_posix() for path in receipt.rglob("*")
@@ -76,6 +79,7 @@ def check_artifact(receipt):
             "missing, unindexed or unexpected artifact file")
     for name, meta in index.items():
         data = bounded(receipt / name)
+        require(b"\r\n" not in data, f"{name}: {lf_hint}")
         same(meta, {"bytes": len(data), "sha256": sha_bytes(data)}, f"artifact digest: {name}")
     ci = load(receipt / "ci.json")
     require(isinstance(ci, dict) and set(ci) == set(ARCHIVE_RUN), "CI fields")
@@ -84,10 +88,46 @@ def check_artifact(receipt):
     return ci, sha_bytes(raw_index)
 
 
-def read_logs(receipt, archived_excerpts):
+def check_excerpt(name, data, entry, legacy):
+    require(isinstance(entry, dict) and set(entry) == {
+        "bytes", "sha256", "excerpt_sha256", "full_scan_passed", "records",
+    } and type(entry["bytes"]) is int and entry["bytes"] > LOG_LIMIT and is_sha(entry["sha256"])
+            and entry["excerpt_sha256"] == sha_bytes(data) and entry["full_scan_passed"] is True
+            and isinstance(entry["records"], list), f"{name}: invalid excerpt ledger")
+    require(len(data) == LOG_LIMIT + len(EXCERPT_MARKER)
+            and data[LOG_BLOCK:LOG_BLOCK + len(EXCERPT_MARKER)] == EXCERPT_MARKER
+            and data.count(EXCERPT_MARKER) == 1, f"{name}: invalid excerpt length or marker")
+    size = entry["bytes"]
+    head, tail = data[:LOG_BLOCK], data[-LOG_BLOCK:]
+    visible = (head.rpartition(b"\n")[0], tail.partition(b"\n")[2])
+    require(not any(LOG_ERROR.search(COLOR.sub(b"", part)) for part in visible),
+            f"{name}: error diagnostic in log excerpt")
+    end = 0
+    for record in entry["records"]:
+        require(isinstance(record, list) and len(record) == 2 and type(record[0]) is int
+                and isinstance(record[1], str), f"{name}: invalid semantic log record")
+        offset, text = record
+        line = text.encode("utf-8")
+        end_of_line = offset + len(line)
+        require(end <= offset < end_of_line <= size and len(line) <= LOG_BLOCK and
+                b"\n" not in line.removesuffix(b"\n") and (line.endswith(b"\n") or end_of_line == size),
+                f"{name}: invalid semantic log record offset or length")
+        for start, part in ((0, head), (size - LOG_BLOCK, tail)):
+            left, right = max(offset, start), min(end_of_line, start + LOG_BLOCK)
+            if left < right:
+                require(part[left - start:right - start] == line[left - offset:right - offset],
+                        f"{name}: semantic log record differs from visible excerpt")
+            if start < offset <= start + LOG_BLOCK:
+                require(part[offset - start - 1:offset - start] == b"\n",
+                        f"{name}: semantic log record starts inside a line")
+        end = end_of_line
+    return checked_log_records(name, entry["records"], legacy)
+
+
+def read_logs(receipt, archived_excerpts, legacy):
     logs, excerpts = {}, {}
     if archived_excerpts is not None:
-        require(set(archived_excerpts) <= set(SETUP_LOGS), "unexpected log excerpt ledger entry")
+        require(set(archived_excerpts) <= set(SETUP_LOGS) - set(STRUCTURED_LOGS), "unexpected log excerpt ledger entry")
     for name in LOGS:
         path = receipt / name
         # Raw verification runs before its own output has been written.
@@ -96,25 +136,18 @@ def read_logs(receipt, archived_excerpts):
             continue
         regular(path)
         if archived_excerpts is None:
-            raw = path.read_bytes()
-            require(name in SETUP_LOGS or len(raw) <= LOG_LIMIT, f"{name}: structured log exceeds limit")
-            logs[name], entry = excerpt_log(raw, name)
+            logs[name], entry, records = scan_log(path, name, successful=True, legacy=legacy)
             if entry is not None:
                 excerpts[name] = entry
+                logs[name] = checked_log_records(name, records, legacy)
             continue
         data = bounded(path)
-        logs[name] = data
         if name in archived_excerpts:
-            entry = archived_excerpts[name]
-            require(isinstance(entry, dict) and set(entry) == {"bytes", "sha256", "excerpt_sha256"}
-                    and type(entry["bytes"]) is int and entry["bytes"] > LOG_LIMIT and is_sha(entry["sha256"])
-                    and entry["excerpt_sha256"] == sha_bytes(data), f"{name}: invalid excerpt ledger")
-            half = LOG_LIMIT // 2
-            require(len(data) == LOG_LIMIT + len(EXCERPT_MARKER)
-                    and data[half:half + len(EXCERPT_MARKER)] == EXCERPT_MARKER
-                    and data.count(EXCERPT_MARKER) == 1, f"{name}: invalid excerpt length or marker")
+            logs[name] = check_excerpt(name, data, archived_excerpts[name], legacy)
         else:
             require(len(data) <= LOG_LIMIT and EXCERPT_MARKER not in data, f"{name}: unindexed log excerpt")
+            require(LOG_ERROR.search(COLOR.sub(b"", data)) is None, f"{name}: error diagnostic in full log")
+            logs[name] = data
     return logs, excerpts if archived_excerpts is None else archived_excerpts
 
 
@@ -286,19 +319,22 @@ def check_inputs(receipt, repo, summary, work, logs, legacy):
     return source, candidate, startup
 
 
-def check_sdk(link, manifest, startup, runtime):
+def check_sdk(link, manifest, startup, runtime, legacy):
     roots = link["sdk_crt_search_inputs"]
     require(isinstance(roots, list) and len(roots) == len(manifest["link_directories"]) == 2
             and roots[0] == {"files": []} and set(roots[1]) == {"files"}, "SDK inventory roots")
     files = roots[1]["files"]
-    require(isinstance(files, list) and len(files) == 1030, "SDK inventory must contain 1030 files")
+    require(isinstance(files, list) and 0 < len(files) <= MAX_ENTRIES, "SDK inventory file count")
+    if legacy:
+        require(len(files) == 1030, "archived SDK inventory must contain 1030 files")
     inventory = {}
     for item in files:
         require(isinstance(item, dict) and set(item) == {"name", "sha256"} and is_sha(item["sha256"]),
                 "invalid SDK inventory file record")
         name = item["name"]
         require(isinstance(name, str) and "\\" not in name and not any(ord(char) < 32 for char in name)
-                and all(part not in ("", ".", "..") for part in name.split("/")) and name not in inventory,
+                and all(part not in ("", ".", "..") for part in name.split("/")) and name.count("/") <= MAX_DEPTH
+                and name not in inventory,
                 f"invalid or duplicate SDK inventory name: {name!r}")
         inventory[name] = item["sha256"]
     require(list(inventory) == sorted(inventory, key=lambda name: name.split("/")), "SDK inventory order")
@@ -322,7 +358,7 @@ def check_sdk(link, manifest, startup, runtime):
     same(link, expected, "Runtime, native or startup identity")
 
 
-def baseline_state(receipt, summary, source, manifest, startup):
+def baseline_state(receipt, summary, source, manifest, startup, legacy):
     payload = (receipt / "identity.json").read_bytes()
     key, identity = sha_bytes(payload), parse_json(payload)
     fields = {
@@ -344,7 +380,7 @@ def baseline_state(receipt, summary, source, manifest, startup):
                    "path_protection": "proof-unavailable-or-writable-trusted-local-assumption"}
                   for row in manifest["files"]],
     }, "EXE identity compiler tools and fixed materials")
-    check_sdk(identity["runtime_link_inputs"], manifest, startup, summary["runtime_sha256"])
+    check_sdk(identity["runtime_link_inputs"], manifest, startup, summary["runtime_sha256"], legacy)
 
     success_path = receipt / "success.json"
     success = load(success_path)
@@ -365,9 +401,11 @@ def check_snapshot(snapshot, baseline, success_bytes, identity_bytes, case):
     require(set(cache) == {".", *baseline["cache_dirs"], *baseline["cache_files"]}, f"{case}: cache metadata paths")
     for name, info in [(None, exe), *cache.items()]:
         is_file = name is None or name in baseline["cache_files"]
-        require(isinstance(info, dict) and set(info) == ({"type", "bytes", "mtime_ns"} if is_file else {"type", "mtime_ns"})
-                and info["type"] == ("file" if is_file else "directory") and type(info["mtime_ns"]) is int
-                and info["mtime_ns"] > 0, f"{case}: invalid node type or mtime: {name}")
+        fields = {"type", "inode", "ctime_ns", "mtime_ns"}
+        require(isinstance(info, dict) and set(info) == (fields | {"bytes"} if is_file else fields)
+                and info["type"] == ("file" if is_file else "directory")
+                and all(type(info[key]) is int and info[key] > 0 for key in ("inode", "ctime_ns", "mtime_ns")),
+                f"{case}: invalid node type, inode or timestamps: {name}")
         if is_file:
             require(type(info["bytes"]) is int and info["bytes"] > 0, f"{case}: invalid file size")
     for name in baseline["cache_files"]:
@@ -441,7 +479,8 @@ def check_cases(receipt, summary, baseline, logs, legacy):
             elif case == "baseline-hit":
                 same(row["after"]["cache_metadata"], row["before"]["cache_metadata"], "cache hit changed cache metadata")
                 before, after = row["before"]["exe"], row["after"]["exe"]
-                require(after["bytes"] == before["bytes"] and after["mtime_ns"] > before["mtime_ns"],
+                require(after["bytes"] == before["bytes"] and
+                        (after["inode"] != before["inode"] or after["mtime_ns"] > before["mtime_ns"]),
                         "cache hit did not republish EXE")
         previous = row["after"]
 
@@ -488,9 +527,9 @@ def verify(receipt, repo, *, archived_excerpts=None):
     work = PurePosixPath(summary["work"])
     require(work.name == "work" and work.parent.name.startswith("23c-r8-macos-"), "isolated work path")
     same(load(receipt / "cleanup.json"), {"work": str(work), "removed": True}, "runner work cleanup")
-    logs, excerpts = read_logs(receipt, archived_excerpts)
+    logs, excerpts = read_logs(receipt, archived_excerpts, legacy)
     source, manifest, startup = check_inputs(receipt, repo, summary, work, logs, legacy)
-    baseline = baseline_state(receipt, summary, source, manifest, startup)
+    baseline = baseline_state(receipt, summary, source, manifest, startup, legacy)
     check_cases(receipt, summary, baseline, logs, legacy)
     result = {"batch": BATCH, "source_commit": HEAD, "complete": True, "cases": list(CASES),
               "identity_sha256": baseline["identity_sha256"], "exe_sha256": baseline["exe_sha256"]}
@@ -514,8 +553,14 @@ def verify_archive(receipt, repo, trusted_index=None):
         require(ci["run_id"] != ARCHIVE_RUN["run_id"] and ci["sha"] != ARCHIVE_RUN["sha"]
                 and re.fullmatch(r"[1-9][0-9]*", ci["run_id"]) and re.fullmatch(r"[1-9][0-9]*", ci["run_attempt"])
                 and re.fullmatch(r"[0-9a-f]{40}", ci["sha"]) and ci["sha"] != "0" * 40
-                and ci["event"] in ("workflow_dispatch", "push") and ci["ref"] == ARCHIVE_RUN["ref"],
+                and ci["event"] in ("workflow_dispatch", "push"),
                 "new CI run context")
+        ref = ci["ref"]
+        branch = ref.removeprefix("refs/heads/") if isinstance(ref, str) else ""
+        require(isinstance(ref, str) and ref.startswith("refs/heads/")
+                and branch not in ("", "HEAD") and not branch.startswith("-")
+                and "\0" not in ref and subprocess.run(["git", "check-ref-format", ref], cwd=repo, timeout=30,
+                                                        capture_output=True).returncode == 0, "invalid CI branch ref")
         summary = load(receipt / "summary.json")
         require(summary.get("schema_version") == SCHEMA
                 and re.fullmatch(rf"23c-r8-macos-{ci['run_id']}-{ci['run_attempt']}\.[A-Za-z0-9]+",

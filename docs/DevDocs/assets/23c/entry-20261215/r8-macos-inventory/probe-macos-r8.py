@@ -99,30 +99,37 @@ def identity(binary):
     return payload
 
 
+def node_metadata(info, kind):
+    metadata = {"type": kind, "inode": info.st_ino, "ctime_ns": info.st_ctime_ns, "mtime_ns": info.st_mtime_ns}
+    if kind == "file":
+        metadata["bytes"] = info.st_size
+    return metadata
+
+
 def state(cli, output):
     cache = cli / ".xiao-cache"
     cache_dirs, cache_files, cache_metadata = [], {}, {}
     if os.path.lexists(cache):
         info = cache.lstat()
         require(stat.S_ISDIR(info.st_mode), f"expected cache directory: {cache}")
-        cache_metadata["."] = {"type": "directory", "mtime_ns": info.st_mtime_ns}
+        cache_metadata["."] = node_metadata(info, "directory")
         for path in sorted(cache.rglob("*")):
             name = path.relative_to(cache).as_posix()
             info = path.lstat()
             if stat.S_ISDIR(info.st_mode):
                 cache_dirs.append(name)
-                cache_metadata[name] = {"type": "directory", "mtime_ns": info.st_mtime_ns}
+                cache_metadata[name] = node_metadata(info, "directory")
             else:
                 require(stat.S_ISREG(info.st_mode), f"expected regular cache file: {path}")
                 cache_files[name] = sha(path)
-                cache_metadata[name] = {"type": "file", "bytes": info.st_size, "mtime_ns": info.st_mtime_ns}
+                cache_metadata[name] = node_metadata(info, "file")
     names = [path.relative_to(cli).as_posix() for path in cli.rglob("*")
              if path.suffix in (".ll", ".bc") or path.name.startswith(".xiao-obf-")]
     binary, exe = None, None
     if os.path.lexists(output):
         info = output.lstat()
         binary = executable(output)
-        exe = {"type": "file", "bytes": info.st_size, "mtime_ns": info.st_mtime_ns}
+        exe = node_metadata(info, "file")
     payload = identity(binary) if binary is not None else None
     return {
         "exe_sha256": sha_bytes(binary) if binary is not None else None,

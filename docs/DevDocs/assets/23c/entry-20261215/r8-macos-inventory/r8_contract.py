@@ -52,7 +52,12 @@ MAX_ROOTS = 64
 MAX_LOOKUPS = 65_536
 FILE_LIMIT = 1024**2
 LOG_LIMIT = 128 * 1024
+LOG_BLOCK = LOG_LIMIT // 2
 EXCERPT_MARKER = b"\n[... log excerpt ...]\n"
+COLOR = re.compile(rb"\x1b\[[0-9;]*m")
+LOG_ERROR = re.compile(rb"^[ \t]*error(?:\[|:)", re.M)
+KEY_BEGIN = b"-----BEGIN "
+KEY_PREFIX = re.compile(rb"-----BEGIN ([A-Z0-9 ]*-{0,4})\Z")
 CLI_TIMEOUT = 380
 RSS_INTERVAL = 0.05
 STEPS = ("snapshot", "prepare", "build", "probe", "cleanup", "verify")
@@ -64,6 +69,14 @@ SETUP_LOGS = (
     "setup/candidate.log", "setup/core-build.log", "setup/runtime-build.log",
 )
 LOGS = (*SETUP_LOGS, "probe.log", "verify.log")
+STRUCTURED_LOGS = ("setup/tools.txt", "probe.log", "verify.log")
+LOG_RECORDS = {
+    "setup/prepare.log": (("startup", rb"SDK startup object probe: "),),
+    "setup/bun-install.log": (("bun", rb"bun install "), ("installed", rb"\d+ packages? installed \[")),
+    "setup/core-build.log": (("compiled", rb" +Compiling xiao-driver "), ("finished", rb" +Finished "),
+                             ("core", CORE_BUILD_PREFIX.encode())),
+    "setup/runtime-build.log": (("compiled", rb" +Compiling xiao-runtime "), ("finished", rb" +Finished ")),
+}
 CASE_FILES = tuple(f"cases/{case}.{suffix}" for case in CASES for suffix in (
     "stdout.log", "stderr.log", "rss.json", "run.stdout.log", "run.stderr.log",
 ))
@@ -200,14 +213,69 @@ def core_record(path, manifest_bytes):
             "embedded_manifest_sha256": sha_bytes(manifest_bytes)}
 
 
-def excerpt_log(data, name):
-    reject_keys(data, name)
-    require(EXCERPT_MARKER not in data, f"{name}: unexpected excerpt marker in raw log")
-    if len(data) <= LOG_LIMIT:
-        return data, None
-    half = LOG_LIMIT // 2
-    excerpt = data[:half] + EXCERPT_MARKER + data[-half:]
-    return excerpt, {"bytes": len(data), "sha256": sha_bytes(data), "excerpt_sha256": sha_bytes(excerpt)}
+def log_record_kind(name, line):
+    return next((kind for kind, prefix in LOG_RECORDS.get(name, ()) if re.match(prefix, line)), None)
+
+
+def checked_log_records(name, records, legacy):
+    expected = [kind for kind, _ in LOG_RECORDS.get(name, ()) if kind != "core" or not legacy]
+    kinds = [log_record_kind(name, COLOR.sub(b"", line.encode("utf-8"))) for _, line in records]
+    require(kinds == expected, f"{name}: missing, duplicate or out-of-order semantic log records")
+    if name == "setup/bun-install.log":
+        require(records[0][0] == 0, f"{name}: missing Bun version header")
+    # Retain order and keep complete matched lines for the receipt's semantic checks.
+    return b"".join(line.encode("utf-8").removesuffix(b"\n") + b"\n" for _, line in records)
+
+
+def scan_log(path, name, *, successful, legacy=False):
+    """Read the full log once, retaining its bounded excerpt and semantic records."""
+    digest = hashlib.sha256()
+    size = 0
+    head, tail, key_tail = bytearray(), bytearray(), b""
+    records = {}
+    line_start = True
+    with path.open("rb") as handle:
+        for part in iter(lambda: handle.readline(LOG_BLOCK), b""):
+            digest.update(part)
+            window = key_tail + part
+            reject_keys(window, name)
+            # Preserve the start of even a long PEM label plus its partial terminator.
+            pending = KEY_PREFIX.search(window)
+            key_tail = (KEY_BEGIN + pending[1][-16:] if pending else window[-(len(KEY_BEGIN) - 1):])
+            require(EXCERPT_MARKER not in tail[-(len(EXCERPT_MARKER) - 1):] + part,
+                    f"{name}: unexpected excerpt marker in raw log")
+            if len(head) < LOG_LIMIT:
+                head.extend(part[:LOG_LIMIT - len(head)])
+            tail.extend(part)
+            del tail[:-LOG_BLOCK]
+
+            if line_start and successful:
+                clean = COLOR.sub(b"", part)
+                require(LOG_ERROR.match(clean) is None, f"{name}: error diagnostic in full log")
+                kind = log_record_kind(name, clean)
+                truncated = len(part) == LOG_BLOCK and not part.endswith(b"\n")
+                if truncated:
+                    # A long ordinary line is skipped. Fail closed if its leading
+                    # token could still be a diagnostic or required record.
+                    start = clean.lstrip(b" \t")
+                    require(kind is None and len(start) >= 32 and b"\x1b" not in start[:32],
+                            f"{name}: oversized diagnostic or semantic log line")
+                if kind is not None:
+                    require(kind not in records, f"{name}: duplicate semantic log record: {kind}")
+                    records[kind] = [size, part.decode("utf-8")]
+            line_start = part.endswith(b"\n")
+            size += len(part)
+
+    selected = list(records.values())
+    if successful and name in LOG_RECORDS:
+        checked_log_records(name, selected, legacy)
+    if successful and name in STRUCTURED_LOGS:
+        require(size <= LOG_LIMIT, f"{name}: structured log exceeds limit")
+    if size <= LOG_LIMIT:
+        return bytes(head), None, selected
+    excerpt = bytes(head[:LOG_BLOCK]) + EXCERPT_MARKER + bytes(tail)
+    return excerpt, {"bytes": size, "sha256": digest.hexdigest(), "excerpt_sha256": sha_bytes(excerpt),
+                     "full_scan_passed": successful, "records": selected}, selected
 
 
 def reject_keys(data, name):

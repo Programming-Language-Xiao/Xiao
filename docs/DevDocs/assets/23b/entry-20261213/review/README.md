@@ -1721,3 +1721,41 @@ WSL 原始运行目录、收据中的 47 个路径及外部 strace 暂存树均�
 Windows Python 3.12.10 与 WSL Ubuntu-26.04 / Python 3.14.4 的归档、`--raw` 和 `check-contracts.py` 均退出 0，各通过 13 个内置拒绝对照。独立副本确认漏索引、额外文件、错误阶段、夹具、argv、缓存、可执行文件 stderr、RSS 峰值、清理 `false` 和私钥标记均被拒绝。6 个本地说明链接可解析，6 份 Python 脚本语法检查、`actionlint`、docs、usedocs、layout 和 `git diff --check` 通过。归档无 BOM 或 CR，36 份以 LF 结束、11 份为空，`identity.json` 与 `success.json` 保留无尾换行的原始字节。 [合同脚本](../../../23c/entry-20261215/r8-macos-inventory/check-contracts.py) · [原始回执](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/index.json)
 
 GitHub cleanup 步骤及 `cleanup.json` 确认移除了该次 runner 的 `work`，五例夹具均记录清空。WSL 临时对照验证清理可重复、保留另一活跃目录，并拒绝错误根路径。本轮临时副本已清理。Workspace gates **50728540758 待回填**。 [清理收据](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/cleanup.json) · [Workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50728540758)
+
+## 23C-REVIEW-44 · 2026-12-21 · 54c7629f
+
+**C115–C120、C123 关闭。C121、C122、C124 部分关闭。新增 C125–C130。** macOS 首跑的 5 个 CLI 用例继续作为 23C 受限证据。本轮未重采集 macOS。R8 仍为 `partially_closed`，23D 限文档，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。 [结构化复核](review.json) · [首跑 GitHub run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50727279833)
+
+| 问题 | 复核结论 |
+| --- | --- |
+| C115 | `-O`、`-OO` 下，归档、`--raw` 和合同入口均退出 1。六个 Python 脚本没有依赖可被优化移除的 `assert`。 |
+| C116 | 首跑绑定完整 CI 字段和固定索引 SHA-256，改写 CI 并重新建索引、重复键及摘录台账变造均被拒绝。新归档需要外部核实的索引摘要，并绑定 run/attempt、提交格式和 schema 2 工作路径。 |
+| C117 | LLD 路径及 bottle、LLVM bottle、rustc commit/host、重复键、缺失物料、core 摘要/尺寸冲突、错误目标和 SDK 格式、Cargo 版本及 Bun 安装日志对照均被拒绝。新版在 Cargo 完成后记录 core 与完整 `rustc -vV`，核验时与摘要交叉检查。 |
+| C118 | 同阶段响应互换、非空 CLI stderr、错误 operation/domain/pipeline 及冲突的 probe/verify 日志均被拒绝。Windows Bun 1.4.5 用固定源码和内存 core 逐一验证五个 preload 请求 ID，普通 run ID 照常传递，重复 build 及缺失或非法环境值均被拒绝。 |
+| C119 | YAML 与八个 Shell 命令块检查通过。恢复旧 push、移除 frozen lock、将 probe/verify/cleanup 等命令替换为 `true`，以及改变上传行为的对照均被拒绝。 |
+| C120 | Windows 和 WSL 的干净 `core.autocrlf=true` 检出逐字节保留 49 份原件。已有检出的升级问题见 C126。 |
+| C121 | 交接已写明手动触发前提和经授权的重采集路径。GitHub API 确认默认分支仍为 `main`，该分支的文件查询仍返回 404。专题分支文件与本次提交一致，只保留 `workflow_dispatch`。 |
+| C122 | 原 1 MiB 对照的必需行位于可见范围时，`--raw`、打包及归档核验通过，带标记摘录为 131,095 B，原文长度及两种摘要一致。日志中段的问题见 C125、C129。 |
+| C123 | 关闭 stdout 读端后，旧核验块在 WSL 收到 SIGPIPE，子进程返回 `-13`，等价 shell 状态为 141。新版在 Windows 和 WSL 均退出 0，`verification.json` 和 `verify.log` 均为 `complete=true`。 |
+| C124 | 新版记录文件类型、尺寸及纳秒 mtime，真实 EXE 与缓存符号链接被拒，推进 mtime 的同字节替换可见。两端复现 inode 已换且字节、尺寸及 mtime 全同的替换，快照仍相等。首跑只有内容摘要，命中重新发布判定另见 C128。 |
+
+[合同脚本](../../../23c/entry-20261215/r8-macos-inventory/check-contracts.py) · [归档核验](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py) · [工作流](../../../../../../.github/workflows/ollvm-macos-r8.yml) · [GitHub 手动触发条件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)
+
+- **C125（中）· 长日志的语义核验只看首尾。** 两端均将 `core-build.log` 扩为 1,048,576 B。唯一 `Compiling xiao-driver` 位于中段时，完整日志通过构建日志检查，`--raw` 退出 1。保留必需行在首尾，将 `error:` 行置于中段时，完整日志检查拒绝，`--raw`、真实打包和可信索引归档核验均通过并给出 `complete=true`。 [原始日志读取](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L87) · [构建日志检查](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L206)
+- **C126（低）· 已有 autocrlf 检出升级后保留旧 CRLF。** 两端从 `76e6153f` 直接检出 `54c7629f`，36 份收据仍含 CRLF，最初 `git status --porcelain` 为空，README 核验命令因 `setup/source.json` 摘要退出 1。在隔离副本中重新取出原件后，CRLF 数为 0，核验退出 0。 [行尾属性](../../../23c/entry-20261215/r8-macos-inventory/.gitattributes) · [核验命令](../../../23c/entry-20261215/r8-macos-inventory/README.md)
+- **C127（中）· 新归档只允许原专题分支。** 同一 schema 2 合成收据用各自索引摘要核验，`refs/heads/codex/23a-ollvm-probe` 通过，`refs/heads/main`、`refs/heads/r8-recapture` 退出 1。交接提到主分支与单独采集提交，登记命令未写明 ref 限制。 [归档来源约束](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L507) · [交接](../../../23c/entry-20261215/r8-macos-inventory/README.md#自检与交接)
+- **C128（中）· 用 mtime 严格递增证明命中重新发布会误判。** 两端用保留时间戳的复制及 rename 模拟固定发布路径，EXE inode 已更换，mtime 相等，`--raw` 报 `cache hit did not republish EXE`。固定源码命中时使用 `fs::copy` 再 rename，Rust 1.96 的 macOS 复制路径可保留文件时间。新版实际 macOS 命中未重跑。 [命中判据](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L438) · [缓存复制](../../../../../../core/rust/crates/xiao-codegen-llvm/src/build.rs#L157) · [Rust 复制实现说明](https://doc.rust-lang.org/1.96.0/std/fs/fn.copy.html) · [macOS copyfile 手册](https://keith.github.io/xcode-man-pages/copyfile.3.html)
+- **C129（低）· 输出摘录有界，原始日志按整文件读入。** 对 32 MiB 临时日志运行打包，两端输出均为 131,095 B，Python 跟踪峰值均约 33.8 MB。原始核验和新打包路径都整读日志，父版打包读取固定长度的首尾。 [原始核验](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L97) · [打包](../../../23c/entry-20261215/r8-macos-inventory/finalize.py#L42)
+- **C130（低）· 新收据复用首跑 SDK 文件数。** schema 2 收据增加一条合法且有序的 SDK 记录，再更新身份链，两端均因固定 1,030 条退出 1。工作流选择 `macos-15` 并自动发现 Xcode/SDK，未固定为首跑的 Xcode 16.4。此对照未测量实际 runner 的 SDK 数量变化。 [SDK 核验](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L289) · [runner 镜像](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md)
+
+| 实跑命令 | Windows Python 3.12.10 | WSL Ubuntu-26.04 / Python 3.14.4 |
+| --- | --- | --- |
+| `verify-macos-r8.py` 归档模式 | exit 0，5 例完整 | exit 0，5 例完整 |
+| `verify-macos-r8.py --raw` | exit 0 | exit 0 |
+| `check-contracts.py` | exit 0，86 条拒绝记录 | exit 0，86 条拒绝记录 |
+
+两端各 6 个 Python 脚本通过 `py_compile`，6 个本地 README 链接可解析，原归档命令与带可信索引参数的合成归档命令均已实跑。`actionlint`、docs、usedocs、layout 与 `git diff --check` 通过。合同脚本依赖 PATH 中的 Bash 和 PyYAML。已安装 PyYAML 的 Windows 6.0.4、WSL 6.0.3 环境通过，新建空虚拟环境均因缺少 `yaml` 退出 1。PyYAML 依赖父版已有，本批 README 的自检命令未列前置依赖。 [自检说明](../../../23c/entry-20261215/r8-macos-inventory/README.md#自检与交接) · [合同入口](../../../23c/entry-20261215/r8-macos-inventory/check-contracts.py#L15)
+
+`macos-v1` 在父提交和 `54c7629f` 的 Git 树相同，49 份与工作树及两端干净检出逐字节一致，共 **403,218 B**，最大 `success.json` 为 **137,392 B**，48 项索引摘要匹配。36 份以 LF 结尾、11 份空，`identity.json` 和 `success.json` 无尾换行，均为 UTF-8、无 BOM、无 CR。此次审阅的 10 个脚本、说明、属性和工作流 blob 均为 LF，共 108,842 B。干净 autocrlf 检出中，采集目录的 9 个文件保持 LF，目录外的工作流转换为 CRLF，合同仍通过。 [原始索引](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/index.json) · [行尾属性](../../../23c/entry-20261215/r8-macos-inventory/.gitattributes)
+
+GitHub 首跑 job 的 cleanup 为成功，收据记载 runner `work` 已移除，五例夹具均清空。两端真实 cleanup 命令重复执行均为 exit 0，保留同级目录，拒绝 runner 临时根之外的路径。此次检出、编译和对照的临时目录均已移除，既有 `.codex-tmp/` 保留。两份复核文件保留历史内容及工作树 CRLF，未提交或推送。Workspace gates **50755413477 待回填**。 [原始 job](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50727279833/job/156532899230) · [清理收据](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/cleanup.json) · [Workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50755413477)

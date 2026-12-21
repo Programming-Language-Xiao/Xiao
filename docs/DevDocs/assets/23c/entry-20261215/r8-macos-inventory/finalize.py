@@ -6,8 +6,8 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from r8_contract import (BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, excerpt_log, json_bytes, load,
-                         reject_keys, require, require_unoptimized, sha_bytes, write)
+from r8_contract import (BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, json_bytes, load, reject_keys,
+                         require, require_unoptimized, scan_log, sha_bytes, write)
 
 
 def cleanup(root):
@@ -21,6 +21,13 @@ def cleanup(root):
 
 def collect(root, env):
     receipt = root / "receipt"
+    verified = env.get("VERIFY_OUTCOME") == "success"
+    summary = receipt / "summary.json"
+    legacy = False
+    if verified:
+        require(summary.is_file() and not summary.is_symlink() and not receipt.is_symlink()
+                and summary.stat().st_size < FILE_LIMIT, "missing or oversized verified summary")
+        legacy = "schema_version" not in load(summary)
     index, omitted, excerpts = {}, {}, {}
     with tempfile.TemporaryDirectory(prefix="r8-bundle-", dir=root) as temporary:
         staging = Path(temporary) / "upload"
@@ -41,7 +48,7 @@ def collect(root, env):
                 continue
             size = path.stat().st_size
             if name in LOGS:
-                data, entry = excerpt_log(path.read_bytes(), name)
+                data, entry, _ = scan_log(path, name, successful=verified, legacy=legacy)
                 if entry is not None:
                     excerpts[name] = entry
             elif size >= FILE_LIMIT:
@@ -59,7 +66,7 @@ def collect(root, env):
             "outcomes": {step: env.get(f"{step.upper()}_OUTCOME") or "not_run" for step in STEPS},
             "omitted_oversize": omitted, "log_excerpts": excerpts,
         }
-        if ci["outcomes"]["verify"] == "success":
+        if verified:
             verification = load(receipt / "verification.json")
             require(verification["complete"] is True and verification.get("log_excerpts", {}) == excerpts,
                     "verified log excerpts differ from the files being archived")
