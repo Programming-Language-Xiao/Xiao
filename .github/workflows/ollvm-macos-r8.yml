@@ -2,12 +2,6 @@ name: OLLVM 23 macOS arm64 R8 inventory probe
 
 on:
   workflow_dispatch:
-  # Remove this push trigger when importing the first run's receipt.
-  push:
-    branches: [codex/23a-ollvm-probe]
-    paths:
-      - '.github/workflows/ollvm-macos-r8.yml'
-      - 'docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/*.py'
 
 permissions:
   contents: read

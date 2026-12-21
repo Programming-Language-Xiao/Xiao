@@ -1,6 +1,14 @@
-# 23C-R8-MACOS-INVENTORY 准备合同
+# 23C-R8-MACOS-INVENTORY 准备合同与首跑收据
 
-目标是采集 `macos-15` arm64 上 R8 库存超限的实际 Bun CLI 证据。当前状态为待中枢推送和采集。对照用例来自 [WSL R8 库存](../r8-inventory/README.md) 和 [Windows R8 库存](../r8-win-inventory/README.md)。
+目标是采集 `macos-15` arm64 上 R8 库存超限的实际 Bun CLI 证据。对照用例来自 [WSL R8 库存](../r8-inventory/README.md) 和 [Windows R8 库存](../r8-win-inventory/README.md)。
+
+## 首跑记录（run 50727279833）
+
+- 提交 `d817fddd`（基于源提交 `aa34571e`）临时 push 触发 `OLLVM 23 macOS arm64 R8 inventory probe` run `50727279833` attempt 1，`macos-15` arm64，`snapshot/prepare/build/probe/cleanup/verify` 均 `success`，`verification.json.complete=true`。
+- 产物 `ollvm-macos-r8-50727279833-1` 已导入 [macos-v1](macos-v1/index.json)（49 文件，403,218 B，全部 <1 MiB；`index.json` 绑定摘要；台账 `ci.json` 记录 push/run/attempt）。
+- 实际 CLI 结果：`baseline-miss`/`baseline-hit` exit 0（缓存 miss→hit）；`inventory-entries`（20,001 空文件）exit 2 `X11-CLI-OBF-007/identity-resource-budget`；`inventory-depth`（17 层）exit 2 `X11-CLI-OBF-007/identity-directory-depth`；`inventory-bytes`（2,147,483,649 B 稀疏文件）exit 2 `X11-CLI-OBF-007/identity-resource-budget`；身份 SHA-256 `07e61dc8…a733`，EXE SHA-256 `17ba44d6…342c`。
+- 核验复跑：`python docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py --repo . --receipt docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/macos-v1`（已通过）。
+- 临时 `push` 触发已移除，工作流保留 `workflow_dispatch`。
 
 ## 构建与用例
 

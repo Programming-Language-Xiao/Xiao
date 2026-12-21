@@ -1,0 +1,261 @@
+{
+  "batch": "23C-R8-MACOS-INVENTORY",
+  "complete": true,
+  "system": "Darwin",
+  "arch": "arm64",
+  "work": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work",
+  "sdk": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "argv": [
+    "/Users/runner/.bun/bin/bun",
+    "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/source/cli/ts/src/main.ts",
+    "build",
+    "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/cli/sub-iterator.xiao",
+    "-o",
+    "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/cli/sub-iterator",
+    "-O0",
+    "-sub",
+    "--obf-seed",
+    "1",
+    "--json"
+  ],
+  "overrides": {
+    "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+    "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+    "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+    "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt",
+    "XIAO_CORE_PATH": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/target/debug/xiao-core",
+    "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/target/release/libxiao_runtime.a",
+    "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/source/stdlib",
+    "XIAO_HOME": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/cli/home",
+    "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/cli/home/config.xiao",
+    "TMPDIR": "/Users/runner/work/_temp/23c-r8-macos-50727279833-1.4Og1XU/work/cli/tmp"
+  },
+  "core": {
+    "sha256": "aea852fdc80aeadf3e22923cad9add2d19beb664133ae1d36fab6d3f37302fba",
+    "format": "Mach-O arm64",
+    "embedded_manifest_sha256": "6f37effade9a07d692558ee28c6837921f3255562a9576cc179f7b9ff32f653d"
+  },
+  "runtime_sha256": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8",
+  "fixed_manifest_sha256": "24209a392ab29610e6cf53971b82a625677f0b1bd8b82b78eccbdefb4a76e536",
+  "rss": {
+    "source": "/bin/ps pid,ppid,rss",
+    "sleep_seconds": 0.05,
+    "lower_bound": true
+  },
+  "records": [
+    {
+      "case": "baseline-miss",
+      "fixture": {
+        "files": 0,
+        "directories": 0,
+        "depth": 0,
+        "logical_bytes": 0,
+        "allocated_bytes": 0
+      },
+      "fixture_seconds": 6.0415999996621395e-05,
+      "before": {
+        "exe_sha256": null,
+        "identity_sha256": null,
+        "cache_dirs": [],
+        "cache_files": {},
+        "residue": []
+      },
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 17.586218625000015,
+      "rss_samples": 121,
+      "rss_peak_bytes": 402817024,
+      "after": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "run_exit": 0,
+      "fixture_empty_after": true
+    },
+    {
+      "case": "baseline-hit",
+      "fixture": {
+        "files": 0,
+        "directories": 0,
+        "depth": 0,
+        "logical_bytes": 0,
+        "allocated_bytes": 0
+      },
+      "fixture_seconds": 8.016699996460375e-05,
+      "before": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 16.772585750000076,
+      "rss_samples": 120,
+      "rss_peak_bytes": 400310272,
+      "after": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "run_exit": 0,
+      "fixture_empty_after": true
+    },
+    {
+      "case": "inventory-entries",
+      "fixture": {
+        "files": 20001,
+        "directories": 0,
+        "depth": 0,
+        "logical_bytes": 0,
+        "allocated_bytes": 0
+      },
+      "fixture_seconds": 1.2477544999999282,
+      "before": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "exit": 2,
+      "timed_out": false,
+      "seconds": 11.485940874999983,
+      "rss_samples": 80,
+      "rss_peak_bytes": 334004224,
+      "after": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "run_exit": 0,
+      "fixture_empty_after": true
+    },
+    {
+      "case": "inventory-depth",
+      "fixture": {
+        "files": 0,
+        "directories": 17,
+        "depth": 17,
+        "logical_bytes": 0,
+        "allocated_bytes": 0
+      },
+      "fixture_seconds": 0.001543665999975019,
+      "before": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "exit": 2,
+      "timed_out": false,
+      "seconds": 10.748179958000037,
+      "rss_samples": 76,
+      "rss_peak_bytes": 332611584,
+      "after": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "run_exit": 0,
+      "fixture_empty_after": true
+    },
+    {
+      "case": "inventory-bytes",
+      "fixture": {
+        "files": 1,
+        "directories": 0,
+        "depth": 0,
+        "logical_bytes": 2147483649,
+        "allocated_bytes": 0
+      },
+      "fixture_seconds": 0.00027091699996617535,
+      "before": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "exit": 2,
+      "timed_out": false,
+      "seconds": 9.532105666999996,
+      "rss_samples": 70,
+      "rss_peak_bytes": 335446016,
+      "after": {
+        "exe_sha256": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+        "identity_sha256": "07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/artifact": "17ba44d65d102110fa0272c58a4fee4436fc9fe9b03fc04bb622a5c3e2ea342c",
+          "xiao.obfuscation.v1/07e61dc873e00ca3940ae92dced673cc5d78bb81a4fdba403169c55be602a733/success.json": "313fea42c40de61894178b9b87381536ab45d9d03b2cef3b68b271c260523ebb"
+        },
+        "residue": []
+      },
+      "run_exit": 0,
+      "fixture_empty_after": true
+    }
+  ]
+}
