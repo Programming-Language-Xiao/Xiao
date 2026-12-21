@@ -1,0 +1,341 @@
+"""Verify the raw runner receipt or a downloaded macOS arm64 search-root artifact."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from functools import cache
+from pathlib import Path, PurePosixPath
+
+sys.dont_write_bytecode = True
+
+from roots_contract import (ARCHIVE_FILES, BATCH, CANDIDATE_LOG, CANDIDATES, CASES, CLI_TIMEOUT,
+                            CONTEXT_ENV, CORE_BUILD_PREFIX, CORE_LOGS, DATA, DENIED, DOMAIN,
+                            FIXED, HEAD, HERE, LOGS, LOG_LIMIT, MANIFEST, ORDER, PIPELINE, POLICY, PRELOAD,
+                            PROFILES, REPO, RSS_INTERVAL, RUNTIME, SCHEMA, SOURCE, STEPS, TARGET, TRUSTED_FIELDS,
+                            bounded, check_context, check_manifest, cli_argv, common_overrides, context,
+                            core_path, expected_source, fingerprint, fixture_paths, git_blob, guard_source,
+                            inventory, inventory_module, is_absolute_path, is_sha, json_bytes, load,
+                            matches_run, parse_json, progress, receipt_file, request_id, require,
+                            require_unoptimized, runner_root, semantic_name, sha, sha_bytes, write)
+
+checks = inventory_module("verify-macos-r8.py", "r8_inventory_verify")
+# The runner fetches only this batch's commit. Read reused recipe inputs from it.
+checks.git_blob = git_blob
+same = checks.same
+STRUCTURED_LOGS = {"setup/tools.txt", CANDIDATE_LOG, "probe.log"}
+
+
+@cache
+def pinned_source(repo):
+    return parse_json(git_blob(repo, MANIFEST)), expected_source(repo), guard_source(repo)
+
+
+def check_artifact(receipt, trusted_index):
+    raw_index = bounded(receipt / "index.json")
+    require(is_sha(trusted_index) and sha_bytes(raw_index) == trusted_index, "trusted archive index digest")
+    index = parse_json(raw_index)
+    require(isinstance(index, dict) and "ci.json" in index, "archive index")
+    same(index["ci.json"], fingerprint(bounded(receipt / "ci.json")), "artifact digest: ci.json")
+    ci = load(receipt / "ci.json")
+    require(isinstance(ci, dict) and set(ci) == {*CONTEXT_ENV, "runner", "batch", "source_commit",
+            "outcomes", "omitted", "pack_error", "log_excerpts"}, "archive CI fields")
+    require(ci["outcomes"] == dict.fromkeys(STEPS, "success") and ci["pack_error"] is False,
+            f"incomplete CI run: {ci['outcomes']}")
+    require(ci["batch"] == BATCH and ci["source_commit"] == HEAD and ci["omitted"] == {}
+            and isinstance(ci["log_excerpts"], dict), "archive CI batch or completeness")
+    expected = {*ARCHIVE_FILES, "index.json", "cases", "setup"}
+    actual = {path.name for path in receipt.iterdir()}
+    for folder in ("cases", "setup"):
+        path = receipt / folder
+        require(path.is_dir() and not path.is_symlink() and not path.is_junction(),
+                f"unsafe archive directory: {path}")
+        actual.update(child.relative_to(receipt).as_posix() for child in path.iterdir())
+    require(set(index) == set(ARCHIVE_FILES) and actual == expected, "missing, unindexed or unexpected artifact path")
+    for name, meta in index.items():
+        if name != "ci.json":
+            same(meta, fingerprint(bounded(receipt / name)), f"artifact digest: {name}")
+    return ci
+
+
+def read_logs(receipt, archived_excerpts):
+    logs, excerpts, digests = {}, {}, {}
+    if archived_excerpts is not None:
+        require(set(archived_excerpts) <= set(LOGS) - STRUCTURED_LOGS, "unexpected log excerpt ledger entry")
+    for name in LOGS:
+        path = receipt / name
+        receipt_file(path)
+        kind = semantic_name(name)
+        if name in STRUCTURED_LOGS or archived_excerpts is not None:
+            require(path.stat().st_size <= LOG_LIMIT + (len(inventory.EXCERPT_MARKER)
+                    if archived_excerpts is not None and name in archived_excerpts else 0),
+                    f"{name}: oversized structured or unindexed log")
+        if archived_excerpts is not None and name in archived_excerpts:
+            entry = archived_excerpts[name]
+            data = bounded(path)
+            logs[name] = checks.check_excerpt(kind, data, entry, legacy=False)
+        else:
+            data, entry, records = inventory.scan_log(path, kind, successful=True)
+            require(entry is None or archived_excerpts is None, f"{name}: unindexed log excerpt")
+            logs[name] = inventory.checked_log_records(kind, records, legacy=False) if entry else data
+        if entry is not None:
+            excerpts[name] = entry
+        digests[name] = fingerprint(data, entry)
+    return logs, excerpts, digests
+
+
+def check_build_log(log, work, package, profile):
+    cleaned = inventory.COLOR.sub(b"", log)
+    path = str(work / "source/core/rust/crates" / package).encode()
+    pattern = rb"^[ \t]+Compiling " + package.encode() + rb" v[^\s]+ \(" + re.escape(path) + rb"\)$"
+    compiled = re.search(pattern, cleaned, re.M)
+    finished = list(re.finditer(rb"^[ \t]*" + inventory.CARGO_FINISH, cleaned, re.M))
+    require(compiled is not None and len(finished) == 1 and finished[0]["profile"] == profile.encode()
+            and compiled.end() <= finished[0].start(), f"{package}: Cargo source or completion ({profile})")
+    return cleaned, finished[0].end()
+
+
+def check_inputs(receipt, repo, summary, work, logs):
+    template, source, guard = pinned_source(repo)
+    same(load(receipt / SOURCE), source, "pinned Git archive or source digest")
+    same(load(receipt / ORDER), guard, "pinned root guard and source order")
+    fixed = load(receipt / FIXED)
+    require(is_absolute_path(summary["sdk"]), "SDK canonical path")
+    sdk = PurePosixPath(summary["sdk"])
+    candidates = {profile: load(receipt / name) for profile, name in CANDIDATES.items()}
+    for profile, proposed in candidates.items():
+        check_manifest(template, fixed, proposed, work, profile, sdk)
+    tools, rustc = checks.check_toolchain(receipt, repo, summary, work, fixed, logs, legacy=False)
+    startup = checks.check_startup(logs, sdk, fixed)
+    require(isinstance(summary["cores"], dict) and set(summary["cores"]) == set(PROFILES), "candidate core profiles")
+    preparation = []
+    for profile, proposed in candidates.items():
+        path = receipt / CANDIDATES[profile]
+        payload = path.read_bytes()
+        require(payload == json_bytes(proposed), f"roots-{profile}: candidate manifest encoding")
+        digest = sha_bytes(payload)
+        preparation.append(f"roots-{profile} {digest}\n")
+        core = summary["cores"][profile]
+        require(set(core) == {"sha256", "bytes", "format", "embedded_manifest_sha256"}
+                and type(core["bytes"]) is int and core["bytes"] >= 32 + len(payload)
+                and core["format"] == "Mach-O arm64" and is_sha(core["sha256"])
+                and core["embedded_manifest_sha256"] == digest, f"roots-{profile}: core format, size or embedded candidate digest")
+        log, finished = check_build_log(logs[CORE_LOGS[profile]], work, "xiao-driver", "dev")
+        marker = CORE_BUILD_PREFIX.encode()
+        record = checks.log_json(log, marker, CORE_LOGS[profile])
+        require(log.index(marker) >= finished, f"roots-{profile}: core record precedes Cargo completion")
+        same(record, {"source_commit": HEAD, "profile": profile, "path": str(core_path(work, profile)),
+                      "core": core, "rustc_verbose": "\n".join(rustc) + "\n"},
+             f"roots-{profile}: Cargo log core digest, size, candidate or rustc")
+    require(summary["cores"]["64"]["sha256"] != summary["cores"]["65"]["sha256"], "candidate core digests must differ")
+    require(logs[CANDIDATE_LOG] == "".join(preparation).encode(), "candidate.log contradicts the manifest digests")
+
+    check_build_log(logs["setup/runtime-build.log"], work, "xiao-runtime", "release")
+    runtime = load(receipt / RUNTIME)
+    require(set(runtime) == {"sha256", "bytes", "arch"} and is_sha(runtime["sha256"])
+            and type(runtime["bytes"]) is int and runtime["bytes"] > 8 and runtime["arch"] == "arm64", "native Runtime archive")
+    same(summary["runtime"], runtime, "Runtime record differs from probe input")
+    bun_log = logs["setup/bun-install.log"]
+    require(bun_log.startswith(b"bun install v1.4.5 ") and re.search(rb"^\d+ packages? installed \[", bun_log, re.M),
+            "locked Bun installation log")
+    bun = summary["argv"][0]
+    require(is_absolute_path(bun) and PurePosixPath(bun).name == "bun", "Bun executable path")
+    same(summary["argv"], cli_argv(bun, work), "actual Bun CLI build arguments")
+    same(summary["overrides"], common_overrides(work, tools), "isolated CLI toolchain overrides")
+    require(summary["request_preload_sha256"] == sha(HERE / PRELOAD), "Bun request preload digest")
+    return source, candidates["64"], startup, guard
+
+
+def baseline_state(receipt, summary, source, manifest, startup):
+    path = receipt / "identity.json"
+    payload = path.read_bytes()
+    key, identity = sha_bytes(payload), parse_json(payload)
+    fixed_fields = {
+        "domain": DOMAIN, "target": TARGET, "pipeline": PIPELINE, "rustc_version": checks.RUSTC_VERSION,
+        "config": {"passes": ["sub"], "schema_version": 1, "seed": "1"}, "optimization": 0,
+        "budget_policy": POLICY, "parameters_version": 1, "codegen": 33, "excluded_startup": ["main"],
+        "optimization_removed": [], "core_sha256": summary["cores"]["64"]["sha256"], "source_sha256": source["sample_sha256"],
+    }
+    other = {"source_ir_sha256", "final_ir_sha256", "startup_sha256", "runtime_link_inputs", "tools", "report"}
+    require(set(identity) == set(fixed_fields) | other, "embedded identity fields")
+    same({name: identity[name] for name in fixed_fields}, fixed_fields, "identity target, compiler or build inputs")
+    for name in ("source_ir_sha256", "final_ir_sha256", "startup_sha256"):
+        require(is_sha(identity[name]), f"embedded identity {name}")
+    transforms = identity["report"]["passes"][0]["functions"][0]["transformations"]
+    require(type(transforms) is int and transforms > 0, "embedded sub pass transformations")
+    same(identity["report"], {"check": "23b-counted-coverage-v1", "passes": [{
+        "pass": "sub", "changed_functions": ["xiao_entry"], "functions": [
+            {"changed": True, "eligible": True, "function": "xiao_entry", "reason": "", "transformations": transforms}],
+    }]}, "embedded sub pass coverage")
+
+    manifest_keys = ("manifest_variant", "parameters_version", "llvm", "host", "source_commit",
+                     "source_tree", "source_manifest_sha256", "patches", "applied_content_tree_sha256", "abi")
+    same(identity["tools"], {
+        **{name: manifest[name] for name in manifest_keys}, "budget": POLICY,
+        "environment_assumption": "23b-trusted-local-r3-accepted-v1",
+        "path_protection": "best-effort-not-immutable-execution-proof",
+        "files": [{"role": row["role"], "sha256": row["sha256"],
+                   "path_protection": "proof-unavailable-or-writable-trusted-local-assumption"}
+                  for row in manifest["files"]],
+    }, "embedded compiler tools and fixed materials")
+    link = identity["runtime_link_inputs"]
+    roots = link["sdk_crt_search_inputs"]
+    require(isinstance(roots, list) and len(roots) == len(manifest["link_directories"]) == 64
+            and roots[:-1] == [{"files": []}] * 63, "SDK inventory roots for the 64-root candidate")
+    # The inventory batch has the same original empty root and SDK root as this pair.
+    checks.check_sdk(link | {"sdk_crt_search_inputs": roots[-2:]},
+                     manifest | {"link_directories": manifest["link_directories"][-2:]},
+                     startup, summary["runtime"]["sha256"], legacy=False)
+
+    success_file = receipt / "success.json"
+    success = load(success_file)
+    exe = success["exe_sha256"]
+    require(is_sha(exe), "success EXE digest")
+    same(success, {"domain": DOMAIN, "success": True, "key": key, "identity": identity,
+                   "exe_sha256": exe, "map_sha256": None}, "cache success record and embedded identity")
+    cache_path = f"{DOMAIN}/{key}"
+    return {"exe_sha256": exe, "identity_sha256": key, "residue": [],
+            "cache_dirs": [DOMAIN, cache_path], "cache_files": {
+                f"{cache_path}/artifact": exe, f"{cache_path}/success.json": sha(success_file)}}
+
+
+def check_cases(receipt, summary, work, baseline, guard, logs):
+    records = summary["records"]
+    require(isinstance(records, list) and [row["case"] for row in records] == list(CASES),
+            "missing, duplicate or reordered CLI cases")
+    previous = checks.EMPTY | {"exe": None, "cache_metadata": {}}
+    success_bytes, identity_bytes = ((receipt / name).stat().st_size for name in ("success.json", "identity.json"))
+    for row in records:
+        case = row["case"]
+        profile = CASES[case]
+        rejected = case == "roots-65"
+        req = request_id(work, case)
+        prefix = receipt / "cases" / case
+        require(set(row) == {"case", "profile", "root_count", "core_path", "core_sha256", "request_id", "guard",
+                             "fixture_before", "fixture_after", "fixture_seconds", "before", "after",
+                             "exit", "timed_out", "seconds", "rss_samples", "rss_peak_bytes", "run_exit"},
+                f"{case}: case fields")
+        same({name: row[name] for name in ("profile", "root_count", "core_path", "core_sha256", "request_id")},
+             {"profile": profile, "root_count": int(profile), "core_path": str(core_path(work, profile)),
+              "core_sha256": summary["cores"][profile]["sha256"], "request_id": req}, f"{case}: case binding")
+        fixture = {"empty_roots": int(profile) - 1, "parent_mode": 0o700}
+        same(row["fixture_before"], fixture, f"{case}: empty fixture roots before CLI")
+        same(row["fixture_after"], fixture, f"{case}: empty fixture roots after CLI")
+        same(row["guard"], {"path": str(fixture_paths(work, profile)[0]), "sealed_mode": 0,
+                            "before_cli": DENIED, "after_cli": DENIED, "restored_mode": 0o700} if rejected else None,
+             f"{case}: sealed fixture access control")
+
+        same(row["before"], previous, f"{case}: prior EXE, identity, cache or staging state")
+        after, before = row["after"], row["before"]
+        checks.check_snapshot(after, baseline, success_bytes, identity_bytes, case, has_inode=True)
+        if rejected:
+            same(after, before, f"{case}: rejection changed EXE/cache metadata")
+        elif case == "roots-64-hit":
+            same(after["cache_metadata"], before["cache_metadata"], f"{case}: hit changed cache metadata")
+            require(after["exe"]["bytes"] == before["exe"]["bytes"]
+                    and after["exe"]["inode"] != before["exe"]["inode"], f"{case}: hit did not republish EXE")
+        previous = after
+
+        require(type(row["fixture_seconds"]) in (int, float) and 0 <= row["fixture_seconds"] <= CLI_TIMEOUT
+                and type(row["seconds"]) in (int, float) and 0 < row["seconds"] <= CLI_TIMEOUT
+                and row["timed_out"] is False, f"{case}: fixture or CLI timing")
+        samples = load(prefix.with_suffix(".rss.json"))
+        require(isinstance(samples, list) and samples
+                and all(type(rss) is int and rss > 0 and rss % 1024 == 0 for rss in samples)
+                and type(row["rss_samples"]) is int and row["rss_samples"] == len(samples) <= 1 + row["seconds"] / RSS_INTERVAL
+                and type(row["rss_peak_bytes"]) is int and row["rss_peak_bytes"] == max(samples), f"{case}: RSS samples or peak")
+        require(type(row["run_exit"]) is int and row["run_exit"] == 0
+                and prefix.with_suffix(".run.stdout.log").read_bytes() == b"1\n"
+                and prefix.with_suffix(".run.stderr.log").read_bytes() == b"", f"{case}: EXE run streams or exit")
+        require(prefix.with_suffix(".stderr.log").read_bytes() == b"", f"{case}: nonempty CLI stderr")
+        response_case = "baseline-hit" if case == "roots-64-hit" else case
+        raw_response = prefix.with_suffix(".stdout.log").read_bytes()
+        response = parse_json(raw_response)
+        if not rejected:
+            parse_json(response["value"]["value"])
+        checks.check_response(raw_response, row | {"case": response_case}, guard["phase"] if rejected else None,
+                              req, baseline)
+    require(logs["probe.log"] == b"".join(map(progress, records)), "probe.log contradicts the CLI cases")
+
+
+def verify(receipt, repo, ci, *, archived_excerpts=None):
+    require(receipt.is_dir() and not receipt.is_symlink() and not receipt.is_junction(), "unsafe receipt directory")
+    check_context(ci, repo)
+    files = {name: fingerprint(bounded(receipt / name)) for name in DATA}
+    summary = load(receipt / "summary.json")
+    require(set(summary) == {"schema_version", "batch", "complete", "system", "arch", "work", "sdk",
+                            "argv", "overrides", "cores", "request_preload_sha256", "runtime", "fixed_manifest_sha256",
+                            "rss", "records"} and type(summary["schema_version"]) is int and summary["schema_version"] == SCHEMA,
+            "capture summary schema")
+    require(summary["batch"] == BATCH and summary["complete"] is True
+            and (summary["system"], summary["arch"]) == ("Darwin", "arm64"), "macOS arm64 probe incomplete")
+    same(summary["rss"], {"source": "/bin/ps pid,ppid,rss", "sleep_seconds": RSS_INTERVAL,
+                          "lower_bound": True}, "RSS sampling contract")
+    require(is_absolute_path(summary["work"]), "isolated work path")
+    work = PurePosixPath(summary["work"])
+    require(work.name == "work" and matches_run(work.parent.name, ci), "isolated work path or CI run binding")
+    same(load(receipt / "cleanup.json"), {"work": str(work), "removed": True}, "runner work cleanup")
+    logs, excerpts, raw_logs = read_logs(receipt, archived_excerpts)
+    source, manifest, startup, guard = check_inputs(receipt, repo, summary, work, logs)
+    baseline = baseline_state(receipt, summary, source, manifest, startup)
+    check_cases(receipt, summary, work, baseline, guard, logs)
+    return {"batch": BATCH, "source_commit": HEAD, "schema_version": SCHEMA,
+            "complete": True, "context": ci, "cases": list(CASES),
+            "identity_sha256": baseline["identity_sha256"], "exe_sha256": baseline["exe_sha256"],
+            "raw_files": files | raw_logs, "log_excerpts": excerpts}
+
+
+def verify_archive(receipt, repo, trusted_index, trusted_context):
+    require(receipt.is_dir() and not receipt.is_symlink() and not receipt.is_junction(), "unsafe receipt directory")
+    require(set(trusted_context) == set(TRUSTED_FIELDS) and all(trusted_context.values()),
+            "missing trusted CI context")
+    ci = check_artifact(receipt, trusted_index)
+    same({key: ci[key] for key in trusted_context}, trusted_context, "trusted CI run context")
+    result = verify(receipt, repo, {key: ci[key] for key in (*CONTEXT_ENV, "runner")},
+                    archived_excerpts=ci["log_excerpts"])
+    same(load(receipt / "verification.json"), result, "CI verification receipt")
+    same(parse_json(bounded(receipt / "verify.log")), result, "verify.log contradicts verification result")
+    return result
+
+
+def main():
+    require_unoptimized()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=REPO)
+    parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--raw", action="store_true")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--trusted-index-sha256")
+    for field in TRUSTED_FIELDS:
+        parser.add_argument("--trusted-" + field.replace("_", "-"))
+    args = parser.parse_args()
+    repo = args.repo.resolve(strict=True)
+    trusted_context = {field: getattr(args, "trusted_" + field) for field in TRUSTED_FIELDS}
+    if args.raw:
+        require(args.trusted_index_sha256 is None and not any(value is not None for value in trusted_context.values()),
+                "trusted archive arguments require an archive")
+        root = runner_root(args.receipt.parent)
+        require(args.receipt.name == "receipt", "expected the raw runner receipt")
+        work = root / "work"
+        require(not os.path.lexists(work)
+                and parse_json(bounded(root / "receipt/summary.json"))["work"] == str(work),
+                "raw runner work path or cleanup")
+        result = verify(root / "receipt", repo, context(os.environ))
+        if args.output is not None:
+            require(args.output.resolve() == root / "receipt/verification.json" and not args.output.is_symlink(),
+                    "expected the runner verification path")
+            write(args.output, result)
+    else:
+        require(args.output is None and args.trusted_index_sha256 and all(trusted_context.values()),
+                "archive verification requires a trusted index, run ID, attempt, SHA, ref and event")
+        result = verify_archive(args.receipt, repo, args.trusted_index_sha256, trusted_context)
+    sys.stdout.buffer.write(json_bytes(result))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, subprocess.SubprocessError) as error:
+        sys.exit(f"verify-macos-roots: {error}")
