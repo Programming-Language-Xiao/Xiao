@@ -59,6 +59,8 @@ EXCERPT_MARKER = b"\n[... log excerpt ...]\n"
 COLOR = re.compile(rb"\x1b\[[0-9;]*m")
 PARTIAL_COLOR = re.compile(rb"\x1b(?:\[[0-9;]*)?\Z")
 LOG_ERROR = re.compile(rb"^[ \t]*error(?:\[|:)", re.M)
+CARGO_FINISH_PREFIX = rb"Finished \x60(?P<profile>[A-Za-z0-9_-]+)\x60 profile \["
+CARGO_FINISH = CARGO_FINISH_PREFIX + rb"[^\]\n]+\] target\(s\) in (?:\d+h )?(?:\d+m )?\d+(?:\.\d+)?s$"
 KEY_BEGIN = b"-----BEGIN "
 KEY_PREFIX = re.compile(rb"-----BEGIN ([A-Z0-9 ]*-{0,4})\Z")
 CLI_TIMEOUT = 380
@@ -76,9 +78,9 @@ STRUCTURED_LOGS = ("setup/tools.txt", "probe.log", "verify.log")
 LOG_RECORDS = {
     "setup/prepare.log": (("startup", rb"SDK startup object probe: "),),
     "setup/bun-install.log": (("bun", rb"bun install "), ("installed", rb"\d+ packages? installed \[")),
-    "setup/core-build.log": (("compiled", rb"Compiling xiao-driver "), ("finished", rb"Finished \x60"),
+    "setup/core-build.log": (("compiled", rb"Compiling xiao-driver "), ("finished", CARGO_FINISH),
                              ("core", CORE_BUILD_PREFIX.encode())),
-    "setup/runtime-build.log": (("compiled", rb"Compiling xiao-runtime "), ("finished", rb"Finished \x60")),
+    "setup/runtime-build.log": (("compiled", rb"Compiling xiao-runtime "), ("finished", CARGO_FINISH)),
 }
 CASE_FILES = tuple(f"cases/{case}.{suffix}" for case in CASES for suffix in (
     "stdout.log", "stderr.log", "rss.json", "run.stdout.log", "run.stderr.log",
@@ -216,9 +218,14 @@ def core_record(path, manifest_bytes):
             "embedded_manifest_sha256": sha_bytes(manifest_bytes)}
 
 
-def log_record_kind(name, line):
+def log_record_kind(name, line, *, partial=False):
     line = line.lstrip(b" \t")
-    return next((kind for kind, prefix in LOG_RECORDS.get(name, ()) if re.match(prefix, line)), None)
+    for kind, pattern in LOG_RECORDS.get(name, ()):
+        if partial and kind == "finished":
+            pattern = CARGO_FINISH_PREFIX
+        if re.match(pattern, line):
+            return kind
+    return None
 
 
 def checked_log_records(name, records, legacy):
@@ -260,7 +267,8 @@ def scan_log(path, name, *, successful, legacy=False):
     prefix, escape = b"", b""
     with path.open("rb") as handle:
         for part in iter(lambda: handle.readline(LOG_BLOCK + 1), b""):
-            require_lf(part, name)
+            if successful:
+                require_lf(part, name)
             digest.update(part)
             window = key_tail + part
             reject_keys(window, name)
@@ -287,7 +295,7 @@ def scan_log(path, name, *, successful, legacy=False):
                 elif len(prefix) < LOG_PREFIX_LIMIT:
                     prefix, escape = long_line_prefix(prefix, escape, part)
                     require(LOG_ERROR.match(prefix) is None, f"{name}: error diagnostic in full log")
-                    require(log_record_kind(name, prefix) is None, f"{name}: oversized semantic log line")
+                    require(log_record_kind(name, prefix, partial=True) is None, f"{name}: oversized semantic log line")
             line_start = part.endswith(b"\n")
             if line_start:
                 prefix, escape = b"", b""

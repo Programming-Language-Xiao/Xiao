@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 
 sys.dont_write_bytecode = True
 
-from r8_contract import (BATCH, CANDIDATE, CASES, CLI_FLAGS, CLI_TIMEOUT, COLOR, CORE_BUILD_PREFIX,
+from r8_contract import (BATCH, CANDIDATE, CARGO_FINISH, CASES, CLI_FLAGS, CLI_TIMEOUT, COLOR, CORE_BUILD_PREFIX,
                          DATA, DOMAIN, EXCERPT_MARKER, EXPECTED_CODE, FILE_LIMIT, FIXED, HEAD,
                          LOG_BLOCK, LOG_ERROR, LOG_LIMIT, LOGS, MANIFEST, MAX_BYTES, MAX_DEPTH,
                          MAX_ENTRIES, MTIME_SCHEMA, PIPELINE, POLICY, PRELOAD, RECIPE, RSS_INTERVAL, SAMPLE,
@@ -74,15 +74,22 @@ def check_artifact(receipt):
     expected = {*DATA, *LOGS, "verification.json", "ci.json"}
     files = {path.relative_to(receipt).as_posix() for path in receipt.rglob("*")
              if not path.is_dir() or path.is_symlink()}
-    require(isinstance(index, dict) and set(index) == expected and files == expected | {"index.json"},
+    require(isinstance(index, dict) and "ci.json" in index and set(index) <= expected
+            and files == set(index) | {"index.json"},
             "missing, unindexed or unexpected artifact file")
-    for name, meta in index.items():
-        data = bounded(receipt / name)
-        same(meta, {"bytes": len(data), "sha256": sha_bytes(data)}, f"artifact digest: {name}")
-    ci = load(receipt / "ci.json")
+    ci_data = bounded(receipt / "ci.json")
+    same(index["ci.json"], {"bytes": len(ci_data), "sha256": sha_bytes(ci_data)}, "artifact digest: ci.json")
+    ci = parse_json(ci_data)
     require(isinstance(ci, dict) and set(ci) == set(ARCHIVE_RUN), "CI fields")
+    require(ci["outcomes"] == CI_FIELDS["outcomes"], f"incomplete CI run: {ci['outcomes']}")
     same({key: ci[key] for key in CI_FIELDS}, CI_FIELDS, "CI repository, source, runner or step outcomes")
     require(isinstance(ci["log_excerpts"], dict), "CI log excerpt ledger")
+    require(set(index) == expected, "missing, unindexed or unexpected artifact file")
+    for name, meta in index.items():
+        if name == "ci.json":
+            continue
+        data = bounded(receipt / name)
+        same(meta, {"bytes": len(data), "sha256": sha_bytes(data)}, f"artifact digest: {name}")
     return ci, sha_bytes(raw_index)
 
 
@@ -237,13 +244,13 @@ def check_toolchain(receipt, repo, summary, work, fixed, logs, legacy):
 
 def check_build_logs(logs, work, summary, rustc, legacy):
     for name, package, profile in (("core", "xiao-driver", "dev"), ("runtime", "xiao-runtime", "release")):
-        log = re.sub(rb"\x1b\[[0-9;]*m", b"", logs[f"setup/{name}-build.log"])
+        log = COLOR.sub(b"", logs[f"setup/{name}-build.log"])
         path = str(work / "source/core/rust/crates" / package).encode()
         required = rb"^ +Compiling " + package.encode() + rb" v[^\s]+ \(" + re.escape(path) + rb"\)$"
-        finished = (rb"^ +Finished \x60" + profile.encode() +
-                    rb"\x60 profile \[[^\]\n]+\] target\(s\) in (?:\d+h )?(?:\d+m )?\d+(?:\.\d+)?s$")
-        compiled, completed = re.search(required, log, re.M), list(re.finditer(finished, log, re.M))
-        require(compiled is not None and len(completed) == 1 and compiled.end() <= completed[0].start()
+        compiled = re.search(required, log, re.M)
+        completed = list(re.finditer(rb"^[ \t]*" + CARGO_FINISH, log, re.M))
+        require(compiled is not None and len(completed) == 1 and completed[0]["profile"] == profile.encode()
+                and compiled.end() <= completed[0].start()
                 and re.search(rb"^ *error(?:\[|:)", log, re.M) is None, f"{name} Cargo source or completion")
         if name == "core" and not legacy:
             record = log_json(log, CORE_BUILD_PREFIX.encode(), "core build log")

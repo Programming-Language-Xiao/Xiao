@@ -21,10 +21,11 @@ def cleanup(root):
 
 def collect(root, env):
     receipt = root / "receipt"
-    verified = env.get("VERIFY_OUTCOME") == "success"
+    outcomes = {step: env.get(f"{step.upper()}_OUTCOME") or "not_run" for step in STEPS}
+    successful = all(outcome == "success" for outcome in outcomes.values())
     summary = receipt / "summary.json"
     legacy = False
-    if verified:
+    if successful:
         require(summary.is_file() and not summary.is_symlink() and not receipt.is_symlink()
                 and summary.stat().st_size < FILE_LIMIT, "missing or oversized verified summary")
         legacy = "schema_version" not in load(summary)
@@ -35,7 +36,8 @@ def collect(root, env):
 
         def stage(name, data):
             require(len(data) < FILE_LIMIT, f"{name}: archive file size")
-            require_lf(data, name)
+            if successful or name.endswith(".json"):
+                require_lf(data, name)
             reject_keys(data, name)
             target = staging / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -49,7 +51,7 @@ def collect(root, env):
                 continue
             size = path.stat().st_size
             if name in LOGS:
-                data, entry, _ = scan_log(path, name, successful=verified, legacy=legacy)
+                data, entry, _ = scan_log(path, name, successful=successful, legacy=legacy)
                 if entry is not None:
                     excerpts[name] = entry
             elif size >= FILE_LIMIT:
@@ -64,10 +66,10 @@ def collect(root, env):
             "event": env.get("GITHUB_EVENT_NAME"), "repository": env.get("GITHUB_REPOSITORY"),
             "run_id": env.get("GITHUB_RUN_ID"), "run_attempt": env.get("GITHUB_RUN_ATTEMPT"),
             "runner": {"os": env.get("RUNNER_OS"), "arch": env.get("RUNNER_ARCH")},
-            "outcomes": {step: env.get(f"{step.upper()}_OUTCOME") or "not_run" for step in STEPS},
+            "outcomes": outcomes,
             "omitted_oversize": omitted, "log_excerpts": excerpts,
         }
-        if verified:
+        if successful:
             verification = load(receipt / "verification.json")
             require(verification["complete"] is True and verification.get("log_excerpts", {}) == excerpts,
                     "verified log excerpts differ from the files being archived")

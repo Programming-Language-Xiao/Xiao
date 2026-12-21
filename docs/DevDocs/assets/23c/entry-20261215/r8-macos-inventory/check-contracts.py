@@ -606,6 +606,80 @@ def check_log_line_endings(root, receipt, verify):
         print(f"C132 {label} in snapshot.log: raw and archive exit 1, packing rejected")
 
 
+def check_failed_diagnostics(root, receipt, verify):
+    pack = [sys.executable, "-B", str(HERE / "finalize.py"), "collect", "--root"]
+    env = os.environ | archive_env(verify) | {"RUNNER_TEMP": str(root)}
+    failure = {"BUILD_OUTCOME": "failure", "PROBE_OUTCOME": "skipped", "VERIFY_OUTCOME": "skipped"}
+    for label, diagnostic in (
+        ("CRLF", b"Compiling xiao-driver\r\nerror: build failed\r\n"),
+        ("bare-CR", b"progress 50%\rprogress 90%\rerror: build failed\n"),
+    ):
+        failed = root / f"23c-r8-macos-failed-{label}"
+        (failed / "receipt/setup").mkdir(parents=True)
+        (failed / "receipt" / CORE_LOG).write_bytes(diagnostic)
+        result = checked([*pack, str(failed)], env=env | failure)
+        require(result.returncode == 0, f"{label} failed-run packaging: {result.stderr!r}")
+        bundle = failed / "upload"
+        require((bundle / CORE_LOG).read_bytes() == diagnostic, f"{label} diagnostic bytes changed")
+        require(load(bundle / "index.json")[CORE_LOG] == {"bytes": len(diagnostic), "sha256": sha_bytes(diagnostic)},
+                "diagnostic log index")
+        outcomes = {step: (env | failure)[f"{step.upper()}_OUTCOME"] for step in STEPS}
+        require(load(bundle / "ci.json")["outcomes"] == outcomes, "diagnostic step statuses")
+        result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+        require(result.returncode == 1 and not result.stdout and b"incomplete CI run" in result.stderr
+                and b"'build': 'failure'" in result.stderr and b"'verify': 'skipped'" in result.stderr,
+                f"{label} failed-run archive: {result.stderr!r}")
+        print(f"C134 {label} diagnostic: collect exit 0, bytes/status preserved, archive exit 1")
+
+        successful = root / f"23c-r8-macos-success-{label}"
+        shutil.copytree(receipt, successful / "receipt")
+        (successful / "receipt" / CORE_LOG).write_bytes(diagnostic)
+        result = checked([*pack, str(successful)], env=env)
+        require(result.returncode == 1 and b"expected LF" in result.stderr and not (successful / "upload").exists(),
+                f"{label} successful-run packaging: {result.stderr!r}")
+        print(f"C134 {label} with successful steps: collect exit 1")
+
+
+def check_cargo_finish_lines(root, receipt, verify):
+    capture = root / "cargo-finish"
+    raw = capture / "receipt"
+    shutil.copytree(receipt, raw)
+    progress = (b" Finished \x60linking native helper\x60\n"
+                b" Finished \x60dev\x60 profile [copying] target(s) in a moment\n")
+    logs = (CORE_LOG, "setup/runtime-build.log")
+    for name in logs:
+        path = raw / name
+        path.write_bytes(progress + path.read_bytes())
+    result = cli(raw, REPO, "--raw")
+    require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+    bundle = pack_verified(capture, verify)
+    result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+    require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+    print("C135 ordinary Finished lines: raw, pack and archive passed")
+
+    for name in logs:
+        path = raw / name
+        original = path.read_bytes()
+        completion, = (line for line in original.splitlines(keepends=True)
+                       if b"Finished" in line and b" target(s) in " in line and line.rstrip().endswith(b"s"))
+        duplicated = original.replace(completion, completion * 2, 1)
+        path.write_bytes(duplicated)
+        result = cli(raw, REPO, "--raw")
+        require(result.returncode == 1 and not result.stdout and b"duplicate semantic log record: finished" in result.stderr,
+                f"{name} duplicate Cargo completion in raw log: {result.stderr!r}")
+        rejects(f"C135 duplicate Cargo completion during packing: {name}",
+                lambda: collect(capture, archive_env(verify)), "duplicate semantic log record: finished")
+        (bundle / name).write_bytes(duplicated)
+        reindex(bundle, name)
+        result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+        require(result.returncode == 1 and not result.stdout and b"Cargo source or completion" in result.stderr,
+                f"{name} duplicate Cargo completion in archive: {result.stderr!r}")
+        path.write_bytes(original)
+        (bundle / name).write_bytes(original)
+        reindex(bundle, name)
+        print(f"C135 duplicate Cargo completion in {name}: raw and archive exit 1")
+
+
 def check_long_lines(root, receipt, verify):
     capture = root / "long-progress"
     raw = capture / "receipt"
@@ -817,7 +891,7 @@ def check_excerpts(root, receipt, verify):
     ci = load(partial / "upload/ci.json")
     require(ci["outcomes"]["build"] == "failure" and ci["omitted_oversize"] == {"summary.json": FILE_LIMIT},
             "partial CI packing")
-    rejects("partial CI as successful evidence", lambda: verify.verify_archive(partial / "upload", REPO), "unindexed")
+    rejects("partial CI as successful evidence", lambda: verify.verify_archive(partial / "upload", REPO), "incomplete CI run")
 
 
 def check_echo(root, verify_step):
@@ -1007,6 +1081,8 @@ def main():
         check_sdk_count(root, current, verify)
         check_schema_compatibility(root, current)
         check_log_line_endings(root, current, verify)
+        check_failed_diagnostics(root, current, verify)
+        check_cargo_finish_lines(root, current, verify)
         check_long_lines(root, current, verify)
 
         owned = root / "owned"
