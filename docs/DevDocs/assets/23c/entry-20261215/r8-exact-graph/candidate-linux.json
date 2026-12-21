@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "llvm": "23.1.7",
+  "host": "linux-x86_64",
+  "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+  "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+  "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+  "patches": [
+    "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+    "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+  ],
+  "abi": "RTTI/EH match fixed SDK; GNU",
+  "files": [
+    {
+      "role": "opt",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt",
+      "sha256": "60d5f98d7c4943e91b81eb26550f27c49f1885a88abc6dbf054d16fa59db3c26"
+    },
+    {
+      "role": "clang",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang-23",
+      "sha256": "b0cf2d916e613e3124365d6ccfedab404333c2c07f5767d8a1156192ce876b2e"
+    },
+    {
+      "role": "sdk-tool",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-config",
+      "sha256": "03f550cd18271470e1f2cc4f0e18820fabb037aae79cefef868a1e7323efa770"
+    },
+    {
+      "role": "llvm-as",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+      "sha256": "d311c0e27a5cd7def5b6f7d547f38689fb0276525ae66b34fb8d8e5657bb6cf8"
+    },
+    {
+      "role": "llc",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+      "sha256": "8a31d39cfa7747aad4ebaae0a91c8b9ce11f6d573b530418cfdf5c09a93204e1"
+    },
+    {
+      "role": "plugin",
+      "path": "/root/23b-observer-build/Obfuscator.so",
+      "sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a"
+    },
+    {
+      "role": "sdk-config",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/cmake/llvm/LLVMConfig.cmake",
+      "sha256": "bc67652e12f43f61f19f1ec06d97a4aa39bf7d60c3716e714c7c399bfcfb7886"
+    },
+    {
+      "role": "dependency",
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0"
+    },
+    {
+      "role": "dependency",
+      "path": "/usr/lib/x86_64-linux-gnu/libz.so.1",
+      "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de"
+    },
+    {
+      "role": "dependency",
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "sha256": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768"
+    },
+    {
+      "role": "dependency",
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+    },
+    {
+      "role": "dependency",
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476"
+    },
+    {
+      "role": "dependency",
+      "path": "/lib64/ld-linux-x86-64.so.2",
+      "sha256": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df"
+    },
+    {
+      "role": "linker",
+      "path": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld",
+      "sha256": "ea939b4ca95599ad991cb6fe976ec3c63815ef719ac1956681cb7eda5ebfe668"
+    }
+  ],
+  "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+  "manifest_variant": "23b-observer-v1",
+  "parameters_version": 1,
+  "build_state": "ready",
+  "link_directories": [
+    "/root/xiao-r8-exact-graph-9f4b2c7d/link-root"
+  ],
+  "link_inputs": [],
+  "link_inputs_before": [
+    "/usr/lib/x86_64-linux-gnu/Scrt1.o",
+    "/usr/lib/x86_64-linux-gnu/crti.o",
+    "/usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o"
+  ],
+  "link_inputs_after": [
+    "/usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o",
+    "/usr/lib/x86_64-linux-gnu/crtn.o"
+  ]
+}
