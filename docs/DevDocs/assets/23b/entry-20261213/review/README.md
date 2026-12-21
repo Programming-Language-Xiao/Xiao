@@ -1609,3 +1609,22 @@ WSL 原 run、47 个收据子路径及外部 strace 暂存树均不存在，相�
 两端各将 75 份文件与 `ebbb7e2f` 的 Git blob 逐字节比对。相对 `9e13b697`，64 项原始采集产物及 5 项采集支持文件字节一致，原始采集投影 SHA-256 仍为 `68eac853910e425dca38168d7ed55f065d10894137cf346d8cf6faf8be1504d9`。归档共 **1,017,441 B**，低于 1 MiB 上限 **31,135 B**，最大文件 `summary.json` 为 299,725 B。57 份非空文件均为无 BOM、无 CR、以 LF 结尾的 UTF-8，另有 18 份空日志。 [采集收据](../../../23c/entry-20261215/r8-exact-graph/summary.json) · [门禁收据](../../../23c/entry-20261215/r8-exact-graph/validation.json)
 
 9 处归档本地链接、1 个 PowerShell 和 2 个 Bash 命令块均通过检查。两端各 5 个脚本通过 `py_compile`，各 75 个归档文件通过空白检查。本地 docs、usedocs、layout 与 `git diff --check` 通过。WSL 原 run、收据中的 47 个子路径和外部 strace 暂存树均不存在。本轮临时检出、回归、对照和编译目录均已移除。既有 `.codex-tmp/` 保留，两份 review 文件维持工作树 CRLF。Workspace gates **50707195777 待回填**。 [清理收据](../../../23c/entry-20261215/r8-exact-graph/cleanup.json) · [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50707195777)
+
+## 23C-REVIEW-39 · 2026-12-21 · a6656212
+
+**C112（低，部分关闭）。** WSL 用文档中的 EXIT trap、模拟 prepare 成功输出和真实的 `prepare.py --cleanup` 做退出对照。成功记录完整落盘后，在 probe 启动前退出，两版均保留 exit 91。父版只移除 scratch，修订版移除 run 和 scratch。路径与记录不匹配时保留 run，标记错误时由 `prepare.py --cleanup` 拒绝删除并退出 1，run 已不存在时正常退出。 [退出清理](../../../23c/entry-20261215/r8-exact-graph/commands.md#固定检出与证据导入)
+
+- **C112 剩余问题。** 对照在读取准备进度行后关闭重采集 shell 的标准输出下游。模拟 prepare 成功退出，`tee` 收到 `SIGPIPE`，管道两端退出码为 `0 / 141`。`prepare.stdout` 只保留进度行，EXIT trap 移除 scratch 并退出 141，正确标记的 run 仍在。对照结束后通过真实清理命令移除了该目录。 [采集命令](../../../23c/entry-20261215/r8-exact-graph/commands.md#暂存-strace采集和核验)
+
+| 实跑命令 | Windows Python 3.12.10 | WSL Ubuntu-26.04 / Python 3.14.4 |
+| --- | --- | --- |
+| `verify.py` | exit 0，工作树检查通过 | exit 0，工作树及实盘检查通过 |
+| `verify-regressions.py` | exit 0，118 项，`temporary_removed=true` | exit 0，124 项，`temporary_removed=true` |
+
+默认发布命令在两端各核验 11 例、65 项发布产物、9 项支持文件和 7 份 trace。WSL 额外复核 21 项固定物料、7 个原生来源、5 棵 Bun 依赖树和固定链接器别名。回归项数与 README、commands、summary 和 validation 一致。完整 Cargo 构建和 11 例 CLI 重采集记为 `not_run`。 [发布命令](../../../23c/entry-20261215/r8-exact-graph/commands.md#发布核验) · [门禁收据](../../../23c/entry-20261215/r8-exact-graph/validation.json)
+
+两端各将 75 份归档与 `a6656212` 的 Git blob 逐字节比对。相比 `ebbb7e2f`，归档只改 `commands.md` 及 `summary.json` 的对应支持文件摘要，原始 64 项采集产物和 5 项采集支持文件与 `9e13b697` 一致。原始采集投影 SHA-256 为 `68eac853910e425dca38168d7ed55f065d10894137cf346d8cf6faf8be1504d9`。归档 **1,018,137 B**，低于 1 MiB **30,439 B**。57 份非空文件均为无 BOM、无 CR、以 LF 结尾的 UTF-8，另有 18 份空日志。 [采集收据](../../../23c/entry-20261215/r8-exact-graph/summary.json)
+
+9 处归档本地链接、1 个 PowerShell 和 2 个 Bash 命令块通过检查。两端各 5 个脚本通过 `py_compile`，各 75 份归档通过空白检查。本地 docs、usedocs、layout 门禁与提交 `git diff --check` 通过。WSL 原 run、收据中的 47 个子路径及外部 strace 暂存树均不存在。本轮回归、编译及退出对照的临时路径均已移除，既有 `.codex-tmp/` 保留，两份复核文件维持工作树 CRLF。 [清理收据](../../../23c/entry-20261215/r8-exact-graph/cleanup.json)
+
+11 例 WSL 归档继续纳入 23C 受限证据。R8 为 `partially_closed`，23D 限文档，23E 阻断。完整 23B、23C 签收及发布授权均为 `false`。Workspace gates **50710564734 待回填**。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50710564734)

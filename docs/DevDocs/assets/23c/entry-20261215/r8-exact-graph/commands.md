@@ -58,7 +58,7 @@ python3 -B "$assets/verify.py"
 
 同一 Bash 会话继续：解包固定 strace 6.19 与 libunwind 8，独立 target 构建候选 core，采集约 9 分钟，最后运行原始核验并比对可信副本。
 
-prepare 的成功输出保存在本会话的暂存目录。若在 prepare 完成后退出，EXIT trap 按输出确认本次运行路径，调用 `prepare.py --cleanup` 校验所有者与标记后清理。probe 已清理运行目录时，EXIT trap 直接移除暂存目录。
+prepare 的标准输出和标准错误直接写入本会话的 `prepare.stdout`，命令以 prepare 的退出码为准。若在 prepare 完成后退出，EXIT trap 从该文件确认本次运行路径，调用 `prepare.py --cleanup` 校验所有者与标记后清理。probe 已清理运行目录时，EXIT trap 直接移除暂存目录。
 
 ```bash
 mkdir -m 700 "$scratch/packages" "$scratch/strace" "$scratch/receipt"
@@ -69,7 +69,12 @@ mkdir -m 700 "$scratch/packages" "$scratch/strace" "$scratch/receipt"
 dpkg-deb -x "$scratch/packages/strace_6.19+ds-0ubuntu5_amd64.deb" "$scratch/strace"
 dpkg-deb -x "$scratch/packages/libunwind8_1.8.3-0ubuntu1_amd64.deb" "$scratch/strace"
 run="/root/xiao-r8-exact-graph-$(python3 -B -c 'from uuid import uuid4; print(uuid4().hex[:8])')"
-python3 -B "$assets/prepare.py" --run-dir "$run" --strace-root "$scratch/strace" | tee "$scratch/prepare.stdout"
+python3 -B "$assets/prepare.py" --run-dir "$run" --strace-root "$scratch/strace" >"$scratch/prepare.stdout" 2>&1 || {
+  prepare_exit=$?
+  cat -- "$scratch/prepare.stdout" >&2 || true
+  exit "$prepare_exit"
+}
+cat -- "$scratch/prepare.stdout" || true
 python3 -B "$assets/probe.py" --run-dir "$run" --receipt "$scratch/receipt"
 cmp -- "$repo/$assets/verify.py" "$assets/verify.py"
 cmp -- "$repo/$assets/summary.json" "$assets/summary.json"
