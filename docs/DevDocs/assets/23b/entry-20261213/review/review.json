@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "4f24e5c55b9d9721e8ef97d784a69c7e125e9fef",
+  "reviewed_head": "562ad03d21094024782cee44bbd2fc585906f58e",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "C113 is closed in the documented prepare, probe and raw verification sequence. On WSL, both closed-reader controls reach real raw verification and exit 0. C114 records two earlier recapture commands that still exit on a broken stdout pipe. The parent reproduces the import failure and has identical package staging commands. All four publication commands passed with 118 Windows and 124 WSL regressions. The original capture remains byte-for-byte intact and all eleven archived WSL cases qualify as restricted 23C evidence.",
+  "observation_delta": "C114 is closed. WSL retains the import result and verifies the two pinned apt packages before extraction when log replay hits a broken pipe. Forced apt exit 100 with both verified packages reaches the prepare boundary. Missing and digest-mismatched packages stop before extraction. The four publication commands passed with 118 Windows and 124 WSL regressions. The original capture is byte-for-byte intact and all eleven archived WSL cases qualify as restricted 23C evidence. This review found no new issues.",
   "findings": [
     {
       "id": "R1",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS inventory and lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_wsl_exact_graph_c113_reassessment/reruns",
-  "input_inventory": "review.json#/r8_wsl_exact_graph_c113_reassessment/inputs",
+  "independent_checks": "review.json#/r8_wsl_exact_graph_c114_reassessment/reruns",
+  "input_inventory": "review.json#/r8_wsl_exact_graph_c114_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -7232,6 +7232,60 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50717239561"
       }
+    },
+    {
+      "review": "23C-REVIEW-42",
+      "date": "2026-12-21",
+      "reviewed_head": "562ad03d21094024782cee44bbd2fc585906f58e",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "4f24e5c55b9d9721e8ef97d784a69c7e125e9fef",
+      "evidence_commit": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "producing_snapshot_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "C114 is closed. WSL retains the import result and verifies the two pinned apt packages before extraction when log replay hits a broken pipe. Forced apt exit 100 with both verified packages reaches the prepare boundary. Missing and digest-mismatched packages stop before extraction. The four publication commands passed with 118 Windows and 124 WSL regressions. The original capture is byte-for-byte intact and all eleven archived WSL cases qualify as restricted 23C evidence. This review found no new issues.",
+      "findings_closed": [
+        "C114"
+      ],
+      "findings_partially_closed": [],
+      "findings_opened": [],
+      "remaining_medium": [],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C105": "closed",
+        "C106": "closed",
+        "C107": "closed",
+        "C108": "closed",
+        "C109": "closed",
+        "C110": "closed",
+        "C111": "closed",
+        "C112": "closed",
+        "C113": "closed",
+        "C114": "closed"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50722458259,
+        "head_sha": "562ad03d21094024782cee44bbd2fc585906f58e",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50722458259"
+      }
     }
   ],
   "reviewed_commits": [
@@ -7342,7 +7396,8 @@
     "ebbb7e2f",
     "a6656212",
     "90214970",
-    "4f24e5c5"
+    "4f24e5c5",
+    "562ad03d"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -9443,7 +9498,7 @@
     "C111": "closed",
     "C112": "closed",
     "C113": "closed",
-    "C114": "open"
+    "C114": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -26282,6 +26337,251 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50717239561"
+    }
+  },
+  "r8_wsl_exact_graph_c114_reassessment": {
+    "review": "23C-REVIEW-42",
+    "date": "2026-12-21",
+    "reviewed_head": "562ad03d21094024782cee44bbd2fc585906f58e",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "4f24e5c55b9d9721e8ef97d784a69c7e125e9fef",
+    "evidence_commit": "9e13b6979b004c6246f42be97a1e315bde43c421",
+    "producing_snapshot_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "tracked": 75,
+      "unchanged_vs_reviewed_parent": 72,
+      "previous_bytes": 1018565,
+      "reviewed_bytes": 1019448,
+      "margin_below_1_mib_bytes": 29128,
+      "largest": [
+        299725,
+        "summary.json"
+      ],
+      "changed_sizes": {
+        "README.md": [
+          6153,
+          6366
+        ],
+        "commands.md": [
+          4478,
+          5148
+        ],
+        "summary.json": [
+          299725,
+          299725
+        ]
+      },
+      "nonempty_utf8_lf_with_final_lf_and_no_bom": 57,
+      "empty": 18,
+      "raw_capture_artifacts_unchanged_vs_parent_and_evidence_commit": 64,
+      "raw_capture_support_unchanged_vs_parent_and_evidence_commit": 5,
+      "raw_capture_projection_sha256": "68eac853910e425dca38168d7ed55f065d10894137cf346d8cf6faf8be1504d9",
+      "summary_only_changed_readme_and_commands_support_sha256": true,
+      "documentation_sha256": {
+        "README.md": "e940f37b16150a3279e655bd421b754e13e0ed143d682ec5d46f8ccb161d9cbe",
+        "commands.md": "4ea54e8386e76a49b526800565514faf73b4de45ad31c3c7f8008d5c5039390c"
+      },
+      "validation_unchanged_vs_reviewed_parent": true,
+      "worktree_matches_all_reviewed_git_blobs_on_both_platforms": true,
+      "product_and_pinned_inputs_changed": false
+    },
+    "reruns": {
+      "commands": "The four commands in the committed PowerShell publication block ran with default flags at 562ad03d before the review files were edited.",
+      "windows": {
+        "python": "3.12.10",
+        "publication_exit": 0,
+        "git_worktree": "ok",
+        "live": "not_run",
+        "regressions_exit": 0,
+        "regression_tests": 118,
+        "temporary_removed": true
+      },
+      "wsl": {
+        "distro": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "publication_exit": 0,
+        "git_worktree": "ok",
+        "live": {
+          "status": "ok",
+          "fixed_materials_hashed": 21,
+          "native_origins_hashed": 7,
+          "cli_dependency_trees_hashed": 5,
+          "fixed_linker_alias_checked": true,
+          "run_removed": true
+        },
+        "regressions_exit": 0,
+        "regression_tests": 124,
+        "temporary_removed": true
+      },
+      "publication_verified_per_platform": {
+        "cases": 11,
+        "artifacts": 65,
+        "support_files": 9,
+        "traces": 7
+      },
+      "raw_capture_from_archived_artifacts": {
+        "artifacts_per_platform": 64,
+        "windows": {
+          "exit": 0,
+          "live": "not_run",
+          "temporary_removed": true
+        },
+        "wsl": {
+          "exit": 0,
+          "live": "ok",
+          "temporary_removed": true
+        }
+      },
+      "full_cargo_build_and_cli_recapture": "not_run"
+    },
+    "documentation": {
+      "publication_commands_match_executed_commands": true,
+      "local_links": 10,
+      "powershell_blocks_syntax_ok": 1,
+      "bash_blocks_syntax_ok": 2,
+      "regression_counts_match_readme_commands_summary_and_validation": true,
+      "pinned_amd64_package_digests_match_wsl_apt_index_and_downloads": true
+    },
+    "reassessed_findings": {
+      "C114": {
+        "status": "closed",
+        "severity": "low",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/commands.md:43-64,76-86",
+        "method": "Ran the committed WSL import and pre-prepare staging commands using the real verifier, apt-get, sha256sum, dpkg-deb and EXIT trap. The apt exit-100 controls replaced only the downloader and used the real downloaded packages as fixtures.",
+        "fixed_checkout_and_import": {
+          "reviewed_stdout_open": {
+            "shell_exit": 0,
+            "live_verification_passed": true
+          },
+          "stdout_closed": {
+            "parent_shell_exit": 120,
+            "parent_error": "BrokenPipeError",
+            "reviewed_import_log_complete": true,
+            "reviewed_live_verification_passed": true,
+            "reviewed_cat_exit": 141,
+            "reviewed_prepare_boundary_reached": true,
+            "reviewed_shell_exit": 0
+          },
+          "missing_bun_tree_with_stdout_and_stderr_closed": {
+            "shell_exit": 1,
+            "diagnostic_logged": true,
+            "cat_exit": 141,
+            "staging_reached": false
+          }
+        },
+        "pinned_package_staging": {
+          "reviewed_stdout_open": {
+            "apt_get_exit": 0,
+            "shell_exit": 0,
+            "packages_verified_and_extracted": 2
+          },
+          "stdout_closed_real_download": {
+            "parent": {
+              "apt_get_exit": 100,
+              "shell_exit": 100,
+              "packages_downloaded": 2,
+              "packages_extracted": 0
+            },
+            "reviewed": {
+              "apt_get_exit": 0,
+              "download_cat_exit": 141,
+              "shell_exit": 0,
+              "packages_verified_and_extracted": 2,
+              "prepare_boundary_reached": true
+            }
+          },
+          "apt_exit_100_with_both_pipes_closed": {
+            "exact_pair": {
+              "shell_exit": 0,
+              "packages_verified_and_extracted": 2,
+              "apt_stderr_logged": true,
+              "download_cat_exit": 141,
+              "prepare_boundary_reached": true
+            },
+            "missing_package": {
+              "shell_exit": 1,
+              "checksum_diagnostic_logged": true,
+              "checksum_cat_exit": 141,
+              "packages_extracted": 0,
+              "prepare_boundary_reached": false
+            },
+            "digest_mismatch": {
+              "shell_exit": 1,
+              "checksum_diagnostic_logged": true,
+              "checksum_cat_exit": 141,
+              "packages_extracted": 0,
+              "prepare_boundary_reached": false
+            }
+          }
+        },
+        "scratch_removed_in_all_controls": true
+      }
+    },
+    "cleanup": {
+      "archived_run": "/root/xiao-r8-exact-graph-9f4b2c7d",
+      "archived_run_absent": true,
+      "archived_child_paths_absent": 47,
+      "archived_strace_source": "/root/r8-exact-graph-strace-src/strace",
+      "archived_strace_source_and_parent_absent": true,
+      "review_and_regression_temporary_paths_removed_both": true,
+      "asset_pyc_leftovers": 0,
+      "preexisting_worktree_untracked_directory": ".codex-tmp/",
+      "review_worktree_line_endings": "CRLF"
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "files_per_platform": 75,
+        "diagnostics": 0
+      },
+      "py_compile_files_per_platform": 5
+    },
+    "findings_closed": [
+      "C114"
+    ],
+    "findings_partially_closed": [],
+    "findings_opened": [],
+    "remaining_medium": [],
+    "remaining_low": [],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C105": "closed",
+      "C106": "closed",
+      "C107": "closed",
+      "C108": "closed",
+      "C109": "closed",
+      "C110": "closed",
+      "C111": "closed",
+      "C112": "closed",
+      "C113": "closed",
+      "C114": "closed"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50722458259,
+      "head_sha": "562ad03d21094024782cee44bbd2fc585906f58e",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50722458259"
     }
   }
 }
