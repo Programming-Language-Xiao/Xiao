@@ -59,8 +59,12 @@ EXCERPT_MARKER = b"\n[... log excerpt ...]\n"
 COLOR = re.compile(rb"\x1b\[[0-9;]*m")
 PARTIAL_COLOR = re.compile(rb"\x1b(?:\[[0-9;]*)?\Z")
 LOG_ERROR = re.compile(rb"^[ \t]*error(?:\[|:)", re.M)
-CARGO_FINISH_PREFIX = rb"Finished \x60(?P<profile>[A-Za-z0-9_-]+)\x60 profile \["
-CARGO_FINISH = CARGO_FINISH_PREFIX + rb"[^\]\n]+\] target\(s\) in (?:\d+h )?(?:\d+m )?\d+(?:\.\d+)?s$"
+CARGO_PROFILE = rb"[A-Za-z0-9_-]+"
+CARGO_PROFILE_DETAILS = rb"[^\]\n]+"
+CARGO_ELAPSED_SEPARATOR = b"] target(s) in "
+CARGO_FINISH = (rb"Finished \x60(?P<profile>" + CARGO_PROFILE + rb")\x60 profile \["
+                + CARGO_PROFILE_DETAILS + re.escape(CARGO_ELAPSED_SEPARATOR)
+                + rb"(?:\d+h )?(?:\d+m )?\d+(?:\.\d+)?s$")
 KEY_BEGIN = b"-----BEGIN "
 KEY_PREFIX = re.compile(rb"-----BEGIN ([A-Z0-9 ]*-{0,4})\Z")
 CLI_TIMEOUT = 380
@@ -222,7 +226,7 @@ def log_record_kind(name, line, *, partial=False):
     line = line.lstrip(b" \t")
     for kind, pattern in LOG_RECORDS.get(name, ()):
         if partial and kind == "finished":
-            pattern = CARGO_FINISH_PREFIX
+            continue
         if re.match(pattern, line):
             return kind
     return None
@@ -246,8 +250,15 @@ def long_line_prefix(prefix, escape, part):
         escape = pending[0][:2]
         data = data[:pending.start()]
     prefix = (prefix + COLOR.sub(b"", data)).lstrip(b" \t")
-    # Bun's package count is the only variable-length token in these prefixes.
-    prefix = re.sub(rb"^[0-9]+", b"1", prefix)
+    if prefix.startswith(b"Finished \x60"):
+        # The completion grammar only tests whether these runs are nonempty.
+        # Compact them before retaining the next chunk, then match at end of line.
+        prefix = re.sub(rb"^(Finished \x60)" + CARGO_PROFILE, rb"\g<1>x", prefix)
+        prefix = re.sub(rb"^(Finished \x60x\x60 profile \[)" + CARGO_PROFILE_DETAILS, rb"\g<1>x", prefix)
+        header, separator, elapsed = prefix.partition(CARGO_ELAPSED_SEPARATOR)
+        prefix = header + separator + re.sub(rb"\d+", b"1", elapsed)
+    else:
+        prefix = re.sub(rb"^[0-9]+", b"1", prefix)  # Bun's package count.
     return prefix[:LOG_PREFIX_LIMIT], escape
 
 
@@ -295,12 +306,15 @@ def scan_log(path, name, *, successful, legacy=False):
                 elif len(prefix) < LOG_PREFIX_LIMIT:
                     prefix, escape = long_line_prefix(prefix, escape, part)
                     require(LOG_ERROR.match(prefix) is None, f"{name}: error diagnostic in full log")
-                    require(log_record_kind(name, prefix, partial=True) is None, f"{name}: oversized semantic log line")
+                    require(log_record_kind(name, prefix, partial=not part.endswith(b"\n")) is None,
+                            f"{name}: oversized semantic log line")
             line_start = part.endswith(b"\n")
             if line_start:
                 prefix, escape = b"", b""
             size += len(part)
 
+    if successful and not line_start:
+        require(log_record_kind(name, prefix + escape) is None, f"{name}: oversized semantic log line")
     selected = list(records.values())
     if successful and name in LOG_RECORDS:
         checked_log_records(name, selected, legacy)

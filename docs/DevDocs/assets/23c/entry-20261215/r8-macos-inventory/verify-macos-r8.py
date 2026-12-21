@@ -141,19 +141,16 @@ def read_logs(receipt, archived_excerpts, legacy):
             logs[name] = b""
             continue
         regular(path)
-        if archived_excerpts is None:
-            logs[name], entry, records = scan_log(path, name, successful=True, legacy=legacy)
-            if entry is not None:
-                excerpts[name] = entry
-                logs[name] = checked_log_records(name, records, legacy)
+        if archived_excerpts is not None and name in archived_excerpts:
+            logs[name] = check_excerpt(name, bounded(path), archived_excerpts[name], legacy)
             continue
-        data = bounded(path)
-        if name in archived_excerpts:
-            logs[name] = check_excerpt(name, data, archived_excerpts[name], legacy)
-        else:
-            require(len(data) <= LOG_LIMIT and EXCERPT_MARKER not in data, f"{name}: unindexed log excerpt")
-            require(LOG_ERROR.search(COLOR.sub(b"", data)) is None, f"{name}: error diagnostic in full log")
-            logs[name] = data
+        if archived_excerpts is not None:
+            require(path.stat().st_size <= LOG_LIMIT, f"{name}: unindexed log excerpt")
+        logs[name], entry, records = scan_log(path, name, successful=True, legacy=legacy)
+        if entry is not None:
+            require(archived_excerpts is None, f"{name}: unindexed log excerpt")
+            excerpts[name] = entry
+            logs[name] = checked_log_records(name, records, legacy)
     return logs, excerpts if archived_excerpts is None else archived_excerpts
 
 

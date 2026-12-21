@@ -662,22 +662,52 @@ def check_cargo_finish_lines(root, receipt, verify):
         original = path.read_bytes()
         completion, = (line for line in original.splitlines(keepends=True)
                        if b"Finished" in line and b" target(s) in " in line and line.rstrip().endswith(b"s"))
-        duplicated = original.replace(completion, completion * 2, 1)
-        path.write_bytes(duplicated)
-        result = cli(raw, REPO, "--raw")
-        require(result.returncode == 1 and not result.stdout and b"duplicate semantic log record: finished" in result.stderr,
-                f"{name} duplicate Cargo completion in raw log: {result.stderr!r}")
-        rejects(f"C135 duplicate Cargo completion during packing: {name}",
-                lambda: collect(capture, archive_env(verify)), "duplicate semantic log record: finished")
-        (bundle / name).write_bytes(duplicated)
-        reindex(bundle, name)
-        result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
-        require(result.returncode == 1 and not result.stdout and b"Cargo source or completion" in result.stderr,
-                f"{name} duplicate Cargo completion in archive: {result.stderr!r}")
+        padding = b"x" * (LOG_BLOCK + 256 - len(completion))
+        oversized = completion.replace(b"profile [", b"profile [" + padding, 1)
+        require(len(oversized) == LOG_BLOCK + 256, "expected a Cargo completion spanning two chunks")
+        for extra, diagnostic in (
+            (completion, "duplicate semantic log record: finished"),
+            (oversized, "oversized semantic log line"),
+        ):
+            duplicated = original.replace(completion, completion + extra, 1)
+            path.write_bytes(duplicated)
+            result = cli(raw, REPO, "--raw")
+            require(result.returncode == 1 and not result.stdout and diagnostic.encode() in result.stderr,
+                    f"{name} duplicate Cargo completion in raw log: {result.stderr!r}")
+            rejects(f"C135/C136 {len(extra)}-byte duplicate Cargo completion during packing: {name}",
+                    lambda: collect(capture, archive_env(verify)), diagnostic)
+            (bundle / name).write_bytes(duplicated)
+            reindex(bundle, name)
+            result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+            require(result.returncode == 1 and not result.stdout and diagnostic.encode() in result.stderr,
+                    f"{name} duplicate Cargo completion in archive: {result.stderr!r}")
         path.write_bytes(original)
         (bundle / name).write_bytes(original)
         reindex(bundle, name)
         print(f"C135 duplicate Cargo completion in {name}: raw and archive exit 1")
+
+
+def check_cargo_finish_boundary(root, receipt, verify):
+    for size, pad_inside_profile in ((LOG_BLOCK, False), (LOG_BLOCK + 1, False), (LOG_BLOCK + 256, True)):
+        capture = root / f"cargo-boundary-{size}-{pad_inside_profile}"
+        raw = capture / "receipt"
+        shutil.copytree(receipt, raw)
+        for name, profile in ((CORE_LOG, b"dev"), ("setup/runtime-build.log", b"release")):
+            start = b" Finished \x60" + profile + b"\x60 profile [copying"
+            end = b"] target(s) in a moment"
+            padding = b"x" * (size - len(start) - len(end) - 1)
+            line = start + (padding + end if pad_inside_profile else end + padding) + b"\n"
+            require(len(line) == size, "Cargo progress line size")
+            path = raw / name
+            path.write_bytes(line + path.read_bytes())
+            require(path.stat().st_size < LOG_LIMIT, "expected full log in archive")
+        result = cli(raw, REPO, "--raw")
+        require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+        bundle = pack_verified(capture, verify)
+        result = cli(bundle, REPO, "--trusted-index-sha256", sha(bundle / "index.json"))
+        require(result.returncode == 0 and parse_json(result.stdout)["complete"] is True, result.stderr)
+        placement = "in profile details" if pad_inside_profile else "after elapsed text"
+        print(f"C136 {size}-byte Finished progress padded {placement}: core/runtime raw, pack and archive passed")
 
 
 def check_long_lines(root, receipt, verify):
@@ -1083,6 +1113,7 @@ def main():
         check_log_line_endings(root, current, verify)
         check_failed_diagnostics(root, current, verify)
         check_cargo_finish_lines(root, current, verify)
+        check_cargo_finish_boundary(root, current, verify)
         check_long_lines(root, current, verify)
 
         owned = root / "owned"
