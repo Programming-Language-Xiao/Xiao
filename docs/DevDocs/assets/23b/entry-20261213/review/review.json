@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+  "reviewed_head": "ebbb7e2fa1643b9cda421a10721c2e328738ec81",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The eleven archived WSL R8 graph cases support restricted 23C evidence. The four documented commands fail on the evidence commit. Publication verification passes from imported evidence at the producing snapshot. The reported 106/111 regression counts are reproduced only with temporary raw-fixture path rebasing. Seven new findings remain open, four medium and three low.",
+  "observation_delta": "The four documented publication and regression commands pass on Windows and WSL, with 118/124 regressions. C105 through C111 are closed. The original WSL capture bytes and canonical capture digest are preserved. C112 records a low-severity interruption cleanup gap in the recapture commands. The eleven archived WSL cases remain restricted 23C evidence.",
   "findings": [
     {
       "id": "R1",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS inventory and lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_wsl_exact_graph_cli_reassessment/reruns",
-  "input_inventory": "review.json#/r8_wsl_exact_graph_cli_reassessment/inputs",
+  "independent_checks": "review.json#/r8_wsl_exact_graph_c105_c111_reassessment/reruns",
+  "input_inventory": "review.json#/r8_wsl_exact_graph_c105_c111_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -7001,6 +7001,68 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50699889409"
       }
+    },
+    {
+      "review": "23C-REVIEW-38",
+      "date": "2026-12-21",
+      "reviewed_head": "ebbb7e2fa1643b9cda421a10721c2e328738ec81",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "evidence_commit": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "producing_snapshot_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "The four documented publication and regression commands pass on Windows and WSL, with 118/124 regressions. C105 through C111 are closed. The original WSL capture bytes and canonical capture digest are preserved. C112 records a low-severity interruption cleanup gap in the recapture commands. The eleven archived WSL cases remain restricted 23C evidence.",
+      "findings_closed": [
+        "C105",
+        "C106",
+        "C107",
+        "C108",
+        "C109",
+        "C110",
+        "C111"
+      ],
+      "findings_partially_closed": [],
+      "findings_opened": [
+        "C112"
+      ],
+      "remaining_medium": [],
+      "remaining_low": [
+        "C112"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C105": "closed",
+        "C106": "closed",
+        "C107": "closed",
+        "C108": "closed",
+        "C109": "closed",
+        "C110": "closed",
+        "C111": "closed",
+        "C112": "open"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50707195777,
+        "head_sha": "ebbb7e2fa1643b9cda421a10721c2e328738ec81",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50707195777"
+      }
     }
   ],
   "reviewed_commits": [
@@ -7107,7 +7169,8 @@
     "9015366d",
     "4c4e8115",
     "db4d46c3",
-    "9e13b697"
+    "9e13b697",
+    "ebbb7e2f"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -9041,6 +9104,19 @@
       "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
       "blocks_acceptance": false,
       "current_blocks": []
+    },
+    {
+      "id": "C112",
+      "severity": "low",
+      "type": "recapture_exit_trap_leaves_prepared_run",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/commands.md:29-34,61-63",
+      "minimal_repro": "Apply the documented Bash EXIT trap to a temporary scratch directory and a separate stand-in for the prepared run. Exit before the capture starts.",
+      "observed": "The replay of the exact trap exits 91 and removes scratch. The separate prepared-run stand-in remains. The same cleanup structure is present in the evidence parent.",
+      "impact": "An exit between successful preparation and the start of probe-owned cleanup can leave the isolated source and Cargo target under /root. The archived run and the review reruns are clean.",
+      "status": "open",
+      "discovered_at_head": "ebbb7e2fa1643b9cda421a10721c2e328738ec81",
+      "blocks_acceptance": false,
+      "current_blocks": []
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -9160,13 +9236,14 @@
     "C102": "closed",
     "C103": "closed",
     "C104": "closed",
-    "C105": "open",
-    "C106": "open",
-    "C107": "open",
-    "C108": "open",
-    "C109": "open",
-    "C110": "open",
-    "C111": "open"
+    "C105": "closed",
+    "C106": "closed",
+    "C107": "closed",
+    "C108": "closed",
+    "C109": "closed",
+    "C110": "closed",
+    "C111": "closed",
+    "C112": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -25079,6 +25156,234 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50699889409"
+    }
+  },
+  "r8_wsl_exact_graph_c105_c111_reassessment": {
+    "review": "23C-REVIEW-38",
+    "date": "2026-12-21",
+    "reviewed_head": "ebbb7e2fa1643b9cda421a10721c2e328738ec81",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+    "evidence_commit": "9e13b6979b004c6246f42be97a1e315bde43c421",
+    "producing_snapshot_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "tracked": 75,
+      "unchanged_vs_evidence_parent": 69,
+      "previous_bytes": 1047751,
+      "reviewed_bytes": 1017441,
+      "margin_below_1_mib_bytes": 31135,
+      "largest": [
+        299725,
+        "summary.json"
+      ],
+      "changed_sizes": {
+        "README.md": [
+          5898,
+          6153
+        ],
+        "commands.md": [
+          2648,
+          3354
+        ],
+        "summary.json": [
+          339128,
+          299725
+        ],
+        "validation.json": [
+          1516,
+          1580
+        ],
+        "verify-regressions.py": [
+          32947,
+          39422
+        ],
+        "verify.py": [
+          60561,
+          62154
+        ]
+      },
+      "nonempty_utf8_lf_with_final_lf_and_no_bom": 57,
+      "empty": 18,
+      "raw_capture_artifacts_unchanged": 64,
+      "raw_capture_support_unchanged": 5,
+      "publication_artifacts_hash_match": 65,
+      "publication_support_hash_match": 9,
+      "raw_capture_projection_sha256": "68eac853910e425dca38168d7ed55f065d10894137cf346d8cf6faf8be1504d9",
+      "validation_only_added_regression_counts": true,
+      "worktree_matches_all_reviewed_git_blobs_on_both_platforms": true,
+      "product_and_pinned_inputs_changed": false
+    },
+    "reruns": {
+      "commands": "Published PowerShell block, before adding the review records.",
+      "windows": {
+        "python": "3.12.10",
+        "publication_exit": 0,
+        "git_worktree": "ok",
+        "live": "not_run",
+        "regressions_exit": 0,
+        "regression_tests": 118,
+        "temporary_removed": true
+      },
+      "wsl": {
+        "distro": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "publication_exit": 0,
+        "git_worktree": "ok",
+        "live": {
+          "status": "ok",
+          "fixed_materials_hashed": 21,
+          "native_origins_hashed": 7,
+          "cli_dependency_trees_hashed": 5,
+          "fixed_linker_alias_checked": true,
+          "run_removed": true
+        },
+        "regressions_exit": 0,
+        "regression_tests": 124,
+        "temporary_removed": true
+      },
+      "publication_verified_per_platform": {
+        "cases": 11,
+        "artifacts": 65,
+        "support_files": 9,
+        "traces": 7
+      },
+      "full_cargo_build_and_cli_recapture": "not_run"
+    },
+    "documentation": {
+      "publication_commands_match_executed_commands": true,
+      "local_links": 9,
+      "powershell_blocks_syntax_ok": 1,
+      "bash_blocks_syntax_ok": 2,
+      "graph_lookups_per_pass": {
+        "exact-4096-nodes": 4122,
+        "exact-32-depth": 71,
+        "exact-16384-tokens": 4120
+      },
+      "source_lookup_charges": {
+        "runtime_script_ancestors": 4,
+        "native_path_probes": 11,
+        "startup_ancestors": 24
+      },
+      "regression_counts_match_readme_commands_summary_and_validation": true
+    },
+    "reassessed_findings": {
+      "C105": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:88-107",
+        "evidence": "The revised commands pass with default options at the reviewed HEAD. Both regression suites accept the evidence parent with the revised files and reject a commit with changed production inputs. An independent import into the evidence parent returns 1 by default for the six modified evidence files and returns 0 with the documented --skip-git-status flag. The WSL import with that flag also runs the live checks."
+      },
+      "C106": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify-regressions.py:621-648,742-749",
+        "evidence": "Synthetic raw fixtures map checkout_path to the running checkout. Each suite passes raw verification from its relocated clone and continues to reject the explicit wrong-path control."
+      },
+      "C107": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/commands.md:23-43",
+        "evidence": "The WSL regression runs the documented bootstrap with all five pinned Bun trees and verifies live materials, origins and dependencies. Removing the copied ansi-regex tree causes exit 1 naming its package.json."
+      },
+      "C108": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:732-756,768-777",
+        "evidence": "Both suites reject a fixed linker alias RSS sample on an untraced hit, a fixed linker RSS sample on a refusal, and an extra linker PID on a traced miss. Traced misses bind the sampled PID to the linker execve. The depth hit has a linker-path trace. Untraced hits and the three refusals have sampled RSS coverage for the linker."
+      },
+      "C109": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:1002,1024-1028",
+        "evidence": "Byte length and gzip+base64 length are bound per ELF digest. Both suites accept consistent metadata for a fresh test digest and reject a four-byte miss/hit discrepancy."
+      },
+      "C110": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:1033-1042",
+        "evidence": "Fixed source and manifest yield 39 non-edge lookups per pass, plus 4083/32/4081 references. README and the publication summary give 4122/71/4120. Both suites reject the old counts."
+      },
+      "C111": {
+        "status": "closed",
+        "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify-regressions.py:678-739",
+        "evidence": "11 fixed controls, 88 general cases, 16 core cases and 3 checkout cases total 118. WSL adds 2 import and 4 cleanup controls for 124. Both executed totals match the reports and the reviewed metadata."
+      }
+    },
+    "cleanup": {
+      "archived_run": "/root/xiao-r8-exact-graph-9f4b2c7d",
+      "archived_run_absent": true,
+      "archived_child_paths_absent": 47,
+      "archived_strace_source": "/root/r8-exact-graph-strace-src/strace",
+      "archived_strace_source_and_parent_absent": true,
+      "review_and_regression_temporary_paths_removed_both": true,
+      "asset_pyc_leftovers": 0,
+      "preexisting_worktree_untracked_directory": ".codex-tmp/",
+      "review_worktree_line_endings": "CRLF",
+      "recapture_exit_control": {
+        "finding": "C112",
+        "normal_shell_exit": 91,
+        "scratch_removed": true,
+        "prepared_run_stand_in_remained_after_trap": true,
+        "stand_in_removed_after_control": true
+      }
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "reviewed_commit_diff_check": 0,
+      "worktree_diff_check": 0,
+      "per_evidence_file_no_index_check": {
+        "files_per_platform": 75,
+        "diagnostics": 0
+      },
+      "py_compile_files_per_platform": 5
+    },
+    "findings_closed": [
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "C109",
+      "C110",
+      "C111"
+    ],
+    "findings_partially_closed": [],
+    "findings_opened": [
+      "C112"
+    ],
+    "remaining_medium": [],
+    "remaining_low": [
+      "C112"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C105": "closed",
+      "C106": "closed",
+      "C107": "closed",
+      "C108": "closed",
+      "C109": "closed",
+      "C110": "closed",
+      "C111": "closed",
+      "C112": "open"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50707195777,
+      "head_sha": "ebbb7e2fa1643b9cda421a10721c2e328738ec81",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50707195777"
     }
   }
 }
