@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "aa1137b47d6dc3d2ce7ba081173286f4c38b5d7a",
+  "reviewed_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "C134 and the REVIEW-46 C135 reproduction are closed. Both hosts verified the five-case original and synthetic raw receipts and passed the contract suite. C136 records a false Cargo completion classification when an ordinary progress line crosses the 64 KiB scan block. C121 remains partially closed. Run 50727279833 remains restricted 23C evidence.",
+  "observation_delta": "The REVIEW-47 C136 reproduction passes raw verification, collection and trusted-index archive verification on Windows and WSL. Short and oversized genuine duplicate Cargo completions still fail in all three entry points. Additional boundary checks found no new issue in the reviewed change. C121 remains partially closed. Run 50727279833 remains restricted 23C evidence.",
   "findings": [
     {
       "id": "R1",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS exact inventory admission and root/lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run. The macOS inventory receipt covers the SUB baseline and three above-limit refusals.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_macos_inventory_c134_c135_reassessment/reruns",
-  "input_inventory": "review.json#/r8_macos_inventory_c134_c135_reassessment/inputs",
+  "independent_checks": "review.json#/r8_macos_inventory_c136_reassessment/reruns",
+  "input_inventory": "review.json#/r8_macos_inventory_c136_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -7695,6 +7695,78 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50790491633"
       }
+    },
+    {
+      "review": "23C-REVIEW-48",
+      "date": "2026-12-21",
+      "reviewed_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "aa1137b47d6dc3d2ce7ba081173286f4c38b5d7a",
+      "parent_commit": "aa1137b47d6dc3d2ce7ba081173286f4c38b5d7a",
+      "evidence_commit": "76e6153f2dd60239eadc31eef362fb14a5e6922a",
+      "producing_workflow_head": "d817fddd836274e110779697784c89a6f34b88ae",
+      "producing_snapshot_head": "aa34571e367ba20d34ca2524cdcd64e3fc25f1f3",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "The REVIEW-47 C136 reproduction passes raw verification, collection and trusted-index archive verification on Windows and WSL. Short and oversized genuine duplicate Cargo completions still fail in all three entry points. Additional boundary checks found no new issue in the reviewed change. C121 remains partially closed. Run 50727279833 remains restricted 23C evidence.",
+      "findings_closed": [
+        "C136"
+      ],
+      "findings_partially_closed": [
+        "C121"
+      ],
+      "findings_opened": [],
+      "remaining_medium": [
+        "C121"
+      ],
+      "remaining_low": [],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C115": "closed",
+        "C116": "closed",
+        "C117": "closed",
+        "C118": "closed",
+        "C119": "closed",
+        "C120": "closed",
+        "C121": "partially_closed",
+        "C122": "closed",
+        "C123": "closed",
+        "C124": "closed",
+        "C125": "closed",
+        "C126": "closed",
+        "C127": "closed",
+        "C128": "closed",
+        "C129": "closed",
+        "C130": "closed",
+        "C131": "closed",
+        "C132": "closed",
+        "C133": "closed",
+        "C134": "closed",
+        "C135": "closed",
+        "C136": "closed"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50796558148,
+        "head_sha": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50796558148"
+      }
     }
   ],
   "reviewed_commits": [
@@ -7812,7 +7884,8 @@
     "54c7629f",
     "4bcd6cae",
     "75a1a7bf",
-    "aa1137b4"
+    "aa1137b4",
+    "a79fb794"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -10074,10 +10147,13 @@
       "minimal_repro": "In either synthetic build log, prepend an LF-terminated ordinary line starting with ' Finished `dev` profile [copying] target(s) in a moment ' (use release for runtime). Pad the line with x bytes to 65,537 B including LF and keep the real compile and completion records. Run raw verification and collect with all outcomes successful.",
       "observed": "On Windows and WSL, both build logs pass raw, collect and archive with a 65,536 B line. At 65,537 B raw and collect exit 1 with oversized semantic log line. The log is still below the excerpt cutoff and a temporary short-log archive with the same bytes and a recomputed trusted test index verifies with exit 0. A 65,537 B line starting with ' Finished `linking native helper` ' passes all three.",
       "impact": "The long-line scanner treats a matching prefix as a semantic record before confirming the full Cargo completion. A successful build can lose its complete receipt due to ordinary progress output.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "aa1137b47d6dc3d2ce7ba081173286f4c38b5d7a",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "On both hosts, the 65,536 and 65,537 B REVIEW-47 progress lines pass raw, collect and trusted-index archive verification in both build logs. The contract also accepts 65,792 B of ordinary progress with padding inside profile details. Short and 65,792 B genuine duplicate completions exit 1 at all three entry points. The scanner evaluates the full Cargo completion grammar at LF or EOF, and archive verification uses the same scanner for complete logs.",
+      "reassessed_at_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+      "reassessed_scope": "commit"
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -10228,7 +10304,7 @@
     "C133": "closed",
     "C134": "closed",
     "C135": "closed",
-    "C136": "open"
+    "C136": "closed"
   },
   "final_evidence_checks": {
     "macos": {
@@ -28655,6 +28731,267 @@
       "The five actual macOS CLI cases came from run 50727279833. This review exercised the current capture contract using a local synthetic receipt.",
       "The macOS runner was not revisited. Workspace gates 50790491633 are pending backfill.",
       "The edit is limited to the two review files. No commit or push was made."
+    ]
+  },
+  "r8_macos_inventory_c136_reassessment": {
+    "review": "23C-REVIEW-48",
+    "date": "2026-12-21",
+    "reviewed_head": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "aa1137b47d6dc3d2ce7ba081173286f4c38b5d7a",
+    "parent_commit": "aa1137b47d6dc3d2ce7ba081173286f4c38b5d7a",
+    "evidence_commit": "76e6153f2dd60239eadc31eef362fb14a5e6922a",
+    "producing_workflow_head": "d817fddd836274e110779697784c89a6f34b88ae",
+    "producing_snapshot_head": "aa34571e367ba20d34ca2524cdcd64e3fc25f1f3",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "basis": "The REVIEW-47 C136 reproduction passes raw verification, collection and trusted-index archive verification on Windows and WSL. Short and oversized genuine duplicate Cargo completions still fail in all three entry points. Additional boundary checks found no new issue in the reviewed change. C121 remains partially closed. Run 50727279833 remains restricted 23C evidence.",
+    "findings_closed": [
+      "C136"
+    ],
+    "findings_partially_closed": [
+      "C121"
+    ],
+    "findings_opened": [],
+    "remaining_medium": [
+      "C121"
+    ],
+    "remaining_low": [],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C115": "closed",
+      "C116": "closed",
+      "C117": "closed",
+      "C118": "closed",
+      "C119": "closed",
+      "C120": "closed",
+      "C121": "partially_closed",
+      "C122": "closed",
+      "C123": "closed",
+      "C124": "closed",
+      "C125": "closed",
+      "C126": "closed",
+      "C127": "closed",
+      "C128": "closed",
+      "C129": "closed",
+      "C130": "closed",
+      "C131": "closed",
+      "C132": "closed",
+      "C133": "closed",
+      "C134": "closed",
+      "C135": "closed",
+      "C136": "closed"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50796558148,
+      "head_sha": "a79fb794431d1a4a5646550ed66e985e70b5c328",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50796558148"
+    },
+    "assessment": {
+      "C121": "The dispatch-only workflow matches the parent. The local origin/main ref (717e17e697390c370d32ddc63f4f074f049bd285) still lacks it.",
+      "C136": "On both hosts, the 65,536 and 65,537 B REVIEW-47 progress lines pass raw, collect and trusted-index archive verification in both build logs. The contract also accepts 65,792 B of ordinary progress with padding inside profile details. Short and 65,792 B genuine duplicate completions exit 1 at all three entry points. The scanner evaluates the full Cargo completion grammar at LF or EOF, and archive verification uses the same scanner for complete logs.",
+      "additional_checks": "Each host compared 1,472 split-position, elapsed syntax, ANSI SGR and LF/EOF cases against the full-line grammar and ran seven additional CLI controls across both build logs. The reviewed change has no new finding."
+    },
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/macos-v1",
+      "receipt_tree": "69d5290d61c89446aa988f01c4f230cdb0033d39",
+      "identical_tree_at": [
+        "76e6153f",
+        "54c7629f",
+        "4bcd6cae",
+        "75a1a7bf",
+        "aa1137b4",
+        "a79fb794"
+      ],
+      "byte_identical_to_git_blobs_on_windows_and_wsl": true,
+      "byte_identical_in_fresh_autocrlf_true_on_both_hosts": true,
+      "receipt_files": 49,
+      "receipt_bytes": 403218,
+      "artifact_index_entries": 48,
+      "index_sha256": "a32595d02106ea9b708e36c5d4ea137087ecf43a3669ef527c326ebc40e67a03",
+      "largest_receipt": {
+        "path": "success.json",
+        "bytes": 137392
+      },
+      "file_size_limit_exclusive": 1048576,
+      "encoding": {
+        "utf8_no_bom_no_cr": true,
+        "lf_terminated": 36,
+        "empty": 11,
+        "nonempty_without_final_lf": [
+          "identity.json",
+          "success.json"
+        ]
+      },
+      "scripts_docs_attrs_and_workflow": {
+        "files": 10,
+        "bytes": 147501,
+        "all_utf8_no_bom_lf_terminated": true,
+        "working_copy_matches_git": true
+      },
+      "core_cli_stdlib_bun_lock_and_workflow_unchanged_vs_parent": true,
+      "changed_scripts": {
+        "files": 3,
+        "bytes": 114244,
+        "file_bytes": {
+          "check-contracts.py": 64055,
+          "r8_contract.py": 14393,
+          "verify-macos-r8.py": 35796
+        },
+        "all_utf8_no_bom_lf_terminated": true,
+        "working_copy_matches_git": true
+      },
+      "inventory_readme_unchanged_vs_parent": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "git": "2.56.1.windows.2",
+        "pyyaml": "6.0.4",
+        "archive_verify_exit": 0,
+        "raw_verify_exit": 0,
+        "contract_exit": 0,
+        "python_scripts_compiled": 6
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "git": "2.53.0",
+        "pyyaml": "6.0.3",
+        "archive_verify_exit": 0,
+        "raw_verify_exit": 0,
+        "contract_exit": 0,
+        "python_scripts_compiled": 6
+      },
+      "complete": true,
+      "cases": [
+        "baseline-miss",
+        "baseline-hit",
+        "inventory-entries",
+        "inventory-depth",
+        "inventory-bytes"
+      ],
+      "archive_stdout_lf_on_both_hosts": true,
+      "current_schema": 3,
+      "synthetic_current_trusted_archive_exit_both_hosts": 0,
+      "local_readme_links_resolved": 6,
+      "documented_interpreters": {
+        "windows": "python",
+        "wsl": "python3"
+      },
+      "documented_refresh_commands_checked": true,
+      "local_checks": {
+        "actionlint": {
+          "version": "1.7.7",
+          "exit": 0
+        },
+        "docs_exit": 0,
+        "usedocs_exit": 0,
+        "layout_exit": 0,
+        "git_diff_check_exit": 0
+      },
+      "macos_candidate_build_and_cli_recapture": "not_run",
+      "actual_macos_evidence_run": 50727279833,
+      "cargo_controls": {
+        "logs": [
+          "setup/core-build.log",
+          "setup/runtime-build.log"
+        ],
+        "exit_code_order": [
+          "raw",
+          "collect",
+          "trusted_index_archive"
+        ],
+        "review47_progress_65536_bytes": [
+          0,
+          0,
+          0
+        ],
+        "review47_progress_65537_bytes": [
+          0,
+          0,
+          0
+        ],
+        "contract_progress_65792_bytes": [
+          0,
+          0,
+          0
+        ],
+        "short_genuine_duplicate": [
+          1,
+          1,
+          1
+        ],
+        "contract_65792_byte_genuine_duplicate": [
+          1,
+          1,
+          1
+        ],
+        "independent_cli_controls_per_host": 7,
+        "direct_scanner_controls_per_host": 1472,
+        "ansi_split_progress_at_eof": [
+          0,
+          0,
+          0
+        ],
+        "ansi_split_genuine_completion_at_eof": [
+          1,
+          1,
+          1
+        ],
+        "profile_name_spanning_chunks_in_progress": [
+          0,
+          0,
+          0
+        ],
+        "progress_with_elapsed_digits_crossing_excerpt_cutoff": [
+          0,
+          0,
+          0
+        ],
+        "genuine_completion_with_long_elapsed_digits": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "cleanup": {
+      "historical_macos_job": 156532899230,
+      "historical_runner_work_removed_in_receipt": true,
+      "historical_fixtures_empty_after_all_five": true,
+      "historical_runner_live_check": "not_run",
+      "cleanup_cli_exit_both_hosts": [
+        0,
+        0
+      ],
+      "outside_runner_root_cleanup_exit_both_hosts": 1,
+      "unrelated_runner_directory_preserved": true,
+      "windows_and_wsl_temporary_directories_removed": true,
+      "existing_workspace_untracked_entry": ".codex-tmp/",
+      "preexisting_workspace_untracked_files_preserved": true
+    },
+    "scope_limits": [
+      "The five actual macOS CLI cases came from run 50727279833. The current contract was exercised with disposable receipts on Windows and WSL.",
+      "The macOS runner was not revisited. Workspace gates 50796558148 are pending backfill.",
+      "The two review files retain their history and working-copy CRLF. No commit or push was made."
     ]
   }
 }

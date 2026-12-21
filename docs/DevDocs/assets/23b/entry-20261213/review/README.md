@@ -1842,3 +1842,21 @@ GitHub 首跑 job 的 cleanup 为成功，收据记载 runner `work` 已移除�
 `macos-v1` 与 `75a1a7bf` 的 Git 树一致。两端工作树及 `core.autocrlf=true` 检出的 49 份原件逐字节一致，共 **403,218 B**，48 项索引摘要均匹配。最大为 `success.json` 的 **137,392 B**，小于 1 MiB。原件均为 UTF-8、无 BOM 和 CR。36 份以 LF 结束，11 份为空，`identity.json`、`success.json` 保留原始无尾换行。5 个变更输入共 **123,446 B**，最大为 `check-contracts.py` 的 **62,066 B**，均为 LF。 [原始索引](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/index.json)
 
 首跑收据记载 runner `work` 已移除，五例夹具均已清空。本轮两端实跑 `finalize.py cleanup` 两次均退出 0，保留同级目录，拒绝 `RUNNER_TEMP` 非直接子目录。临时检出、对照收据和合同目录均已清理，既有 `.codex-tmp/` 保留。本轮只更新两份 review，保留历史和 CRLF。未 commit 或 push。Workspace gates **50790491633 待回填**。 [清理收据](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/cleanup.json) · [Workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50790491633)
+
+## 23C-REVIEW-48 · 2026-12-21 · a79fb794
+
+**C136 关闭，本次改动范围内未发现新问题。** 保留 core 和 runtime 日志中真实的编译与完成记录，复跑 REVIEW-47 带 `a moment` 的普通进度行。两端的 65,536 B、65,537 B（含 LF）用例在 raw、打包和可信索引归档核验中均退出 0。合同另覆盖 65,792 B 的普通进度行。重复真实 Cargo 完成行时，短行和 65,792 B 超长行在三个入口均退出 1。跨块扫描等到 LF 或文件末尾再按完整语法判定 Cargo 完成行，归档中的完整日志也使用同一扫描器。 [跨块扫描](../../../23c/entry-20261215/r8-macos-inventory/r8_contract.py#L245) · [归档核验](../../../23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py#L133)
+
+| 仓库根目录实跑 | Windows Python 3.12.10 | WSL Ubuntu-26.04 / Python 3.14.4 |
+| --- | --- | --- |
+| `verify-macos-r8.py` 首跑归档 | exit 0，五例完整 | exit 0，五例完整 |
+| `verify-macos-r8.py --raw` 与 `--trusted-index-sha256`（临时收据） | exit 0 / 0 | exit 0 / 0 |
+| `check-contracts.py` | exit 0 | exit 0 |
+
+两端各做 1,472 个扫描对照，覆盖不同跨块位置、耗时格式、ANSI 颜色码和文件末尾无换行。超过 128 KiB 摘录阈值的普通进度行通过核验和打包，颜色码跨块且在文件末尾无换行的真实超长完成行仍被三个入口拒绝。两端按采集 README 实跑核验与合同命令，合同在隔离检出执行了五条行尾恢复命令。六个本地链接、两端各六个 Python 文件的语法检查、`actionlint` 1.7.7、`check:docs`、`check:usedocs`、`check:layout` 和 `git diff --check` 均通过。 [采集 README](../../../23c/entry-20261215/r8-macos-inventory/README.md) · [合同](../../../23c/entry-20261215/r8-macos-inventory/check-contracts.py#L690)
+
+`macos-v1` 的 Git 树与导入提交 `76e6153f` 和父提交 `aa1137b4` 一致。两端的工作树及 `core.autocrlf=true` 新检出的 49 份原件逐字节一致，共 **403,218 B**，48 项索引条目的大小和 SHA-256 均匹配。最大 `success.json` 为 **137,392 B**，低于 1 MiB。原件均为 UTF-8，无 BOM、无 CR，36 份以 LF 结束，11 份为空，`identity.json` 和 `success.json` 保留原始字节且无尾换行。三个改动脚本共 **114,244 B**，最大 `check-contracts.py` 为 **64,055 B**，均为 LF。 [原始索引](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/index.json)
+
+首跑收据记录 runner 的 `work` 已移除，五例夹具均已清空。两端实跑 `finalize.py cleanup` 两次均退出 0，保留同级目录，并拒绝清理 `RUNNER_TEMP` 的非直接子目录。隔离检出、临时收据和合同目录均已清理。本轮仅更新两份复核记录，保留原历史和工作树 CRLF，未 commit 或 push。 [清理收据](../../../23c/entry-20261215/r8-macos-inventory/macos-v1/cleanup.json)
+
+C121 仍部分关闭，本地 `origin/main` 缺少手动采集工作流。macOS 首跑 `50727279833` 的五例继续作为 23C 受限证据，本轮在 Windows 和 WSL 复核收据与合同。R8 为 `partially_closed`，23D 限文档，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates **50796558148 待回填**。 [结构化复核](review.json) · [macOS 首跑](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50727279833) · [Workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50796558148)
