@@ -1648,3 +1648,23 @@ WSL 原 run、47 个收据子路径及外部 strace 暂存树均不存在，相�
 WSL 确认原始 run、收据中的 47 个子路径及外部 strace 暂存树均已移除。两端回归、编译及断管对照的临时路径已清理。两端各 5 个 Python 脚本通过 `py_compile`，各 75 份归档通过空白检查。本地 docs、usedocs、layout 门禁与 `git diff --check` 通过。仅更新两份 review 文件，保留历史、工作树 CRLF 和既有 `.codex-tmp/`，未 commit/push。 [清理收据](../../../23c/entry-20261215/r8-exact-graph/cleanup.json)
 
 结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates **50713585790 待回填**。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50713585790)
+
+## 23C-REVIEW-41 · 2026-12-21 · 4f24e5c5
+
+**C113 已关闭。本轮发现低严重度 C114，父提交已有此缺口。** 11 例 WSL 归档继续作为 23C 受限证据。R8 为 `partially_closed`，23D 限文档，23E 阻断。完整 23B、23C 签收和发布授权均为 `false`。
+
+- **C113（低，关闭）。** prepare、probe 和 raw 核验各自将 stdout 和 stderr 写入同一份日志。`cat` 回显断管时，后续步骤仍以各命令的退出码为准。WSL 对照沿用文档的 Bash 命令和 EXIT trap，以轻量夹具替代构建和 CLI 采集，实跑 probe 入口、收据写入、清理及从归档重建收据后的 raw 核验。暂存完成后，在 prepare 前或 probe 执行中关闭 stdout 读端，父提交均在写完 probe 收据后退出 120，raw 核验未启动。修订版两次均通过 raw 核验并退出 0，断管的回显退出 141。prepare、probe 和 raw 核验的失败对照分别保留退出码 37、1、1。prepare 成功后提前退出的对照保留退出码 91，run 和 scratch 均已清理。 [采集和核验命令](../../../23c/entry-20261215/r8-exact-graph/commands.md#暂存-strace采集和核验)
+- **C114（低，开放）· WSL 重采集的前置命令仍会因断管退出。** 固定检出导入后的 `verify.py` 直接回显发布结果，stdout 读端关闭时两版均报 `BrokenPipeError` 并退出 120。若在固定版本的 `apt-get download` 开始时关闭读端，两个包均已下载，下载命令及 Bash 仍退出 100，解包和 prepare 未启动。两版的包暂存命令一致。两处对照在 stdout 打开时均退出 0，断管退出均清理了 scratch。 [固定检出与证据导入](../../../23c/entry-20261215/r8-exact-graph/commands.md#固定检出与证据导入) · [包暂存命令](../../../23c/entry-20261215/r8-exact-graph/commands.md#暂存-strace采集和核验)
+
+| 实跑命令 | Windows Python 3.12.10 | WSL Ubuntu-26.04 / Python 3.14.4 |
+| --- | --- | --- |
+| `verify.py` | exit 0，工作树检查通过 | exit 0，工作树及实盘检查通过 |
+| `verify-regressions.py` | exit 0，118 项，`temporary_removed=true` | exit 0，124 项，`temporary_removed=true` |
+
+发布核验在两端各复核 11 例、65 项发布产物、9 项支持文件和 7 份 trace。WSL 实盘复核 21 项固定物料、7 个原生来源、5 棵 Bun 依赖树和链接器别名。回归项数与 README、commands、summary 和 validation 一致。9 处归档本地链接、1 个 PowerShell 和 2 个 Bash 命令块通过检查。完整 Cargo 构建和 11 例 CLI 重采集记为 `not_run`。 [发布命令](../../../23c/entry-20261215/r8-exact-graph/commands.md#发布核验) · [门禁收据](../../../23c/entry-20261215/r8-exact-graph/validation.json)
+
+两端各将 75 份归档与 `4f24e5c5` 的 Git blob 逐字节比对。相对 `90214970`，归档内只有 `commands.md` 及 `summary.json` 中对应的 SHA-256 有变化。64 项原始采集产物与 5 项采集支持文件均与父提交和 `9e13b697` 逐字节一致，采集投影 SHA-256 为 `68eac853910e425dca38168d7ed55f065d10894137cf346d8cf6faf8be1504d9`。归档共 **1,018,565 B**，低于 1 MiB **30,011 B**。57 份非空文件均为无 BOM、无 CR 且以 LF 结尾的 UTF-8，另有 18 份空日志。 [归档索引](../../../23c/entry-20261215/r8-exact-graph/summary.json)
+
+WSL 确认原始 run、收据中的 47 个子路径及外部 strace 暂存树均已清理。两端本轮回归、编译及断管对照的临时路径已移除。两端各 5 个 Python 脚本通过 `py_compile`，各 75 份归档通过空白检查。本地 docs、usedocs、layout 门禁及 `git diff --check` 通过。本轮改动限于两份 review 文件，保留历史、工作树 CRLF 和既有 `.codex-tmp/`，未 commit/push。 [清理收据](../../../23c/entry-20261215/r8-exact-graph/cleanup.json)
+
+结论为 `restricted_23c_continuation_23d_documentation_only`。Workspace gates **50717239561 待回填**。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50717239561)

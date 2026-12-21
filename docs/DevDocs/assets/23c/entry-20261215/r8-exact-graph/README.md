@@ -35,6 +35,8 @@ stdout 为绑定实际请求 ID 的单行 JSON；每例后执行既有/新 ELF �
 
 Canonical-LF Git 归档 11,223,040 B/894 文件（`0b0b56e7…313bc`）；候选清单仅改 `link_directories`。Cargo `--locked --offline -j 2`、dev opt-level 1、独立 target，exit 0，307.346 s；core 97,462,120 B（`f50f2d1c…b2f8b`），候选清单恰嵌入一次。发布核验适用于 `9e13b697` 及生产输入等价的检出，重新采集仍从 `52202d46` 开始。Windows/WSL 的发布与原始收据核验通过，回归分别通过 118/124 项。WSL 导入回归复核 21 项固定物料、7 个原生来源、5 棵 Bun 依赖树和链接器别名。`check:docs`/`usedocs`/`layout`、`git diff --check` 与两平台 `py_compile` 均通过。运行目录 `/root/xiao-r8-exact-graph-9f4b2c7d` 已删除，清理收据记录 47 个路径不存在；外部 strace 源、会话收据及失败尝试自动清理目录已移除。 [固定检出与证据导入](commands.md#固定检出与证据导入) · [清理收据](cleanup.json)
 
+WSL 复现将导入核验、下载与采集输出写入暂存日志。strace 和 libunwind 的固定版本包均通过 SHA-256 核验后才解包。 [包暂存与采集](commands.md#暂存-strace采集和核验)
+
 ## 未覆盖项与文件清单
 
 - `not_run`：两例大图 hit 的 trace（归档 <1 MiB）；Windows/macOS 实际 CLI；RSS 硬上界（仅下界）。
