@@ -1,0 +1,36 @@
+{
+  "max_roots": 64,
+  "code": "X11-CLI-OBF-007",
+  "phase": "identity-resource-budget",
+  "inputs": {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs",
+    "sha256": "74e91b7356c83e0efe7bb95a15c2cfd00716e8f55059614934114f1c6b807770",
+    "lines": {
+      "limit": 19,
+      "guard": 33,
+      "path_validation": 39,
+      "canonicalize": 42,
+      "guard_call": 239,
+      "collect": 244,
+      "read_dir": 284
+    }
+  },
+  "tools": {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs",
+    "sha256": "851df5aebd77061c61b369621c073d395e332eb93500da70a3e1c0e9843361c2",
+    "lines": {
+      "embedded": 124,
+      "manifest_roots": 221,
+      "inventory": 238
+    }
+  },
+  "build": {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs",
+    "sha256": "d02abfbf04e6c7c8ece96947e2af65969204a94a7fc683982b0e02c24c738b3a",
+    "lines": {
+      "link_identity": 505,
+      "cache_lookup": 544,
+      "publish": 587
+    }
+  }
+}

@@ -2,18 +2,6 @@ name: OLLVM 23 macOS arm64 R8 search roots probe
 
 on:
   workflow_dispatch:
-  # Remove the push trigger after the first receipt is imported.
-  push:
-    branches:
-      - codex/23a-ollvm-probe
-    paths:
-      - .github/workflows/ollvm-macos-r8-roots.yml
-      - docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/prepare-macos-roots.py
-      - docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py
-      - docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py
-      - docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py
-      - docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/finalize.py
-      - docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/request-id.ts
 
 permissions:
   contents: read

@@ -1,0 +1,427 @@
+{
+  "schema_version": 3,
+  "batch": "23C-R8-MACOS-ROOTS",
+  "complete": true,
+  "system": "Darwin",
+  "arch": "arm64",
+  "work": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work",
+  "sdk": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "argv": [
+    "/Users/runner/.bun/bin/bun",
+    "--preload",
+    "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/request-id.ts",
+    "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/source/cli/ts/src/main.ts",
+    "build",
+    "sub-iterator.xiao",
+    "-o",
+    "sub-iterator",
+    "-O0",
+    "-sub",
+    "--obf-seed",
+    "1",
+    "--json"
+  ],
+  "overrides": {
+    "XIAO_CLANG": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+    "XIAO_LLVM_AS": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+    "XIAO_LLC": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+    "XIAO_OPT": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/opt",
+    "XIAO_RUNTIME_LIBRARY": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/target/release/libxiao_runtime.a",
+    "XIAO_STDLIB_ROOT": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/source/stdlib",
+    "XIAO_HOME": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/cli/home",
+    "XIAO_GLOBAL_CONFIG": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/cli/home/config.xiao",
+    "TMPDIR": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/cli/tmp",
+    "XIAO_R8_MACOS_ROOTS_SOURCE": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/source"
+  },
+  "cores": {
+    "64": {
+      "sha256": "7c8c2bd701ef1ffbffc345cff757af8c4ec1a97b1ed02685cd306e3f62be9960",
+      "bytes": 56875848,
+      "format": "Mach-O arm64",
+      "embedded_manifest_sha256": "c8013d48adf7ce6be523be9a5a0589bcf7b621738843f1c362a1840e56dc5d7f"
+    },
+    "65": {
+      "sha256": "de85350ad58df0e58796a0e62ff38cf660944d31ac4d81bc0628221d2119f2be",
+      "bytes": 56875848,
+      "format": "Mach-O arm64",
+      "embedded_manifest_sha256": "86106f8d9de746bfa6ffe7b81c76d2bea7f1bd6c180b5b39f8754e340e31fcf1"
+    }
+  },
+  "request_preload_sha256": "13cb6a6dfdc31b6d5bdd1e65cc7be2885ebffcdab5e359062e02bfc0d11a2ca4",
+  "runtime": {
+    "sha256": "2a5eaca06dc0a89a9941f17bda0619d014a5d80dc9e67d2f886ff303221f5d64",
+    "bytes": 35613080,
+    "arch": "arm64"
+  },
+  "fixed_manifest_sha256": "620906c421f2d3f4df223075657e47d23301905a9a0bfd4b46b27aa71d62fed5",
+  "rss": {
+    "source": "/bin/ps pid,ppid,rss",
+    "sleep_seconds": 0.05,
+    "lower_bound": true
+  },
+  "records": [
+    {
+      "case": "roots-64",
+      "profile": "64",
+      "root_count": 64,
+      "request_id": "build-39c6871598ce-roots-64",
+      "core_path": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/cores/64/xiao-core",
+      "core_sha256": "7c8c2bd701ef1ffbffc345cff757af8c4ec1a97b1ed02685cd306e3f62be9960",
+      "fixture_before": {
+        "empty_roots": 63,
+        "parent_mode": 448
+      },
+      "fixture_seconds": 0.008801750000031916,
+      "before": {
+        "exe_sha256": null,
+        "identity_sha256": null,
+        "cache_dirs": [],
+        "cache_files": {},
+        "residue": [],
+        "exe": null,
+        "cache_metadata": {}
+      },
+      "guard": null,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 18.144371750000005,
+      "rss_samples": 122,
+      "rss_peak_bytes": 404160512,
+      "after": {
+        "exe_sha256": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+        "identity_sha256": "cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": "db916e31eaace7b4b1b46b079bae94ec890de964aa6d97c7477e019df62c7330"
+        },
+        "residue": [],
+        "exe": {
+          "type": "file",
+          "inode": 3654344,
+          "ctime_ns": 1797859024303919166,
+          "mtime_ns": 1797859022105216374,
+          "bytes": 1467024
+        },
+        "cache_metadata": {
+          ".": {
+            "type": "directory",
+            "inode": 3654417,
+            "ctime_ns": 1797859024314587208,
+            "mtime_ns": 1797859024314587208
+          },
+          "xiao.obfuscation.v1": {
+            "type": "directory",
+            "inode": 3654418,
+            "ctime_ns": 1797859024314677666,
+            "mtime_ns": 1797859024314677666
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e": {
+            "type": "directory",
+            "inode": 3654414,
+            "ctime_ns": 1797859024314677624,
+            "mtime_ns": 1797859024314351333
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": {
+            "type": "file",
+            "inode": 3654415,
+            "ctime_ns": 1797859024309914624,
+            "mtime_ns": 1797859024309751874,
+            "bytes": 1467024
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": {
+            "type": "file",
+            "inode": 3654416,
+            "ctime_ns": 1797859024314417583,
+            "mtime_ns": 1797859024314417583,
+            "bytes": 138198
+          }
+        }
+      },
+      "fixture_after": {
+        "empty_roots": 63,
+        "parent_mode": 448
+      },
+      "run_exit": 0
+    },
+    {
+      "case": "roots-64-hit",
+      "profile": "64",
+      "root_count": 64,
+      "request_id": "build-39c6871598ce-roots-64-hit",
+      "core_path": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/cores/64/xiao-core",
+      "core_sha256": "7c8c2bd701ef1ffbffc345cff757af8c4ec1a97b1ed02685cd306e3f62be9960",
+      "fixture_before": {
+        "empty_roots": 63,
+        "parent_mode": 448
+      },
+      "fixture_seconds": 0.0024495419999652768,
+      "before": {
+        "exe_sha256": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+        "identity_sha256": "cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": "db916e31eaace7b4b1b46b079bae94ec890de964aa6d97c7477e019df62c7330"
+        },
+        "residue": [],
+        "exe": {
+          "type": "file",
+          "inode": 3654344,
+          "ctime_ns": 1797859024303919166,
+          "mtime_ns": 1797859022105216374,
+          "bytes": 1467024
+        },
+        "cache_metadata": {
+          ".": {
+            "type": "directory",
+            "inode": 3654417,
+            "ctime_ns": 1797859024314587208,
+            "mtime_ns": 1797859024314587208
+          },
+          "xiao.obfuscation.v1": {
+            "type": "directory",
+            "inode": 3654418,
+            "ctime_ns": 1797859024314677666,
+            "mtime_ns": 1797859024314677666
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e": {
+            "type": "directory",
+            "inode": 3654414,
+            "ctime_ns": 1797859024314677624,
+            "mtime_ns": 1797859024314351333
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": {
+            "type": "file",
+            "inode": 3654415,
+            "ctime_ns": 1797859024309914624,
+            "mtime_ns": 1797859024309751874,
+            "bytes": 1467024
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": {
+            "type": "file",
+            "inode": 3654416,
+            "ctime_ns": 1797859024314417583,
+            "mtime_ns": 1797859024314417583,
+            "bytes": 138198
+          }
+        }
+      },
+      "guard": null,
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 17.20010658299998,
+      "rss_samples": 121,
+      "rss_peak_bytes": 382025728,
+      "after": {
+        "exe_sha256": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+        "identity_sha256": "cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": "db916e31eaace7b4b1b46b079bae94ec890de964aa6d97c7477e019df62c7330"
+        },
+        "residue": [],
+        "exe": {
+          "type": "file",
+          "inode": 3654523,
+          "ctime_ns": 1797859041658293958,
+          "mtime_ns": 1797859024309751874,
+          "bytes": 1467024
+        },
+        "cache_metadata": {
+          ".": {
+            "type": "directory",
+            "inode": 3654417,
+            "ctime_ns": 1797859024314587208,
+            "mtime_ns": 1797859024314587208
+          },
+          "xiao.obfuscation.v1": {
+            "type": "directory",
+            "inode": 3654418,
+            "ctime_ns": 1797859024314677666,
+            "mtime_ns": 1797859024314677666
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e": {
+            "type": "directory",
+            "inode": 3654414,
+            "ctime_ns": 1797859024314677624,
+            "mtime_ns": 1797859024314351333
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": {
+            "type": "file",
+            "inode": 3654415,
+            "ctime_ns": 1797859024309914624,
+            "mtime_ns": 1797859024309751874,
+            "bytes": 1467024
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": {
+            "type": "file",
+            "inode": 3654416,
+            "ctime_ns": 1797859024314417583,
+            "mtime_ns": 1797859024314417583,
+            "bytes": 138198
+          }
+        }
+      },
+      "fixture_after": {
+        "empty_roots": 63,
+        "parent_mode": 448
+      },
+      "run_exit": 0
+    },
+    {
+      "case": "roots-65",
+      "profile": "65",
+      "root_count": 65,
+      "request_id": "build-39c6871598ce-roots-65",
+      "core_path": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/cores/65/xiao-core",
+      "core_sha256": "de85350ad58df0e58796a0e62ff38cf660944d31ac4d81bc0628221d2119f2be",
+      "fixture_before": {
+        "empty_roots": 64,
+        "parent_mode": 448
+      },
+      "fixture_seconds": 0.0022515839999641685,
+      "before": {
+        "exe_sha256": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+        "identity_sha256": "cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": "db916e31eaace7b4b1b46b079bae94ec890de964aa6d97c7477e019df62c7330"
+        },
+        "residue": [],
+        "exe": {
+          "type": "file",
+          "inode": 3654523,
+          "ctime_ns": 1797859041658293958,
+          "mtime_ns": 1797859024309751874,
+          "bytes": 1467024
+        },
+        "cache_metadata": {
+          ".": {
+            "type": "directory",
+            "inode": 3654417,
+            "ctime_ns": 1797859024314587208,
+            "mtime_ns": 1797859024314587208
+          },
+          "xiao.obfuscation.v1": {
+            "type": "directory",
+            "inode": 3654418,
+            "ctime_ns": 1797859024314677666,
+            "mtime_ns": 1797859024314677666
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e": {
+            "type": "directory",
+            "inode": 3654414,
+            "ctime_ns": 1797859024314677624,
+            "mtime_ns": 1797859024314351333
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": {
+            "type": "file",
+            "inode": 3654415,
+            "ctime_ns": 1797859024309914624,
+            "mtime_ns": 1797859024309751874,
+            "bytes": 1467024
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": {
+            "type": "file",
+            "inode": 3654416,
+            "ctime_ns": 1797859024314417583,
+            "mtime_ns": 1797859024314417583,
+            "bytes": 138198
+          }
+        }
+      },
+      "guard": {
+        "path": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work/roots/00",
+        "sealed_mode": 0,
+        "before_cli": {
+          "stat_errno": 13,
+          "scandir_errno": 13
+        },
+        "after_cli": {
+          "stat_errno": 13,
+          "scandir_errno": 13
+        },
+        "restored_mode": 448
+      },
+      "exit": 2,
+      "timed_out": false,
+      "seconds": 11.501749666999956,
+      "rss_samples": 84,
+      "rss_peak_bytes": 332693504,
+      "after": {
+        "exe_sha256": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+        "identity_sha256": "cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e",
+        "cache_dirs": [
+          "xiao.obfuscation.v1",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e"
+        ],
+        "cache_files": {
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": "50c42d025421c851390f4506de0b315e344074a4423f216aaa2138572b5102f3",
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": "db916e31eaace7b4b1b46b079bae94ec890de964aa6d97c7477e019df62c7330"
+        },
+        "residue": [],
+        "exe": {
+          "type": "file",
+          "inode": 3654523,
+          "ctime_ns": 1797859041658293958,
+          "mtime_ns": 1797859024309751874,
+          "bytes": 1467024
+        },
+        "cache_metadata": {
+          ".": {
+            "type": "directory",
+            "inode": 3654417,
+            "ctime_ns": 1797859024314587208,
+            "mtime_ns": 1797859024314587208
+          },
+          "xiao.obfuscation.v1": {
+            "type": "directory",
+            "inode": 3654418,
+            "ctime_ns": 1797859024314677666,
+            "mtime_ns": 1797859024314677666
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e": {
+            "type": "directory",
+            "inode": 3654414,
+            "ctime_ns": 1797859024314677624,
+            "mtime_ns": 1797859024314351333
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/artifact": {
+            "type": "file",
+            "inode": 3654415,
+            "ctime_ns": 1797859024309914624,
+            "mtime_ns": 1797859024309751874,
+            "bytes": 1467024
+          },
+          "xiao.obfuscation.v1/cc14a36e3cdbf1900527d7c09203575a6cb2ecef03ae7a68d58452b6934d276e/success.json": {
+            "type": "file",
+            "inode": 3654416,
+            "ctime_ns": 1797859024314417583,
+            "mtime_ns": 1797859024314417583,
+            "bytes": 138198
+          }
+        }
+      },
+      "fixture_after": {
+        "empty_roots": 64,
+        "parent_mode": 448
+      },
+      "run_exit": 0
+    }
+  ]
+}

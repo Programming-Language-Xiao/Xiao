@@ -1,6 +1,13 @@
-# 23C-R8-MACOS-ROOTS 准备合同
+# 23C-R8-MACOS-ROOTS 准备合同与首跑收据
 
-macOS arm64 实际 CLI 状态为 `not_run`。本批的本地自检使用临时合成收据。已有实际 CLI 对照见 [WSL 搜索根探针](../r8-admit/README.md)、[Windows 搜索根探针](../r8-win-roots/README.md) 和 [macOS 库存探针](../r8-macos-inventory/README.md)。
+已有实际 CLI 对照见 [WSL 搜索根探针](../r8-admit/README.md)、[Windows 搜索根探针](../r8-win-roots/README.md) 和 [macOS 库存探针](../r8-macos-inventory/README.md)。
+
+## 首跑记录（run 50807949487）
+
+- 提交 `7f7bd905`（源快照 `6abf4c8c`）临时 push 触发 `OLLVM 23 macOS arm64 R8 search roots probe` run `50807949487` attempt 1，`macos-15` arm64，job `macos-r8-roots-arm64` success，六步 outcomes 均 success，`verification.json.complete=true`。
+- artifact `ollvm-macos-r8-roots-50807949487-1`（id `17441765562`，digest `sha256:045b5b6864abbb355dde4c5626fe7fe81835c79b626a1a1159533dfed8840ab8`，127,045 B）已导入 [macos-v1](macos-v1/index.json)（43 文件，439,852 B，单件最大 138,198 B < 1 MiB）；`index.json` SHA-256 `58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6`。
+- 结果待独立复审确认：`roots-64` miss、`roots-64-hit` hit、`roots-65` exit2 `X11-CLI-OBF-007/identity-resource-budget`；该次收据按受信索引/CI 上下文核验通过。
+- 临时 `push` 触发已移除，工作流保留 `workflow_dispatch`。
 
 ## 构建与用例
 
