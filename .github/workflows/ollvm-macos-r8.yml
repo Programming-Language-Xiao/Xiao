@@ -1,0 +1,163 @@
+name: OLLVM 23 macOS arm64 R8 inventory probe
+
+on:
+  workflow_dispatch:
+  # Remove this push trigger when importing the first run's receipt.
+  push:
+    branches: [codex/23a-ollvm-probe]
+    paths:
+      - '.github/workflows/ollvm-macos-r8.yml'
+      - 'docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/*.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollvm-macos-r8-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-r8-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+      R8_SCRIPTS: docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Initialize isolated paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=$(mktemp -d "$RUNNER_TEMP/23c-r8-macos-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")
+          root=$(cd "$root" && pwd -P)
+          mkdir -p "$root/work" "$root/receipt/setup"
+          printf 'R8_ROOT=%s\nOBF_WORK=%s\nOBF_RECEIPT=%s\n' \
+            "$root" "$root/work/prepare-work" "$root/receipt/setup" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Extract pinned canonical-LF inputs
+        id: snapshot
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          host="$(uname -s)/$(uname -m)"
+          test "$host" = Darwin/arm64
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          {
+            printf '%s\n' "$host"
+            sw_vers
+            xcodebuild -version
+            xcrun --show-sdk-path
+            rustc --version
+            cargo --version
+            printf 'bun %s\n' "$(bun --version)"
+            python3 --version
+          } > "$R8_ROOT/receipt/setup/tools.txt"
+          if ! python3 "$R8_SCRIPTS/prepare-macos-r8.py" snapshot --repo "$GITHUB_WORKSPACE" --root "$R8_ROOT" \
+              > "$R8_ROOT/receipt/setup/snapshot.log" 2>&1; then
+            tail -n 100 "$R8_ROOT/receipt/setup/snapshot.log"
+            exit 1
+          fi
+      - name: Prepare fixed LLVM and observer plugin inside the snapshot
+        id: prepare
+        timeout-minutes: 32
+        shell: bash
+        run: |
+          set -euo pipefail
+          source="$R8_ROOT/work/source"
+          recipe=docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py
+          if ! GITHUB_WORKSPACE="$source" python3 "$source/$recipe" > "$OBF_RECEIPT/prepare.log" 2>&1; then
+            tail -n 100 "$OBF_RECEIPT/prepare.log"
+            exit 1
+          fi
+          cmp "$OBF_RECEIPT/compiled-macos-manifest.json" \
+            "$source/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json"
+      - name: Build the isolated candidate core and native Runtime
+        id: build
+        timeout-minutes: 34
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_logged() {
+            local log="$1"
+            shift
+            if ! "$@" > "$OBF_RECEIPT/$log" 2>&1; then
+              tail -n 100 "$OBF_RECEIPT/$log"
+              return 1
+            fi
+          }
+          run_logged candidate.log python3 "$R8_SCRIPTS/prepare-macos-r8.py" candidate \
+            --repo "$GITHUB_WORKSPACE" --root "$R8_ROOT"
+          cd "$R8_ROOT/work/source"
+          export CARGO_TARGET_DIR="$R8_ROOT/work/target"
+          run_logged bun-install.log bun install --frozen-lockfile
+          run_logged core-build.log cargo build --locked --manifest-path core/rust/Cargo.toml \
+            --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2
+          run_logged runtime-build.log cargo build --locked --release --manifest-path core/rust/Cargo.toml \
+            -p xiao-runtime --lib -j 2
+          test -x "$CARGO_TARGET_DIR/debug/xiao-core"
+          test -f "$CARGO_TARGET_DIR/release/libxiao_runtime.a"
+      - name: Run actual Bun CLI inventory cases
+        id: probe
+        timeout-minutes: 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          if ! python3 "$R8_SCRIPTS/probe-macos-r8.py" --root "$R8_ROOT" > "$R8_ROOT/receipt/probe.log" 2>&1; then
+            tail -n 100 "$R8_ROOT/receipt/probe.log"
+            exit 1
+          fi
+      - name: Clean runner work tree
+        id: cleanup
+        if: ${{ always() && env.R8_ROOT != '' }}
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$R8_SCRIPTS/finalize.py" cleanup --root "$R8_ROOT"
+      - name: Independently verify CLI receipt
+        id: verify
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$GITHUB_SHA" --
+          receipt="$R8_ROOT/receipt"
+          if ! python3 "$R8_SCRIPTS/verify-macos-r8.py" --raw --repo "$GITHUB_WORKSPACE" --receipt "$receipt" \
+              --output "$receipt/verification.json" > "$receipt/verify.log" 2>&1; then
+            tail -n 100 "$receipt/verify.log"
+            exit 1
+          fi
+          cat "$receipt/verify.log"
+      - name: Assemble bounded artifact
+        id: finalize
+        if: ${{ always() && env.R8_ROOT != '' }}
+        timeout-minutes: 3
+        env:
+          SNAPSHOT_OUTCOME: ${{ steps.snapshot.outcome }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+          CLEANUP_OUTCOME: ${{ steps.cleanup.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$R8_SCRIPTS/finalize.py" collect --root "$R8_ROOT"
+      - uses: actions/upload-artifact@v6
+        if: ${{ always() && steps.finalize.outcome == 'success' }}
+        with:
+          name: ollvm-macos-r8-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.R8_ROOT }}/upload
+          if-no-files-found: error
+          retention-days: 30
