@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+  "reviewed_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "Windows and WSL publication verification and 95/102 regressions pass. C104 is closed. The raw verifier binds namespace mtime to the latest cache-creating miss and requires strict advancement when the exact cache entry is added. The reviewed scope has no new findings. The five archived WSL cases remain restricted 23C evidence.",
+  "observation_delta": "The eleven archived WSL R8 graph cases support restricted 23C evidence. The four documented commands fail on the evidence commit. Publication verification passes from imported evidence at the producing snapshot. The reported 106/111 regression counts are reproduced only with temporary raw-fixture path rebasing. Seven new findings remain open, four medium and three low.",
   "findings": [
     {
       "id": "R1",
@@ -142,7 +142,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. REVIEW-28 closes C82 for raw preparation timing. REVIEW-29 adds the archived WSL SUB standalone and script-expanded 512 MiB + 1 B length refusals. The original path trace and live material checks support restricted evidence. REVIEW-33 adds the WSL SUB exact 512 MiB input graph on miss and hit and the FLA 512 MiB plus one-byte metadata refusal. A fresh isolated WSL recapture reproduced all five cases. Remaining work includes the other exact graph thresholds, Windows and macOS native-input and script CLI, Windows lookup CLI, macOS inventory and lookup CLI, broader FLA coverage, blocking I/O and whole-build hard RSS and deadlines.",
+      "assessment": "WSL actual CLI on isolated 64- and 65-root manifests covers exact admission at 64 roots, 20,000 entries, depth 16, 2 GiB cumulative inventory bytes and 65,536 lookups. Rejections cover 65 roots, actual hashing of 2 GiB followed by a 1 B metadata refusal, and the lookup after the limit. Prior batches cover above-limit entry/depth and metadata-length refusals and link-text, root escape, cumulative input, graph-node and token bounds. Independent WSL inventory and trace checks support the restricted receipts. Windows x64 SUB receipts now cover baseline miss/hit, entry/depth rejections, a 2 GiB + 1 B metadata-length refusal and exact admission at 20,000 nodes and depth 16. Independent Windows reconstruction reproduced 64-root miss/hit and 65-root OBF-007 rejection with EXE, identity and cache preservation. FIX21 closes C68-C72 for the archived roots receipt. FIX22 closes C73 for raw captures that reuse the archived run directory. The Windows r8-win-bytes archive adds SUB exact 2 GiB per inventory on miss and hit, over-limit rejection, and the last-byte lock control. FIX24 closes C74-C79 for acquisition setup, raw build and sample checks, exceptional cleanup, and evidence wording. FIX25 closes C80 for Cargo duration consistency. FIX26 closes C81 for slow-wrapper raw verification. REVIEW-28 closes C82 for raw preparation timing. REVIEW-29 adds the archived WSL SUB standalone and script-expanded 512 MiB + 1 B length refusals. The original path trace and live material checks support restricted evidence. REVIEW-33 adds the WSL SUB exact 512 MiB input graph on miss and hit and the FLA 512 MiB plus one-byte metadata refusal. A fresh isolated WSL recapture reproduced all five cases. REVIEW-37 adds archived WSL SUB exact admission and cache hits at 4096 graph nodes, 32 script layers, and 16384 tokens, with one-over refusals for each. The independent verification from the producing snapshot supports restricted evidence. Remaining work includes Windows and macOS native-input and script CLI, Windows lookup CLI, macOS inventory and lookup CLI, broader FLA coverage, blocking I/O and whole-build hard RSS and deadlines.",
       "current_blocks": [
         "resource_boundary_acceptance",
         "full_23b_acceptance",
@@ -199,11 +199,11 @@
     "Whole-core hard RSS and preemptive build/identity deadline. Identity work caps are per evaluation and cooperative. Plain --emit-llvm diagnostics previously exceeded 1 GiB and sampled tree RSS is a lower bound.",
     "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
     "Full TAPI/YAML schema validation and actual system dylib content closure",
-    "R8 Windows lookup CLI, macOS inventory and lookup CLI, Windows and macOS live script-reference and native-input CLI, exact admission at 4096 graph nodes, 32 script levels and 16384 tokens, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal.",
+    "R8 Windows lookup CLI, macOS inventory and lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_wsl_exact512_c104_reassessment/reruns",
-  "input_inventory": "review.json#/r8_wsl_exact512_c104_reassessment/inputs",
+  "independent_checks": "review.json#/r8_wsl_exact_graph_cli_reassessment/reruns",
+  "input_inventory": "review.json#/r8_wsl_exact_graph_cli_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -6935,6 +6935,72 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50689423915"
       }
+    },
+    {
+      "review": "23C-REVIEW-37",
+      "date": "2026-12-21",
+      "reviewed_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+      "evidence_commit": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "producing_snapshot_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "The eleven archived WSL R8 graph cases support restricted 23C evidence. The four documented commands fail on the evidence commit. Publication verification passes from imported evidence at the producing snapshot. The reported 106/111 regression counts are reproduced only with temporary raw-fixture path rebasing. Seven new findings remain open, four medium and three low.",
+      "findings_closed": [],
+      "findings_partially_closed": [],
+      "findings_opened": [
+        "C105",
+        "C106",
+        "C107",
+        "C108",
+        "C109",
+        "C110",
+        "C111"
+      ],
+      "remaining_medium": [
+        "C105",
+        "C106",
+        "C107",
+        "C108"
+      ],
+      "remaining_low": [
+        "C109",
+        "C110",
+        "C111"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C105": "open",
+        "C106": "open",
+        "C107": "open",
+        "C108": "open",
+        "C109": "open",
+        "C110": "open",
+        "C111": "open"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50699889409,
+        "head_sha": "9e13b6979b004c6246f42be97a1e315bde43c421",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50699889409"
+      }
     }
   ],
   "reviewed_commits": [
@@ -7040,7 +7106,8 @@
     "4de1806b",
     "9015366d",
     "4c4e8115",
-    "db4d46c3"
+    "db4d46c3",
+    "9e13b697"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -8883,6 +8950,97 @@
       "current_blocks": [],
       "discovered_at_head": "4c4e811598064094eb825ce6e56b04f8604e95fe",
       "reproduced_at_parent": "9015366d66c2673a5f3e18c53ce4ebd2ba222b4c"
+    },
+    {
+      "id": "C105",
+      "severity": "medium",
+      "type": "publication_commands_require_an_undeclared_pinned_checkout",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/commands.md:5-15; docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:84-99",
+      "minimal_repro": "Run the four documented publication commands from the commit under review in Windows and WSL.",
+      "observed": "All four return exit 1 with checkout HEAD differs. verify_checkout requires the producing HEAD 52202d46 and applies that comparison before the skip-status branch. On isolated 52202d46 checkouts, verify.py accepts all 75 imported original files on both platforms. WSL also needs the five pinned CLI dependency trees.",
+      "impact": "The documented entry point cannot verify the committed receipt in the evidence checkout.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C106",
+      "severity": "medium",
+      "type": "regressions_bind_the_historical_raw_checkout_path",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:888-891; docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify-regressions.py:588-604,628-633",
+      "minimal_repro": "Import the unchanged evidence at the pinned producing HEAD into a new local checkout and run verify-regressions.py on Windows or WSL.",
+      "observed": "Both scripts exit 1 at the first raw expectation. The synthetic raw archive inherits /mnt/d/project/Xiao/Xiao, and the verifier checks it against the current checkout before checking the artifact index. In the independent diagnostic run we mapped only checkout_path on temporary raw fixtures that retained the archived path. Both suites then reported success, with 106 and 111 counted tests respectively. The explicit incorrect-path mutation remained in effect.",
+      "impact": "The archived regression counts are specific to the original checkout path without rebasing the raw test fixture.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C107",
+      "severity": "medium",
+      "type": "wsl_reproduction_bootstrap_omits_required_cli_dependency_trees",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/commands.md:21-39; docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:1021-1026; docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify-regressions.py:554-566",
+      "minimal_repro": "Execute the WSL fixed-checkout/import Bash block exactly as published from a trusted source tree containing node_modules/.bun.",
+      "observed": "The bootstrap returns exit 1 because the fresh clone lacks node_modules/.bun/ansi-regex@6.3.0/node_modules/ansi-regex/package.json. The WSL regression rewrites the verifier invocation to append --offline-only. Independently staging the five pinned trees made live verify.py pass, including the dependency hashes.",
+      "impact": "The documented bootstrap stops before staging strace, building the candidate, or invoking the CLI capture. The single WSL import test covers offline verification.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C108",
+      "severity": "medium",
+      "type": "raw_linker_absence_checks_miss_untraced_hits_and_rejected_cases",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/probe.py:353-365; docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:725-744,839-841; docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/README.md:32,40",
+      "minimal_repro": "In isolated raw test receipts add a positive sample for the fixed linker to an exact hit without trace, or to a traced rejection. Keep the rest of the capture unchanged and localize the raw fixture path.",
+      "observed": "Both ports accept the added RSS process on exact-4096-nodes-hit and over-depth-33. Both reject the same sample on the traced exact-32-depth-hit. Rejection trace collection omits the linker path and the branch for rejection only checks trace execs. The two baseline cases and two large exact hits have no path trace. Archived RSS rows show no fixed linker in the hits and refusals.",
+      "impact": "New raw captures can pass with a reported linker process in cases expected not to link. Only the traced depth hit supports the hit-side no-fixed-linker trace claim.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C109",
+      "severity": "low",
+      "type": "raw_same_elf_compression_length_invariant_depends_on_known_digest",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify.py:801-809,969-975",
+      "minimal_repro": "Use a consistent fresh ELF test digest in the nodes group publication, snapshots and success record, then change only the hit gzip+base64 size from 2889985 to 2889989.",
+      "observed": "Both Windows and WSL raw command lines accept the divergent size for the fresh digest, and reject it for the original digest. The archive has equal compressed lengths within each group.",
+      "impact": "A newly captured ELF can carry inconsistent size metadata across its miss and hit.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C110",
+      "severity": "low",
+      "type": "readme_omits_runtime_script_ancestor_lookup_charges",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/README.md:21; core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs:47-58,114-129,259-264; core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs:186-211",
+      "minimal_repro": "Recompute per-identity Budget::lookup calls from the pinned source, manifest, and script reference counts.",
+      "observed": "The explicit Runtime script is outside the protected link-root. Its four ancestor charges are in addition to 11 native name probes and 24 startup ancestor charges, for 39 fixed charges per exact case. Nodes, depth and tokens therefore project 4122, 71 and 4120 lookups, while README reports 4118, 67 and 4116. The read/execve trace does not measure lookup counts.",
+      "impact": "The lookup figures are four short per identity evaluation. All three are below 65536.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C111",
+      "severity": "low",
+      "type": "regression_counter_undercounts_fixed_controls",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph/verify-regressions.py:588-610",
+      "minimal_repro": "Count the two positive and seven negative checks before the generated test loop, including the new gate-status mutation and the optimized-Python subprocess.",
+      "observed": "Nine fixed controls execute, but the code adds 8 to the reported total. The loops contribute 85 plus 13. WSL adds one offline import and four cleanup controls. The reported totals are 106/111; counting all executed controls gives 107/112.",
+      "impact": "The printed totals omit one executed control per platform.",
+      "status": "open",
+      "discovered_at_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "blocks_acceptance": false,
+      "current_blocks": []
     }
   ],
   "reviewed_code_head": "b36771523552b31199c7770fb9ab3a1fb7d9c27a",
@@ -9001,7 +9159,14 @@
     "C101": "closed",
     "C102": "closed",
     "C103": "closed",
-    "C104": "closed"
+    "C104": "closed",
+    "C105": "open",
+    "C106": "open",
+    "C107": "open",
+    "C108": "open",
+    "C109": "open",
+    "C110": "open",
+    "C111": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -9059,7 +9224,7 @@
   "stage_decision": {
     "23D": "limited draft documentation and evidence corrections",
     "23E": "blocked",
-    "23C": "Accept the archived WSL r8-admit, r8-inputs and r8-exact512 receipts and the Windows r8-win-inventory, r8-win-roots and r8-win-bytes receipts for restricted 23C evidence. Continue Windows lookup CLI, macOS R8 CLI, the remaining native-input boundary matrix and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
+    "23C": "Accept the archived WSL r8-admit, r8-inputs, r8-exact512 and r8-exact-graph receipts and the Windows r8-win-inventory, r8-win-roots and r8-win-bytes receipts for restricted 23C evidence. Continue Windows lookup CLI, macOS R8 CLI, the remaining native-input boundary matrix and whole-build resources. Continue Windows/macOS EH negatives and cross-module unwind, macOS 1B, full dependency/cache/fault matrices, power-loss coverage and named provenance/licensing/signature review."
   },
   "final_23c_review": {
     "inputs": {
@@ -24590,6 +24755,330 @@
       "conclusion": null,
       "checked_at_utc": null,
       "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50689423915"
+    }
+  },
+  "r8_wsl_exact_graph_cli_reassessment": {
+    "review": "23C-REVIEW-37",
+    "date": "2026-12-21",
+    "reviewed_head": "9e13b6979b004c6246f42be97a1e315bde43c421",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "db4d46c327515156c0c48bbe369f1bc71e40292c",
+    "evidence_commit": "9e13b6979b004c6246f42be97a1e315bde43c421",
+    "producing_snapshot_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph",
+      "changed_paths": {
+        "scope": "receipt_dir",
+        "added": 75,
+        "modified": 0,
+        "deleted": 0
+      },
+      "evidence_matches_commit_byte_for_byte": {
+        "windows": 75,
+        "wsl": 75
+      },
+      "original_tracked_files_changed": false,
+      "working_tree_production_manifest_matches_pinned_blob_after_line_ending_normalization": true,
+      "files": 75,
+      "aggregated_bytes": 1047751,
+      "below_1_mib_by_bytes": 825,
+      "largest_file": "summary.json",
+      "largest_file_bytes": 339128,
+      "utf8_no_bom_final_lf": 57,
+      "empty_logs": 18,
+      "cr_bytes": 0,
+      "artifact_hashes": 65,
+      "support_hashes": 9,
+      "capture_sha256": "68eac853910e425dca38168d7ed55f065d10894137cf346d8cf6faf8be1504d9",
+      "source_archive": {
+        "bytes": 11223040,
+        "files": 894,
+        "line_endings": "LF",
+        "sha256": "0b0b56e75fc1eceb839cfa08bb2e4142a92e0a3c58ae04f97446559b8e8313bc"
+      },
+      "cli_archive": {
+        "bytes": 757760,
+        "files": 95,
+        "line_endings": "LF",
+        "sha256": "b83e512e6a0397604ca2600d0d3d30df3942ce326796fa648f06a42f7c1c341b"
+      },
+      "pinned_xiao_and_rust_sources_rehashed": 8,
+      "candidate_manifest_changed_fields": [
+        "link_directories"
+      ],
+      "candidate_manifest_sha256": "3165069c2d118a5705576bfcd5cceef4a76834c3527c44d34603dc4c5de2eae6",
+      "archived_cargo": {
+        "exit": 0,
+        "elapsed_ns": 307346179057,
+        "profile": "dev",
+        "opt_level": 1,
+        "jobs": 2,
+        "locked": true,
+        "offline": true,
+        "isolated_target": true
+      },
+      "archived_core": {
+        "bytes": 97462120,
+        "sha256": "f50f2d1c2a8470e13a2af03469d2bedaa9d4754a0398478092c0e27a135b2f8b"
+      }
+    },
+    "evidence_reconciliation": {
+      "wsl_cli_cases": 11,
+      "successful_cases": 8,
+      "refusals": 3,
+      "groups": [
+        "baseline",
+        "nodes",
+        "depth",
+        "tokens"
+      ],
+      "exact_boundaries": {
+        "nodes": {
+          "limit": 4096,
+          "exit": 0,
+          "hit_exit": 0,
+          "above": 4097,
+          "above_exit": 2,
+          "above_code": "X11-CLI-OBF-007",
+          "above_stage": "identity-resource-budget",
+          "edges": 4083,
+          "graph_bytes": 58093609,
+          "source_lookups": 4122,
+          "readme_lookups": 4118
+        },
+        "depth": {
+          "limit": 32,
+          "exit": 0,
+          "hit_exit": 0,
+          "above": 33,
+          "above_exit": 2,
+          "above_code": "X11-CLI-OBF-003",
+          "above_stage": "link-script-depth",
+          "edges": 32,
+          "graph_bytes": 56229003,
+          "source_lookups": 71,
+          "readme_lookups": 67
+        },
+        "tokens": {
+          "limit": 16384,
+          "exit": 0,
+          "hit_exit": 0,
+          "above": 16385,
+          "above_exit": 2,
+          "above_code": "X11-CLI-OBF-007",
+          "above_stage": "link-script-token-budget",
+          "edges": 4081,
+          "graph_bytes": 58150095,
+          "source_lookups": 4120,
+          "readme_lookups": 4116
+        }
+      },
+      "request_bound_cli_logs": true,
+      "executable_run_logs": {
+        "cases": 11,
+        "exit": 0,
+        "stdout_hex": "310a",
+        "stderr_hex": ""
+      },
+      "published_identity_and_success_groups_matched": 4,
+      "protection": "A hit republishes the same ELF, advances its mtime and preserves the cache. Misses add cache entries with typed paths and mtimes bound to their creating miss. All three refusals preserve the preceding ELF, identity and cache and record an empty residue list.",
+      "traced_cases": [
+        "exact-4096-nodes",
+        "exact-32-depth",
+        "exact-32-depth-hit",
+        "exact-16384-tokens",
+        "over-nodes-4097",
+        "over-depth-33",
+        "over-tokens-16385"
+      ],
+      "untraced_cases": [
+        "baseline-miss",
+        "baseline-hit",
+        "exact-4096-nodes-hit",
+        "exact-16384-tokens-hit"
+      ],
+      "trace_syscalls": [
+        "execve",
+        "read"
+      ],
+      "wsl_leaf_recompile": {
+        "exit": 0,
+        "bytes": 448,
+        "byte_identical": true,
+        "sha256": "c949137f988d0f4d0c0711cf284918eca8d081aa55c47d059a7b45f2ba09ebcb"
+      },
+      "scope_limits": [
+        "Original candidate core and published ELF bytes are cleaned up. Their archived hashes, identity and state transitions were reconciled.",
+        "Fresh Cargo build and eleven-case WSL CLI recapture were not run.",
+        "Windows and macOS native CLI were not run. RSS values are sampled lower bounds."
+      ]
+    },
+    "reruns": {
+      "original_commands_at_evidence_commit": {
+        "windows": {
+          "python": "3.12.10",
+          "verify_exit": 1,
+          "regressions_exit": 1
+        },
+        "wsl": {
+          "distribution": "Ubuntu-26.04",
+          "python": "3.14.4",
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "verify_exit": 1,
+          "regressions_exit": 1
+        },
+        "error": "checkout HEAD differs"
+      },
+      "isolated_pinned_checkout": {
+        "evidence_files_copied_byte_for_byte": 75,
+        "source_head": "52202d46c539f40b5ffe29350906fa6437048b2c",
+        "windows": {
+          "verify_exit": 0,
+          "live": "not_run",
+          "regressions_exit": 1
+        },
+        "wsl": {
+          "verify_exit": 0,
+          "live": "ok",
+          "regressions_exit": 1,
+          "fixed_materials_hashed": 21,
+          "native_origins_hashed": 7,
+          "cli_dependency_trees_hashed": 5,
+          "linker_alias_verified": true,
+          "run_removed": true
+        },
+        "regressions_error": "wanted 'artifact index', got raw trusted checkout path differs",
+        "shared_worktree_untouched": true
+      },
+      "documented_wsl_bootstrap": {
+        "original_exit": 1,
+        "first_missing_path": "node_modules/.bun/ansi-regex@6.3.0/node_modules/ansi-regex/package.json",
+        "live_verify_exit_after_staging_five_pinned_cli_package_trees": 0,
+        "regression_bootstrap_flag": "--offline-only"
+      },
+      "diagnostic_regressions": {
+        "setup": "In isolated pinned checkouts, normalize only the archived checkout_path of temporary raw test receipts immediately before each raw call and restore those bytes afterwards. Preserve the explicit wrong-path mutation. The Git evidence scripts and publication receipts retain their original bytes.",
+        "windows": {
+          "exit": 0,
+          "reported_tests": 106,
+          "executed_controls": 107,
+          "temporary_removed": true
+        },
+        "wsl": {
+          "exit": 0,
+          "reported_tests": 111,
+          "executed_controls": 112,
+          "temporary_removed": true
+        },
+        "count_components": {
+          "fixed_counter": 8,
+          "fixed_controls_executed": 9,
+          "tests_generator": 85,
+          "core_checks_generator": 13,
+          "wsl_documented_offline_import": 1,
+          "wsl_cleanup": 4
+        }
+      },
+      "independent_raw_controls": {
+        "platforms": [
+          "Windows",
+          "WSL"
+        ],
+        "sampled_fixed_linker": {
+          "unmodified_raw": "accepted",
+          "traced_depth_hit": "rejected",
+          "untraced_nodes_hit": "accepted",
+          "traced_depth_rejection": "accepted"
+        },
+        "same_elf_gzip_length": {
+          "known_digest_positive": "accepted",
+          "known_digest_drift": "rejected",
+          "fresh_digest_positive": "accepted",
+          "fresh_digest_drift": "accepted"
+        }
+      }
+    },
+    "cleanup": {
+      "archived_run": "/root/xiao-r8-exact-graph-9f4b2c7d",
+      "archived_run_removed": true,
+      "archived_child_paths_absent": 47,
+      "archived_strace_source": "/root/r8-exact-graph-strace-src/strace",
+      "archived_strace_source_and_parent_absent": true,
+      "matching_wsl_root_or_tmp_residue": [],
+      "review_created_temporary_directories_removed": true,
+      "preexisting_worktree_untracked_directory": ".codex-tmp/"
+    },
+    "local_checks": {
+      "check:docs": 0,
+      "check:usedocs": 0,
+      "check:layout": 0,
+      "commit_diff_check": 0,
+      "individual_whitespace_checks": {
+        "windows": 75,
+        "wsl": 75
+      },
+      "py_compile": {
+        "windows": 5,
+        "wsl": 5
+      },
+      "archive_document_local_links_checked": 9,
+      "review_worktree_line_endings": "CRLF"
+    },
+    "findings_closed": [],
+    "findings_partially_closed": [],
+    "findings_opened": [
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "C109",
+      "C110",
+      "C111"
+    ],
+    "remaining_medium": [
+      "C105",
+      "C106",
+      "C107",
+      "C108"
+    ],
+    "remaining_low": [
+      "C109",
+      "C110",
+      "C111"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C105": "open",
+      "C106": "open",
+      "C107": "open",
+      "C108": "open",
+      "C109": "open",
+      "C110": "open",
+      "C111": "open"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50699889409,
+      "head_sha": "9e13b6979b004c6246f42be97a1e315bde43c421",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50699889409"
     }
   }
 }

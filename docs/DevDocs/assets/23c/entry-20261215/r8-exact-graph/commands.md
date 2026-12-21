@@ -2,23 +2,24 @@
 
 ## 发布核验
 
-从仓库根执行；WSL 同时复核固定物料、CLI 依赖、链接器别名和清理。
+在包含本批修订后证据的仓库根执行。发布核验接受固定生产提交 `52202d46`、证据提交 `9e13b697` 和生产输入等价的后续检出。WSL 同时复核固定物料、CLI 依赖、链接器别名和清理。
 
 ```powershell
 $assets = 'docs/DevDocs/assets/23c/entry-20261215/r8-exact-graph'
+$wslRepo = (wsl.exe -d Ubuntu-26.04 -u root --exec wslpath -a -u (Get-Location).Path).Trim()
 python -B "$assets/verify.py"
 python -B "$assets/verify-regressions.py"
-wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao --exec python3 -B "$assets/verify.py"
-wsl.exe -d Ubuntu-26.04 -u root --cd /mnt/d/project/Xiao/Xiao --exec python3 -B "$assets/verify-regressions.py"
+wsl.exe -d Ubuntu-26.04 -u root --cd "$wslRepo" --exec python3 -B "$assets/verify.py"
+wsl.exe -d Ubuntu-26.04 -u root --cd "$wslRepo" --exec python3 -B "$assets/verify-regressions.py"
 ```
 
-`--offline-only` 仅执行离线核验；`--skip-git-status` 跳过状态扫描但仍核对生产输入和清单。
+`--offline-only` 仅执行离线核验。`--skip-git-status` 可用于有本地改动的工作树，仍核对提交与工作树的生产输入和清单。当前回归共执行 Windows 118 项、WSL 124 项，含固定检出导入的 WSL 实盘通过和缺失依赖拒绝对照。
 
 ## WSL 重新采集
 
 ### 固定检出与证据导入
 
-在包含 `node_modules/.bun` 的可信工作树根启动 WSL Bash。独立检出固定到 `52202d46`，复制当前证据目录后核验。
+在包含 `node_modules/.bun` 的可信工作树根启动 WSL Bash。独立检出固定到 `52202d46`，复制当前修订后的证据目录及 5 棵锁定版本依赖树，执行发布实盘核验。
 
 ```bash
 set -euo pipefail
@@ -31,11 +32,17 @@ cleanup() {
   rm -rf -- "$scratch"
 }
 trap cleanup EXIT
-git clone --shared --no-checkout -c core.autocrlf=false -- "$repo" "$checkout"
+git clone --quiet --shared --no-checkout -c core.autocrlf=false -- "$repo" "$checkout"
 cd "$checkout"
-git switch -C codex/23a-ollvm-probe "$source_head"
+git switch --quiet -C codex/23a-ollvm-probe "$source_head"
 mkdir -p "$(dirname "$assets")"
 cp -a -- "$repo/$assets" "$assets"
+for dep in ansi-regex@6.3.0 emoji-regex@10.6.0 get-east-asian-width@1.7.0 string-width@7.2.0 strip-ansi@7.2.0; do
+  package=${dep%@*}
+  tree="node_modules/.bun/$dep/node_modules/$package"
+  mkdir -p "$(dirname "$tree")"
+  cp -a -- "$repo/$tree" "$tree"
+done
 python3 -B "$assets/verify.py"
 ```
 

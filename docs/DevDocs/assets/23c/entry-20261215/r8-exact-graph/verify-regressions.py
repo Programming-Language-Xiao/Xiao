@@ -23,7 +23,7 @@ canonical = verifier.canonical
 
 
 def write_json(path, value):
-    path.write_bytes(prepare.json_bytes(value))
+    path.write_bytes(canonical(value) + b"\n")
 
 
 def change_summary(root, fields, value):
@@ -309,6 +309,39 @@ def insert_hit_linker(root, case):
     change_trace(root, case, mutate)
 
 
+def add_linker_sample(root, case, *, alias):
+    summary, row = case_row(root, case)
+    manifest = parse((root / "candidate-linux.json").read_bytes())
+    row["rss"]["processes"].append({
+        "pid": 2147000000, "image": verifier.fixed_linker_paths(manifest)[alias],
+        "samples": 1, "peak_kib": 1,
+    })
+    write_json(root / "summary.json", summary)
+
+
+def change_nodes_elf(root, *, changed_size):
+    digest = "1" * 64
+    edit_success(root, "nodes", lambda success: success.update(exe_sha256=digest))
+    summary, hit = case_row(root, "exact-4096-nodes-hit")
+    miss = next(row for row in summary["records"] if row["case"] == "exact-4096-nodes")
+    key = miss["publication"]["identity_sha256"]
+    entry = f"{verifier.DOMAIN}/{key}"
+    new_success = verifier.decode_gz_b64((root / "nodes.success.json.gz.b64").read_bytes(),
+                                          "nodes success")[:-1]
+    for row in (miss, hit):
+        row["publication"]["sha256"] = digest
+    hit["publication"]["gzip_base64_bytes"] += changed_size
+    for row in summary["records"]:
+        for side in ("before", "after"):
+            state = row[side]
+            if f"{entry}/artifact" in state["cache"]:
+                state["cache"][f"{entry}/artifact"]["sha256"] = digest
+                state["cache"][f"{entry}/success.json"].update(bytes=len(new_success), sha256=sha(new_success))
+            if state["exe"] and state["exe"]["identity_sha256"] == key:
+                state["exe"]["sha256"] = digest
+    write_json(root / "summary.json", summary)
+
+
 def insert_extra_core_read(root, case):
     def mutate(lines, row, summary):
         needle = next(line for line in lines if leaf_read(line, row, summary))
@@ -448,6 +481,12 @@ def tests():
           lambda line: [line.replace("/usr/lib/x86_64-linux-gnu/Scrt1.o", "/usr/lib/x86_64-linux-gnu/crtn.o")]), "unexpected non-core read event"
     yield "miss linker exec missing", remove_linker_exec, "fixed linker execve differs"
     yield "hit invokes linker", lambda root: insert_hit_linker(root, "exact-32-depth-hit"), "cache hit invoked the linker"
+    yield "untraced hit samples fixed linker alias", lambda root: add_linker_sample(
+        root, "exact-4096-nodes-hit", alias=True), "exact-4096-nodes-hit: unexpected fixed linker RSS samples"
+    yield "rejection samples filtered fixed linker", lambda root: add_linker_sample(
+        root, "over-depth-33", alias=False), "over-depth-33: unexpected fixed linker RSS samples"
+    yield "miss samples a second fixed linker PID", lambda root: add_linker_sample(
+        root, "exact-4096-nodes", alias=True), "exact-4096-nodes: unexpected fixed linker RSS samples"
     yield "over extra leaf read", lambda root: insert_extra_core_read(root, "over-nodes-4097"), "core read count differs"
     yield "over-tokens root read changed", trace_line("over-tokens-16385",
           lambda line, row, _s: sampled(line, row) and " read(" in line and "graph-runtime.a>" in line and '""...' in line,
@@ -473,6 +512,11 @@ def core_checks():
             rb'identity_sha256\\":\\"[0-9a-f]{64}', b'identity_sha256\\":\\"' + b"0" * 64, data, count=1)), "publish JSON"
     yield "publication gzip size", lambda root: change_summary(
         root, ("records", 2, "publication", "gzip_base64_bytes"), 1), "publication token differs"
+    yield "known ELF with wrong gzip size", lambda root: change_summary(
+        root, ("records", 2, "publication", "gzip_base64_bytes"), 2889989), "gzip+base64 size for the same SHA-256"
+    yield "new ELF with consistent gzip size", lambda root: change_nodes_elf(root, changed_size=0), None
+    yield "new ELF with inconsistent hit gzip size", lambda root: change_nodes_elf(
+        root, changed_size=4), "exact-4096-nodes-hit: ELF length and gzip+base64 size for the same SHA-256"
     yield "publication ELF bytes", lambda root: change_summary(
         root, ("records", 2, "publication", "bytes"), 1), "stable ELF identity"
     yield "over after exe changed", lambda root: change_row_snapshot(
@@ -557,13 +601,59 @@ def wsl_repro_import():
     bootstrap = section.partition("```bash\n")[2].partition("\n```")[0]
     require(bootstrap, "documented checkout and import commands missing")
     require(f"source_head={HEAD}" in bootstrap, "documented pinned source HEAD missing")
-    script = bootstrap.replace("python3 -B \"$assets/verify.py\"",
-                               "python3 -B \"$assets/verify.py\" --offline-only")
+    package = "ansi-regex"
+    origin = f"node_modules/.bun/{package}@{probe.CLI_PACKAGES[package]}/node_modules/{package}"
+    script = bootstrap + f'\nmv -- "{origin}" "$scratch/missing-dependency"\npython3 -B "$assets/verify.py"\n'
     result = subprocess.run(["bash", "-c", script, "r8-graph-repro"], cwd=REPO,
                             capture_output=True, text=True, encoding="utf-8", timeout=300)
-    require(result.returncode == 0,
+    require(result.stdout,
             f"documented checkout and import failed: {result.stdout}{result.stderr}")
-    return 1
+    published = parse(result.stdout)
+    require(published["status"] == "ok" and published["live"] == {
+        "status": "ok", "fixed_materials_hashed": 21, "native_origins_hashed": 7,
+        "cli_dependency_trees_hashed": len(probe.CLI_PACKAGES), "run_removed": True,
+    }, f"documented checkout and import did not check live files: {published}")
+    require(result.returncode == 1 and f"{origin}/package.json" in result.stderr,
+            f"live verification did not reject the missing Bun tree: {result.stdout}{result.stderr}")
+    return 2
+
+
+def checkout_cases(parent, published):
+    checkout = parent / "checkout"
+    prepare.git("clone", "--quiet", "--shared", "--no-checkout", "-c", "core.autocrlf=false",
+                "--", str(REPO), str(checkout))
+    prepare.git("switch", "--quiet", "--detach", "9e13b6979b004c6246f42be97a1e315bde43c421", repo=checkout)
+    assets = checkout / verifier.ASSET
+    for name, data in published.items():
+        (assets / name).write_bytes(data)
+    argv = [sys.executable, "-B", str(assets / "verify.py"), "--skip-git-status", "--offline-only"]
+    result = subprocess.run(argv, cwd=checkout, capture_output=True, timeout=180)
+    require(result.returncode == 0 and parse(result.stdout)["status"] == "ok",
+            f"publication verification at evidence HEAD failed: {result.stderr!r}")
+
+    raw = parent / "isolated-raw"
+    raw.mkdir()
+    # Load the fixture builder from this checkout so it resolves its own WSL path.
+    build_fixture = (
+        "import runpy, sys; from pathlib import Path; "
+        "script, output = map(Path, sys.argv[1:]); sys.path.insert(0, str(script.parent)); "
+        "fixture = runpy.run_path(str(script)); "
+        "files = fixture['verifier_raw_archive'](fixture['verifier'].checks.read_receipt(script.parent)); "
+        "[(output / name).write_bytes(data) for name, data in files.items()]"
+    )
+    subprocess.run([sys.executable, "-B", "-c", build_fixture, str(assets / Path(__file__).name), str(raw)],
+                   cwd=checkout, capture_output=True, check=True, timeout=180)
+    result = subprocess.run([*argv, "--raw-capture", "--receipt", str(raw)],
+                            cwd=checkout, capture_output=True, timeout=180)
+    require(result.returncode == 0 and parse(result.stdout)["status"] == "ok",
+            f"raw verification at relocated evidence checkout failed: {result.stderr!r}")
+
+    # Move only the temporary HEAD so the negative case fails at commit comparison.
+    prepare.git("update-ref", "--no-deref", "HEAD", "2e620d96eda67ad84ffadf9f42f412ade4ad9a1c", repo=checkout)
+    result = subprocess.run(argv, cwd=checkout, capture_output=True, timeout=180)
+    require(result.returncode == 1 and b"checkout HEAD production inputs" in result.stderr,
+            f"publication verification did not reject changed source HEAD: {result.stderr!r}")
+    return 3
 
 
 def main():
@@ -585,52 +675,79 @@ def main():
         def verify(raw_mode):
             return verifier.verify_receipt(root, raw=raw_mode, offline=True, skip_status=True)
 
+        def accept(raw_mode):
+            nonlocal count
+            require(verify(raw_mode)["status"] == "ok", "positive control failed")
+            count += 1
+
+        def reject(raw_mode, diagnosis):
+            nonlocal count
+            expect_failure(lambda: verify(raw_mode), diagnosis)
+            count += 1
+
         install(published)
-        require(verify(False)["status"] == "ok", "published positive control failed")
-        expect_failure(lambda: verify(True), "artifact index")
+        accept(False)
+        reject(True, "summary fields")
         change_artifact(root, "README.md", lambda data: data + b"untrusted changes\n")
-        expect_failure(lambda: verify(False), "trusted checkout")
+        reject(False, "trusted checkout")
         install(published)
         change_summary(root, ("python",), "3.99.99")
-        expect_failure(lambda: verify(False), "trusted published capture digest")
+        reject(False, "trusted published capture digest")
         install(published)
         change_artifact(root, "validation.json", lambda data: data.replace(b'"exit": 0', b'"exit": 2', 1))
-        expect_failure(lambda: verify(False), "gate")
+        reject(False, "gate")
         install(published)
         change_artifact(root, "validation.json", lambda data: data.replace(b'"?? .codex-tmp/"', b'"?? other/"', 1))
-        expect_failure(lambda: verify(False), "gate status")
+        reject(False, "gate status")
+        install(published)
+        change_summary(root, ("graph_lookups_per_pass",), {
+            "exact-4096-nodes": 4118, "exact-32-depth": 67, "exact-16384-tokens": 4116,
+        })
+        reject(False, "graph lookups per pass")
+        install(published)
+        undercounted = {name: count - 1 for name, count in verifier.REGRESSION_TESTS.items()}
+        change_summary(root, ("regression_tests",), undercounted)
+        change_artifact(root, "validation.json",
+                        lambda data: prepare.json_bytes(parse(data) | {"regression_tests": undercounted}))
+        reject(False, "summary regression test counts")
         install(raw)
-        require(verify(True)["status"] == "ok", "raw positive control failed")
-        expect_failure(lambda: verify(False), "artifact index")
+        accept(True)
+        reject(False, "summary fields")
         optimized = subprocess.run([sys.executable, "-B", "-O", str(HERE / "verify.py")],
                                    check=False, capture_output=True, timeout=45)
         require(optimized.returncode == 1 and b"requires Python without optimization" in optimized.stderr,
                 "optimized verifier was not rejected")
-        count += 8
+        count += 1
         for label, mutate, diagnosis in (*tests(), *core_checks()):
             install(raw)
             mutate(root)
             try:
                 if diagnosis is None:
-                    require(verify(True)["status"] == "ok", "raw positive control failed")
+                    accept(True)
                 else:
-                    expect_failure(lambda: verify(True), diagnosis)
+                    reject(True, diagnosis)
             except ValueError as error:
                 raise ValueError(f"{label}: {error}") from error
-            count += 1
+        count += checkout_cases(parent, published)
+        platform_key = "windows"
         if sys.platform == "linux" and "microsoft" in platform.release().lower():
             count += wsl_repro_import()
             count += wsl_cleanup(parent, parse(raw["summary.json"]))
+            platform_key = "wsl"
+        require(count == verifier.REGRESSION_TESTS[platform_key], f"executed {count} regression tests")
     require(not parent.exists(), "regression temporary directory remains")
     print(prepare.json_bytes({"status": "ok", "tests": count, "temporary_removed": True}).decode(), end="")
 
 
 def verifier_raw_archive(published):
     body = parse(published["summary.json"])
+    for name in verifier.PUBLICATION_FIELDS:
+        body.pop(name)
     body["artifacts"].pop("validation.json")
     body["supporting_artifacts"] = {key: body["supporting_artifacts"][key] for key in verifier.SUPPORT}
+    body["checkout_path"] = verifier.checks.checkout_wsl_path()
     raw = {name: published[name] for name in body["artifacts"] | body["supporting_artifacts"]}
-    return raw | {"summary.json": prepare.json_bytes(body)}
+    return raw | {"summary.json": canonical(body) + b"\n"}
 
 
 if __name__ == "__main__":

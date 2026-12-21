@@ -7,7 +7,7 @@ from collections import Counter
 from functools import cache
 import gzip
 import io
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -33,6 +33,8 @@ ELF_SIZES = {
 }
 SUPPORT = set(prepare.CAPTURE_SUPPORT)
 PUBLICATION_SUPPORT = {"README.md", "commands.md", "verify.py", "verify-regressions.py"}
+PUBLICATION_FIELDS = {"graph_lookups_per_pass", "regression_tests"}
+REGRESSION_TESTS = {"windows": 118, "wsl": 124}
 GROUPS = ("baseline", "nodes", "depth", "tokens")
 GROUP_MISS = {"baseline": "baseline-miss", "nodes": "exact-4096-nodes",
               "depth": "exact-32-depth", "tokens": "exact-16384-tokens"}
@@ -66,6 +68,8 @@ def capture_digest(summary):
     captured = copy.deepcopy(summary)
     captured["artifacts"].pop("validation.json", None)
     captured["supporting_artifacts"] = {name: captured["supporting_artifacts"][name] for name in SUPPORT}
+    for name in PUBLICATION_FIELDS:
+        captured.pop(name, None)
     return sha(canonical(captured))
 
 
@@ -83,7 +87,9 @@ def verify_indexes(files, summary, raw):
 
 def verify_checkout(skip_status):
     checkout = prepare.git("rev-parse", "HEAD").decode().strip()
-    same(checkout, HEAD, "checkout HEAD")
+    same(prepare.git("diff", "--name-only", "--no-ext-diff", "--ignore-submodules=none",
+                     HEAD, checkout, "--", *prepare.PRODUCTION_INPUTS),
+         b"", "checkout HEAD production inputs")
     program, repo = prepare.checkout_git_location()
     location = {"program": program, "repo": repo}
     prepare.git("-c", "core.safecrlf=false", "diff", "--quiet", "--no-ext-diff", checkout, "--",
@@ -668,13 +674,17 @@ def parse_read_event(event):
     return fd, path, request, result
 
 
-def verify_trace(files, row, manifest, run, summary, prefix, scripts, parsed):
+def fixed_linker_paths(manifest):
+    linker = next(item["path"] for item in manifest["files"] if item["role"] == "linker")
+    return linker, linker.rsplit("/", 1)[0] + "/lld"
+
+
+def verify_trace(files, row, manifest, run, summary, prefix, scripts, parsed, linker_pids):
     case = row["case"]
     base = case[:-4] if case.endswith("-hit") else case
     _, _, _, filters = probe.case_command(run, case, manifest)
     require(bool(filters), f"{case}: trace filters missing")
-    linker = next(item["path"] for item in manifest["files"] if item["role"] == "linker")
-    linker_alias = linker.rsplit("/", 1)[0] + "/lld"
+    linker, linker_alias = fixed_linker_paths(manifest)
     filter_set = set(filters)
     if base not in probe.OVER:
         filter_set |= {linker, linker_alias}
@@ -722,13 +732,11 @@ def verify_trace(files, row, manifest, run, summary, prefix, scripts, parsed):
         require(event["end"] <= core_exec["start"] and path in startup_sizes
                 and request == 4096 and result == startup_sizes[path] and int(fd) > 0,
                 f"{case}: unexpected non-core read event")
-    linker_pids = {process["pid"] for process in rss["processes"]
-                   if process["image"] in (linker, linker_alias)}
     linker_execs = [event for event in executions if event["paths"] & {linker, linker_alias}]
     if base in probe.OVER:
         require(not linker_execs, f"{case}: rejected build executed the linker")
     elif case.endswith("-hit"):
-        require(not linker_execs and not linker_pids, f"{case}: cache hit invoked the linker")
+        require(not linker_execs, f"{case}: cache hit invoked the linker")
     else:
         require(len(linker_execs) == 1 and linker_execs[0]["syscall"] == "execve"
                 and linker_execs[0]["result"] == "0"
@@ -736,7 +744,7 @@ def verify_trace(files, row, manifest, run, summary, prefix, scripts, parsed):
                                  r'\[\.\.\.\], 0x[0-9a-f]+ /\* [0-9]+ vars? \*/',
                                  linker_execs[0]["args"]),
                 f"{case}: fixed linker execve differs")
-        require(linker_execs[0]["tid"] in linker_pids, f"{case}: linker was not sampled")
+        same(linker_pids, {linker_execs[0]["tid"]}, f"{case}: sampled linker PIDs")
         pass_count = plan["pass_read_count"]
         pass1_end = core_reads[plan["pass1_offset"] + pass_count - 1]["end"]
         pass2_start = core_reads[plan["pass2_offset"]]["start"]
@@ -760,12 +768,17 @@ def verify_case(files, row, manifest, run, identities, creation_windows, exe_by_
     traced = bool(paths)
     require(row["traced"] is traced and (row["trace"] is not None) is traced, f"{case} trace flag differs")
     verify_measurement(row, traced, run)
+    linker, alias = fixed_linker_paths(manifest)
+    linker_pids = {process["pid"] for process in row["rss"]["processes"] if process["image"] in (linker, alias)}
+    if case in GROUP_MISS.values():
+        require(len(linker_pids) <= 1 and linker_pids.isdisjoint(row["rss"]["core_tids"]),
+                f"{case}: unexpected fixed linker RSS samples")
+    else:
+        require(not linker_pids, f"{case}: unexpected fixed linker RSS samples")
     stdout, stderr = (files[f"{case}.{suffix}"] for suffix in probe.STREAMS[:2])
     base_name = case[:-4] if case.endswith("-hit") else case
     stderr_expected = ""
     if traced and base_name not in probe.OVER:
-        linker = next(item["path"] for item in manifest["files"] if item["role"] == "linker")
-        alias = linker.rsplit("/", 1)[0] + "/lld"
         stderr_expected = (f'{run}/scratch/strace/usr/bin/strace: Requested path "{linker}" '
                            f'resolved into "{alias}"\n')
     require(row["stdout"] == stdout.decode() and row["stderr"] == stderr.decode()
@@ -804,9 +817,6 @@ def verify_case(files, row, manifest, run, identities, creation_windows, exe_by_
                 and checks.positive(observed["gzip_base64_bytes"])
                 and prepare.MAX_EVIDENCE < observed["gzip_base64_bytes"] <= 2 * observed["bytes"],
                 f"{case}: publication token differs")
-        if observed["sha256"] in ELF_SIZES:
-            same((observed["bytes"], observed["gzip_base64_bytes"]), ELF_SIZES[observed["sha256"]],
-                 "ELF length and gzip+base64 size for the same SHA-256")
         require(start <= row["after"]["exe"]["mtime_ns"] <= end, f"{case}: published EXE mtime outside window")
         if case.endswith("-hit"):
             same(row["after"]["cache"], row["before"]["cache"], f"{case} immutable hit cache")
@@ -838,13 +848,14 @@ def verify_case(files, row, manifest, run, identities, creation_windows, exe_by_
         same(row["after"], row["before"], f"{case}: old ELF, identity, cache and residue protection")
     result = None
     if traced:
-        result = verify_trace(files, row, manifest, run, summary, prefix, scripts, parsed)
+        result = verify_trace(files, row, manifest, run, summary, prefix, scripts, parsed, linker_pids)
     return result
 
 
 def verify_validation(files):
     report = parse(files["validation.json"])
-    same(set(report), {"commands", "git_status", "head"}, "validation fields")
+    same(set(report), {"commands", "git_status", "head", "regression_tests"}, "validation fields")
+    same(report["regression_tests"], REGRESSION_TESTS, "validation regression test counts")
     same(report["head"], HEAD, "gate HEAD")
     same(report["git_status"], ["?? .codex-tmp/", f"?? {ASSET}/"], "gate status")
     same(set(report["commands"]), set(GATES), "gate set")
@@ -879,7 +890,7 @@ def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
         "budget_policy", "measurement", "records", "not_run", "cleanup", "artifacts",
         "supporting_artifacts",
     }
-    same(set(summary), expected_fields, "summary fields")
+    same(set(summary), expected_fields if raw else expected_fields | PUBLICATION_FIELDS, "summary fields")
     require(len(files["summary.json"]) > 0 and sum(map(len, files.values())) < prepare.MAX_EVIDENCE,
             "receipt must total less than 1 MiB")
     same([summary[key] for key in ("schema_version", "batch", "head", "checkout_head", "branch", "complete")],
@@ -988,7 +999,7 @@ def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
         same(row["witness"], witness_expected[case], f"{case} witness")
     same(summary["witness"], witness_expected, "summary witness mapping")
     present, active, latest = set(), None, None
-    traces = {}
+    traces, elf_sizes = {}, dict(ELF_SIZES)
     for index, row in enumerate(rows):
         case = row["case"]
         group = probe.case_group(case)
@@ -1010,18 +1021,33 @@ def verify_receipt(receipt, *, raw=False, offline=False, skip_status=False):
                         success_payloads, after_latest)
         trace = verify_case(files, row, manifest, run, identities, creation_windows, exe_by_group,
                             exe_bytes_by_group, success_payloads, parsed, scripts, summary, prefix)
+        if row["exit"] == 0:
+            observed = row["publication"]
+            size = (observed["bytes"], observed["gzip_base64_bytes"])
+            same(size, elf_sizes.setdefault(observed["sha256"], size),
+                 f"{case}: ELF length and gzip+base64 size for the same SHA-256")
         if trace is not None:
             traces[case] = trace
         present, active, latest = after_present, after_active, after_latest
     checks.check_cleanup(files, summary)
     if not raw:
+        # The single search root is probed for .so before .a. Explicit files
+        # outside it are charged once per ancestor, and each script edge once.
+        startup = manifest["link_inputs_before"] + manifest["link_inputs_after"]
+        ancestors = sum(len(PurePosixPath(path).parents) for path in startup + [f"{run}/{probe.SCRIPT_REL}"])
+        native_lookups = sum(1 + name.endswith(".a") for name in prepare.NATIVE_INPUTS)
+        same(summary["graph_lookups_per_pass"], {
+            case: ancestors + native_lookups + witness_expected[case]["total_script_references"]
+            for case in probe.EXACT
+        }, "graph lookups per pass")
+        same(summary["regression_tests"], REGRESSION_TESTS, "summary regression test counts")
         verify_validation(files)
         same(capture_digest(summary), CAPTURE_SHA256, "trusted published capture digest")
     live = checks.check_live(summary, offline)
     if live["status"] == "ok":
         same(probe.cli_dependencies(), summary["cli_dependencies"], "live CLI dependency trees")
-        linker = Path(next(row["path"] for row in manifest["files"] if row["role"] == "linker"))
-        same(linker.resolve(), linker.with_name("lld"), "live fixed linker alias")
+        linker, alias = fixed_linker_paths(manifest)
+        same(Path(linker).resolve(), Path(alias), "live fixed linker alias")
         live["cli_dependency_trees_hashed"] = len(summary["cli_dependencies"])
     return {"status": "ok", "batch": BATCH, "mode": "raw-capture" if raw else "publication",
             "head": HEAD, "cases": len(rows), "artifacts_hashed": len(summary["artifacts"]),

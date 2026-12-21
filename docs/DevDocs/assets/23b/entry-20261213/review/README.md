@@ -1559,3 +1559,29 @@ WSL 原 run 及收据记录的 19 个子路径、原 session、REVIEW-33 复跑 
 21 处本地链接、一个 PowerShell 和两个 Bash 命令块通过检查。两端各 5 个脚本通过 `py_compile`，44 份归档文件逐件空白检查通过。本地 docs、usedocs、layout 门禁及 `git diff --check` 通过。WSL 原 run 及收据记录的 19 条子路径、原 session、REVIEW-33 复跑 run、`/packages` 和 `/strace` 均不存在。两端本轮隔离检出、回归、命令行对照和编译临时目录均已清理。既有的 WSL 空目录 `/root/r8-exact512-session-a2g1qz8s` 保留，两份复核文件保留 CRLF。 [清理收据](../../../23c/entry-20261215/r8-exact512/cleanup.json)
 
 结论为 `restricted_23c_continuation_23d_documentation_only`，完整 23B、23C 签收及发布授权均为 `false`。Workspace gates `50689423915` 待回填。 [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50689423915)
+
+## 23C-REVIEW-37 · 2026-12-21 · 9e13b697
+
+**新增 4 项中、3 项低严重度问题。** 11 例 WSL 归档纳入 23C 受限证据。R8 为 `partially_closed`，23D 限文档，23E 阻断。完整 23B、23C 签收和发布授权均为 `false`。
+
+| 实跑环境 | Windows Python 3.12.10 | WSL Ubuntu-26.04 / Python 3.14.4 |
+| --- | --- | --- |
+| 在 `9e13b697` 按发布文档执行 | `verify.py` / `verify-regressions.py` 均 exit 1，HEAD 不符 | 同左 |
+| 在 `52202d46` 隔离检出中导入 75 个 Git 原件 | `verify.py` exit 0。原样回归 exit 1，raw 夹具路径不符 | `verify.py` exit 0，实盘核对 21 项固定物料、7 个原生来源、5 棵 Bun 依赖树和链接器别名。原样回归 exit 1，raw 夹具路径不符 |
+| 仅在临时 raw 测试收据中替换原采集的 `checkout_path` | exit 0，报告 **106** 项、`temporary_removed=true` | exit 0，报告 **111** 项、`temporary_removed=true` |
+
+两端发布核验均复核 11 例、65 项产物、9 项支持文件及 7 份 trace。Windows 实盘检查为 `not_run`。WSL 隔离检出从可信工作树复制了 5 棵锁定版本的 Bun 依赖树。回归对照保留显式错误路径用例，覆盖归档、身份、样本、trace、缓存时窗与路径类型。WSL 另运行 1 项离线导入及 4 项清理对照。 [发布与复现命令](../../../23c/entry-20261215/r8-exact-graph/commands.md) · [回归脚本](../../../23c/entry-20261215/r8-exact-graph/verify-regressions.py)
+
+- **C105（中）· 发布命令在证据提交上不可用。** 文档从仓库根执行四条命令，核验器要求检出恰为采集父提交 `52202d46`。两端四条命令均报 `checkout HEAD differs`。该检查先于 `--skip-git-status`。 [发布命令](../../../23c/entry-20261215/r8-exact-graph/commands.md#发布核验) · [检出检查](../../../23c/entry-20261215/r8-exact-graph/verify.py#L84)
+- **C106（中）· 回归夹具绑定原采集绝对路径。** `verifier_raw_archive()` 保留 `/mnt/d/project/Xiao/Xiao`。在两端固定父提交的临时检出中，首个期望 `artifact index` 的 raw 对照先报 `raw trusted checkout path differs`。诊断复跑仅将临时 raw 夹具中的原路径映射到本地隔离检出。 [raw 路径检查](../../../23c/entry-20261215/r8-exact-graph/verify.py#L891) · [夹具生成](../../../23c/entry-20261215/r8-exact-graph/verify-regressions.py#L628)
+- **C107（中）· WSL 文档的隔离导入缺少 Bun 依赖。** 原样运行 Bash 块 exit 1，首个缺项为 `node_modules/.bun/ansi-regex@6.3.0/node_modules/ansi-regex/package.json`。WSL 导入回归给命令加了 `--offline-only`，因此跳过这项实盘检查。补齐 5 棵依赖树后发布核验通过。 [隔离检出步骤](../../../23c/entry-20261215/r8-exact-graph/commands.md#固定检出与证据导入) · [WSL 导入回归](../../../23c/entry-20261215/r8-exact-graph/verify-regressions.py#L554)
+- **C108（中）· raw 漏查命中和拒绝用例的链接器见证。** 在 Windows 和 WSL 给 `exact-4096-nodes-hit` 或 `over-depth-33` 的临时 raw 收据补一条固定链接器 RSS 采样，核验仍通过。同样的对照在有 trace 的 `exact-32-depth-hit` 被拒绝。三例拒绝的 trace 过滤器排除了固定链接器路径，两例基线及节点、令牌精确命中未采 trace。原归档的命中、拒绝用例均无固定链接器采样。 [trace 过滤器](../../../23c/entry-20261215/r8-exact-graph/probe.py#L353) · [链接器核验](../../../23c/entry-20261215/r8-exact-graph/verify.py#L725)
+- **C109（低）· 新 ELF 摘要的压缩长度缺少 miss/hit 对账。** 两端用一致的新测试摘要替换节点组 ELF 摘要，再单改 hit 的 gzip+base64 长度 `2,889,985 → 2,889,989 B`，raw 仍通过。原摘要的同一反例 exit 1，原收据的各组压缩长度一致。 [压缩长度核验](../../../23c/entry-20261215/r8-exact-graph/verify.py#L801) · [同组 ELF 对账](../../../23c/entry-20261215/r8-exact-graph/verify.py#L970)
+- **C110（低）· README 三组查找数各少 4 次。** 固定源码对搜索根外的显式 Runtime 脚本逐级计入 4 个祖先，再加 11 次原生库查找、24 次启动对象祖先查找及每条脚本引用 1 次。节点、深度、令牌每轮分别为 **4,122 / 71 / 4,120**，文档写作 **4,118 / 67 / 4,116**。三项均低于 65,536。 [README 数值](../../../23c/entry-20261215/r8-exact-graph/README.md#实测) · [祖先计费](../../../../../../core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs#L114)
+- **C111（低）· 回归总数少计 1 项。** 主循环前实际执行 2 个正例、7 个反例，计数仍为 `count += 8`。循环执行 85 + 13 项，WSL 额外执行 5 项。脚本报告 106/111，把所有执行的对照计入为 107/112。 [固定对照与计数](../../../23c/entry-20261215/r8-exact-graph/verify-regressions.py#L588)
+
+归档中的 4,096 节点、32 层、16,384 令牌各自 miss 发布成功、随后 hit。三个 +1 对照分别返回 exit 2 和 `X11-CLI-OBF-007/identity-resource-budget`、`X11-CLI-OBF-003/link-script-depth`、`X11-CLI-OBF-007/link-script-token-budget`。请求 ID、耗时、RSS、夹具数、四组身份及缓存收据和 README 对得上，查找数偏差见 C110。每例的 ELF 运行收据均为 exit 0、stdout `1\n`、stderr 空。命中时同字节 ELF 的 mtime 前进、缓存保持一致。三次拒绝的前后 ELF、身份、缓存与残留快照一致。7 份 `execve,read` 归档的摘要及读取账本通过核验。WSL 用固定 clang 重编 448 B 叶子对象，字节与归档一致。候选 core 和发布 ELF 的原字节已清理，本轮核对其归档摘要、身份和状态链。完整 Cargo 构建和 11 例 CLI 重采集为 `not_run`。 [采集收据](../../../23c/entry-20261215/r8-exact-graph/summary.json) · [证据说明](../../../23c/entry-20261215/r8-exact-graph/README.md)
+
+`9e13b697` 相对 `52202d46` 只新增此目录的 75 个普通文件。两端逐字节比对工作树和 Git blob，57 个非空文件均为 UTF-8、无 BOM、无 CR、以 LF 结尾，另有 18 份空日志。合计 **1,047,751 B**，距 1 MiB 上限差 **825 B**。最大文件 `summary.json` 为 339,128 B。独立复算 894 个文件、11,223,040 B 的源码 tar 及 95 个文件、757,760 B 的 CLI tar。候选清单只改 `link_directories`。Cargo 隔离 target、`--locked --offline -j 2`、exit 0、307.346 s 与归档匹配。两端各 5 个脚本通过 `py_compile`，各 75 个文件通过空白检查，9 个归档本地链接可解析。本地 docs、usedocs、layout 和 `git diff --check` 通过。 [候选清单](../../../23c/entry-20261215/r8-exact-graph/candidate-linux.json) · [Cargo 日志](../../../23c/entry-20261215/r8-exact-graph/cargo.log) · [原门禁收据](../../../23c/entry-20261215/r8-exact-graph/validation.json)
+
+WSL 原 run、47 个收据子路径及外部 strace 暂存树均不存在，相关前缀扫描无残留。本轮两端的临时检出、回归、对照及编译目录均已清理。复核前已存在的 `.codex-tmp/` 保留，两份 review 文件保留工作树 CRLF。Workspace gates **50699889409 待回填**。 [清理收据](../../../23c/entry-20261215/r8-exact-graph/cleanup.json) · [结构化复核](review.json) · [GitHub Actions](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50699889409)
