@@ -6,8 +6,9 @@ import subprocess
 import tarfile
 from pathlib import Path
 
-from r8_contract import (CANDIDATE, FIXED, HEAD, MANIFEST, SAMPLE, archive, check_manifests,
-                         git_blob, load, sha, sha_bytes, with_fixture, write)
+from r8_contract import (CANDIDATE, CORE_BUILD_PREFIX, FIXED, HEAD, MANIFEST, SAMPLE, archive,
+                         check_manifests, core_record, git_blob, load, parse_json, require,
+                         require_unoptimized, sha, sha_bytes, with_fixture, write)
 
 
 def snapshot(repo, work, receipt):
@@ -26,8 +27,8 @@ def snapshot(repo, work, receipt):
 
     template = git_blob(repo, MANIFEST)
     sample = git_blob(repo, SAMPLE)
-    assert (source / MANIFEST).read_bytes() == template
-    assert (source / SAMPLE).read_bytes() == sample
+    require((source / MANIFEST).read_bytes() == template and (source / SAMPLE).read_bytes() == sample,
+            "snapshot manifest or sample bytes differ")
     write(receipt / "setup/source.json", {
         "commit": HEAD, "archive_sha256": sha(tar_path),
         "template_sha256": sha_bytes(template), "sample_sha256": sha_bytes(sample),
@@ -37,28 +38,39 @@ def snapshot(repo, work, receipt):
 def candidate(repo, work, receipt):
     manifest = work / "source" / MANIFEST
     fixed_file = receipt / FIXED
-    assert manifest.read_bytes() == fixed_file.read_bytes(), "snapshot must contain the tool recipe's compiled manifest"
+    require(manifest.read_bytes() == fixed_file.read_bytes(),
+            "snapshot must contain the tool recipe's compiled manifest")
     fixed = load(fixed_file)
     fixture = work / "fixture"
     fixture.mkdir()
     sdk = Path(subprocess.check_output(["xcrun", "--show-sdk-path"], text=True, timeout=30).strip()).resolve(strict=True)
     candidate_manifest = with_fixture(fixed, fixture)
-    check_manifests(json.loads(git_blob(repo, MANIFEST)), fixed, candidate_manifest, fixture, sdk)
+    check_manifests(parse_json(git_blob(repo, MANIFEST)), fixed, candidate_manifest, fixture, sdk)
     write(receipt / CANDIDATE, candidate_manifest)
     manifest.write_bytes((receipt / CANDIDATE).read_bytes())
 
 
+def record_core(_repo, work, receipt):
+    manifest = (receipt / CANDIDATE).read_bytes()
+    require((work / "source" / MANIFEST).read_bytes() == manifest, "candidate manifest bytes differ")
+    rustc = subprocess.check_output(["rustc", "-vV"], text=True, timeout=30)
+    record = {"source_commit": HEAD, "core": core_record(work / "target/debug/xiao-core", manifest),
+              "rustc_verbose": rustc}
+    print(CORE_BUILD_PREFIX + json.dumps(record))
+
+
 def main():
+    require_unoptimized()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("snapshot", "candidate"))
+    phases = {"snapshot": snapshot, "candidate": candidate, "record-core": record_core}
+    parser.add_argument("phase", choices=phases)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
     root = args.root.resolve(strict=True)
-    assert not root.is_relative_to(repo) and not repo.is_relative_to(root), "use a runner temp directory"
-    phase = snapshot if args.phase == "snapshot" else candidate
-    phase(repo, root / "work", root / "receipt")
+    require(not root.is_relative_to(repo) and not repo.is_relative_to(root), "use a runner temp directory")
+    phases[args.phase](repo, root / "work", root / "receipt")
 
 
 if __name__ == "__main__":

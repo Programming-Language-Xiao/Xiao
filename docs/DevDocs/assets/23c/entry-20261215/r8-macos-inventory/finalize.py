@@ -6,9 +6,8 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from r8_contract import BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, json_bytes, reject_keys, sha_bytes, write
-
-LOG_LIMIT = 128 * 1024
+from r8_contract import (BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, excerpt_log, json_bytes, load,
+                         reject_keys, require, require_unoptimized, sha_bytes, write)
 
 
 def cleanup(root):
@@ -28,7 +27,7 @@ def collect(root, env):
         staging.mkdir()
 
         def stage(name, data):
-            assert len(data) < FILE_LIMIT, name
+            require(len(data) < FILE_LIMIT, f"{name}: archive file size")
             reject_keys(data, name)
             target = staging / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -37,16 +36,14 @@ def collect(root, env):
 
         for name in (*DATA, *LOGS, "verification.json"):
             path = receipt / name
-            assert not path.is_symlink() and not path.parent.is_symlink(), name
+            require(not path.is_symlink() and not path.parent.is_symlink(), f"{name}: symlink in receipt")
             if not path.is_file():
                 continue
             size = path.stat().st_size
-            if name in LOGS and size > LOG_LIMIT:
-                with path.open("rb") as handle:
-                    data = handle.read(LOG_LIMIT // 2)
-                    handle.seek(-LOG_LIMIT // 2, os.SEEK_END)
-                    data += b"\n[... log excerpt ...]\n" + handle.read(LOG_LIMIT // 2)
-                excerpts[name] = size
+            if name in LOGS:
+                data, entry = excerpt_log(path.read_bytes(), name)
+                if entry is not None:
+                    excerpts[name] = entry
             elif size >= FILE_LIMIT:
                 omitted[name] = size
                 continue
@@ -62,19 +59,24 @@ def collect(root, env):
             "outcomes": {step: env.get(f"{step.upper()}_OUTCOME") or "not_run" for step in STEPS},
             "omitted_oversize": omitted, "log_excerpts": excerpts,
         }
+        if ci["outcomes"]["verify"] == "success":
+            verification = load(receipt / "verification.json")
+            require(verification["complete"] is True and verification.get("log_excerpts", {}) == excerpts,
+                    "verified log excerpts differ from the files being archived")
         stage("ci.json", json_bytes(ci))
         write(staging / "index.json", index)
         staging.rename(root / "upload")
 
 
 def main():
+    require_unoptimized()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("cleanup", "collect"))
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     runner_temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    assert root.parent == runner_temp and root.name.startswith("23c-r8-macos-"), root
+    require(root.parent == runner_temp and root.name.startswith("23c-r8-macos-"), f"unsafe runner root: {root}")
     if args.phase == "cleanup":
         cleanup(root)
     else:

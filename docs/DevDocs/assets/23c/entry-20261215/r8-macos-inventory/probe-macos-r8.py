@@ -5,15 +5,16 @@ import os
 import platform
 import shutil
 import signal
+import stat
 import subprocess
 import time
 from pathlib import Path
 
 from r8_contract import (BATCH, CANDIDATE, CASES, CLI_FLAGS, CLI_TIMEOUT, DOMAIN, FILE_LIMIT,
-                         FIXED, MANIFEST, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, RSS_INTERVAL,
-                         SAMPLE, TOOL_OVERRIDES, load, sha, sha_bytes, write)
+                         FIXED, MANIFEST, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, PRELOAD, REQUEST_ENV,
+                         RSS_INTERVAL, SAMPLE, SCHEMA, TOOL_OVERRIDES, core_record, executable,
+                         load, request_id, require, require_unoptimized, sha, sha_bytes, write)
 
-MACHO_ARM64 = bytes.fromhex("cffaedfe0c000001")
 MAGIC = b"XIAO-OBF-V1\0"
 
 
@@ -87,42 +88,53 @@ def cli_run(prefix, argv, cwd, env):
             "rss_samples": len(samples), "rss_peak_bytes": max(samples, default=0)}
 
 
-def executable(path):
-    data = path.read_bytes()
-    assert data.startswith(MACHO_ARM64) and data[12:16] == b"\x02\x00\x00\x00", path
-    return data
-
-
 def identity(binary):
-    assert binary.count(MAGIC) == 1, "expected one executable identity"
+    require(binary.count(MAGIC) == 1, "expected one executable identity")
     start = binary.index(MAGIC) + len(MAGIC)
     length = int.from_bytes(binary[start:start + 8], "little")
-    assert 0 < length < FILE_LIMIT, length
+    require(0 < length < FILE_LIMIT, "embedded identity length")
     end = start + 8 + length
     payload = binary[start + 8:end]
-    assert binary[end:end + 64] == sha_bytes(payload).encode("ascii"), "embedded identity digest"
+    require(binary[end:end + 64] == sha_bytes(payload).encode("ascii"), "embedded identity digest")
     return payload
 
 
 def state(cli, output):
     cache = cli / ".xiao-cache"
-    paths = sorted(cache.rglob("*"))
+    cache_dirs, cache_files, cache_metadata = [], {}, {}
+    if os.path.lexists(cache):
+        info = cache.lstat()
+        require(stat.S_ISDIR(info.st_mode), f"expected cache directory: {cache}")
+        cache_metadata["."] = {"type": "directory", "mtime_ns": info.st_mtime_ns}
+        for path in sorted(cache.rglob("*")):
+            name = path.relative_to(cache).as_posix()
+            info = path.lstat()
+            if stat.S_ISDIR(info.st_mode):
+                cache_dirs.append(name)
+                cache_metadata[name] = {"type": "directory", "mtime_ns": info.st_mtime_ns}
+            else:
+                require(stat.S_ISREG(info.st_mode), f"expected regular cache file: {path}")
+                cache_files[name] = sha(path)
+                cache_metadata[name] = {"type": "file", "bytes": info.st_size, "mtime_ns": info.st_mtime_ns}
     names = [path.relative_to(cli).as_posix() for path in cli.rglob("*")
              if path.suffix in (".ll", ".bc") or path.name.startswith(".xiao-obf-")]
-    binary = executable(output) if output.is_file() else None
+    binary, exe = None, None
+    if os.path.lexists(output):
+        info = output.lstat()
+        binary = executable(output)
+        exe = {"type": "file", "bytes": info.st_size, "mtime_ns": info.st_mtime_ns}
     payload = identity(binary) if binary is not None else None
     return {
         "exe_sha256": sha_bytes(binary) if binary is not None else None,
         "identity_sha256": sha_bytes(payload) if payload is not None else None,
-        "cache_dirs": [path.relative_to(cache).as_posix() for path in paths if path.is_dir()],
-        "cache_files": {path.relative_to(cache).as_posix(): sha(path) for path in paths if path.is_file()},
-        "residue": sorted(names),
+        "cache_dirs": cache_dirs, "cache_files": cache_files, "residue": sorted(names),
+        "exe": exe, "cache_metadata": cache_metadata,
     }, payload
 
 
 def check_materials(manifest):
     for entry in manifest["files"]:
-        assert sha(Path(entry["path"])) == entry["sha256"], entry["role"]
+        require(sha(Path(entry["path"])) == entry["sha256"], f"fixed material changed: {entry['role']}")
 
 
 def probe(root):
@@ -133,34 +145,37 @@ def probe(root):
     candidate_file = receipt / CANDIDATE
     candidate = load(candidate_file)
     manifest_bytes = candidate_file.read_bytes()
-    assert (source / MANIFEST).read_bytes() == manifest_bytes
-    assert manifest_bytes in executable(core), "candidate manifest missing from Mach-O core"
+    require((source / MANIFEST).read_bytes() == manifest_bytes, "candidate manifest bytes differ")
+    built_core = core_record(core, manifest_bytes)
     check_materials(candidate)
     sdk = Path(subprocess.check_output(["xcrun", "--show-sdk-path"], text=True, timeout=30).strip()).resolve(strict=True)
 
     cli.mkdir()
     (cli / "tmp").mkdir()
     (receipt / "cases").mkdir()
-    assert not any((path / "config.xiao").exists() for path in (cli, *cli.parents))
+    require(not any((path / "config.xiao").exists() for path in (cli, *cli.parents)), "ambient CLI config")
     sample = cli / "sub-iterator.xiao"
     shutil.copyfile(source / SAMPLE, sample)
-    assert sha(sample) == load(receipt / "setup/source.json")["sample_sha256"]
+    require(sha(sample) == load(receipt / "setup/source.json")["sample_sha256"], "sample bytes differ")
     output = cli / "sub-iterator"
     tools = {entry["role"]: entry["path"] for entry in candidate["files"]}
     bun = shutil.which("bun")
-    assert bun is not None, "missing Bun"
+    require(bun is not None, "missing Bun")
     overrides = {key: tools[role] for role, key in TOOL_OVERRIDES.items()}
     overrides.update(XIAO_CORE_PATH=str(core), XIAO_RUNTIME_LIBRARY=str(runtime),
                      XIAO_STDLIB_ROOT=str(source / "stdlib"), XIAO_HOME=str(cli / "home"),
                      XIAO_GLOBAL_CONFIG=str(cli / "home/config.xiao"), TMPDIR=str(cli / "tmp"))
     env = {key: value for key, value in os.environ.items() if not key.startswith("XIAO_")}
     env.update(overrides, PATH=str(Path(tools["opt"]).parent) + os.pathsep + os.environ["PATH"], NO_COLOR="1")
-    argv = [bun, str(source / "cli/ts/src/main.ts"), "build", str(sample), "-o", str(output), *CLI_FLAGS]
+    preload = source / PRELOAD
+    shutil.copyfile(Path(__file__).with_name("request-id.ts"), preload)
+    argv = [bun, "--preload", str(preload), str(source / "cli/ts/src/main.ts"),
+            "build", str(sample), "-o", str(output), *CLI_FLAGS]
     records = []
     summary = {
-        "batch": BATCH, "complete": False, "system": platform.system(), "arch": platform.machine(),
+        "schema_version": SCHEMA, "batch": BATCH, "complete": False, "system": platform.system(), "arch": platform.machine(),
         "work": str(work), "sdk": str(sdk), "argv": argv, "overrides": overrides,
-        "core": {"sha256": sha(core), "format": "Mach-O arm64", "embedded_manifest_sha256": sha_bytes(manifest_bytes)},
+        "core": built_core, "request_preload_sha256": sha(preload),
         "runtime_sha256": sha(runtime), "fixed_manifest_sha256": sha(receipt / FIXED),
         "rss": {"source": "/bin/ps pid,ppid,rss", "sleep_seconds": RSS_INTERVAL, "lower_bound": True},
         "records": records,
@@ -169,8 +184,9 @@ def probe(root):
     write(summary_file, summary)
 
     for case in CASES:
-        assert not any(fixture.iterdir()), "fixture must start empty"
-        row = {"case": case}
+        require(not any(fixture.iterdir()), "fixture must start empty")
+        req = request_id(work, case)
+        row = {"case": case, "request_id": req}
         records.append(row)
         prefix = receipt / "cases" / case
         try:
@@ -179,11 +195,11 @@ def probe(root):
             row["fixture"] = inspect_fixture(fixture)
             row["fixture_seconds"] = time.monotonic() - started
             if case == "inventory-bytes":
-                assert row["fixture"]["allocated_bytes"] < FILE_LIMIT, "expected sparse allocation"
+                require(row["fixture"]["allocated_bytes"] < FILE_LIMIT, "expected sparse allocation")
             row["before"], _ = state(cli, output)
-            row.update(cli_run(prefix, argv, cli, env))
+            row.update(cli_run(prefix, argv, cli, env | {REQUEST_ENV: req}))
             row["after"], payload = state(cli, output)
-            assert payload is not None, f"{case}: no executable after CLI exit {row['exit']}"
+            require(payload is not None, f"{case}: no executable after CLI exit {row['exit']}")
             if case == "baseline-miss":
                 (receipt / "identity.json").write_bytes(payload)
                 entry = cli / ".xiao-cache" / DOMAIN / sha_bytes(payload)
@@ -195,16 +211,17 @@ def probe(root):
             fixture.mkdir()
             row["fixture_empty_after"] = not any(fixture.iterdir())
             write(summary_file, summary)
-        print(case, row["exit"], row["seconds"], row["rss_peak_bytes"], flush=True)
-        assert not row["timed_out"], f"{case}: CLI timeout"
+        print(case, row["exit"], row["seconds"], row["rss_peak_bytes"], req, flush=True)
+        require(not row["timed_out"], f"{case}: CLI timeout")
 
     check_materials(candidate)
-    assert sha(core) == summary["core"]["sha256"] and sha(runtime) == summary["runtime_sha256"], "build inputs changed"
+    require(sha(core) == built_core["sha256"] and sha(runtime) == summary["runtime_sha256"], "build inputs changed")
     summary["complete"] = True
     write(summary_file, summary)
 
 
 def main():
+    require_unoptimized()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()

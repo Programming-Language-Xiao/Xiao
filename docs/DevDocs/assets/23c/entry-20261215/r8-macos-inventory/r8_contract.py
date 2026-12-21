@@ -3,8 +3,11 @@
 import hashlib
 import json
 import re
+import stat
 import subprocess
+import sys
 import tempfile
+from collections import Counter
 from pathlib import PurePosixPath
 
 BATCH = "23C-R8-MACOS-INVENTORY"
@@ -26,6 +29,12 @@ ARCHIVE_PATHS = (
 
 DOMAIN = "xiao.obfuscation.v1"
 POLICY = "23c-128x-64MiB-300s-1GiB-v1"
+PIPELINE = "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1"
+TARGET = "triple=aarch64-apple-darwin;pointer_width=64;endian=Little;format=MachO"
+SCHEMA = 2
+REQUEST_ENV = "XIAO_R8_MACOS_REQUEST_ID"
+PRELOAD = "cli/ts/r8-macos-request-id.ts"
+CORE_BUILD_PREFIX = "R8 core build: "
 CLI_FLAGS = ("-O0", "-sub", "--obf-seed", "1", "--json")
 TOOL_OVERRIDES = {"clang": "XIAO_CLANG", "llvm-as": "XIAO_LLVM_AS", "llc": "XIAO_LLC", "opt": "XIAO_OPT"}
 EXPECTED_CODE = "X11-CLI-OBF-007"
@@ -42,6 +51,8 @@ MAX_BYTES = 2 * 1024**3
 MAX_ROOTS = 64
 MAX_LOOKUPS = 65_536
 FILE_LIMIT = 1024**2
+LOG_LIMIT = 128 * 1024
+EXCERPT_MARKER = b"\n[... log excerpt ...]\n"
 CLI_TIMEOUT = 380
 RSS_INTERVAL = 0.05
 STEPS = ("snapshot", "prepare", "build", "probe", "cleanup", "verify")
@@ -73,8 +84,32 @@ def sha(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def require_unoptimized():
+    if sys.flags.optimize:
+        sys.exit("this command requires Python without optimization (-O/-OO)")
+
+
+def parse_json(data):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, f"duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    def invalid(value):
+        raise ValueError(f"invalid JSON constant: {value}")
+
+    return json.loads(data, object_pairs_hook=unique, parse_constant=invalid)
+
+
 def load(path):
-    return json.loads(path.read_bytes())
+    return parse_json(path.read_bytes())
 
 
 def json_bytes(value):
@@ -85,8 +120,8 @@ def write(path, value):
     path.write_bytes(json_bytes(value))
 
 
-def git_blob(repo, path):
-    return subprocess.check_output(["git", "show", f"{HEAD}:{path}"], cwd=repo, timeout=30)
+def git_blob(repo, path, revision=HEAD):
+    return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=repo, timeout=30)
 
 
 def archive(repo, output):
@@ -108,30 +143,71 @@ def with_fixture(fixed, fixture):
 
 
 def check_manifests(template, fixed, candidate, fixture, sdk):
-    generated = {"files", "build_state", "link_directories", "http_link_inputs", "link_inputs_before", "link_inputs_after"}
-    assert {k: v for k, v in fixed.items() if k not in generated} == {
+    generated = {"files", "build_state", "link_directories", "http_link_inputs", "link_inputs_before",
+                 "link_inputs_after"}
+    require(set(fixed) == set(template) | generated, "fixed observer manifest fields")
+    require({k: v for k, v in fixed.items() if k not in generated} == {
         k: v for k, v in template.items() if k not in generated
-    }, "fixed observer manifest identity"
-    assert fixed["build_state"] == "ready" and fixed["llvm"] == "23.1.7"
-    assert fixed["host"] == "macos-aarch64" and fixed["manifest_variant"] == "23b-observer-v1"
-    assert sdk.is_absolute() and sdk.suffix == ".sdk"
+    }, "fixed observer manifest identity")
+    require(fixed["build_state"] == "ready" and fixed["llvm"] == "23.1.7"
+            and fixed["host"] == "macos-aarch64" and fixed["manifest_variant"] == "23b-observer-v1",
+            "fixed manifest toolchain")
+    require(sdk.is_absolute() and sdk.suffix == ".sdk" and ".." not in sdk.parts, "SDK path")
     sdk_libraries = sdk / "usr/lib"
-    assert fixed["link_directories"] == [str(sdk_libraries)] and fixture != sdk_libraries
+    require(fixed["link_directories"] == [str(sdk_libraries)] and fixture != sdk_libraries, "fixed SDK library root")
     for key, names in (("link_inputs_before", ("crt1.o", "crti.o")), ("link_inputs_after", ("crtn.o",)),
                        ("http_link_inputs", ("libresolv.tbd",))):
         configured = fixed[key]
         allowed = [str(sdk_libraries / name) for name in names]
-        assert [path for path in allowed if path in configured] == configured, key
-    assert candidate == with_fixture(fixed, fixture), "candidate must only prepend a fixture root"
+        require(isinstance(configured, list) and [path for path in allowed if path in configured] == configured, key)
+    require(candidate == with_fixture(fixed, fixture), "candidate must only prepend a fixture root")
     files = fixed["files"]
-    for role in (*TOOL_OVERRIDES, "plugin", "linker", "formula-closure", "sdk-tool"):
-        assert sum(row["role"] == role for row in files) == 1, role
-    assert len({row["path"] for row in files}) == len(files), "duplicate material path"
-    assert all(PurePosixPath(row["path"]).is_absolute() and is_sha(row["sha256"]) for row in files)
+    require(isinstance(files, list) and all(isinstance(row, dict) and set(row) == {"role", "path", "sha256"}
+            and isinstance(row["role"], str) and is_absolute_path(row["path"]) and is_sha(row["sha256"])
+            for row in files), "fixed material records")
+    roles = dict.fromkeys((*TOOL_OVERRIDES, "plugin", "linker", "formula-closure", "sdk-tool", "sdk-config"), 1)
+    require(Counter(row["role"] for row in files) == roles | {"dependency": 10}, "fixed material roles")
+    require(len({row["path"] for row in files}) == len(files), "duplicate material path")
 
 
 def is_sha(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def is_absolute_path(value):
+    if not isinstance(value, str) or not value.startswith("/") or value.startswith("//"):
+        return False
+    path = PurePosixPath(value)
+    return path.as_posix() == value and ".." not in path.parts and "\\" not in value and "\0" not in value
+
+
+def request_id(work, case):
+    return f"build-{sha_bytes(str(work).encode('utf-8'))[:12]}-{case}"
+
+
+def executable(path):
+    require(stat.S_ISREG(path.lstat().st_mode), f"expected regular Mach-O file: {path}")
+    data = path.read_bytes()
+    require(len(data) >= 32 and data.startswith(bytes.fromhex("cffaedfe0c000001"))
+            and data[12:16] == b"\x02\x00\x00\x00", f"expected 64-bit little-endian arm64 Mach-O executable: {path}")
+    return data
+
+
+def core_record(path, manifest_bytes):
+    data = executable(path)
+    require(manifest_bytes in data, "candidate manifest missing from Mach-O core")
+    return {"sha256": sha_bytes(data), "bytes": len(data), "format": "Mach-O arm64",
+            "embedded_manifest_sha256": sha_bytes(manifest_bytes)}
+
+
+def excerpt_log(data, name):
+    reject_keys(data, name)
+    require(EXCERPT_MARKER not in data, f"{name}: unexpected excerpt marker in raw log")
+    if len(data) <= LOG_LIMIT:
+        return data, None
+    half = LOG_LIMIT // 2
+    excerpt = data[:half] + EXCERPT_MARKER + data[-half:]
+    return excerpt, {"bytes": len(data), "sha256": sha_bytes(data), "excerpt_sha256": sha_bytes(excerpt)}
 
 
 def reject_keys(data, name):

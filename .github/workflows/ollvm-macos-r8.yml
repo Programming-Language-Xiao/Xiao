@@ -51,14 +51,14 @@ jobs:
             sw_vers
             xcodebuild -version
             xcrun --show-sdk-path
-            rustc --version
+            rustc -vV
             cargo --version
             printf 'bun %s\n' "$(bun --version)"
             python3 --version
           } > "$R8_ROOT/receipt/setup/tools.txt"
           if ! python3 "$R8_SCRIPTS/prepare-macos-r8.py" snapshot --repo "$GITHUB_WORKSPACE" --root "$R8_ROOT" \
               > "$R8_ROOT/receipt/setup/snapshot.log" 2>&1; then
-            tail -n 100 "$R8_ROOT/receipt/setup/snapshot.log"
+            tail -n 100 "$R8_ROOT/receipt/setup/snapshot.log" >&2 || true
             exit 1
           fi
       - name: Prepare fixed LLVM and observer plugin inside the snapshot
@@ -70,7 +70,7 @@ jobs:
           source="$R8_ROOT/work/source"
           recipe=docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py
           if ! GITHUB_WORKSPACE="$source" python3 "$source/$recipe" > "$OBF_RECEIPT/prepare.log" 2>&1; then
-            tail -n 100 "$OBF_RECEIPT/prepare.log"
+            tail -n 100 "$OBF_RECEIPT/prepare.log" >&2 || true
             exit 1
           fi
           cmp "$OBF_RECEIPT/compiled-macos-manifest.json" \
@@ -85,7 +85,7 @@ jobs:
             local log="$1"
             shift
             if ! "$@" > "$OBF_RECEIPT/$log" 2>&1; then
-              tail -n 100 "$OBF_RECEIPT/$log"
+              tail -n 100 "$OBF_RECEIPT/$log" >&2 || true
               return 1
             fi
           }
@@ -96,6 +96,11 @@ jobs:
           run_logged bun-install.log bun install --frozen-lockfile
           run_logged core-build.log cargo build --locked --manifest-path core/rust/Cargo.toml \
             --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2
+          if ! python3 "$GITHUB_WORKSPACE/$R8_SCRIPTS/prepare-macos-r8.py" record-core \
+              --repo "$GITHUB_WORKSPACE" --root "$R8_ROOT" >> "$OBF_RECEIPT/core-build.log" 2>&1; then
+            tail -n 100 "$OBF_RECEIPT/core-build.log" >&2 || true
+            exit 1
+          fi
           run_logged runtime-build.log cargo build --locked --release --manifest-path core/rust/Cargo.toml \
             -p xiao-runtime --lib -j 2
           test -x "$CARGO_TARGET_DIR/debug/xiao-core"
@@ -108,7 +113,7 @@ jobs:
           set -euo pipefail
           ulimit -c 0
           if ! python3 "$R8_SCRIPTS/probe-macos-r8.py" --root "$R8_ROOT" > "$R8_ROOT/receipt/probe.log" 2>&1; then
-            tail -n 100 "$R8_ROOT/receipt/probe.log"
+            tail -n 100 "$R8_ROOT/receipt/probe.log" >&2 || true
             exit 1
           fi
       - name: Clean runner work tree
@@ -129,10 +134,10 @@ jobs:
           receipt="$R8_ROOT/receipt"
           if ! python3 "$R8_SCRIPTS/verify-macos-r8.py" --raw --repo "$GITHUB_WORKSPACE" --receipt "$receipt" \
               --output "$receipt/verification.json" > "$receipt/verify.log" 2>&1; then
-            tail -n 100 "$receipt/verify.log"
+            tail -n 100 "$receipt/verify.log" >&2 || true
             exit 1
           fi
-          cat "$receipt/verify.log"
+          cat "$receipt/verify.log" || true
       - name: Assemble bounded artifact
         id: finalize
         if: ${{ always() && env.R8_ROOT != '' }}
