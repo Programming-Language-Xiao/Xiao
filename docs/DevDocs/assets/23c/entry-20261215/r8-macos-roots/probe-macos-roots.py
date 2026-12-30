@@ -19,7 +19,13 @@ from roots_contract import (BATCH, CANDIDATES, CASES, DENIED, DOMAIN, FIXED, MAN
 inventory_probe = inventory_module("probe-macos-r8.py", "r8_inventory_probe")
 
 
-def state(cli, output):
+def tmp_identity(path, info):
+    require(stat.S_ISDIR(info.st_mode) and not path.is_junction() and info.st_ino > 0,
+            f"invalid CLI temporary directory: {path}")
+    return info.st_dev, info.st_ino
+
+
+def state(cli, output, allocated_tmp):
     # scandir propagates traversal failures, including those inside the cache.
     info = cli.lstat()
     require(stat.S_ISDIR(info.st_mode) and not cli.is_junction(), f"invalid CLI working directory: {cli}")
@@ -39,7 +45,7 @@ def state(cli, output):
                 require(info.st_dev == device, f"CLI snapshot spans devices: {path}")
                 is_dir = stat.S_ISDIR(info.st_mode)
                 if path == tmp:
-                    require(is_dir and not path.is_junction(), f"invalid CLI temporary directory: {tmp}")
+                    require(tmp_identity(tmp, info) == allocated_tmp, f"CLI temporary directory identity changed: {tmp}")
                     tmp_seen = True
                 if path.suffix in (".ll", ".bc") or path.name.startswith(".xiao-obf-"):
                     residue.append(path.relative_to(cli).as_posix())
@@ -60,6 +66,7 @@ def state(cli, output):
 
     visit(cli)
     require(tmp_seen, f"missing CLI temporary directory: {tmp}")
+    require(tmp_identity(tmp, tmp.lstat()) == allocated_tmp, f"CLI temporary directory identity changed: {tmp}")
     payload = inventory_probe.identity(binary) if binary is not None else None
     return {"exe_sha256": sha_bytes(binary) if binary is not None else None,
             "identity_sha256": sha_bytes(payload) if payload is not None else None,
@@ -131,7 +138,9 @@ def probe(root):
              for profile, other in (("64", "65"), ("65", "64"))}
 
     cli.mkdir()
-    (cli / "tmp").mkdir()
+    tmp = cli / "tmp"
+    tmp.mkdir()
+    allocated_tmp = tmp_identity(tmp, tmp.lstat())
     (receipt / "cases").mkdir()
     require(not any((path / "config.xiao").exists() for path in (cli, *cli.parents)), "ambient CLI config")
     sample = cli / "sub-iterator.xiao"
@@ -172,9 +181,9 @@ def probe(root):
             started = time.monotonic()
             row["fixture_before"] = inspect_roots(work, profile)
             row["fixture_seconds"] = time.monotonic() - started
-            row["before"], _ = state(cli, output)
+            row["before"], _ = state(cli, output, allocated_tmp)
             run_case(case, profile, row, prefix, argv, cli, case_env, work)
-            row["after"], payload = state(cli, output)
+            row["after"], payload = state(cli, output, allocated_tmp)
             row["fixture_after"] = inspect_roots(work, profile)
             require(payload is not None, f"{case}: no executable after CLI exit {row['exit']}")
             if case == "roots-64":

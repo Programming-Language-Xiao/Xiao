@@ -93,12 +93,16 @@ def check_artifact(receipt):
     return ci, sha_bytes(raw_index)
 
 
-def check_excerpt(name, data, entry, legacy):
+def check_excerpt_ledger(name, data, entry):
     require(isinstance(entry, dict) and set(entry) == {
         "bytes", "sha256", "excerpt_sha256", "full_scan_passed", "records",
     } and type(entry["bytes"]) is int and entry["bytes"] > LOG_LIMIT and is_sha(entry["sha256"])
             and entry["excerpt_sha256"] == sha_bytes(data) and entry["full_scan_passed"] is True
             and isinstance(entry["records"], list), f"{name}: invalid excerpt ledger")
+
+
+def check_excerpt(name, data, entry, legacy):
+    check_excerpt_ledger(name, data, entry)
     require(len(data) == LOG_LIMIT + len(EXCERPT_MARKER)
             and data[LOG_BLOCK:LOG_BLOCK + len(EXCERPT_MARKER)] == EXCERPT_MARKER
             and data.count(EXCERPT_MARKER) == 1, f"{name}: invalid excerpt length or marker")
@@ -107,8 +111,12 @@ def check_excerpt(name, data, entry, legacy):
     visible = (head.rpartition(b"\n")[0], tail.partition(b"\n")[2])
     require(not any(LOG_ERROR.search(COLOR.sub(b"", part)) for part in visible),
             f"{name}: error diagnostic in log excerpt")
+    return check_excerpt_records(name, entry["records"], size, ((0, head), (size - LOG_BLOCK, tail)), legacy)
+
+
+def check_excerpt_records(name, records, size, spans, legacy):
     end = 0
-    for record in entry["records"]:
+    for record in records:
         require(isinstance(record, list) and len(record) == 2 and type(record[0]) is int
                 and isinstance(record[1], str), f"{name}: invalid semantic log record")
         offset, text = record
@@ -118,16 +126,16 @@ def check_excerpt(name, data, entry, legacy):
         require(end <= offset < end_of_line <= size and len(line) <= LOG_BLOCK and
                 b"\n" not in line.removesuffix(b"\n") and (line.endswith(b"\n") or end_of_line == size),
                 f"{name}: invalid semantic log record offset or length")
-        for start, part in ((0, head), (size - LOG_BLOCK, tail)):
-            left, right = max(offset, start), min(end_of_line, start + LOG_BLOCK)
+        for start, part in spans:
+            left, right = max(offset, start), min(end_of_line, start + len(part))
             if left < right:
                 require(part[left - start:right - start] == line[left - offset:right - offset],
                         f"{name}: semantic log record differs from visible excerpt")
-            if start < offset <= start + LOG_BLOCK:
+            if start < offset <= start + len(part):
                 require(part[offset - start - 1:offset - start] == b"\n",
                         f"{name}: semantic log record starts inside a line")
         end = end_of_line
-    return checked_log_records(name, entry["records"], legacy)
+    return checked_log_records(name, records, legacy)
 
 
 def read_logs(receipt, archived_excerpts, legacy):

@@ -15,15 +15,15 @@ sys.dont_write_bytecode = True
 from roots_contract import (ARCHIVE_FILES, BATCH, BUILD_MINUTES, CANDIDATE_LOG, CANDIDATES, CASES, CLI_TIMEOUT,
                             CONTEXT_ENV, CORE_BUILD_PREFIX, CORE_LOGS, DATA, DENIED, DOMAIN,
                             FIXED, HEAD, HERE, JOB_MINUTES, LOGS, LOG_LIMIT, MANIFEST, MIN_RUNTIME_BYTES, NINJA_PROGRESS,
-                            OBSERVER_GIT_RECORDS, ORDER, SAMPLE,
+                            OBSERVER_GIT_RECORDS, ORDER, PATCH_PATHS, RECIPE,
                             PIPELINE, POLICY, PRELOAD, PROFILES, REPO, REPOSITORY, RSS_INTERVAL, RUNTIME,
                             RUNTIME_PREFIX, SCHEMA, SOURCE, STEPS, TARGET, TRUSTED_FIELDS,
-                            bounded, check_context, check_manifest, check_visible_records, checked_records, cli_argv,
+                            bounded, check_context, check_manifest, checked_records, cli_argv,
                             common_overrides, context,
                             core_path, expected_source, extra_record, fingerprint, fixture_paths, git_blob, guard_source,
                             inventory, inventory_module, is_absolute_path, is_sha, json_bytes, load,
-                            matches_run, parse_json, progress, receipt_file, request_id, require,
-                            require_unoptimized, runner_root, scan_log, semantic_name, sha, sha_bytes, write)
+                            matches_run, parse_json, progress, receipt_file, reject_keys, request_id, require,
+                            require_lf, require_unoptimized, runner_root, scan_log, semantic_name, sha, sha_bytes, write)
 
 checks = inventory_module("verify-macos-r8.py", "r8_inventory_verify")
 # The runner fetches only this batch's commit. Read reused recipe inputs from it.
@@ -36,14 +36,17 @@ FIRST_RUNTIME_LOG_SHA256 = "9e75509030af6da088ff293c012e7dd75743bfa4bbf2125c70bf
 
 @cache
 def pinned_source(repo):
-    template = git_blob(repo, MANIFEST)
-    source, archive_size = expected_source(repo)
+    template = parse_json(git_blob(repo, MANIFEST))
+    source, archive_size, inputs = expected_source(repo)
+    require([inputs[path] for path in PATCH_PATHS] == [fingerprint(git_blob(repo, path)) for path in PATCH_PATHS]
+            and [inputs[path]["sha256"] for path in PATCH_PATHS] == template["patches"], "pinned observer patches")
+    for listing in (f"{RECIPE}/source-files.json", f"{inventory.UPSTREAM}/source/files.json"):
+        for item in parse_json(git_blob(repo, listing)):
+            name = item["path"]
+            inputs[f"{listing}:{name}"] = {"sha256": item["sha256"], "bytes": item["bytes"],
+                                           "format": "PNG" if name.endswith(".png") else "text"}
     guard = guard_source(repo)
-    inputs = {MANIFEST: fingerprint(template), SAMPLE: fingerprint(git_blob(repo, SAMPLE))}
-    for role in ("inputs", "tools", "build"):
-        path = guard[role]["path"]
-        inputs[path] = fingerprint(git_blob(repo, path))
-    return parse_json(template), source, guard, inputs, archive_size
+    return template, source, guard, inputs, archive_size
 
 
 def check_artifact(receipt, trusted_index):
@@ -70,7 +73,44 @@ def check_artifact(receipt, trusted_index):
     for name, meta in index.items():
         if name != "ci.json":
             same(meta, fingerprint(bounded(receipt / name)), f"artifact digest: {name}")
-    return ci
+    return ci, index | {"index.json": fingerprint(raw_index)}
+
+
+def read_log_excerpt(name, data, entry):
+    require(isinstance(entry, dict), f"{name}: invalid excerpt ledger")
+    checks.check_excerpt_ledger(name, data, {key: value for key, value in entry.items() if key != "gap"})
+    block, marker = inventory.LOG_BLOCK, inventory.EXCERPT_MARKER
+    require(data[block:block + len(marker)] == marker and data.count(marker) == 1,
+            f"{name}: invalid excerpt marker")
+    size = entry["bytes"]
+    head, tail = data[:block], data[block + len(marker):]
+    gap_size = size - LOG_LIMIT
+    if gap_size <= inventory.LOG_PREFIX_LIMIT:
+        require("gap" in entry, f"{name}: missing excerpt gap")
+        gap = entry["gap"]
+        require(isinstance(gap, str) and len(gap) == gap_size * 2 and re.fullmatch(r"[0-9a-f]+", gap)
+                and len(tail) == block, f"{name}: invalid excerpt gap")
+        raw = head + bytes.fromhex(gap) + tail
+        require(sha_bytes(raw) == entry["sha256"], f"{name}: excerpt gap differs from original log")
+        require_lf(raw, name)
+        reject_keys(raw, name)
+        spans = ((0, raw),)
+    else:
+        require("gap" not in entry and len(tail) <= block + 1 and (not tail or tail.startswith(b"\n")),
+                f"{name}: invalid excerpt tail boundary")
+        spans = ((0, head), (size - len(tail), tail))
+
+    lines = checks.check_excerpt_records(name, entry["records"], size, spans, legacy=False)
+    ledger = {offset: text.encode() for offset, text in entry["records"]}
+    for offset, chunk in spans:
+        eof = offset + len(chunk) == size
+        for line in chunk.splitlines(keepends=True):
+            clean = inventory.COLOR.sub(b"", line)
+            require(inventory.LOG_ERROR.match(clean) is None, f"{name}: error diagnostic in log excerpt")
+            if (eof or line.endswith(b"\n")) and (inventory.log_record_kind(name, clean) or extra_record(name, clean)):
+                require(ledger.get(offset) == line, f"{name}: semantic log record missing from excerpt ledger")
+            offset += len(line)
+    return lines
 
 
 def read_logs(receipt, archived_excerpts):
@@ -82,16 +122,13 @@ def read_logs(receipt, archived_excerpts):
         receipt_file(path)
         kind = semantic_name(name)
         if name in STRUCTURED_LOGS or archived_excerpts is not None:
-            require(path.stat().st_size <= LOG_LIMIT + (len(inventory.EXCERPT_MARKER)
+            require(path.stat().st_size <= LOG_LIMIT + (len(inventory.EXCERPT_MARKER) + 1
                     if archived_excerpts is not None and name in archived_excerpts else 0),
                     f"{name}: oversized structured or unindexed log")
         if archived_excerpts is not None and name in archived_excerpts:
-            entry = archived_excerpts[name]
             data = bounded(path)
-            require(isinstance(entry, dict), f"{name}: invalid excerpt ledger")
-            base_entry = {key: value for key, value in entry.items() if key not in ("gap", "tail_prefix")}
-            logs[name] = checks.check_excerpt(kind, data, base_entry, legacy=False)
-            check_visible_records(kind, data, entry)
+            entry = archived_excerpts[name]
+            logs[name] = read_log_excerpt(kind, data, entry)
         else:
             data, entry, records = scan_log(path, kind, successful=True)
             require(entry is None or archived_excerpts is None, f"{name}: unindexed log excerpt")
@@ -102,7 +139,7 @@ def read_logs(receipt, archived_excerpts):
     return logs, excerpts, digests
 
 
-def check_source_logs(logs, receipt, work, fixed, clang):
+def check_source_logs(logs, receipt, work, fixed, clang, plugin):
     snapshot = [line.decode().split() for line in inventory.COLOR.sub(b"", logs["setup/snapshot.log"]).splitlines()
                 if extra_record("setup/snapshot.log", line)]
     require(not snapshot or snapshot == [["From", f"https://github.com/{REPOSITORY}"],
@@ -119,13 +156,19 @@ def check_source_logs(logs, receipt, work, fixed, clang):
                 and len(checkout[4]) >= 7 and commit.startswith(checkout[4]), "observer fetch or checkout")
     positions = {kind: i for i, line in enumerate(prepare)
                  if (kind := inventory.log_record_kind(name, line)) is not None}
-    first_build = next((i for i, line in enumerate(prepare) if NINJA_PROGRESS.match(line)), -1)
+    builds = [(i, match, line[match.end():]) for i, line in enumerate(prepare) if (match := NINJA_PROGRESS.match(line))]
+    first_build = builds[0][0] if builds else -1
     require(positions["startup"] < git_rows[0][0] <= git_rows[-1][0] < positions["observer"]
             < positions["clang"] < positions["clang++"] < positions["clang path"]
             < positions["clang++ path"] < first_build, "observer source/build record order")
+    _, progress, target = builds[-1]
+    links = [action for _, _, action in builds if action.startswith(b"Linking CXX shared module Obfuscator.")]
+    require(links == [target] and target == f"Linking CXX shared module {PurePosixPath(plugin).name}".encode()
+            and progress[1] == progress[2] == builds[0][1][2] and int(progress[1]) > 0,
+            "observer Ninja plugin build completion")
     record = parse_json(prepare[positions["observer"]])
     patches = [{"path": name, "archived_sha256": digest, "lf_application_sha256": digest}
-               for name, digest in zip(("xollvm-cmake.patch", "xollvm-observation.patch"), fixed["patches"], strict=True)]
+        for name, digest in zip(map(os.path.basename, PATCH_PATHS), fixed["patches"], strict=True)]
     same(record, {
         "commit": commit, "patches": patches, "strict_apply": True, "ignore_whitespace": False,
         "checkout": "git init; core.autocrlf=false; core.eol=lf; fetch fixed commit; checkout --detach FETCH_HEAD",
@@ -174,7 +217,7 @@ def check_inputs(receipt, repo, summary, work, logs):
     for profile, proposed in candidates.items():
         check_manifest(template, fixed, proposed, work, profile, sdk)
     tools, rustc = checks.check_toolchain(receipt, repo, summary, work, fixed, logs, legacy=False)
-    check_source_logs(logs, receipt, work, fixed, tools["clang"]["path"])
+    check_source_logs(logs, receipt, work, fixed, tools["clang"]["path"], tools["plugin"]["path"])
     startup = checks.check_startup(logs, sdk, fixed)
     require(isinstance(summary["cores"], dict) and set(summary["cores"]) == set(PROFILES), "candidate core profiles")
     preparation = []
@@ -361,7 +404,7 @@ def check_material_digests(summary, files, source, archive_size):
         require(previous == signature, f"{name} and {previous_name}: material digest has conflicting size or format")
 
     for name, material in files.items():
-        add(name, material, "text")
+        add(name, material, material.get("format", "text"))
     add("source.tar", {"bytes": archive_size, "sha256": source["archive_sha256"]}, "tar")
     add(PRELOAD, fingerprint((HERE / PRELOAD).read_bytes()), "text")
     for profile, core in summary["cores"].items():
@@ -375,7 +418,7 @@ def check_material_digests(summary, files, source, archive_size):
                 "Mach-O arm64" if name.endswith("/artifact") else "text")
 
 
-def verify(receipt, repo, ci, *, archived_excerpts=None):
+def verify(receipt, repo, ci, *, archived_excerpts=None, artifact_files=None):
     require(receipt.is_dir() and not receipt.is_symlink() and not receipt.is_junction(), "unsafe receipt directory")
     check_context(ci, repo)
     files = {name: fingerprint(bounded(receipt / name)) for name in DATA}
@@ -397,7 +440,8 @@ def verify(receipt, repo, ci, *, archived_excerpts=None):
     baseline = baseline_state(receipt, summary, source, manifest, startup)
     check_cases(receipt, summary, work, baseline, guard, logs)
     _, _, _, source_files, archive_size = pinned_source(repo)
-    check_material_digests(summary, files | raw_logs | source_files, source, archive_size)
+    packaged = {f"archive:{name}": meta for name, meta in (artifact_files or {}).items()}
+    check_material_digests(summary, files | raw_logs | source_files | packaged, source, archive_size)
     return {"batch": BATCH, "source_commit": HEAD, "schema_version": SCHEMA,
             "complete": True, "context": ci, "cases": list(CASES),
             "identity_sha256": baseline["identity_sha256"], "exe_sha256": baseline["exe_sha256"],
@@ -408,10 +452,10 @@ def verify_archive(receipt, repo, trusted_index, trusted_context):
     require(receipt.is_dir() and not receipt.is_symlink() and not receipt.is_junction(), "unsafe receipt directory")
     require(set(trusted_context) == set(TRUSTED_FIELDS) and all(trusted_context.values()),
             "missing trusted CI context")
-    ci = check_artifact(receipt, trusted_index)
+    ci, files = check_artifact(receipt, trusted_index)
     same({key: ci[key] for key in trusted_context}, trusted_context, "trusted CI run context")
     result = verify(receipt, repo, {key: ci[key] for key in (*CONTEXT_ENV, "runner")},
-                    archived_excerpts=ci["log_excerpts"])
+                    archived_excerpts=ci["log_excerpts"], artifact_files=files)
     same(load(receipt / "verification.json"), result, "CI verification receipt")
     same(parse_json(bounded(receipt / "verify.log")), result, "verify.log contradicts verification result")
     return result

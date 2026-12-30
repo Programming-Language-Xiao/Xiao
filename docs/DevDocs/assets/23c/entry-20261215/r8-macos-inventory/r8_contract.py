@@ -278,7 +278,8 @@ def scan_log(path, name, *, successful, legacy=False, additional_record=None):
     additional_bytes = 0
     line_start = True
     prefix, escape = b"", b""
-    cut_prefix, cut_escape = b"", b""
+    framed = successful and additional_record is not None
+    tail_limit = LOG_BLOCK + (1 if framed else 0)
     with path.open("rb") as handle:
         for part in iter(lambda: handle.readline(LOG_BLOCK + 1), b""):
             if successful:
@@ -294,14 +295,7 @@ def scan_log(path, name, *, successful, legacy=False, additional_record=None):
             if len(head) < LOG_LIMIT:
                 head.extend(part[:LOG_LIMIT - len(head)])
             tail.extend(part)
-            if successful and additional_record is not None and (discard := len(tail) - LOG_BLOCK) > 0:
-                # Keep the context omitted from the first physical line in the tail.
-                start = tail.rfind(b"\n", 0, discard) + 1
-                if start:
-                    cut_prefix, cut_escape = b"", b""
-                if len(cut_prefix) < LOG_PREFIX_LIMIT:
-                    cut_prefix, cut_escape = long_line_prefix(cut_prefix, cut_escape, tail[start:discard])
-            del tail[:-LOG_BLOCK]
+            del tail[:-tail_limit]
 
             if successful:
                 if line_start and len(part) <= LOG_BLOCK:
@@ -340,14 +334,19 @@ def scan_log(path, name, *, successful, legacy=False, additional_record=None):
         require(size <= LOG_LIMIT, f"{name}: structured log exceeds limit")
     if size <= LOG_LIMIT:
         return bytes(head), None, selected
+    gap = size - LOG_LIMIT
+    if framed and gap > LOG_PREFIX_LIMIT:
+        # The first retained LF anchors all following tail lines. A fragment
+        # before it cannot be distinguished from a complete line offline.
+        start = tail.find(b"\n")
+        tail = tail[start:] if start != -1 else b""
+    else:
+        tail = tail[-LOG_BLOCK:]
     excerpt = bytes(head[:LOG_BLOCK]) + EXCERPT_MARKER + bytes(tail)
     entry = {"bytes": size, "sha256": digest.hexdigest(), "excerpt_sha256": sha_bytes(excerpt),
              "full_scan_passed": successful, "records": selected}
-    gap = size - LOG_LIMIT
-    if successful and additional_record is not None and gap <= LOG_PREFIX_LIMIT:
+    if framed and gap <= LOG_PREFIX_LIMIT:
         entry["gap"] = bytes(head[LOG_BLOCK:LOG_BLOCK + gap]).hex()
-    elif cut_prefix or cut_escape:
-        entry["tail_prefix"] = (cut_prefix + cut_escape).hex()
     return excerpt, entry, selected
 
 

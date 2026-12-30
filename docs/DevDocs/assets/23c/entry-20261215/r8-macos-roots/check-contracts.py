@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -18,11 +19,11 @@ import yaml
 from finalize import collect
 from roots_contract import (ARCHIVE_FILES, ASSETS, BATCH, BUILD_MINUTES, CANDIDATE_LOG, CANDIDATES, CASES,
                             CONTEXT_ENV, CORE_BUILD_PREFIX, CORE_LOGS, DENIED, DOMAIN, FILE_LIMIT,
-                            FIXED, HEAD, HERE, JOB_MINUTES, LOG_LIMIT, MANIFEST, ORDER, PRELOAD, PROFILES,
+                            FIXED, HEAD, HERE, JOB_MINUTES, LOG_LIMIT, MANIFEST, ORDER, PATCH_PATHS, PRELOAD, PROFILES,
                             PUSH_BRANCH, RECIPE, REPO, REPOSITORY, REQUEST_ENV, ROOT_PREFIX, RSS_INTERVAL,
                             RUNTIME, SAMPLE, SCHEMA, SOURCE,
                             STEPS, TRUSTED_FIELDS, WORKFLOW, candidate, cli_argv, common_overrides, core_path,
-                            core_record, fingerprint, fixture_paths, inventory, json_bytes, load,
+                            core_record, extra_record, fingerprint, fixture_paths, git_blob, inventory, json_bytes, load,
                             parse_json, progress, request_id, require, require_lf,
                             require_unoptimized, sha, sha_bytes, write)
 
@@ -594,7 +595,7 @@ def check_logs(root, receipt, verify, ci):
         reject(lambda: verify.verify(trial, REPO, ci), expected)
 
 
-def check_review50_receipts(root, verify):
+def check_review_receipts(root, verify):
     original = HERE / "macos-v1"
     original_index = "58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6"
     original_result = load(original / "verification.json")
@@ -604,7 +605,7 @@ def check_review50_receipts(root, verify):
             and verify.verify_archive(original, REPO, original_index, trusted) == original_result,
             "first-run receipt changed")
 
-    def counterexample(label, changes, expected, scan_error=None):
+    def counterexample(label, changes, expected, scan_error=None, *, forge_excerpt=None, pack_error=None):
         trial = copy_receipt(root, original, label)
         receipt = trial / "receipt"
         result = load(receipt / "verification.json")
@@ -613,23 +614,28 @@ def check_review50_receipts(root, verify):
             (receipt / name).write_bytes(data)
             result["raw_files"][name] = fingerprint(data)
             if len(data) > LOG_LIMIT:
-                # Reproduce an excerpt from an older scanner which omitted
-                # the conflicting line. The index and all receipts agree.
-                clip, entry, records = inventory.scan_log(receipt / name, name, successful=True,
-                                                          additional_record=lambda _name, _line: False)
+                # Build the test archive even when the full raw scan fails.
+                select = extra_record if name == prepare else lambda _name, _line: False
+                with patch.object(inventory, "LOG_ERROR", re.compile(rb"(?!)")):
+                    clip, entry, records = inventory.scan_log(receipt / name, name, successful=True,
+                                                              additional_record=select)
                 if name == snapshot:
                     for line in fetch.splitlines(keepends=True):
-                        records.append([data.index(line), line.decode()])
+                        if line in data:
+                            records.append([data.index(line), line.decode()])
                 elif name == runtime_log:
                     records.append([data.index(record), record.decode()])
                 entry["records"] = sorted(records)
+                if forge_excerpt is not None:
+                    clip = forge_excerpt(data, clip, entry)
+                    entry["excerpt_sha256"] = sha_bytes(clip)
                 result["log_excerpts"][name] = entry
                 archived[name] = clip
 
         for name in ("verification.json", "verify.log"):
             write(receipt / name, result)
         reject(lambda: verify.verify(receipt, REPO, ci), scan_error or expected)
-        reject(lambda: collect(trial, REPO, env_for(ci)), scan_error or expected)
+        reject(lambda: collect(trial, REPO, env_for(ci)), pack_error or scan_error or expected)
         require(load(trial / "upload/ci.json")["pack_error"] is True, "failed receipt packaging")
 
         for name, data in archived.items():
@@ -638,6 +644,7 @@ def check_review50_receipts(root, verify):
         write(receipt / "index.json", {name: fingerprint((receipt / name).read_bytes()) for name in ARCHIVE_FILES})
         reject(lambda: archive_verify(verify, receipt, ci), expected)
         reject(lambda: verify.verify_archive(receipt, REPO, original_index, trusted), "trusted archive index digest")
+        print(f"rejected {label}: raw, collect and test-index archive")
 
     snapshot = "setup/snapshot.log"
     prepare = "setup/prepare.log"
@@ -655,10 +662,18 @@ def check_review50_receipts(root, verify):
                        b"/usr/bin/" + tool + b" - skipped", 1)}, "Clang compiler path")
 
     core = load(original / "summary.json")["cores"]["65"]
+    patches = [git_blob(REPO, path) for path in PATCH_PATHS]
+    require(len(patches[1]) == 7900 and list(map(sha_bytes, patches)) == load(original / FIXED)["patches"],
+            "pinned patch fixtures")
+    observer_files = parse_json(git_blob(REPO, f"{RECIPE}/source-files.json"))
     for name, digest, size in (
         ("exe", original_result["exe_sha256"], None),
         ("candidate", sha(original / CANDIDATES["65"]), None),
         ("same-size-json", sha(original / "identity.json"), (original / "identity.json").stat().st_size),
+        ("cmake-patch", sha_bytes(patches[0]), None),
+        ("observer-patch", sha_bytes(patches[1]), None),
+        ("pinned-lockfile", sha_bytes(git_blob(REPO, "bun.lock")), None),
+        ("observer-file", observer_files[0]["sha256"], None),
     ):
         changes = {}
         for path in ("summary.json", "probe.log", CORE_LOGS["65"]):
@@ -671,6 +686,14 @@ def check_review50_receipts(root, verify):
                 data = data.replace(f'"bytes": {core["bytes"]}'.encode(), f'"bytes": {size}'.encode(), 1)
             changes[path] = data
         counterexample("core-as-" + name, changes, "material digest has conflicting size or format")
+
+    alias = copy_receipt(root, original, "original-material-alias")
+    state = load(original / "summary.json")["records"][0]["after"]
+    artifact = next(path for path in state["cache_files"] if path.endswith("/artifact"))
+    require(state["exe_sha256"] == state["cache_files"][artifact]
+            and state["exe"]["bytes"] == state["cache_metadata"][artifact]["bytes"], "EXE and cache alias fixture")
+    verify_and_pack(alias, verify, ci)
+    print("accepted original EXE/cache alias: raw, collect and test-index archive")
 
     runtime_log = "setup/runtime-build.log"
     inline = b"R8 Runtime build: "
@@ -708,7 +731,7 @@ def check_review50_receipts(root, verify):
     block = inventory.LOG_BLOCK
     continuation = bad_branch.lstrip(b" ")
     tail = continuation + b"\n" * (block - len(continuation))
-    for size in (LOG_LIMIT, LOG_LIMIT + 1, LOG_LIMIT + block):
+    for size in (LOG_LIMIT, LOG_LIMIT + 1, 131593, LOG_LIMIT + block):
         valid = copy_receipt(root, original, f"progress-tail-{size}")
         progress = b"progress ".ljust(size - block - len(fetch), b"x")
         (valid / "receipt" / snapshot).write_bytes(fetch + progress + tail)
@@ -716,6 +739,70 @@ def check_review50_receipts(root, verify):
         if size == LOG_LIMIT + 1:
             break_archive(bundle, "ci.json", lambda meta: meta["log_excerpts"][snapshot].update(gap="0a"))
             reject(lambda: archive_verify(verify, bundle, ci), "excerpt gap differs from original log")
+
+    from_row, branch = fetch.splitlines(keepends=True)
+    head = fetch.ljust(block, b"\n")
+    limit = inventory.LOG_PREFIX_LIMIT
+    stale_ledger = "verified contents differ"
+    no_gap = head + b"fatal: fetch failed\n".ljust(block + 1, b"\n")
+
+    def omit_gap(_data, clip, entry):
+        del entry["gap"]
+        return clip
+
+    counterexample("missing-gap-131073", {snapshot: no_gap}, "missing excerpt gap", "error diagnostic",
+                   forge_excerpt=omit_gap)
+
+    tail = branch.ljust(block, b"\n")
+    fake_origin = b"\n" * (block + limit) + tail
+
+    def insert_origin(_data, clip, entry):
+        entry["records"].insert(0, [block, from_row.decode()])
+        return clip
+
+    counterexample("fake-origin-131136", {snapshot: fake_origin}, "record differs from visible excerpt",
+                   "snapshot fetch origin or commit", forge_excerpt=insert_origin, pack_error=stale_ledger)
+
+    wrong_tail = head + b"\n" * (limit + 1) + continuation.ljust(block, b"\n")
+
+    def fake_prefix(data, _clip, entry):
+        entry["tail_prefix"] = b"unrelated progress".hex()
+        return data[:block] + inventory.EXCERPT_MARKER + data[-block:]
+
+    counterexample("fake-tail-prefix-131137", {snapshot: wrong_tail}, "invalid excerpt ledger",
+                   "snapshot fetch origin or commit", forge_excerpt=fake_prefix, pack_error=stale_ledger)
+    counterexample("framed-conflicting-branch-131137", {snapshot: wrong_tail},
+                   "semantic log record missing from excerpt ledger", "snapshot fetch origin or commit",
+                   pack_error=stale_ledger)
+
+    for gap in (limit, limit + 1):
+        valid = copy_receipt(root, original, f"gap-origin-{gap}")
+        data = b"\n" * block + from_row.ljust(gap, b"\n") + tail
+        (valid / "receipt" / snapshot).write_bytes(data)
+        bundle, result = verify_and_pack(valid, verify, ci)
+        entry = result["log_excerpts"][snapshot]
+        require([block, from_row.decode()] in entry["records"] and
+                [block + gap, branch.decode()] in entry["records"], "intact fetch offsets across excerpt")
+        clipped_tail = (bundle / snapshot).read_bytes()[block + len(inventory.EXCERPT_MARKER):]
+        require(clipped_tail == (b"\n" + tail if gap > limit else tail), "aligned tail retains its preceding LF")
+
+    link = b"[54/54] Linking CXX shared module Obfuscator.dylib\n"
+    stopped = b"ninja: build stopped: subcommand failed.\n"
+    require(prep_bytes.count(link) == 1, "observer plugin completion fixture")
+    failed = prep_bytes.replace(link, stopped)
+    counterexample("ninja-failed", {prepare: failed}, "error diagnostic")
+    counterexample("ninja-failed-131585", {prepare: padded(failed, 131585)}, "error diagnostic")
+    for label, edited in (("missing-plugin-link", prep_bytes.replace(link, b"")),
+                          ("wrong-plugin-link", prep_bytes.replace(link, link.replace(b".dylib", b".so"))),
+                          ("unfinished-ninja-count", prep_bytes.replace(link, link.replace(b"54/54", b"54/55")))):
+        counterexample(label, {prepare: edited}, "Ninja plugin build completion")
+    hidden_failure = b"progress\n" * 8000 + failed + b"progress\n" * 8000
+    counterexample("ninja-failed-in-omitted-middle", {prepare: hidden_failure}, "Ninja plugin build completion",
+                   "error diagnostic")
+    valid = copy_receipt(root, original, "ninja-complete-131585")
+    (valid / "receipt" / prepare).write_bytes(padded(prep_bytes, 131585))
+    verify_and_pack(valid, verify, ci)
+    print("accepted matching Runtime, anchored fetch rows, ordinary cut lines and Ninja completion: raw, collect and archive")
 
 
 def check_archives(root, receipt, verify, ci):
@@ -778,7 +865,7 @@ def check_archives(root, receipt, verify, ci):
     reject(lambda: archive_verify(verify, upload, ci), "incomplete CI run")
 
 
-def check_calls(root, receipt, prepare, probe):
+def check_calls(root, receipt, prepare, probe, *, replace_tmp=False):
     """Run the build and probe entry functions up to their macOS process boundaries."""
     work, setup = root / "work", root / "receipt"
     source, target = work / "source", work / "target"
@@ -868,6 +955,11 @@ def check_calls(root, receipt, prepare, probe):
             entry.mkdir(parents=True, exist_ok=True)
             (entry / "success.json").write_bytes(payload)
             (entry / "artifact").write_bytes(binary)
+        if replace_tmp:
+            tmp = Path(env["TMPDIR"])
+            (tmp / "a.bc").touch()
+            tmp.rename(work / "moved-tmp")
+            tmp.mkdir()
         return {"exit": 2 if case == "roots-65" else 0, "seconds": 1, "timed_out": False, "rss_peak_bytes": 1024}
 
     exe_cases = []
@@ -910,6 +1002,11 @@ def check_calls(root, receipt, prepare, probe):
 def check_call_cases(root, receipt):
     prepare, probe = "prepare-macos-roots", "probe-macos-roots"
     check_calls(root / "calls", receipt, script(prepare), script(probe))
+    replaced = root / "probe-replaced-tmp"
+    reject(lambda: check_calls(replaced, receipt, script(prepare), script(probe), replace_tmp=True),
+           "CLI temporary directory identity changed")
+    require((replaced / "work/moved-tmp/a.bc").is_file() and not load(replaced / "receipt/summary.json")["complete"],
+            "probe must leave a failed receipt after TMPDIR replacement")
     for index, change in enumerate((('"--locked", ', ''), (', "--frozen-lockfile"', ''))):
         reject(lambda: check_calls(root / f"build-{index}", receipt, script(prepare, change), script(probe)),
                "actual Bun or Cargo invocation")
@@ -922,6 +1019,9 @@ def check_call_cases(root, receipt):
     for label, change, expected in (
         ("tmpdir", ('REQUEST_ENV: req}', 'REQUEST_ENV: req, "TMPDIR": str(work)}'), "actual CLI or EXE overrides"),
         ("exe", ('subprocess.run([output],', 'subprocess.run(["true"],'), "actual EXE invocation"),
+        ("no-exe", ("subprocess.run([output], cwd=cli, env=case_env, stdout=stdout, stderr=stderr,\n"
+                    "                                                 timeout=15).returncode", "0"),
+         "actual EXE invocation or stdout"),
     ):
         reject(lambda: check_calls(root / f"probe-{label}", receipt, script(prepare), script(probe, change)), expected)
 
@@ -930,11 +1030,17 @@ def check_residue_scan(root):
     probe = script("probe-macos-roots")
     cli = root / "scan"
     tmp = cli / "tmp"
-    tmp.mkdir(parents=True)
+    tmp.mkdir(parents=True, mode=0o700)
+    allocated = probe.tmp_identity(tmp, tmp.lstat())
+    output = cli / "sub-iterator"
+
+    def state():
+        return probe.state(cli, output, allocated)[0]
+
+    require(state()["residue"] == [], "stable empty TMPDIR")
     for name in ("x.ll", "x.bc", ".xiao-obf-stage"):
         (tmp / name).touch()
-    output = cli / "sub-iterator"
-    require(len(probe.state(cli, output)[0]["residue"]) == 3, "missing staging files")
+    require(len(state()["residue"]) == 3, "missing staging files")
     scandir = os.scandir
 
     def denied(path):
@@ -944,11 +1050,23 @@ def check_residue_scan(root):
 
     with patch.object(os, "scandir", side_effect=denied):
         try:
-            probe.state(cli, output)
+            state()
         except PermissionError as error:
             require("denied cli/tmp" in str(error), "expected traversal error")
         else:
             raise ValueError("accepted unreadable cli/tmp as empty")
+
+    if os.name == "posix" and os.geteuid() != 0:
+        tmp.chmod(0o000)
+        try:
+            state()
+        except PermissionError as error:
+            require(error.errno == DENIED["scandir_errno"], "expected filesystem permission error")
+        else:
+            raise ValueError("accepted actual unreadable cli/tmp as empty")
+        finally:
+            tmp.chmod(0o700)
+        require(len(state()["residue"]) == 3, "expected staging files after restoring permissions")
 
     real = root / "real-tmp"
     tmp.rename(real)
@@ -961,12 +1079,26 @@ def check_residue_scan(root):
     try:
         require((tmp / "x.bc").is_file() and real.stat().st_dev == cli.stat().st_dev,
                 "same-device temporary-directory replacement")
-        reject(lambda: probe.state(cli, output), "CLI temporary directory")
+        reject(state, "CLI temporary directory")
     finally:
         tmp.rmdir() if tmp.is_junction() else tmp.unlink()
-    reject(lambda: probe.state(cli, output), "CLI temporary directory")
+    reject(state, "CLI temporary directory")
     tmp.touch()
-    reject(lambda: probe.state(cli, output), "CLI temporary directory")
+    reject(state, "CLI temporary directory")
+    tmp.unlink()
+    real.rename(tmp)
+    for path in tmp.iterdir():
+        path.unlink()
+    require(state()["residue"] == [], "restored stable empty TMPDIR")
+    (tmp / "a.bc").touch()
+    moved = root / "moved-tmp"
+    tmp.rename(moved)
+    tmp.mkdir()
+    info = tmp.lstat()
+    require((moved / "a.bc").is_file() and info.st_dev == allocated[0] and info.st_ino != allocated[1]
+            and not any(tmp.iterdir()), "same-device TMPDIR inode replacement fixture")
+    reject(state, "CLI temporary directory identity changed")
+    print("accepted stable TMPDIR and rejected same-device TMPDIR replacement")
 
 
 def check_cleanup(root, ci):
@@ -1038,13 +1170,13 @@ def main():
         check_materials_and_nodes(root, receipt, verify, ci)
         check_source_and_build_logs(root, receipt, verify, ci)
         check_logs(root, receipt, verify, ci)
-        check_review50_receipts(root, verify)
+        check_review_receipts(root, verify)
         check_archives(root, receipt, verify, ci)
         check_residue_scan(root)
         check_call_cases(root, receipt)
         check_cleanup(root, ci)
         check_entrypoints(root)
-    print("23C-R8-MACOS-ROOTS contract passed (REVIEW-49 and REVIEW-50, no new macOS CLI run)")
+    print("23C-R8-MACOS-ROOTS contract passed (REVIEW-49 through REVIEW-51, no new macOS CLI run)")
 
 
 if __name__ == "__main__":

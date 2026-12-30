@@ -79,7 +79,8 @@ def pack(root, repo, ci_context, outcomes, *, successful, pack_error=False):
             require(verification["complete"] is True and verification["context"] == ci_context
                     and verification["raw_files"] == raw_files and verification["log_excerpts"] == excerpts
                     and load(staging / "verify.log") == verification, "verified contents differ from the files being archived")
-            require(receipt_verifier()(staging, repo, ci_context, archived_excerpts=excerpts) == verification,
+            require(receipt_verifier()(staging, repo, ci_context, archived_excerpts=excerpts,
+                                       artifact_files=index) == verification,
                     "staged receipt differs from verification result")
         ci = ci_context | {"batch": BATCH, "source_commit": HEAD, "outcomes": outcomes, "pack_error": pack_error,
                            "omitted": omitted, "log_excerpts": excerpts}
