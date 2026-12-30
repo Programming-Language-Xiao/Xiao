@@ -1943,3 +1943,27 @@ Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 均执行 roots 与 in
 `macos-v1` 在 `6127f8e1`、`47fc30c9`、`019b404d` 的树均为 `1e43fda9`。43 份原件共 439,852 B，42 条索引均与尺寸及摘要匹配，最大 `success.json` 138,198 B。35 份末尾 LF、6 份为空，`identity.json` 与 `success.json` 保留无尾换行的原字节。roots 的 53 件及 inventory 的 58 件均小于 1 MiB，无 BOM 或 CR。两份工作流的 Git 对象为 LF；Windows 工作流检出为 CRLF。全局 `review.json` 在此次追加前的 Git 版本已有 1,342,228 B，保留既有历史。首跑清理收据 `removed=true`，两端夹具及编译产物已清理；独立测试确认未列入白名单的日志和测试私钥标记未进入归档。[清理收据](../../../23c/entry-20261215/r8-macos-roots/macos-v1/cleanup.json)
 
 本地 `origin/main`（`717e17e6`）仍缺两个 macOS R8 工作流，当前工作流仅有 `workflow_dispatch`，C121 保持 `partially_closed`。分支治理核对使用本地引用和此前复核记录。本轮 Workspace gates 标为 `pending_backfill`，由中枢回填。
+
+## 23C-REVIEW-52 · 2026-12-30 · 7de41c6a
+
+**结论 `restricted_23c_continuation_23d_documentation_only`。** C151、C152、C153 关闭；C147、C148、C150 部分关闭，REVIEW-51 所列反例均已拒绝但同类边界缺口仍在，新增 C154（中）与 C155（低）。首跑 `50807949487` 的 64 根 miss/hit 与 65 根拒绝继续作为 23C 受限证据。此次复核使用 Windows 与 WSL 上的首跑收据与独立临时夹具。完整 23B、23C 签收及发布授权仍为 `false`，23D 限文档，23E 阻断。R8 保持 `partially_closed`，macOS 精确库存准入、查找边界和整构建资源仍待证。[首跑收据](../../../23c/entry-20261215/r8-macos-roots/macos-v1/index.json) · [结构化复核](review.json)
+
+在两端独立复制首跑收据，以首跑 CI 上下文调用 `verify()`、`collect()` 和使用新测试索引的 `verify_archive()`；raw 拒绝的变体另组测试归档，以独立检验归档路径。所有改动包均被首跑受信索引拒绝。
+
+| 项 | 状态 | 实际结果 |
+| --- | --- | --- |
+| C147 | `partially_closed` | 两份固定补丁（451 B `xollvm-cmake.patch`、7,900 B `xollvm-observation.patch`）、pinned `bun.lock`、observer 文本与 PNG 源文件清单、候选 JSON、`success.json`/`identity.json`、固定 manifest、EXE 与 Runtime 的摘要声明均在 raw、collect 与测试索引归档被拒；7,900 B 同尺寸文本与 Mach-O 格式冲突亦被摘要表直接拒绝。首跑 EXE 与缓存 artifact 同摘要同尺寸同格式别名通过。打包阶段仍未纳入生成的 `ci.json`，见 C155。[摘要对账](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L398) |
+| C148 | `partially_closed` | 缺失 1 B gap、错误 gap 字节、131,136 B 虚构 `From` 行、131,137 B 伪造 `tail_prefix`、未锚定尾部与可见错误分支均被 raw、collect 与测试索引归档拒绝；正确的 1 B gap 往返恢复原字节。131,072/131,073 B 正确彩色 Runtime 行、普通跨界行（131,073/131,700 B）与 131,593 B 长日志均通过并保留原偏移/字节。头部截断行仍未核对，见 C154。[边界扫描](../../../23c/entry-20261215/r8-macos-inventory/r8_contract.py#L271) · [台账回验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L79) |
+| C150 | `partially_closed` | REVIEW-51 三个反例（缺失 gap、伪造 `From` 台账行、伪造 `tail_prefix`）及未锚定尾部、可见错误分支均拒绝；缺口字节重建、摘要核对与双向台账检查生效。头部跨界截断行仍可漏过，见 C154。[边界扫描](../../../23c/entry-20261215/r8-macos-inventory/r8_contract.py#L271) |
+| C151 | `closed` | 从 `6abf4c8c` 取得的两份补丁摘要等于 `fixed.patches`，已按尺寸与格式纳入对账。core 65 复用两份补丁、pinned `bun.lock`、observer 文本/PNG 源文件、候选/成功/身份 JSON、固定 manifest 或 EXE 摘要均在 raw、collect 与测试索引归档拒绝；同尺寸 7,900 B 文本与 Mach-O 冲突被直接注册表拒绝。[补丁](../xollvm-observation.patch) |
+| C152 | `closed` | 唯一 `[54/54] Linking CXX shared module Obfuscator.dylib` 替换为 `ninja: build stopped: subcommand failed.` 的 70,828 B 与 131,585 B 变体以错误诊断被 raw、collect 与测试索引归档拒绝；缺链接、错目标 `.so`、未完成 `54/55`、重复链接行被 Ninja plugin build completion 拒绝；补齐至 131,585 B 的合法日志三步通过。[构建记录](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L142) |
+| C153 | `closed` | 创建 `cli/tmp` 时记录 `st_dev`/`st_ino`，扫描与 CLI 前后强制核对。Windows 与 WSL（含 UID 65534 与 UID 0）拒绝同设备移走并重建空实目录、错误设备或 inode、缺失目录、普通文件及符号链接；稳定目录（含残留及恢复后）通过；`check-contracts.py` 的 `probe-replaced-tmp` 夹具通过。[目录扫描](../../../23c/entry-20261215/r8-macos-roots/probe-macos-roots.py#L22) |
+
+- **C154（中）· 头部截断行未纳入台账核对。** 将冲突分支行放在 65,501 字节处使头部只保留前 35 字节，台账仅登记正确的 fetch 行，131,700 B 测试索引归档回验 `complete=true`，而 raw 与 `collect()` 因完整分支行拒绝；将 `ninja: build stopped: subcommand failed.` 跨 65,536 字节截断并在尾部保留合法 `[54/54]` 链接行时，raw 与 `collect()` 报错误诊断，测试索引归档仍通过。建议对头部末尾无换行片段做部分语义与失败前缀识别，要求台账行覆盖或拒绝，同时保留普通跨界行正例。[摘录回验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L79)
+- **C155（低）· 打包摘要对账遗漏生成的 `ci.json`。** 取首跑上下文生成的 797 B `ci.json` 摘要替换 core 65 摘要并保留 56,875,848 B，`verify()` 与 `collect()` 通过且 `pack_error=false`，但测试索引 `verify_archive()` 因 core 与 `ci.json` 尺寸/格式冲突拒绝该包。建议 `pack()` 校验时纳入生成的 `ci.json` 与索引摘要，或在交付前以 `verify_archive` 自检。[打包](../../../23c/entry-20261215/r8-macos-roots/finalize.py#L82)
+
+Windows Python 3.12.10 与 WSL Ubuntu-26.04 Python 3.14.4 均执行 roots 与 inventory 的 `python -B …/check-contracts.py`、`verify-macos-roots.py --repo . --receipt …/macos-v1`（使用首跑受信参数）及 `verify-macos-r8.py --repo . --receipt …/macos-v1`，均退出 0；两端各 `py_compile` 检查 12 份 Python，`git diff --check` 退出 0。WSL 使用一次性 LF 检出，并以 `setpriv --reuid=65534` 复跑 C153 夹具通过。Windows 运行独立小样本脚本（临时目录已清理）覆盖 C147–C155 的全部反例与正例，均按预期拒绝或通过；`bun run check:layout`、`check:docs`、`check:usedocs` 与本地缓存 v1.7.7 构建的 `actionlint` 检查两个 macOS R8 工作流均退出 0。首次在 Git Bash 并发运行 roots `check-contracts.py` 时，Windows `platform.system()` 的 WMI 查询瞬时失败经 `_syscmd_ver` 消耗 test mock 的 `check_output` 序列而抛 `StopIteration`；单独在 pwsh 复跑退出 0 且未复现。[首跑完整命令](../../../23c/entry-20261215/r8-macos-roots/commands.md#首跑回验已结束) · [库存检查](../../../23c/entry-20261215/r8-macos-inventory/README.md#自检与交接)
+
+`macos-v1` 在 `6127f8e1`、`47fc30c9`、`019b404d`、`5e9080cf`、`7de41c6a` 的树均为 `1e43fda9`；43 份原件与 `6127f8e1` 逐字节一致，共 439,852 B，42 条索引均匹配，最大 `success.json` 138,198 B；35 份末尾 LF、6 份为空，`identity.json` 与 `success.json` 保留无尾换行原字节。roots 53 件（587,839 B）与 inventory 58 件（545,884 B）均小于 1 MiB、无 BOM 或 CR；未新增未绑定归档日志，临时脚本与 `__pycache__` 已清理。两份工作流的 Git 对象保持仅 `workflow_dispatch` 且为 LF；`7de41c6a` 未改工作流与产品代码。
+
+本地 `origin/main`（`717e17e6`）仍缺两个 macOS R8 工作流，C121 保持 `partially_closed`。分支治理核对使用本地引用和此前复核记录。本轮 Workspace gates 标为 `pending_backfill`，由中枢回填。
