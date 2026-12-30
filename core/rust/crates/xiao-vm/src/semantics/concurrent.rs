@@ -897,6 +897,22 @@ fn execute_child(
         .map_err(VmExecutionError::Error)?;
     let outcome = vm.execute(FuncId::new(function), &bound, None);
     vm.http_context = None;
+    #[cfg(feature = "db-postgres")]
+    {
+        vm.postgres_context = None;
+    }
+    #[cfg(feature = "db-sqlite")]
+    {
+        vm.sqlite_context = None;
+    }
+    #[cfg(feature = "db-redis")]
+    {
+        vm.redis_context = None;
+    }
+    #[cfg(feature = "db-mysql")]
+    {
+        vm.mysql_context = None;
+    }
     // 子执行单元自身的 Runtime 由父方管理；这里只关闭子 VM 显式创建的 Runtime。
     if outcome.is_err() {
         for token in vm.concurrency.children.borrow().iter() {

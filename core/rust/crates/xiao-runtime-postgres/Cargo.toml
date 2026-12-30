@@ -1,0 +1,32 @@
+[package]
+name = "xiao-runtime-postgres"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Xiao PostgreSQL 3.0 client component"
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[features]
+pg-evidence = ["xiao-runtime/tls-test-support", "dep:rustls"]
+
+[dependencies]
+xiao-runtime-db = { path = "../xiao-runtime-db" }
+xiao-intrinsics = { path = "../xiao-intrinsics" }
+xiao-runtime = { path = "../xiao-runtime" }
+xiao-runtime-abi = { path = "../xiao-runtime-abi" }
+base64 = { version = "=0.23.1", default-features = false, features = ["std"] }
+ring = { version = "=0.17.14", default-features = false, features = ["std"] }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }
+socket2 = { version = "=0.6.5", default-features = false }
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"], optional = true }
+
+[dev-dependencies]
+xiao-runtime = { path = "../xiao-runtime", features = ["tls-test-support", "test-failpoints"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"] }

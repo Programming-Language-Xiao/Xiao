@@ -276,14 +276,15 @@ fn b7b_native_product_preflight_and_metadata() {
         .unwrap()
         .unwrap();
     assert_eq!(metadata.required_capabilities, CLOCK | CRYPTO);
+    let current_abi = xiao_runtime_abi::ABI_ENCODED_VERSION;
     assert_eq!(
         (metadata.runtime_abi_min, metadata.runtime_abi_max),
-        (65_561, 65_561)
+        (current_abi, current_abi)
     );
-    for runtime_abi in [65_560, 65_562] {
+    for runtime_abi in [current_abi - 1, current_abi + 1] {
         let old = NativeRuntimeSupport {
             runtime_abi,
-            generator_version: 31,
+            generator_version: xiao_codegen_llvm::CODEGEN_VERSION,
             ..Default::default()
         };
         assert_eq!(

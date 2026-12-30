@@ -1,0 +1,388 @@
+//! Request ownership, validation and publication shared by VM and native callers.
+use super::*;
+use query::{Cell, Rows};
+use session::Session;
+use std::{any::Any, rc::Weak, sync::Arc};
+use xiao_intrinsics::{Capability, PostgresOperation as Op, PostgresOperation::*, ValueType as Ty};
+use xiao_runtime::{
+    ObjectLayout, RuntimeTypeTag as Tag, RuntimeValue as V, StringHandle,
+    component_support::{ComponentHandle, ObjectPayload},
+    containers::ArrayHandle,
+    time::TimeContext,
+};
+
+#[derive(Default)]
+struct Request {
+    next: u64,
+    session: Option<Session>,
+    results: Vec<(u64, Rows)>,
+}
+
+struct Slot {
+    owner: Weak<RefCell<Request>>,
+    id: u64,
+    tag: Tag,
+}
+
+impl ObjectPayload for Slot {
+    fn type_tag(&self) -> Tag {
+        self.tag
+    }
+    fn layout(&self) -> ObjectLayout {
+        ObjectLayout::for_type::<Self>(self.tag)
+    }
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+    fn on_drop(&mut self) -> Result<()> {
+        if let Some(owner) = self.owner.upgrade() {
+            if let Ok(mut request) = owner.try_borrow_mut() {
+                // Never send a Close or ROLLBACK from a destructor. A lost live child
+                // also retires the underlying connection, avoiding orphaned server state.
+                if request.session.as_ref().is_some_and(|s| s.owns(self.id)) {
+                    request.session = None;
+                }
+                request.results.retain(|(id, _)| *id != self.id);
+            }
+        }
+        Ok(())
+    }
+}
+
+fn mismatch() -> RuntimeError {
+    RuntimeError::type_mismatch("PostgreSQL parameter", "value slot")
+}
+fn closed() -> RuntimeError {
+    RuntimeError::resource_closed()
+}
+
+fn output_tag(op: Op) -> Option<Tag> {
+    match op {
+        DbPostgresConnect => Some(Tag::PostgresConn),
+        DbPostgresBegin => Some(Tag::PostgresTx),
+        DbPostgresPrepare | DbPostgresTxPrepare => Some(Tag::PostgresStmt),
+        DbPostgresQuery | DbPostgresExec => Some(Tag::PostgresResult),
+        _ => None,
+    }
+}
+
+/// One VM execution or native host scope. Not Send, not a pool.
+#[derive(Clone)]
+pub struct PgContext {
+    clock: Option<Arc<TimeContext>>,
+    request: Rc<RefCell<Request>>,
+}
+
+impl PgContext {
+    /// Construct without observing time, profile or network state.
+    pub fn new(clock: Arc<TimeContext>) -> Self {
+        Self {
+            clock: Some(clock),
+            request: Default::default(),
+        }
+    }
+
+    pub(crate) fn native() -> Self {
+        Self {
+            clock: None,
+            request: Default::default(),
+        }
+    }
+
+    fn validate(&self, op: Op, args: &[&V]) -> Result<u64> {
+        if args.len() != op.parameters().len() {
+            return Err(mismatch());
+        }
+        let mut id = 0;
+        for (arg, (_, ty)) in args.iter().zip(op.parameters()) {
+            let (handle, tag) = match (arg, ty) {
+                (V::PostgresConn(h), Ty::PostgresConn) => (h, Tag::PostgresConn),
+                (V::PostgresTx(h), Ty::PostgresTx) => (h, Tag::PostgresTx),
+                (V::PostgresStmt(h), Ty::PostgresStmt) => (h, Tag::PostgresStmt),
+                (V::PostgresResult(h), Ty::PostgresResult) => (h, Tag::PostgresResult),
+                (V::Str(_), Ty::Str)
+                | (V::Int(_), Ty::Int)
+                | (V::Float(_), Ty::Float)
+                | (V::Bool(_), Ty::Bool)
+                | (V::Array(_), Ty::IntArray) => continue,
+                _ => return Err(mismatch()),
+            };
+            id = handle
+                .with_payload(tag, |s: &Slot| {
+                    s.owner
+                        .ptr_eq(&Rc::downgrade(&self.request))
+                        .then_some(s.id)
+                })?
+                .ok_or_else(closed)?;
+        }
+        Ok(id)
+    }
+
+    /// Execute one registered operation, preserving the caller's interruption type.
+    pub fn execute<C>(
+        &self,
+        op: Op,
+        args: &[&V],
+        mask: u64,
+        check: impl FnMut() -> std::result::Result<(), C>,
+    ) -> std::result::Result<V, Failure<C>> {
+        self.execute_with_output(op, args, mask, check, || Ok(()))
+    }
+
+    pub(crate) fn execute_with_output<C>(
+        &self,
+        op: Op,
+        args: &[&V],
+        mask: u64,
+        mut check: impl FnMut() -> std::result::Result<(), C>,
+        reserve: impl FnOnce() -> Result<()>,
+    ) -> std::result::Result<V, Failure<C>> {
+        let id = self.validate(op, args)?;
+        xiao_runtime_db::authorize(mask, op.capability())?;
+        check().map_err(Failure::Interrupted)?;
+        let mut interrupted = None;
+        let mut checkpoint = || {
+            if interrupted.is_none() {
+                interrupted = check().err();
+            }
+            if interrupted.is_some() {
+                Err(error("DB_CANCELLED"))
+            } else {
+                Ok(())
+            }
+        };
+        let mut b = Budget::new(&mut checkpoint);
+        let network = op.capability() == Capability::DatabaseNetworkClockAndCrypto;
+        let closing = matches!(
+            op,
+            DbPostgresClose | DbPostgresStmtClose | DbPostgresTxClose
+        );
+        if network {
+            let Some(V::Int(ms)) = args.last() else {
+                return Err(mismatch().into());
+            };
+            b.start(
+                *ms,
+                if closing {
+                    2000
+                } else if op == DbPostgresConnect {
+                    10_000
+                } else {
+                    30_000
+                },
+                xiao_runtime_db::Error::Invalid,
+            )?;
+        }
+        reserve()?;
+        let mut req = self.request.try_borrow_mut().map_err(|_| state())?;
+        let mut output = None;
+        if let Some(tag) = output_tag(op) {
+            req.next = req.next.checked_add(1).ok_or_else(limit)?;
+            let slot = Slot {
+                owner: Rc::downgrade(&self.request),
+                id: req.next,
+                tag,
+            };
+            let h = ComponentHandle::try_new(slot)?;
+            output = Some(match tag {
+                Tag::PostgresConn => V::PostgresConn(h),
+                Tag::PostgresTx => V::PostgresTx(h),
+                Tag::PostgresStmt => V::PostgresStmt(h),
+                Tag::PostgresResult => V::PostgresResult(h),
+                _ => unreachable!(),
+            });
+        }
+        let result = (|| {
+            if !network {
+                let result = req.local(op, args, id, &mut b);
+                b.check()?;
+                return result;
+            }
+            let next = req.next;
+            if op == DbPostgresConnect {
+                if req.session.is_some() {
+                    return Err(state());
+                }
+                let V::Str(alias) = args[0] else {
+                    return Err(mismatch());
+                };
+                let clock = self
+                    .clock
+                    .clone()
+                    .unwrap_or_else(xiao_runtime::component_support::native::current_clock);
+                let session =
+                    alias.with_str(|name| Session::connect(next, name, clock, mask, &mut b))?;
+                b.check()?;
+                req.session = Some(session?);
+                return Ok(V::None);
+            }
+            if !req.session.as_ref().is_some_and(|s| s.owns(id)) {
+                return if closing { Ok(V::None) } else { Err(closed()) };
+            }
+            // Take ownership across the exchange. Any early exit before a validated
+            // ReadyForQuery (including unwinding) drops the socket and its B7 session.
+            let mut s = req.session.take().ok_or_else(closed)?;
+            s.start(&mut b, closing)?;
+            if op == DbPostgresClose {
+                let result = s.close(&mut b);
+                b.check()?;
+                result?;
+                return Ok(V::None);
+            }
+            let outcome = (|| {
+                match op {
+                    DbPostgresPing => {
+                        s.ping(&mut b)?;
+                        return Ok(V::Bool(true));
+                    }
+                    DbPostgresBegin => s.begin(next, &mut b)?,
+                    DbPostgresCommit | DbPostgresRollback | DbPostgresTxClose => {
+                        s.end(op == DbPostgresCommit, &mut b)?
+                    }
+                    DbPostgresStmtClose => s.close_statement(&mut b)?,
+                    DbPostgresPrepare | DbPostgresTxPrepare => {
+                        let V::Str(sql) = args[1] else {
+                            return Err(mismatch());
+                        };
+                        sql.with_str(|sql| s.prepare(id, next, sql, &mut b))??;
+                    }
+                    DbPostgresQuery | DbPostgresExec => {
+                        if req.results.len() >= 4 {
+                            if let Some(stmt) = &mut s.stmt {
+                                stmt.clear();
+                            }
+                            return Err(limit());
+                        }
+                        req.results.try_reserve(1).map_err(|_| allocation())?;
+                        let rows = s.execute(op == DbPostgresQuery, &mut b)?;
+                        b.check()?;
+                        req.results.push((next, rows));
+                    }
+                    _ => return Err(mismatch()),
+                }
+                Ok(V::None)
+            })();
+            if let Err(e) = b.check() {
+                // A definite ErrorResponse remains primary if draining ReadyForQuery expires.
+                if e.code() == "DB_TIMEOUT" && s.server_rejected() && outcome.is_err() {
+                    return outcome;
+                }
+                return Err(s.outcome_error(e));
+            }
+            let outcome = outcome.map_err(|e| s.outcome_error(e));
+            if s.reusable() {
+                req.session = Some(s);
+            }
+            outcome
+        })();
+        if result.is_err() && output.is_some() {
+            let next = req.next;
+            req.results.retain(|(i, _)| *i != next);
+            if req.session.as_ref().is_some_and(|s| s.owns(next)) {
+                req.session = None;
+            }
+        }
+        if let Some(reason) = interrupted {
+            if network {
+                req.session = None;
+            }
+            return Err(Failure::Interrupted(reason));
+        }
+        Ok(output.unwrap_or(result?))
+    }
+}
+
+impl Request {
+    fn local(&mut self, op: Op, args: &[&V], id: u64, b: &mut Budget<'_>) -> Result<V> {
+        if op == DbPostgresResultClose {
+            self.results.retain(|(i, _)| *i != id);
+            return Ok(V::None);
+        }
+        if op == DbPostgresAbort {
+            if self.session.as_ref().is_some_and(|s| s.id == id) {
+                self.session = None;
+            }
+            return Ok(V::None);
+        }
+        let pos = match args.get(1) {
+            Some(V::Int(pos)) => *pos,
+            _ => 0,
+        };
+        if matches!(args[0], V::PostgresStmt(_)) {
+            let s = self
+                .session
+                .as_mut()
+                .filter(|s| s.owns(id))
+                .ok_or_else(closed)?;
+            s.active()?;
+            let stmt = s.stmt.as_mut().ok_or_else(closed)?;
+            stmt.bind(pos, |max| {
+                let cell = match args.get(2) {
+                    None if op == DbPostgresBindNull => Cell::Null,
+                    Some(V::Bool(v)) => Cell::Bool(*v),
+                    Some(V::Int(v)) => Cell::Int(*v),
+                    Some(V::Float(v)) => Cell::Float(*v),
+                    Some(V::Str(v)) => Cell::Text(v.with_str(|s| {
+                        if s.len() > max {
+                            return Err(limit());
+                        }
+                        query::copy_text(s)
+                    })??),
+                    Some(V::Array(a)) => Cell::Bytes(a.with_elements(|values| {
+                        if values.len() > max {
+                            return Err(limit());
+                        }
+                        let mut bytes = wire::Bytes::new(buffer(values.len())?);
+                        for chunk in values.chunks(1024) {
+                            b.check()?;
+                            for value in chunk {
+                                let V::Int(n) = value else {
+                                    return Err(mismatch());
+                                };
+                                bytes.push(u8::try_from(*n).map_err(|_| query::binding())?);
+                            }
+                        }
+                        Ok(std::mem::take(&mut *bytes))
+                    })??),
+                    _ => return Err(mismatch()),
+                };
+                b.check()?;
+                Ok(cell)
+            })?;
+            return Ok(V::None);
+        }
+        let (_, rows) = self
+            .results
+            .iter_mut()
+            .find(|(i, _)| *i == id)
+            .ok_or_else(closed)?;
+        Ok(match op {
+            DbPostgresColumnCount => V::Int(rows.data.columns.len() as i64),
+            DbPostgresColumnName => V::Str(StringHandle::new(rows.column(pos)?.name.as_str())?),
+            DbPostgresRowCount => V::Int(rows.data.rows.len() as i64),
+            DbPostgresRowsAffected => V::Int(rows.affected),
+            DbPostgresStep => V::Bool(rows.step()),
+            _ => match (op, rows.cell(pos)?) {
+                (DbPostgresKind, c) => V::Str(StringHandle::new(c.kind())?),
+                (DbPostgresIsNull, c) => V::Bool(matches!(c, Cell::Null)),
+                (_, Cell::Null) => return Err(error("DB_NULL")),
+                (DbPostgresFetchBool, Cell::Bool(v)) => V::Bool(*v),
+                (DbPostgresFetchInt, Cell::Int(v)) => V::Int(*v),
+                (DbPostgresFetchFloat, Cell::Float(v)) => V::Float(*v),
+                (DbPostgresFetchText, Cell::Text(v)) => V::Str(StringHandle::new(v.as_str())?),
+                (DbPostgresFetchBytes, Cell::Bytes(v)) => {
+                    let mut values = buffer(v.len())?;
+                    for chunk in v.chunks(1024) {
+                        b.check()?;
+                        values.extend(chunk.iter().map(|&n| V::Int(n.into())));
+                    }
+                    V::Array(ArrayHandle::new(values)?)
+                }
+                _ => return Err(error("DB_TYPE")),
+            },
+        })
+    }
+}

@@ -6,7 +6,7 @@
 
 - `xiao-runtime/src/value/mod.rs` 的 `StringHandle` 持有不可变 UTF-8 `String`。ASCII 不建表；其余字符串由 `char_indices` 建标量偏移表，下标从零开始。`value/ops.rs` 要求 `int(str)` 恰好一个标量；`chr` 拒绝负数、代理区和大于 U+10FFFF 的值。没有独立 `char` 类型，也不会收到非法 UTF-8；字节解码失败属于输入层。继续使用原有越界及非法值错误。
 - [text](../../stdlib/text.xiao) 的迭代、长度、切片使用标量，大小写和 `trim` 只覆盖 ASCII。`fmt` 区分标量数和 UTF-8 字节预算。`json` 和 `regex` 通过模块限定的 intrinsic 包装宿主操作；冻结的 `regex-syntax` 0.8.12 属性表为 Unicode 16.0，不适合逐次编译正则判断单个字符，不能提供大小写替换。
-- `std.unicode`、`stdlib.unicode` 共用 `stdlib.unicode`。驱动按可执行清单加载模块，VM 与 LLVM 都按该身份解析 Unicode 导入。模块沿用 `xiao-standard-library` 接口 1、ABI 1.25、现有指纹与归档规则。实现使用既有的 `chr`（intrinsic 21）、转换和 `array_push`，模块计算所需能力集为空。`day1` 清单保持原样。
+- `std.unicode`、`stdlib.unicode` 共用 `stdlib.unicode`。驱动按可执行清单加载模块，VM 与 LLVM 都按该身份解析 Unicode 导入。模块沿用 `xiao-standard-library` 接口 1、ABI 1.26、现有指纹与归档规则。实现使用既有的 `chr`（intrinsic 21）、转换和 `array_push`，模块计算所需能力集为空。`day1` 清单保持原样。
 
 ## 数据决策
 

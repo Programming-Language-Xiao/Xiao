@@ -134,7 +134,7 @@ fn capability_context_guards_vm_stdout_and_stdin() {
 
     assert!(
         DriverRequest::new(FrontendRequest::from_text("value = 1\n"))
-            .with_capabilities(1 << 9)
+            .with_capabilities(1 << 10)
             .is_err()
     );
 }

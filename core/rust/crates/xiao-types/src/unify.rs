@@ -198,8 +198,22 @@ impl Substitution {
             | Type::TlsSession
             | Type::HttpClient
             | Type::HttpResponse
+            | Type::RedisConnection
+            | Type::RedisResult
             | Type::HttpServer
-            | Type::HttpRequest => ty.clone(),
+            | Type::HttpRequest
+            | Type::SqliteConn
+            | Type::SqliteStmt
+            | Type::SqliteTx
+            | Type::SqliteResult
+            | Type::PostgresConn
+            | Type::PostgresTx
+            | Type::PostgresStmt
+            | Type::PostgresResult
+            | Type::MysqlConn
+            | Type::MysqlStmt
+            | Type::MysqlTx
+            | Type::MysqlResult => ty.clone(),
         }
     }
 
@@ -509,8 +523,22 @@ fn substitute_quantified(ty: &Type, replacements: &BTreeMap<TypeVarId, Type>) ->
         | Type::TlsSession
         | Type::HttpClient
         | Type::HttpResponse
+        | Type::RedisConnection
+        | Type::RedisResult
         | Type::HttpServer
-        | Type::HttpRequest => ty.clone(),
+        | Type::HttpRequest
+        | Type::SqliteConn
+        | Type::SqliteStmt
+        | Type::SqliteTx
+        | Type::SqliteResult
+        | Type::PostgresConn
+        | Type::PostgresTx
+        | Type::PostgresStmt
+        | Type::PostgresResult
+        | Type::MysqlConn
+        | Type::MysqlStmt
+        | Type::MysqlTx
+        | Type::MysqlResult => ty.clone(),
     }
 }
 

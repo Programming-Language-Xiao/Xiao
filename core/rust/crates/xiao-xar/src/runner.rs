@@ -545,6 +545,19 @@ fn validate_requirements(
         )));
     }
     if !index.stdlib_modules.is_empty() {
+        for component in xiao_intrinsics::DATABASE_COMPONENTS {
+            if index
+                .stdlib_modules
+                .iter()
+                .any(|module| module == component.module)
+                && !xiao_vm::database_component_enabled(component.name)
+            {
+                return Err(XarRunError::VersionIncompatible(format!(
+                    "当前 VM 未启用 {} 组件",
+                    component.display_name
+                )));
+            }
+        }
         let installed = xiao_modules::analyze_project(xiao_standard_library::source_root());
         for module in &index.stdlib_modules {
             let exists = module
@@ -563,7 +576,7 @@ fn validate_requirements(
     }
     let missing = index.required_capabilities & !options.capabilities;
     if missing != 0 {
-        let names = [
+        let mut names = [
             (0, "filesystem"),
             (1, "clock"),
             (2, "process"),
@@ -573,11 +586,23 @@ fn validate_requirements(
             (6, "stdin"),
             (7, "environment"),
             (8, xiao_intrinsics::Capability::Crypto.as_str()),
-        ]
-        .into_iter()
-        .filter_map(|(bit, name)| (missing & (1 << bit) != 0).then_some(name))
-        .collect::<Vec<_>>()
-        .join(", ");
+            (9, xiao_intrinsics::Capability::Database.as_str()),
+        ];
+        if index.required_capabilities & xiao_intrinsics::CAPABILITY_DATABASE != 0 {
+            names.sort_by_key(|&(bit, _)| match bit {
+                9 => 0,
+                0 => 1,
+                3 => 2,
+                1 => 3,
+                8 => 4,
+                _ => bit + 5,
+            });
+        }
+        let names = names
+            .into_iter()
+            .filter_map(|(bit, name)| (missing & (1 << bit) != 0).then_some(name))
+            .collect::<Vec<_>>()
+            .join(", ");
         return Err(XarRunError::CapabilityUnavailable(format!(
             "归档缺少能力：{names}"
         )));

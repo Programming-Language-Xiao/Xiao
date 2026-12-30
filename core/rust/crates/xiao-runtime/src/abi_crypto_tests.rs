@@ -75,7 +75,7 @@ fn b7b_abi_owned_borrowed_and_boundaries() {
     let _scope = abi_env::enter_environment(None);
     let count = XiaoValue::int(32);
     let unknown = XiaoValue {
-        tag: XiaoValueTag::from_raw(31),
+        tag: XiaoValueTag::from_raw(u32::MAX),
         payload: XiaoValuePayload { raw: 0 },
     };
     let forged = XiaoValue {

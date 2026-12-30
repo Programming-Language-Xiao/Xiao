@@ -104,8 +104,22 @@ fn type_uses_runtime(ty: &IrType) -> bool {
         | IrType::TlsSession
         | IrType::HttpClient
         | IrType::HttpResponse
+        | IrType::RedisConnection
+        | IrType::RedisResult
         | IrType::HttpServer
+        | IrType::MysqlConn
+        | IrType::MysqlStmt
+        | IrType::MysqlTx
+        | IrType::MysqlResult
         | IrType::HttpRequest
+        | IrType::SqliteConn
+        | IrType::SqliteStmt
+        | IrType::SqliteTx
+        | IrType::SqliteResult
+        | IrType::PostgresConn
+        | IrType::PostgresTx
+        | IrType::PostgresStmt
+        | IrType::PostgresResult
         | IrType::Variable { .. } => true,
         IrType::Function {
             parameters,

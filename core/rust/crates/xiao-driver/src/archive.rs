@@ -271,7 +271,7 @@ pub fn build_archive(
     };
     let identity = xiao_standard_library::current_standard_library_identity();
     let data_modules = &closure.stdlib_modules;
-    let http_capabilities = closure.http_requirements();
+    let requirements = closure.component_requirements();
     let mut builder = XarBuilder::new(ArchiveIndex {
         schema_major: INDEX_SCHEMA_MAJOR,
         schema_minor: ARCHIVE_INDEX_SCHEMA_MINOR,
@@ -304,11 +304,9 @@ pub fn build_archive(
             crate::data_dependencies::for_modules(&compiled.artifact.ir, |name| {
                 data_modules.contains(name)
             });
-        if let Some(mask) = http_capabilities {
-            metadata.set_required_capabilities(mask);
-            metadata
-                .dependencies
-                .push(xiao_codegen_llvm::http_dependency_fingerprint());
+        if let Some((mask, dependencies)) = &requirements {
+            metadata.set_required_capabilities(*mask);
+            metadata.dependencies.extend_from_slice(dependencies);
             metadata.dependencies.sort_unstable();
         }
         let (bytes, record, hit) =

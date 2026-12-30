@@ -246,7 +246,12 @@ fn websocket_contract_and_denials() {
         assert!(op.symbol().starts_with("xiao_runtime_http_websocket_v1_"));
     }
     let code = "import std.websocket as ws\nws.connect(\"wss://example.invalid/\", 3000)\n";
-    for (mask, missing) in [(0, "network"), (0x100, "network"), (0xff, "crypto")] {
+    for (mask, missing) in [
+        (0, "network"),
+        (0x100, "network"),
+        (RunOptions::default().capabilities, "crypto"),
+        (0xff, "crypto"),
+    ] {
         let result = run(code, mask, None);
         assert_eq!(result["report"]["code"], "X06-RUNTIME-026", "{result}");
         assert!(
@@ -350,6 +355,18 @@ fn websocket_archive_and_llvm_requirements() {
     let mut request = ArchiveBuildRequest::new(&path);
     request.cache_root = Some(root.join("cache"));
     let archive = build_archive(&request, &CancellationToken::new()).unwrap();
+    assert_eq!(
+        archive.index.runtime_abi_min,
+        xiao_runtime_abi::ABI_ENCODED_VERSION
+    );
+    assert_eq!(
+        archive.index.runtime_abi_max,
+        xiao_runtime_abi::ABI_ENCODED_VERSION
+    );
+    assert_eq!(
+        archive.index.generator_version,
+        Some(xiao_codegen_llvm::CODEGEN_VERSION)
+    );
     assert_eq!(archive.index.stdlib_modules, ["stdlib.websocket"]);
     assert_eq!(archive.index.required_capabilities, WS | 32);
     let bundle = xiao_xar::decode_xar(&fs::read(&archive.output).unwrap()).unwrap();

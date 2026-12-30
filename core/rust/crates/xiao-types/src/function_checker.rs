@@ -833,8 +833,22 @@ fn annotation_type(
         FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::HttpClient => Type::HttpClient,
         FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        FunctionTypeAnnotation::RedisConnection => Type::RedisConnection,
+        FunctionTypeAnnotation::RedisResult => Type::RedisResult,
         FunctionTypeAnnotation::HttpServer => Type::HttpServer,
         FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
+        FunctionTypeAnnotation::SqliteConn => Type::SqliteConn,
+        FunctionTypeAnnotation::SqliteStmt => Type::SqliteStmt,
+        FunctionTypeAnnotation::SqliteTx => Type::SqliteTx,
+        FunctionTypeAnnotation::SqliteResult => Type::SqliteResult,
+        FunctionTypeAnnotation::PostgresConn => Type::PostgresConn,
+        FunctionTypeAnnotation::PostgresTx => Type::PostgresTx,
+        FunctionTypeAnnotation::PostgresStmt => Type::PostgresStmt,
+        FunctionTypeAnnotation::PostgresResult => Type::PostgresResult,
+        FunctionTypeAnnotation::MysqlConn => Type::MysqlConn,
+        FunctionTypeAnnotation::MysqlStmt => Type::MysqlStmt,
+        FunctionTypeAnnotation::MysqlTx => Type::MysqlTx,
+        FunctionTypeAnnotation::MysqlResult => Type::MysqlResult,
         FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
             annotation
                 .members
@@ -933,8 +947,22 @@ fn contains_unresolved_variable(ty: &Type, quantified: &BTreeSet<crate::types::T
         | Type::TlsSession
         | Type::HttpClient
         | Type::HttpResponse
+        | Type::RedisConnection
+        | Type::RedisResult
         | Type::HttpServer
-        | Type::HttpRequest => false,
+        | Type::HttpRequest
+        | Type::SqliteConn
+        | Type::SqliteStmt
+        | Type::SqliteTx
+        | Type::SqliteResult
+        | Type::PostgresConn
+        | Type::PostgresTx
+        | Type::PostgresStmt
+        | Type::PostgresResult
+        | Type::MysqlConn
+        | Type::MysqlStmt
+        | Type::MysqlTx
+        | Type::MysqlResult => false,
     }
 }
 

@@ -237,6 +237,15 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
     /// 每次执行独立持有的 HTTP 内核和资源。
     http_context: Option<xiao_runtime_http::HttpContext>,
+    #[cfg(feature = "db-sqlite")]
+    sqlite_context: Option<xiao_runtime_sqlite::SqliteContext>,
+    #[cfg(feature = "db-postgres")]
+    postgres_context: Option<xiao_runtime_postgres::PgContext>,
+    /// 每次执行独立持有的 Redis 连接和物化结果。
+    #[cfg(feature = "db-redis")]
+    redis_context: Option<xiao_runtime_redis::RedisContext>,
+    #[cfg(feature = "db-mysql")]
+    mysql_context: Option<xiao_runtime_mysql::MysqlContext>,
     /// 当前执行单元的 Runtime、取消与子执行单元事件。
     concurrency: Rc<concurrent::ConcurrentContext>,
     clock: Arc<xiao_runtime::time::TimeContext>,
@@ -300,6 +309,14 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             capabilities,
             crypto_request: None,
             http_context: None,
+            #[cfg(feature = "db-sqlite")]
+            sqlite_context: None,
+            #[cfg(feature = "db-postgres")]
+            postgres_context: None,
+            #[cfg(feature = "db-redis")]
+            redis_context: None,
+            #[cfg(feature = "db-mysql")]
+            mysql_context: None,
             concurrency: Rc::new(concurrent::ConcurrentContext::default()),
             clock: Arc::new(xiao_runtime::time::TimeContext::host()),
             arguments_snapshot: None,
@@ -451,6 +468,22 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 .and_then(|value| value)
         };
         self.http_context = None;
+        #[cfg(feature = "db-sqlite")]
+        {
+            self.sqlite_context = None;
+        }
+        #[cfg(feature = "db-postgres")]
+        {
+            self.postgres_context = None;
+        }
+        #[cfg(feature = "db-redis")]
+        {
+            self.redis_context = None;
+        }
+        #[cfg(feature = "db-mysql")]
+        {
+            self.mysql_context = None;
+        }
         self.crypto_request = None;
         self.finish_concurrency(&outcome);
         self.finish_log_output();
@@ -1979,7 +2012,13 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         })?;
         if matches!(
             declaration.vm_binding,
-            VmBinding::Data(_) | VmBinding::Crypto(_) | VmBinding::Http(_)
+            VmBinding::Data(_)
+                | VmBinding::Crypto(_)
+                | VmBinding::Http(_)
+                | VmBinding::Sqlite(_)
+                | VmBinding::Postgres(_)
+                | VmBinding::Redis(_)
+                | VmBinding::Mysql(_)
         ) {
             return self.execute_data(declaration.vm_binding, arguments, span);
         }

@@ -219,6 +219,7 @@ fn every_missing_capability_is_rejected_before_execution() {
         "stdin",
         "environment",
         "crypto",
+        "database",
     ]
     .into_iter()
     .enumerate()

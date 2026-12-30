@@ -844,6 +844,14 @@ pub fn builtin_renderer() -> MessageRenderer {
     add_entry(
         &mut chinese,
         &mut english,
+        "runtime.database",
+        "数据库操作失败，请按错误码处理",
+        "database operation failed; see the error code",
+        no_params,
+    );
+    add_entry(
+        &mut chinese,
+        &mut english,
         "runtime.capability_unavailable",
         "当前能力上下文不允许此外部操作",
         "the current capability context does not allow this external operation",

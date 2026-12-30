@@ -81,10 +81,38 @@ pub enum Type {
     HttpClient,
     /// 已物化 HTTP 响应。
     HttpResponse,
+    /// 请求内单节点 Redis 连接。
+    RedisConnection,
+    /// 独立物化的 Redis 结果。
+    RedisResult,
     /// HTTP 监听器。
     HttpServer,
     /// 已物化 HTTP 请求和回复权。
     HttpRequest,
+    /// Request-local `SqliteConn` handle.
+    SqliteConn,
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt,
+    /// Request-local `SqliteTx` handle.
+    SqliteTx,
+    /// Request-local `SqliteResult` handle.
+    SqliteResult,
+    /// Request-local PostgresConn handle.
+    PostgresConn,
+    /// Request-local PostgresTx handle.
+    PostgresTx,
+    /// Request-local PostgresStmt handle.
+    PostgresStmt,
+    /// Request-local PostgresResult handle.
+    PostgresResult,
+    /// Request-local MysqlConn handle.
+    MysqlConn,
+    /// Request-local MysqlStmt handle.
+    MysqlStmt,
+    /// Request-local MysqlTx handle.
+    MysqlTx,
+    /// Request-local MysqlResult handle.
+    MysqlResult,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -304,8 +332,22 @@ impl Type {
                 | Self::TlsSession
                 | Self::HttpClient
                 | Self::HttpResponse
+                | Self::RedisConnection
+                | Self::RedisResult
                 | Self::HttpServer
+                | Self::MysqlConn
+                | Self::MysqlStmt
+                | Self::MysqlTx
+                | Self::MysqlResult
                 | Self::HttpRequest
+                | Self::SqliteConn
+                | Self::SqliteStmt
+                | Self::SqliteTx
+                | Self::SqliteResult
+                | Self::PostgresConn
+                | Self::PostgresTx
+                | Self::PostgresStmt
+                | Self::PostgresResult
         )
     }
 
@@ -318,8 +360,22 @@ impl Type {
                 | Self::TlsSession
                 | Self::HttpClient
                 | Self::HttpResponse
+                | Self::RedisConnection
+                | Self::RedisResult
                 | Self::HttpServer
+                | Self::MysqlConn
+                | Self::MysqlStmt
+                | Self::MysqlTx
+                | Self::MysqlResult
                 | Self::HttpRequest
+                | Self::SqliteConn
+                | Self::SqliteStmt
+                | Self::SqliteTx
+                | Self::SqliteResult
+                | Self::PostgresConn
+                | Self::PostgresTx
+                | Self::PostgresStmt
+                | Self::PostgresResult
         )
     }
 
@@ -407,8 +463,22 @@ impl Type {
             | Self::TlsSession
             | Self::HttpClient
             | Self::HttpResponse
+            | Self::RedisConnection
+            | Self::RedisResult
             | Self::HttpServer
-            | Self::HttpRequest => {}
+            | Self::HttpRequest
+            | Self::SqliteConn
+            | Self::SqliteStmt
+            | Self::SqliteTx
+            | Self::SqliteResult
+            | Self::PostgresConn
+            | Self::PostgresTx
+            | Self::PostgresStmt
+            | Self::PostgresResult
+            | Self::MysqlConn
+            | Self::MysqlStmt
+            | Self::MysqlTx
+            | Self::MysqlResult => {}
         }
     }
 
@@ -468,8 +538,22 @@ impl Display for Type {
             Self::TlsSession => formatter.write_str("TlsSession"),
             Self::HttpClient => formatter.write_str("HttpClient"),
             Self::HttpResponse => formatter.write_str("HttpResponse"),
+            Self::RedisConnection => formatter.write_str("RedisConnection"),
+            Self::RedisResult => formatter.write_str("RedisResult"),
             Self::HttpServer => formatter.write_str("HttpServer"),
             Self::HttpRequest => formatter.write_str("HttpRequest"),
+            Self::SqliteConn => formatter.write_str("SqliteConn"),
+            Self::SqliteStmt => formatter.write_str("SqliteStmt"),
+            Self::SqliteTx => formatter.write_str("SqliteTx"),
+            Self::SqliteResult => formatter.write_str("SqliteResult"),
+            Self::PostgresConn => formatter.write_str("PostgresConn"),
+            Self::PostgresTx => formatter.write_str("PostgresTx"),
+            Self::PostgresStmt => formatter.write_str("PostgresStmt"),
+            Self::PostgresResult => formatter.write_str("PostgresResult"),
+            Self::MysqlConn => formatter.write_str("MysqlConn"),
+            Self::MysqlStmt => formatter.write_str("MysqlStmt"),
+            Self::MysqlTx => formatter.write_str("MysqlTx"),
+            Self::MysqlResult => formatter.write_str("MysqlResult"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

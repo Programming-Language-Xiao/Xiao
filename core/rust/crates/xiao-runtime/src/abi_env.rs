@@ -23,7 +23,7 @@ thread_local! {
     /// 延迟建立当前线程的密码请求，环境入口本身无需链接密码内核。
     pub(super) static ENTRY_CRYPTO: RefCell<Option<Box<dyn Any>>> = const { RefCell::new(None) };
     /// 独立组件的请求状态在首次调用时注册。
-    pub(super) static ENTRY_COMPONENT: RefCell<Option<ComponentEntry>> = const { RefCell::new(None) };
+    pub(super) static ENTRY_COMPONENT: RefCell<Vec<ComponentEntry>> = const { RefCell::new(Vec::new()) };
 }
 
 /// 当前作用域注册的组件状态及其检查函数。
@@ -35,16 +35,18 @@ pub(super) struct ComponentEntry {
 /// 在原生语句安全点检查已注册的组件。
 pub(super) fn component_checkpoint() -> i32 {
     ENTRY_COMPONENT.with_borrow(|entry| {
-        let Some(entry) = entry else {
+        if entry.is_empty() {
             return super::abi_concurrency::cancellation_status();
-        };
+        }
         if let Err(status) = super::abi_data::checkpoint(entry_environment().as_deref()) {
             return status;
         }
-        (entry.checkpoint)(&*entry.context).map_or_else(
-            |error| status_from_error(&error),
-            |()| XiaoAbiStatus::Ok.code(),
-        )
+        for component in entry {
+            if let Err(error) = (component.checkpoint)(&*component.context) {
+                return status_from_error(&error);
+            }
+        }
+        XiaoAbiStatus::Ok.code()
     })
 }
 
@@ -132,13 +134,13 @@ pub(super) fn entry_environment() -> Option<Arc<NativeEnvironment>> {
 pub(super) struct EnvironmentGuard {
     environment: Option<Arc<NativeEnvironment>>,
     crypto: Option<Box<dyn Any>>,
-    component: Option<ComponentEntry>,
+    component: Vec<ComponentEntry>,
 }
 
 impl Drop for EnvironmentGuard {
     /// 恢复进入前保存的线程上下文。
     fn drop(&mut self) {
-        ENTRY_COMPONENT.replace(self.component.take());
+        ENTRY_COMPONENT.replace(std::mem::take(&mut self.component));
         ENTRY_CRYPTO.replace(self.crypto.take());
         ENTRY_ENVIRONMENT.replace(self.environment.take());
     }
@@ -149,8 +151,17 @@ pub(super) fn enter_environment(environment: Option<Arc<NativeEnvironment>>) -> 
     EnvironmentGuard {
         environment: ENTRY_ENVIRONMENT.replace(environment),
         crypto: ENTRY_CRYPTO.replace(None),
-        component: ENTRY_COMPONENT.replace(None),
+        component: ENTRY_COMPONENT.take(),
     }
+}
+#[cfg(feature = "test-failpoints")]
+pub(super) fn enter_test_environment(capabilities: u64) -> EnvironmentGuard {
+    enter_environment(Some(Arc::new(NativeEnvironment {
+        snapshot: EnvironmentSnapshot::default(),
+        capabilities,
+        control: NativeControl::default(),
+        log: LogState::new(NativeStdout::default()),
+    })))
 }
 
 /// 安装已接纳快照和运行控制后进入用户代码。

@@ -33,6 +33,7 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::Bool => Type::scalar(ScalarType::Bool),
         ValueType::StrArray => Type::array(Type::scalar(ScalarType::Str)),
         ValueType::StrArrayArray => Type::array(Type::array(Type::scalar(ScalarType::Str))),
+        ValueType::IntArrayArray => Type::array(Type::array(Type::scalar(ScalarType::Int))),
         ValueType::StrIntDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Int))),
         ValueType::None => Type::None,
         ValueType::Lint => Type::scalar(ScalarType::Lint),
@@ -50,8 +51,22 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::TlsSession => Type::TlsSession,
         ValueType::HttpClient => Type::HttpClient,
         ValueType::HttpResponse => Type::HttpResponse,
+        ValueType::RedisConnection => Type::RedisConnection,
+        ValueType::RedisResult => Type::RedisResult,
         ValueType::HttpServer => Type::HttpServer,
         ValueType::HttpRequest => Type::HttpRequest,
+        ValueType::SqliteConn => Type::SqliteConn,
+        ValueType::SqliteStmt => Type::SqliteStmt,
+        ValueType::SqliteTx => Type::SqliteTx,
+        ValueType::SqliteResult => Type::SqliteResult,
+        ValueType::PostgresConn => Type::PostgresConn,
+        ValueType::PostgresTx => Type::PostgresTx,
+        ValueType::PostgresStmt => Type::PostgresStmt,
+        ValueType::PostgresResult => Type::PostgresResult,
+        ValueType::MysqlConn => Type::MysqlConn,
+        ValueType::MysqlStmt => Type::MysqlStmt,
+        ValueType::MysqlTx => Type::MysqlTx,
+        ValueType::MysqlResult => Type::MysqlResult,
         _ => unreachable!("固定的宿主库类型"),
     }
 }
@@ -735,6 +750,10 @@ impl<'source> TypeChecker<'source> {
                     | IntrinsicKind::Data
                     | IntrinsicKind::Crypto
                     | IntrinsicKind::Http
+                    | IntrinsicKind::Sqlite
+                    | IntrinsicKind::Postgres
+                    | IntrinsicKind::Redis
+                    | IntrinsicKind::Mysql
             )
         {
             self.record_intrinsic_call(callee, span);
@@ -746,6 +765,10 @@ impl<'source> TypeChecker<'source> {
                     xiao_intrinsics::VmBinding::Data(operation) => Some(operation.parameters()),
                     xiao_intrinsics::VmBinding::Crypto(operation) => Some(operation.parameters()),
                     xiao_intrinsics::VmBinding::Http(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Sqlite(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Postgres(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Redis(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Mysql(operation) => Some(operation.parameters()),
                     _ => None,
                 })
                 .expect("宿主库形参已在契约表校验");

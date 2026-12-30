@@ -578,7 +578,7 @@ pub fn run_xiaoc_with_runtime_features(
     options: VmOptions,
     runtime_features: u64,
 ) -> Result<RunOutcome, XiaocLoadError> {
-    let file = xiao_bytecode::decode_xiaoc(bytes)?;
+    let file = load_xiaoc_for_execution(bytes)?;
     file.metadata
         .validate_capabilities(DEFAULT_CAPABILITY_MASK)?;
     xiao_bytecode::validate_runtime_requirements(
@@ -711,7 +711,7 @@ pub fn run_xiaoc_production_with_environment(
         field: "capabilities".to_owned(),
         message: error.to_string(),
     })?;
-    let file = xiao_bytecode::decode_xiaoc(bytes)?;
+    let file = load_xiaoc_for_execution(bytes)?;
     file.metadata.validate_capabilities(capabilities)?;
     xiao_bytecode::validate_runtime_requirements(
         &file.header,
@@ -746,6 +746,21 @@ pub fn run_xiaoc_production_with_environment(
 /// 只加载并返回已经通过验证的 `.xiaoc`。
 pub fn load_xiaoc(bytes: &[u8]) -> Result<xiao_bytecode::XiaocFile, XiaocLoadError> {
     xiao_bytecode::decode_xiaoc(bytes)
+}
+
+fn load_xiaoc_for_execution(bytes: &[u8]) -> Result<xiao_bytecode::XiaocFile, XiaocLoadError> {
+    let file = load_xiaoc(bytes)?;
+    for component in xiao_intrinsics::DATABASE_COMPONENTS {
+        if component.has_fingerprint(&file.metadata.dependencies)
+            && !crate::database_component_enabled(component.name)
+        {
+            return Err(XiaocLoadError::InvalidMetadata(format!(
+                "当前 VM 未启用 {} 组件",
+                component.display_name
+            )));
+        }
+    }
+    Ok(file)
 }
 
 /// 使用指定静态载体运行一份三地址产物并记录全部事件。

@@ -639,7 +639,39 @@ impl<'a> DynamicGenerator<'a> {
                 span,
             );
         }
+        if let xiao_intrinsics::VmBinding::Postgres(operation) = declaration.vm_binding {
+            return self.emit_capability_intrinsic(
+                operation.symbol(),
+                operation.parameters(),
+                arguments,
+                span,
+            );
+        }
+        if let xiao_intrinsics::VmBinding::Sqlite(operation) = declaration.vm_binding {
+            return self.emit_capability_intrinsic(
+                operation.symbol(),
+                operation.parameters(),
+                arguments,
+                span,
+            );
+        }
+        if let xiao_intrinsics::VmBinding::Mysql(operation) = declaration.vm_binding {
+            return self.emit_capability_intrinsic(
+                operation.symbol(),
+                operation.parameters(),
+                arguments,
+                span,
+            );
+        }
         if let xiao_intrinsics::VmBinding::Http(operation) = declaration.vm_binding {
+            return self.emit_capability_intrinsic(
+                operation.symbol(),
+                operation.parameters(),
+                arguments,
+                span,
+            );
+        }
+        if let xiao_intrinsics::VmBinding::Redis(operation) = declaration.vm_binding {
             return self.emit_capability_intrinsic(
                 operation.symbol(),
                 operation.parameters(),
@@ -1243,10 +1275,9 @@ impl<'a> DynamicGenerator<'a> {
         }
         if let IrExpressionKind::Member { object, member } = &callee.kind
             && let Some((binding, suffix)) = super::imports::static_module_reference(object)
-            && let Some(module) = self.static_module_bindings.get(&(
-                super::predicate::name_key(binding),
-                suffix.map(str::to_owned),
-            ))
+            && let Some(module) = self
+                .static_module_bindings
+                .get(&(super::predicate::name_key(binding), suffix))
         {
             let function = self
                 .module_function_definitions

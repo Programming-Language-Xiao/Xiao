@@ -1,0 +1,101 @@
+def connect(str profile, int ms) -> MysqlConn
+    return mysql_connect(profile, ms)
+
+def close(MysqlConn conn) -> none
+    mysql_close(conn)
+
+def ping(MysqlConn conn, int ms) -> none
+    mysql_ping(conn, ms)
+
+def begin(MysqlConn conn, int ms) -> MysqlTx
+    return mysql_begin(conn, ms)
+
+def commit(MysqlTx tx, int ms) -> none
+    mysql_commit(tx, ms)
+
+def rollback(MysqlTx tx, int ms) -> none
+    mysql_rollback(tx, ms)
+
+def transaction_close(MysqlTx tx) -> none
+    mysql_transaction_close(tx)
+
+def prepare(MysqlConn conn, str sql, int ms) -> MysqlStmt
+    return mysql_prepare(conn, sql, ms)
+
+def tx_prepare(MysqlTx tx, str sql, int ms) -> MysqlStmt
+    return mysql_tx_prepare(tx, sql, ms)
+
+def statement_close(MysqlStmt stmt) -> none
+    mysql_statement_close(stmt)
+
+def exec(MysqlStmt stmt, int ms) -> MysqlResult
+    return mysql_exec(stmt, ms)
+
+def query(MysqlStmt stmt, int ms) -> MysqlResult
+    return mysql_query(stmt, ms)
+
+def param_count(MysqlStmt stmt) -> int
+    return mysql_param_count(stmt)
+
+def bind_null(MysqlStmt stmt, int index) -> none
+    mysql_bind_null(stmt, index)
+
+def bind_int(MysqlStmt stmt, int index, int value) -> none
+    mysql_bind_int(stmt, index, value)
+
+def bind_float(MysqlStmt stmt, int index, float value) -> none
+    mysql_bind_float(stmt, index, value)
+
+def bind_bool(MysqlStmt stmt, int index, bool value) -> none
+    mysql_bind_bool(stmt, index, value)
+
+def bind_text(MysqlStmt stmt, int index, str value) -> none
+    mysql_bind_text(stmt, index, value)
+
+def bind_bytes(MysqlStmt stmt, int index, [int] value) -> none
+    mysql_bind_bytes(stmt, index, value)
+
+def clear(MysqlStmt stmt) -> none
+    mysql_clear(stmt)
+
+def result_close(MysqlResult result) -> none
+    mysql_result_close(result)
+
+def row_count(MysqlResult result) -> int
+    return mysql_row_count(result)
+
+def column_count(MysqlResult result) -> int
+    return mysql_column_count(result)
+
+def column_name(MysqlResult result, int col) -> str
+    return mysql_column_name(result, col)
+
+def column_kind(MysqlResult result, int col) -> str
+    return mysql_column_kind(result, col)
+
+def is_null(MysqlResult result, int row, int col) -> bool
+    return mysql_is_null(result, row, col)
+
+def get_int(MysqlResult result, int row, int col) -> int
+    return mysql_get_int(result, row, col)
+
+def get_float(MysqlResult result, int row, int col) -> float
+    return mysql_get_float(result, row, col)
+
+def get_bool(MysqlResult result, int row, int col) -> bool
+    return mysql_get_bool(result, row, col)
+
+def get_text(MysqlResult result, int row, int col) -> str
+    return mysql_get_text(result, row, col)
+
+def get_bytes(MysqlResult result, int row, int col) -> [int]
+    return mysql_get_bytes(result, row, col)
+
+def rows_affected(MysqlResult result) -> int
+    return mysql_rows_affected(result)
+
+def insert_id(MysqlResult result) -> int
+    return mysql_insert_id(result)
+
+def warning_count(MysqlResult result) -> int
+    return mysql_warning_count(result)

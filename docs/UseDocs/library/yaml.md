@@ -15,7 +15,7 @@ related:
 
 # 解析单文档 YAML
 
-用 `std.yaml` 读取内存中的配置文本，再用 `std.json` 查询字段。无需安装包。这个草稿适用于含该模块的 Xiao 0.1.0 工具链（Runtime ABI 1.25、标准库接口 1）的 VM 与 `.xar` 归档。也可显式导入 `stdlib.yaml`。`import day1` 不包含它，原生构建尚未接线。
+用 `std.yaml` 读取内存中的配置文本，再用 `std.json` 查询字段。无需安装包。这个草稿适用于含该模块的 Xiao 0.1.0 工具链（Runtime ABI 1.26、标准库接口 1）的 VM 与 `.xar` 归档。也可显式导入 `stdlib.yaml`。`import day1` 不包含它，原生构建尚未接线。
 
 ## 完整示例
 

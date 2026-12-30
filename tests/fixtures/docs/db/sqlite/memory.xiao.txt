@@ -1,0 +1,27 @@
+import std.db.sqlite as sq
+
+conn = sq.open_memory(3000)
+stmt = sq.prepare(conn, "SELECT ? AS label, ?, ?, ?, ?, ?", 5000)
+sq.bind_text(stmt, 1, "Xiao")
+sq.bind_int(stmt, 2, 42)
+sq.bind_null(stmt, 3)
+sq.bind_bool(stmt, 4, true)
+sq.bind_float(stmt, 5, 1.5)
+sq.bind_bytes(stmt, 6, [0, 255])
+rows = sq.query(stmt, 5000)
+sq.stmt_close(stmt, 500)
+sq.close(conn, 500)
+try
+    print(sq.column_count(rows))
+    print(sq.column_name(rows, 0))
+    if sq.step(rows)
+        print(sq.fetch_text(rows, 0))
+        print(sq.fetch_int(rows, 1))
+        print(sq.kind(rows, 2))
+        print(sq.is_null(rows, 2))
+        print(sq.fetch_bool(rows, 3))
+        print(sq.fetch_float(rows, 4))
+        print(sq.fetch_bytes(rows, 5)[1])
+    print(sq.step(rows))
+finally
+    sq.result_close(rows)

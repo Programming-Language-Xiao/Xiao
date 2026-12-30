@@ -110,7 +110,8 @@ pub use xiao_optimizer::OptimizationReport;
 /// 当前版本进入工具链/产物指纹。
 /// 版本 32 接通 ABI 1.24 的密码入口及三种 TAC 句柄类型。
 /// 版本 33 登记 ABI 1.25、HTTP intrinsic 与 TAC 类型。
-pub const CODEGEN_VERSION: u32 = 33;
+/// 版本 34 登记 ABI 1.26、四个数据库组件及其 TAC 类型，并纳入 WebSocket v1。
+pub const CODEGEN_VERSION: u32 = 34;
 
 /// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
 #[must_use]
@@ -125,6 +126,53 @@ pub fn http_dependency_fingerprint() -> String {
         "http",
         &[include_str!("../../xiao-runtime-http/Cargo.toml")],
     )
+}
+
+/// Check whether this build includes native support for the named database component.
+#[must_use]
+pub fn database_component_enabled(name: &str) -> bool {
+    const ENABLED: &[&str] = &[
+        #[cfg(feature = "db-sqlite")]
+        "sqlite",
+        #[cfg(feature = "db-postgres")]
+        "postgres",
+        #[cfg(feature = "db-mysql")]
+        "mysql",
+        #[cfg(feature = "db-redis")]
+        "redis",
+    ];
+    ENABLED.contains(&name)
+}
+
+/// Bind a database component to the reviewed dependencies and shared contract.
+#[must_use]
+pub fn database_dependency_fingerprint(component: xiao_intrinsics::DatabaseComponent) -> String {
+    let manifest = match component.name {
+        "sqlite" => include_str!("../../xiao-runtime-sqlite/Cargo.toml"),
+        "postgres" => include_str!("../../xiao-runtime-postgres/Cargo.toml"),
+        "mysql" => include_str!("../../xiao-runtime-mysql/Cargo.toml"),
+        "redis" => include_str!("../../xiao-runtime-redis/Cargo.toml"),
+        _ => unreachable!("unknown database component"),
+    };
+    runtime_dependency_fingerprint(
+        component.name,
+        &[include_str!("../../xiao-runtime-db/Cargo.toml"), manifest],
+    )
+}
+
+/// Reject missing, disabled, duplicated or mismatched database dependencies.
+#[must_use]
+pub fn database_dependencies_match(
+    component: xiao_intrinsics::DatabaseComponent,
+    dependencies: &[String],
+) -> bool {
+    if !component.has_fingerprint(dependencies) {
+        return !component.has_module_fingerprint(dependencies);
+    }
+    database_component_enabled(component.name)
+        && dependency_fingerprint_matches(dependencies, component.fingerprint_prefix, || {
+            database_dependency_fingerprint(component)
+        })
 }
 
 /// 绑定共同的锁定依赖和组件自己的清单。
@@ -170,7 +218,7 @@ pub fn http_dependencies_match(dependencies: &[String]) -> bool {
 fn dependency_fingerprint_matches(
     dependencies: &[String],
     prefix: &str,
-    fingerprint: fn() -> String,
+    fingerprint: impl FnOnce() -> String,
 ) -> bool {
     let mut digests = dependencies
         .iter()
@@ -197,7 +245,7 @@ fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
         matches!(
             component.as_str(),
             "time" | "args" | "fs" | "env" | "log" | "crypto" | "http"
-        )
+        ) || database_component(component).is_some()
     })
 }
 
@@ -206,6 +254,28 @@ fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
 pub fn program_imports_http(program: &xiao_ir::IrProgram) -> bool {
     let modules = dynamic::reachable_modules(program);
     modules.contains("stdlib.http") || modules.contains("stdlib.websocket")
+}
+
+/// Whether the entry or its imports reference an optional Runtime component.
+#[must_use]
+pub fn program_imports_runtime_component(program: &xiao_ir::IrProgram) -> bool {
+    let modules = dynamic::reachable_modules(program);
+    (modules.contains("stdlib.http") || modules.contains("stdlib.websocket"))
+        || xiao_intrinsics::DATABASE_COMPONENTS
+            .iter()
+            .any(|component| modules.contains(component.module))
+        || (modules.contains("stdlib") || modules.contains("stdlib.db"))
+            && program
+                .modules
+                .iter()
+                .any(|module| module.name.starts_with("stdlib.db."))
+}
+
+fn database_component(name: &str) -> Option<xiao_intrinsics::DatabaseComponent> {
+    xiao_intrinsics::DATABASE_COMPONENTS
+        .iter()
+        .copied()
+        .find(|component| component.name == name)
 }
 
 /// 将同一份类型化 IR 降低为静态标量或 Runtime ABI LLVM 模块。
@@ -292,24 +362,42 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
             .runtime_components
             .iter()
             .any(|component| component == "http");
-        if http
-            || module
-                .runtime_components
-                .iter()
-                .any(|component| component == "crypto")
-        {
+        let database = module
+            .runtime_components
+            .iter()
+            .filter_map(|name| database_component(name))
+            .collect::<Vec<_>>();
+        for component in &database {
+            if !database_component_enabled(component.name) {
+                return Err(CodegenError::NativeMetadata {
+                    code: "DB_UNSUPPORTED".to_owned(),
+                    message: format!("当前构建未启用 {} 组件", component.name),
+                });
+            }
+        }
+        let crypto = module
+            .runtime_components
+            .iter()
+            .any(|component| component == "crypto");
+        if !database.is_empty() || http || crypto {
             if !matches!(
                 options.target.triple.as_str(),
                 "x86_64-pc-windows-msvc" | "x86_64-unknown-linux-gnu" | "aarch64-apple-darwin"
             ) {
                 return Err(CodegenError::NativeMetadata {
-                    code: if http {
+                    code: if database.iter().any(|component| component.name == "mysql") {
+                        "MYSQL_UNSUPPORTED_PLATFORM"
+                    } else if !database.is_empty() {
+                        "DB_UNSUPPORTED_PLATFORM"
+                    } else if http {
                         "HTTP_UNSUPPORTED_PLATFORM"
                     } else {
                         "CRYPTO_UNSUPPORTED_PLATFORM"
                     }
                     .to_owned(),
-                    message: if http {
+                    message: if !database.is_empty() {
+                        "当前目标不支持所需的数据库组件"
+                    } else if http {
                         "当前目标不支持 HTTP 标准库"
                     } else {
                         "当前目标不支持密码标准库"
@@ -321,12 +409,18 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
             use sha2::{Digest, Sha256};
             let mut hash = Sha256::new();
             hash.update(module.codegen_fingerprint.as_bytes());
-            let dependencies = if http {
-                http_dependency_fingerprint()
-            } else {
-                crypto_dependency_fingerprint()
-            };
-            hash.update(dependencies.as_bytes());
+            for component in database {
+                hash.update(database_dependency_fingerprint(component).as_bytes());
+            }
+            if http {
+                hash.update(http_dependency_fingerprint().as_bytes());
+            } else if module
+                .runtime_components
+                .iter()
+                .any(|component| component == "crypto")
+            {
+                hash.update(crypto_dependency_fingerprint().as_bytes());
+            }
             hash.update(module.text.as_bytes());
             for component in &module.runtime_components {
                 hash.update(component.as_bytes());

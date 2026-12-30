@@ -205,6 +205,19 @@ impl XiaocMetadata {
                     "HTTP 载体缺少能力要求".to_owned(),
                 ));
             }
+            if let Some(component) =
+                xiao_intrinsics::DATABASE_COMPONENTS
+                    .into_iter()
+                    .find(|component| {
+                        component.has_fingerprint(&self.dependencies)
+                            || component.has_module_fingerprint(&self.dependencies)
+                    })
+            {
+                return Err(XiaocError::InvalidMetadata(format!(
+                    "{} 载体缺少能力要求",
+                    component.module
+                )));
+            }
             return Ok(None);
         };
         let mask = u64::from_str_radix(raw, 16)
@@ -215,6 +228,13 @@ impl XiaocMetadata {
             })
             .filter(|_| entries.next().is_none())
             .ok_or_else(|| XiaocError::InvalidMetadata("能力要求字段无效".to_owned()))?;
+        if mask & xiao_intrinsics::CAPABILITY_DATABASE != 0
+            && !xiao_intrinsics::DATABASE_COMPONENTS
+                .into_iter()
+                .any(|component| component.has_fingerprint(&self.dependencies))
+        {
+            return Err(XiaocError::InvalidMetadata("缺少数据库组件指纹".to_owned()));
+        }
         Ok(Some(mask))
     }
 
@@ -1593,6 +1613,29 @@ fn validate_metadata_against_program(
             return Err(XiaocError::InvalidMetadata(format!(
                 "目标约束 {} 与程序目标 {} 不一致",
                 target, program.abi.target
+            )));
+        }
+    }
+    let required_capabilities = metadata.required_capabilities()?;
+    for component in xiao_intrinsics::DATABASE_COMPONENTS {
+        let recorded = component.has_fingerprint(&metadata.dependencies);
+        if (program.entry_references_database(component)
+            || component.has_module_fingerprint(&metadata.dependencies))
+            && !recorded
+        {
+            return Err(XiaocError::InvalidMetadata(format!(
+                "{} 载体缺少组件指纹",
+                component.module
+            )));
+        }
+        if recorded
+            && (required_capabilities.is_none()
+                || u64::from(program.abi.runtime_abi_version)
+                    < xiao_runtime_abi::DATABASE_ABI_VERSION)
+        {
+            return Err(XiaocError::InvalidMetadata(format!(
+                "{} 载体需要 Runtime ABI 1.26",
+                component.module
             )));
         }
     }

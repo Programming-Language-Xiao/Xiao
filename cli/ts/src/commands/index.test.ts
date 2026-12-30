@@ -128,7 +128,7 @@ function environmentContext() {
   };
 }
 
-test("三种运行请求只在显式授权时发送位 7，并保留应用参数", async () => {
+test("三种运行请求只在显式授权时发送位 7 和 9，并保留应用参数", async () => {
   const directory = await mkdtemp(join(tmpdir(), "xiao-cli-allow-environment-"));
   try {
     await writeFile(join(directory, "main.xiao"), "print(1)\n");
@@ -137,10 +137,12 @@ test("三种运行请求只在显式授权时发送位 7，并保留应用参数
       { launch: ["run", "main.xiaoc"], file: "main.xiaoc", type: "run_xiaoc" },
       { launch: ["run", "-xar", "main.xar"], file: "main.xar", type: "run_archive" },
     ]) {
-      for (const authorized of [false, true]) {
+      for (const [flags, mask] of [
+        [[], undefined], [["--allow-environment"], 0xff], [["--allow-database"], 0x27f],
+        [["--allow-database", "--allow-environment"], 0x2ff],
+      ] as const) {
         const context = environmentContext();
-        const argv = ["--allow-environment", "two words"];
-        const flags = authorized ? ["--allow-environment"] : [];
+        const argv = ["--allow-environment", "--allow-database", "two words"];
         const command = parseArguments([...launch, ...flags, "--", ...argv]);
         const result = await executeCommand(command, {
           ...context, cwd: directory, env: { ...process.env, XIAO_HOME: join(directory, "home") },
@@ -149,12 +151,70 @@ test("三种运行请求只在显式授权时发送位 7，并保留应用参数
         const request = context.fake.requests.find((value) => value.type === type);
         expect(request?.options).toMatchObject({ arguments: { program_name: file, argv } });
         expect(request?.options).not.toHaveProperty("environment");
-        if (authorized) {
-          expect(request?.options).toHaveProperty("capabilities", 0xff);
+        if (mask !== undefined) {
+          expect(request?.options).toHaveProperty("capabilities", mask);
         } else {
           expect(request?.options).not.toHaveProperty("capabilities");
         }
       }
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("数据库和密码授权独立透传，程序参数不能授予能力", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "xiao-cli-redis-"));
+  try {
+    await writeFile(join(directory, "main.xiao"), "print(1)\n");
+    for (const [flags, mask] of [
+      [[], undefined],
+      [["--allow-database"], 0x27f],
+      [["--allow-crypto"], 0x17f],
+      [["--allow-database", "--allow-crypto"], 0x37f],
+    ] as const) {
+      for (const [launch, operation] of [
+        [["run", "main.xiao"], "run"],
+        [["run", "main.xiaoc"], "run_xiaoc"],
+        [["run", "-xar", "main.xar"], "run_archive"],
+      ] as const) {
+        const context = environmentContext();
+        const result = await executeCommand(parseArguments([...launch, ...flags, "--", "--allow-database", "--allow-crypto"]), {
+          ...context, cwd: directory, env: { ...process.env, XIAO_HOME: join(directory, "home") },
+        });
+        expect(result.exitCode).toBe(0);
+        const request = context.fake.requests.find((value) => value.type === operation);
+        expect(request?.options).toMatchObject({ arguments: { argv: ["--allow-database", "--allow-crypto"] } });
+        if (mask === undefined) {
+          expect(request?.options).not.toHaveProperty("capabilities");
+        } else {
+          expect(request?.options).toHaveProperty("capabilities", mask);
+        }
+      }
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("数据库和密码能力独立授权且不随归档保存", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "xiao-cli-mysql-"));
+  try {
+    await writeFile(join(directory, "main.xiao"), "print(1)\n");
+    for (const [flags, expected] of [
+      [[], undefined], [["--allow-database"], 0x27f], [["--allow-crypto"], 0x17f],
+      [["--allow-database", "--allow-crypto"], 0x37f],
+    ] as const) {
+      const context = environmentContext();
+      const command = parseArguments(["run", "main.xiao", ...flags, "--", "--allow-database", "--allow-crypto"]);
+      await executeCommand(command, { ...context, cwd: directory, env: { ...process.env, XIAO_HOME: join(directory, "home") } });
+      const request = context.fake.requests.find((value) => value.type === "run");
+      expect(request).toBeDefined();
+      if (expected === undefined) expect(request?.options).not.toHaveProperty("capabilities");
+      else expect(request?.options).toHaveProperty("capabilities", expected);
+    }
+    for (const grant of ["--allow-database", "--allow-crypto"]) {
+      expect(() => parseArguments(["build", "main.xiao", "-xar", grant])).toThrow();
     }
   } finally {
     await rm(directory, { recursive: true, force: true });

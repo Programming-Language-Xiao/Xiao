@@ -432,8 +432,22 @@ impl<'source> Parser<'source> {
             "TlsSession" => DeclaredType::TlsSession,
             "HttpClient" => DeclaredType::HttpClient,
             "HttpResponse" => DeclaredType::HttpResponse,
+            "RedisConnection" => DeclaredType::RedisConnection,
+            "RedisResult" => DeclaredType::RedisResult,
             "HttpServer" => DeclaredType::HttpServer,
             "HttpRequest" => DeclaredType::HttpRequest,
+            "SqliteConn" => DeclaredType::SqliteConn,
+            "SqliteStmt" => DeclaredType::SqliteStmt,
+            "SqliteTx" => DeclaredType::SqliteTx,
+            "SqliteResult" => DeclaredType::SqliteResult,
+            "PostgresConn" => DeclaredType::PostgresConn,
+            "PostgresTx" => DeclaredType::PostgresTx,
+            "PostgresStmt" => DeclaredType::PostgresStmt,
+            "PostgresResult" => DeclaredType::PostgresResult,
+            "MysqlConn" => DeclaredType::MysqlConn,
+            "MysqlStmt" => DeclaredType::MysqlStmt,
+            "MysqlTx" => DeclaredType::MysqlTx,
+            "MysqlResult" => DeclaredType::MysqlResult,
             _ => return None,
         })
     }
@@ -602,8 +616,22 @@ impl<'source> Parser<'source> {
                 | DeclaredType::TlsSession
                 | DeclaredType::HttpClient
                 | DeclaredType::HttpResponse
+                | DeclaredType::RedisConnection
+                | DeclaredType::RedisResult
                 | DeclaredType::HttpServer
-                | DeclaredType::HttpRequest => {
+                | DeclaredType::HttpRequest
+                | DeclaredType::SqliteConn
+                | DeclaredType::SqliteStmt
+                | DeclaredType::SqliteTx
+                | DeclaredType::SqliteResult
+                | DeclaredType::PostgresConn
+                | DeclaredType::PostgresTx
+                | DeclaredType::PostgresStmt
+                | DeclaredType::PostgresResult
+                | DeclaredType::MysqlConn
+                | DeclaredType::MysqlStmt
+                | DeclaredType::MysqlTx
+                | DeclaredType::MysqlResult => {
                     return None;
                 }
             });

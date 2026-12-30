@@ -13,3 +13,5 @@
 01–19 按 [00A. 工程框架与目录布局](../../../docs/DevDocs/00a-project-layout.md) 的表格启用。
 
 `xiao-doc-coverage-rust` 只在 A0.3–A0.4 为文档覆盖率工具提供 Rust AST 记录，不得被语言核心依赖。
+
+26 草稿：[数据库公共类型与授权](xiao-runtime-db/README.md) 供 [可选 MySQL 组件](xiao-runtime-mysql/README.md) 使用；核心 Runtime 不反向依赖驱动。

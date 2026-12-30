@@ -721,8 +721,22 @@ fn standard_module_function_signatures(
             FunctionTypeAnnotation::TlsSession => Type::TlsSession,
             FunctionTypeAnnotation::HttpClient => Type::HttpClient,
             FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+            FunctionTypeAnnotation::RedisConnection => Type::RedisConnection,
+            FunctionTypeAnnotation::RedisResult => Type::RedisResult,
             FunctionTypeAnnotation::HttpServer => Type::HttpServer,
             FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
+            FunctionTypeAnnotation::SqliteConn => Type::SqliteConn,
+            FunctionTypeAnnotation::SqliteStmt => Type::SqliteStmt,
+            FunctionTypeAnnotation::SqliteTx => Type::SqliteTx,
+            FunctionTypeAnnotation::SqliteResult => Type::SqliteResult,
+            FunctionTypeAnnotation::PostgresConn => Type::PostgresConn,
+            FunctionTypeAnnotation::PostgresTx => Type::PostgresTx,
+            FunctionTypeAnnotation::PostgresStmt => Type::PostgresStmt,
+            FunctionTypeAnnotation::PostgresResult => Type::PostgresResult,
+            FunctionTypeAnnotation::MysqlConn => Type::MysqlConn,
+            FunctionTypeAnnotation::MysqlStmt => Type::MysqlStmt,
+            FunctionTypeAnnotation::MysqlTx => Type::MysqlTx,
+            FunctionTypeAnnotation::MysqlResult => Type::MysqlResult,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation
@@ -1237,7 +1251,7 @@ impl FrontendCompiler {
         let official_owner = module_identity.and_then(|id| id.strip_prefix("stdlib."));
         let mut project = request.context.project_root.as_deref().map(|root| {
             if official_owner.is_some() {
-                crate::module_loader::analyze_standard_library(root)
+                crate::module_loader::standard_library_index(root)
             } else {
                 analyze_project(root)
             }
@@ -1350,7 +1364,7 @@ impl FrontendCompiler {
         let mut standard_link = StandardLinkPlan::default();
         let mut standard_library = None;
         if standard_library_requested {
-            let standard = crate::module_loader::analyze_standard_library(
+            let standard = crate::module_loader::standard_library_index(
                 &crate::module_loader::standard_library_root(),
             );
             diagnostics.extend(

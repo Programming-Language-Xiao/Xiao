@@ -856,8 +856,22 @@ fn encode_type(writer: &mut Writer, ty: &IrType) -> Result<(), EncodeError> {
         IrType::TlsSession => writer.byte(27),
         IrType::HttpClient => writer.byte(28),
         IrType::HttpResponse => writer.byte(29),
+        IrType::RedisConnection => writer.byte(42),
+        IrType::RedisResult => writer.byte(43),
         IrType::HttpServer => writer.byte(30),
         IrType::HttpRequest => writer.byte(31),
+        IrType::SqliteConn => writer.byte(32),
+        IrType::SqliteStmt => writer.byte(33),
+        IrType::SqliteTx => writer.byte(34),
+        IrType::SqliteResult => writer.byte(35),
+        IrType::PostgresConn => writer.byte(36),
+        IrType::PostgresTx => writer.byte(37),
+        IrType::PostgresStmt => writer.byte(38),
+        IrType::PostgresResult => writer.byte(39),
+        IrType::MysqlConn => writer.byte(48),
+        IrType::MysqlStmt => writer.byte(49),
+        IrType::MysqlTx => writer.byte(50),
+        IrType::MysqlResult => writer.byte(51),
     }
     Ok(())
 }

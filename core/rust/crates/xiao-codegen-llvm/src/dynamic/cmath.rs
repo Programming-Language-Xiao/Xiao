@@ -61,11 +61,7 @@ impl<'a> DynamicGenerator<'a> {
             })?;
         self.emit_borrowed_intrinsic(
             symbol,
-            if symbol.starts_with("xiao_runtime_http_") {
-                "http"
-            } else {
-                "crypto"
-            },
+            crate::artifact::value_slot_component(symbol).expect("registered capability slot"),
             arguments,
             order,
             span,
@@ -210,7 +206,9 @@ impl<'a> DynamicGenerator<'a> {
         let fatal = self.next_label(&format!("{label}.abi.failure"));
         let extra_errors = match label {
             "data" => format!(" i32 5, label %{error} i32 8, label %{error}"),
-            "env" | "log" | "crypto" | "http" => format!(" i32 8, label %{error}"),
+            "env" | "log" | "crypto" | "http" | "sqlite" | "postgres" | "redis" | "mysql" => {
+                format!(" i32 8, label %{error}")
+            }
             _ => String::new(),
         };
         self.emit(format!(

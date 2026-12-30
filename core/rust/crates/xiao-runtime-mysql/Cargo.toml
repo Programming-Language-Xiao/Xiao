@@ -1,0 +1,31 @@
+[package]
+name = "xiao-runtime-mysql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Xiao restricted MySQL Classic Protocol client"
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[features]
+legacy-auth = []
+mysql-evidence = ["xiao-runtime/tls-test-support", "dep:rustls"]
+
+[dependencies]
+rustls = { version = "=0.23.48", default-features = false, features = ["std", "ring"], optional = true }
+xiao-runtime-db = { path = "../xiao-runtime-db" }
+xiao-intrinsics = { path = "../xiao-intrinsics" }
+xiao-runtime = { path = "../xiao-runtime" }
+xiao-runtime-abi = { path = "../xiao-runtime-abi" }
+ring = { version = "=0.17.14", default-features = false, features = ["std"] }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+xiao-runtime = { path = "../xiao-runtime", features = ["tls-test-support", "test-failpoints"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["std", "ring"] }
