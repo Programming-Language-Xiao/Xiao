@@ -3,14 +3,14 @@
   "batch": "23B/23C-REVIEW",
   "date": "2026-12-21",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+  "reviewed_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The GitHub ZIP digest and all 43 files match 6127f8e1 and the worktree. Accept run 50807949487 as restricted macOS arm64 SUB evidence for 64-root miss/hit and 65-root rejection. C137-C143 (medium) and C144-C146 (low) cover fresh-receipt validation, collection, reproducibility and handoff. Changed bundles were rejected against the original external index. C121 remains partially closed.",
+  "observation_delta": "The original REVIEW-49 counterexamples are addressed. Close C137-C139, C141 and C143-C146. C140 and C142 remain partially closed for source-log reconciliation and delegated call coverage. Open C147-C149 for digest conflicts, excerpt-only record loss and temporary-directory replacement. All 43 originals match 6127f8e1. Run 50807949487 remains restricted 23C evidence; C121 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS exact inventory admission and root/lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run. The macOS inventory receipt covers the SUB baseline and three above-limit refusals.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_macos_roots_cli_reassessment/reruns",
-  "input_inventory": "review.json#/r8_macos_roots_cli_reassessment/inputs",
+  "independent_checks": "review.json#/r8_macos_roots_c137_c146_reassessment/reruns",
+  "input_inventory": "review.json#/r8_macos_roots_c137_c146_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -7869,6 +7869,110 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50811081936"
       }
+    },
+    {
+      "review": "23C-REVIEW-50",
+      "date": "2026-12-21",
+      "reviewed_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "parent_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "evidence_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "producing_workflow_head": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+      "producing_snapshot_head": "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26",
+      "branch": "codex/23a-ollvm-probe",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "The original REVIEW-49 counterexamples are addressed. Close C137-C139, C141 and C143-C146. C140 and C142 remain partially closed for source-log reconciliation and delegated call coverage. Open C147-C149 for digest conflicts, excerpt-only record loss and temporary-directory replacement. All 43 originals match 6127f8e1. Run 50807949487 remains restricted 23C evidence; C121 remains partially closed.",
+      "findings_closed": [
+        "C137",
+        "C138",
+        "C139",
+        "C141",
+        "C143",
+        "C144",
+        "C145",
+        "C146"
+      ],
+      "findings_partially_closed": [
+        "C121",
+        "C140",
+        "C142"
+      ],
+      "findings_opened": [
+        "C147",
+        "C148",
+        "C149"
+      ],
+      "remaining_medium": [
+        "C121",
+        "C140",
+        "C142",
+        "C147",
+        "C148"
+      ],
+      "remaining_low": [
+        "C149"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C115": "closed",
+        "C116": "closed",
+        "C117": "closed",
+        "C118": "closed",
+        "C119": "closed",
+        "C120": "closed",
+        "C121": "partially_closed",
+        "C122": "closed",
+        "C123": "closed",
+        "C124": "closed",
+        "C125": "closed",
+        "C126": "closed",
+        "C127": "closed",
+        "C128": "closed",
+        "C129": "closed",
+        "C130": "closed",
+        "C131": "closed",
+        "C132": "closed",
+        "C133": "closed",
+        "C134": "closed",
+        "C135": "closed",
+        "C136": "closed",
+        "C137": "closed",
+        "C138": "closed",
+        "C139": "closed",
+        "C140": "partially_closed",
+        "C141": "closed",
+        "C142": "partially_closed",
+        "C143": "closed",
+        "C144": "closed",
+        "C145": "closed",
+        "C146": "closed",
+        "C147": "open",
+        "C148": "open",
+        "C149": "open"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": 50828314532,
+        "head_sha": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50828314532"
+      }
     }
   ],
   "reviewed_commits": [
@@ -7989,7 +8093,8 @@
     "aa1137b4",
     "a79fb794",
     "7f7bd905",
-    "6127f8e1"
+    "6127f8e1",
+    "47fc30c9"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
@@ -10267,10 +10372,13 @@
       "minimal_repro": "Replace schema_version 1 with true or 1.0 in the fixed and both candidate manifests. Update the fixed digest in host and summary, candidate.log and both embedded digest records in summary and Cargo logs.",
       "observed": "Both variants pass raw, collect and test-index verification on both hosts. Integer 2 fails. The originals use integer 1.",
       "impact": "Python dictionary equality equates values that are not interchangeable for the Rust u8 schema. Compare the pinned template with type-sensitive equality.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "Both hosts reject true, 1.0, -1, 256 and 2 for each of schema_version and parameters_version after updating all three manifests and their dependent hashes. Both version fields now require the pinned integer in the u8 range.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C138",
@@ -10280,10 +10388,13 @@
       "minimal_repro": "Independently add sorted crti.o despite exists=false, remove libresolv.tbd while retaining http_link_inputs, or add libc.dylib with a digest different from libc.tbd. Rebind identity, success, key paths, cache digests and lengths, and both responses. Also clear http_link_inputs in all manifests while retaining libresolv.tbd and refresh manifest digests as in C137.",
       "observed": "All four pass all three functions on both hosts. A benign additional SDK file passes and ../test fails. The original has crt1.o and libresolv.tbd, no crti.o, crtn.o or competing libc.dylib.",
       "impact": "Join negative and positive probes and the resolver input to inventory in both directions. Distinct files in the same native search tier contradict the recorded unambiguous -lc selection. Do not freeze the SDK count.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "Rebound identity, success, cache paths, sizes, digests and responses. Both hosts reject extra crti.o or crtn.o, missing crt1.o, either libresolv.tbd/HTTP mismatch and a conflicting .dylib for System, c or m. A lower-tier libc.a, another valid SDK file and removal of both resolver references round-trip. Equal digest aliases remain possible, not proven.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C139",
@@ -10293,10 +10404,13 @@
       "minimal_repro": "Give core 65 the Runtime SHA-256 in summary.cores, its case, probe.log and the matching build log. Separately set Runtime bytes to 9 in runtime.json and summary.",
       "observed": "Both pass all three functions on both hosts. One digest then describes a 56875848 B Mach-O and a 35613080 B ar file. The second leaves just one byte beyond the ar magic. The original hashes differ.",
       "impact": "Check size and format by digest and require space for a Runtime archive member. The live probe also checks the header and lipo.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "The core 65/Runtime digest collision and 9 B Runtime are rejected. The original log requires exactly the reviewed 35613080 B arm64 Runtime. A 2 B discrepancy in that record or the new inline build record fails. A matching inline record round-trips. Other digest conflicts are tracked in C147.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C140",
@@ -10306,10 +10420,14 @@
       "minimal_repro": "In separate copies change the applied_content_tree_sha256 prefix in prepare.log from 4f52 to 0f52, the fetched SHA in snapshot.log, Clang identification to 15.0.0, xiao-driver version to 9.9.9, or the 65-root xiao-codegen-llvm compile line to xiao-wrong.",
       "observed": "All five pass all three functions on both hosts. The originals name 6abf4c8c, the pinned observer final_identity, Clang 23.1.7 and both local crates at 0.1.0.",
       "impact": "Compare emitted identities, versions and affected package records across full logs and excerpt ledgers. A locally available commit need not cause a fetch.",
-      "status": "open",
+      "status": "partially_closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "All five REVIEW-49 edits now fail; an empty no-fetch log passes. Still partial: a snapshot.log containing only a fatal Git fetch diagnostic, all six observer Git lines moved after the build, or a CMake CXX check naming /usr/bin/clang++ instead of the pinned keg passes verify(), collect() and test-index verify_archive() on both hosts. Check fatal diagnostics, cross-record order and the emitted compiler paths as well as version strings.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit",
+      "residual_location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:93-122; docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py:154-170"
     },
     {
       "id": "C141",
@@ -10319,10 +10437,13 @@
       "minimal_repro": "Run the imported state() helper on WSL Python 3.14.4 as UID 65534 with an owned cli/tmp containing hidden.ll, hidden.bc and .xiao-obf-stage. Test directory mode 0700, 000 and 0700.",
       "observed": "Residue counts are 3, 0, 3. The middle iterdir raises PermissionError but state() succeeds with residue=[]. This is a collector test, not an observed omission in the GitHub run.",
       "impact": "Path.rglob can silently skip a subtree. Propagate traversal errors or report an incomplete inspection.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "On WSL as UID 65534, mode 0700/000/0700 on a real cli/tmp with three residues yields 3/PermissionError(13)/3 instead of the old 3/0/3. The new state() also raises on an unreadable cache subtree. C149 covers replacement of the expected temporary directory.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C142",
@@ -10332,10 +10453,14 @@
       "minimal_repro": "In an isolated LF checkout remove Cargo --locked and Bun --frozen-lockfile together. Separately make the probe always select core 64 in XIAO_CORE_PATH and change the seal from chmod(0) to chmod(0o700).",
       "observed": "Windows check-contracts.py exits 0 for both trials. Neutralizing the workflow shell calls to probe, cleanup or verify is rejected. The original scripts use both locks, select the per-case core and seal the parent.",
       "impact": "Workflow shell digests do not test delegated Python operations. Exercise build and probe with captured arguments and access checks instead of relying solely on synthetic output.",
-      "status": "open",
+      "status": "partially_closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "The two original combined mutations now fail the Windows self-check and both hosts reject them in check_calls(). Still partial: overriding TMPDIR to work only in case_env, or substituting true for the EXE subprocess, passes the full Windows contract and the call fixture on both hosts. It checks core, request, runtime and CLI argv but not the full effective overrides or actual EXE invocation. The submitted calls themselves use the intended paths.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit",
+      "residual_location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/check-contracts.py:713-748; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:136-149,158,176-178"
     },
     {
       "id": "C143",
@@ -10345,10 +10470,13 @@
       "minimal_repro": "Use a disposable index at 6127f8e1 and checkout-index with core.autocrlf=true on Windows for the workflow, attributes, roots and inventory files. Run the documented self-check, then restore only the workflow with core.autocrlf=false.",
       "observed": "The YAML gains 150 CRLF endings and the contract exits 1 at require_lf. Restoring only the YAML yields exit 0. All 53 roots files are byte-stable and trusted verification passes in the CRLF checkout.",
       "impact": "The roots-local attributes do not cover .github/workflows. Pin LF for this workflow and document refresh for existing checkouts.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "Fresh core.autocrlf=true checkouts on both hosts preserve all 53 batch files. The workflow has 150 CRLFs. Verification and self-check pass; mixed LF/CRLF and lone CR controls fail. The documented checkout-index command restores only the workflow to LF and the self-check still passes. Successful receipt CRLF is rejected.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C144",
@@ -10358,10 +10486,13 @@
       "minimal_repro": "Use the success.json inode for the hit EXE and subsequent rejection snapshots. Separately use that inode for the cache artifact in every populated snapshot. Keep lengths, timestamps and hashes.",
       "observed": "Both pass all three functions on both hosts despite simultaneous sizes 1467024 and 138198. Real snapshots have six distinct inodes each. Unchanged EXE inode on hit fails and new inode with equal mtime passes.",
       "impact": "Record device identity or establish a shared volume and check same-device inode consistency without requiring increasing mtime.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "Both hosts reject reuse of the success.json inode by the hit EXE, cache artifact or cache root; a hit with a different inode and unchanged mtime passes. Simulating a foreign st_dev raises during collection. All five populated historical snapshots have six distinct inodes but no device IDs.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C145",
@@ -10371,10 +10502,13 @@
       "minimal_repro": "Replace the 65-root Cargo completion time 13.47s with 41m 1s, preserving the profile, compilation and core record.",
       "observed": "All three functions accept this on both hosts despite the 40 minute build timeout. Original times are 1m 28s, 13.47s and 1m 41s within the 206 second GitHub build step.",
       "impact": "Check the sequential durations against the outer timeout with allowance for display precision.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "Both hosts reject a 41m 1s completion, zero duration and a combined 2400.01 s. A combined 2400 s passes. The original Cargo times sum to 202.47 s; the workflow still sets 40 minutes for build and 120 minutes for the job.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C146",
@@ -10384,8 +10518,50 @@
       "minimal_repro": "Compare the first-run section, final handoff paragraph and import checklist with the reviewed workflow.",
       "observed": "The first-run section reports push removal but the final handoff still describes a future push and import. The required run URL is absent from the batch README. Its eight local links resolve.",
       "impact": "Label the one-time procedure as historical, register the run URL and distinguish future dispatch from the completed import. The default-branch prerequisite remains tracked under C121.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "assessment": "README and commands link the completed run, distinguish the removed push from conditional recapture, and give the reviewed index and CI context. Both hosts reproduce verify.log from the documented command and from local ZIP extraction. No new GitHub download.",
+      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "reassessed_scope": "commit"
+    },
+    {
+      "id": "C147",
+      "severity": "medium",
+      "type": "core_digest_conflicts_with_known_receipt_material",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:166-179,188-190,260-269,298-302",
+      "minimal_repro": "Replace the core 65 SHA-256 in summary.cores, its case, probe.log and core-65-build.log by the recorded EXE digest. Repeat with the digest of candidate-macos-65.json. Keep all sizes.",
+      "observed": "Both hosts accept both variants through verify(), collect() and test-index verify_archive(). The 56875848 B core now has the same digest as the 1467024 B EXE or the 10496 B JSON candidate. The original index rejects both packages.",
+      "impact": "The new pairwise checks exclude Runtime and the other core but do not reconcile known lengths for an identical digest across materials. Reject contradictory size or format claims, not legitimate aliases.",
+      "status": "open",
+      "discovered_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C148",
+      "severity": "medium",
+      "type": "extra_log_records_lost_at_excerpt_threshold",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py:251-286; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:79-86,124-126,191-199; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/finalize.py:54-56",
+      "minimal_repro": "Append a matching inline Runtime record and then a second record with bytes=35613082 prefixed by ESC[0m. Prepend ordinary LF lines to reach 131072 B, then add one LF at the start. Separately append a conflicting * branch line with 65537 leading spaces to the valid snapshot fetch and use the same sizes.",
+      "observed": "Each 131072 B log fails raw verification. Both 131073 B variants pass raw, packaging and test-index archive verification on both hosts even though the conflicting text is visible in the tail. A lone matching colored Runtime record passes at 131072 B but fails at 131073 B. An uncolored duplicate fails at both sizes.",
+      "impact": "The supplemental scan tests just the first chunk of each line without the complete-log normalization. Use consistent recognition across blocks and the excerpt boundary, keeping original offsets and bytes. The reviewed first run has no excerpts.",
+      "status": "open",
+      "discovered_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C149",
+      "severity": "low",
+      "type": "configured_tmpdir_replacement_skips_residue_scan",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:22-54,125-126,167-170; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py:231-237",
+      "minimal_repro": "In a disposable work directory replace cli/tmp with a same-device symlink to work/real containing a.bc. Call state(cli, cli / \"sub-iterator\"). Repeat on WSL as UID 65534 with hidden.ll, hidden.bc and .xiao-obf-stage.",
+      "observed": "The linked files are reachable through TMPDIR but state() reports no residue on Windows and WSL. The real directory reports its files. WSL rejects a symlink at .xiao-cache. The submitted probe initially creates a real cli/tmp; no evidence of such a replacement in the historical run.",
+      "impact": "lstat avoids following links but never requires the configured temporary root to remain a real directory. Check the expected directory before and after the CLI; fail on disappearance or redirection rather than following an external link.",
+      "status": "open",
+      "discovered_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
       "blocks_acceptance": false,
       "current_blocks": []
     }
@@ -10539,16 +10715,19 @@
     "C134": "closed",
     "C135": "closed",
     "C136": "closed",
-    "C137": "open",
-    "C138": "open",
-    "C139": "open",
-    "C140": "open",
-    "C141": "open",
-    "C142": "open",
-    "C143": "open",
-    "C144": "open",
-    "C145": "open",
-    "C146": "open"
+    "C137": "closed",
+    "C138": "closed",
+    "C139": "closed",
+    "C140": "partially_closed",
+    "C141": "closed",
+    "C142": "partially_closed",
+    "C143": "closed",
+    "C144": "closed",
+    "C145": "closed",
+    "C146": "closed",
+    "C147": "open",
+    "C148": "open",
+    "C149": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -29721,6 +29900,351 @@
     "scope_limits": [
       "The three CLI runs came from GitHub. No independent macOS run, core or EXE rebuild, live runner inspection or syscall trace. EACCES before and after the CLI corroborates the pinned source order.",
       "No macOS exact inventory or lookup admission, general TAPI/system dylib closure, hard whole-build resource guarantee or release authorization. Workspace gates 50811081936 pending backfill."
+    ]
+  },
+  "r8_macos_roots_c137_c146_reassessment": {
+    "review": "23C-REVIEW-50",
+    "date": "2026-12-21",
+    "reviewed_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+    "parent_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+    "evidence_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+    "producing_workflow_head": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+    "producing_snapshot_head": "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26",
+    "branch": "codex/23a-ollvm-probe",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "basis": "The original REVIEW-49 counterexamples are addressed. Close C137-C139, C141 and C143-C146. C140 and C142 remain partially closed for source-log reconciliation and delegated call coverage. Open C147-C149 for digest conflicts, excerpt-only record loss and temporary-directory replacement. All 43 originals match 6127f8e1. Run 50807949487 remains restricted 23C evidence; C121 remains partially closed.",
+    "findings_closed": [
+      "C137",
+      "C138",
+      "C139",
+      "C141",
+      "C143",
+      "C144",
+      "C145",
+      "C146"
+    ],
+    "findings_partially_closed": [
+      "C121",
+      "C140",
+      "C142"
+    ],
+    "findings_opened": [
+      "C147",
+      "C148",
+      "C149"
+    ],
+    "remaining_medium": [
+      "C121",
+      "C140",
+      "C142",
+      "C147",
+      "C148"
+    ],
+    "remaining_low": [
+      "C149"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C115": "closed",
+      "C116": "closed",
+      "C117": "closed",
+      "C118": "closed",
+      "C119": "closed",
+      "C120": "closed",
+      "C121": "partially_closed",
+      "C122": "closed",
+      "C123": "closed",
+      "C124": "closed",
+      "C125": "closed",
+      "C126": "closed",
+      "C127": "closed",
+      "C128": "closed",
+      "C129": "closed",
+      "C130": "closed",
+      "C131": "closed",
+      "C132": "closed",
+      "C133": "closed",
+      "C134": "closed",
+      "C135": "closed",
+      "C136": "closed",
+      "C137": "closed",
+      "C138": "closed",
+      "C139": "closed",
+      "C140": "partially_closed",
+      "C141": "closed",
+      "C142": "partially_closed",
+      "C143": "closed",
+      "C144": "closed",
+      "C145": "closed",
+      "C146": "closed",
+      "C147": "open",
+      "C148": "open",
+      "C149": "open"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": 50828314532,
+      "head_sha": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50828314532"
+    },
+    "assessment": {
+      "C121": "Unchanged dispatch-only workflow. The local origin/main ref 717e17e697390c370d32ddc63f4f074f049bd285 lacks both macOS R8 workflows. No remote recheck or dispatch in this review.",
+      "C137": "Both hosts reject true, 1.0, -1, 256 and 2 for each of schema_version and parameters_version after updating all three manifests and their dependent hashes. Both version fields now require the pinned integer in the u8 range.",
+      "C138": "Rebound identity, success, cache paths, sizes, digests and responses. Both hosts reject extra crti.o or crtn.o, missing crt1.o, either libresolv.tbd/HTTP mismatch and a conflicting .dylib for System, c or m. A lower-tier libc.a, another valid SDK file and removal of both resolver references round-trip. Equal digest aliases remain possible, not proven.",
+      "C139": "The core 65/Runtime digest collision and 9 B Runtime are rejected. The original log requires exactly the reviewed 35613080 B arm64 Runtime. A 2 B discrepancy in that record or the new inline build record fails. A matching inline record round-trips. Other digest conflicts are tracked in C147.",
+      "C140": "All five REVIEW-49 edits now fail; an empty no-fetch log passes. Still partial: a snapshot.log containing only a fatal Git fetch diagnostic, all six observer Git lines moved after the build, or a CMake CXX check naming /usr/bin/clang++ instead of the pinned keg passes verify(), collect() and test-index verify_archive() on both hosts. Check fatal diagnostics, cross-record order and the emitted compiler paths as well as version strings.",
+      "C141": "On WSL as UID 65534, mode 0700/000/0700 on a real cli/tmp with three residues yields 3/PermissionError(13)/3 instead of the old 3/0/3. The new state() also raises on an unreadable cache subtree. C149 covers replacement of the expected temporary directory.",
+      "C142": "The two original combined mutations now fail the Windows self-check and both hosts reject them in check_calls(). Still partial: overriding TMPDIR to work only in case_env, or substituting true for the EXE subprocess, passes the full Windows contract and the call fixture on both hosts. It checks core, request, runtime and CLI argv but not the full effective overrides or actual EXE invocation. The submitted calls themselves use the intended paths.",
+      "C143": "Fresh core.autocrlf=true checkouts on both hosts preserve all 53 batch files. The workflow has 150 CRLFs. Verification and self-check pass; mixed LF/CRLF and lone CR controls fail. The documented checkout-index command restores only the workflow to LF and the self-check still passes. Successful receipt CRLF is rejected.",
+      "C144": "Both hosts reject reuse of the success.json inode by the hit EXE, cache artifact or cache root; a hit with a different inode and unchanged mtime passes. Simulating a foreign st_dev raises during collection. All five populated historical snapshots have six distinct inodes but no device IDs.",
+      "C145": "Both hosts reject a 41m 1s completion, zero duration and a combined 2400.01 s. A combined 2400 s passes. The original Cargo times sum to 202.47 s; the workflow still sets 40 minutes for build and 120 minutes for the job.",
+      "C146": "README and commands link the completed run, distinguish the removed push from conditional recapture, and give the reviewed index and CI context. Both hosts reproduce verify.log from the documented command and from local ZIP extraction. No new GitHub download."
+    },
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/macos-v1",
+      "receipt_tree": "1e43fda9efc7c5f0ee37a170bc6182fb43bc9d87",
+      "identical_tree_at": [
+        "6127f8e1",
+        "47fc30c9"
+      ],
+      "byte_identical_to_git_blobs_on_windows_and_wsl": true,
+      "byte_identical_in_fresh_autocrlf_true_on_both_hosts": true,
+      "receipt_files": 43,
+      "receipt_bytes": 439852,
+      "largest_file": {
+        "path": "success.json",
+        "bytes": 138198
+      },
+      "artifact_index_entries": 42,
+      "raw_file_entries": 39,
+      "index_sha256": "58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6",
+      "all_index_sizes_and_sha256_match": true,
+      "encoding": {
+        "utf8_no_bom_no_cr": true,
+        "nonempty_final_lf": 35,
+        "empty": 6,
+        "single_line_no_final_lf": [
+          "identity.json",
+          "success.json"
+        ]
+      },
+      "file_size_limit_exclusive": 1048576,
+      "batch_files": 53,
+      "batch_bytes": 562322,
+      "non_receipt_files": 10,
+      "non_receipt_bytes": 122470,
+      "changed_inputs": {
+        "files": 8,
+        "bytes": 121602,
+        "python_bytes": 111168,
+        "file_bytes": {
+          "README.md": 5948,
+          "commands.md": 4486,
+          "roots_contract.py": 16980,
+          "verify-macos-roots.py": 26237,
+          "prepare-macos-roots.py": 6316,
+          "probe-macos-roots.py": 9613,
+          "finalize.py": 4980,
+          "check-contracts.py": 47042
+        }
+      },
+      "batch_support_and_workflow_utf8_no_bom_lf_terminated": true,
+      "workflow": ".github/workflows/ollvm-macos-r8-roots.yml",
+      "workflow_bytes": 5597,
+      "workflow_trigger": "workflow_dispatch",
+      "only_other_commit_changes": [
+        "review/README.md",
+        "review/review.json"
+      ],
+      "workflow_inventory_helpers_and_product_unchanged_vs_parent": true
+    },
+    "reruns": {
+      "windows": {
+        "python": "3.12.10",
+        "git": "2.56.1.windows.2",
+        "pyyaml": "6.0.4",
+        "archive_verify_exit": 0,
+        "contract_exit": 0,
+        "python_scripts_compiled": 6
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "git": "2.53.0",
+        "pyyaml": "6.0.3",
+        "archive_verify_exit": 0,
+        "contract_exit": 0,
+        "python_scripts_compiled": 6
+      },
+      "complete": true,
+      "cases": [
+        "roots-64",
+        "roots-64-hit",
+        "roots-65"
+      ],
+      "archive_stdout_matches_verify_log_both_hosts": true,
+      "archive_stdout_bytes": 6538,
+      "raw_verify_function_matches_verification_json_both_hosts": true,
+      "method": "On disposable copies, call verify() with the original CI context, write verification.json and verify.log, collect() with successful outcomes, then verify_archive() with the new test index and original context. Each changed round-trip package failed against the original REVIEW-49 index. No raw runner CLI invocation.",
+      "controls_both_hosts": {
+        "invalid_manifest_versions_rejected": 10,
+        "sdk_negative_controls_rejected": 9,
+        "sdk_positive_controls_round_tripped": 4,
+        "new_device_stat_rejected": true,
+        "large_log_order": [
+          "snapshot",
+          "prepare",
+          "core-65",
+          "runtime"
+        ],
+        "large_log_raw_bytes": [
+          1080133,
+          1150828,
+          1081349,
+          1083967
+        ],
+        "large_log_record_counts": [
+          2,
+          10,
+          4,
+          3
+        ],
+        "excerpt_bytes_each": 131095,
+        "all_raw_sizes_digests_and_record_offsets_match": true,
+        "excerpt_boundary_bytes": [
+          131072,
+          131073
+        ],
+        "wrong_indented_fetch_accepted": [
+          false,
+          true
+        ],
+        "contradictory_colored_runtime_accepted": [
+          false,
+          true
+        ],
+        "only_matching_colored_runtime_accepted": [
+          true,
+          false
+        ],
+        "plain_duplicate_runtime_accepted": [
+          false,
+          false
+        ]
+      },
+      "delegated_call_mutations": {
+        "order": [
+          "remove both locks",
+          "force core 64 and chmod 0700",
+          "override TMPDIR in case_env",
+          "replace EXE command with true"
+        ],
+        "windows_isolated_full_contract_exit": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "check_calls_accepted_on_both_hosts": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "wrong_request_and_missing_runtime_record_rejected": true
+      },
+      "wsl_unprivileged": {
+        "uid": 65534,
+        "tmp_modes": [
+          "0700",
+          "000",
+          "0700"
+        ],
+        "old_residue_counts": [
+          3,
+          0,
+          3
+        ],
+        "new_results": [
+          3,
+          "PermissionError:13",
+          3
+        ],
+        "unreadable_cache_rejected": true,
+        "real_stat_and_scandir_eacces_before_and_after_mock_cli": true,
+        "mode_restored_on_normal_and_exceptional_return": true
+      },
+      "autocrlf_true_both_hosts": {
+        "method": "Disposable shared clones with a fresh index at 47fc30c9; checkout-index for attributes, workflow, roots and inventory.",
+        "identical_batch_files": 53,
+        "workflow_crlf_count": 150,
+        "workflow_bytes": 5747,
+        "archive_verify_exit": 0,
+        "contract_exit": 0,
+        "mixed_eol_exit": 1,
+        "lone_cr_exit": 1,
+        "clean_workflow_status_before_refresh": true,
+        "documented_refresh_restored_lf": true,
+        "refreshed_contract_exit": 0
+      },
+      "documentation": {
+        "readme_local_links_resolved": 8,
+        "commands_local_links": 0,
+        "bash_blocks_syntax_checked": 5,
+        "first_run_command_stdout_matches_both_hosts": true,
+        "local_repacked_zip_extraction_and_verify_exit_both_hosts": 0,
+        "remote_download_or_recapture": false
+      },
+      "local_checks": {
+        "actionlint": {
+          "version": "1.7.7",
+          "exit": 0
+        },
+        "docs_exit": 0,
+        "docs_checked_on": "2026-12-30",
+        "usedocs_exit": 0,
+        "layout_exit": null,
+        "layout_note": "The earlier run finished before the handoff. Its exit code could not be recovered.",
+        "commit_diff_check_exit": 0
+      },
+      "macos_candidate_build_and_cli_recapture": "not_run",
+      "actual_macos_evidence_run": 50807949487
+    },
+    "cleanup": {
+      "historical_runner_work": {
+        "work": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work",
+        "removed": true
+      },
+      "cleanup_step": "success",
+      "runner_live_check": "not_run",
+      "local_temporary_directories_removed": true,
+      "existing_untracked_preserved": [
+        ".codex-tmp/",
+        ".qoderignore"
+      ],
+      "contract_checked_cleanup_confinement_and_idempotence_both_hosts": true
+    },
+    "scope_limits": [
+      "REVIEW-49 supplied the GitHub ZIP digest, trusted index and context. This review compared local Git and worktree bytes, not a new download, live runner or rebuilt macOS binary. The tests do not establish historical traversal completeness or device IDs.",
+      "The findings affect future receipt checks or collection. R8 stays partially closed; macOS exact inventory admission, lookup boundaries and whole-build resource guarantees remain outstanding. Workspace gates 50828314532 pending backfill."
     ]
   }
 }

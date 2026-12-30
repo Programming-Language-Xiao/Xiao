@@ -30,7 +30,7 @@ MIN_RUNTIME_BYTES = 8 + 60 + 32
 # Load the reviewed inventory helpers into a private module for this batch.
 INVENTORY = HERE.with_name("r8-macos-inventory")
 INVENTORY_DIGESTS = {
-    "r8_contract.py": "f326ae3eafb528af8ded59ff02ce402b9f850f040a8d11033522a320d55643b1",
+    "r8_contract.py": "08ced7762297ab4b8f258b55a98010a0719639b82870b7023313d20dcd0c4d6b",
     "probe-macos-r8.py": "78623d1119dcd8c3bea43e24c40a5cc2b857cb38668f6f9cd374d392fad89ce0",
     "verify-macos-r8.py": "13253ca34d7f510628656c1736f74d6e35b2e66aac1d3a9efd1a8820d0518974",
 }
@@ -69,8 +69,13 @@ inventory.LOG_RECORDS = {
     "setup/prepare.log": (*inventory.LOG_RECORDS["setup/prepare.log"],
                           ("observer", rb'\{"commit":'),
                           ("clang", rb"-- The C compiler identification is "),
-                          ("clang++", rb"-- The CXX compiler identification is ")),
+                          ("clang++", rb"-- The CXX compiler identification is "),
+                          ("clang path", rb"-- Check for working C compiler: "),
+                          ("clang++ path", rb"-- Check for working CXX compiler: ")),
 }
+inventory.LOG_ERROR = re.compile(
+    rb"^[ \t]*(?:(?:remote:[ \t]*)?(?:error(?:\[|:)|fatal(?: error)?:)"
+    rb"|![ \t]*\[(?:rejected|remote rejected|remote failure)\])", re.M)
 SOURCE = "setup/source.json"
 ORDER = "setup/root-guard.json"
 RUNTIME = "setup/runtime.json"
@@ -129,8 +134,9 @@ def source_record(repo, archive_digest):
 def expected_source(repo):
     with tempfile.TemporaryFile() as output:
         archive(repo, output)
+        size = os.fstat(output.fileno()).st_size
         output.seek(0)
-        return source_record(repo, hashlib.file_digest(output, "sha256").hexdigest())
+        return source_record(repo, hashlib.file_digest(output, "sha256").hexdigest()), size
 
 
 def guard_source(repo):
@@ -246,44 +252,94 @@ def semantic_name(name):
     return "setup/core-build.log" if name in CORE_LOGS.values() else name
 
 
-# Git records repeat across checkouts. The original Runtime log predates the
-# inline build record. Neither fits the shared scanner's exactly-once rules.
+GIT_FETCH_RECORDS = (b"From ", b"* branch ")
+OBSERVER_GIT_RECORDS = (*GIT_FETCH_RECORDS, b"HEAD is now at ")
+NINJA_PROGRESS = re.compile(rb"\[[0-9]+/[0-9]+\] ")
+
+# These records may repeat or be absent in a successful log.
 EXTRA_RECORDS = {
-    "setup/snapshot.log": (b"From ", b"* branch "),
-    "setup/prepare.log": (b"From ", b"* branch ", b"HEAD is now at "),
+    "setup/snapshot.log": GIT_FETCH_RECORDS,
+    "setup/prepare.log": OBSERVER_GIT_RECORDS,
     "setup/runtime-build.log": (RUNTIME_PREFIX.encode(),),
 }
 
 
 def extra_record(name, line):
-    return line.lstrip().startswith(EXTRA_RECORDS.get(name, ()))
+    line = line.lstrip(b" \t")
+    return line.startswith(EXTRA_RECORDS.get(name, ())) or (
+        name == "setup/prepare.log" and NINJA_PROGRESS.match(line) is not None)
 
 
 def scan_log(path, kind, *, successful):
-    data, entry, records = inventory.scan_log(path, kind, successful=successful)
-    if successful and entry and kind in EXTRA_RECORDS:
-        # Bind additional offsets to the same complete bytes as the primary scan.
-        digest = hashlib.sha256()
-        extra = []
-        with path.open("rb") as handle:
-            start = True
-            while line := handle.readline(inventory.LOG_BLOCK + 1):
-                digest.update(line)
-                if start and extra_record(kind, line):
-                    require(len(line) <= inventory.LOG_BLOCK and len(extra) < 6, f"{kind}: excess source or build records")
-                    extra.append([handle.tell() - len(line), line.decode()])
-                start = line.endswith(b"\n")
-        require(digest.hexdigest() == entry["sha256"], f"{kind}: log changed during scan")
-        entry["records"] = records = sorted(records + extra)
+    data, entry, records = inventory.scan_log(path, kind, successful=successful, additional_record=extra_record)
+    if successful and kind in EXTRA_RECORDS:
+        checked_records(kind, records, legacy=False)
+    if successful and entry is not None:
+        check_visible_records(kind, data, entry)
     return data, entry, records
 
 
 def checked_records(name, records, legacy):
-    base = [row for row in records if not extra_record(name, row[1].encode())]
+    base = [row for row in records if not extra_record(name, inventory.COLOR.sub(b"", row[1].encode()))]
+    if name == "setup/runtime-build.log":
+        require(len(records) - len(base) <= 1, f"{name}: duplicate Runtime build record")
     if len(base) == len(records):
         return inventory.checked_log_records(name, records, legacy)
     inventory.checked_log_records(name, base, legacy)
     return b"".join(line.encode().removesuffix(b"\n") + b"\n" for _, line in records)
+
+
+def check_visible_records(name, data, entry):
+    """Check the retained log bytes against the original offsets in the ledger."""
+    block = inventory.LOG_BLOCK
+    tail_start = entry["bytes"] - block
+    gap_size = tail_start - block
+
+    def context_bytes(field, limit):
+        encoded = entry.get(field, "")
+        require(isinstance(encoded, str) and len(encoded) <= 2 * limit
+                and re.fullmatch(r"(?:[0-9a-f]{2})*", encoded), f"{name}: invalid excerpt {field}")
+        return bytes.fromhex(encoded)
+
+    prefix = context_bytes("tail_prefix", inventory.LOG_PREFIX_LIMIT + 2)
+    require(b"\n" not in prefix and b"\r" not in prefix, f"{name}: invalid excerpt tail prefix")
+    segments = ((0, data[:block], False), (tail_start, data[-block:], True))
+    if "gap" in entry:
+        gap = context_bytes("gap", inventory.LOG_PREFIX_LIMIT)
+        raw = data[:block] + gap + data[-block:]
+        require(not prefix and len(gap) == gap_size and sha_bytes(raw) == entry["sha256"],
+                f"{name}: excerpt gap differs from original log")
+        require_lf(raw, name)
+        reject_keys(raw, name)
+        segments = ((0, raw, True),)
+    elif prefix:
+        require(gap_size > inventory.LOG_PREFIX_LIMIT, f"{name}: invalid excerpt tail prefix")
+    records = {offset: text.encode() for offset, text in entry["records"]}
+    for start, chunk, eof in segments:
+        offset = start
+        lines = chunk.split(b"\n")
+        for index, line in enumerate(lines):
+            if index < len(lines) - 1:
+                line += b"\n"
+            elif not eof or not line:
+                break
+            context = prefix if start == tail_start and index == 0 else b""
+            if context and not inventory.PARTIAL_COLOR.fullmatch(context):
+                # This fragment continues text already checked by the full scan.
+                offset += len(line)
+                continue
+            clean = inventory.COLOR.sub(b"", context + line)
+            if inventory.LOG_ERROR.match(clean):
+                raise ValueError(f"{name}: error diagnostic in log excerpt")
+            if inventory.log_record_kind(name, clean) is not None or extra_record(name, clean):
+                # The tail may start within a recorded line. A visible record
+                # with no matching ledger entry cannot attest a complete scan.
+                known = records.get(offset)
+                if offset == tail_start and known != line:
+                    known = next((raw[tail_start - pos:] for pos, raw in records.items()
+                                  if pos < tail_start < pos + len(raw)), None)
+                require(known == line, f"{name}: semantic log record missing from excerpt ledger")
+            offset += len(line)
 
 
 def context(env):

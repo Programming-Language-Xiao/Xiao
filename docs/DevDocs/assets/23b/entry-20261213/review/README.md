@@ -1887,3 +1887,34 @@ Windows Python 3.12.10 与 WSL Ubuntu 26.04 Python 3.14.4 均用下载索引和�
 相对 `7f7bd905`，仅新增收据 43 件 439,852 B，修改批次 README 和工作流；单件最大 `success.json` 138,198 B。收据均为 UTF-8、无 BOM 或 CR，35 件末尾 LF，6 件空，`identity.json` 与 `success.json` 保留无尾换行的原字节。批次 README 的 8 个本地链接均有效。排除本批目录，`6abf4c8c`、`7f7bd905`、`6127f8e1` 的 assets 共 35,288 个旧条目一致。[清理收据](../../../23c/entry-20261215/r8-macos-roots/macos-v1/cleanup.json) 与 job 步骤均成功，未重访 runner。本地临时目录已清理。
 
 工作流仅移除临时 push 及注释，保留 `workflow_dispatch`，其余字节相同。GitHub 默认分支 `main` 查询库存和本批工作流均返回 404；C121 仍部分关闭，未触发重采。R8 保持 `partially_closed`，macOS 精确库存准入、查找边界与整构建资源仍待证。23D 限文档，23E 阻断，完整 23B、23C 签收和发布授权均为 `false`。[Workspace gates 50811081936](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50811081936) **待回填**。 [结构化复核](review.json)
+
+## 23C-REVIEW-50 · 2026-12-21 · 47fc30c9
+
+**C137–C139、C141、C143–C146 关闭，C140、C142 部分关闭。新增 C147、C148（中）和 C149（低）。** REVIEW-49 原反例均已处理，但来源日志、实际调用和新收据仍有以下缺口。[首跑 50807949487](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50807949487) 的 64 根 miss/hit、65 根拒绝仍只作 23C 受限证据。本轮未重采 macOS、重建二进制或重新下载 GitHub ZIP。
+
+以下收据变更仅在临时副本进行。用首跑 CI 上下文调用 `verify()`，通过后重写两份核验输出，执行 `collect()` 和 `verify_archive()`。后者使用新测试索引。**所有变更后的测试包都被首跑受信索引拒绝。**
+
+- **C140（中，部分关闭）· 来源日志仍可与成功结论矛盾。** 原来的 observer 树、fetch SHA、Clang 和 driver 版本、codegen 编译行五组反例均被拒绝，无 fetch 的空日志通过。但将 `snapshot.log` 换为仅一行 `fatal: fetch failed`，或将两组 observer 的六条 Git 记录整体移到构建后，或只把 CMake 的 CXX 路径改成 `/usr/bin/clang++`，两端三步仍通过。需区分空日志和失败诊断，并对账跨记录顺序和编译器路径。[核验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L93) · [固定配方](../prepare-macos-product.py#L154)
+- **C142（中，部分关闭）· 合同未核对实际临时目录和 EXE 命令。** Windows 隔离检出删除两项锁参数、固定 core 64 并改封锁为 `0700` 两组自检均退出 1。但仅在 `case_env` 将 `TMPDIR` 覆盖为 `work`，或将 EXE 调用换为 `true`，完整自检均退出 0。两端 `check_calls()` 对四组的判定一致。前者使临时文件可能落在扫描范围外，后者未执行待验 EXE。当前脚本调用正确；应核对实际环境及运行命令。此处是自检缺口，真实收据仍要求输出 `1\n`。[调用夹具](../../../23c/entry-20261215/r8-macos-roots/check-contracts.py#L713) · [探针](../../../23c/entry-20261215/r8-macos-roots/probe-macos-roots.py#L158)
+- **C147（中）· 相同摘要仍可对应不同尺寸的物料。** 将 65 根 core 的摘要在 `summary.json`、`probe.log` 和构建日志同步换成 EXE 或其候选 JSON 的摘要，保留各自尺寸。两端三步均接受 56,875,848 B 的 core 与 1,467,024 B 的 EXE 或 10,496 B 的 JSON 共用摘要。应按摘要对账已知尺寸和格式。[物料核验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L166) · [EXE 核验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L298)
+- **C148（中）· 日志多 1 B 后漏记矛盾记录。** 在正确 Runtime 内联记录后追加带 `ESC[0m` 前缀的 35,613,082 B 记录；另一组在原 fetch 后追加缩进 65,537 个空格的错误 `* branch` 行。用普通行在开头补到 131,072 B，两组均被拒绝。再加一个 LF，两端三步均通过，尾部摘录仍能看见矛盾内容。仅有一条带颜色的正确 Runtime 记录时结果相反。补扫应与整日志使用一致的去色和跨块识别规则。首跑无摘录。[补扫](../../../23c/entry-20261215/r8-macos-roots/roots_contract.py#L262) · [回验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L79) · [打包](../../../23c/entry-20261215/r8-macos-roots/finalize.py#L54)
+- **C149（低）· 指定临时目录被换为链接时漏扫。** 两端用指向同卷 `work/real` 的目录符号链接代替 `cli/tmp`，`tmp/a.bc` 可读而 `state()` 返回空残留。WSL 非特权对照中 `.ll`、`.bc`、`.xiao-obf-stage` 三项在实目录均可见，链接时均不可见。建议前后确认指定目录仍为真实目录，缺失或被重定向即中止。首跑没有证据表明发生过替换。[采集扫描](../../../23c/entry-20261215/r8-macos-roots/probe-macos-roots.py#L22) · [TMPDIR](../../../23c/entry-20261215/r8-macos-roots/roots_contract.py#L231)
+
+| 关闭项 | 复核依据 |
+| --- | --- |
+| C137 | 同步三份清单及关联摘要，`schema_version`、`parameters_version` 各改为 `true`、`1.0`、`-1`、`256`、`2`，两端全部拒绝。[整数约束](../../../23c/entry-20261215/r8-macos-roots/roots_contract.py#L189) |
+| C138 | 重算身份、响应和缓存链后，三个启动对象、HTTP 输入双向矛盾及三个同级库摘要冲突均被拒绝。合法增项、低优先级 `libc.a`、同摘要别名和同时移除两侧 resolver 记录均通过。同摘要不能证明规范路径相同。[SDK 对账](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L248) |
+| C139 | core 65 复用 Runtime 摘要、9 B 的 Runtime、与原日志绑定值或新内联记录相差 2 B 的尺寸均被拒绝。原件与匹配的新内联记录通过。[构建](../../../23c/entry-20261215/r8-macos-roots/prepare-macos-roots.py#L113) · [核验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L182) |
+| C141 | WSL UID 65534 下，实目录权限 `0700 / 000 / 0700`，旧扫描结果为 3 / 0 / 3 项，新扫描为 3 / `PermissionError(13)` / 3。不可读缓存子目录也中止。模拟 CLI 正常返回或抛错后，封锁目录均恢复 `0700`。 |
+| C143 | 两端以 `core.autocrlf=true` 独立检出属性、工作流和两个批次。roots 53 件字节不变，YAML 从 5,597 B 变为 5,747 B（150 个 CRLF），归档与自检通过。混合行尾和孤立 CR 自检退出 1。确认工作流干净后按文档仅刷新该文件，恢复 LF，自检仍通过。成功收据仍拒绝 CRLF。[刷新步骤](../../../23c/entry-20261215/r8-macos-roots/commands.md#本地检查) |
+| C144 | hit EXE、缓存 artifact 或缓存根复用 `success.json` 的 inode 均被拒绝；换 inode 保持 mtime 通过。模拟跨设备节点会中止采集。首跑 5 份非空快照各有 6 个不同 inode，未记录设备号。[快照](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L298) |
+| C145 | 单段 `41m 1s`、零用时和合计 2,400.01 s 被拒绝，合计 2,400 s 通过。原件合计 202.47 s，构建和 job 限时分别为 40 和 120 分钟。[用时核验](../../../23c/entry-20261215/r8-macos-roots/verify-macos-roots.py#L135) |
+| C146 | 批次说明和命令均登记首跑 URL、已撤 push 和后续重采条件。8 个本地链接有效，5 段 Bash 通过语法检查，首跑参数与 REVIEW-49 一致。两端用本地重打的 ZIP 实跑提取和回验命令均通过。[批次说明](../../../23c/entry-20261215/r8-macos-roots/README.md) · [首跑回验命令](../../../23c/entry-20261215/r8-macos-roots/commands.md#首跑回验已结束) |
+
+Windows Python 3.12.10 和 WSL Ubuntu-26.04 Python 3.14.4 实跑 `verify-macos-roots.py`、`check-contracts.py` 均退出 0。归档 `complete=true`，三例齐全，stdout 与 [verify.log](../../../23c/entry-20261215/r8-macos-roots/macos-v1/verify.log) 逐字节一致，`verify()` 与 `verification.json` 一致。两端各编译检查 6 份 Python；快照、prepare、core 65、Runtime 四份超过 1 MiB 的普通长日志分别保留 2、10、4、3 条记录，摘要和偏移匹配，摘录各 131,095 B。
+
+`6127f8e1` 与 `47fc30c9` 的 `macos-v1` 树均为 `1e43fda9`。43 件共 **439,852 B**，最大 `success.json` **138,198 B**，两端与 Git 原件逐字节一致。[索引](../../../23c/entry-20261215/r8-macos-roots/macos-v1/index.json) SHA-256 `58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6`，42 项尺寸和摘要全匹配。35 件末尾 LF、6 件为空，`identity.json`、`success.json` 无尾换行；全部 UTF-8、无 BOM 和 CR。批次 53 件共 562,322 B，变更的 6 份脚本和 2 份文档共 121,602 B，最大 `check-contracts.py` 47,042 B，均为 LF。[清理收据](../../../23c/entry-20261215/r8-macos-roots/macos-v1/cleanup.json) 为 `removed=true`，未重访 runner；两端临时检出、夹具和编译产物已清理。
+
+2026-12-30 修正两处标题锚点后，`check:docs` 通过。此前 `check:usedocs` 和 `actionlint` 通过。`check:layout` 已执行，续接时无法取回退出码。
+
+工作流与父版相同，仅 `workflow_dispatch`。本地 `origin/main`（`717e17e6`）仍缺两个 macOS R8 工作流，C121 仍部分关闭。R8 保持 `partially_closed`，macOS 精确库存准入、查找边界和整构建资源仍待证。23D 限文档，23E 阻断，完整 23B、23C 签收及发布授权均为 `false`。[Workspace gates 50828314532](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50828314532) **待回填**。 [结构化复核](review.json)

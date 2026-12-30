@@ -6,9 +6,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from functools import cache
 from pathlib import Path
+from runpy import run_path
 
-from roots_contract import (BATCH, DATA, FILE_LIMIT, HEAD, LOGS, STEPS, bounded, check_context, context,
+from roots_contract import (BATCH, DATA, FILE_LIMIT, HEAD, HERE, LOGS, STEPS, bounded, check_context, context,
                             fingerprint, isolated_work, json_bytes, load, receipt_file, reject_keys, require,
                             require_lf, require_unoptimized, runner_root, scan_log, semantic_name, sha_bytes, write)
 
@@ -27,7 +29,12 @@ def cleanup(root):
         write(root / "receipt/cleanup.json", {"work": str(work), "removed": not os.path.lexists(work)})
 
 
-def pack(root, ci_context, outcomes, *, successful, pack_error=False):
+@cache
+def receipt_verifier():
+    return run_path(str(HERE / "verify-macos-roots.py"))["verify"]
+
+
+def pack(root, repo, ci_context, outcomes, *, successful, pack_error=False):
     receipt = root / "receipt"
     index, raw_files, omitted, excerpts = {}, {}, {}, {}
     with tempfile.TemporaryDirectory(prefix="r8-roots-bundle-", dir=root) as temporary:
@@ -72,6 +79,8 @@ def pack(root, ci_context, outcomes, *, successful, pack_error=False):
             require(verification["complete"] is True and verification["context"] == ci_context
                     and verification["raw_files"] == raw_files and verification["log_excerpts"] == excerpts
                     and load(staging / "verify.log") == verification, "verified contents differ from the files being archived")
+            require(receipt_verifier()(staging, repo, ci_context, archived_excerpts=excerpts) == verification,
+                    "staged receipt differs from verification result")
         ci = ci_context | {"batch": BATCH, "source_commit": HEAD, "outcomes": outcomes, "pack_error": pack_error,
                            "omitted": omitted, "log_excerpts": excerpts}
         stage("ci.json", json_bytes(ci))
@@ -89,12 +98,12 @@ def collect(root, repo, env):
     if all(outcome == "success" for outcome in outcomes.values()):
         try:
             check_context(ci, repo)
-            pack(root, ci, outcomes, successful=True)
+            pack(root, repo, ci, outcomes, successful=True)
         except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
-            pack(root, ci, outcomes, successful=False, pack_error=True)
+            pack(root, repo, ci, outcomes, successful=False, pack_error=True)
             raise
     else:
-        pack(root, ci, outcomes, successful=False)
+        pack(root, repo, ci, outcomes, successful=False)
 
 
 def main():

@@ -232,7 +232,7 @@ def fixture(root, verifier, *, manifest_change=None, sdk_change=None):
     def translated(name):
         return prior(name).replace(str(PurePosixPath(old_work).parent).encode(), str(MAC_ROOT).encode())
 
-    _, source, guard = verifier.pinned_source(REPO)
+    _, source, guard, _, _ = verifier.pinned_source(REPO)
     write(receipt / SOURCE, source)
     write(receipt / ORDER, guard)
     (receipt / "setup/snapshot.log").write_bytes(b"")  # The source commit already exists locally.
@@ -594,6 +594,130 @@ def check_logs(root, receipt, verify, ci):
         reject(lambda: verify.verify(trial, REPO, ci), expected)
 
 
+def check_review50_receipts(root, verify):
+    original = HERE / "macos-v1"
+    original_index = "58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6"
+    original_result = load(original / "verification.json")
+    ci = original_result["context"]
+    trusted = {key: ci[key] for key in TRUSTED_FIELDS}
+    require(verify.verify(original, REPO, ci) == original_result
+            and verify.verify_archive(original, REPO, original_index, trusted) == original_result,
+            "first-run receipt changed")
+
+    def counterexample(label, changes, expected, scan_error=None):
+        trial = copy_receipt(root, original, label)
+        receipt = trial / "receipt"
+        result = load(receipt / "verification.json")
+        archived = {}
+        for name, data in changes.items():
+            (receipt / name).write_bytes(data)
+            result["raw_files"][name] = fingerprint(data)
+            if len(data) > LOG_LIMIT:
+                # Reproduce an excerpt from an older scanner which omitted
+                # the conflicting line. The index and all receipts agree.
+                clip, entry, records = inventory.scan_log(receipt / name, name, successful=True,
+                                                          additional_record=lambda _name, _line: False)
+                if name == snapshot:
+                    for line in fetch.splitlines(keepends=True):
+                        records.append([data.index(line), line.decode()])
+                elif name == runtime_log:
+                    records.append([data.index(record), record.decode()])
+                entry["records"] = sorted(records)
+                result["log_excerpts"][name] = entry
+                archived[name] = clip
+
+        for name in ("verification.json", "verify.log"):
+            write(receipt / name, result)
+        reject(lambda: verify.verify(receipt, REPO, ci), scan_error or expected)
+        reject(lambda: collect(trial, REPO, env_for(ci)), scan_error or expected)
+        require(load(trial / "upload/ci.json")["pack_error"] is True, "failed receipt packaging")
+
+        for name, data in archived.items():
+            (receipt / name).write_bytes(data)
+        edit(receipt / "ci.json", lambda meta: meta.update(log_excerpts=result["log_excerpts"]))
+        write(receipt / "index.json", {name: fingerprint((receipt / name).read_bytes()) for name in ARCHIVE_FILES})
+        reject(lambda: archive_verify(verify, receipt, ci), expected)
+        reject(lambda: verify.verify_archive(receipt, REPO, original_index, trusted), "trusted archive index digest")
+
+    snapshot = "setup/snapshot.log"
+    prepare = "setup/prepare.log"
+    prep_bytes = (original / prepare).read_bytes()
+    git_rows = tuple(line for line in prep_bytes.splitlines(keepends=True)
+                     if line.lstrip().startswith((b"From ", b"* branch ", b"HEAD is now at ")))
+    require(len(git_rows) == 6, "observer fixture Git rows")
+    late = b"".join(line for line in prep_bytes.splitlines(keepends=True) if line not in git_rows) + b"".join(git_rows)
+    counterexample("fatal-fetch", {snapshot: b"fatal: fetch failed\n"}, "error diagnostic")
+    counterexample("late-observer", {prepare: late}, "observer source/build record order")
+    for tool in (b"clang", b"clang++"):
+        original_path = b"/opt/homebrew/Cellar/llvm/23.1.7_1/bin/" + tool + b" - skipped"
+        require(original_path in prep_bytes, "CMake fixture compiler path")
+        counterexample("cmake-" + tool.decode(), {prepare: prep_bytes.replace(original_path,
+                       b"/usr/bin/" + tool + b" - skipped", 1)}, "Clang compiler path")
+
+    core = load(original / "summary.json")["cores"]["65"]
+    for name, digest, size in (
+        ("exe", original_result["exe_sha256"], None),
+        ("candidate", sha(original / CANDIDATES["65"]), None),
+        ("same-size-json", sha(original / "identity.json"), (original / "identity.json").stat().st_size),
+    ):
+        changes = {}
+        for path in ("summary.json", "probe.log", CORE_LOGS["65"]):
+            data = (original / path).read_bytes().replace(core["sha256"].encode(), digest.encode())
+            if size is not None and path == "summary.json":
+                changed = parse_json(data)
+                changed["cores"]["65"]["bytes"] = size
+                data = json_bytes(changed)
+            elif size is not None and path == CORE_LOGS["65"]:
+                data = data.replace(f'"bytes": {core["bytes"]}'.encode(), f'"bytes": {size}'.encode(), 1)
+            changes[path] = data
+        counterexample("core-as-" + name, changes, "material digest has conflicting size or format")
+
+    runtime_log = "setup/runtime-build.log"
+    inline = b"R8 Runtime build: "
+    runtime = load(original / RUNTIME)
+    record = inline + json.dumps(runtime).encode() + b"\n"
+    conflict = inline + json.dumps(runtime | {"bytes": runtime["bytes"] + 2}).encode() + b"\n"
+    cargo = (original / runtime_log).read_bytes()
+    fetch = (original / snapshot).read_bytes()
+    bad_branch = b" " * (inventory.LOG_BLOCK + 1) + b"* branch " + b"f" * 40 + b" -> FETCH_HEAD\n"
+
+    def padded(data, size):
+        lines, rest = divmod(LOG_LIMIT - len(data), len(b"progress\n"))
+        require(lines >= 0, "log boundary fixture length")
+        return b"\n" * (rest + size - LOG_LIMIT) + b"progress\n" * lines + data
+
+    for size in (LOG_LIMIT, LOG_LIMIT + 1):
+        for label, suffix in (("colored", b"\x1b[0m" + conflict), ("plain", conflict)):
+            counterexample(f"duplicate-{label}-{size}", {runtime_log: padded(cargo + record + suffix, size)},
+                           "Runtime build record" if size == LOG_LIMIT else "semantic log record missing from excerpt ledger",
+                           "Runtime build record")
+        counterexample(f"long-branch-{size}", {snapshot: padded(fetch + bad_branch, size)},
+                       "oversized semantic log line" if size == LOG_LIMIT else "semantic log record missing from excerpt ledger",
+                       "oversized semantic log line")
+        valid = copy_receipt(root, original, f"colored-runtime-{size}")
+        path = valid / "receipt" / runtime_log
+        colored = b"\x1b[0m" + record
+        data = padded(cargo + colored, size)
+        path.write_bytes(data)
+        _, result = verify_and_pack(valid, verify, ci)
+        if size > LOG_LIMIT:
+            entry = result["log_excerpts"][runtime_log]
+            require([data.index(colored), colored.decode()] in entry["records"], "Runtime log record bytes or offset")
+
+    # A cut can expose record-like text that is within a single ordinary line.
+    block = inventory.LOG_BLOCK
+    continuation = bad_branch.lstrip(b" ")
+    tail = continuation + b"\n" * (block - len(continuation))
+    for size in (LOG_LIMIT, LOG_LIMIT + 1, LOG_LIMIT + block):
+        valid = copy_receipt(root, original, f"progress-tail-{size}")
+        progress = b"progress ".ljust(size - block - len(fetch), b"x")
+        (valid / "receipt" / snapshot).write_bytes(fetch + progress + tail)
+        bundle, _ = verify_and_pack(valid, verify, ci)
+        if size == LOG_LIMIT + 1:
+            break_archive(bundle, "ci.json", lambda meta: meta["log_excerpts"][snapshot].update(gap="0a"))
+            reject(lambda: archive_verify(verify, bundle, ci), "excerpt gap differs from original log")
+
+
 def check_archives(root, receipt, verify, ci):
     good = copy_receipt(root, receipt, "success")
     (good / "receipt/setup/extra.txt").write_bytes(b"excluded\n")
@@ -701,6 +825,23 @@ def check_calls(root, receipt, prepare, probe):
     parent = work / "roots"
     original = parent.stat().st_mode & 0o777
     first = parent / "00"
+    cli = work / "cli"
+    tools = {item["role"]: item["path"] for item in load(setup / FIXED)["files"]}
+    ambient = os.environ | {"TMPDIR": str(work), "XIAO_HOME": str(work), "XIAO_UNEXPECTED": "ambient"}
+    expected_env = {key: value for key, value in ambient.items() if not key.startswith("XIAO_")} | {
+        "TMPDIR": str(cli / "tmp"), "XIAO_HOME": str(cli / "home"),
+        "XIAO_GLOBAL_CONFIG": str(cli / "home/config.xiao"),
+        "XIAO_STDLIB_ROOT": str(source / "stdlib"),
+        "XIAO_RUNTIME_LIBRARY": str(target / "release/libxiao_runtime.a"),
+        "XIAO_CLANG": tools["clang"], "XIAO_LLVM_AS": tools["llvm-as"],
+        "XIAO_LLC": tools["llc"], "XIAO_OPT": tools["opt"],
+        "XIAO_R8_MACOS_ROOTS_SOURCE": str(source), "NO_COLOR": "1",
+        "PATH": str(Path(tools["opt"]).parent) + os.pathsep + ambient["PATH"],
+    }
+
+    def check_env(env, case):
+        actual = {key: value for key, value in env.items() if key != "XIAO_CORE_PATH"}
+        require(actual == expected_env | {REQUEST_ENV: request_id(work, case)}, "actual CLI or EXE overrides")
 
     def guarded(operation):
         def access(path, *args, **kwargs):
@@ -713,12 +854,11 @@ def check_calls(root, receipt, prepare, probe):
     def cli_process(prefix, argv, cli, env):
         case = prefix.name
         events.append(("CLI", case, env["XIAO_CORE_PATH"]))
+        check_env(env, case)
         require(cli == work / "cli" and argv == [
             "bun", "--preload", str(work / "request-id.ts"), str(source / "cli/ts/src/main.ts"),
             "build", "sub-iterator.xiao", "-o", "sub-iterator", "-O0", "-sub", "--obf-seed", "1", "--json",
-        ] and env[REQUEST_ENV] == request_id(work, case)
-            and env["XIAO_RUNTIME_LIBRARY"] == str(target / "release/libxiao_runtime.a"),
-            "actual CLI arguments, Runtime or request")
+        ], "actual CLI arguments")
         if case != "roots-65":
             payload = b"{}"
             key = sha_bytes(payload)
@@ -730,8 +870,24 @@ def check_calls(root, receipt, prepare, probe):
             (entry / "artifact").write_bytes(binary)
         return {"exit": 2 if case == "roots-65" else 0, "seconds": 1, "timed_out": False, "rss_peak_bytes": 1024}
 
+    exe_cases = []
+
+    def exe_process(argv, *, cwd, env, stdout, stderr, timeout):
+        case = Path(stdout.name).name.removesuffix(".run.stdout.log")
+        prefix = setup / "cases" / case
+        require(argv == [cli / "sub-iterator"] and cwd == cli and timeout == 15
+                and Path(stdout.name) == prefix.with_suffix(".run.stdout.log")
+                and Path(stderr.name) == prefix.with_suffix(".run.stderr.log"), "actual EXE invocation")
+        check_env(env, case)
+        require(env["XIAO_CORE_PATH"] == str(work / "cores" / CASES[case] / "xiao-core"),
+                "actual CLI core selection or access control")
+        exe_cases.append(case)
+        stdout.write(b"1\n")
+        return subprocess.CompletedProcess(argv, 0)
+
     with (patch.object(subprocess, "check_output", side_effect=[str(source), "arm64\n"]),
-          patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0)),
+          patch.object(subprocess, "run", side_effect=exe_process),
+          patch.dict(os.environ, ambient, clear=True),
           patch.object(shutil, "which", return_value="bun"),
           patch.object(probe.inventory_probe, "check_materials"),
           patch.object(probe.inventory_probe, "cli_run", side_effect=cli_process),
@@ -741,6 +897,9 @@ def check_calls(root, receipt, prepare, probe):
           patch.object(Path, "chmod", autospec=True, side_effect=lambda p, mode: events.append((p, mode))),
           patch.object(sys, "stdout")):
         probe.probe(root)
+    require(exe_cases == list(CASES) and all(
+        (setup / "cases" / f"{case}.run.stdout.log").read_bytes() == b"1\n" for case in CASES),
+        "actual EXE invocation or stdout")
     core64, core65 = (str(work / "cores" / profile / "xiao-core") for profile in ("64", "65"))
     denied = [("stat", first), ("scandir", first)]
     require(events == [("CLI", "roots-64", core64), ("CLI", "roots-64-hit", core64),
@@ -760,6 +919,11 @@ def check_call_cases(root, receipt):
     )):
         reject(lambda: check_calls(root / f"probe-{index}", receipt, script(prepare), script(probe, change)),
                "actual CLI core selection or access control")
+    for label, change, expected in (
+        ("tmpdir", ('REQUEST_ENV: req}', 'REQUEST_ENV: req, "TMPDIR": str(work)}'), "actual CLI or EXE overrides"),
+        ("exe", ('subprocess.run([output],', 'subprocess.run(["true"],'), "actual EXE invocation"),
+    ):
+        reject(lambda: check_calls(root / f"probe-{label}", receipt, script(prepare), script(probe, change)), expected)
 
 
 def check_residue_scan(root):
@@ -785,6 +949,24 @@ def check_residue_scan(root):
             require("denied cli/tmp" in str(error), "expected traversal error")
         else:
             raise ValueError("accepted unreadable cli/tmp as empty")
+
+    real = root / "real-tmp"
+    tmp.rename(real)
+    try:
+        tmp.symlink_to(real, target_is_directory=True)
+    except OSError as error:
+        if os.name != "nt" or error.winerror != 1314:
+            raise
+        accepted(run(["cmd.exe", "/d", "/c", "mklink", "/J", str(tmp), str(real)]))
+    try:
+        require((tmp / "x.bc").is_file() and real.stat().st_dev == cli.stat().st_dev,
+                "same-device temporary-directory replacement")
+        reject(lambda: probe.state(cli, output), "CLI temporary directory")
+    finally:
+        tmp.rmdir() if tmp.is_junction() else tmp.unlink()
+    reject(lambda: probe.state(cli, output), "CLI temporary directory")
+    tmp.touch()
+    reject(lambda: probe.state(cli, output), "CLI temporary directory")
 
 
 def check_cleanup(root, ci):
@@ -856,12 +1038,13 @@ def main():
         check_materials_and_nodes(root, receipt, verify, ci)
         check_source_and_build_logs(root, receipt, verify, ci)
         check_logs(root, receipt, verify, ci)
+        check_review50_receipts(root, verify)
         check_archives(root, receipt, verify, ci)
         check_residue_scan(root)
         check_call_cases(root, receipt)
         check_cleanup(root, ci)
         check_entrypoints(root)
-    print("23C-R8-MACOS-ROOTS contract passed (C137-C146, synthetic receipts, no macOS CLI run)")
+    print("23C-R8-MACOS-ROOTS contract passed (REVIEW-49 and REVIEW-50, no new macOS CLI run)")
 
 
 if __name__ == "__main__":

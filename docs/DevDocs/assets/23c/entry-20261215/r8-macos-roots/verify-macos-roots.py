@@ -14,10 +14,12 @@ sys.dont_write_bytecode = True
 
 from roots_contract import (ARCHIVE_FILES, BATCH, BUILD_MINUTES, CANDIDATE_LOG, CANDIDATES, CASES, CLI_TIMEOUT,
                             CONTEXT_ENV, CORE_BUILD_PREFIX, CORE_LOGS, DATA, DENIED, DOMAIN,
-                            FIXED, HEAD, HERE, JOB_MINUTES, LOGS, LOG_LIMIT, MANIFEST, MIN_RUNTIME_BYTES, ORDER,
+                            FIXED, HEAD, HERE, JOB_MINUTES, LOGS, LOG_LIMIT, MANIFEST, MIN_RUNTIME_BYTES, NINJA_PROGRESS,
+                            OBSERVER_GIT_RECORDS, ORDER, SAMPLE,
                             PIPELINE, POLICY, PRELOAD, PROFILES, REPO, REPOSITORY, RSS_INTERVAL, RUNTIME,
                             RUNTIME_PREFIX, SCHEMA, SOURCE, STEPS, TARGET, TRUSTED_FIELDS,
-                            bounded, check_context, check_manifest, checked_records, cli_argv, common_overrides, context,
+                            bounded, check_context, check_manifest, check_visible_records, checked_records, cli_argv,
+                            common_overrides, context,
                             core_path, expected_source, extra_record, fingerprint, fixture_paths, git_blob, guard_source,
                             inventory, inventory_module, is_absolute_path, is_sha, json_bytes, load,
                             matches_run, parse_json, progress, receipt_file, request_id, require,
@@ -34,7 +36,14 @@ FIRST_RUNTIME_LOG_SHA256 = "9e75509030af6da088ff293c012e7dd75743bfa4bbf2125c70bf
 
 @cache
 def pinned_source(repo):
-    return parse_json(git_blob(repo, MANIFEST)), expected_source(repo), guard_source(repo)
+    template = git_blob(repo, MANIFEST)
+    source, archive_size = expected_source(repo)
+    guard = guard_source(repo)
+    inputs = {MANIFEST: fingerprint(template), SAMPLE: fingerprint(git_blob(repo, SAMPLE))}
+    for role in ("inputs", "tools", "build"):
+        path = guard[role]["path"]
+        inputs[path] = fingerprint(git_blob(repo, path))
+    return parse_json(template), source, guard, inputs, archive_size
 
 
 def check_artifact(receipt, trusted_index):
@@ -79,7 +88,10 @@ def read_logs(receipt, archived_excerpts):
         if archived_excerpts is not None and name in archived_excerpts:
             entry = archived_excerpts[name]
             data = bounded(path)
-            logs[name] = checks.check_excerpt(kind, data, entry, legacy=False)
+            require(isinstance(entry, dict), f"{name}: invalid excerpt ledger")
+            base_entry = {key: value for key, value in entry.items() if key not in ("gap", "tail_prefix")}
+            logs[name] = checks.check_excerpt(kind, data, base_entry, legacy=False)
+            check_visible_records(kind, data, entry)
         else:
             data, entry, records = scan_log(path, kind, successful=True)
             require(entry is None or archived_excerpts is None, f"{name}: unindexed log excerpt")
@@ -90,36 +102,46 @@ def read_logs(receipt, archived_excerpts):
     return logs, excerpts, digests
 
 
-def check_source_logs(logs, receipt, work, fixed):
-    def git_lines(name):
-        return [line.decode().split() for line in logs[name].splitlines() if extra_record(name, line)]
-
-    snapshot = git_lines("setup/snapshot.log")
+def check_source_logs(logs, receipt, work, fixed, clang):
+    snapshot = [line.decode().split() for line in inventory.COLOR.sub(b"", logs["setup/snapshot.log"]).splitlines()
+                if extra_record("setup/snapshot.log", line)]
     require(not snapshot or snapshot == [["From", f"https://github.com/{REPOSITORY}"],
             ["*", "branch", HEAD, "->", "FETCH_HEAD"]], "snapshot fetch origin or commit")
     commit = fixed["source_commit"]
-    lines = git_lines("setup/prepare.log")
-    require(len(lines) == 6, "observer fetch and checkout count")
+    name = "setup/prepare.log"
+    prepare = [line.lstrip(b" \t") for line in inventory.COLOR.sub(b"", logs[name]).splitlines()]
+    git_rows = [(i, line.decode().split()) for i, line in enumerate(prepare) if line.startswith(OBSERVER_GIT_RECORDS)]
+    require(len(git_rows) == 6, "observer fetch and checkout count")
     for offset, source in ((0, "https://github.com/und3ath/xollvm"), (3, str(work / "prepare-work/fixed-source"))):
-        origin, fetch, checkout = lines[offset:offset + 3]
+        origin, fetch, checkout = (line for _, line in git_rows[offset:offset + 3])
         require(origin == ["From", source] and fetch == ["*", "branch", commit, "->", "FETCH_HEAD"]
                 and checkout[:4] == ["HEAD", "is", "now", "at"] and len(checkout) >= 5
                 and len(checkout[4]) >= 7 and commit.startswith(checkout[4]), "observer fetch or checkout")
-    prepare = logs["setup/prepare.log"].splitlines()
-    records = [parse_json(line) for line in prepare if line.startswith(b'{"commit":')]
+    positions = {kind: i for i, line in enumerate(prepare)
+                 if (kind := inventory.log_record_kind(name, line)) is not None}
+    first_build = next((i for i, line in enumerate(prepare) if NINJA_PROGRESS.match(line)), -1)
+    require(positions["startup"] < git_rows[0][0] <= git_rows[-1][0] < positions["observer"]
+            < positions["clang"] < positions["clang++"] < positions["clang path"]
+            < positions["clang++ path"] < first_build, "observer source/build record order")
+    record = parse_json(prepare[positions["observer"]])
     patches = [{"path": name, "archived_sha256": digest, "lf_application_sha256": digest}
                for name, digest in zip(("xollvm-cmake.patch", "xollvm-observation.patch"), fixed["patches"], strict=True)]
-    same(records, [{
+    same(record, {
         "commit": commit, "patches": patches, "strict_apply": True, "ignore_whitespace": False,
         "checkout": "git init; core.autocrlf=false; core.eol=lf; fetch fixed commit; checkout --detach FETCH_HEAD",
         "lf_tree_sha256": "33ee3d779686e2b990aa184ae548b53a61de541bc01e4f84777bfb0e627babeb",
         "final_materialization": "explicit CRLF for unchanged files including CMake, LF for six observation files; "
                                  "after strict LF patch application",
         "final_identity": load(receipt / "setup/source-identity.json"),
-    }], "observer materialization or source identity")
-    for lang in ("C", "CXX"):
-        require(f"-- The {lang} compiler identification is Clang {fixed['llvm']}".encode() in prepare,
+    }, "observer materialization or source identity")
+    compiler_dir = PurePosixPath(clang).parent
+    for lang, kind in (("C", "clang"), ("CXX", "clang++")):
+        require(prepare[positions[kind]] == f"-- The {lang} compiler identification is Clang {fixed['llvm']}".encode(),
                 f"observer {lang} Clang version")
+        prefix = f"-- Check for working {lang} compiler: ".encode()
+        path, _, status = prepare[positions[kind + " path"]].removeprefix(prefix).rpartition(b" - ")
+        require(path == str(compiler_dir / kind).encode() and status in (b"skipped", b"works"),
+                f"observer {lang} Clang compiler path")
 
 
 def check_build_log(log, work, package, profile):
@@ -142,7 +164,7 @@ def check_build_log(log, work, package, profile):
 
 
 def check_inputs(receipt, repo, summary, work, logs):
-    template, source, guard = pinned_source(repo)
+    template, source, guard, _, _ = pinned_source(repo)
     same(load(receipt / SOURCE), source, "pinned Git archive or source digest")
     same(load(receipt / ORDER), guard, "pinned root guard and source order")
     fixed = load(receipt / FIXED)
@@ -152,7 +174,7 @@ def check_inputs(receipt, repo, summary, work, logs):
     for profile, proposed in candidates.items():
         check_manifest(template, fixed, proposed, work, profile, sdk)
     tools, rustc = checks.check_toolchain(receipt, repo, summary, work, fixed, logs, legacy=False)
-    check_source_logs(logs, receipt, work, fixed)
+    check_source_logs(logs, receipt, work, fixed, tools["clang"]["path"])
     startup = checks.check_startup(logs, sdk, fixed)
     require(isinstance(summary["cores"], dict) and set(summary["cores"]) == set(PROFILES), "candidate core profiles")
     preparation = []
@@ -330,6 +352,29 @@ def check_cases(receipt, summary, work, baseline, guard, logs):
     require(logs["probe.log"] == b"".join(map(progress, records)), "probe.log contradicts the CLI cases")
 
 
+def check_material_digests(summary, files, source, archive_size):
+    by_digest = {}
+
+    def add(name, material, file_format):
+        signature = material["bytes"], file_format
+        previous_name, previous = by_digest.setdefault(material["sha256"], (name, signature))
+        require(previous == signature, f"{name} and {previous_name}: material digest has conflicting size or format")
+
+    for name, material in files.items():
+        add(name, material, "text")
+    add("source.tar", {"bytes": archive_size, "sha256": source["archive_sha256"]}, "tar")
+    add(PRELOAD, fingerprint((HERE / PRELOAD).read_bytes()), "text")
+    for profile, core in summary["cores"].items():
+        add(f"core {profile}", core, core["format"])
+    add("Runtime", summary["runtime"], "arm64 ar")
+    for row in summary["records"]:
+        state = row["after"]
+        add(f"{row['case']} EXE", state["exe"] | {"sha256": state["exe_sha256"]}, "Mach-O arm64")
+        for name, digest in state["cache_files"].items():
+            add(name, state["cache_metadata"][name] | {"sha256": digest},
+                "Mach-O arm64" if name.endswith("/artifact") else "text")
+
+
 def verify(receipt, repo, ci, *, archived_excerpts=None):
     require(receipt.is_dir() and not receipt.is_symlink() and not receipt.is_junction(), "unsafe receipt directory")
     check_context(ci, repo)
@@ -351,6 +396,8 @@ def verify(receipt, repo, ci, *, archived_excerpts=None):
     source, manifest, startup, guard = check_inputs(receipt, repo, summary, work, logs)
     baseline = baseline_state(receipt, summary, source, manifest, startup)
     check_cases(receipt, summary, work, baseline, guard, logs)
+    _, _, _, source_files, archive_size = pinned_source(repo)
+    check_material_digests(summary, files | raw_logs | source_files, source, archive_size)
     return {"batch": BATCH, "source_commit": HEAD, "schema_version": SCHEMA,
             "complete": True, "context": ci, "cases": list(CASES),
             "identity_sha256": baseline["identity_sha256"], "exe_sha256": baseline["exe_sha256"],

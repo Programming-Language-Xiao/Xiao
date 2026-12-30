@@ -21,19 +21,26 @@ inventory_probe = inventory_module("probe-macos-r8.py", "r8_inventory_probe")
 
 def state(cli, output):
     # scandir propagates traversal failures, including those inside the cache.
-    device = cli.stat().st_dev
+    info = cli.lstat()
+    require(stat.S_ISDIR(info.st_mode) and not cli.is_junction(), f"invalid CLI working directory: {cli}")
+    device = info.st_dev
+    tmp = cli / "tmp"
+    tmp_seen = False
     cache = cli / ".xiao-cache"
     nodes, files, directories, residue = {}, {}, [], []
     binary = exe = None
 
     def visit(directory):
-        nonlocal binary, exe
+        nonlocal binary, exe, tmp_seen
         with os.scandir(directory) as entries:
             for entry in entries:
                 path = Path(entry.path)
                 info = path.lstat()
                 require(info.st_dev == device, f"CLI snapshot spans devices: {path}")
                 is_dir = stat.S_ISDIR(info.st_mode)
+                if path == tmp:
+                    require(is_dir and not path.is_junction(), f"invalid CLI temporary directory: {tmp}")
+                    tmp_seen = True
                 if path.suffix in (".ll", ".bc") or path.name.startswith(".xiao-obf-"):
                     residue.append(path.relative_to(cli).as_posix())
                 if path.is_relative_to(cache):
@@ -52,6 +59,7 @@ def state(cli, output):
                     visit(path)
 
     visit(cli)
+    require(tmp_seen, f"missing CLI temporary directory: {tmp}")
     payload = inventory_probe.identity(binary) if binary is not None else None
     return {"exe_sha256": sha_bytes(binary) if binary is not None else None,
             "identity_sha256": sha_bytes(payload) if payload is not None else None,

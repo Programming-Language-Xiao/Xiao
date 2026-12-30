@@ -268,14 +268,17 @@ def require_lf(data, name):
         raise ValueError(f"{name}: {ending} in receipt; expected LF (see README.md for refreshing macos-v1)")
 
 
-def scan_log(path, name, *, successful, legacy=False):
+def scan_log(path, name, *, successful, legacy=False, additional_record=None):
     """Read the full log once, retaining its bounded excerpt and semantic records."""
     digest = hashlib.sha256()
     size = 0
     head, tail, key_tail = bytearray(), bytearray(), b""
     records = {}
+    additional = []
+    additional_bytes = 0
     line_start = True
     prefix, escape = b"", b""
+    cut_prefix, cut_escape = b"", b""
     with path.open("rb") as handle:
         for part in iter(lambda: handle.readline(LOG_BLOCK + 1), b""):
             if successful:
@@ -291,6 +294,13 @@ def scan_log(path, name, *, successful, legacy=False):
             if len(head) < LOG_LIMIT:
                 head.extend(part[:LOG_LIMIT - len(head)])
             tail.extend(part)
+            if successful and additional_record is not None and (discard := len(tail) - LOG_BLOCK) > 0:
+                # Keep the context omitted from the first physical line in the tail.
+                start = tail.rfind(b"\n", 0, discard) + 1
+                if start:
+                    cut_prefix, cut_escape = b"", b""
+                if len(cut_prefix) < LOG_PREFIX_LIMIT:
+                    cut_prefix, cut_escape = long_line_prefix(cut_prefix, cut_escape, tail[start:discard])
             del tail[:-LOG_BLOCK]
 
             if successful:
@@ -301,12 +311,18 @@ def scan_log(path, name, *, successful, legacy=False):
                     if kind is not None:
                         require(kind not in records, f"{name}: duplicate semantic log record: {kind}")
                         records[kind] = [size, part.decode("utf-8")]
+                    elif additional_record is not None and additional_record(name, clean):
+                        additional_bytes += len(part)
+                        require(additional_bytes < FILE_LIMIT, f"{name}: additional semantic log records exceed file limit")
+                        additional.append([size, part.decode("utf-8")])
                 # A long line is only significant if its first token is a
                 # diagnostic or a required record. Keep looking past whitespace.
                 elif len(prefix) < LOG_PREFIX_LIMIT:
                     prefix, escape = long_line_prefix(prefix, escape, part)
                     require(LOG_ERROR.match(prefix) is None, f"{name}: error diagnostic in full log")
                     require(log_record_kind(name, prefix, partial=not part.endswith(b"\n")) is None,
+                            f"{name}: oversized semantic log line")
+                    require(additional_record is None or not additional_record(name, prefix),
                             f"{name}: oversized semantic log line")
             line_start = part.endswith(b"\n")
             if line_start:
@@ -318,13 +334,21 @@ def scan_log(path, name, *, successful, legacy=False):
     selected = list(records.values())
     if successful and name in LOG_RECORDS:
         checked_log_records(name, selected, legacy)
+    if additional:
+        selected = sorted(selected + additional)
     if successful and name in STRUCTURED_LOGS:
         require(size <= LOG_LIMIT, f"{name}: structured log exceeds limit")
     if size <= LOG_LIMIT:
         return bytes(head), None, selected
     excerpt = bytes(head[:LOG_BLOCK]) + EXCERPT_MARKER + bytes(tail)
-    return excerpt, {"bytes": size, "sha256": digest.hexdigest(), "excerpt_sha256": sha_bytes(excerpt),
-                     "full_scan_passed": successful, "records": selected}, selected
+    entry = {"bytes": size, "sha256": digest.hexdigest(), "excerpt_sha256": sha_bytes(excerpt),
+             "full_scan_passed": successful, "records": selected}
+    gap = size - LOG_LIMIT
+    if successful and additional_record is not None and gap <= LOG_PREFIX_LIMIT:
+        entry["gap"] = bytes(head[LOG_BLOCK:LOG_BLOCK + gap]).hex()
+    elif cut_prefix or cut_escape:
+        entry["tail_prefix"] = (cut_prefix + cut_escape).hex()
+    return excerpt, entry, selected
 
 
 def reject_keys(data, name):
