@@ -10,8 +10,8 @@ from functools import cache
 from pathlib import Path
 from runpy import run_path
 
-from roots_contract import (BATCH, DATA, FILE_LIMIT, HEAD, HERE, LOGS, STEPS, bounded, check_context, context,
-                            fingerprint, isolated_work, json_bytes, load, receipt_file, reject_keys, require,
+from roots_contract import (DATA, FILE_LIMIT, HERE, LOGS, STEPS, TRUSTED_FIELDS, archive_ci, bounded, check_context,
+                            context, fingerprint, isolated_work, json_bytes, load, receipt_file, reject_keys, require,
                             require_lf, require_unoptimized, runner_root, scan_log, semantic_name, sha_bytes, write)
 
 OUTCOMES = {"success", "failure", "cancelled", "skipped", "not_run"}
@@ -30,8 +30,8 @@ def cleanup(root):
 
 
 @cache
-def receipt_verifier():
-    return run_path(str(HERE / "verify-macos-roots.py"))["verify"]
+def archive_verifier():
+    return run_path(str(HERE / "verify-macos-roots.py"))["verify_archive"]
 
 
 def pack(root, repo, ci_context, outcomes, *, successful, pack_error=False):
@@ -79,15 +79,14 @@ def pack(root, repo, ci_context, outcomes, *, successful, pack_error=False):
             require(verification["complete"] is True and verification["context"] == ci_context
                     and verification["raw_files"] == raw_files and verification["log_excerpts"] == excerpts
                     and load(staging / "verify.log") == verification, "verified contents differ from the files being archived")
-            require(receipt_verifier()(staging, repo, ci_context, archived_excerpts=excerpts,
-                                       artifact_files=index) == verification,
-                    "staged receipt differs from verification result")
-        ci = ci_context | {"batch": BATCH, "source_commit": HEAD, "outcomes": outcomes, "pack_error": pack_error,
-                           "omitted": omitted, "log_excerpts": excerpts}
+        ci = archive_ci(ci_context, outcomes, omitted, excerpts, pack_error=pack_error)
         stage("ci.json", json_bytes(ci))
         index_bytes = json_bytes(index)
         require(len(index_bytes) < FILE_LIMIT, "archive index size")
         (staging / "index.json").write_bytes(index_bytes)
+        if successful:
+            trusted = {key: ci_context[key] for key in TRUSTED_FIELDS}
+            archive_verifier()(staging, repo, sha_bytes(index_bytes), trusted)
         require(not os.path.lexists(root / "upload"), "upload directory already exists")
         staging.rename(root / "upload")
 

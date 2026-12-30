@@ -636,7 +636,9 @@ def check_review_receipts(root, verify):
             write(receipt / name, result)
         reject(lambda: verify.verify(receipt, REPO, ci), scan_error or expected)
         reject(lambda: collect(trial, REPO, env_for(ci)), pack_error or scan_error or expected)
-        require(load(trial / "upload/ci.json")["pack_error"] is True, "failed receipt packaging")
+        diagnostic = trial / "upload"
+        require(load(diagnostic / "ci.json")["pack_error"] is True, "failed receipt packaging")
+        reject(lambda: archive_verify(verify, diagnostic, ci), "incomplete CI run")
 
         for name, data in archived.items():
             (receipt / name).write_bytes(data)
@@ -661,6 +663,17 @@ def check_review_receipts(root, verify):
         counterexample("cmake-" + tool.decode(), {prepare: prep_bytes.replace(original_path,
                        b"/usr/bin/" + tool + b" - skipped", 1)}, "Clang compiler path")
 
+    alias = copy_receipt(root, original, "original-material-alias")
+    state = load(original / "summary.json")["records"][0]["after"]
+    artifact = next(path for path in state["cache_files"] if path.endswith("/artifact"))
+    require(state["exe_sha256"] == state["cache_files"][artifact]
+            and state["exe"]["bytes"] == state["cache_metadata"][artifact]["bytes"], "EXE and cache alias fixture")
+    bundle, _ = verify_and_pack(alias, verify, ci)
+    generated_ci = (bundle / "ci.json").read_bytes()
+    require(len(generated_ci) == 797 and generated_ci == (original / "ci.json").read_bytes()
+            and load(bundle / "index.json")["ci.json"] == fingerprint(generated_ci), "generated CI material fixture")
+    print("accepted original EXE/cache alias and generated CI index: raw, collect and test-index archive")
+
     core = load(original / "summary.json")["cores"]["65"]
     patches = [git_blob(REPO, path) for path in PATCH_PATHS]
     require(len(patches[1]) == 7900 and list(map(sha_bytes, patches)) == load(original / FIXED)["patches"],
@@ -669,11 +682,15 @@ def check_review_receipts(root, verify):
     for name, digest, size in (
         ("exe", original_result["exe_sha256"], None),
         ("candidate", sha(original / CANDIDATES["65"]), None),
+        ("fixed-manifest", sha(original / FIXED), None),
+        ("success-json", sha(original / "success.json"), None),
         ("same-size-json", sha(original / "identity.json"), (original / "identity.json").stat().st_size),
         ("cmake-patch", sha_bytes(patches[0]), None),
         ("observer-patch", sha_bytes(patches[1]), None),
         ("pinned-lockfile", sha_bytes(git_blob(REPO, "bun.lock")), None),
         ("observer-file", observer_files[0]["sha256"], None),
+        ("observer-png", next(row["sha256"] for row in observer_files if row["path"].endswith(".png")), None),
+        ("generated-ci", sha_bytes(generated_ci), None),
     ):
         changes = {}
         for path in ("summary.json", "probe.log", CORE_LOGS["65"]):
@@ -686,14 +703,6 @@ def check_review_receipts(root, verify):
                 data = data.replace(f'"bytes": {core["bytes"]}'.encode(), f'"bytes": {size}'.encode(), 1)
             changes[path] = data
         counterexample("core-as-" + name, changes, "material digest has conflicting size or format")
-
-    alias = copy_receipt(root, original, "original-material-alias")
-    state = load(original / "summary.json")["records"][0]["after"]
-    artifact = next(path for path in state["cache_files"] if path.endswith("/artifact"))
-    require(state["exe_sha256"] == state["cache_files"][artifact]
-            and state["exe"]["bytes"] == state["cache_metadata"][artifact]["bytes"], "EXE and cache alias fixture")
-    verify_and_pack(alias, verify, ci)
-    print("accepted original EXE/cache alias: raw, collect and test-index archive")
 
     runtime_log = "setup/runtime-build.log"
     inline = b"R8 Runtime build: "
@@ -731,7 +740,7 @@ def check_review_receipts(root, verify):
     block = inventory.LOG_BLOCK
     continuation = bad_branch.lstrip(b" ")
     tail = continuation + b"\n" * (block - len(continuation))
-    for size in (LOG_LIMIT, LOG_LIMIT + 1, 131593, LOG_LIMIT + block):
+    for size in (LOG_LIMIT, LOG_LIMIT + 1, 131593, 131700, LOG_LIMIT + block):
         valid = copy_receipt(root, original, f"progress-tail-{size}")
         progress = b"progress ".ljust(size - block - len(fetch), b"x")
         (valid / "receipt" / snapshot).write_bytes(fetch + progress + tail)
@@ -771,6 +780,9 @@ def check_review_receipts(root, verify):
 
     counterexample("fake-tail-prefix-131137", {snapshot: wrong_tail}, "invalid excerpt ledger",
                    "snapshot fetch origin or commit", forge_excerpt=fake_prefix, pack_error=stale_ledger)
+    counterexample("unanchored-tail-131137", {snapshot: wrong_tail}, "invalid excerpt tail boundary",
+                   "snapshot fetch origin or commit", forge_excerpt=lambda raw, _clip, _entry:
+                   raw[:block] + inventory.EXCERPT_MARKER + raw[-block:], pack_error=stale_ledger)
     counterexample("framed-conflicting-branch-131137", {snapshot: wrong_tail},
                    "semantic log record missing from excerpt ledger", "snapshot fetch origin or commit",
                    pack_error=stale_ledger)
@@ -788,13 +800,47 @@ def check_review_receipts(root, verify):
 
     link = b"[54/54] Linking CXX shared module Obfuscator.dylib\n"
     stopped = b"ninja: build stopped: subcommand failed.\n"
+    cut_size = 131700
+
+    def across_head(line, shown, *, before=b"", after=b"\n" * block):
+        head = before.ljust(block - shown, b"\n")
+        gap = cut_size - len(head) - len(line) - len(after)
+        require(len(head) == block - shown and 0 < shown < len(line) and gap > 0, "head-cut fixture length")
+        return head + line + b"\n" * gap + after
+
+    wrong_branch = branch.replace(HEAD.encode(), b"0" * 40)
+    counterexample("head-cut-branch-131700", {snapshot: across_head(wrong_branch, 35, before=fetch)},
+                   "unbound record or error at excerpt head cut", "snapshot fetch origin or commit", pack_error=stale_ledger)
+    prep_records = b"".join(line for line in prep_bytes.splitlines(keepends=True)
+                            if inventory.log_record_kind(prepare, line) or extra_record(prepare, line))
+    for label, line, shown in (("ninja", stopped, 18), ("colored-ninja", b"\x1b[31m" + stopped, 3)):
+        data = across_head(line, shown, after=prep_records.ljust(block, b"\n"))
+        counterexample(f"head-cut-{label}-131700", {prepare: data}, "unbound record or error at excerpt head cut",
+                       "error diagnostic in full log")
+
+    for label, line, shown in (("matching-branch", branch, 35), ("ordinary-ambiguous", b"Fetching completed.\n", 1)):
+        trial = copy_receipt(root, original, f"head-cut-{label}")
+        before = from_row if line == branch else fetch
+        data = across_head(line, shown, before=before)
+        (trial / "receipt" / snapshot).write_bytes(data)
+        bundle, result = verify_and_pack(trial, verify, ci)
+        head = (bundle / snapshot).read_bytes().partition(inventory.EXCERPT_MARKER)[0]
+        offset = block - shown
+        entry = result["log_excerpts"][snapshot]
+        require(entry["bytes"] == cut_size and entry["sha256"] == sha_bytes(data), "head-cut original log fingerprint")
+        if line == branch:
+            require(head == data[:block] and [offset, line.decode()] in entry["records"], "head-cut original row and offset")
+        else:
+            require(head == data[:offset] and head.endswith(b"\n"), "ambiguous ordinary line uses an LF boundary")
+
     require(prep_bytes.count(link) == 1, "observer plugin completion fixture")
     failed = prep_bytes.replace(link, stopped)
     counterexample("ninja-failed", {prepare: failed}, "error diagnostic")
     counterexample("ninja-failed-131585", {prepare: padded(failed, 131585)}, "error diagnostic")
     for label, edited in (("missing-plugin-link", prep_bytes.replace(link, b"")),
                           ("wrong-plugin-link", prep_bytes.replace(link, link.replace(b".dylib", b".so"))),
-                          ("unfinished-ninja-count", prep_bytes.replace(link, link.replace(b"54/54", b"54/55")))):
+                          ("unfinished-ninja-count", prep_bytes.replace(link, link.replace(b"54/54", b"54/55"))),
+                          ("duplicate-plugin-link", prep_bytes + link)):
         counterexample(label, {prepare: edited}, "Ninja plugin build completion")
     hidden_failure = b"progress\n" * 8000 + failed + b"progress\n" * 8000
     counterexample("ninja-failed-in-omitted-middle", {prepare: hidden_failure}, "Ninja plugin build completion",
@@ -802,7 +848,7 @@ def check_review_receipts(root, verify):
     valid = copy_receipt(root, original, "ninja-complete-131585")
     (valid / "receipt" / prepare).write_bytes(padded(prep_bytes, 131585))
     verify_and_pack(valid, verify, ci)
-    print("accepted matching Runtime, anchored fetch rows, ordinary cut lines and Ninja completion: raw, collect and archive")
+    print("accepted matching Runtime, anchored fetch rows, head-cut controls and Ninja completion: raw, collect and archive")
 
 
 def check_archives(root, receipt, verify, ci):
@@ -1176,7 +1222,7 @@ def main():
         check_call_cases(root, receipt)
         check_cleanup(root, ci)
         check_entrypoints(root)
-    print("23C-R8-MACOS-ROOTS contract passed (REVIEW-49 through REVIEW-51, no new macOS CLI run)")
+    print("23C-R8-MACOS-ROOTS contract passed (REVIEW-49 through REVIEW-52, no new macOS CLI run)")
 
 
 if __name__ == "__main__":

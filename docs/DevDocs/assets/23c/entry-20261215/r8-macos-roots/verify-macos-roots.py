@@ -18,12 +18,12 @@ from roots_contract import (ARCHIVE_FILES, BATCH, BUILD_MINUTES, CANDIDATE_LOG, 
                             OBSERVER_GIT_RECORDS, ORDER, PATCH_PATHS, RECIPE,
                             PIPELINE, POLICY, PRELOAD, PROFILES, REPO, REPOSITORY, RSS_INTERVAL, RUNTIME,
                             RUNTIME_PREFIX, SCHEMA, SOURCE, STEPS, TARGET, TRUSTED_FIELDS,
-                            bounded, check_context, check_manifest, checked_records, cli_argv,
+                            archive_ci, bounded, check_context, check_manifest, checked_records, cli_argv,
                             common_overrides, context,
                             core_path, expected_source, extra_record, fingerprint, fixture_paths, git_blob, guard_source,
                             inventory, inventory_module, is_absolute_path, is_sha, json_bytes, load,
-                            matches_run, parse_json, progress, receipt_file, reject_keys, request_id, require,
-                            require_lf, require_unoptimized, runner_root, scan_log, semantic_name, sha, sha_bytes, write)
+                            matches_run, parse_json, possible_record_prefix, progress, receipt_file, reject_keys, request_id,
+                            require, require_lf, require_unoptimized, runner_root, scan_log, semantic_name, sha, sha_bytes, write)
 
 checks = inventory_module("verify-macos-r8.py", "r8_inventory_verify")
 # The runner fetches only this batch's commit. Read reused recipe inputs from it.
@@ -80,22 +80,23 @@ def read_log_excerpt(name, data, entry):
     require(isinstance(entry, dict), f"{name}: invalid excerpt ledger")
     checks.check_excerpt_ledger(name, data, {key: value for key, value in entry.items() if key != "gap"})
     block, marker = inventory.LOG_BLOCK, inventory.EXCERPT_MARKER
-    require(data[block:block + len(marker)] == marker and data.count(marker) == 1,
+    head, frame, tail = data.partition(marker)
+    require(frame and data.count(marker) == 1 and len(head) <= block,
             f"{name}: invalid excerpt marker")
     size = entry["bytes"]
-    head, tail = data[:block], data[block + len(marker):]
     gap_size = size - LOG_LIMIT
     if gap_size <= inventory.LOG_PREFIX_LIMIT:
         require("gap" in entry, f"{name}: missing excerpt gap")
         gap = entry["gap"]
         require(isinstance(gap, str) and len(gap) == gap_size * 2 and re.fullmatch(r"[0-9a-f]+", gap)
-                and len(tail) == block, f"{name}: invalid excerpt gap")
+                and len(head) == len(tail) == block, f"{name}: invalid excerpt gap")
         raw = head + bytes.fromhex(gap) + tail
         require(sha_bytes(raw) == entry["sha256"], f"{name}: excerpt gap differs from original log")
         require_lf(raw, name)
         reject_keys(raw, name)
         spans = ((0, raw),)
     else:
+        require(len(head) == block or not head or head.endswith(b"\n"), f"{name}: invalid excerpt head boundary")
         require("gap" not in entry and len(tail) <= block + 1 and (not tail or tail.startswith(b"\n")),
                 f"{name}: invalid excerpt tail boundary")
         spans = ((0, head), (size - len(tail), tail))
@@ -105,9 +106,16 @@ def read_log_excerpt(name, data, entry):
     for offset, chunk in spans:
         eof = offset + len(chunk) == size
         for line in chunk.splitlines(keepends=True):
+            if not eof and not line.endswith(b"\n"):
+                full = ledger.get(offset)
+                if full is None:
+                    require(not possible_record_prefix(name, line), f"{name}: unbound record or error at excerpt head cut")
+                    break
+                require(len(full) > len(line) and full.startswith(line), f"{name}: invalid record across excerpt head cut")
+                line = full
             clean = inventory.COLOR.sub(b"", line)
             require(inventory.LOG_ERROR.match(clean) is None, f"{name}: error diagnostic in log excerpt")
-            if (eof or line.endswith(b"\n")) and (inventory.log_record_kind(name, clean) or extra_record(name, clean)):
+            if inventory.log_record_kind(name, clean) or extra_record(name, clean):
                 require(ledger.get(offset) == line, f"{name}: semantic log record missing from excerpt ledger")
             offset += len(line)
     return lines
@@ -130,9 +138,9 @@ def read_logs(receipt, archived_excerpts):
             entry = archived_excerpts[name]
             logs[name] = read_log_excerpt(kind, data, entry)
         else:
-            data, entry, records = scan_log(path, kind, successful=True)
+            data, entry, _ = scan_log(path, kind, successful=True)
             require(entry is None or archived_excerpts is None, f"{name}: unindexed log excerpt")
-            logs[name] = checked_records(kind, records, legacy=False) if entry else data
+            logs[name] = read_log_excerpt(kind, data, entry) if entry else data
         if entry is not None:
             excerpts[name] = entry
         digests[name] = fingerprint(data, entry)
@@ -440,7 +448,10 @@ def verify(receipt, repo, ci, *, archived_excerpts=None, artifact_files=None):
     baseline = baseline_state(receipt, summary, source, manifest, startup)
     check_cases(receipt, summary, work, baseline, guard, logs)
     _, _, _, source_files, archive_size = pinned_source(repo)
-    packaged = {f"archive:{name}": meta for name, meta in (artifact_files or {}).items()}
+    if artifact_files is None:
+        projected = archive_ci(ci, dict.fromkeys(STEPS, "success"), {}, excerpts)
+        artifact_files = {"ci.json": fingerprint(json_bytes(projected))}
+    packaged = {f"archive:{name}": meta for name, meta in artifact_files.items()}
     check_material_digests(summary, files | raw_logs | source_files | packaged, source, archive_size)
     return {"batch": BATCH, "source_commit": HEAD, "schema_version": SCHEMA,
             "complete": True, "context": ci, "cases": list(CASES),

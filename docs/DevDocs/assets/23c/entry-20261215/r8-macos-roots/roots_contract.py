@@ -74,10 +74,16 @@ inventory.LOG_RECORDS = {
                           ("clang path", rb"-- Check for working C compiler: "),
                           ("clang++ path", rb"-- Check for working CXX compiler: ")),
 }
-inventory.LOG_ERROR = re.compile(
-    rb"^[ \t]*(?:(?:remote:[ \t]*)?(?:error(?:\[|:)|fatal(?: error)?:)"
-    rb"|![ \t]*\[(?:rejected|remote rejected|remote failure)\]"
-    rb"|ninja:[ \t]*(?:build stopped:|error:|fatal:)|FAILED:|CMake Error(?: at |:))", re.M)
+GIT_ERRORS = (b"error[", b"error:", b"fatal:", b"fatal error:")
+LOG_ERRORS = {
+    b"": (*GIT_ERRORS, b"FAILED:", b"CMake Error at ", b"CMake Error:"),
+    b"remote:": GIT_ERRORS,
+    b"!": (b"[rejected]", b"[remote rejected]", b"[remote failure]"),
+    b"ninja:": (b"build stopped:", b"error:", b"fatal:"),
+}
+inventory.LOG_ERROR = re.compile(rb"^[ \t]*(?:" + b"|".join(
+    (re.escape(label) + rb"[ \t]*" if label else b"") + rb"(?:" + b"|".join(map(re.escape, markers)) + rb")"
+    for label, markers in LOG_ERRORS.items()) + rb")", re.M)
 PATCH_PATHS = (f"{inventory.UPSTREAM}/xollvm-cmake.patch", f"{RECIPE}/xollvm-observation.patch")
 SOURCE = "setup/source.json"
 ORDER = "setup/root-guard.json"
@@ -282,10 +288,46 @@ def extra_record(name, line):
         name == "setup/prepare.log" and NINJA_PROGRESS.match(line) is not None)
 
 
+def possible_record_prefix(name, fragment):
+    """Detect cut lines that need their original continuation to be classified."""
+    line = inventory.PARTIAL_COLOR.sub(b"", inventory.COLOR.sub(b"", fragment)).lstrip(b" \t")
+
+    def matches(prefix, markers):
+        return prefix.startswith(markers) or any(marker.startswith(prefix) for marker in markers)
+
+    for label, markers in LOG_ERRORS.items():
+        if label.startswith(line) or (line.startswith(label) and matches(line[len(label):].lstrip(b" \t"), markers)):
+            return True
+    if matches(line, EXTRA_RECORDS.get(name, ())):
+        return True
+    if name == "setup/prepare.log" and (NINJA_PROGRESS.match(line) or re.fullmatch(rb"\[(?:\d+(?:/\d*\]?)?)?", line)):
+        return True
+    for kind, pattern in inventory.LOG_RECORDS.get(name, ()):
+        if kind == "installed":
+            count = re.match(rb"\d+", line)
+            if count and matches(line[count.end():], (b" package installed [", b" packages installed [")):
+                return True
+        else:
+            # Cargo completion has a variable suffix. The other starts are literal.
+            start = b"Finished \x60" if kind == "finished" else pattern.replace(rb"\{", b"{")
+            if matches(line, (start,)):
+                return True
+    return False
+
+
 def scan_log(path, kind, *, successful):
     data, entry, records = inventory.scan_log(path, kind, successful=successful, additional_record=extra_record)
     if successful and kind in EXTRA_RECORDS:
         checked_records(kind, records, legacy=False)
+    if successful and entry is not None and "gap" not in entry:
+        head, marker, tail = data.partition(inventory.EXCERPT_MARKER)
+        fragment = head.rpartition(b"\n")[2]
+        offset = len(head) - len(fragment)
+        if fragment and possible_record_prefix(kind, fragment) and not any(pos == offset for pos, _ in records):
+            # The full scan classified this line as ordinary. End the excerpt
+            # at the preceding LF because its retained prefix alone is ambiguous.
+            data = head[:offset] + marker + tail
+            entry["excerpt_sha256"] = sha_bytes(data)
     return data, entry, records
 
 
@@ -302,6 +344,13 @@ def checked_records(name, records, legacy):
 def context(env):
     return {key: env.get(name) for key, name in CONTEXT_ENV.items()} | {
         "runner": {"os": env.get("RUNNER_OS"), "arch": env.get("RUNNER_ARCH")}}
+
+
+def archive_ci(ci, outcomes, omitted, excerpts, *, pack_error=False):
+    context_fields = {key: ci[key] for key in CONTEXT_ENV} | {
+        "runner": {key: ci["runner"][key] for key in ("os", "arch")}}
+    return context_fields | {"batch": BATCH, "source_commit": HEAD, "outcomes": outcomes, "pack_error": pack_error,
+                             "omitted": omitted, "log_excerpts": excerpts}
 
 
 def check_context(ci, repo):
