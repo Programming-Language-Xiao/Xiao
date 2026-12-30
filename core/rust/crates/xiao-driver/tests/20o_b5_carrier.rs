@@ -53,6 +53,13 @@ fn carrier_capabilities_and_run_control() {
                 "X06-RUNTIME-013",
             ),
             ("empty", "s.mean([])", "STATISTICS_EMPTY"),
+            ("empty-min-float", "s.min_float([])", "STATISTICS_EMPTY"),
+            ("empty-max-float", "s.max_float([])", "STATISTICS_EMPTY"),
+            (
+                "float-sum-overflow",
+                "s.sum_float([1e308, 1e308])",
+                "X06-RUNTIME-009",
+            ),
             ("sample", "s.stddev([1.0], true)", "X06-RUNTIME-012"),
             (
                 "overflow",
@@ -97,6 +104,108 @@ fn carrier_capabilities_and_run_control() {
         assert!(run(RunControl::new()).is_success());
         println!("B5C 零能力、Runtime 错误、取消优先及运行重试通过");
     });
+}
+
+/// 零能力执行归约，验证抵消、最近偶数中点、次正规残差和只读语义。
+#[test]
+fn statistics_float_precision() {
+    let result = run_source(
+        r#"from stdlib.statistics import sum_float, min_float, max_float
+
+def require(bool ok) -> none
+    if not ok
+        raise Error(code = "STATISTICS_TEST_FAILED")
+
+big = 1.7976931348623157e308
+tiny = 5e-324
+normal = 2.2250738585072014e-308
+values = [big, -big, tiny]
+alias = values
+require(sum_float(values = values) == tiny)
+require(sum_float([big, big, -big]) == big)
+require(min_float(values) == -big)
+require(max_float(values) == big)
+require(alias[0] == big and alias[2] == tiny)
+require(sum_float([1.0, 1.1102230246251565e-16]) == 1.0)
+require(sum_float([1.0, 1.1102230246251565e-16, tiny]) == 1.0000000000000002)
+require(sum_float([tiny, big, -big]) == tiny)
+require(sum_float([big, -tiny, -big]) == -tiny)
+require(sum_float([tiny, tiny, tiny, 0.0]) == 3.0 * tiny)
+require(sum_float([normal, -normal, -tiny, -tiny]) == -2.0 * tiny)
+require(sum_float([normal, normal - tiny]) == 2.0 * normal - tiny)
+require(sum_float([-normal, -normal + tiny]) == -2.0 * normal + tiny)
+require(sum_float([normal, normal, -tiny]) == 2.0 * normal - tiny)
+require(sum_float([normal, normal, -tiny, -tiny, -tiny]) == 2.0 * normal - 3.0 * tiny)
+require(sum_float([4.0 * normal, -tiny, -tiny]) == 4.0 * normal - 2.0 * tiny)
+require(str(-0.0) == "-0")
+require(str(min_float([1.0, -0.0])) == "0")
+require(str(max_float(values = [-1.0, -0.0])) == "0")
+require(str(sum_float([-0.0])) == "0" and str(sum_float([])) == "0")
+require(sum_float([float(9007199254740993), -9007199254740992.0]) == 0.0)
+"#,
+        None,
+        0,
+    );
+    assert_eq!(result["exit_code"], 0, "{}", result["report"]);
+}
+
+/// 重抛动态元素类型错误时保留统计内核给出的原始下标。
+#[test]
+fn statistics_float_sum_preserves_invalid_element_index() {
+    let result = run_source(
+        r#"from std.statistics import sum_float
+inputs = {text = "", invalid = [1.0, 7, 3.0]}
+key = "invalid"
+sum_float(inputs[key])
+"#,
+        None,
+        0,
+    );
+    let report = &result["report"];
+    assert_eq!(result["exit_code"], 3, "{result}");
+    assert_eq!(report["code"], "X06-RUNTIME-002", "{report}");
+    assert_eq!(report["params"]["index"]["value"], 1, "{report}");
+}
+
+/// 65,535 项补零不改变输入；上限内成功，多一项时全部按资源错误拒绝。
+#[test]
+fn statistics_float_item_limit() {
+    let result = run_source(
+        r#"from std.statistics import sum_float as sum, min_float as min, max_float as max
+values = [5e-324]
+count = 1
+while count < 65535
+    array_push(values, 0.0)
+    count = count + 1
+if sum(values) != 5e-324
+    raise Error(code = "STATISTICS_TEST_FAILED")
+array_push(values, 1.0)
+if sum(values) != 1.0 or min(values) != 0.0 or max(values) != 1.0
+    raise Error(code = "STATISTICS_TEST_FAILED")
+array_push(values, 1.0)
+rejected = 0
+try
+    sum(values)
+catch failure as ResourceError
+    if error_code(failure) == "STATISTICS_LIMIT_EXCEEDED"
+        rejected = rejected + 1
+try
+    min(values)
+catch failure as ResourceError
+    if error_code(failure) == "STATISTICS_LIMIT_EXCEEDED"
+        rejected = rejected + 1
+try
+    max(values)
+catch failure as ResourceError
+    if error_code(failure) == "STATISTICS_LIMIT_EXCEEDED"
+        rejected = rejected + 1
+if rejected != 3
+    raise Error(code = "STATISTICS_TEST_FAILED")
+"#,
+        None,
+        0,
+    );
+    assert_eq!(result["exit_code"], 0, "{}", result["report"]);
 }
 
 /// 使用同一程序对比 VM、O0 与 O3，核对产品验证器与退出码。

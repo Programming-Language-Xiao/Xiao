@@ -31,6 +31,34 @@ pub(crate) struct HttpDrain;
 impl HttpDrain {}
 
 impl HttpRuntime {
+    /// 在不具备 B8 宿主的目标同样先检查授权和根控制。
+    pub(crate) fn ws_connect<C>(
+        &self,
+        _: &str,
+        _: i64,
+        mask: u64,
+        mut run: Run<'_, C>,
+    ) -> Result<HttpClient, C> {
+        xiao_runtime::component_support::values::require_capability(
+            mask,
+            xiao_intrinsics::Capability::NetworkAndCrypto,
+        )?;
+        checkpoint(&mut run)?;
+        Err(Error::Platform.into())
+    }
+
+    /// 不支持的目标不会产生出站令牌。
+    pub(crate) fn ws_call<C>(
+        &self,
+        client: HttpClient,
+        _: super::WsAction<'_>,
+        _: i64,
+        _: u64,
+        _: Run<'_, C>,
+    ) -> Result<RuntimeValue, C> {
+        match client.0 {}
+    }
+
     /// 创建未持有 HTTP 资源的请求上下文。
     pub(crate) fn new(_: Arc<TimeContext>, _: Arc<HttpDrain>) -> Self {
         Self

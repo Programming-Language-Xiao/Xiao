@@ -946,8 +946,9 @@ fn isolated_child_loads_project_and_standard_modules() {
     std::fs::write(&input, "from std.concurrent import current_runtime, spawn, join\ndef entry(int value) -> str\n    from helper import work\n    return work(value)\nrt = current_runtime()\nt = spawn(rt, entry, 7)\nprint(join(t))\n").unwrap();
     let mut frontend = FrontendRequest::from_file(&input).unwrap();
     frontend.context.project_root = Some(root);
+    // 调试构建首次载入官方标准库索引会解析整个 stdlib；模块扩充后给足余量。
     let result =
-        xiao_driver::run(&DriverRequest::new(frontend).with_timeout(Duration::from_secs(3)));
+        xiao_driver::run(&DriverRequest::new(frontend).with_timeout(Duration::from_secs(15)));
     assert!(result.is_success(), "{result:?}");
     assert_eq!(outputs(result.as_executed().unwrap().events()), "ok7\n");
 }

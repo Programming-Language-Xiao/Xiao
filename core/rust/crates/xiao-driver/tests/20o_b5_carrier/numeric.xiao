@@ -60,6 +60,30 @@ require(mean_float(values = values) == 2.0)
 require(stats_namespace.variance(sample = true, values = values) == 1.0)
 require(s.stddev([1.0, 3.0], false) == 1.0)
 require(mean_float([1e16, 1.0, -1e16]) == 0.3333333333333333)
+require(s.sum_float([]) == 0.0)
+require(s.sum_float([1.0, 2.0, 3.0]) == 6.0)
+require(s.sum_float([1e16, 1.0, -1e16]) == 1.0)
+require(s.sum_float([1e308, 1e308, -1e308]) == 1e308)
+require(s.sum_float([1e308, 5e-324, -1e308]) == 5e-324)
+big = 1.7976931348623157e308
+half_step = 9.9792015476736e291
+require(s.sum_float([big, half_step, -5e-324]) == big)
+try
+    s.sum_float([-big, -half_step])
+    raise Error(code = "B5_CARRIER_ASSERT")
+catch failure as ArithmeticError
+    require(error_code(failure) == "X06-RUNTIME-009")
+inputs = {text = "", triple = (1.0, 2.0, 3.0), invalid = [1.0, 7, 3.0]}
+for key in ["text", "triple", "invalid"]
+    try
+        s.sum_float(inputs[key])
+        raise Error(code = "B5_CARRIER_ASSERT")
+    catch failure as TypeError
+        require(error_code(failure) == "X06-RUNTIME-002")
+require(s.min_float([3.0, -2.0, 1.0]) == -2.0)
+require(s.max_float([3.0, -2.0, 1.0]) == 3.0)
+require(str(s.min_float([1.0, -0.0])) == "0")
+require(str(s.max_float([-1.0, -0.0])) == "0")
 require(values[0] == 3.0 and values[1] == 1.0 and values[2] == 2.0)
 require(s.sum([1, 2, 3]) == 6)
 require(s.min([3, 1, 2]) == 1)

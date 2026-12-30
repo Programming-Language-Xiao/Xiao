@@ -299,10 +299,8 @@ impl<'a> DynamicGenerator<'a> {
                 _ => None,
             })
             .collect();
-        // 官方 Xiao 模块仍由前端的固定命名空间提供。LLVM 产物是静态链接形态，
-        // 因此把实际导入图中的纯 Xiao 顶层函数加入同一符号表，使
-        // `from stdlib.x import f` 能降低为直接函数调用；未导入的模块不能提前
-        // 进入函数表，否则 planned 模块的未接线原语会污染无关库的原生降低。
+        // 只登记实际导入图里的模块函数，避免 planned 模块的未接线原语影响降低。
+        // 沿用既有未限定函数绑定。json、toml 和 unicode 由导入语句绑定到规范模块。
         let imported_standard_modules = imports::reachable_modules(self.program);
         let capture_arguments = imported_standard_modules.contains("stdlib.args")
             || imported_standard_modules.contains("stdlib.cli");
@@ -315,14 +313,10 @@ impl<'a> DynamicGenerator<'a> {
                 let xiao_ir::IrStatementKind::Function { name, .. } = &statement.kind else {
                     continue;
                 };
-                if module.name.starts_with("stdlib.")
-                    && !matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml")
-                {
-                    self.function_definitions
-                        .entry(name.text.clone())
-                        .or_insert(statement);
-                }
-                if !matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml") {
+                if !matches!(
+                    module.name.as_str(),
+                    "stdlib.json" | "stdlib.toml" | "stdlib.unicode"
+                ) {
                     self.function_definitions
                         .entry(name.text.clone())
                         .or_insert(statement);

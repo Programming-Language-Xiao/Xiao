@@ -1,0 +1,13 @@
+import std.complex as z
+
+v = z.make(3.0, -4.0)
+print(z.format(v))
+print(z.abs(v))
+print(z.format(z.mul(v, z.conj(v))))
+print(z.format(z.pow(z.make(0.0, 1.0), 2)))
+print(z.arg(v) < 0.0)
+
+try
+    z.div(v, z.make(0.0, 0.0))
+catch failure as ArithmeticError
+    print(error_code(failure))

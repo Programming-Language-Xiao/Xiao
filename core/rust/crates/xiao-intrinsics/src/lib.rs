@@ -244,6 +244,7 @@ pub enum Capability {
     ClockAndCrypto,
     Network,
     NetworkClockAndCrypto,
+    NetworkAndCrypto,
 }
 
 /// 文件系统能力位。
@@ -312,6 +313,7 @@ impl Capability {
             Self::Crypto => Some(CAPABILITY_CRYPTO),
             Self::ClockAndCrypto => Some(CAPABILITY_CLOCK | CAPABILITY_CRYPTO),
             Self::Network => Some(CAPABILITY_NETWORK),
+            Self::NetworkAndCrypto => Some(CAPABILITY_NETWORK | CAPABILITY_CRYPTO),
             Self::NetworkClockAndCrypto => {
                 Some(CAPABILITY_NETWORK | CAPABILITY_CLOCK | CAPABILITY_CRYPTO)
             }
@@ -321,6 +323,11 @@ impl Capability {
     /// 返回首项缺失的能力。HTTPS 依次核对 network、clock、crypto。
     #[must_use]
     pub fn missing_from(self, granted: u64) -> Option<Self> {
+        if self == Self::NetworkAndCrypto {
+            return Self::Network
+                .missing_from(granted)
+                .or_else(|| Self::Crypto.missing_from(granted));
+        }
         if self == Self::NetworkClockAndCrypto {
             return Self::Network
                 .missing_from(granted)
@@ -354,6 +361,7 @@ impl Capability {
             Self::Crypto => "crypto",
             Self::ClockAndCrypto => "clock_and_crypto",
             Self::Network => "network",
+            Self::NetworkAndCrypto => "network_and_crypto",
             Self::NetworkClockAndCrypto => "network_clock_and_crypto",
         }
     }
@@ -1104,7 +1112,10 @@ mod tests {
         active.sort_unstable();
         assert_eq!(
             active,
-            (1..=178).filter(|&id| id != 100).collect::<Vec<_>>()
+            (1..=178)
+                .chain(256..=261)
+                .filter(|&id| id != 100)
+                .collect::<Vec<_>>()
         );
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();

@@ -42,3 +42,20 @@ tutorial_entries!(
     b5d_statistics_tutorial_native
 );
 tutorial_entries!("random", b5d_random_tutorial_vm, b5d_random_tutorial_native);
+
+/// 用两种导入执行独立的浮点归约教程。
+#[test]
+fn statistics_reductions_vm() {
+    Tutorial::statistics_reductions().check_vm();
+}
+
+/// 用两个原生优化档核对浮点归约的教程黄金。
+#[test]
+#[ignore = "需要明确指定本机目标、发布 Runtime 和 LLVM 工具链"]
+fn statistics_reductions_native() {
+    check_native(
+        &Tutorial::statistics_reductions(),
+        "statistics",
+        "reductions",
+    );
+}

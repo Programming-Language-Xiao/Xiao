@@ -58,10 +58,16 @@ def abi_symbols(nm, path):
 def verify_abi(nm, core, http):
     """核对 ABI 归属及归档内外的重复定义。"""
     declarations = json.loads(REGISTRY.read_text(encoding="utf-8"))["intrinsics"]
-    expected = Counter(row["abi_symbol"] for row in declarations if row["kind"] == "http")
+    component = [row for row in declarations if row["kind"] == "http"]
+    expected = Counter(row["abi_symbol"] for row in component if row["module"] == "stdlib.http")
+    extension = Counter(row["abi_symbol"] for row in component if row["module"] == "stdlib.websocket")
+    methods = ("connect", "send_text", "send_binary", "ping", "receive", "close")
+    if (len(component) != 19 + len(methods)
+            or extension != Counter(f"xiao_runtime_http_websocket_v1_{name}" for name in methods)):
+        raise ValueError("WebSocket v1 扩展符号不完整")
     core_symbols = abi_symbols(nm, core)
     http_symbols = abi_symbols(nm, http)
-    if (len(expected) != 19 or http_symbols != expected or core_symbols & http_symbols
+    if (len(expected) != 19 or http_symbols != expected + extension or core_symbols & http_symbols
             or any(symbol.startswith("xiao_runtime_http_") for symbol in core_symbols)
             or any(count != 1 for count in core_symbols.values())):
         raise ValueError("Runtime 归档的 ABI 归属或定义次数有误")
@@ -70,7 +76,8 @@ def verify_abi(nm, core, http):
     )
     if re.search(rb"(?m)^_?(xiao_runtime_http_|ares_)\w+ [A-Za-z] ", references):
         raise ValueError("核心 Runtime 含有 HTTP 或 c-ares 符号")
-    return {"core_abi_count": len(core_symbols), "http_abi": sorted(http_symbols),
+    return {"core_abi_count": len(core_symbols), "http_abi": sorted(expected),
+            "websocket_v1_abi": sorted(extension),
             "core_http_symbols": 0, "duplicate_abi_symbols": 0}
 
 

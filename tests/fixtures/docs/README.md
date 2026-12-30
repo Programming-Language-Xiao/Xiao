@@ -15,3 +15,5 @@ FIX-A 在 ../20o-b1/fix-a/ 追加七个边界场景，和本目录七份一起�
 两条目标各须恰好 1 passed，不以旧七项远端结果替代新场景。
 
 批次 220 的 http/day1.xiao / http/day1.stdout 验证聚合导入下的 text/hash 输出，由 220_day1 专项执行。
+
+26-WEBSOCKET 的 [websocket](websocket/README.md) 由 `26_websocket` 在限时回环对端下执行，核对源码和标准输出。

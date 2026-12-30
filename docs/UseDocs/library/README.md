@@ -4,6 +4,10 @@
 
 模块实现必须同时更新本页索引、模块 README、阶段 DevDocs 和标准库兼容身份。官方库不通过普通包依赖安装。
 
+## Unicode 草稿
+
+[Unicode 分类和大小写](unicode.md)：显式导入 `std.unicode`，按标量判断类别或转换整串文字。
+
 ## B1 七库
 
 以下七个模块及教程已登记为verified，共20个公开入口。完整示例直接导入真实产品，
@@ -48,14 +52,22 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [JSON 解析与不可变更新](json.md)
 - [TOML 解析与跨格式转换](toml.md)
 
+## YAML 安全子集
+
+[解析单文档 YAML](yaml.md)（草稿）：使用同一套 `json_value` 查询接口，需显式导入。
+
 ## B5 数值库
 
-以下教程可用 Runtime ABI 1.22 的工具链运行。四项 B5 登记当前为 `planned`，平台与性能验收见 [B5D 回执](../../DevDocs/assets/20o-b5/entry-20261203-b5d/README.md)。
+B5 冻结示例使用 Runtime ABI 1.22，平台与性能验收见 [B5D 回执](../../DevDocs/assets/20o-b5/entry-20261203-b5d/README.md)。十进制、分数和确定性随机已登记 `verified`；B5 浮点统计原登记为 `planned`，新增三项浮点归约单独登记为 `draft`，需要含该扩展的标准库源码。
 
 - [精确十进制](decimal.md)
 - [精确分数](fractions.md)
 - [浮点统计](statistics.md#b5-浮点统计)
 - [确定性随机](random.md)
+
+## 批次 26 数值草案
+
+源码树 VM，状态 `draft`：[复数运算](complex.md) · [小型实矩阵与线性方程组](linalg.md)。
 
 ## B6 原生工具
 
@@ -74,6 +86,10 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [生成和销毁随机秘密](csprng.md)
 - [AEAD 封装与打开](aead.md)
 - [TLS 客户端和待发记录](tls.md)
+
+## WebSocket 客户端
+
+- [在回环端收发文本、二进制和 Ping](websocket.md)：`draft`，仅 `ws://`，需要网络和取熵授权。
 
 ## 首批模块
 

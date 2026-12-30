@@ -188,7 +188,7 @@ cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b1_pro
 ## 兼容与废弃
 
 本模块按标准库接口版本1兼容新增，固定身份不进入普通依赖求解，也不把官方函数体复制进应用归档。
-当前Runtime ABI为1.18，生成器20；error_code前置已独立验收。
+B1 收口时 Runtime ABI 为 1.18，生成器 20；error_code 前置已独立验收。
 历史B0/FIX-A探测最初使用ABI1.17，仅用于解释当时能力，不作为本页产品或性能成绩。
 后续新增入口、资源限额或错误规则应另立批次；本次状态升级没有修改产品函数、ABI、生成器或预算。
 
@@ -203,7 +203,28 @@ cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b1_pro
 
 用 `std.statistics` 对一组浮点观测值求均值和中位数。计算方差或标准差时，通过 `sample` 明确指定总体或样本口径。
 
-浮点扩展以 `stdlib.statistics.float` 单独登记，验收状态为 `planned`。
+B5 四项维持 `stdlib.statistics.float` 的 `planned` 登记。新增三个浮点归约以
+`stdlib.statistics.float.reductions` 登记为 `draft`，两者都是功能登记 ID。
+页首 `verified` 只指 B1 整数接口。继续使用 `std.statistics` 或 `stdlib.statistics`；
+`sum`、`min`、`max` 仍只接受 `[int]`，浮点归约使用带 `_float` 后缀的名称。
+只处理浮点值时也可用 `from std.statistics import sum_float as sum, min_float as min, max_float as max` 在本地起别名。
+
+| 浮点签名 | 含义 |
+| --- | --- |
+| `sum_float([float] values) -> float` | 精确求和后舍入；空数组返回 `0.0` |
+| `min_float([float] values) -> float` | 最小值 |
+| `max_float([float] values) -> float` | 最大值 |
+| `mean([float] values) -> float` | 算术均值 |
+| `median([float] values) -> float` | 奇数取中间项，偶数取中间两项的均值 |
+| `variance([float] values, bool sample) -> float` | `false` 为总体方差，`true` 为样本方差 |
+| `stddev([float] values, bool sample) -> float` | 对同口径的精确方差开平方后舍入 |
+
+`sample` 必填。总体除以 `n`，单项的方差和标准差均为正零；样本除以 `n-1`，至少两项。
+七项都只读一维数组，不改变顺序或别名，不需要能力；打印示例只需 stdout。
+整数须逐项写成浮点数或显式调用 `float(i)`。例如 `float(9007199254740993)` 已舍入为
+`9007199254740992.0`，统计函数不能恢复转换时丢掉的低位。
+
+### 均值、中位数与离散程度
 
 使用带有 B5 数值库（Runtime ABI 1.22）的工具链，在仓库根执行下列示例。`stdlib.statistics` 是同一模块的完整导入路径。
 
@@ -246,9 +267,73 @@ STATISTICS_EMPTY
 X06-RUNTIME-012
 ```
 
-总体方差除以 `n`，样本方差除以 `n-1`，因此样本至少需要两项。四个浮点入口接收最多 65,536 个有限 `float`。所有输出按 binary64 最近值、同距取偶一次舍入。均值和中位数可用于一个元素的数组。
+以输入实际保存的 binary64 值为准，按精确结果取最近可表示值，同距取偶，零统一为 `+0.0`。
+`stddev` 不对已经舍入的 `variance` 求根。例如 `[-1e200, 1e200]` 的总体方差溢出，
+但总体标准差可以直接求得 `1e200`。
 
 [B5-0 契约](../../DevDocs/20o-b5-0-freeze.md) · [冻结 stdout](../../../tests/fixtures/docs/statistics/tutorial.stdout) · [B5D 验收](../../DevDocs/assets/20o-b5/entry-20261203-b5d/README.md)
+
+### 浮点求和与极值
+
+使用包含本次扩展的工具链运行 `xiao run tests/fixtures/docs/statistics/reductions.xiao`。
+下例中，`1e16` 与 `-1e16` 抵消后仍保留 `1.0`；这与逐项使用浮点 `+` 不同。
+
+<!-- statistics-reductions-example -->
+```xiao
+import std.statistics as stats
+
+values = [3.0, 1.0, float(2)]
+print(stats.sum_float(values))
+print(stats.min_float(values = values))
+print(stats.max_float(values))
+print(stats.mean(values))
+print(stats.median(values))
+print(stats.variance(values, sample = true))
+print(stats.stddev(values, sample = true))
+print(values[0])
+print(stats.sum_float([1e16, 1.0, -1e16]))
+print(stats.sum_float([]))
+try
+    stats.min_float([])
+catch failure as Error
+    print(error_code(failure))
+```
+
+[示例源码](../../../tests/fixtures/docs/statistics/reductions.xiao) 的[预期输出](../../../tests/fixtures/docs/statistics/reductions.stdout)如下，退出码 0，stderr 为空。
+
+<!-- statistics-reductions-stdout -->
+```text
+6
+1
+3
+2
+2
+1
+1
+3
+1
+0
+STATISTICS_EMPTY
+```
+
+### 浮点错误与边界
+
+传入 `[int]`、省略 `sample` 或给它传整数等签名错误报 `X04-TYPE-002`（静态退出 1）。
+运行时先检查外层参数类型、上限、空集、样本项数，再按原下标检查元素，最后检查结果；不跳过坏值。
+
+| 身份 | 触发条件 |
+| --- | --- |
+| `ResourceError / STATISTICS_LIMIT_EXCEEDED` | 超过 65,536 项，恰好 65,536 项合法 |
+| `Error / STATISTICS_EMPTY` | 除 `sum_float` 外，浮点入口收到空数组 |
+| `TypeError / X06-RUNTIME-012` | 单项样本，或输入含 NaN、正负无穷 |
+| `TypeError / X06-RUNTIME-002` | 动态传入的 `values` 不是数组、元素不是 `float` 或 `sample` 不是 `bool` |
+| `ArithmeticError / X06-RUNTIME-009` | 最终舍入超出有限 binary64 范围 |
+
+元素错误带从 0 开始的 `index` 诊断参数。`sum_float` 只将空数组转换为正零，向调用者原样传递其他错误及其诊断参数。
+非有限值一项指已进入统计内核的值，非法字面量或转换可能更早报错。
+用 `catch` 和 `error_code` 区分错误，未捕获的上述运行时错误退出 3。
+中位数排序副本耗时 O(n log n)，其余入口耗时 O(n)。求和先校验原数组，非 2 的幂长度会再对补零副本求一次均值；
+补零副本最多 65,536 项，不修改输入。
 
 ## 附：B0历史探测
 

@@ -1,0 +1,80 @@
+---
+id: library.websocket
+title: 用 WebSocket 客户端收发消息
+status: draft
+audience: learner
+module: stdlib.websocket
+stage: 26.WEBSOCKET
+version: "0.1.0"
+related:
+  - README.md
+  - ../../DevDocs/26-websocket-compatibility.md
+---
+
+# 用 WebSocket 客户端收发消息
+
+`std.websocket` 和 `stdlib.websocket` 是同一模块。首版只支持 **明文 `ws://`**，适用于受控网络。不要发送秘密或把凭据放在 URL 中。`wss://` 报 `HTTP_UNSUPPORTED`，不会退回明文。
+
+## 在本机运行
+
+在仓库根目录运行以下命令。需要已缓存的 Rust 依赖；测试会启动一次性 `127.0.0.1` 回显端，自动选择端口并通过第一个程序参数传入 URL，分别执行两种导入。无需公网或常驻服务。
+
+```powershell
+cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --test 26_websocket websocket_vm_golden -- --exact
+```
+
+宿主须显式授权 `network | crypto`（`0x108`）。握手和每个出站帧都需要系统随机数；接收也可能自动回包。示例另用参数和标准输出，合计 `0x12c`。默认运行和 `--allow-environment` 均不含取熵授权；上面的受控测试通过 `RunOptions.capabilities` 授权。
+
+```xiao
+import std.websocket as ws
+from std.args import argv
+
+client = ws.connect(argv()[0], 3000)
+try
+    ws.send_text(client, "hello", 3000)
+    text = ws.receive(client, 3000)
+    print(text[0])
+    print(len(text) - 1)
+    ws.send_binary(client, [0, 255], 3000)
+    data = ws.receive(client, 3000)
+    print(data[0])
+    print(data[2])
+    ws.ping(client, [42], 3000)
+    pong = ws.receive(client, 3000)
+    print(pong[0])
+    print(pong[1])
+finally
+    ws.close(client, 3000)
+```
+
+预期标准输出：
+
+```text
+1
+5
+2
+255
+10
+42
+```
+
+## 接口和事件
+
+| 调用 | 返回及效果 |
+| --- | --- |
+| `connect(str url, int timeout_ms)` | 返回本线程、本次运行独占的 `HttpClient`。例如 `ws://127.0.0.1:8080/echo`。允许经校验的 IP 或 ASCII 主机名，默认端口 80，拒绝用户信息和片段。 |
+| `send_text(HttpClient client, str text, int timeout_ms)` | 按 UTF-8 发送一条文本消息，返回 `none`。 |
+| `send_binary(HttpClient client, [int] data, int timeout_ms)` | 发送一条二进制消息，字节为 0 到 255，返回 `none`。 |
+| `ping(HttpClient client, [int] data, int timeout_ms)` | 发送最多 125 字节，不等待 Pong，返回 `none`。 |
+| `receive(HttpClient client, int timeout_ms)` | 返回 `[int]`，第一个整数是操作码，其后是原始载荷字节。 |
+| `close(HttpClient client, int timeout_ms)` | 发送状态 1000，等待对端 Close，最多 2 秒且不超过调用期限。清退后重复关闭返回 `none`。 |
+
+`receive` 一次交付一个事件。`1` 是已校验的 UTF-8 文本，`2` 是二进制，`9` 是已自动回 Pong 的 Ping，`10` 是 Pong，`8` 是已应答并关闭的 Close（载荷为空，或以两字节大端状态码开头，后接 UTF-8 原因）。示例对端按固定顺序回应；其他对端可能在消息分片之间发送控制帧，应先检查操作码再读取载荷。没有后台读线程，等待事件时需调用 `receive`。
+
+每次调用的 `timeout_ms` 为 1 到 30000，采用总期限，建连各阶段还有更短上限。消息最多 128 KiB，单帧最多 64 KiB，单条消息最多 1024 个数据帧。发送时自动分片，接收时按消息重组。句柄不可与 HTTP 客户端互换，不可跨线程传递或重入；别名共享关闭状态。
+
+## 失败处理
+
+用 `error_code` 读取错误身份。缺授权为 `X06-RUNTIME-026`，错误协议的句柄为 `X06-RUNTIME-002`，已关闭为 `X06-RUNTIME-025`。本地输入错误为 `HTTP_INVALID_INPUT`，超限为 `HTTP_LIMIT_EXCEEDED`。发送前的参数错误可修正后继续；握手或帧错误 `HTTP_PROTOCOL`、传输错误 `HTTP_IO_FAILED`、超时 `HTTP_TIMEOUT` 或取消后，不要在原连接重试。已发出的字节无法撤回。
+
+不支持服务器、代理、认证头、重定向、子协议、压缩或自动重连。详细限制与验证范围见[兼容记录](../../DevDocs/26-websocket-compatibility.md)。

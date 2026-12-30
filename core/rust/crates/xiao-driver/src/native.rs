@@ -282,7 +282,7 @@ fn strip_static_standard_imports(program: &mut IrProgram) {
         if !item.module.starts_with("stdlib.")
             || matches!(
                 item.module.as_str(),
-                "stdlib.args" | "stdlib.cli" | "stdlib.env" | "stdlib.fs"
+                "stdlib.args" | "stdlib.cli" | "stdlib.env" | "stdlib.fs" | "stdlib.unicode"
             )
             || xiao_intrinsics::value_slot_module(&item.module).is_some()
             || xiao_intrinsics::crypto_module(&item.module)

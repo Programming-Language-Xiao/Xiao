@@ -1,0 +1,65 @@
+import stdlib.complex as z
+from std.cmath import abs as distance
+
+a = z.make(real = 3.0, imag = 4.0)
+b = z.make(1.0, -2.0)
+print(z.real(z.add(a, b)))
+print(z.imag(z.sub(a, b)))
+print(z.format(z.mul(a, b)))
+print(z.equal(z.div(a, b), [-1.0, 2.0]))
+print(z.equal(a, b))
+print(z.equal(z.pow([0.0, 0.0], 0), [1.0, 0.0]))
+print(z.format(z.pow([0.0, 2.0], -3)))
+print(z.equal(z.pow([0.0, 1.0], -9223372036854775807 - 1), [1.0, 0.0]))
+print(z.format([2.0, -0.0]))
+print(z.equal([-0.0, 0.0], [0.0, -0.0]))
+print(z.equal([1.0, 1.0], [1.0, -1.0]))
+print(z.format([-0.0, -0.0]))
+try
+    z.div(a, [-0.0, -0.0])
+catch failure as ArithmeticError
+    print(error_code(failure))
+huge = [3.0e200, 4.0e200]
+tiny = [3.0e-200, 4.0e-200]
+print(distance(z.abs(huge) / 1.0e200 - 5.0) < 1.0e-12)
+print(distance(z.abs(tiny) / 1.0e-200 - 5.0) < 1.0e-12)
+print(z.abs(z.sub(z.div(huge, huge), [1.0, 0.0])) < 1.0e-12)
+print(z.abs(z.sub(z.div(tiny, tiny), [1.0, 0.0])) < 1.0e-12)
+print(distance(z.arg([1.0, 1.0]) - 0.7853981633974483) < 1.0e-14)
+print(distance(z.arg([-1.0, 1.0]) - 2.356194490192345) < 1.0e-14)
+print(distance(z.arg([-1.0, -1.0]) + 2.356194490192345) < 1.0e-14)
+print(distance(z.arg([1.0, -2.0]) + 1.1071487177940904) < 1.0e-14)
+print(z.arg([-1.0, -0.0]) == 3.141592653589793)
+print(z.arg([0.0, -1.0]) == -1.5707963267948966)
+print(z.abs([0.0, 0.0]))
+try
+    z.arg([0.0, 0.0])
+catch failure as ArithmeticError
+    print(error_code(failure))
+try
+    z.pow([0.0, 0.0], -1)
+catch failure as ArithmeticError
+    print(error_code(failure))
+try
+    z.add([], a)
+catch failure as Error
+    print(error_code(failure))
+array_push(a, 0.0)
+try
+    z.format(a)
+catch failure as Error
+    print(error_code(failure))
+try
+    z.mul(huge, huge)
+catch failure as ArithmeticError
+    print(error_code(failure))
+wide = z.div([1.0e308, 0.0], [0.5, 0.5])
+print(z.equal(wide, [1.0e308, -1.0e308]))
+mixed = z.div([1.0e308, 0.0], [1.0e100, 1.0e-240])
+print(distance(z.imag(mixed) * 1.0e132 + 1.0) < 1.0e-12)
+# The real quotient is exactly halfway between two floats. Round to even.
+print(z.real(z.div([3.0, 1.6653345369377348e-15], [1.5, 1.5])) == 1.0000000000000004)
+try
+    z.div([1.0e308, 0.0], [0.25, 0.0])
+catch failure as ArithmeticError
+    print(error_code(failure))

@@ -100,7 +100,7 @@ pub(super) fn check() {
             );
         }
         if prefix == "statistics" {
-            exports.extend(["sum", "min", "max"]);
+            exports.extend(["sum", "min", "max", "sum_float", "min_float", "max_float"]);
         }
         exports.sort_unstable();
         assert_eq!(
@@ -147,6 +147,12 @@ fn reject_unfrozen_shapes() {
         ("d.format(other = d.parse(\"1\"))", true),
         ("f.from_decimal(r.seed(lint(0)))", true),
         ("s.mean([1, 2])", true),
+        ("s.sum_float([1, 2])", true),
+        ("s.min_float([1, 2])", true),
+        ("s.max_float([1, 2])", true),
+        ("s.sum_float(other = [1.0])", true),
+        ("s.sum([1.0])", true),
+        ("s.variance([1.0])", true),
         ("s.stddev([1.0, 2.0], 1)", true),
         ("print(d.parse(\"1\"))", false),
         ("x = d.parse(\"1\")\ny = x + x", false),

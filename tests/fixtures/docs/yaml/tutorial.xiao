@@ -1,0 +1,17 @@
+import std.yaml as yaml
+import std.json as json
+
+source = "---\nservers:\n  - host: '雪'\n    ports: [80, 443] # TCP\n    enabled: true\nmode: on\n"
+document = yaml.parse(source)
+server = json.array_get(json.table_get(document, "servers"), 0)
+ports = json.table_get(server, "ports")
+print(json.as_string(json.table_get(server, "host")))
+print(json.number_text(json.array_get(ports, 1)))
+print(json.as_bool(json.table_get(server, "enabled")))
+print(json.kind(json.table_get(document, "mode")))
+print(json.stringify(document))
+
+try
+    yaml.parse("name: one\n'name': two")
+catch failure as TypeError
+    print(error_code(failure))

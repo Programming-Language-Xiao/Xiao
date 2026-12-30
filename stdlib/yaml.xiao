@@ -1,0 +1,360 @@
+# A single YAML document is lowered to bounded JSON tokens without recursive descent.
+import json as data
+
+def _check(str text) -> int
+    size = 0
+    count = 0
+    cr = false
+    for c in text
+        point = int(c)
+        count = count + 1
+        if point < 128
+            size = size + 1
+        elif point < 2048
+            size = size + 2
+        elif point < 65536
+            size = size + 3
+        else
+            size = size + 4
+        if size > 1048576
+            raise ResourceError(code = "DATA_INPUT_LIMIT_EXCEEDED")
+        if cr and point != 10
+            raise TypeError(code = "JSON_SYNTAX")
+        cr = point == 13
+        if point < 32 and point != 10 and not cr
+            raise TypeError(code = "JSON_SYNTAX")
+        if (point >= 127 and point <= 159) or point == 8232 or point == 8233 or point == 65279 or point == 65534 or point == 65535
+            raise TypeError(code = "JSON_SYNTAX")
+    if cr
+        raise TypeError(code = "JSON_SYNTAX")
+    return count
+
+# Pairwise joins keep large fields and wide documents out of quadratic concatenation.
+def _join([str] pieces) -> str
+    count = 0
+    for piece in pieces
+        count = count + 1
+    if count == 0
+        return ""
+    chunks = pieces
+    while count > 1
+        str merged = []
+        i = 0
+        n = 0
+        while i < count
+            if i + 1 < count
+                array_push(merged, str(chunks[i]) + str(chunks[i + 1]))
+            else
+                array_push(merged, str(chunks[i]))
+            n = n + 1
+            i = i + 2
+        count = n
+        chunks = merged
+    return str(chunks[0])
+
+def _piece(str text, int start, int end, bool single) -> str
+    str chunks = []
+    block = ""
+    i = start
+    boundary = i + 128
+    while i < end
+        c = text[i]
+        block = block + c
+        i = i + 1
+        if single and c == "'"
+            i = i + 1
+        if i >= boundary
+            array_push(chunks, block)
+            block = ""
+            boundary = i + 128
+    if boundary == start + 128
+        return block
+    array_push(chunks, block)
+    return _join(chunks)
+
+def _spaces(str text, int start, int end) -> int
+    i = start
+    while i < end and text[i] == " "
+        i = i + 1
+    return i
+
+def _tail(str text, int start, int end) -> none
+    i = _spaces(text, start, end)
+    if i < end and (i == start or text[i] != "#")
+        raise TypeError(code = "JSON_SYNTAX")
+
+def _digit(str c) -> bool
+    return c >= "0" and c <= "9"
+
+def _flow_separator(str c) -> bool
+    return c == "," or c == "[" or c == "]" or c == "{" or c == "}"
+
+# Match a complete JSON decimal token; other spellings stay strings.
+def _number(str text, int start, int end) -> bool
+    i = start
+    if text[i] == "-"
+        i = i + 1
+    if i == end or not _digit(text[i])
+        return false
+    if text[i] == "0"
+        i = i + 1
+    else
+        while i < end and _digit(text[i])
+            i = i + 1
+    if i < end and text[i] == "."
+        i = i + 1
+        if i == end or not _digit(text[i])
+            return false
+        while i < end and _digit(text[i])
+            i = i + 1
+    if i < end and (text[i] == "e" or text[i] == "E")
+        i = i + 1
+        if i < end and (text[i] == "+" or text[i] == "-")
+            i = i + 1
+        if i == end or not _digit(text[i])
+            return false
+        while i < end and _digit(text[i])
+            i = i + 1
+    return i == end
+
+# Return the exclusive end, leaving separators and comments to the caller.
+def _token(str text, int start, int end, bool flow) -> int
+    first = text[start]
+    i = start + 1
+    if first == "'" or first == "\""
+        while i < end
+            c = text[i]
+            i = i + 1
+            if c == first
+                if first == "'" and i < end and text[i] == "'"
+                    i = i + 1
+                else
+                    return i
+            elif first == "\"" and c == "\\"
+                i = i + 1
+        raise TypeError(code = "JSON_SYNTAX")
+    if first == "&" or first == "*" or first == "!" or first == "|" or first == ">" or first == "%"
+        raise TypeError(code = "JSON_SYNTAX")
+    if first == ":" or first == "?" or first == "#" or first == "@" or first == "`"
+        raise TypeError(code = "JSON_SYNTAX")
+    if _flow_separator(first)
+        raise TypeError(code = "JSON_SYNTAX")
+    if first == "-" and (i == end or text[i] == " " or (flow and _flow_separator(text[i])))
+        raise TypeError(code = "JSON_SYNTAX")
+    stop = i
+    while i < end
+        c = text[i]
+        if c == "#" and text[i - 1] == " "
+            break
+        if c == ":"
+            if i + 1 == end or text[i + 1] == " " or (flow and _flow_separator(text[i + 1]))
+                break
+        if flow and _flow_separator(c)
+            break
+        i = i + 1
+        if c != " "
+            stop = i
+    return stop
+
+def _scalar(str text, int start, int end, bool key) -> str
+    first = text[start]
+    if first == "\""
+        encoded = _piece(text, start, end, false)
+        if key and encoded == "\"\""
+            raise TypeError(code = "JSON_SYNTAX")
+        # The shared decoder checks JSON escapes and surrogate pairs.
+        return encoded
+    value = ""
+    if first == "'"
+        value = _piece(text, start + 1, end - 1, true)
+    else
+        if not key and (_digit(first) or first == "-") and _number(text, start, end)
+            if end - start > 256
+                raise ResourceError(code = "DATA_NUMBER_LIMIT_EXCEEDED")
+            return _piece(text, start, end, false)
+        value = _piece(text, start, end, false)
+        if key and value == "<<"
+            raise TypeError(code = "JSON_SYNTAX")
+        if not key and (value == "true" or value == "false" or value == "null")
+            return value
+    if key and value == ""
+        raise TypeError(code = "JSON_SYNTAX")
+    return data.stringify(data.new_string(value))
+
+def _admit([int] nodes, int depth) -> none
+    if depth > 64
+        raise ResourceError(code = "DATA_DEPTH_LIMIT_EXCEEDED")
+    if nodes[0] >= 65536
+        raise ResourceError(code = "DATA_NODE_LIMIT_EXCEEDED")
+    nodes[0] = nodes[0] + 1
+
+# One physical line. Each frame records its closing delimiter, never a value.
+def _flow(str text, int start, int end, int base, [int] nodes) -> str
+    str parts = []
+    closes = [""]
+    peak = 0
+    depth = 0
+    state = "value"
+    i = start
+    while i < end
+        c = text[i]
+        if state == "value"
+            if c == "[" or c == "{"
+                depth = depth + 1
+                _admit(nodes, base + depth)
+                if depth > peak
+                    array_push(closes, "")
+                    peak = depth
+                if c == "["
+                    closes[depth] = "]"
+                else
+                    closes[depth] = "}"
+                array_push(parts, str(c))
+                i = i + 1
+                state = "entry"
+            else
+                stop = _token(text, i, end, true)
+                _admit(nodes, base + depth)
+                array_push(parts, _scalar(text, i, stop, false))
+                i = stop
+                state = "separator"
+        elif c == closes[depth]
+            array_push(parts, str(c))
+            i = i + 1
+            depth = depth - 1
+            if depth == 0
+                _tail(text, i, end)
+                return _join(parts)
+            state = "separator"
+        elif state == "separator"
+            if c != ","
+                raise TypeError(code = "JSON_SYNTAX")
+            i = _spaces(text, i + 1, end)
+            if i == end or text[i] == closes[depth]
+                raise TypeError(code = "JSON_SYNTAX")
+            array_push(parts, ",")
+            state = "entry"
+        else
+            if closes[depth] == "}"
+                stop = _token(text, i, end, true)
+                colon = _spaces(text, stop, end)
+                if colon == end or text[colon] != ":"
+                    raise TypeError(code = "JSON_SYNTAX")
+                array_push(parts, _scalar(text, i, stop, true) + ":")
+                i = colon + 1
+            state = "value"
+        i = _spaces(text, i, end)
+    raise TypeError(code = "JSON_SYNTAX")
+
+def _marker(str text, int start, int end) -> bool
+    if start + 3 > end or (start + 3 < end and text[start + 3] != " ")
+        return false
+    first = text[start]
+    return (first == "-" or first == ".") and text[start + 1] == first and text[start + 2] == first
+
+def parse(str text) -> json_value
+    count = _check(text)
+    str parts = []
+    nodes = [0]
+    indents = [-1]
+    closes = [""]
+    depth = 0
+    peak = 0
+    marker = false
+    started = false
+    pending = false
+    line = 0
+    while line < count
+        start = line
+        while line < count and text[line] != "\n"
+            line = line + 1
+        end = line
+        line = line + 1
+        if end > start and text[end - 1] == "\r"
+            end = end - 1
+        i = _spaces(text, start, end)
+        if i == end or text[i] == "#"
+            continue
+        column = i - start
+        if column == 0 and _marker(text, i, end)
+            if started or marker or text[i] != "-"
+                raise TypeError(code = "JSON_SYNTAX")
+            _tail(text, i + 3, end)
+            marker = true
+            continue
+
+        # A dash or colon without a value takes one indented child, or null.
+        if pending and column <= indents[depth]
+            _admit(nodes, depth)
+            array_push(parts, "null")
+            pending = false
+        sibling = started and not pending
+        if sibling
+            while depth > 0 and column < indents[depth]
+                array_push(parts, str(closes[depth]))
+                depth = depth - 1
+            if depth == 0 or column != indents[depth]
+                raise TypeError(code = "JSON_SYNTAX")
+            array_push(parts, ",")
+        elif not started and column != 0
+            raise TypeError(code = "JSON_SYNTAX")
+        started = true
+        compact = true
+        while i < end and text[i] != "#"
+            c = text[i]
+            kind = ""
+            stop = i
+            separator = i
+            if c == "-" and (i + 1 == end or text[i + 1] == " ")
+                kind = "]"
+            elif c != "[" and c != "{"
+                stop = _token(text, i, end, false)
+                separator = _spaces(text, stop, end)
+                if separator < end and text[separator] == ":"
+                    if separator + 1 < end and text[separator + 1] != " "
+                        raise TypeError(code = "JSON_SYNTAX")
+                    kind = "}"
+
+            if sibling
+                if kind != closes[depth]
+                    raise TypeError(code = "JSON_SYNTAX")
+            elif kind != ""
+                if not compact
+                    raise TypeError(code = "JSON_SYNTAX")
+                depth = depth + 1
+                _admit(nodes, depth)
+                if depth > peak
+                    array_push(indents, 0)
+                    array_push(closes, "")
+                    peak = depth
+                indents[depth] = i - start
+                closes[depth] = kind
+                if kind == "]"
+                    array_push(parts, "[")
+                else
+                    array_push(parts, "{")
+            else
+                if c == "[" or c == "{"
+                    array_push(parts, _flow(text, i, end, depth, nodes))
+                else
+                    _tail(text, stop, end)
+                    _admit(nodes, depth)
+                    array_push(parts, _scalar(text, i, stop, false))
+                pending = false
+                break
+
+            if kind == "}"
+                array_push(parts, _scalar(text, i, stop, true) + ":")
+            compact = kind == "]"
+            pending = true
+            sibling = false
+            i = _spaces(text, separator + 1, end)
+    if not started
+        return data.new_null()
+    if pending
+        _admit(nodes, depth)
+        array_push(parts, "null")
+    while depth > 0
+        array_push(parts, str(closes[depth]))
+        depth = depth - 1
+    return data.parse(_join(parts))

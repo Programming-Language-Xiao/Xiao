@@ -90,6 +90,7 @@ fn main() {
                         145..=149 => "aead",
                         150..=159 => "tls",
                         160..=178 => "http",
+                        256..=261 => "websocket",
                         _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
                     assert_eq!(
@@ -125,7 +126,16 @@ fn main() {
                         };
                         assert_eq!(row.kind, kind);
                         assert_eq!(row.abi_binding, abi);
-                        assert_eq!(row.slot_symbol(), format!("xiao_runtime_{}", row.name));
+                        if module == "websocket" {
+                            let method = row.name.strip_prefix("websocket_").unwrap();
+                            assert_eq!(
+                                row.slot_symbol(),
+                                format!("xiao_runtime_http_websocket_v1_{method}")
+                            );
+                            assert_eq!(row.capability, "network_and_crypto");
+                        } else {
+                            assert_eq!(row.slot_symbol(), format!("xiao_runtime_{}", row.name));
+                        }
                         assert!(!row.effects.is_empty());
                         assert_eq!(
                             row.errors_in_order.first().map(String::as_str),
@@ -519,7 +529,7 @@ fn main() {
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
-        (64..=178).all(|id| ids.contains(&id)),
+        (64..=178).chain(256..=261).all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
     );
     assert!(

@@ -1,0 +1,19 @@
+import std.unicode as u
+
+word = "e" + chr(769) + "😀"
+count = 0
+for character in word
+    count = count + 1
+print(count)
+print(u.category(word[0]))
+print(u.is_mark(word[1]))
+print(u.is_symbol(word[2]))
+print(u.is_letter("汉"))
+print(u.is_number("Ⅷ"))
+print(u.is_punctuation("。"))
+print(u.is_space(chr(160)))
+print(u.is_control("\t"))
+print(u.upper("Straße"))
+small = u.lower("İΣ")
+print(int(small[1]))
+print(small[2])

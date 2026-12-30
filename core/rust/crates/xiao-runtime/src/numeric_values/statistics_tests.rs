@@ -392,6 +392,10 @@ fn statistics_error_identities_and_validation_order() {
     let error = assert_code(median(&bad_array, ready), TYPE_MISMATCH_CODE);
     assert_eq!(error.params()["index"], DiagnosticParam::Integer(1));
     for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+        // Xiao 浮点归约在补零或比较前先由 mean 校验原数组。
+        let input = floats([1.0, -1.0, bad]);
+        let error = assert_code(mean(&input, ready), INVALID_VALUE_CODE);
+        assert_eq!(error.params()["index"], DiagnosticParam::Integer(2));
         let nested = floats([1.0]);
         let values = array_of([RuntimeValue::Float(bad), nested.clone()]);
         let error = assert_code(variance(&values, &sample, ready), INVALID_VALUE_CODE);

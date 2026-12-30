@@ -59,6 +59,29 @@ fn error(expected: &str) {
 }
 
 #[test]
+fn websocket_v1_abi_preflight() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    let _scope = enter_scope();
+    let mut out = Slot(XiaoValue::int(42));
+    let url = Slot::owned(RuntimeValue::new_string("wss://example.invalid/").unwrap());
+    for (mask, expected) in [(NET, "X06-RUNTIME-026"), (NET | CRYPTO, "HTTP_UNSUPPORTED")] {
+        assert_ne!(
+            unsafe {
+                xiao_runtime_abi::websocket_v1::xiao_runtime_http_websocket_v1_connect(
+                    &url.0,
+                    &XiaoValue::int(1000),
+                    &mut out.0,
+                    mask,
+                )
+            },
+            0
+        );
+        error(expected);
+        out.assert_int(42);
+    }
+}
+
+#[test]
 /// 核对四种标签、线程/请求边界、缺位预检、分配失败及关闭后的别名。
 fn b8_3b_http_abi() {
     let _lock = crate::TEST_LOCK.lock().unwrap();

@@ -1,0 +1,135 @@
+# Draft: [real, imaginary]. Arrays can be edited by callers, so recheck on entry.
+
+def make(float real, float imag) -> [float]
+    cmath_abs(real)
+    cmath_abs(imag)
+    return [real, imag]
+
+def _check([float] value) -> none
+    if len(value) != 2
+        raise Error(code = "COMPLEX_INVALID_VALUE")
+    cmath_abs(value[0])
+    cmath_abs(value[1])
+    return none
+
+def real([float] value) -> float
+    _check(value)
+    return value[0]
+
+def imag([float] value) -> float
+    _check(value)
+    return value[1]
+
+def add([float] left, [float] right) -> [float]
+    _check(left)
+    _check(right)
+    return make(left[0] + right[0], left[1] + right[1])
+
+def sub([float] left, [float] right) -> [float]
+    _check(left)
+    _check(right)
+    return make(left[0] - right[0], left[1] - right[1])
+
+def mul([float] left, [float] right) -> [float]
+    _check(left)
+    _check(right)
+    x = left[0] * right[0] - left[1] * right[1]
+    y = left[0] * right[1] + left[1] * right[0]
+    return make(x, y)
+
+def div([float] left, [float] right) -> [float]
+    _check(left)
+    _check(right)
+    if cmath_abs(right[0]) == 0.0 and cmath_abs(right[1]) == 0.0
+        raise ArithmeticError(code = "COMPLEX_DIV_ZERO")
+    # A common float scale can overflow the numerator or erase a small term.
+    # Lift the actual binary64 values exactly; only the quotients need rounding.
+    a = lfloat(left[0])
+    b = lfloat(left[1])
+    c = lfloat(right[0])
+    d = lfloat(right[1])
+    denominator = c * c + d * d
+    # The integer ratio has denominator < 2^4197. Binary64 rounding
+    # midpoints have numerators < 2^1024 and exact decimals within 1600 digits.
+    # This precision keeps the decimal quotient on the same side of every midpoint.
+    precision = 1600
+    x = lfloat_divide(a * c + b * d, denominator, precision, "half_even")
+    y = lfloat_divide(b * c - a * d, denominator, precision, "half_even")
+    return make(float(x), float(y))
+
+def conj([float] value) -> [float]
+    _check(value)
+    return make(value[0], -value[1])
+
+def abs([float] value) -> float
+    _check(value)
+    x = cmath_abs(value[0])
+    y = cmath_abs(value[1])
+    scale = cmath_max(x, y)
+    if scale == 0.0
+        return 0.0
+    ratio = cmath_min(x, y) / scale
+    return scale * cmath_sqrt(1.0 + ratio * ratio)
+
+def arg([float] value) -> float
+    _check(value)
+    x = cmath_abs(value[0])
+    y = cmath_abs(value[1])
+    scale = cmath_max(x, y)
+    if scale == 0.0
+        raise ArithmeticError(code = "COMPLEX_ARG_ZERO")
+    # Two half-angle reductions give 0 <= t <= tan(pi/16) < 0.2.
+    t = cmath_min(x, y) / scale
+    t = t / (1.0 + cmath_sqrt(1.0 + t * t))
+    t = t / (1.0 + cmath_sqrt(1.0 + t * t))
+    term = t
+    angle = t
+    divisor = 3.0
+    while divisor <= 25.0
+        term = -term * t * t
+        angle = angle + term / divisor
+        divisor = divisor + 2.0
+    angle = angle * 4.0
+    if y > x
+        angle = 1.5707963267948966 - angle
+    if value[0] < 0.0
+        angle = 3.141592653589793 - angle
+    if value[1] < 0.0
+        return -angle
+    return angle
+
+def pow([float] base, int exponent) -> [float]
+    _check(base)
+    result = make(1.0, 0.0)
+    factor = base
+    remaining = exponent
+    if remaining < 0
+        # Consume one reciprocal before negation to include INT_MIN.
+        factor = div(result, base)
+        result = factor
+        remaining = -(remaining + 1)
+    while remaining > 0
+        if remaining % 2 == 1
+            result = mul(result, factor)
+        remaining = remaining // 2
+        if remaining > 0
+            factor = mul(factor, factor)
+    return result
+
+def equal([float] left, [float] right) -> bool
+    _check(left)
+    _check(right)
+    # VM identity distinguishes the two zeros; compare finite numbers by order.
+    if left[0] < right[0] or left[0] > right[0]
+        return false
+    return left[1] <= right[1] and left[1] >= right[1]
+
+def format([float] value) -> str
+    _check(value)
+    text = "0"
+    if cmath_abs(value[0]) != 0.0
+        text = str(value[0])
+    sign = "+"
+    if value[1] < 0.0
+        sign = "-"
+    return text + sign + str(cmath_abs(value[1])) + "i"

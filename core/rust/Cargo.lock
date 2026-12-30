@@ -838,7 +838,9 @@ dependencies = [
 name = "xiao-driver"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "libc",
+ "ring",
  "serde",
  "serde_json",
  "xiao-artifacts",
@@ -1006,9 +1008,11 @@ dependencies = [
 name = "xiao-runtime-http"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "c-ares",
  "httparse",
  "libc",
+ "ring",
  "rustls",
  "windows-sys 0.61.2",
  "xiao-intrinsics",

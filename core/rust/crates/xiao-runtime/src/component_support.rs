@@ -50,6 +50,21 @@ pub mod host {
     pub use crate::concurrency::CancelHookRegistration;
     /// 用既有原子配额计数跟踪当前资源占用。
     pub use crate::csprng::Slot;
+
+    /// RFC 6455 的公开握手随机数和帧掩码，与 B7 共用授权、取熵槽和失败清理。
+    pub fn websocket_key<const N: usize, C>(
+        mask: u64,
+        checkpoint: impl FnMut() -> super::values::CheckpointResult<C>,
+    ) -> super::values::Result<[u8; N], C> {
+        const { assert!(N == 4 || N == 16) };
+        let bytes = crate::csprng::read_in(
+            &crate::RuntimeValue::Int(N as i64),
+            mask,
+            checkpoint,
+            || Ok(()),
+        )?;
+        Ok(bytes.as_bytes().try_into().expect("固定长度的公开随机数"))
+    }
 }
 
 /// 独立组件载荷的核心强引用。类型名由既有 Runtime 标签提供。

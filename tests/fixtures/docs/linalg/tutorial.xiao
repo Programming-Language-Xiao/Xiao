@@ -1,0 +1,14 @@
+import std.linalg as m
+
+a = m.make(2, 2, [0.0, 2.0, 3.0, 1.0])
+print(m.det(a))
+x = m.solve(a, [4.0, 5.0])
+print(x[0])
+print(x[1])
+residual = m.sub(m.mul(a, m.inverse(a)), m.identity(2))
+print(m.norm(residual) < 1.0e-12)
+
+try
+    m.solve(m.zeros(2, 2), [1.0, 1.0])
+catch failure as ArithmeticError
+    print(error_code(failure))

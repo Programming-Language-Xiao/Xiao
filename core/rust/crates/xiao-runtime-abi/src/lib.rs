@@ -48,6 +48,8 @@ mod native_http;
 pub use native_http::*;
 /// B5 数值的借读调用和拥有结果槽。
 mod numeric_values;
+/// 可选 WebSocket v1 组件，符号单独版本化，不属于基础 ABI 1.25。
+pub mod websocket_v1;
 /// B5 数值的 C ABI 入口。
 pub use numeric_values::*;
 /// 原生驱动与静态 Runtime 的私有启动约定。

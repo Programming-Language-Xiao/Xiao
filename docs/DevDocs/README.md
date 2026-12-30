@@ -325,12 +325,14 @@
 | 20O-B3-7I-REBUILD | [收口证据重建与最终判定](assets/20o-b3/entry-20261201-b3-7/README-I.md) | 六项 registry 与六份 UseDocs 升级复核，三平台证据及 B4 交接复算 | **B3 内部收口**（2026-12-01）。六项登记和六份教程均为 `verified`，`b3_internal_closeout_ready=true`。三项限制保留，B4 交接已同步 |
 | 20O-B4 | [实施规划](20o-b4-json-toml-plan.md) / [冻结契约](20o-b4-0-freeze.md) / [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md) | 共享 `json_value`、JSON/TOML、两种导入、产物承载与正式教程 | **B4 通过（2026-12-03）**　`b4_passed=true`；三平台教程与性能回执齐备，`stdlib.json`/`stdlib.toml` 与正式教程升 `verified`；B5 未开始 |
 | 20O-B5 | [实施规划](20o-b5-numeric-libraries-plan.md) / [冻结契约](20o-b5-0-freeze.md) / [B5D 回执](assets/20o-b5/entry-20261203-b5d/README.md) | decimal/fractions/statistics 浮点/确定性 random、精度与三平台 | **B5 通过（2026-12-03）**　`b5_passed=true`；decimal/fractions/random 升 `verified`，statistics 已在 B1 verified、浮点扩展保持 planned；ABI 1.22、生成器 30；B6 未开始 |
+| 26-STDLIB-STATS | [浮点归约设计与验收](20o-b5-numeric-libraries-plan.md#26-stdlib-stats) | 同模块新增 `sum_float/min_float/max_float`，保留 B1/B5 签名 | **draft（2026-12-21）**　`stdlib.statistics.float.reductions` 单独登记，未重用 B5D 为新增入口签收 |
 | 20O-B6 | [B6 原生工具规划](20o-b6-native-tools-plan.md) | 正则、整块压缩与格式化扩展 | **B6 通过（2026-12-04）**　`b6_passed=true`；三平台 CI `47141746146` 教程 6/6、性能 99/99；regex/compression/fmt 扩展升 `verified`；`b7_started=false`。[冻结稿](20o-b6-0-freeze.md) · [B6D 回执](assets/20o-b6/entry-20261203-b6d/README.md) |
 | 20O-B7 | [B7安全批规划](20o-b7-security-plan.md) | hash/hmac/CSPRNG/AEAD/TLS基础、安全审阅与依赖审计 | **规划稿（2026-11-11）**：B7未开始；不自研算法、无HTTP/B8，审阅前不verified |
 | 20O-B8 | [B8 HTTP规划](20o-b8-http-plan.md) | HTTP client/server、TLS接线、超时/限制/取消/关闭drain | **内部收口（可合并/交接，2026-12-13）**：fast/full 重跑后最终 success；B3-7F/macOS 波动继续观察，未授权发布；[最终汇总](assets/20o-b8/entry-20261213-b8-final/README.md) · [B9 交接](assets/20o-b8/entry-20261213-b8-final/b9-handoff.md) |
 | 20O-B2-A7 | [A7 回归与收口规划](20o-b2-a7-b1-regression-b2a-closeout-plan.md) / [内部收口记录](20o-b2-a7-b2a-closeout.md) / [自审](20o-b2-a7-self-review.md) | B1七库20入口、A0～A6对账、语言参考及版本/状态边界 | **内部1.18/20已收口（2026-11-07）**：18项当前门禁及7项阶段审计、B1双精确/原28守卫和三平台CI通过；产品固定e7bf7a49，最终数值教程/cmath planned，旧721未跑，B2-B/C未开始 |
 | 20O-B2-B | [B2-B 实施规划](20o-b2-b-implementation-plan.md) | lfloat_divide、15项cmath、intrinsic33～48、B5固定ABI1.19/生成器21矩阵 | **内部收口完成（2026-11-22）**　当前内部快照为 1.19/22。B5 历史矩阵绑定 1.19/21，B6-1 和 B6-4 保持受限，cmath 为 planned |
 | 20P | [Day-1 官方库架构](20p-day1-library-architecture.md) | 模块/错误/生命周期/能力/发布、每库教程与数据库架构；D-13～D-22 裁定 | **规划中（2026-11-01）**：方向已逐条确认；独立数据库能力位、首批有界连接池、固定教程示例与状态门槛、分平台证据；精确契约待后续批次 |
+| 26-WEBSOCKET | [WebSocket 客户端兼容记录](26-websocket-compatibility.md) | `ws://` 客户端、能力、资源、扩展符号与本地黄金 | **draft**：不包含 WSS 或服务端，不扩大 B8 验收范围 |
 | 20C-首批 | [官方库首批模块：`text` 与 `path`](20c-first-modules.md) | 接口已冻结为 `text.contains_char(str text, str needle) -> bool` 与 `path.join(str base, str leaf) -> str`；两模块均为纯 Xiao、无新增 intrinsic。固定 `stdlib.` VM 加载器、LLVM 静态函数接线、移除验证和边界同步已落地；P-5 与覆盖口径订正已登记 | **受控双路径已由维护回归 `38550284761` 复核**（Windows `115806283501` / Linux `115806283515`）；10R 其它遗留证据按各自文档登记 |
 | 20C | [官方 Xiao 库：能力探测、模块清单与兼容身份](20c-official-xiao-library.md) | 10 系列已按七项条件正式关闭，O6/B1/T4/F-3 的剩余证据保留原归属；20C 双路径能力探测、六条冻结、入口骨架、固定标准库加载边界和首批 `text`/`path` 接口已完成；官方模块仍不进入普通依赖图 | **首批实现与受控双路径实跑已完成（2026-10-14）**；维护回归 `38550284761` 已回填，10R 其它遗留证据仍按各自清单登记 |
 | 10R-收尾 | [静态数值路径的收尾、证据接线与 20C 入口准备](10r-closeout.md) | 前置批次的 D1/D2 已经审核实跑复核（那行 `X11-DIAGNOSTIC-CHANNEL-001` 确已消失、身份/span/退出码不变；6 个 ignored 测试全过且断言不弱：IR 里没有 `llvm.trap`、依赖面不含 `WS2_32.dll`、13 个边界用例含除零 013、真非法指令仍 Fatal）。本批收 10R 出口条件的剩下三项（19D 基线判定、产物可重复性、F-3），并**并入两条修补**：**P-2 在修补前的核心证据在 push 上没有执行点**（当前两平台原生作业改用 workspace ignored）、**P-1 归档证据过期且 20C 那句建议方向已反**；另实现 10Z-D 并修复动态错误参数的原生释放差分/VM span；20C 入口四项只建骨架、不写库模块 | **实施中（2026-10-13）**：Windows workspace ignored 原生门禁已通过（含 15E、D19A 和 D4）；Linux/macOS 复跑、真实 push 运行号、产物级重复构建、F-3 与 O-1 仍待外部执行点 |
@@ -420,3 +422,15 @@ A0 通过后才进入第 01 阶段的最小 Token 闭环：读取 UTF-8 源码�
 ## 批次 25：标与函数状态引用
 
 [25 冻结计划](25-label-fhook-plan.md)：含双形态标、moni/freq 与通用描述表；25-1A 前端实施范围和验证见计划回执，25-1B 执行层尚未实施。
+
+## 批次 26：复数与线性代数
+
+[26 研究与源码树原型](26-complex-linalg.md)：纯 Xiao 的小型数值库，VM 草案，未冻结接口和发布范围。
+
+## 批次 26：Unicode
+
+[26-UNICODE 分类与大小写](26-unicode.md)：纯 Xiao 数据表、版本选择、验证入口及待决边界，状态 `draft`。
+
+## 批次 26：标准库扩展
+
+[26-YAML 单文档安全子集](26-yaml.md)：纯 Xiao 解析，复用 `json_value`；草稿，未进入冻结的 day1 清单。

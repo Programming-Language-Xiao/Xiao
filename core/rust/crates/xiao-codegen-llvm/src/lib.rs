@@ -204,7 +204,8 @@ fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
 /// 检查入口及其导入模块是否引用官方 HTTP 模块。
 #[must_use]
 pub fn program_imports_http(program: &xiao_ir::IrProgram) -> bool {
-    dynamic::reachable_modules(program).contains("stdlib.http")
+    let modules = dynamic::reachable_modules(program);
+    modules.contains("stdlib.http") || modules.contains("stdlib.websocket")
 }
 
 /// 将同一份类型化 IR 降低为静态标量或 Runtime ABI LLVM 模块。

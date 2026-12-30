@@ -1,0 +1,187 @@
+import stdlib.linalg as m
+from std.cmath import abs as distance
+
+data = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+a = m.make(2, 3, data)
+data[0] = 9.0
+print(m.get(a, 0, 0))
+t = m.transpose(a)
+dims = m.shape(t)
+print(dims[0])
+print(dims[1])
+print(m.get(t, 2, 1))
+print(m.norm(m.sub(m.transpose(t), a)))
+print(m.norm(m.sub(m.add(a, a), m.scale(a, 2.0))))
+p = m.mul(a, t)
+print(m.get(p, 0, 1))
+print(m.trace(p))
+print(m.norm(m.zeros(1, 32)))
+print(m.trace(m.identity(32)))
+print(distance(m.norm(m.make(1, 2, [3.0e200, 4.0e200])) / 1.0e200 - 5.0) < 1.0e-12)
+print(distance(m.norm(m.make(1, 2, [3.0e-200, 4.0e-200])) / 1.0e-200 - 5.0) < 1.0e-12)
+one = m.make(1, 1, [-2.0])
+print(m.det(one))
+print(m.get(m.inverse(one), 0, 0))
+small = m.make(1, 1, [1.0e-200])
+single = m.solve(small, [2.0e-200])
+print(single[0])
+system = m.make(3, 3, [2.0, 1.0, -1.0, -3.0, -1.0, 2.0, -2.0, 1.0, 2.0])
+rhs = [8.0, -11.0, -3.0]
+x = m.solve(system, rhs)
+print(distance(m.det(system) + 1.0) < 1.0e-12)
+print(distance(x[0] - 2.0) < 1.0e-12)
+print(distance(x[1] - 3.0) < 1.0e-12)
+print(distance(x[2] + 1.0) < 1.0e-12)
+print(m.norm(m.sub(m.mul(system, m.inverse(system)), m.identity(3))) < 1.0e-12)
+print(m.get(system, 0, 0))
+print(rhs[0])
+singular = m.make(2, 2, [1.0, 2.0, 2.0, 4.0])
+print(m.det(singular))
+negative_zero = m.make(1, 1, [-0.0])
+print(m.det(negative_zero))
+try
+    m.solve(negative_zero, [1.0])
+catch failure as ArithmeticError
+    print(error_code(failure))
+try
+    m.inverse(singular)
+catch failure as ArithmeticError
+    print(error_code(failure))
+try
+    m.solve(singular, [1.0, 2.0])
+catch failure as ArithmeticError
+    print(error_code(failure))
+try
+    m.det(a)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.inverse(a)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.solve(a, [1.0, 2.0])
+catch failure as Error
+    print(error_code(failure))
+try
+    m.solve(system, [1.0])
+catch failure as Error
+    print(error_code(failure))
+try
+    m.add(a, t)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.mul(a, a)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.get(a, 0, 3)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.get(a, -1, 0)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.make(2, 2, [1.0])
+catch failure as Error
+    print(error_code(failure))
+try
+    m.zeros(0, 2)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.trace([])
+catch failure as Error
+    print(error_code(failure))
+try
+    m.trace([1.5, 1.0, 2.0])
+catch failure as Error
+    print(error_code(failure))
+array_push(a, 0.0)
+try
+    m.norm(a)
+catch failure as Error
+    print(error_code(failure))
+try
+    m.zeros(9223372036854775807, 2)
+catch failure as ResourceError
+    print(error_code(failure))
+try
+    m.shape([1.0e200, 1.0])
+catch failure as ResourceError
+    print(error_code(failure))
+try
+    m.scale(m.make(1, 1, [1.0e200]), 1.0e200)
+catch failure as ArithmeticError
+    print(error_code(failure))
+try
+    m.zeros(1, 33)
+catch failure as ResourceError
+    print(error_code(failure))
+try
+    m.identity(33)
+catch failure as ResourceError
+    print(error_code(failure))
+# A rounded nonzero pivot is not proof of independence.
+dependent = m.make(2, 2, [1.0, 1.0, 49.0, 49.0])
+print(m.det(dependent))
+try
+    m.solve(dependent, [1.0, 2.0])
+catch failure as ArithmeticError
+    print(error_code(failure))
+sequence = m.make(3, 3, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0])
+print(m.det(sequence))
+try
+    m.inverse(sequence)
+catch failure as ArithmeticError
+    print(error_code(failure))
+# The third row is 49 times the first minus 19 times the second.
+amplified = m.make(3, 3, [9.0, 37.0, 18.0, -3.0, -12.0, 43.0, 498.0, 2041.0, 65.0])
+print(m.det(amplified))
+try
+    m.inverse(amplified)
+catch failure as ArithmeticError
+    print(error_code(failure))
+# The last column is an exact combination with coefficients 64, 85, -62, -70, -38, -164, -130.
+growth = m.make(8, 8, [
+    100040.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 6402330.0,
+    -99987.0, 100037.0, 0.0, 1.0, 0.0, 1.0, 0.0, 2103743.0,
+    -99987.0, -99998.0, 100028.0, 0.0, 1.0, 0.0, 1.0, -21100902.0,
+    -99997.0, -99982.0, -99985.0, 100053.0, 0.0, 1.0, 0.0, -15703082.0,
+    -99980.0, -99990.0, -99977.0, -99975.0, 100041.0, 0.0, 1.0, -5502734.0,
+    -99978.0, -99985.0, -99987.0, -99992.0, -100000.0, 100047.0, 0.0, -14306391.0,
+    -99997.0, -99996.0, -99989.0, -99999.0, -99990.0, -99974.0, 100032.0, 5490976.0,
+    -99981.0, -99974.0, -99976.0, -99976.0, -99987.0, -99974.0, -99979.0, 31492770.0
+])
+print(m.det(growth))
+try
+    m.inverse(growth)
+catch failure as ArithmeticError
+    print(error_code(failure))
+# A one-ulp separation is small but the rows are independent.
+near = m.make(2, 2, [1.0, 1.0, 1.0, 1.0000000000000002])
+print(m.det(near) > 0.0)
+print(m.norm(m.sub(m.mul(near, m.inverse(near)), m.identity(2))))
+# Float elimination rounds the second pivot of this invertible matrix to zero.
+rounded = m.make(2, 2, [1.0, 2.9999999999999996, 49.0, 147.0])
+print(m.det(rounded) == 2.1760371282653068e-14)
+rounded_solution = m.solve(rounded, [rounded[3], 147.0])
+print(rounded_solution[0] == 0.0 and rounded_solution[1] == 1.0)
+permuted = m.make(3, 3, [0.0, 0.0, 1.0, 49.0, 147.0, 0.0, 1.0, rounded[3], 0.0])
+print(m.det(permuted) == -m.det(rounded))
+permuted_solution = m.solve(permuted, [2.0, 147.0, rounded[3]])
+print(permuted_solution[0] == 0.0 and permuted_solution[1] == 1.0 and permuted_solution[2] == 2.0)
+print(m.get(m.inverse(permuted), 2, 0) == 1.0)
+for size in [1.0e-200, 1.0e200]
+    diagonal = m.identity(4)
+    diagonal[2] = size
+    diagonal[7] = size
+    diagonal[12] = 1.0 / size
+    diagonal[17] = 1.0 / size
+    print(distance(m.det(diagonal) - 1.0) < 1.0e-12)
+try
+    m.det(m.scale(m.identity(2), 1.0e200))
+catch failure as ArithmeticError
+    print(error_code(failure))

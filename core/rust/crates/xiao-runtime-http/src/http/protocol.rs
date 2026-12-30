@@ -111,8 +111,8 @@ pub(super) struct Origin {
 pub(super) struct Target<'a> {
     pub(super) origin: Origin,
     pub(super) literal: Option<IpAddr>,
-    raw: &'a str,
-    prefix_slash: bool,
+    pub(super) raw: &'a str,
+    pub(super) prefix_slash: bool,
 }
 
 /// 在写入任何 HTTP 字节前验证方法。
@@ -229,7 +229,29 @@ impl<'a> Target<'a> {
             Scheme::HttpsB7 => ("https://", 443),
         };
         let raw = url.strip_prefix(prefix).ok_or(Error::InvalidInput)?;
-        if url.len() > URI_LIMIT {
+        Self::parse_parts(scheme, raw, url.len(), default_port, budget)
+    }
+
+    /// 只复用明文地址策略和 origin-form 校验，不向 HTTP 开放 Upgrade。
+    pub(super) fn websocket<C>(url: &'a str, budget: &mut Budget<'_, C>) -> Result<Self, C> {
+        if url
+            .get(.."wss://".len())
+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case("wss://"))
+        {
+            return Err(Error::Unsupported.into());
+        }
+        let raw = url.strip_prefix("ws://").ok_or(Error::InvalidInput)?;
+        Self::parse_parts(Scheme::Http, raw, url.len(), 80, budget)
+    }
+
+    fn parse_parts<C>(
+        scheme: Scheme,
+        raw: &'a str,
+        url_len: usize,
+        default_port: u16,
+        budget: &mut Budget<'_, C>,
+    ) -> Result<Self, C> {
+        if url_len > URI_LIMIT {
             return Err(Error::Limit.into());
         }
         let split = raw.find(['/', '?']).unwrap_or(raw.len());
