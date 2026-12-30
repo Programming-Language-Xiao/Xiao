@@ -297,24 +297,39 @@ impl NativeBuild {
     }
 }
 
-/// MSVC 在 O0 裁剪前解析引用。没有可达 HTTP 操作时，仅在链接输入中消去死调用。
+/// MSVC 在 O0 裁剪前解析引用。仅在链接输入中消去不可达组件的死调用。
 fn native_link_text(module: &LlvmModule) -> Cow<'_, str> {
-    const HTTP: &str = "@xiao_runtime_http_";
-    if !module.text.contains(HTTP)
-        || module
-            .runtime_components
-            .iter()
-            .any(|component| component == "http")
-    {
+    let unused = [("http", "xiao_runtime_http_")]
+        .into_iter()
+        .chain(
+            xiao_intrinsics::DATABASE_COMPONENTS
+                .into_iter()
+                .map(|component| (component.name, component.symbol_prefix)),
+        )
+        .filter_map(|(component, symbol)| {
+            let prefix = format!("@{symbol}");
+            (module.text.contains(&prefix)
+                && !module.runtime_components.iter().any(|c| c == component))
+            .then_some(prefix)
+        })
+        .collect::<Vec<_>>();
+    if unused.is_empty() {
         return Cow::Borrowed(&module.text);
     }
     let mut text = String::with_capacity(module.text.len());
     for line in module.text.split_inclusive('\n') {
-        if line.starts_with("declare i32 @xiao_runtime_http_") {
+        if line.strip_prefix("declare i32 ").is_some_and(|name| {
+            unused
+                .iter()
+                .any(|prefix| name.starts_with(prefix.as_str()))
+        }) {
             continue;
         }
         if line.starts_with("  %")
-            && let Some((result, _)) = line.split_once(" = call i32 @xiao_runtime_http_")
+            && let Some((result, name)) = line.split_once(" = call i32 ")
+            && unused
+                .iter()
+                .any(|prefix| name.starts_with(prefix.as_str()))
         {
             // 保留 SSA 定义与 CFG，未进入的基本块仍符合 LLVM 值和跳转规则。
             text.push_str(result);

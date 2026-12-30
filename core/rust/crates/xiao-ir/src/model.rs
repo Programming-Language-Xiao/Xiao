@@ -747,10 +747,38 @@ pub enum IrType {
     HttpClient,
     /// 已物化 HTTP 响应。
     HttpResponse,
+    /// 请求内单节点 Redis 连接。
+    RedisConnection,
+    /// 独立物化的 Redis 结果。
+    RedisResult,
     /// HTTP 监听器。
     HttpServer,
     /// 已物化 HTTP 请求和回复权。
     HttpRequest,
+    /// Request-local `SqliteConn` handle.
+    SqliteConn,
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt,
+    /// Request-local `SqliteTx` handle.
+    SqliteTx,
+    /// Request-local `SqliteResult` handle.
+    SqliteResult,
+    /// Request-local PostgresConn handle.
+    PostgresConn,
+    /// Request-local PostgresTx handle.
+    PostgresTx,
+    /// Request-local PostgresStmt handle.
+    PostgresStmt,
+    /// Request-local PostgresResult handle.
+    PostgresResult,
+    /// Request-local MysqlConn handle.
+    MysqlConn,
+    /// Request-local MysqlStmt handle.
+    MysqlStmt,
+    /// Request-local MysqlTx handle.
+    MysqlTx,
+    /// Request-local MysqlResult handle.
+    MysqlResult,
     /// 动态类型。
     Dynamic,
     /// 可跨任务边界传递的线程句柄类型。

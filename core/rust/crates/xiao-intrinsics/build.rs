@@ -43,7 +43,11 @@ fn main() {
     let mut ids = BTreeSet::new();
     let mut names = BTreeSet::new();
     let mut slot_symbols = BTreeSet::new();
+    let mut symbols = std::collections::BTreeSet::new();
     for row in &model.intrinsics {
+        if let Some(symbol) = &row.abi_symbol {
+            assert!(symbols.insert(symbol), "重复 ABI 符号 {symbol}");
+        }
         assert_ne!(row.id, 0, "IntrinsicId 0 保留为无效哨兵");
         assert!(ids.insert(row.id), "重复的 IntrinsicId {}", row.id);
         assert!(
@@ -73,7 +77,7 @@ fn main() {
                 );
             }
             match row.kind.as_str() {
-                "data" | "crypto" | "http" => {
+                "data" | "crypto" | "http" | "sqlite" | "postgres" | "redis" | "mysql" => {
                     let module = match row.id {
                         64..=87 => "json",
                         88..=89 => "toml",
@@ -90,13 +94,22 @@ fn main() {
                         145..=149 => "aead",
                         150..=159 => "tls",
                         160..=178 => "http",
+                        179..=209 => "db.sqlite",
+                        220..=251 => "db.postgres",
+                        210..=219 => "db.redis",
+                        320..=353 => "db.mysql",
                         _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
                     assert_eq!(
                         row.module.as_deref(),
                         Some(format!("stdlib.{module}").as_str())
                     );
-                    assert!(row.name.starts_with(&format!("{module}_")));
+                    let prefix = match module {
+                        "db.sqlite" => "db_sqlite",
+                        "db.postgres" => "db_postgres",
+                        _ => module.strip_prefix("db.").unwrap_or(module),
+                    };
+                    assert!(row.name.starts_with(&format!("{prefix}_")));
                     assert!(
                         slot_symbols.insert(row.slot_symbol()),
                         "重复的值槽 ABI 符号"
@@ -118,7 +131,23 @@ fn main() {
                     assert_eq!(names.len(), row.parameters.len());
                     assert_eq!(row.vm_binding, row.kind);
                     if row.id >= 138 {
-                        let (kind, abi) = if row.id >= 160 {
+                        let (kind, abi) = if (179..=209).contains(&row.id) {
+                            assert_eq!(
+                                row.capability,
+                                if row.name == "db_sqlite_connect" {
+                                    "database_and_filesystem"
+                                } else {
+                                    "database"
+                                }
+                            );
+                            ("sqlite", "none")
+                        } else if (210..=219).contains(&row.id) {
+                            ("redis", "none")
+                        } else if (220..=251).contains(&row.id) {
+                            ("postgres", "none")
+                        } else if (320..=353).contains(&row.id) {
+                            ("mysql", "none")
+                        } else if row.id >= 160 {
                             ("http", "none")
                         } else {
                             ("crypto", "crypto")
@@ -519,8 +548,12 @@ fn main() {
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
-        (64..=178).all(|id| ids.contains(&id)),
+        (64..=251).chain(320..=353).all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
+    );
+    assert!(
+        (256..=261).all(|id| !ids.contains(&id)),
+        "WebSocket 预留编号被占用"
     );
     assert!(
         model
@@ -536,6 +569,13 @@ fn main() {
             "data" => format!("Data(DataOperation::{})", pascal(&row.name)),
             "crypto" => format!("Crypto(CryptoOperation::{})", pascal(&row.name)),
             "http" => format!("Http(HttpOperation::{})", pascal(&row.name)),
+            "sqlite" => format!(
+                "Sqlite(SqliteOperation::{})",
+                pascal(row.name.strip_prefix("db_sqlite_").unwrap())
+            ),
+            "postgres" => format!("Postgres(PostgresOperation::{})", pascal(&row.name)),
+            "redis" => format!("Redis(RedisOperation::{})", pascal(&row.name)),
+            "mysql" => format!("Mysql(MysqlOperation::{})", pascal(&row.name)),
             _ => pascal(name),
         };
         generated.push_str(&format!("    IntrinsicDecl {{ id: IntrinsicId::new_unchecked({}), public_name: {:?}, kind: IntrinsicKind::{}, signature: Signature {{ arity: Arity::{}, parameter: ValueType::{}, return_type: ValueType::{} }}, effects: Effects::{}, capability: Capability::{}, error_code: {:?}, vm_binding: VmBinding::{}, abi_binding: AbiBinding::{}, status: DeclarationStatus::{}, }},\n", row.id, row.name, pascal(&row.kind), pascal(&row.arity), pascal(&row.parameter_type), pascal(&row.return_type), pascal(&row.effect), pascal(&row.capability), row.error, binding(&row.vm_binding), binding(&row.abi_binding), pascal(&row.status)));
@@ -549,6 +589,20 @@ fn main() {
         "CryptoOperation",
     );
     generate_slot_operations(&mut generated, &model.intrinsics, "http", "HttpOperation");
+    generate_slot_operations(
+        &mut generated,
+        &model.intrinsics,
+        "sqlite",
+        "SqliteOperation",
+    );
+    generate_slot_operations(
+        &mut generated,
+        &model.intrinsics,
+        "postgres",
+        "PostgresOperation",
+    );
+    generate_slot_operations(&mut generated, &model.intrinsics, "redis", "RedisOperation");
+    generate_slot_operations(&mut generated, &model.intrinsics, "mysql", "MysqlOperation");
     fs::write(out.join("intrinsics_generated.rs"), generated).expect("写入 intrinsic 生成产物失败");
 }
 
@@ -565,6 +619,7 @@ impl Row {
 fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name: &str) {
     use std::fmt::Write as _;
     let data: Vec<_> = rows.iter().filter(|row| row.kind == kind).collect();
+    let variant = |row: &Row| pascal(row.name.strip_prefix("db_sqlite_").unwrap_or(&row.name));
     writeln!(
         output,
         "/// 官方库中采用借读实参和拥有结果槽的操作。\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum {name} {{",
@@ -575,7 +630,7 @@ fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name:
             output,
             "    /// `{}` 的 Runtime 入口。\n    {},",
             row.name,
-            pascal(&row.name)
+            variant(row)
         )
         .unwrap();
     }
@@ -593,7 +648,7 @@ fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name:
         ),
         ("symbol", "返回借读 C ABI 的稳定符号。", "&'static str"),
     ];
-    if matches!(kind, "crypto" | "http") {
+    if kind != "data" {
         methods.extend([
             ("capability", "返回生效前必须具备的能力。", "Capability"),
             ("effects", "返回冻结的操作效果。", "&'static [&'static str]"),
@@ -626,12 +681,7 @@ fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name:
                 "errors_in_order" => format!("&{:?}", row.errors_in_order),
                 _ => format!("{:?}", row.slot_symbol()),
             };
-            writeln!(
-                output,
-                "            Self::{} => {value},",
-                pascal(&row.name)
-            )
-            .unwrap();
+            writeln!(output, "            Self::{} => {value},", variant(row)).unwrap();
         }
         output.push_str("        }\n    }\n");
     }

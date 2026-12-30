@@ -199,6 +199,9 @@ impl FrontendNativeDriver {
                     xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE
                         | "CRYPTO_UNSUPPORTED_PLATFORM"
                         | "HTTP_UNSUPPORTED_PLATFORM"
+                        | "DB_UNSUPPORTED_PLATFORM"
+                        | "DB_UNSUPPORTED"
+                        | "MYSQL_UNSUPPORTED_PLATFORM"
                 ) =>
             {
                 return Ok(rejected_run(&code, &message));
@@ -206,11 +209,12 @@ impl FrontendNativeDriver {
             Err(error) => return Err(error),
         };
         let control_entry = env_entry
-            || artifact
-                .module
-                .runtime_components
-                .iter()
-                .any(|name| matches!(name.as_str(), "log" | "crypto" | "http"));
+            || artifact.module.runtime_components.iter().any(|name| {
+                matches!(
+                    name.as_str(),
+                    "log" | "crypto" | "http" | "sqlite" | "postgres" | "redis" | "mysql"
+                )
+            });
         NativeRun::new(&artifact)
             .run_with_control(
                 args,

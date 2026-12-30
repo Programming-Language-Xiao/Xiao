@@ -679,8 +679,22 @@ fn validate_type(ty: &IrType, path: &str, result: &mut IrValidationResult) {
         | IrType::TlsSession
         | IrType::HttpClient
         | IrType::HttpResponse
+        | IrType::RedisConnection
+        | IrType::RedisResult
         | IrType::HttpServer
-        | IrType::HttpRequest => {}
+        | IrType::HttpRequest
+        | IrType::SqliteConn
+        | IrType::SqliteStmt
+        | IrType::SqliteTx
+        | IrType::SqliteResult
+        | IrType::PostgresConn
+        | IrType::PostgresTx
+        | IrType::PostgresStmt
+        | IrType::PostgresResult
+        | IrType::MysqlConn
+        | IrType::MysqlStmt
+        | IrType::MysqlTx
+        | IrType::MysqlResult => {}
     }
 }
 
@@ -1162,8 +1176,22 @@ fn contains_non_send_handle(ty: &IrType) -> bool {
         | IrType::TlsSession
         | IrType::HttpClient
         | IrType::HttpResponse
+        | IrType::RedisConnection
+        | IrType::RedisResult
         | IrType::HttpServer
-        | IrType::HttpRequest => true,
+        | IrType::HttpRequest
+        | IrType::SqliteConn
+        | IrType::SqliteStmt
+        | IrType::SqliteTx
+        | IrType::SqliteResult
+        | IrType::PostgresConn
+        | IrType::PostgresTx
+        | IrType::PostgresStmt
+        | IrType::PostgresResult
+        | IrType::MysqlConn
+        | IrType::MysqlStmt
+        | IrType::MysqlTx
+        | IrType::MysqlResult => true,
         IrType::LockGuard { .. } => true,
         IrType::Shared { value } | IrType::SharedMut { value } => contains_non_send_handle(value),
         IrType::Function {

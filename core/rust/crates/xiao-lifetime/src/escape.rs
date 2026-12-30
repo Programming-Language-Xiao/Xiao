@@ -1287,8 +1287,26 @@ impl<'source> EscapeAnalyzer<'source> {
                             xiao_syntax::FunctionTypeAnnotation::TlsSession => Type::TlsSession,
                             xiao_syntax::FunctionTypeAnnotation::HttpClient => Type::HttpClient,
                             xiao_syntax::FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+                            xiao_syntax::FunctionTypeAnnotation::RedisConnection => {
+                                Type::RedisConnection
+                            }
+                            xiao_syntax::FunctionTypeAnnotation::RedisResult => Type::RedisResult,
                             xiao_syntax::FunctionTypeAnnotation::HttpServer => Type::HttpServer,
                             xiao_syntax::FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
+                            xiao_syntax::FunctionTypeAnnotation::SqliteConn => Type::SqliteConn,
+                            xiao_syntax::FunctionTypeAnnotation::SqliteStmt => Type::SqliteStmt,
+                            xiao_syntax::FunctionTypeAnnotation::SqliteTx => Type::SqliteTx,
+                            xiao_syntax::FunctionTypeAnnotation::SqliteResult => Type::SqliteResult,
+                            xiao_syntax::FunctionTypeAnnotation::PostgresConn => Type::PostgresConn,
+                            xiao_syntax::FunctionTypeAnnotation::PostgresTx => Type::PostgresTx,
+                            xiao_syntax::FunctionTypeAnnotation::PostgresStmt => Type::PostgresStmt,
+                            xiao_syntax::FunctionTypeAnnotation::PostgresResult => {
+                                Type::PostgresResult
+                            }
+                            xiao_syntax::FunctionTypeAnnotation::MysqlConn => Type::MysqlConn,
+                            xiao_syntax::FunctionTypeAnnotation::MysqlStmt => Type::MysqlStmt,
+                            xiao_syntax::FunctionTypeAnnotation::MysqlTx => Type::MysqlTx,
+                            xiao_syntax::FunctionTypeAnnotation::MysqlResult => Type::MysqlResult,
                             xiao_syntax::FunctionTypeAnnotation::Set(_)
                             | xiao_syntax::FunctionTypeAnnotation::Array(_)
                             | xiao_syntax::FunctionTypeAnnotation::Dict(_)
@@ -2064,8 +2082,22 @@ impl<'source> EscapeAnalyzer<'source> {
             DeclaredType::TlsSession => Some(Type::TlsSession),
             DeclaredType::HttpClient => Some(Type::HttpClient),
             DeclaredType::HttpResponse => Some(Type::HttpResponse),
+            DeclaredType::RedisConnection => Some(Type::RedisConnection),
+            DeclaredType::RedisResult => Some(Type::RedisResult),
             DeclaredType::HttpServer => Some(Type::HttpServer),
             DeclaredType::HttpRequest => Some(Type::HttpRequest),
+            DeclaredType::SqliteConn => Some(Type::SqliteConn),
+            DeclaredType::SqliteStmt => Some(Type::SqliteStmt),
+            DeclaredType::SqliteTx => Some(Type::SqliteTx),
+            DeclaredType::SqliteResult => Some(Type::SqliteResult),
+            DeclaredType::PostgresConn => Some(Type::PostgresConn),
+            DeclaredType::PostgresTx => Some(Type::PostgresTx),
+            DeclaredType::PostgresStmt => Some(Type::PostgresStmt),
+            DeclaredType::PostgresResult => Some(Type::PostgresResult),
+            DeclaredType::MysqlConn => Some(Type::MysqlConn),
+            DeclaredType::MysqlStmt => Some(Type::MysqlStmt),
+            DeclaredType::MysqlTx => Some(Type::MysqlTx),
+            DeclaredType::MysqlResult => Some(Type::MysqlResult),
             DeclaredType::Set(annotation) => {
                 let members = annotation
                     .members
@@ -2109,8 +2141,22 @@ fn annotation_type(annotation: &xiao_syntax::FunctionTypeAnnotation) -> Type {
         xiao_syntax::FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         xiao_syntax::FunctionTypeAnnotation::HttpClient => Type::HttpClient,
         xiao_syntax::FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        xiao_syntax::FunctionTypeAnnotation::RedisConnection => Type::RedisConnection,
+        xiao_syntax::FunctionTypeAnnotation::RedisResult => Type::RedisResult,
         xiao_syntax::FunctionTypeAnnotation::HttpServer => Type::HttpServer,
         xiao_syntax::FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
+        xiao_syntax::FunctionTypeAnnotation::SqliteConn => Type::SqliteConn,
+        xiao_syntax::FunctionTypeAnnotation::SqliteStmt => Type::SqliteStmt,
+        xiao_syntax::FunctionTypeAnnotation::SqliteTx => Type::SqliteTx,
+        xiao_syntax::FunctionTypeAnnotation::SqliteResult => Type::SqliteResult,
+        xiao_syntax::FunctionTypeAnnotation::PostgresConn => Type::PostgresConn,
+        xiao_syntax::FunctionTypeAnnotation::PostgresTx => Type::PostgresTx,
+        xiao_syntax::FunctionTypeAnnotation::PostgresStmt => Type::PostgresStmt,
+        xiao_syntax::FunctionTypeAnnotation::PostgresResult => Type::PostgresResult,
+        xiao_syntax::FunctionTypeAnnotation::MysqlConn => Type::MysqlConn,
+        xiao_syntax::FunctionTypeAnnotation::MysqlStmt => Type::MysqlStmt,
+        xiao_syntax::FunctionTypeAnnotation::MysqlTx => Type::MysqlTx,
+        xiao_syntax::FunctionTypeAnnotation::MysqlResult => Type::MysqlResult,
         xiao_syntax::FunctionTypeAnnotation::Set(_) => Type::Dynamic,
         xiao_syntax::FunctionTypeAnnotation::Array(element) => {
             Type::array(annotation_type(element))
@@ -2172,8 +2218,22 @@ pub(crate) fn storage_for_type(ty: Option<&Type>) -> StorageClass {
             | Type::TlsSession
             | Type::HttpClient
             | Type::HttpResponse
+            | Type::RedisConnection
+            | Type::RedisResult
             | Type::HttpServer
-            | Type::HttpRequest,
+            | Type::HttpRequest
+            | Type::SqliteConn
+            | Type::SqliteStmt
+            | Type::SqliteTx
+            | Type::SqliteResult
+            | Type::PostgresConn
+            | Type::PostgresTx
+            | Type::PostgresStmt
+            | Type::PostgresResult
+            | Type::MysqlConn
+            | Type::MysqlStmt
+            | Type::MysqlTx
+            | Type::MysqlResult,
         )
         | Some(
             Type::Thread(_)

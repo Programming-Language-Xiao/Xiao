@@ -50,6 +50,12 @@ impl<'source> TypeChecker<'source> {
                 VmBinding::Http(operation) => {
                     self.official_module.as_deref() == Some(operation.module())
                 }
+                VmBinding::Sqlite(operation) => {
+                    self.official_module.as_deref() == Some(operation.module())
+                }
+                VmBinding::Postgres(op) => self.official_module.as_deref() == Some(op.module()),
+                VmBinding::Redis(op) => self.official_module.as_deref() == Some(op.module()),
+                VmBinding::Mysql(op) => self.official_module.as_deref() == Some(op.module()),
                 _ => true,
             })
     }

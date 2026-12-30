@@ -148,14 +148,31 @@ impl CoffLinkEvidence {
                 ));
             }
             let origin = values.last().and_then(|origin| origin.rsplit_once(':'));
-            let from_http_member = origin.is_some_and(|(_, member)| {
-                member.starts_with("xiao_runtime_http-") || member.starts_with("xiao_runtime_http.")
-            });
-            if symbol.starts_with("xiao_runtime_http_") != from_http_member {
-                return Err(artifact_error(
-                    executable,
-                    format!("COFF HTTP 符号来源无效：{symbol}"),
-                ));
+            let components = [("xiao_runtime_http_", "xiao_runtime_http")]
+                .into_iter()
+                .map(|(prefix, member)| (prefix, member.to_owned()))
+                .chain(
+                    xiao_intrinsics::DATABASE_COMPONENTS
+                        .into_iter()
+                        .map(|component| {
+                            (
+                                component.symbol_prefix,
+                                format!("xiao_runtime_{}", component.name),
+                            )
+                        }),
+                );
+            for (prefix, member_prefix) in components {
+                let from_component = origin.is_some_and(|(_, member)| {
+                    member
+                        .strip_prefix(&member_prefix)
+                        .is_some_and(|suffix| suffix.starts_with(['-', '.']))
+                });
+                if symbol.starts_with(prefix) != from_component {
+                    return Err(artifact_error(
+                        executable,
+                        format!("COFF 组件符号来源无效：{symbol}"),
+                    ));
+                }
             }
         }
         if symbols.is_empty() {

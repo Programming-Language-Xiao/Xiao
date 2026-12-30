@@ -117,6 +117,15 @@ fn review_requirements_precede_payload_decoding() {
     // 同样的损坏载荷在元数据兼容时仍必须被完整校验拒绝。
     let bytes = raw_index_archive(&base.encode().unwrap(), &object);
     assert!(decode_xar(&bytes).is_err());
+
+    if !xiao_vm::database_component_enabled("mysql") {
+        let mut index = base;
+        index.stdlib_modules.push("stdlib.db.mysql".into());
+        let bytes = raw_index_archive(&index.encode().unwrap(), &object);
+        let error = audit_archive(&bytes, &XarRunOptions::default()).unwrap_err();
+        assert_eq!(error.code(), ARCHIVE_VERSION_INCOMPATIBLE_CODE);
+        assert!(error.message().contains("MySQL"));
+    }
 }
 
 #[test]
@@ -188,7 +197,7 @@ fn archive_requirements_fail_before_entry_resolution_or_vm_events() {
     let canonical = index.encode().unwrap();
     let mut unknown = canonical.clone();
     assert_eq!(unknown.pop(), Some(0));
-    unknown.extend_from_slice(&[0x80, 0x04]); // 字段 16 的值为 bit 9。
+    unknown.extend_from_slice(&[0x80, 0x08]); // 字段 16 的值为仍未分配的 bit 10。
     let mut legacy = canonical.clone();
     let fields = legacy
         .windows(2)

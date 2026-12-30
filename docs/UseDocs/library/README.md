@@ -75,6 +75,15 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [AEAD 封装与打开](aead.md)
 - [TLS 客户端和待发记录](tls.md)
 
+## 26 数据库驱动
+
+各驱动草稿通过独立的 Cargo feature 启用，使用时须显式授权。
+
+- [SQLite 参数绑定、事务与本地文件](db/sqlite.md)
+- [PostgreSQL 首版驱动](db/postgres.md)
+- [MySQL 预处理语句与事务](db-mysql.md)
+- [Redis 回环客户端](db/redis.md)
+
 ## 首批模块
 
 - [`text`](text.md) —— 字符扫描、码点长度、查找/切片/切分；20M 增加 ASCII 首尾空白剥除、替换、重复与 ASCII 大写转换。

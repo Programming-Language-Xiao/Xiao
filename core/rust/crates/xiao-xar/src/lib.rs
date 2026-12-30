@@ -1231,6 +1231,23 @@ fn validate_archive_index(index: &ArchiveIndex) -> Result<(), XarError> {
         ))
         .into());
     }
+    for component in xiao_intrinsics::DATABASE_COMPONENTS {
+        if index
+            .stdlib_modules
+            .iter()
+            .any(|name| name == component.module)
+            && (!xiao_codegen_llvm::database_component_enabled(component.name)
+                || index.runtime_abi_min < xiao_runtime_abi::DATABASE_ABI_VERSION
+                || index.generator_version.unwrap_or_default()
+                    < xiao_intrinsics::DATABASE_GENERATOR_VERSION)
+        {
+            return Err(ArtifactError::ArchiveVersionIncompatible(format!(
+                "{} 组件未启用或载体版本不匹配",
+                component.module
+            ))
+            .into());
+        }
+    }
     validate_logical_path(&index.entry)?;
     if index.dependency_lock_digest.is_empty() {
         return Err(XarError::InvalidIndex("缺少依赖锁摘要".to_owned()));
@@ -1367,6 +1384,22 @@ fn validate_archive_xiaoc(
             "归档载荷的 HTTP 依赖指纹与工具链不一致".to_owned(),
         )
         .into());
+    }
+    for component in xiao_intrinsics::DATABASE_COMPONENTS {
+        let dependencies = &file.metadata.dependencies;
+        if !xiao_codegen_llvm::database_dependencies_match(component, dependencies)
+            || index
+                .stdlib_modules
+                .iter()
+                .any(|name| name == component.module)
+                != component.has_fingerprint(dependencies)
+        {
+            return Err(ArtifactError::ArchiveVersionIncompatible(format!(
+                "归档载荷的 {} 依赖指纹与工具链或索引不一致",
+                component.module
+            ))
+            .into());
+        }
     }
     if check_runtime_abi {
         let payload_features = file.header.required_features << 1;

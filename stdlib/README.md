@@ -6,6 +6,7 @@
 
 ## 职责与边界
 
+- 工程期 26 的 [数据库驱动](db/README.md) 提供 SQLite、PostgreSQL、MySQL 和 Redis 首版草稿。各驱动默认关闭。
 - 负责保存官方库源码、模块级 README 和与阶段文档同步的兼容身份记录。
 - VM 由工具链专用加载器按固定 `stdlib.` 命名空间提供，不作为普通包写入 `PackageRegistry` 或依赖锁文件；LLVM 将首批纯 Xiao 导入函数静态并入原生入口。
 - 随工具链分发的源码根可通过 `XIAO_STDLIB_ROOT` 指向；未设置时使用源码树顶层 `stdlib/`。

@@ -23,14 +23,27 @@ pub(crate) struct ArchiveClosure {
 }
 
 impl ArchiveClosure {
-    /// 只在使用 HTTP 的载体登记可达调用的完整能力并集。
-    pub(crate) fn http_requirements(&self) -> Option<u64> {
-        self.stdlib_modules.contains("stdlib.http").then(|| {
-            self.intrinsics
+    /// Record all reachable component identities and sum their operation grants.
+    pub(crate) fn component_requirements(&self) -> Option<(u64, Vec<String>)> {
+        let mut dependencies = Vec::new();
+        if self.stdlib_modules.contains("stdlib.http") {
+            dependencies.push(xiao_codegen_llvm::http_dependency_fingerprint());
+        }
+        for component in xiao_intrinsics::DATABASE_COMPONENTS {
+            if self.stdlib_modules.contains(component.module) {
+                dependencies.push(xiao_codegen_llvm::database_dependency_fingerprint(
+                    component,
+                ));
+            }
+        }
+        (!dependencies.is_empty()).then(|| {
+            let mask = self
+                .intrinsics
                 .iter()
                 .filter_map(|id| xiao_intrinsics::active_by_id(*id))
                 .filter_map(|declaration| declaration.capability.bit())
-                .fold(0, |mask, bits| mask | bits)
+                .fold(0, |mask, bits| mask | bits);
+            (mask, dependencies)
         })
     }
 }

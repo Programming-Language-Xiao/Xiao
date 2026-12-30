@@ -23,6 +23,8 @@
 
 面向自然人的使用文档从 [`docs/UseDocs/README.md`](../UseDocs/README.md) 开始。UseDocs 与本目录分离：本目录写设计、实现和交接，UseDocs 写已经验证的安装、操作和排错路径。
 
+PostgreSQL 首版垂直切片记录见 [26-DB-PGSQL-IMPL](26-db-pgsql-impl.md)，当前状态为 draft，真实 PostgreSQL、三平台和 native 最终链接仍是后续验收项。
+
 ### 状态说明
 
 - **未开始**：尚未进入实现。
@@ -328,9 +330,18 @@
 | 20O-B6 | [B6 原生工具规划](20o-b6-native-tools-plan.md) | 正则、整块压缩与格式化扩展 | **B6 通过（2026-12-04）**　`b6_passed=true`；三平台 CI `47141746146` 教程 6/6、性能 99/99；regex/compression/fmt 扩展升 `verified`；`b7_started=false`。[冻结稿](20o-b6-0-freeze.md) · [B6D 回执](assets/20o-b6/entry-20261203-b6d/README.md) |
 | 20O-B7 | [B7安全批规划](20o-b7-security-plan.md) | hash/hmac/CSPRNG/AEAD/TLS基础、安全审阅与依赖审计 | **规划稿（2026-11-11）**：B7未开始；不自研算法、无HTTP/B8，审阅前不verified |
 | 20O-B8 | [B8 HTTP规划](20o-b8-http-plan.md) | HTTP client/server、TLS接线、超时/限制/取消/关闭drain | **内部收口（可合并/交接，2026-12-13）**：fast/full 重跑后最终 success；B3-7F/macOS 波动继续观察，未授权发布；[最终汇总](assets/20o-b8/entry-20261213-b8-final/README.md) · [B9 交接](assets/20o-b8/entry-20261213-b8-final/b9-handoff.md) |
+| 26.P1 | [SQLite 首版垂直切片](26-db-sqlite-impl.md) | 静态组件、权限、ABI、VM 与归档 | **实现草稿（2026-12-30）**，已完成 Windows 本地验证 |
 | 20O-B2-A7 | [A7 回归与收口规划](20o-b2-a7-b1-regression-b2a-closeout-plan.md) / [内部收口记录](20o-b2-a7-b2a-closeout.md) / [自审](20o-b2-a7-self-review.md) | B1七库20入口、A0～A6对账、语言参考及版本/状态边界 | **内部1.18/20已收口（2026-11-07）**：18项当前门禁及7项阶段审计、B1双精确/原28守卫和三平台CI通过；产品固定e7bf7a49，最终数值教程/cmath planned，旧721未跑，B2-B/C未开始 |
 | 20O-B2-B | [B2-B 实施规划](20o-b2-b-implementation-plan.md) | lfloat_divide、15项cmath、intrinsic33～48、B5固定ABI1.19/生成器21矩阵 | **内部收口完成（2026-11-22）**　当前内部快照为 1.19/22。B5 历史矩阵绑定 1.19/21，B6-1 和 B6-4 保持受限，cmath 为 planned |
 | 20P | [Day-1 官方库架构](20p-day1-library-architecture.md) | 模块/错误/生命周期/能力/发布、每库教程与数据库架构；D-13～D-22 裁定 | **规划中（2026-11-01）**：方向已逐条确认；独立数据库能力位、首批有界连接池、固定教程示例与状态门槛、分平台证据；精确契约待后续批次 |
+| 26-DB | [数据库驱动合流回执](26-db-integration.md) | 共享层、编号、两锁和联合载体验证 | **draft** |
+| 26-DB | [数据库驱动架构](26-database-drivers-plan.md) | 数据库驱动首版 | **draft** |
+| 26-DB | [SQLite 规格](26-db-sqlite-spec.md) | 数据库驱动首版 | **draft** |
+| 26-DB | [PostgreSQL 规格](26-db-pgsql-spec.md) | 数据库驱动首版 | **draft** |
+| 26-DB | [MySQL 规格](26-db-mysql-spec.md) | 数据库驱动首版 | **draft** |
+| 26-DB | [Redis 规格](26-db-redis-spec.md) | 数据库驱动首版 | **draft** |
+| 26DB.REDIS | [Redis 驱动垂直切片](26-db-redis-impl.md) | 回环 RESP2、静态组件、能力与载体 | **draft**，profile、TLS 和服务端互操作待后续验收 |
+| 26 | [MySQL 首版切片](26-db-mysql-impl.md) | 独连、TLS、预处理、事务、VM 与静态组件 | **draft（2026-12-21）**：仅内部回环验收，未发布 |
 | 20C-首批 | [官方库首批模块：`text` 与 `path`](20c-first-modules.md) | 接口已冻结为 `text.contains_char(str text, str needle) -> bool` 与 `path.join(str base, str leaf) -> str`；两模块均为纯 Xiao、无新增 intrinsic。固定 `stdlib.` VM 加载器、LLVM 静态函数接线、移除验证和边界同步已落地；P-5 与覆盖口径订正已登记 | **受控双路径已由维护回归 `38550284761` 复核**（Windows `115806283501` / Linux `115806283515`）；10R 其它遗留证据按各自文档登记 |
 | 20C | [官方 Xiao 库：能力探测、模块清单与兼容身份](20c-official-xiao-library.md) | 10 系列已按七项条件正式关闭，O6/B1/T4/F-3 的剩余证据保留原归属；20C 双路径能力探测、六条冻结、入口骨架、固定标准库加载边界和首批 `text`/`path` 接口已完成；官方模块仍不进入普通依赖图 | **首批实现与受控双路径实跑已完成（2026-10-14）**；维护回归 `38550284761` 已回填，10R 其它遗留证据仍按各自清单登记 |
 | 10R-收尾 | [静态数值路径的收尾、证据接线与 20C 入口准备](10r-closeout.md) | 前置批次的 D1/D2 已经审核实跑复核（那行 `X11-DIAGNOSTIC-CHANNEL-001` 确已消失、身份/span/退出码不变；6 个 ignored 测试全过且断言不弱：IR 里没有 `llvm.trap`、依赖面不含 `WS2_32.dll`、13 个边界用例含除零 013、真非法指令仍 Fatal）。本批收 10R 出口条件的剩下三项（19D 基线判定、产物可重复性、F-3），并**并入两条修补**：**P-2 在修补前的核心证据在 push 上没有执行点**（当前两平台原生作业改用 workspace ignored）、**P-1 归档证据过期且 20C 那句建议方向已反**；另实现 10Z-D 并修复动态错误参数的原生释放差分/VM span；20C 入口四项只建骨架、不写库模块 | **实施中（2026-10-13）**：Windows workspace ignored 原生门禁已通过（含 15E、D19A 和 D4）；Linux/macOS 复跑、真实 push 运行号、产物级重复构建、F-3 与 O-1 仍待外部执行点 |

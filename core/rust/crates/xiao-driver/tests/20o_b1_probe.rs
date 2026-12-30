@@ -513,7 +513,7 @@ fn b1_csv_nested_signature_records_frontend_boundary() {
     assert_eq!(outcome.exit_code().as_process_code(), 0, "{outcome:?}");
 
     let unsupported =
-        FrontendRequest::from_text("def probe_rows([[int]] rows) -> [[int]]\n    return rows\n");
+        FrontendRequest::from_text("def probe_rows([[bool]] rows) -> [[bool]]\n    return rows\n");
     let error = FrontendCompiler::new()
         .compile(&unsupported)
         .expect_err("其它嵌套数组注解仍受约束");

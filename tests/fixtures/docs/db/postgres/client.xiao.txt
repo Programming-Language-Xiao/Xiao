@@ -1,0 +1,25 @@
+import std.db.postgres as pg
+
+def load() -> PostgresResult
+    conn = pg.connect("tutorial", 5000)
+    try
+        pg.ping(conn, 2000)
+        tx = pg.begin(conn, 2000)
+        try
+            stmt = pg.tx_prepare(tx, "SELECT $1::int8", 2000)
+            try
+                pg.bind_int(stmt, 1, 42)
+                return pg.query(stmt, 2000)
+            finally
+                pg.stmt_close(stmt, 2000)
+        finally
+            pg.rollback(tx, 2000)
+    finally
+        pg.close(conn, 2000)
+
+rows = load()
+try
+    if pg.step(rows)
+        print(pg.fetch_int(rows, 0))
+finally
+    pg.result_close(rows)

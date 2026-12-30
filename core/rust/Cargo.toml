@@ -13,6 +13,11 @@ members = [
     "crates/xiao-intrinsics",
     "crates/xiao-runtime",
     "crates/xiao-runtime-http",
+    "crates/xiao-runtime-db",
+    "crates/xiao-runtime-sqlite",
+    "crates/xiao-runtime-postgres",
+    "crates/xiao-runtime-redis",
+    "crates/xiao-runtime-mysql",
     "crates/xiao-runtime-abi",
     "crates/xiao-bytecode",
     "crates/xiao-vm",
@@ -48,6 +53,7 @@ debug = "line-tables-only"
 debug = false
 
 [workspace.dependencies]
+rusqlite = { version = "=0.40.0", default-features = false, features = ["bundled", "hooks", "limits", "extra_check"] }
 bigdecimal = { version = "=0.4.11", default-features = false, features = ["std"] }
 libm = { version = "=0.2.16" }
 num-bigint = { version = "=0.4.8", default-features = false, features = ["std"] }

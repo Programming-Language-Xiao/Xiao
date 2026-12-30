@@ -470,7 +470,10 @@ fn b8_3b_native_tutorials() {
                 }
                 let metadata = native.native_metadata.as_ref().unwrap();
                 assert_eq!(metadata.required_capabilities, required);
-                assert_eq!(metadata.runtime_abi_min, 65_561);
+                assert_eq!(
+                    metadata.runtime_abi_min,
+                    xiao_runtime_abi::ABI_ENCODED_VERSION
+                );
                 let old = NativeRuntimeSupport {
                     runtime_abi: 65_560,
                     generator_version: 32,

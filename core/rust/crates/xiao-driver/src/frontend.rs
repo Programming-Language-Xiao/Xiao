@@ -721,8 +721,22 @@ fn standard_module_function_signatures(
             FunctionTypeAnnotation::TlsSession => Type::TlsSession,
             FunctionTypeAnnotation::HttpClient => Type::HttpClient,
             FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+            FunctionTypeAnnotation::RedisConnection => Type::RedisConnection,
+            FunctionTypeAnnotation::RedisResult => Type::RedisResult,
             FunctionTypeAnnotation::HttpServer => Type::HttpServer,
             FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
+            FunctionTypeAnnotation::SqliteConn => Type::SqliteConn,
+            FunctionTypeAnnotation::SqliteStmt => Type::SqliteStmt,
+            FunctionTypeAnnotation::SqliteTx => Type::SqliteTx,
+            FunctionTypeAnnotation::SqliteResult => Type::SqliteResult,
+            FunctionTypeAnnotation::PostgresConn => Type::PostgresConn,
+            FunctionTypeAnnotation::PostgresTx => Type::PostgresTx,
+            FunctionTypeAnnotation::PostgresStmt => Type::PostgresStmt,
+            FunctionTypeAnnotation::PostgresResult => Type::PostgresResult,
+            FunctionTypeAnnotation::MysqlConn => Type::MysqlConn,
+            FunctionTypeAnnotation::MysqlStmt => Type::MysqlStmt,
+            FunctionTypeAnnotation::MysqlTx => Type::MysqlTx,
+            FunctionTypeAnnotation::MysqlResult => Type::MysqlResult,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation
@@ -1329,7 +1343,9 @@ impl FrontendCompiler {
         let mut standard_link = StandardLinkPlan::default();
         let mut standard_library = None;
         if standard_library_requested {
-            let standard = analyze_project(crate::module_loader::standard_library_root());
+            let standard = crate::module_loader::standard_library_index(
+                &crate::module_loader::standard_library_root(),
+            );
             diagnostics.extend(
                 standard
                     .diagnostics

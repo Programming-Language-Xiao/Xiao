@@ -1,0 +1,27 @@
+[package]
+name = "xiao-runtime-sqlite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Xiao static SQLite component"
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[features]
+db-sqlite = ["dep:rusqlite", "dep:xiao-runtime-db", "dep:xiao-runtime", "dep:xiao-runtime-abi", "dep:xiao-intrinsics"]
+
+[dependencies]
+rusqlite = { workspace = true, optional = true }
+xiao-runtime-db = { path = "../xiao-runtime-db", optional = true }
+xiao-runtime = { path = "../xiao-runtime", optional = true }
+xiao-runtime-abi = { path = "../xiao-runtime-abi", optional = true }
+xiao-intrinsics = { path = "../xiao-intrinsics", optional = true }
+
+[dev-dependencies]
+xiao-runtime = { path = "../xiao-runtime", features = ["test-failpoints"] }

@@ -420,10 +420,38 @@ pub enum RuntimeTypeTag {
     HttpClient,
     /// 线程局部的 HttpResponse 对象。
     HttpResponse,
+    /// 请求内单节点 Redis 连接。
+    RedisConnection,
+    /// 独立物化的 Redis 结果。
+    RedisResult,
     /// 线程局部的 HttpServer 对象。
     HttpServer,
     /// 线程局部的 HttpRequest 对象。
     HttpRequest,
+    /// Request-local `SqliteConn` handle.
+    SqliteConn,
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt,
+    /// Request-local `SqliteTx` handle.
+    SqliteTx,
+    /// Request-local `SqliteResult` handle.
+    SqliteResult,
+    /// Request-local PostgresConn handle.
+    PostgresConn,
+    /// Request-local PostgresTx handle.
+    PostgresTx,
+    /// Request-local PostgresStmt handle.
+    PostgresStmt,
+    /// Request-local PostgresResult handle.
+    PostgresResult,
+    /// Request-local MysqlConn handle.
+    MysqlConn,
+    /// Request-local MysqlStmt handle.
+    MysqlStmt,
+    /// Request-local MysqlTx handle.
+    MysqlTx,
+    /// Request-local MysqlResult handle.
+    MysqlResult,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -450,8 +478,22 @@ impl RuntimeTypeTag {
             Self::TlsSession => "TlsSession",
             Self::HttpClient => "HttpClient",
             Self::HttpResponse => "HttpResponse",
+            Self::RedisConnection => "RedisConnection",
+            Self::RedisResult => "RedisResult",
             Self::HttpServer => "HttpServer",
             Self::HttpRequest => "HttpRequest",
+            Self::SqliteConn => "SqliteConn",
+            Self::SqliteStmt => "SqliteStmt",
+            Self::SqliteTx => "SqliteTx",
+            Self::SqliteResult => "SqliteResult",
+            Self::PostgresConn => "PostgresConn",
+            Self::PostgresTx => "PostgresTx",
+            Self::PostgresStmt => "PostgresStmt",
+            Self::PostgresResult => "PostgresResult",
+            Self::MysqlConn => "MysqlConn",
+            Self::MysqlStmt => "MysqlStmt",
+            Self::MysqlTx => "MysqlTx",
+            Self::MysqlResult => "MysqlResult",
             Self::Custom(_) => "custom",
         }
     }

@@ -231,8 +231,22 @@ fn resolve_segment(
         | Type::TlsSession
         | Type::HttpClient
         | Type::HttpResponse
+        | Type::RedisConnection
+        | Type::RedisResult
         | Type::HttpServer
-        | Type::HttpRequest => Err(PathResolutionError {
+        | Type::HttpRequest
+        | Type::SqliteConn
+        | Type::SqliteStmt
+        | Type::SqliteTx
+        | Type::SqliteResult
+        | Type::PostgresConn
+        | Type::PostgresTx
+        | Type::PostgresStmt
+        | Type::PostgresResult
+        | Type::MysqlConn
+        | Type::MysqlStmt
+        | Type::MysqlTx
+        | Type::MysqlResult => Err(PathResolutionError {
             segment,
             kind: PathResolutionErrorKind::WrongSegment,
         }),

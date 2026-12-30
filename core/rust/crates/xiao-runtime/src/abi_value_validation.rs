@@ -44,8 +44,22 @@ pub(super) unsafe fn validate_structure_checked(
         XiaoValueTag::TlsSession => RuntimeTypeTag::TlsSession,
         XiaoValueTag::HttpClient => RuntimeTypeTag::HttpClient,
         XiaoValueTag::HttpResponse => RuntimeTypeTag::HttpResponse,
+        XiaoValueTag::RedisConnection => RuntimeTypeTag::RedisConnection,
+        XiaoValueTag::RedisResult => RuntimeTypeTag::RedisResult,
         XiaoValueTag::HttpServer => RuntimeTypeTag::HttpServer,
         XiaoValueTag::HttpRequest => RuntimeTypeTag::HttpRequest,
+        XiaoValueTag::SqliteConn => RuntimeTypeTag::SqliteConn,
+        XiaoValueTag::SqliteStmt => RuntimeTypeTag::SqliteStmt,
+        XiaoValueTag::SqliteTx => RuntimeTypeTag::SqliteTx,
+        XiaoValueTag::SqliteResult => RuntimeTypeTag::SqliteResult,
+        XiaoValueTag::PostgresConn => RuntimeTypeTag::PostgresConn,
+        XiaoValueTag::PostgresTx => RuntimeTypeTag::PostgresTx,
+        XiaoValueTag::PostgresStmt => RuntimeTypeTag::PostgresStmt,
+        XiaoValueTag::PostgresResult => RuntimeTypeTag::PostgresResult,
+        XiaoValueTag::MysqlConn => RuntimeTypeTag::MysqlConn,
+        XiaoValueTag::MysqlStmt => RuntimeTypeTag::MysqlStmt,
+        XiaoValueTag::MysqlTx => RuntimeTypeTag::MysqlTx,
+        XiaoValueTag::MysqlResult => RuntimeTypeTag::MysqlResult,
         XiaoValueTag::ExternalResource => EXTERNAL_RESOURCE_RUNTIME_TAG,
         XiaoValueTag::Error => {
             let boxed = unsafe { error_ref(value.payload.handle) }.map_err(|_| invalid)?;
@@ -72,9 +86,7 @@ pub(super) unsafe fn validate_structure_checked(
             };
         }
         XiaoValueTag::Concurrency => {
-            let kind = abi_concurrency::xiao_runtime_concurrency_kind(
-                unsafe { value.payload.handle }.cast(),
-            );
+            let kind = abi_concurrency::handle_kind(unsafe { value.payload.handle }.cast());
             return if kind == 0 { Err(invalid) } else { Ok(()) };
         }
         _ => return Err(XiaoAbiStatus::InvalidArgument.code()),

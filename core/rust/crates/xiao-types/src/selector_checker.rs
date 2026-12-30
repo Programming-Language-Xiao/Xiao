@@ -1331,8 +1331,22 @@ impl<'source> TypeChecker<'source> {
                 | Type::TlsSession
                 | Type::HttpClient
                 | Type::HttpResponse
+                | Type::RedisConnection
+                | Type::RedisResult
                 | Type::HttpServer
-                | Type::HttpRequest => {
+                | Type::HttpRequest
+                | Type::SqliteConn
+                | Type::SqliteStmt
+                | Type::SqliteTx
+                | Type::SqliteResult
+                | Type::PostgresConn
+                | Type::PostgresTx
+                | Type::PostgresStmt
+                | Type::PostgresResult
+                | Type::MysqlConn
+                | Type::MysqlStmt
+                | Type::MysqlTx
+                | Type::MysqlResult => {
                     self.path_kind_error(part, segment, diagnostic_span);
                     return None;
                 }
@@ -1772,8 +1786,22 @@ fn canonical_order_key(source: &Type, path: &SelectionPath) -> Option<Vec<usize>
             | Type::TlsSession
             | Type::HttpClient
             | Type::HttpResponse
+            | Type::RedisConnection
+            | Type::RedisResult
             | Type::HttpServer
-            | Type::HttpRequest => return None,
+            | Type::HttpRequest
+            | Type::SqliteConn
+            | Type::SqliteStmt
+            | Type::SqliteTx
+            | Type::SqliteResult
+            | Type::PostgresConn
+            | Type::PostgresTx
+            | Type::PostgresStmt
+            | Type::PostgresResult
+            | Type::MysqlConn
+            | Type::MysqlStmt
+            | Type::MysqlTx
+            | Type::MysqlResult => return None,
         }
     }
     Some(order)

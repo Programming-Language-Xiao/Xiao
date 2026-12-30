@@ -423,13 +423,13 @@ describe("协议客户端", () => {
     const result = await client.testSources([
       { module: "tests/z-last", path: "tests/z-last.xiao", text: "value = 1\n" },
       { module: "tests/a-first", path: "tests/a-first.xiao", text: "value = 1\n" },
-    ], { timeoutMs: 25, locale: "en-US" });
+    ], { timeoutMs: 25, locale: "en-US", capabilities: 0x27f });
     expect(result.response.type).toBe("test_result");
     const request = fake?.requests.find((value) => value.type === "test");
     expect(request).toMatchObject({
       type: "test",
       locale: "en-US",
-      options: { timeout_ms: 25 },
+      options: { timeout_ms: 25, capabilities: 0x27f },
       cases: [
         { module: "tests/z-last", path: "tests/z-last.xiao" },
         { module: "tests/a-first", path: "tests/a-first.xiao" },

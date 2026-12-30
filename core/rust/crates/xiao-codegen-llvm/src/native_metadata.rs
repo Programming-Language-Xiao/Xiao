@@ -4,7 +4,10 @@ use crate::{CODEGEN_VERSION, ObjectFormat, TargetDescription};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::path::Path;
-use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_CRYPTO, CAPABILITY_NETWORK, Capability};
+use xiao_intrinsics::{
+    CAPABILITY_CLOCK, CAPABILITY_CRYPTO, CAPABILITY_DATABASE, CAPABILITY_FILESYSTEM,
+    CAPABILITY_NETWORK, Capability,
+};
 use xiao_runtime_abi::{ABI_ENCODED_VERSION, SUPPORTED_CONCURRENCY_FEATURES};
 use xiao_standard_library::{StandardLibraryIdentity, current_standard_library_identity};
 
@@ -24,8 +27,9 @@ const MAX_METADATA_BYTES: usize = 64 * 1024;
 const MAGIC: &[u8; 8] = b"XIAOMETA";
 /// B7 原生元数据仅登记实际密码操作要求的外部能力。
 const CRYPTO_CAPABILITIES: u64 = CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
-/// B8 在同一字段登记网络能力。
-const NATIVE_CAPABILITIES: u64 = CRYPTO_CAPABILITIES | CAPABILITY_NETWORK;
+/// B8 登记网络，B9 登记数据库及 SQLite 文件要求。
+const NATIVE_CAPABILITIES: u64 =
+    CRYPTO_CAPABILITIES | CAPABILITY_NETWORK | CAPABILITY_DATABASE | CAPABILITY_FILESYSTEM;
 /// 密码 ABI 槽与入口开始可用的版本。
 const CRYPTO_ABI: u64 = xiao_runtime_abi::encoded_abi_version(1, 24);
 /// HTTP 网络位开始可用的 ABI。
@@ -259,6 +263,11 @@ impl NativeMetadata {
             .map_err(|error| invalid(error.to_string()))?;
         if self.version != NATIVE_METADATA_VERSION
             || self.required_capabilities & !NATIVE_CAPABILITIES != 0
+            || (self.required_capabilities & CAPABILITY_FILESYSTEM != 0
+                && self.required_capabilities & CAPABILITY_DATABASE == 0)
+            || (self.required_capabilities & CAPABILITY_DATABASE != 0
+                && (self.runtime_abi_min < xiao_runtime_abi::DATABASE_ABI_VERSION
+                    || self.generator_version < xiao_intrinsics::DATABASE_GENERATOR_VERSION))
             || (self.required_capabilities & CAPABILITY_NETWORK != 0
                 && (self.runtime_abi_min < HTTP_ABI || self.generator_version < 33))
             || (self.required_capabilities & CRYPTO_CAPABILITIES != 0
@@ -279,9 +288,11 @@ impl NativeMetadata {
         Ok(())
     }
 
-    /// 在启动用户映像前依次核对 network、clock、crypto。
+    /// 在启动用户映像前依次核对 database、filesystem、network、clock、crypto。
     pub fn validate_capabilities(&self, granted: u64) -> Result<(), NativeMetadataError> {
         for (mask, capability) in [
+            (CAPABILITY_DATABASE, Capability::Database),
+            (CAPABILITY_FILESYSTEM, Capability::Filesystem),
             (CAPABILITY_NETWORK, Capability::Network),
             (CAPABILITY_CLOCK, Capability::Clock),
             (CAPABILITY_CRYPTO, Capability::Crypto),

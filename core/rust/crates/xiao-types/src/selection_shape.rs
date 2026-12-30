@@ -75,8 +75,22 @@ pub fn direct_selection_children(root: &Type) -> Option<Vec<(ContainerPathSegmen
         | Type::TlsSession
         | Type::HttpClient
         | Type::HttpResponse
+        | Type::RedisConnection
+        | Type::RedisResult
         | Type::HttpServer
-        | Type::HttpRequest => None,
+        | Type::HttpRequest
+        | Type::SqliteConn
+        | Type::SqliteStmt
+        | Type::SqliteTx
+        | Type::SqliteResult
+        | Type::PostgresConn
+        | Type::PostgresTx
+        | Type::PostgresStmt
+        | Type::PostgresResult
+        | Type::MysqlConn
+        | Type::MysqlStmt
+        | Type::MysqlTx
+        | Type::MysqlResult => None,
     }
 }
 

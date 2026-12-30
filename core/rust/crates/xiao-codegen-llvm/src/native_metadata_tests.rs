@@ -43,6 +43,35 @@ fn native_metadata_codec_is_bounded_and_exact() {
 }
 
 #[test]
+fn sqlite_capability_needs_matching_abi_and_generator() {
+    let mut metadata = current();
+    metadata.required_capabilities = CAPABILITY_DATABASE;
+    assert_eq!(
+        NativeMetadata::decode(&metadata.encode().unwrap()).unwrap(),
+        metadata
+    );
+    let denied = metadata.validate_capabilities(0x1ff).unwrap_err();
+    assert_eq!(denied.code, "X06-RUNTIME-026");
+    assert!(denied.message.ends_with("database"));
+    metadata.validate_capabilities(CAPABILITY_DATABASE).unwrap();
+    let mut old_generator = metadata.clone();
+    old_generator.generator_version = 33;
+    metadata.runtime_abi_min = HTTP_ABI;
+    for old in [metadata, old_generator] {
+        assert_eq!(
+            old.validate(
+                &TargetDescription::host(),
+                &NativeRuntimeSupport::default(),
+                0
+            )
+            .unwrap_err()
+            .code,
+            "X17-XAR-007"
+        );
+    }
+}
+
+#[test]
 /// 网络位复用原有头部并要求 ABI 1.25 和生成器 33。
 fn b8_3b_native_metadata_network() {
     let target = TargetDescription::host();
@@ -82,6 +111,36 @@ fn b8_3b_native_metadata_network() {
     let mut old_abi = metadata;
     old_abi.runtime_abi_min = CRYPTO_ABI;
     for wrong in [old_generator, old_abi] {
+        assert_eq!(
+            wrong.validate(&target, &support, 0).unwrap_err().code,
+            "X17-XAR-007"
+        );
+    }
+}
+
+#[test]
+fn redis_database_requirement_is_checked_before_network_and_requires_new_abi() {
+    let mut metadata = current();
+    metadata.required_capabilities = CAPABILITY_DATABASE | CAPABILITY_NETWORK | CRYPTO_CAPABILITIES;
+    let metadata = NativeMetadata::decode(&metadata.encode().unwrap()).unwrap();
+    for (grant, missing) in [
+        (0, "database"),
+        (0x200, "network"),
+        (0x208, "clock"),
+        (0x20a, "crypto"),
+    ] {
+        let error = metadata.validate_capabilities(grant).unwrap_err();
+        assert_eq!(error.code, "X06-RUNTIME-026");
+        assert!(error.message.ends_with(missing));
+    }
+    metadata.validate_capabilities(0x30a).unwrap();
+    let target = TargetDescription::host();
+    let support = NativeRuntimeSupport::default();
+    let mut wrong_generator = metadata.clone();
+    wrong_generator.generator_version = 33;
+    let mut wrong_abi = metadata;
+    wrong_abi.runtime_abi_min = HTTP_ABI;
+    for wrong in [wrong_generator, wrong_abi] {
         assert_eq!(
             wrong.validate(&target, &support, 0).unwrap_err().code,
             "X17-XAR-007"

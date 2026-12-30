@@ -123,7 +123,7 @@ pub(crate) fn lower_program_with_concurrency(
         });
     }
     let mut generator = DynamicGenerator::new(program, options, concurrency_plan);
-    generator.http_checkpoints = crate::program_imports_http(program);
+    generator.http_checkpoints = crate::program_imports_runtime_component(program);
     generator.generate()
 }
 

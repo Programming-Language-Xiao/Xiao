@@ -20,6 +20,22 @@ pub mod semantics;
 /// 调试事件接收器。
 pub mod sink;
 
+/// Whether the VM has compiled in the named database driver.
+#[must_use]
+pub fn database_component_enabled(name: &str) -> bool {
+    const ENABLED: &[&str] = &[
+        #[cfg(feature = "db-sqlite")]
+        "sqlite",
+        #[cfg(feature = "db-postgres")]
+        "postgres",
+        #[cfg(feature = "db-mysql")]
+        "mysql",
+        #[cfg(feature = "db-redis")]
+        "redis",
+    ];
+    ENABLED.contains(&name)
+}
+
 /// 重导出载体接口、构造上下文、映射点与指标。
 pub use carrier::{Carrier, CarrierContext, CarrierMetrics, MapPoint, empty_register_error};
 /// 重导出调用帧类型。

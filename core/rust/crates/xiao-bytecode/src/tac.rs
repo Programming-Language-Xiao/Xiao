@@ -945,6 +945,60 @@ pub struct TacProgram {
     pub concurrency_plans: Vec<TacConcurrencyPlan>,
 }
 
+impl TacProgram {
+    /// Finds reachable database references in the carrier entry independently of metadata.
+    pub(crate) fn entry_references_database(
+        &self,
+        component: xiao_intrinsics::DatabaseComponent,
+    ) -> bool {
+        let Some(entry) = self.functions.first() else {
+            return false;
+        };
+        let imports_component = |block: &TacBlock| {
+            block.instructions.iter().enumerate().any(|(i, instruction)| {
+                if let TacOp::Call { signature, .. } = &instruction.op {
+                    let binding = self.signatures.get(*signature)
+                        .and_then(|signature| signature.intrinsic_id())
+                        .and_then(xiao_intrinsics::IntrinsicId::new)
+                        .and_then(xiao_intrinsics::active_by_id)
+                        .map(|declaration| declaration.vm_binding);
+                    use xiao_intrinsics::VmBinding;
+                    let module = match binding {
+                        Some(VmBinding::Sqlite(op)) => op.module(),
+                        Some(VmBinding::Redis(op)) => op.module(),
+                        Some(VmBinding::Postgres(op)) => op.module(),
+                        Some(VmBinding::Mysql(op)) => op.module(),
+                        _ => return false,
+                    };
+                    return module == component.module;
+                }
+                let TacOp::ImportModule { module, .. } = &instruction.op else {
+                    return false;
+                };
+                let canonical = module.strip_prefix("std.").or_else(|| module.strip_prefix("stdlib."));
+                let target = &component.module["stdlib.".len()..];
+                canonical == Some(target)
+                    || canonical == Some("db") && block.instructions.get(i + 1).is_some_and(|selection| {
+                        selection.span == instruction.span && matches!(&selection.op, TacOp::MemberGet { object, member } if Some(*object) == instruction.dst && member.strip_prefix("ascii:") == Some(component.name))
+                    })
+            })
+        };
+        let mut successors = crate::cfg::successors(entry);
+        crate::cfg::protected_successors(entry, &mut successors);
+        let mut pending = vec![entry.entry];
+        let mut seen = std::collections::BTreeSet::new();
+        while let Some(id) = pending.pop() {
+            if seen.insert(id) {
+                if entry.block(id).is_some_and(imports_component) {
+                    return true;
+                }
+                pending.extend(successors.get(&id).into_iter().flatten().copied());
+            }
+        }
+        false
+    }
+}
+
 /// 表接口与已降低方法之间的程序级关联。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TacTableDefinition {

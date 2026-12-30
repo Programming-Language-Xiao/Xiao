@@ -75,6 +75,13 @@ pub enum IntrinsicKind {
     Crypto,
     /// B8 HTTP 的值槽操作。
     Http,
+    /// Static SQLite value-slot operations.
+    Sqlite,
+    /// Private PostgreSQL operations.
+    Postgres,
+    /// 内置单节点 Redis 驱动。
+    Redis,
+    Mysql,
     Print,
     Input,
     ResourceOpenFile,
@@ -96,6 +103,18 @@ pub fn value_slot_module(identity: &str) -> Option<&'static str> {
                 Some(operation.module())
             }
             VmBinding::Http(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            VmBinding::Sqlite(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            VmBinding::Postgres(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            VmBinding::Redis(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            VmBinding::Mysql(operation) if operation.module() == identity => {
                 Some(operation.module())
             }
             _ => None,
@@ -181,10 +200,37 @@ pub enum ValueType {
     TlsSession,
     /// HTTP 头的二维字符串数组。
     StrArrayArray,
+    IntArrayArray,
+    RedisConnection,
+    RedisResult,
     HttpClient,
     HttpResponse,
     HttpServer,
     HttpRequest,
+    /// Request-local `SqliteConn` handle.
+    SqliteConn,
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt,
+    /// Request-local `SqliteTx` handle.
+    SqliteTx,
+    /// Request-local `SqliteResult` handle.
+    SqliteResult,
+    /// Request-local PostgresConn handle.
+    PostgresConn,
+    /// Request-local PostgresTx handle.
+    PostgresTx,
+    /// Request-local PostgresStmt handle.
+    PostgresStmt,
+    /// Request-local PostgresResult handle.
+    PostgresResult,
+    /// Request-local MysqlConn handle.
+    MysqlConn,
+    /// Request-local MysqlStmt handle.
+    MysqlStmt,
+    /// Request-local MysqlTx handle.
+    MysqlTx,
+    /// Request-local MysqlResult handle.
+    MysqlResult,
     /// 由各数据操作声明的多个必填参数。
     DataParameters,
     Error,
@@ -223,6 +269,9 @@ pub enum Effects {
     ReadsClockAndMutatesStateAndAllocates,
     ExchangesHttp,
     ExchangesHttpTls,
+    Database,
+    ExchangesDatabase,
+    ExchangesRedis,
     ClosesNetwork,
     ListensNetwork,
     AcceptsNetwork,
@@ -244,6 +293,79 @@ pub enum Capability {
     ClockAndCrypto,
     Network,
     NetworkClockAndCrypto,
+    Database,
+    DatabaseAndFilesystem,
+    DatabaseNetworkClockAndCrypto,
+}
+
+/// The optional database components and their stable artifact identities.
+#[derive(Clone, Copy)]
+pub struct DatabaseComponent {
+    /// Component name in native artifact metadata.
+    pub name: &'static str,
+    /// Product name shown in diagnostics.
+    pub display_name: &'static str,
+    /// Canonical standard library module identity.
+    pub module: &'static str,
+    /// Key prefix of the dependency fingerprint.
+    pub fingerprint_prefix: &'static str,
+    /// Prefix shared by the registered C entry points.
+    pub symbol_prefix: &'static str,
+}
+
+/// First generator version supporting the integrated database components.
+pub const DATABASE_GENERATOR_VERSION: u32 = 34;
+
+/// All optional database components in intrinsic ID order.
+pub const DATABASE_COMPONENTS: [DatabaseComponent; 4] = [
+    DatabaseComponent {
+        name: "sqlite",
+        display_name: "SQLite",
+        module: "stdlib.db.sqlite",
+        fingerprint_prefix: "sqlite-dependencies:",
+        symbol_prefix: "xiao_runtime_db_sqlite_",
+    },
+    DatabaseComponent {
+        name: "redis",
+        display_name: "Redis",
+        module: "stdlib.db.redis",
+        fingerprint_prefix: "redis-dependencies:",
+        symbol_prefix: "xiao_runtime_redis_",
+    },
+    DatabaseComponent {
+        name: "postgres",
+        display_name: "PostgreSQL",
+        module: "stdlib.db.postgres",
+        fingerprint_prefix: "postgres-dependencies:",
+        symbol_prefix: "xiao_runtime_db_postgres_",
+    },
+    DatabaseComponent {
+        name: "mysql",
+        display_name: "MySQL",
+        module: "stdlib.db.mysql",
+        fingerprint_prefix: "mysql-dependencies:",
+        symbol_prefix: "xiao_runtime_mysql_",
+    },
+];
+
+impl DatabaseComponent {
+    /// Whether this component appears in the carrier's dependency table.
+    #[must_use]
+    pub fn has_fingerprint(self, dependencies: &[String]) -> bool {
+        dependencies
+            .iter()
+            .any(|entry| entry.starts_with(self.fingerprint_prefix))
+    }
+
+    /// Whether the carrier claims a typed fingerprint for the official module.
+    #[must_use]
+    pub fn has_module_fingerprint(self, dependencies: &[String]) -> bool {
+        dependencies.iter().any(|entry| {
+            entry
+                .strip_prefix(self.module)
+                .is_some_and(|suffix| suffix.starts_with(':'))
+        })
+    }
 }
 
 /// 文件系统能力位。
@@ -264,6 +386,8 @@ pub const CAPABILITY_STDIN: u64 = 1 << 6;
 pub const CAPABILITY_ENVIRONMENT: u64 = 1 << 7;
 /// 获取宿主密码学熵的能力位。
 pub const CAPABILITY_CRYPTO: u64 = 1 << 8;
+/// Explicit authorization for database operations, independent of file access.
+pub const CAPABILITY_DATABASE: u64 = 1 << 9;
 /// 省略授权时沿用 ABI 1.19 的默认范围。
 pub const DEFAULT_CAPABILITY_MASK: u64 = CAPABILITY_FILESYSTEM
     | CAPABILITY_CLOCK
@@ -274,7 +398,7 @@ pub const DEFAULT_CAPABILITY_MASK: u64 = CAPABILITY_FILESYSTEM
     | CAPABILITY_STDIN;
 /// 当前允许显式请求的能力位掩码。
 pub const KNOWN_CAPABILITY_MASK: u64 =
-    DEFAULT_CAPABILITY_MASK | CAPABILITY_ENVIRONMENT | CAPABILITY_CRYPTO;
+    DEFAULT_CAPABILITY_MASK | CAPABILITY_ENVIRONMENT | CAPABILITY_CRYPTO | CAPABILITY_DATABASE;
 
 /// 能力掩码越界错误。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -310,6 +434,11 @@ impl Capability {
             Self::Environment => Some(CAPABILITY_ENVIRONMENT),
             Self::ClockAndStdout => Some(CAPABILITY_CLOCK | CAPABILITY_STDOUT),
             Self::Crypto => Some(CAPABILITY_CRYPTO),
+            Self::Database => Some(CAPABILITY_DATABASE),
+            Self::DatabaseAndFilesystem => Some(CAPABILITY_DATABASE | CAPABILITY_FILESYSTEM),
+            Self::DatabaseNetworkClockAndCrypto => Some(
+                CAPABILITY_DATABASE | CAPABILITY_NETWORK | CAPABILITY_CLOCK | CAPABILITY_CRYPTO,
+            ),
             Self::ClockAndCrypto => Some(CAPABILITY_CLOCK | CAPABILITY_CRYPTO),
             Self::Network => Some(CAPABILITY_NETWORK),
             Self::NetworkClockAndCrypto => {
@@ -321,6 +450,16 @@ impl Capability {
     /// 返回首项缺失的能力。HTTPS 依次核对 network、clock、crypto。
     #[must_use]
     pub fn missing_from(self, granted: u64) -> Option<Self> {
+        if self == Self::DatabaseAndFilesystem {
+            return Self::Database
+                .missing_from(granted)
+                .or_else(|| Self::Filesystem.missing_from(granted));
+        }
+        if self == Self::DatabaseNetworkClockAndCrypto {
+            return Self::Database
+                .missing_from(granted)
+                .or_else(|| Self::NetworkClockAndCrypto.missing_from(granted));
+        }
         if self == Self::NetworkClockAndCrypto {
             return Self::Network
                 .missing_from(granted)
@@ -352,6 +491,9 @@ impl Capability {
             Self::Environment => "environment",
             Self::ClockAndStdout => "clock_and_stdout",
             Self::Crypto => "crypto",
+            Self::Database => "database",
+            Self::DatabaseAndFilesystem => "database_and_filesystem",
+            Self::DatabaseNetworkClockAndCrypto => "database_network_clock_and_crypto",
             Self::ClockAndCrypto => "clock_and_crypto",
             Self::Network => "network",
             Self::NetworkClockAndCrypto => "network_clock_and_crypto",
@@ -376,6 +518,12 @@ pub enum VmBinding {
     Crypto(CryptoOperation),
     /// HTTP 的 Runtime 值槽入口。
     Http(HttpOperation),
+    /// Static SQLite runtime component.
+    Sqlite(SqliteOperation),
+    /// Private database operations.
+    Postgres(PostgresOperation),
+    Redis(RedisOperation),
+    Mysql(MysqlOperation),
     ScalarCast,
     CharConstructor,
     SetNew,
@@ -760,12 +908,22 @@ pub fn validate_table() -> Result<(), ContractError> {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
                 }
-                IntrinsicKind::Http => {
-                    let VmBinding::Http(operation) = declaration.vm_binding else {
-                        return Err(ContractError::MissingVmBinding(declaration.id));
+                IntrinsicKind::Http
+                | IntrinsicKind::Redis
+                | IntrinsicKind::Sqlite
+                | IntrinsicKind::Postgres
+                | IntrinsicKind::Mysql => {
+                    let capability = match (declaration.kind, declaration.vm_binding) {
+                        (IntrinsicKind::Http, VmBinding::Http(op)) => op.capability(),
+                        (IntrinsicKind::Redis, VmBinding::Redis(op)) => op.capability(),
+                        (IntrinsicKind::Sqlite, VmBinding::Sqlite(op)) => op.capability(),
+                        (IntrinsicKind::Postgres, VmBinding::Postgres(op)) => op.capability(),
+                        (IntrinsicKind::Mysql, VmBinding::Mysql(op)) => op.capability(),
+
+                        _ => return Err(ContractError::MissingVmBinding(declaration.id)),
                     };
                     if declaration.abi_binding != AbiBinding::None
-                        || declaration.capability != operation.capability()
+                        || declaration.capability != capability
                     {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
@@ -1104,7 +1262,10 @@ mod tests {
         active.sort_unstable();
         assert_eq!(
             active,
-            (1..=178).filter(|&id| id != 100).collect::<Vec<_>>()
+            (1..=251)
+                .filter(|&id| id != 100)
+                .chain(320..=353)
+                .collect::<Vec<_>>()
         );
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();
@@ -1223,7 +1384,19 @@ mod tests {
         assert_eq!(Capability::Stdout.bit(), Some(CAPABILITY_STDOUT));
         assert_eq!(Capability::Stdin.bit(), Some(CAPABILITY_STDIN));
         assert_eq!(DEFAULT_CAPABILITY_MASK, 0x7f);
-        assert_eq!(KNOWN_CAPABILITY_MASK, 0x1ff);
+        assert_eq!(KNOWN_CAPABILITY_MASK, 0x3ff);
+        assert_eq!(Capability::Database.bit(), Some(0x200));
+        let database = Capability::DatabaseNetworkClockAndCrypto;
+        assert_eq!(database.bit(), Some(0x30a));
+        for (mask, missing) in [
+            (0x1ff, Capability::Database),
+            (0x200, Capability::Network),
+            (0x208, Capability::Clock),
+            (0x20a, Capability::Crypto),
+        ] {
+            assert_eq!(database.missing_from(mask), Some(missing));
+        }
+        assert_eq!(database.missing_from(0x30a), None);
         assert_eq!(Capability::Clock.bit(), Some(CAPABILITY_CLOCK));
         assert_eq!(Capability::Environment.bit(), Some(1 << 7));
         assert_eq!(Capability::Environment.as_str(), "environment");
@@ -1240,10 +1413,19 @@ mod tests {
         );
         assert_eq!(Capability::Crypto.missing_from(CAPABILITY_CRYPTO), None);
 
-        for mask in [0x7f, 0xff, CAPABILITY_ENVIRONMENT, 0x100, 0x180, 0x1ff] {
+        for mask in [
+            0x7f,
+            0xff,
+            CAPABILITY_ENVIRONMENT,
+            0x100,
+            0x180,
+            0x1ff,
+            0x200,
+            0x3ff,
+        ] {
             assert_eq!(validate_capability_mask(mask), Ok(()));
         }
-        for value in [0x200, 0x3ff, 1 << 63] {
+        for value in [0x400, 0x7ff, 1 << 63] {
             assert_eq!(
                 validate_capability_mask(value),
                 Err(CapabilityMaskError { value })
