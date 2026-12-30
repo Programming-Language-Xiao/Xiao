@@ -4,6 +4,7 @@ use super::{ComponentHandle, Failure, Op, RuntimeError, SqliteContext, Tag, V, V
 use xiao_runtime::component_support::native::{self, OutputBox, invalid_slot, status_from_error};
 use xiao_runtime_abi::{XiaoAbiStatus, XiaoValue, XiaoValueTag as T};
 
+/// Translate intrinsic parameter types to the tags expected in input slots.
 fn tag(ty: ValueType) -> T {
     match ty {
         ValueType::Int => T::Int,
@@ -19,6 +20,7 @@ fn tag(ty: ValueType) -> T {
     }
 }
 
+/// Borrow a typed SQLite handle or delegate scalar and array borrowing to the runtime.
 unsafe fn borrow(input: &XiaoValue) -> Result<V, i32> {
     let (kind, wrap): (_, fn(ComponentHandle) -> V) = match input.tag {
         T::SqliteConn => (Tag::SqliteConn, V::SqliteConn),
@@ -30,6 +32,7 @@ unsafe fn borrow(input: &XiaoValue) -> Result<V, i32> {
     unsafe { native::borrow_handle(input, kind) }.map(wrap)
 }
 
+/// Validate disjoint ABI slots, execute in the current request and publish the result on success.
 unsafe fn call<const N: usize>(
     op: Op,
     inputs: [*const XiaoValue; N],

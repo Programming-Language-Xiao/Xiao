@@ -80,6 +80,7 @@ codes! {
 }
 
 impl From<Error> for RuntimeError {
+    /// Map capability and closed-handle failures to runtime diagnostics and retain static codes for database failures.
     fn from(value: Error) -> Self {
         match value {
             Error::Capability(name) => Self::capability_unavailable(name),
@@ -90,6 +91,7 @@ impl From<Error> for RuntimeError {
 }
 
 impl<C> From<Error> for Failure<C> {
+    /// Forward backend errors through the runtime failure channel of an interruptible operation.
     fn from(value: Error) -> Self {
         Self::Runtime(value.into())
     }

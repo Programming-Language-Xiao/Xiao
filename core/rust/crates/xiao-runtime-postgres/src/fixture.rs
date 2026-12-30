@@ -16,6 +16,7 @@ use std::{
     time::{Duration, Instant},
 };
 
+/// TLS server name shared by the fixture certificate and the trusted profile.
 pub(crate) const NAME: &str = "server.xiao.test";
 macro_rules! der {
     ($name:literal) => {
@@ -26,6 +27,7 @@ macro_rules! der {
         ))
     };
 }
+/// Build a trust store containing the local fixture root certificate.
 pub(crate) fn roots() -> RootCertStore {
     let mut store = RootCertStore::empty();
     store
@@ -34,7 +36,9 @@ pub(crate) fn roots() -> RootCertStore {
     store
 }
 
+/// Server-side TLS stream used by the PostgreSQL loopback fixture.
 pub(crate) type Peer = StreamOwned<ServerConnection, TcpStream>;
+/// Read one frontend fixture frame and verify its tag when the message has one.
 pub(crate) fn receive(peer: &mut Peer, tag: u8) -> Vec<u8> {
     if tag != 0 {
         let mut byte = [0];
@@ -50,6 +54,7 @@ pub(crate) fn receive(peer: &mut Peer, tag: u8) -> Vec<u8> {
     data
 }
 
+/// Send and flush a framed backend response with the requested tag.
 pub(crate) fn send(peer: &mut Peer, tag: u8, data: &[u8]) {
     let mut frame = vec![tag];
     frame.extend_from_slice(&(data.len() as u32 + 4).to_be_bytes());
@@ -58,6 +63,7 @@ pub(crate) fn send(peer: &mut Peer, tag: u8, data: &[u8]) {
     peer.flush().unwrap();
 }
 
+/// Run the fixture SCRAM exchange and select a valid or invalid server verifier.
 pub(crate) fn authenticate(peer: &mut Peer, password: &[u8], valid_verifier: bool) {
     let startup = receive(peer, 0);
     assert!(
@@ -131,6 +137,7 @@ pub(crate) fn authenticate(peer: &mut Peer, password: &[u8], valid_verifier: boo
     send(peer, b'Z', b"I");
 }
 
+/// Run a client test against a loopback server with the standard authenticated startup.
 pub(crate) fn serve<T>(
     script: impl FnOnce(&mut Peer) + Send + 'static,
     run: impl FnOnce() -> T,
@@ -142,6 +149,7 @@ pub(crate) fn serve<T>(
     )
 }
 
+/// Run the loopback server with a supplied authentication exchange and protocol script.
 pub(crate) fn serve_with_auth<T>(
     auth: impl FnOnce(&mut Peer, &[u8]) + Send + 'static,
     script: impl FnOnce(&mut Peer) + Send + 'static,
@@ -208,11 +216,13 @@ pub(crate) fn serve_with_auth<T>(
     result
 }
 
+/// Assert receipt of the control query and reply with command completion and the requested ready state.
 pub(crate) fn command(p: &mut Peer, cmd: &[u8], state: u8) {
     assert!(receive(p, b'Q') == cmd);
     send(p, b'C', cmd);
     send(p, b'Z', &[state]);
 }
+/// Verify the Terminate message and the orderly close of the TLS stream.
 pub(crate) fn terminate(p: &mut Peer) {
     assert!(receive(p, b'X').is_empty());
     p.conn.send_close_notify();

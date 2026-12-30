@@ -1,11 +1,16 @@
 //! Static SQLite component for the Xiao VM and native runtime.
 #![cfg(feature = "db-sqlite")]
 
+/// Native entry points that share the VM request context implementation.
 mod abi;
+/// SQLite connection hardening, statement execution and result materialization.
 mod backend;
+/// File and journal path preflight before opening a local database.
 mod path;
+/// Request ownership of database resources and typed intrinsic dispatch.
 mod resources;
 #[cfg(test)]
+/// Behavior checks for SQLite operations and the native result-slot contract.
 mod tests;
 
 use std::any::Any;
@@ -23,6 +28,7 @@ use xiao_runtime_db::{Error, authorize};
 
 use backend::Budget;
 use resources::Resources;
+/// Runtime failure type used to distinguish database errors from host interruptions.
 pub use xiao_runtime::component_support::values::Failure;
 
 /// The registry, not a value slot, owns the connections. Dropping the request
@@ -30,6 +36,7 @@ pub use xiao_runtime::component_support::values::Failure;
 #[derive(Clone, Default)]
 pub struct SqliteContext(Rc<RefCell<Resources>>);
 
+/// Runtime handle payload holding a resource key and a weak reference to its request owner.
 struct Slot {
     owner: Weak<RefCell<Resources>>,
     tag: Tag,
@@ -38,18 +45,23 @@ struct Slot {
 }
 
 impl ObjectPayload for Slot {
+    /// Identify the SQLite resource type stored in this handle.
     fn type_tag(&self) -> Tag {
         self.tag
     }
+    /// Report the runtime layout for this handle payload and its resource tag.
     fn layout(&self) -> ObjectLayout {
         ObjectLayout::for_type::<Self>(self.tag)
     }
+    /// Expose the payload for checked immutable downcasting by the runtime.
     fn as_any(&self) -> &dyn Any {
         self
     }
+    /// Expose the payload for checked mutable downcasting by the runtime.
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
     }
+    /// Close the matching registry resource while its request owner still exists.
     fn on_drop(&mut self) -> RuntimeResult<()> {
         if let Some(owner) = self.owner.upgrade() {
             owner
@@ -61,6 +73,7 @@ impl ObjectPayload for Slot {
     }
 }
 
+/// Validate the argument type and identify any SQLite handle that needs an ownership check.
 fn handle(value: &V, expected: ValueType) -> RuntimeResult<Option<(&ComponentHandle, Tag)>> {
     Ok(Some(match (value, expected) {
         (V::SqliteConn(h), ValueType::SqliteConn) => (h, Tag::SqliteConn),
@@ -76,6 +89,7 @@ fn handle(value: &V, expected: ValueType) -> RuntimeResult<Option<(&ComponentHan
     }))
 }
 
+/// Extract the integer from an argument already checked against the intrinsic signature.
 fn int(value: &V) -> i64 {
     let V::Int(i) = value else {
         unreachable!("validated integer")
@@ -83,6 +97,7 @@ fn int(value: &V) -> i64 {
     *i
 }
 
+/// Copy a validated string only after enforcing its byte limit.
 fn text(value: &V, limit: usize) -> RuntimeResult<String> {
     let V::Str(s) = value else {
         unreachable!("validated string")
@@ -111,6 +126,7 @@ impl SqliteContext {
     }
 
     #[allow(clippy::too_many_arguments)]
+    /// Authorize and validate the invocation, then reserve its output before dispatching SQLite work.
     fn execute_with_output<C>(
         &self,
         op: Op,

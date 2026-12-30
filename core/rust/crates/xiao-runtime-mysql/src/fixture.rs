@@ -12,16 +12,20 @@ use std::{
     time::{Duration, Instant},
 };
 
+/// Server-side TLS stream used by the local protocol fixture.
 type Stream = StreamOwned<ServerConnection, TcpStream>;
+/// DER leaf certificate for the fixture server identity.
 const CERT: &[u8] = include_bytes!(
     "../../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server.der"
 );
+/// PKCS#8 private key paired with the fixture certificate.
 const KEY: &[u8] = include_bytes!(
     "../../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server-key.pk8"
 );
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 #[allow(dead_code)] // The driver evidence feature only uses Fast.
+/// Scripted server behaviors used to exercise login, framing and session error handling.
 pub(crate) enum Mode {
     Fast,
     Full,
@@ -46,6 +50,7 @@ pub(crate) enum Mode {
     WrongName,
 }
 
+/// Read a fixture packet and assert the expected MySQL sequence number.
 fn read(s: &mut impl Read, seq: u8) -> Vec<u8> {
     let mut header = [0; 4];
     s.read_exact(&mut header).unwrap();
@@ -58,6 +63,7 @@ fn read(s: &mut impl Read, seq: u8) -> Vec<u8> {
     buf
 }
 
+/// Write and flush a fixture packet with the given sequence number.
 fn send(s: &mut impl Write, seq: u8, p: &[u8]) {
     let mut h = (p.len() as u32).to_le_bytes();
     h[3] = seq;
@@ -67,10 +73,12 @@ fn send(s: &mut impl Write, seq: u8, p: &[u8]) {
     s.flush().unwrap();
 }
 
+/// Send a minimal OK reply with the supplied session status.
 fn ok(s: &mut Stream, seq: u8, status: u8) {
     send(s, seq, &[0, 0, 0, status, 0, 0, 0]);
 }
 
+/// Run the scripted server greeting and TLS login for the selected fixture mode.
 fn login(mut tcp: TcpStream, mode: Mode) -> Option<Stream> {
     tcp.set_nonblocking(false).unwrap();
     tcp.set_nodelay(true).unwrap();
@@ -173,6 +181,7 @@ fn login(mut tcp: TcpStream, mode: Mode) -> Option<Stream> {
     Some(s)
 }
 
+/// Send the fixture column definition used for metadata decoding.
 fn col(s: &mut Stream, seq: u8) {
     send(
         s,
@@ -183,11 +192,13 @@ fn col(s: &mut Stream, seq: u8) {
     );
 }
 
+/// Send an incomplete OK packet to exercise a partially received reply.
 fn truncated_ok(s: &mut Stream) {
     s.write_all(&[7, 0, 0, 1, 0, 0]).unwrap();
     s.flush().unwrap();
 }
 
+/// Serve the configured sequence of prepared-statement and transaction replies.
 fn serve(tcp: TcpStream, mode: Mode) {
     let Some(mut s) = login(tcp, mode) else {
         return;
@@ -309,6 +320,7 @@ fn serve(tcp: TcpStream, mode: Mode) {
     }
 }
 
+/// Run a client test against a loopback fixture with a matching host profile.
 pub(crate) fn run<T>(mode: Mode, body: impl FnOnce() -> T) -> T {
     let listener = TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0)).unwrap();
     listener.set_nonblocking(true).unwrap();

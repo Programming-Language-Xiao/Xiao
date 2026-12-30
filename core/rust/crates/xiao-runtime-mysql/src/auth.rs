@@ -9,10 +9,14 @@ use zeroize::Zeroizing;
 
 // LONG_PASSWORD, LONG_FLAG, CONNECT_WITH_DB, PROTOCOL_41, SSL, TRANSACTIONS,
 // SECURE_CONNECTION and PLUGIN_AUTH only. No LOCAL_FILES or multi-result flags.
+/// Fixed client capability mask for the supported login and session protocol.
 const FLAGS: u32 = 0x0008_aa0d;
+/// Plugin identifier for the default caching SHA-2 authentication flow.
 const SHA2: &[u8] = b"caching_sha2_password";
+/// Plugin identifier for the optional legacy authentication flow.
 const NATIVE: &[u8] = b"mysql_native_password";
 
+/// Validate the server greeting for the selected plugin and extract its 20-byte challenge.
 fn greeting(bytes: &[u8], plugin: &[u8]) -> Result<[u8; 20]> {
     let mut p = Cursor(bytes);
     if p.byte()? != 10 {
@@ -52,6 +56,7 @@ fn greeting(bytes: &[u8], plugin: &[u8]) -> Result<[u8; 20]> {
     Ok(seed)
 }
 
+/// Build the selected plugin response in a zeroizing buffer.
 fn response(password: &[u8], seed: &[u8; 20], legacy: bool) -> Result<Zeroizing<Vec<u8>>> {
     let algorithm = match legacy {
         false => &SHA256,
@@ -76,6 +81,7 @@ fn response(password: &[u8], seed: &[u8; 20], legacy: bool) -> Result<Zeroizing<
     Ok(token)
 }
 
+/// Verify the greeting, establish TLS and authenticate with the profile credential.
 pub(crate) fn login(wire: &mut Wire, profile: Profile, b: &mut Budget<'_>) -> Result<()> {
     let plugin = if profile.legacy { NATIVE } else { SHA2 };
     let first = wire.receive(b)?;

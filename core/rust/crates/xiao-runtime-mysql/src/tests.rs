@@ -1,3 +1,4 @@
+//! MySQL request, TLS, wire and native ABI regression tests.
 use super::{
     fixture::{Mode, run},
     *,
@@ -5,15 +6,21 @@ use super::{
 use xiao_intrinsics::{MysqlOperation as Op, MysqlOperation::*};
 use xiao_runtime::{RuntimeValue as V, StringHandle, component_support::values::Failure};
 
+/// Full capability grant used by the MySQL fixture calls.
 const CAP: u64 = 0x30a;
+/// Default fixture operation deadline in milliseconds.
 const MS: V = V::Int(2000);
+/// First zero-based slot or column index for accessor tests.
 const ZERO: V = V::Int(0);
+/// Build a runtime string argument for a fixture invocation.
 fn text(s: &str) -> V {
     V::Str(StringHandle::new(s).unwrap())
 }
+/// Execute a MySQL intrinsic with the fixture grant and require success.
 fn call(c: &MysqlContext, op: Op, args: &[&V]) -> V {
     c.execute(op, args, CAP, || Ok::<_, ()>(())).unwrap()
 }
+/// Assert the classified runtime error and check diagnostic redaction.
 fn fail(c: &MysqlContext, op: Op, args: &[&V], code: &str) {
     let Err(Failure::Runtime(e)) = c.execute(op, args, CAP, || Ok::<_, ()>(())) else {
         panic!("expected {code}")
@@ -21,14 +28,17 @@ fn fail(c: &MysqlContext, op: Op, args: &[&V], code: &str) {
     assert_eq!(e.code(), code);
     assert!(!format!("{e:?}").contains("sentinel"));
 }
+/// Connect using the profile alias installed by the fixture.
 fn connect(c: &MysqlContext) -> V {
     call(c, MysqlConnect, &[&text("example"), &MS])
 }
+/// Bind an integer to the first parameter slot of a prepared statement.
 fn bind(c: &MysqlContext, s: &V) {
     call(c, MysqlBindInt, &[s, &ZERO, &V::Int(1)]);
 }
 
 #[test]
+/// Exercise authorization followed by querying, writing and releasing request-owned resources.
 fn query_and_write_lifecycle() {
     run(Mode::Fast, || {
         let c = &MysqlContext::default();
@@ -98,6 +108,7 @@ fn query_and_write_lifecycle() {
 }
 
 #[test]
+/// Exercise supported TLS logins and reject unsuitable authentication modes or TLS peers.
 fn verified_tls_login_only() {
     for mode in [
         Mode::Full,
@@ -130,6 +141,7 @@ fn verified_tls_login_only() {
 }
 
 #[test]
+/// Verify that invalid or truncated protocol frames retire the live connection.
 fn invalid_frames_poison_connection() {
     for (mode, code) in [
         (Mode::BadSequence, "DB_PROTOCOL"),
@@ -157,6 +169,7 @@ fn invalid_frames_poison_connection() {
 }
 
 #[test]
+/// Verify rollback-only state and stable classification when the commit reply is lost.
 fn rollback_only_and_unconfirmed_commit() {
     for mode in [Mode::Reject, Mode::LoseCommit, Mode::TruncatedCommit] {
         run(mode, || {
@@ -188,6 +201,7 @@ fn rollback_only_and_unconfirmed_commit() {
 }
 
 #[test]
+/// Drive a stalled operation to its timeout or request cancellation.
 fn cancellation_and_timeout_abort_io() {
     for cancel in [false, true] {
         run(Mode::Stall, || {
@@ -212,6 +226,7 @@ fn cancellation_and_timeout_abort_io() {
 }
 
 #[test]
+/// Exercise binary result conversion and decoder size bounds.
 fn binary_cells_and_budgets() {
     use codec::*;
     let cols = [
@@ -287,6 +302,7 @@ fn binary_cells_and_budgets() {
 }
 
 #[test]
+/// Verify that unwinding out of a host connector leaves the context available for another connect.
 fn host_unwind_releases_reserved_handle() {
     use std::panic::{AssertUnwindSafe, catch_unwind};
 
@@ -311,6 +327,7 @@ fn host_unwind_releases_reserved_handle() {
 }
 
 #[test]
+/// Verify that a host connector failure is reported without the host-provided sentinel.
 fn host_dial_failure_is_redacted() {
     let mut profile = Profile::fixture("127.0.0.1:1".parse().unwrap());
     profile.dial = |_, _| Err(Error::Capability("private-host-sentinel"));
@@ -326,6 +343,7 @@ fn host_dial_failure_is_redacted() {
 }
 
 #[test]
+/// Exercise native slot ownership and the intersection of requested and host capabilities.
 fn native_slots_and_authorization_ceiling() {
     use xiao_runtime::component_support::native::testing::owned_value;
     use xiao_runtime_abi::*;
@@ -334,12 +352,15 @@ fn native_slots_and_authorization_ceiling() {
             std::cell::Cell::new(std::ptr::null())
         };
     }
+    /// Guard for a test-owned ABI slot.
     struct Owned(XiaoValue);
     impl Drop for Owned {
+        /// Release the slot payload when the native ABI test guard is dropped.
         fn drop(&mut self) {
             unsafe { xiao_runtime_value_release_strong(&mut self.0) }
         }
     }
+    /// Read the current native error snapshot and assert its stable code.
     fn error(expected: &str) {
         let mut error = Owned(XiaoValue::none());
         let mut bytes = XiaoAbiBytes {
@@ -355,6 +376,7 @@ fn native_slots_and_authorization_ceiling() {
             );
         }
     }
+    /// Exercise a native call under a grant that denies database access.
     extern "C" fn denied() -> i32 {
         std::panic::catch_unwind(|| unsafe {
             let profile = Owned(owned_value(&text("example")).unwrap());
@@ -377,6 +399,7 @@ fn native_slots_and_authorization_ceiling() {
         })
         .unwrap_or(99)
     }
+    /// Exercise native operations with the fixture grant and preserve the outer handle for the nested call.
     extern "C" fn allowed() -> i32 {
         std::panic::catch_unwind(|| unsafe {
             let profile = Owned(owned_value(&text("example")).unwrap());
@@ -403,6 +426,7 @@ fn native_slots_and_authorization_ceiling() {
         })
         .unwrap_or(99)
     }
+    /// Try the outer scope connection from a distinct native execution scope.
     extern "C" fn foreign() -> i32 {
         std::panic::catch_unwind(|| unsafe {
             let mut out = Owned(XiaoValue::int(7));

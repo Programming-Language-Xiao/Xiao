@@ -5,18 +5,24 @@ use Op::*;
 use V::{Bool, Float, Int};
 use xiao_runtime::ArrayHandle;
 
+/// Grant only the database capability for in-memory operations.
 const DB: u64 = xiao_intrinsics::CAPABILITY_DATABASE;
+/// Grant database and filesystem access for file-backed tests.
 const FILE: u64 = DB | xiao_intrinsics::CAPABILITY_FILESYSTEM;
+/// Default operation timeout for successful test calls.
 const MS: V = Int(1000);
 
+/// Construct a runtime string for an intrinsic test argument.
 fn s(text: &str) -> V {
     V::new_string(text).unwrap()
 }
 
+/// Represent binary input as the integer array expected by the binding intrinsic.
 fn bytes(values: &[i64]) -> V {
     V::Array(ArrayHandle::try_new(values.iter().copied().map(Int).collect()).unwrap())
 }
 
+/// Invoke a SQLite operation with an explicit grant and preserve its runtime diagnostic.
 fn run(ctx: &SqliteContext, op: Op, args: &[&V], mask: u64) -> RuntimeResult<V> {
     ctx.execute(op, args, mask, None, None, || Ok(()))
         .map_err(|e| match e {
@@ -26,20 +32,24 @@ fn run(ctx: &SqliteContext, op: Op, args: &[&V], mask: u64) -> RuntimeResult<V> 
 }
 
 impl SqliteContext {
+    /// Invoke an operation under the file-capable grant and require success.
     fn call(&self, op: Op, args: &[&V]) -> V {
         run(self, op, args, FILE).unwrap()
     }
 
+    /// Assert the diagnostic code and ensure the private marker is absent.
     fn reject(&self, op: Op, args: &[&V], code: &str) {
         let error = run(self, op, args, FILE).unwrap_err();
         assert_eq!(error.code(), code, "{error:?}");
         assert!(!format!("{error:?}").contains("private_marker"));
     }
 
+    /// Open an in-memory connection with only the database capability.
     fn memory(&self) -> V {
         run(self, OpenMemory, &[&MS], DB).unwrap()
     }
 
+    /// Prepare SQL on the connection or active transaction represented by the owner handle.
     fn statement(&self, owner: &V, sql: &str) -> V {
         let op = if matches!(owner, V::SqliteTx(_)) {
             TxPrepare
@@ -49,6 +59,7 @@ impl SqliteContext {
         self.call(op, &[owner, &s(sql), &MS])
     }
 
+    /// Execute a write and extract the affected count from its result handle.
     fn exec(&self, owner: &V, sql: &str) -> V {
         let stmt = self.statement(owner, sql);
         let result = self.call(Exec, &[&stmt, &MS]);
@@ -56,6 +67,7 @@ impl SqliteContext {
         self.call(RowsAffected, &[&result])
     }
 
+    /// Query the row count in the test table and read the first result cell.
     fn count(&self, conn: &V) -> V {
         let stmt = self.statement(conn, "SELECT count(*) FROM t");
         let rows = self.call(Query, &[&stmt, &MS]);
@@ -65,6 +77,7 @@ impl SqliteContext {
 }
 
 #[test]
+/// Check ordinal result access and verify that snapshots survive their source connection.
 fn bound_values_and_detached_results() {
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
@@ -138,6 +151,7 @@ fn bound_values_and_detached_results() {
 }
 
 #[test]
+/// Check isolation between private connections, transaction state and request handle ownership.
 fn private_connections_transactions_and_ownership() {
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
@@ -182,6 +196,7 @@ fn private_connections_transactions_and_ownership() {
 }
 
 #[test]
+/// Check that statements outside the allowed SQL subset are rejected without modifying data.
 fn reject_sql_before_any_effect() {
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
@@ -227,6 +242,7 @@ fn reject_sql_before_any_effect() {
 }
 
 #[test]
+/// Check that a failed multi-row write leaves an enclosing transaction usable and unchanged by that write.
 fn a_failed_write_reverts_the_entire_statement_inside_a_transaction() {
     use super::backend::Database;
     use xiao_runtime_db::{Output, Value};
@@ -257,6 +273,7 @@ fn a_failed_write_reverts_the_entire_statement_inside_a_transaction() {
 }
 
 #[test]
+/// Exercise resource admission, invalid timeouts and operation interruption.
 fn resource_caps_and_interrupts() {
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
@@ -306,6 +323,7 @@ fn resource_caps_and_interrupts() {
 }
 
 #[test]
+/// Check the row, column and value limits at their acceptance and rejection boundaries.
 fn result_row_column_and_byte_boundaries() {
     use xiao_runtime_db::{MAX_COLUMNS, MAX_ROWS, MAX_VALUE};
 
@@ -344,6 +362,7 @@ fn result_row_column_and_byte_boundaries() {
 }
 
 #[test]
+/// Exercise file policies and lock contention and verify that closing rolls back an active write.
 fn file_lock_permissions_and_rollback_on_close() {
     use std::fs;
     let ctx = SqliteContext::default();
@@ -427,6 +446,7 @@ fn file_lock_permissions_and_rollback_on_close() {
 }
 
 #[test]
+/// Check native input borrowing and preservation of the output slot on failure.
 fn abi_borrowed_inputs_and_atomic_output() {
     use super::abi::*;
     use xiao_runtime::component_support::native::testing::{
@@ -436,8 +456,10 @@ fn abi_borrowed_inputs_and_atomic_output() {
         XiaoValue, XiaoValueTag, xiao_runtime_error_take, xiao_runtime_value_copy,
         xiao_runtime_value_release_strong,
     };
+    /// Test guard for an initialized ABI value that owns its payload.
     struct Owned(XiaoValue);
     impl Drop for Owned {
+        /// Release the value slot and its owned payload when the test guard leaves scope.
         fn drop(&mut self) {
             unsafe { xiao_runtime_value_release_strong(&mut self.0) };
         }
@@ -503,6 +525,7 @@ fn abi_borrowed_inputs_and_atomic_output() {
 }
 
 #[test]
+/// Verify the bundled SQLite version and compile-time configuration.
 fn bundled_identity() {
     let conn = rusqlite::Connection::open_in_memory().unwrap();
     let source: String = conn

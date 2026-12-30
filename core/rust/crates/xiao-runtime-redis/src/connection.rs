@@ -12,9 +12,11 @@ use crate::{
     resp::{self, Command, Item, Reply},
 };
 
+/// 持有单节点 Redis socket，关闭或丢弃传输后保留空槽状态。
 pub(crate) struct Connection(Option<TcpStream>);
 
 impl Connection {
+    /// 校验数字回环地址、端口和数据库索引，生成允许拨号的本地目标。
     pub(crate) fn local_address(
         host: &str,
         port: i64,
@@ -31,6 +33,7 @@ impl Connection {
         Ok(SocketAddr::new(ip, port as u16))
     }
 
+    /// 拨号至已校验的本地端点，并在同一预算内通过 PING 确认连接可用。
     pub(crate) fn connect_local<C>(
         address: SocketAddr,
         budget: &mut Budget<'_, Failure<C>>,
@@ -44,10 +47,12 @@ impl Connection {
         Ok(connection)
     }
 
+    /// 判断此连接是否仍持有可供命令交换的 socket。
     pub(crate) fn is_open(&self) -> bool {
         self.0.is_some()
     }
 
+    /// 执行一次命令交换并按响应、EOF 或失败类别决定是否保留连接。
     pub(crate) fn exchange<C>(
         &mut self,
         command: Command,
@@ -79,6 +84,7 @@ impl Connection {
     }
 }
 
+/// 发送已编码帧，按命令形状解码单个响应，并探测响应后的 EOF 或额外数据。
 fn exchange<C>(
     socket: &mut TcpStream,
     command: Command,

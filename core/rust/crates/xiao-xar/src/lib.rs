@@ -1243,7 +1243,7 @@ fn validate_archive_index(index: &ArchiveIndex) -> Result<(), XarError> {
         {
             return Err(ArtifactError::ArchiveVersionIncompatible(format!(
                 "{} 组件未启用或载体版本不匹配",
-                component.module
+                component.display_name
             ))
             .into());
         }

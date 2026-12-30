@@ -5,9 +5,13 @@ use xiao_runtime::component_support::values::{Result, reserve};
 use xiao_runtime::{ALLOCATION_CODE, RuntimeError, RuntimeErrorKind, RuntimeResult};
 use xiao_runtime_db::Error;
 
+/// 单条命令允许携带的参数个数上限。
 pub(crate) const MAX_ARGUMENTS: usize = 256;
+/// 一个 RESP bulk 字符串允许承载的最大字节数。
 pub(crate) const MAX_BULK: usize = 64 * 1024;
+/// 完整编码请求帧的大小上限，包含帧头和行终止符。
 pub(crate) const MAX_REQUEST: usize = 72 * 1024;
+/// 单个响应允许读取的线格式字节数上限。
 pub(crate) const MAX_RESPONSE: usize = 256 * 1024;
 
 /// 输入验证后只保留受支持的响应契约。
@@ -29,6 +33,7 @@ pub(crate) struct Command {
 }
 
 impl Command {
+    /// 验证命令名、参数个数及内容约束，并确定允许的响应形状。
     pub(crate) fn new(verb: &str, args: &[Vec<u8>]) -> RuntimeResult<Self> {
         let count = args.len();
         if count > MAX_ARGUMENTS || verb.len() > 16 {
@@ -69,11 +74,13 @@ impl Command {
         Self::encode(verb, args.iter().map(Vec::as_slice), shape)
     }
 
+    /// 按已验证的命令和参数计算帧大小并写入一个 RESP2 数组帧。
     fn encode<'a>(
         verb: &'a str,
         args: impl ExactSizeIterator<Item = &'a [u8]> + Clone,
         shape: Shape,
     ) -> RuntimeResult<Self> {
+        /// 计算带类型字节、十进制长度和 CRLF 的协议头大小。
         fn header(len: usize) -> usize {
             4 + len.max(1).ilog10() as usize
         }
@@ -100,6 +107,7 @@ impl Command {
     }
 }
 
+/// 解析长度受限、格式规范且适合有符号 64 位整数的十进制字段。
 fn decimal(line: &[u8]) -> Option<i64> {
     if line.len() > 20
         || line.starts_with(b"+")
@@ -119,6 +127,7 @@ pub(crate) enum Item {
 }
 
 impl Item {
+    /// 返回结果项的稳定种类名称，区分 nil、字节与整数。
     pub(crate) fn kind(&self) -> &'static str {
         match self {
             Self::Nil => "nil",
@@ -128,6 +137,7 @@ impl Item {
     }
 }
 
+/// 解码完成的响应，携带已拥有的结果项或分类后的服务端拒绝。
 pub(crate) enum Reply {
     Items(Vec<Item>),
     Rejected(Error),
@@ -195,6 +205,7 @@ pub(crate) fn decode<C>(
     Ok(Reply::Items(items))
 }
 
+/// 校验服务端错误类别字段并映射到静态诊断。
 fn server_error(line: &[u8]) -> RuntimeResult<Error> {
     let word = line.split(|&b| b == b' ').next().unwrap_or_default();
     if word.is_empty()
@@ -214,6 +225,7 @@ fn server_error(line: &[u8]) -> RuntimeResult<Error> {
     })
 }
 
+/// 带总读取预算的 RESP 输入适配器。
 struct Input<F> {
     read: F,
     total: usize,
@@ -221,12 +233,14 @@ struct Input<F> {
 }
 
 impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
+    /// 按累计输入预算读取下一个协议字节。
     fn byte(&mut self) -> Result<u8, C> {
         let mut byte = [0];
         self.read_exact(&mut byte)?;
         Ok(byte[0])
     }
 
+    /// 预检总响应预算后填满目标缓冲区，并记录已消费字节数。
     fn read_exact(&mut self, mut output: &mut [u8]) -> Result<(), C> {
         let end = self
             .total
@@ -249,6 +263,7 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
         Ok(())
     }
 
+    /// 在分配或读取下一段前检查它是否能容纳在剩余响应预算内。
     fn ensure_fits(&self, additional: usize) -> RuntimeResult<()> {
         if self
             .total
@@ -260,6 +275,7 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
         Ok(())
     }
 
+    /// 在固定缓冲区内读取一行，要求以 CRLF 结束。
     fn line<'a>(&mut self, line: &'a mut [u8]) -> Result<&'a [u8], C> {
         let mut len = 0;
         loop {
@@ -275,10 +291,12 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
         }
     }
 
+    /// 读取并解析 RESP 长度或整数的规范十进制行。
     fn number(&mut self) -> Result<i64, C> {
         decimal(self.line(&mut [0; 21])?).ok_or_else(|| Error::Protocol.into())
     }
 
+    /// 按长度与响应预算读取 bulk 内容，并将协议中的 nil 长度转换为 nil 项。
     fn bulk(&mut self) -> Result<Item, C> {
         let len = self.number()?;
         if len == -1 {
@@ -319,16 +337,19 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
 }
 
 #[cfg(test)]
+/// 校验 RESP2 编解码、分片读取及各种资源边界。
 mod tests {
     use std::io::{Cursor, Read};
 
     use super::*;
     use xiao_runtime::component_support::values::Failure;
 
+    /// 构造命令编码测试需要的拥有型字节参数。
     fn bytes(value: &[u8]) -> Vec<u8> {
         value.to_vec()
     }
 
+    /// 使用内存游标在默认响应预算内解码测试帧。
     fn decode_slice(wire: &[u8], shape: Shape) -> Result<Reply, ()> {
         let mut cursor = Cursor::new(wire);
         decode(shape, MAX_RESPONSE, |output| {
@@ -337,6 +358,7 @@ mod tests {
     }
 
     #[test]
+    /// 校验允许的命令按 bulk 数组编码，同时拒绝越界或不支持的参数。
     fn encodes_only_validated_bulk_commands() {
         let ping = Command::new("PING", &[]).unwrap();
         assert_eq!(ping.frame, b"*1\r\n$4\r\nPING\r\n");
@@ -381,6 +403,7 @@ mod tests {
     }
 
     #[test]
+    /// 验证 nil、空串、带零字节内容和整数响应分别落到对应的结果类型。
     fn decodes_null_empty_binary_and_integer_shapes() {
         let values = [
             (b"$-1\r\n".as_slice(), Shape::Bulk, "nil"),
@@ -408,6 +431,7 @@ mod tests {
     }
 
     #[test]
+    /// 以逐字节读入验证解码器恰好消费一个响应帧。
     fn fragmented_decoder_does_not_consume_the_next_reply() {
         let mut wire = Cursor::new(b"$1\r\nx\r\n$1\r\ny\r\n");
         let first = decode::<()>(Shape::Bulk, MAX_RESPONSE, |output| {
@@ -430,6 +454,7 @@ mod tests {
     }
 
     #[test]
+    /// 检查 RESP3、嵌套、不规范终止符及形状不匹配的响应诊断。
     fn rejects_resp3_nested_malformed_and_wrong_shape_replies() {
         for (shape, wire, code) in [
             (Shape::Ok, b"+OK\n".as_slice(), "DB_PROTOCOL"),
@@ -473,6 +498,7 @@ mod tests {
     }
 
     #[test]
+    /// 验证累计预算不足时在读取下一个 bulk 载荷前拒绝。
     fn total_response_limit_rejects_before_consuming_another_bulk_body() {
         let mut wire = b"*4\r\n".to_vec();
         for _ in 0..3 {
@@ -487,6 +513,7 @@ mod tests {
     }
 
     #[test]
+    /// 覆盖 bulk 字段的精确大小边界和半帧 EOF。
     fn bulk_size_boundary_and_truncated_body() {
         for len in [MAX_BULK - 1, MAX_BULK] {
             let mut wire = format!("${len}\r\n").into_bytes();

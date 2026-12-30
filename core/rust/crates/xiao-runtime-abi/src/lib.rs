@@ -48,8 +48,10 @@ mod native_http;
 pub use native_http::*;
 /// Optional SQLite component C ABI.
 mod native_sqlite;
+/// SQLite component C ABI declarations for borrowed inputs and owned result slots.
 pub use native_sqlite::*;
 mod native_postgres;
+/// PostgreSQL component C ABI declarations for borrowing inputs and returning results.
 pub use native_postgres::*;
 mod native_redis;
 /// Redis 标准库的 C 函数声明。

@@ -5,6 +5,7 @@ use std::net::{IpAddr, SocketAddr, TcpStream};
 use xiao_runtime_db::{NetworkProfile, valid_identifier};
 use zeroize::Zeroizing;
 
+/// One-shot provider returning an owned, zeroizing credential buffer.
 type PasswordProvider = Box<dyn FnOnce() -> Zeroizing<Vec<u8>>>;
 
 /// Host-approved, pre-resolved peer. The trusted connector must honor the budget,
@@ -105,8 +106,10 @@ pub fn with_profile<T>(alias: &str, profile: Profile, run: impl FnOnce() -> T) -
     if !valid_identifier(alias, 64, false) {
         return Err(Error::Config);
     }
+    /// Guard that preserves the enclosing thread-local profile binding.
     struct Restore(Option<(String, Profile)>);
     impl Drop for Restore {
+        /// Restore the enclosing profile binding on normal exit or unwind.
         fn drop(&mut self) {
             PROFILE.replace(self.0.take());
         }
@@ -115,6 +118,7 @@ pub fn with_profile<T>(alias: &str, profile: Profile, run: impl FnOnce() -> T) -
     Ok(run())
 }
 
+/// Consume the registered profile only when the validated alias matches.
 pub(crate) fn take(alias: &str) -> Result<Profile> {
     if !valid_identifier(alias, 64, false) {
         return Err(Error::Config);

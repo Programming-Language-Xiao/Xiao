@@ -12,32 +12,40 @@ use xiao_runtime::component_support::values::{Failure, Result};
 use xiao_runtime::concurrency::CancelHookRegistration;
 use xiao_runtime_db::{Budget, Error};
 
+/// 非阻塞 socket 尚未就绪时，单次等待的最长时段。
 const WAIT_STEP: Duration = Duration::from_millis(5);
+/// 两次操作预算检查之间允许读写的最大字节数。
 const IO_STEP: usize = 4 * 1024;
 
 #[cfg(unix)]
+/// Unix socket 系统调用使用的原始文件描述符。
 type RawSocket = std::os::fd::RawFd;
 #[cfg(windows)]
+/// Winsock 调用使用的原始 socket 句柄。
 type RawSocket = std::os::windows::io::RawSocket;
 
 #[cfg(unix)]
+/// 从 Rust TCP 流借用其 Unix 文件描述符。
 fn raw_socket(stream: &TcpStream) -> RawSocket {
     use std::os::fd::AsRawFd;
     stream.as_raw_fd()
 }
 
 #[cfg(windows)]
+/// 从 Rust TCP 流借用其 Winsock 句柄。
 fn raw_socket(stream: &TcpStream) -> RawSocket {
     use std::os::windows::io::AsRawSocket;
     stream.as_raw_socket()
 }
 
 #[cfg(unix)]
+/// 读取当前线程的 Unix socket 系统调用错误。
 fn last_error() -> io::Error {
     io::Error::last_os_error()
 }
 
 #[cfg(windows)]
+/// 把当前线程的 Winsock 错误转换为标准 I/O 错误。
 fn last_error() -> io::Error {
     // SAFETY: retrieves the Winsock error for the current thread.
     io::Error::from_raw_os_error(unsafe {
@@ -45,12 +53,14 @@ fn last_error() -> io::Error {
     })
 }
 
+/// 持有等待期间的取消唤醒回调及其注册记录。
 pub(crate) struct Wait {
     _registration: Option<CancelHookRegistration>,
     _signal: Option<Arc<dyn Fn() + Send + Sync>>,
 }
 
 impl Wait {
+    /// 为当前线程注册取消唤醒回调，供非阻塞 I/O 等待使用。
     pub(crate) fn new(wake: Option<&RuntimeCancellation>) -> Self {
         let signal = wake.map(|_| {
             let thread = std::thread::current();
@@ -65,6 +75,7 @@ impl Wait {
         }
     }
 
+    /// 等待到取消唤醒或短时段结束，再检查宿主和操作预算。
     fn pause<C>(&self, budget: &mut Budget<'_, Failure<C>>) -> Result<(), C> {
         let duration = budget.remaining()?.min(WAIT_STEP);
         std::thread::park_timeout(duration);
@@ -73,6 +84,7 @@ impl Wait {
 }
 
 #[cfg(any(unix, windows))]
+/// 在预算内完成非阻塞拨号，并核对实际连接的数字对端。
 pub(crate) fn connect<C>(
     address: SocketAddr,
     budget: &mut Budget<'_, Failure<C>>,
@@ -112,6 +124,7 @@ pub(crate) fn connect<C>(
 }
 
 #[cfg(not(any(unix, windows)))]
+/// 在缺少受支持 socket 实现的平台报告连接不受支持。
 pub(crate) fn connect<C>(
     _: SocketAddr,
     _: &mut Budget<'_, Failure<C>>,
@@ -120,6 +133,7 @@ pub(crate) fn connect<C>(
     Err(Error::Unsupported.into())
 }
 
+/// 读取至多一段数据，在重试和等待前后检查预算。
 pub(crate) fn read<C>(
     stream: &mut TcpStream,
     output: &mut [u8],
@@ -141,6 +155,7 @@ pub(crate) fn read<C>(
     }
 }
 
+/// 分段写完命令帧，短写继续，零进度或 I/O 失败返回诊断。
 pub(crate) fn write_all<C>(
     stream: &mut TcpStream,
     mut input: &[u8],
@@ -166,6 +181,7 @@ pub(crate) fn write_all<C>(
 }
 
 #[cfg(unix)]
+/// 创建对应地址族的 Unix 非阻塞 TCP socket 并交给 Rust 流持有。
 fn open_tcp(address: SocketAddr) -> io::Result<TcpStream> {
     use std::os::fd::FromRawFd;
 
@@ -214,10 +230,12 @@ fn open_tcp(address: SocketAddr) -> io::Result<TcpStream> {
 }
 
 #[cfg(windows)]
+/// 初始化 Winsock，创建对应地址族的非阻塞 socket 并转移所有权。
 fn open_tcp(address: SocketAddr) -> io::Result<TcpStream> {
     use std::os::windows::io::FromRawSocket;
     use windows_sys::Win32::Networking::WinSock::*;
 
+    /// 缓存进程首次 Winsock 初始化的返回状态。
     static WINSOCK: OnceLock<i32> = OnceLock::new();
     let initialized = *WINSOCK.get_or_init(|| {
         let mut data = std::mem::MaybeUninit::<WSADATA>::uninit();
@@ -249,6 +267,7 @@ fn open_tcp(address: SocketAddr) -> io::Result<TcpStream> {
 }
 
 #[cfg(unix)]
+/// 为指定数字地址构造 Unix socket 地址并发起连接。
 fn start_connect(socket: RawSocket, address: SocketAddr) -> io::Result<()> {
     use std::mem::size_of;
 
@@ -300,6 +319,7 @@ fn start_connect(socket: RawSocket, address: SocketAddr) -> io::Result<()> {
 }
 
 #[cfg(windows)]
+/// 为指定数字地址构造 Winsock 地址结构并发起连接。
 fn start_connect(fd: RawSocket, address: SocketAddr) -> io::Result<()> {
     use std::mem::size_of;
     use windows_sys::Win32::Networking::WinSock::*;
@@ -354,6 +374,7 @@ fn start_connect(fd: RawSocket, address: SocketAddr) -> io::Result<()> {
 }
 
 #[cfg(unix)]
+/// 识别 Unix 上仍可等待连接完成的错误状态。
 fn connect_pending(error: &io::Error) -> bool {
     matches!(
         error.raw_os_error(),
@@ -365,6 +386,7 @@ fn connect_pending(error: &io::Error) -> bool {
 }
 
 #[cfg(windows)]
+/// 识别 Winsock 上仍可等待连接完成的错误状态。
 fn connect_pending(error: &io::Error) -> bool {
     use windows_sys::Win32::Networking::WinSock::{WSAEALREADY, WSAEINPROGRESS, WSAEWOULDBLOCK};
     matches!(
@@ -374,10 +396,12 @@ fn connect_pending(error: &io::Error) -> bool {
 }
 
 #[cfg(test)]
+/// 覆盖对本地 IPv4 和可用 IPv6 回环端点的拨号。
 mod tests {
     use super::*;
 
     #[test]
+    /// 确认连接返回的实际对端与测试监听地址一致。
     fn local_nonblocking_dial_checks_the_actual_peer() {
         let ipv4 = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let ipv6 = std::net::TcpListener::bind("[::1]:0");

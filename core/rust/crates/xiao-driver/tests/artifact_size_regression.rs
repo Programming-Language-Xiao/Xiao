@@ -15,8 +15,9 @@ use xiao_xar::{XarObject, encode_xar};
 const SIZE_REGRESSION_SOURCE: &str = "print(\"19C size baseline\")\n";
 /// 2026-10-06 Windows 基线：固定源码的规范 `.xiaoc` 字节数。
 const XIAOC_BASELINE_BYTES: usize = 1_256;
-/// ABI 1.23 的固定归档实测压缩为 1,168 字节。
-const XAR_BASELINE_BYTES: usize = 1_168;
+/// ABI 统一到 1.26 后，固定归档的压缩结果较 ABI 1.23 缩小 1 字节。
+/// 本次审查确认 ABI 1.26 的实测基线为 1,167 字节。
+const XAR_BASELINE_BYTES: usize = 1_167;
 
 fn artifacts() -> (Vec<u8>, Vec<u8>) {
     let artifact = FrontendCompiler::new()

@@ -12,6 +12,7 @@ use crate::connection::Connection;
 use crate::request::{Request, with_slot};
 use crate::resp::{self, Command, Item};
 
+/// 校验网络操作超时，绑定宿主检查点并建立绝对截止时间。
 fn network_budget<'a, C>(
     ms: i64,
     check: &'a mut dyn FnMut() -> Result<(), C>,
@@ -122,6 +123,7 @@ impl RedisContext {
         Ok(value)
     }
 
+    /// 在拥有句柄的请求中准备并执行命令，传输关闭后归还该连接的配额。
     fn exchange<C, T>(
         &self,
         handle: &xiao_runtime::component_support::ComponentHandle,
@@ -145,10 +147,12 @@ impl RedisContext {
     }
 }
 
+/// 借用仍处于打开状态的资源，空槽对应资源已关闭。
 fn live<T>(value: &Option<T>) -> xiao_runtime::RuntimeResult<&T> {
     value.as_ref().ok_or_else(RuntimeError::resource_closed)
 }
 
+/// 在参数个数、单值和总字节限制下，把运行时整数数组复制为 RESP 参数。
 fn copy_arguments<C>(
     array: &ArrayHandle,
     budget: &mut Budget<'_, Failure<C>>,
@@ -188,6 +192,7 @@ fn copy_arguments<C>(
 }
 
 #[cfg(test)]
+/// 通过回环服务器校验请求资源、权限顺序和 socket 失效行为。
 mod tests {
     use std::io::{BufRead, BufReader, Read, Write};
     use std::net::TcpListener;
@@ -202,10 +207,13 @@ mod tests {
     };
     use xiao_runtime::StringHandle;
 
+    /// 回环测试执行网络操作时授予的能力集合。
     const AUTHORIZED: u64 =
         CAPABILITY_DATABASE | CAPABILITY_NETWORK | CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
+    /// 等待回环服务器和客户端交换的测试上限。
     const WAIT: Duration = Duration::from_secs(3);
 
+    /// 在测试截止时间内接收本地客户端，并返回配置读写超时的缓冲流。
     fn accept(listener: TcpListener) -> BufReader<std::net::TcpStream> {
         listener.set_nonblocking(true).unwrap();
         let deadline = Instant::now() + WAIT;
@@ -227,7 +235,9 @@ mod tests {
         BufReader::new(stream)
     }
 
+    /// 读取回环客户端发出的 RESP bulk 字符串数组。
     fn read_command(reader: &mut BufReader<std::net::TcpStream>) -> Vec<Vec<u8>> {
+        /// 读取并验证以 CRLF 结尾的测试报文行，返回行内容。
         fn line(reader: &mut BufReader<std::net::TcpStream>) -> Vec<u8> {
             let mut bytes = Vec::new();
             reader.read_until(b'\n', &mut bytes).unwrap();
@@ -255,6 +265,7 @@ mod tests {
             .collect()
     }
 
+    /// 把测试字节切片构造成命令入口需要的嵌套整数数组。
     fn byte_args(values: &[&[u8]]) -> RuntimeValue {
         RuntimeValue::Array(
             ArrayHandle::try_new(
@@ -274,6 +285,7 @@ mod tests {
         )
     }
 
+    /// 用指定的能力掩码和检查点调用请求上下文。
     fn invoke<C>(
         context: &RedisContext,
         operation: RedisOperation,
@@ -285,6 +297,7 @@ mod tests {
     }
 
     #[test]
+    /// 校验句柄归属，以及关闭连接后结果快照仍可由原请求读取。
     fn request_owns_slots_and_materialized_results_outlive_connection_close() {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = listener.local_addr().unwrap().port();
@@ -446,6 +459,7 @@ mod tests {
     }
 
     #[test]
+    /// 校验超时或取消使 socket 失效，已发送的命令只发送一次。
     fn timeout_or_cancel_discards_socket_after_sending_once() {
         for cancel in [false, true] {
             let listener = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -520,6 +534,7 @@ mod tests {
     }
 
     #[test]
+    /// 校验能力缺失先于配置解析与 socket 访问报告。
     fn capability_order_precedes_socket_and_profile_resolution() {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         listener.set_nonblocking(true).unwrap();
@@ -601,6 +616,7 @@ mod tests {
     }
 
     #[test]
+    /// 校验坏帧和已可见的额外响应使连接失效。
     fn bad_or_extra_reply_disposes_of_the_connection() {
         for (reply, code) in [
             (b"$2\r\nx".as_slice(), "DB_IO"),

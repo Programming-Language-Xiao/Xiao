@@ -33,6 +33,7 @@ impl DbContext {
         self.check(requested, Capability::Database).map(drop)
     }
 
+    /// Validate the requested mask and require the capability in the intersection with the host grant.
     fn check(self, requested: u64, required: Capability) -> Result<u64> {
         validate_capability_mask(requested).map_err(|_| Error::InvalidOption)?;
         let actual = self.0 & requested;
@@ -64,6 +65,7 @@ impl<const LIMIT: usize> Quota<LIMIT> {
 }
 
 impl<const LIMIT: usize> Default for Quota<LIMIT> {
+    /// Initialize a quota with all reservations available.
     fn default() -> Self {
         Self::new()
     }
@@ -73,6 +75,7 @@ impl<const LIMIT: usize> Default for Quota<LIMIT> {
 pub struct Permit(&'static AtomicUsize);
 
 impl Drop for Permit {
+    /// Return the reserved slot to the process-wide quota.
     fn drop(&mut self) {
         self.0.fetch_sub(1, Ordering::AcqRel);
     }
@@ -136,11 +139,13 @@ impl<'a, E: From<Error>> Budget<'a, E> {
 }
 
 #[cfg(test)]
+/// Exercises grant ordering, reservation limits and checkpoint precedence.
 mod tests {
     use super::*;
     use crate::{MAX_VALUE, charge};
 
     #[test]
+    /// Check the first reported missing capability for each partial grant and the default mask.
     fn network_order_and_default_deny() {
         let required = Capability::DatabaseNetworkClockAndCrypto;
         assert_eq!(xiao_intrinsics::DEFAULT_CAPABILITY_MASK, 0x7f);
@@ -161,7 +166,9 @@ mod tests {
     }
 
     #[test]
+    /// Check slot reuse after a permit is dropped and exact charging at the byte limit.
     fn exact_limit_and_release() {
+        /// Single reservation slot used to check admission at capacity.
         static LIVE: Quota<1> = Quota::new();
         let lease = LIVE.reserve().unwrap();
         assert!(LIVE.reserve().is_none());
@@ -173,6 +180,7 @@ mod tests {
         assert!(charge(&mut left, 1).is_err());
     }
     #[test]
+    /// Verify that both request and host masks can independently deny a capability.
     fn intersection_never_elevates() {
         for (grant, missing) in [
             (0x7f, "database"),
@@ -190,6 +198,7 @@ mod tests {
     }
 
     #[test]
+    /// Verify that cancellation is observed even when the operation deadline has elapsed.
     fn cancellation_precedes_expiry() {
         let mut checkpoint = || Err(Error::Cancelled);
         let mut budget = Budget::new(&mut checkpoint);

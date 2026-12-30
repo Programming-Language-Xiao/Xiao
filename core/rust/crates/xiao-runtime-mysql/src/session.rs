@@ -8,30 +8,39 @@ use std::time::{Duration, Instant};
 use xiao_runtime_db::{MAX_BIND_BYTES, Permit, Quota};
 use zeroize::Zeroizing;
 
+/// Commit the current transaction and leave the session outside a transaction.
 const COMMIT: &[u8] = b"\x03COMMIT AND NO CHAIN NO RELEASE";
+/// Roll back the current transaction and retain the session.
 const ROLLBACK: &[u8] = b"\x03ROLLBACK AND NO CHAIN NO RELEASE";
 
 // A conservative process-wide ceiling also bounds every target and peer.
+/// Process-wide MySQL connection quota, including handshakes in progress.
 static CONNECTIONS: Quota<8> = Quota::new();
 
+/// Materialized query rows or write statistics returned by a completed statement.
 pub(crate) enum Data {
     Query(Rows),
     Write(Stats),
 }
 
+/// One server-side prepared statement with staged, single-use bindings.
 pub(crate) struct Statement {
+    /// Request-local generation recorded by the statement handle.
     pub token: u64,
     id: u32,
     cols: usize,
+    /// Zero-based parameter slots, with an empty slot indicating a missing binding.
     pub slots: Vec<Option<Value>>,
     bound: usize,
 }
 
 impl Statement {
+    /// Drop all staged parameter values and reset the aggregate binding byte count.
     pub fn clear(&mut self) {
         self.slots.fill_with(|| None);
         self.bound = 0;
     }
+    /// Fill one zero-based parameter slot after checking its state and the per-value and aggregate limits.
     pub fn bind(&mut self, index: usize, value: Value) -> Result<()> {
         let slot = self.slots.get_mut(index).ok_or(Error::Bind)?;
         if slot.is_some() {
@@ -52,6 +61,7 @@ impl Statement {
         *slot = Some(value);
         Ok(())
     }
+    /// Consume bindings and encode the command after checking the expected statement result kind.
     fn encode(&mut self, query: bool) -> Result<Zeroizing<Vec<u8>>> {
         let values: Option<Vec<_>> = self.slots.iter_mut().map(Option::take).collect();
         self.clear();
@@ -62,17 +72,22 @@ impl Statement {
     }
 }
 
+/// One SQL session with a lifetime limit, active transaction state and at most one prepared statement.
 pub(crate) struct Session {
     wire: Option<Wire>,
     _permit: Permit,
     until: Instant,
+    /// Request-local generation recorded by the connection handle.
     pub token: u64,
+    /// Generation of the active transaction, when present.
     pub tx: Option<u64>,
     rollback_only: bool,
     tx_end: Option<Instant>,
+    /// The prepared statement currently owned by this connection.
     pub stmt: Option<Statement>,
 }
 
+/// Read the next packet and classify server errors and unsupported local file requests.
 fn reply(wire: &mut Wire, b: &mut Budget<'_>) -> Result<Zeroizing<Vec<u8>>> {
     let packet = wire.receive(b)?;
     match packet[0] {
@@ -82,6 +97,7 @@ fn reply(wire: &mut Wire, b: &mut Budget<'_>) -> Result<Zeroizing<Vec<u8>>> {
     }
 }
 
+/// Read the announced parameter or column definitions and check their terminating status.
 fn definitions(
     wire: &mut Wire,
     b: &mut Budget<'_>,
@@ -102,6 +118,7 @@ fn definitions(
     Ok(out)
 }
 
+/// Validate the execute response and materialize its write statistics or bounded row snapshot.
 fn result(wire: &mut Wire, b: &mut Budget<'_>, expected: usize, in_tx: bool) -> Result<Data> {
     let first = reply(wire, b)?;
     if expected == 0 {
@@ -128,6 +145,7 @@ fn result(wire: &mut Wire, b: &mut Budget<'_>, expected: usize, in_tx: bool) -> 
 }
 
 impl Session {
+    /// Reserve a connection, log in to the pinned peer and establish the required SQL session settings.
     pub fn connect(token: u64, profile: Profile, mask: u64, b: &mut Budget<'_>) -> Result<Self> {
         let permit = CONNECTIONS.reserve().ok_or(Error::Limit)?;
         let until = Instant::now() + Duration::from_secs(90);
@@ -154,12 +172,14 @@ impl Session {
         Ok(session)
     }
 
+    /// Report whether the session still owns a usable wire.
     pub fn live(&self) -> bool {
         self.wire.is_some()
     }
 
     // Take ownership before any I/O. Only a complete response, including a
     // well-formed server error, can return the wire to the same generation.
+    /// Borrow the wire for an exchange and retain it only after reaching a valid response boundary.
     fn exchange<T>(
         &mut self,
         b: &mut Budget<'_>,
@@ -195,6 +215,7 @@ impl Session {
         answer
     }
 
+    /// Send a fixed control command and verify the resulting transaction status.
     fn control(
         &mut self,
         command: &'static [u8],
@@ -207,6 +228,7 @@ impl Session {
         })
     }
 
+    /// Probe an idle session with a protocol ping outside a transaction.
     pub fn ping(&mut self, b: &mut Budget<'_>) -> Result<()> {
         if self.tx.is_some() {
             return Err(Error::State);
@@ -214,6 +236,7 @@ impl Session {
         self.control(&[14], false, b)
     }
 
+    /// Begin a transaction on an idle session and record its generation and deadline.
     pub fn begin(&mut self, token: u64, b: &mut Budget<'_>) -> Result<()> {
         if self.tx.is_some() || self.stmt.is_some() {
             return Err(Error::State);
@@ -224,6 +247,7 @@ impl Session {
         Ok(())
     }
 
+    /// Commit or roll back an active transaction without an open statement, retiring the wire on failure.
     pub fn end(&mut self, commit: bool, b: &mut Budget<'_>) -> Result<()> {
         if self.tx.is_none() || self.stmt.is_some() || commit && self.rollback_only {
             return Err(Error::State);
@@ -238,6 +262,7 @@ impl Session {
         result
     }
 
+    /// Validate SQL and the server definition counts before installing a new prepared statement.
     pub fn prepare(
         &mut self,
         token: u64,
@@ -275,6 +300,7 @@ impl Session {
         Ok(())
     }
 
+    /// Consume prepared bindings and execute within the session and transaction budgets.
     pub fn execute(&mut self, query: bool, b: &mut Budget<'_>) -> Result<Data> {
         let stmt = self.stmt.as_mut().ok_or(Error::Closed)?;
         if self.rollback_only {
@@ -290,6 +316,7 @@ impl Session {
         })
     }
 
+    /// Remove the prepared statement and send its server-side close command.
     pub fn statement_close(&mut self, b: &mut Budget<'_>) -> Result<()> {
         if let Some(stmt) = self.stmt.take() {
             let mut payload = [0x19; 5];
@@ -299,6 +326,7 @@ impl Session {
         Ok(())
     }
 
+    /// Close the active statement and roll back the current transaction if present.
     pub fn transaction_close(&mut self, b: &mut Budget<'_>) -> Result<()> {
         self.statement_close(b)?;
         if self.tx.is_some() {
@@ -307,6 +335,7 @@ impl Session {
         Ok(())
     }
 
+    /// Consume the session, clean up transaction state and finish the wire when it is still live.
     pub fn close(mut self, b: &mut Budget<'_>) -> Result<()> {
         self.transaction_close(b)?;
         if let Some(mut wire) = self.wire.take() {

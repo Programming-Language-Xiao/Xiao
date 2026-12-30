@@ -8,13 +8,16 @@ use ring::{
 use std::num::NonZeroU32;
 use wire::{Bytes, Reader, Wire, frame};
 
+/// Report a redacted PostgreSQL authentication failure.
 fn auth() -> RuntimeError {
     error("DB_AUTH_FAILED")
 }
+/// Report an authentication mechanism outside the supported SASL profile.
 fn unsupported() -> RuntimeError {
     error("DB_AUTH_UNSUPPORTED")
 }
 
+/// Validate a SCRAM server challenge and return its extended nonce, salt and bounded iteration count.
 fn challenge<'a>(input: &'a str, client: &str) -> Result<(&'a str, Vec<u8>, NonZeroU32)> {
     let mut parts = input.split(',');
     let nonce = parts
@@ -49,6 +52,7 @@ fn challenge<'a>(input: &'a str, client: &str) -> Result<(&'a str, Vec<u8>, NonZ
     Ok((nonce, salt, rounds))
 }
 
+/// Read an Authentication message with the code expected at this stage of startup.
 fn request(w: &mut Wire, expected: i32, b: &mut Budget<'_>) -> Result<Bytes> {
     let packet = w.expect(b'R', b)?;
     let code = Reader(&packet).int()?;
@@ -62,6 +66,7 @@ fn request(w: &mut Wire, expected: i32, b: &mut Budget<'_>) -> Result<Bytes> {
     Ok(packet)
 }
 
+/// Run the SCRAM-SHA-256 exchange and verify the server completion under the startup budget.
 fn scram(w: &mut Wire, password: &[u8], b: &mut Budget<'_>) -> Result<()> {
     let offered = request(w, 10, b)?;
     let mut r = Reader(&offered[4..]);
@@ -147,6 +152,7 @@ fn scram(w: &mut Wire, password: &[u8], b: &mut Budget<'_>) -> Result<()> {
     Ok(())
 }
 
+/// Send the startup parameters, authenticate and confirm the server is ready for queries.
 pub(crate) fn startup(w: &mut Wire, p: Profile, b: &mut Budget<'_>) -> Result<()> {
     b.stage(5000);
     let mut packet = Bytes::default();
@@ -194,9 +200,11 @@ pub(crate) fn startup(w: &mut Wire, p: Profile, b: &mut Budget<'_>) -> Result<()
 }
 
 #[cfg(test)]
+/// Unit checks for SCRAM challenge admission limits.
 mod tests {
     use super::*;
     #[test]
+    /// Check work-factor, salt and nonce constraints before starting authentication work.
     fn reject_unbounded_work_and_nonce_reflection() {
         for (rounds, salt, valid) in [
             (4095, 8, false),

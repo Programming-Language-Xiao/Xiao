@@ -10,35 +10,45 @@ use xiao_runtime_db::{Error, Permit, Quota};
 
 use crate::{connection::Connection, resp::Item};
 
+/// 一个请求内每种资源允许同时持有的句柄数量。
 const REQUEST_LIMIT: usize = 8;
+/// 进程内每种资源允许同时占用的配额。
 const PROCESS_LIMIT: usize = 32;
+/// 打开中和已打开的 Redis 连接共用的进程配额。
 static CONNECTIONS: Quota<PROCESS_LIMIT> = Quota::new();
+/// 已预约和已发布的 Redis 结果共用的进程配额。
 static RESULTS: Quota<PROCESS_LIMIT> = Quota::new();
 
 #[derive(Default)]
+/// 一次执行请求持有的连接与已物化结果登记表。
 pub(crate) struct Request {
     connections: Registry<Connection>,
     results: Registry<Vec<Item>>,
 }
 
 impl Request {
+    /// 在拨号前预约请求连接槽和进程配额。
     pub(crate) fn reserve_connection(self: &Rc<Self>) -> RuntimeResult<ComponentHandle> {
         self.connections.reserve(self, &CONNECTIONS)
     }
 
+    /// 在发送命令前预约结果槽和进程配额。
     pub(crate) fn reserve_result(self: &Rc<Self>) -> RuntimeResult<ComponentHandle> {
         self.results.reserve(self, &RESULTS)
     }
 }
 
+/// 为可登记的资源提供句柄标签和拥有内存的计量方式。
 pub(crate) trait Resource: 'static {
     const TAG: RuntimeTypeTag;
+    /// 计算为运行时对象统计所持有的堆字节数。
     fn owned_bytes(value: &Self) -> usize;
 }
 
 impl Resource for Connection {
     const TAG: RuntimeTypeTag = RuntimeTypeTag::RedisConnection;
 
+    /// socket 连接无需计入由此句柄持有的堆缓冲区。
     fn owned_bytes(_: &Self) -> usize {
         0
     }
@@ -47,6 +57,7 @@ impl Resource for Connection {
 impl Resource for Vec<Item> {
     const TAG: RuntimeTypeTag = RuntimeTypeTag::RedisResult;
 
+    /// 按结果向量容量和各 bulk 值缓冲区容量计算堆占用。
     fn owned_bytes(items: &Self) -> usize {
         items
             .capacity()
@@ -63,12 +74,14 @@ impl Resource for Vec<Item> {
     }
 }
 
+/// 用固定容量的弱句柄槽记录一种请求资源。
 struct Registry<T: Resource> {
     entries: RefCell<[Option<WeakHandle>; REQUEST_LIMIT]>,
     resource: std::marker::PhantomData<T>,
 }
 
 impl<T: Resource> Default for Registry<T> {
+    /// 创建全部条目为空的请求登记表。
     fn default() -> Self {
         Self {
             entries: Default::default(),
@@ -78,6 +91,7 @@ impl<T: Resource> Default for Registry<T> {
 }
 
 impl<T: Resource> Registry<T> {
+    /// 分配带进程配额的资源槽，并在请求登记表中记录对其的弱引用。
     fn reserve(
         &self,
         request: &Rc<Request>,
@@ -112,6 +126,7 @@ impl<T: Resource> Registry<T> {
 }
 
 impl<T: Resource> Drop for Registry<T> {
+    /// 请求销毁时关闭仍可升级的资源槽，让幸存的句柄失效。
     fn drop(&mut self) {
         for entry in self.entries.get_mut().iter().flatten() {
             if let Ok(handle) = entry.upgrade() {
@@ -122,32 +137,38 @@ impl<T: Resource> Drop for Registry<T> {
     }
 }
 
+/// 保存已发布的资源值及可独立归还的进程配额。
 pub(crate) struct State<T> {
     pub(crate) value: Option<T>,
     permit: Option<Permit>,
 }
 
 impl<T> State<T> {
+    /// 释放资源值并归还配额，保留可识别的已关闭状态。
     pub(crate) fn close(&mut self) {
         self.value = None;
         self.permit = None;
     }
 }
 
+/// 运行时载荷，包含弱请求归属和可变资源状态。
 struct Slot<T: Resource> {
     owner: Weak<Request>,
     state: RefCell<State<T>>,
 }
 
 impl<T: Resource> ObjectPayload for Slot<T> {
+    /// 返回资源种类对应的运行时标签。
     fn type_tag(&self) -> RuntimeTypeTag {
         T::TAG
     }
 
+    /// 返回与资源标签匹配的句柄载荷布局。
     fn layout(&self) -> ObjectLayout {
         ObjectLayout::for_type::<Self>(T::TAG)
     }
 
+    /// 在资源当前可借用时统计其持有的动态存储。
     fn owned_bytes(&self) -> usize {
         self.state
             .try_borrow()
@@ -156,20 +177,24 @@ impl<T: Resource> ObjectPayload for Slot<T> {
             .unwrap_or(0)
     }
 
+    /// 销毁句柄时关闭资源并归还配额。
     fn on_drop(&mut self) -> RuntimeResult<()> {
         self.state.get_mut().close();
         Ok(())
     }
 
+    /// 允许运行时以已检查的类型不可变借用载荷。
     fn as_any(&self) -> &dyn Any {
         self
     }
 
+    /// 允许运行时以已检查的类型可变借用载荷。
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
     }
 }
 
+/// 核验标签与请求归属，取得资源状态的独占借用后执行操作。
 pub(crate) fn with_slot<T: Resource, R>(
     request: &Rc<Request>,
     handle: &ComponentHandle,
@@ -193,10 +218,12 @@ pub(crate) fn with_slot<T: Resource, R>(
 }
 
 #[cfg(test)]
+/// 验证请求资源配额复用及请求结束后的句柄失效。
 mod tests {
     use super::*;
 
     #[test]
+    /// 将结果配额用满后验证释放可复用槽，并检查请求销毁后的存活别名。
     fn quota_is_reused_and_request_drop_invalidates_surviving_aliases() {
         let request = Rc::new(Request::default());
         let mut results = (0..REQUEST_LIMIT)

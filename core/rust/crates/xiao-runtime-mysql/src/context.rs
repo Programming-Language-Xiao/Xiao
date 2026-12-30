@@ -23,6 +23,7 @@ use xiao_runtime::{
 use zeroize::Zeroizing;
 
 #[derive(Default)]
+/// Request ownership of the live session, detached results and monotonically allocated generations.
 struct State {
     generation: u64,
     connection: Option<Session>,
@@ -30,6 +31,7 @@ struct State {
 }
 
 impl State {
+    /// Check whether the requested resource tag and generation identify a live request resource.
     fn matches(&self, tag: Tag, token: u64) -> bool {
         if tag == Tag::MysqlResult {
             return self.results.iter().any(|(id, _)| *id == token);
@@ -44,6 +46,7 @@ impl State {
             _ => false,
         }
     }
+    /// Drop a detached result or retire the session when a live connection or child handle is lost.
     fn release(&mut self, tag: Tag, token: u64) {
         if tag == Tag::MysqlResult {
             self.results.retain(|(id, _)| *id != token);
@@ -54,6 +57,7 @@ impl State {
     }
 }
 
+/// Runtime handle payload holding a resource generation and a weak request reference.
 struct Slot {
     owner: Weak<RefCell<State>>,
     token: u64,
@@ -61,21 +65,26 @@ struct Slot {
 }
 
 impl ObjectPayload for Slot {
+    /// Report the handle tag of the MySQL resource.
     fn type_tag(&self) -> Tag {
         self.tag
     }
+    /// Describe the layout of the payload for its runtime type tag.
     fn layout(&self) -> ObjectLayout {
         ObjectLayout::for_type::<Self>(self.tag)
     }
+    /// Release the registered resource if the owning request still exists.
     fn on_drop(&mut self) -> RuntimeResult<()> {
         if let Some(owner) = self.owner.upgrade() {
             owner.borrow_mut().release(self.tag, self.token);
         }
         Ok(())
     }
+    /// Expose the payload for checked immutable downcasting by the runtime.
     fn as_any(&self) -> &dyn Any {
         self
     }
+    /// Expose the payload for checked mutable downcasting by the runtime.
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
     }
@@ -85,6 +94,7 @@ impl ObjectPayload for Slot {
 #[derive(Default, Clone)]
 pub struct MysqlContext(Rc<RefCell<State>>);
 
+/// Convert a classified driver error to a runtime diagnostic with a stable identity.
 fn runtime(error: Error) -> RuntimeError {
     match error {
         Error::Capability(name) => RuntimeError::capability_unavailable(name),
@@ -102,10 +112,12 @@ fn runtime(error: Error) -> RuntimeError {
     }
 }
 
+/// Report an argument slot incompatible with the MySQL intrinsic signature.
 fn mismatch() -> RuntimeError {
     RuntimeError::type_mismatch("MySQL argument", "value slot")
 }
 
+/// Extract a signed integer argument from a runtime value.
 fn number(v: &V) -> Result<i64> {
     if let V::Int(n) = v {
         Ok(*n)
@@ -113,18 +125,22 @@ fn number(v: &V) -> Result<i64> {
         Err(Error::Type)
     }
 }
+/// Convert an integer index to a nonnegative host-sized index.
 fn index(v: &V) -> Result<usize> {
     number(v)?.try_into().map_err(|_| Error::Range)
 }
+/// Convert an unsigned result to the signed runtime integer range.
 fn integer(n: u64) -> Result<V> {
     Ok(V::Int(n.try_into().map_err(|_| Error::Range)?))
 }
+/// Allocate an owned runtime string for a text result.
 fn text(s: &str) -> Result<V> {
     StringHandle::new(s)
         .map(V::Str)
         .map_err(|_| Error::Allocation)
 }
 
+/// Check a runtime string argument and copy it within the specified byte limit.
 fn input(v: &V, limit: usize) -> Result<String> {
     let V::Str(s) = v else {
         return Err(Error::Type);
@@ -139,6 +155,7 @@ fn input(v: &V, limit: usize) -> Result<String> {
     .map_err(|_| Error::Type)?
 }
 
+/// Convert a runtime argument into an owned parameter value, checking host progress while copying bytes.
 fn bound(v: &V, check: &mut dyn FnMut() -> Result<()>) -> Result<Value> {
     Ok(match v {
         V::Int(i) => Value::Int(*i),
@@ -167,6 +184,7 @@ fn bound(v: &V, check: &mut dyn FnMut() -> Result<()>) -> Result<Value> {
     })
 }
 
+/// Read typed write statistics or query cells from a detached result.
 fn getter(data: &Data, op: Op, args: &[&V], check: &mut dyn FnMut() -> Result<()>) -> Result<V> {
     let result = match data {
         Data::Write(stats) => {
@@ -244,6 +262,7 @@ impl MysqlContext {
             .map(|(_, value)| value)
     }
 
+    /// Authorize, validate and reserve storage for an intrinsic result before executing the operation.
     pub(crate) fn execute_with_output<C, O>(
         &self,
         op: Op,
@@ -351,6 +370,7 @@ impl MysqlContext {
 }
 
 impl State {
+    /// Dispatch a validated action against the request-owned session or result.
     fn dispatch(
         &mut self,
         op: Op,

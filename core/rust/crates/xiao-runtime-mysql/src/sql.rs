@@ -3,21 +3,25 @@ use crate::{Error, Result};
 use xiao_runtime_db::MAX_PARAMS;
 
 #[derive(PartialEq, Eq, Clone, Copy)]
+/// Result mode predicted by the accepted SQL statement class.
 pub(crate) enum Kind {
     Select,
     Write,
 }
 
+/// Cursor over the SQL template that tracks positional parameters.
 struct Parser<'a> {
     input: &'a [u8],
     params: usize,
 }
 
 impl Parser<'_> {
+    /// Skip leading ASCII whitespace before the next SQL token.
     fn space(&mut self) {
         self.input = self.input.trim_ascii_start();
     }
 
+    /// Consume a matching keyword or symbol at a valid token boundary.
     fn eat(&mut self, word: &[u8]) -> bool {
         self.space();
         let Some(part) = self.input.get(..word.len()) else {
@@ -32,10 +36,12 @@ impl Parser<'_> {
         true
     }
 
+    /// Require the next grammar token or reject the template as unsupported.
     fn need(&mut self, word: &[u8]) -> Result<()> {
         self.eat(word).then_some(()).ok_or(Error::Unsupported)
     }
 
+    /// Consume a bounded ASCII identifier with optional backtick quoting.
     fn name(&mut self) -> Result<()> {
         self.space();
         let quoted = self.input.starts_with(b"`");
@@ -53,6 +59,7 @@ impl Parser<'_> {
         Ok(())
     }
 
+    /// Consume a parameter marker or an allowed literal and update the parameter count.
     fn value(&mut self) -> Result<()> {
         if self.eat(b"?") {
             self.params += 1;
@@ -83,6 +90,7 @@ impl Parser<'_> {
         Ok(())
     }
 
+    /// Parse an optional conjunction of supported column comparisons.
     fn filter(&mut self) -> Result<()> {
         if self.eat(b"WHERE") {
             loop {
@@ -103,10 +111,12 @@ impl Parser<'_> {
     }
 }
 
+/// Report whether a byte is allowed inside a restricted SQL identifier.
 fn identifier(b: &u8) -> bool {
     b.is_ascii_alphanumeric() || *b == b'_'
 }
 
+/// Validate one template and return its expected result mode and parameter count.
 pub(crate) fn validate(sql: &str) -> Result<(Kind, usize)> {
     if sql.is_empty() || sql.len() > 65536 {
         return Err(Error::Limit);
@@ -195,6 +205,7 @@ pub(crate) fn validate(sql: &str) -> Result<(Kind, usize)> {
 }
 
 #[test]
+/// Exercise supported templates, quoted parameter markers and SQL size and grammar limits.
 fn grammar_and_bounds() {
     for (sql, n) in [
         ("SELECT '?', 'a''?', ?", 1),

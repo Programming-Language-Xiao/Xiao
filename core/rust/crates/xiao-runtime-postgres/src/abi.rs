@@ -7,6 +7,7 @@ use xiao_runtime::{
 };
 use xiao_runtime_abi::{XiaoAbiStatus, XiaoValue as X, XiaoValueTag as T};
 
+/// Map intrinsic parameter types to the tags expected in PostgreSQL C ABI slots.
 fn kind(ty: Ty) -> T {
     match ty {
         Ty::Bool => T::Bool,
@@ -22,6 +23,7 @@ fn kind(ty: Ty) -> T {
     }
 }
 
+/// Validate borrowed inputs and dispatch through the current native request before publishing the output.
 unsafe fn execute<const N: usize>(
     op: Op,
     inputs: [*const X; N],
@@ -115,4 +117,5 @@ macro_rules! postgres_abi {
     )+};
 }
 #[path = "exports.rs"]
+/// Exported C symbols that delegate to the common PostgreSQL ABI dispatcher.
 pub(crate) mod exports;

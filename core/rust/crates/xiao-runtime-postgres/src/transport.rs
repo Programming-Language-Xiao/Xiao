@@ -9,15 +9,20 @@ use std::time::{Duration, Instant};
 use xiao_runtime::{RuntimeValue as V, StringHandle, component_support::tls, time::TimeContext};
 use zeroize::Zeroize;
 
+/// Maximum bytes passed through the runtime TLS interface in one I/O step.
 const STEP: usize = 4096;
+/// PostgreSQL startup packet requesting permission to begin TLS.
 pub(crate) const SSL_REQUEST: [u8; 8] = [0, 0, 0, 8, 4, 210, 22, 47];
+/// Report an interrupted or lost transport connection.
 fn lost() -> RuntimeError {
     error("DB_CONNECTION_LOST")
 }
+/// Report a classified TLS failure.
 fn tls_failed() -> RuntimeError {
     error("DB_TLS_FAILED")
 }
 
+/// Preserve host interruptions and map TLS runtime failures to stable database diagnostics.
 fn checked<T>(result: std::result::Result<T, Failure<RuntimeError>>) -> Result<T> {
     result.map_err(|failure| match failure {
         Failure::Interrupted(e) => e,
@@ -30,12 +35,14 @@ fn checked<T>(result: std::result::Result<T, Failure<RuntimeError>>) -> Result<T
     })
 }
 
+/// Back off briefly between nonblocking I/O attempts, with checkpoints bracketing the wait.
 fn wait(b: &mut Budget<'_>) -> Result<()> {
     b.check()?;
     std::thread::sleep(Duration::from_millis(2));
     b.check()
 }
 
+/// Open a budgeted TCP connection and verify its peer against the trusted numeric target.
 fn tcp(profile: &Profile, b: &mut Budget<'_>) -> Result<TcpStream> {
     let addr = profile.peer;
     let ip = addr.ip().to_canonical();
@@ -76,6 +83,7 @@ fn tcp(profile: &Profile, b: &mut Budget<'_>) -> Result<TcpStream> {
     }
 }
 
+/// Retry nonblocking socket I/O while respecting the operation and optional idle deadlines.
 fn socket_io(
     b: &mut Budget<'_>,
     until: Option<Instant>,
@@ -99,6 +107,7 @@ fn socket_io(
     }
 }
 
+/// Send an entire buffer through the socket within the applicable deadline.
 fn send(
     socket: &mut TcpStream,
     mut src: &[u8],
@@ -112,12 +121,14 @@ fn send(
     Ok(())
 }
 
+/// Represent bytes as runtime integer values for the TLS component.
 fn values(data: &[u8]) -> Result<Vec<V>> {
     let mut v = buffer(data.len())?;
     v.extend(data.iter().map(|&byte| V::Int(i64::from(byte))));
     Ok(v)
 }
 
+/// Verified TCP and TLS session with an idle read deadline and a connection expiry.
 pub(crate) struct Transport {
     socket: TcpStream,
     session: tls::TlsSession,
@@ -127,6 +138,7 @@ pub(crate) struct Transport {
 }
 
 impl Transport {
+    /// Open the pinned peer, negotiate the SSLRequest and verify TLS for the profile host.
     pub(crate) fn open(
         p: &Profile,
         clock: Arc<TimeContext>,
@@ -191,6 +203,7 @@ impl Transport {
         }
     }
 
+    /// Copy available plaintext or ciphertext from the TLS session into a bounded buffer.
     fn take(&mut self, bytes: &mut [u8], plain: bool, b: &mut Budget<'_>) -> Result<usize> {
         let max = V::Int(bytes.len().min(STEP) as i64);
         let mut out = checked(tls::take_in(
@@ -211,6 +224,7 @@ impl Transport {
         Ok(out.len())
     }
 
+    /// Drain pending ciphertext to the socket within the write budget.
     fn flush(&mut self, until: Option<Instant>, b: &mut Budget<'_>) -> Result<()> {
         let mut bytes = [0; STEP];
         loop {
@@ -222,6 +236,7 @@ impl Transport {
         }
     }
 
+    /// Feed ciphertext from the socket to TLS and refresh the read idle deadline.
     fn feed(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let mut bytes = [0; STEP];
         let n = socket_io(b, self.read_idle, || self.socket.read(&mut bytes))?;
@@ -236,6 +251,7 @@ impl Transport {
         self.flush(self.read_idle, b)
     }
 
+    /// Submit all plaintext to TLS in bounded chunks and flush the resulting ciphertext.
     pub(crate) fn write(&mut self, mut src: &[u8], b: &mut Budget<'_>) -> Result<()> {
         let end = Instant::now() + Duration::from_secs(5);
         self.read_idle = None;
@@ -263,6 +279,7 @@ impl Transport {
         Ok(())
     }
 
+    /// Fill the destination with decrypted data, checking for closure and honoring the read budget.
     pub(crate) fn read(&mut self, mut dest: &mut [u8], b: &mut Budget<'_>) -> Result<()> {
         while !dest.is_empty() {
             let n = self.take(dest, true, b)?;
@@ -277,6 +294,7 @@ impl Transport {
         Ok(())
     }
 
+    /// Confirm that TLS has no unexpected plaintext or shutdown state at a protocol boundary.
     pub(crate) fn boundary(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let mut extra = Zeroizing::new([0]);
         if self.take(&mut *extra, true, b)? != 0
@@ -287,6 +305,7 @@ impl Transport {
         b.check()
     }
 
+    /// Exchange TLS close notifications and verify the terminal transport state.
     pub(crate) fn finish(&mut self, b: &mut Budget<'_>) -> Result<()> {
         checked(tls::finish(&mut self.session, self.mask, || b.check()))?;
         self.flush(None, b)?;
@@ -301,6 +320,7 @@ impl Transport {
 }
 
 impl Drop for Transport {
+    /// Release the runtime TLS session when the transport is dropped.
     fn drop(&mut self) {
         let _ = tls::destroy::<()>(&mut self.session, || Ok(()));
     }

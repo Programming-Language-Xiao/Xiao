@@ -1,13 +1,17 @@
 //! Shared contracts for the built-in database drivers.
 #![forbid(unsafe_code)]
 
+/// Capability checks, deadline admission and process-wide reservations.
 mod admission;
+/// Stable database error identities, runtime mappings and budget accounting.
 mod error;
 
 use xiao_runtime::RuntimeResult;
 use zeroize::Zeroize;
 
+/// Shared capability checks, request grants, operation deadlines and resource reservations.
 pub use admission::{Budget, DbContext, Permit, Quota, authorize};
+/// Shared classified database errors and helpers for accounting against resource limits.
 pub use error::{Error, Result, charge, error, limit};
 
 /// Maximum size of a UTF-8 template.
@@ -99,6 +103,7 @@ impl Value {
 }
 
 impl Drop for Value {
+    /// Zeroize the contents of owned text, byte buffers and scalar values on release.
     fn drop(&mut self) {
         match self {
             Self::Text(v) => v.zeroize(),

@@ -12,12 +12,14 @@ use xiao_runtime::{
 };
 
 #[derive(Default)]
+/// Own one live session and detached result snapshots within an execution request.
 struct Request {
     next: u64,
     session: Option<Session>,
     results: Vec<(u64, Rows)>,
 }
 
+/// Typed resource identifier carrying a weak reference to its request owner.
 struct Slot {
     owner: Weak<RefCell<Request>>,
     id: u64,
@@ -25,18 +27,23 @@ struct Slot {
 }
 
 impl ObjectPayload for Slot {
+    /// Identify the PostgreSQL handle kind represented by this payload.
     fn type_tag(&self) -> Tag {
         self.tag
     }
+    /// Report the handle payload layout for its runtime type tag.
     fn layout(&self) -> ObjectLayout {
         ObjectLayout::for_type::<Self>(self.tag)
     }
+    /// Expose the payload for checked immutable downcasting by the runtime.
     fn as_any(&self) -> &dyn Any {
         self
     }
+    /// Expose the payload for checked mutable downcasting by the runtime.
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
     }
+    /// Release a detached result or retire the live session when an owned handle is dropped.
     fn on_drop(&mut self) -> Result<()> {
         if let Some(owner) = self.owner.upgrade() {
             if let Ok(mut request) = owner.try_borrow_mut() {
@@ -52,13 +59,16 @@ impl ObjectPayload for Slot {
     }
 }
 
+/// Report an argument slot incompatible with the PostgreSQL intrinsic signature.
 fn mismatch() -> RuntimeError {
     RuntimeError::type_mismatch("PostgreSQL parameter", "value slot")
 }
+/// Report a handle whose request or resource is no longer live.
 fn closed() -> RuntimeError {
     RuntimeError::resource_closed()
 }
 
+/// Identify intrinsic operations that return a newly owned resource handle.
 fn output_tag(op: Op) -> Option<Tag> {
     match op {
         DbPostgresConnect => Some(Tag::PostgresConn),
@@ -85,6 +95,7 @@ impl PgContext {
         }
     }
 
+    /// Create a request context that obtains its clock from the active native runtime scope.
     pub(crate) fn native() -> Self {
         Self {
             clock: None,
@@ -92,6 +103,7 @@ impl PgContext {
         }
     }
 
+    /// Check the number and kinds of arguments, then resolve any request-scoped handle identifier.
     fn validate(&self, op: Op, args: &[&V]) -> Result<u64> {
         if args.len() != op.parameters().len() {
             return Err(mismatch());
@@ -132,6 +144,7 @@ impl PgContext {
         self.execute_with_output(op, args, mask, check, || Ok(()))
     }
 
+    /// Authorize the operation and reserve output storage before running local or network work.
     pub(crate) fn execute_with_output<C>(
         &self,
         op: Op,
@@ -296,6 +309,7 @@ impl PgContext {
 }
 
 impl Request {
+    /// Read, advance or release a detached result within its original request.
     fn local(&mut self, op: Op, args: &[&V], id: u64, b: &mut Budget<'_>) -> Result<V> {
         if op == DbPostgresResultClose {
             self.results.retain(|(i, _)| *i != id);

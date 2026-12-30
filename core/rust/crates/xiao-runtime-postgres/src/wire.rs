@@ -2,23 +2,30 @@
 use super::*;
 use transport::Transport;
 
+/// Owned protocol payload that zeroizes its byte buffer on drop.
 pub(crate) type Bytes = Zeroizing<Vec<u8>>;
+/// Binary mebibyte used for frame and exchange limits.
 const MIB: usize = 1024 * 1024;
 
+/// Borrowed cursor over the unconsumed portion of a message.
 pub(crate) struct Reader<'a>(pub &'a [u8]);
 
 impl<'a> Reader<'a> {
+    /// Consume exactly the requested number of bytes, or fail on a short message.
     pub fn take(&mut self, size: usize) -> Result<&'a [u8]> {
         let (part, rest) = self.0.split_at_checked(size).ok_or_else(protocol)?;
         self.0 = rest;
         Ok(part)
     }
+    /// Consume a signed big-endian 32-bit protocol field.
     pub fn int(&mut self) -> Result<i32> {
         Ok(i32::from_be_bytes(self.take(4)?.try_into().unwrap()))
     }
+    /// Consume a signed big-endian 16-bit protocol field.
     pub fn short(&mut self) -> Result<i16> {
         Ok(i16::from_be_bytes(self.take(2)?.try_into().unwrap()))
     }
+    /// Read a nonnegative 16-bit count and enforce its caller-supplied maximum.
     pub fn count(&mut self, max: usize) -> Result<usize> {
         let count = usize::try_from(self.short()?).map_err(|_| protocol())?;
         if count > max {
@@ -26,10 +33,12 @@ impl<'a> Reader<'a> {
         }
         Ok(count)
     }
+    /// Consume a NUL-terminated field and borrow the bytes preceding the terminator.
     pub fn cstr(&mut self) -> Result<&'a [u8]> {
         let n = self.0.iter().position(|&b| b == 0).ok_or_else(protocol)?;
         Ok(&self.take(n + 1)?[..n])
     }
+    /// Require the message to end at the current cursor position.
     pub fn end(self) -> Result<()> {
         if self.0.is_empty() {
             Ok(())
@@ -39,6 +48,7 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// Validate the SQLSTATE format and map its value to a static diagnostic code.
 pub(crate) fn sqlstate(code: &[u8]) -> Result<&'static str> {
     if code.len() != 5
         || !code
@@ -79,6 +89,7 @@ pub(crate) fn sqlstate(code: &[u8]) -> Result<&'static str> {
     })
 }
 
+/// Decode bounded error fields and return the classified diagnostic and fatality flag.
 pub(crate) fn server_error(data: &[u8]) -> Result<(&'static str, bool)> {
     let mut r = Reader(data);
     let mut code = None;
@@ -98,6 +109,7 @@ pub(crate) fn server_error(data: &[u8]) -> Result<(&'static str, bool)> {
     Err(limit())
 }
 
+/// Validate the message length and charge the complete frame before allocating its payload.
 pub(crate) fn payload_size(length: i32, max: usize, left: &mut usize) -> Result<usize> {
     if length < 4 {
         return Err(protocol());
@@ -130,11 +142,15 @@ pub(crate) fn frame(out: &mut Vec<u8>, tag: u8, parts: &[&[u8]]) -> Result<()> {
     Ok(())
 }
 
+/// Framed PostgreSQL connection with exchange budgets and confirmed synchronization state.
 pub(crate) struct Wire {
+    /// Verified transport for frontend and backend messages.
     pub socket: Transport,
     /// Zero means no confirmed sync point. A failed operation must discard this socket.
     pub ready: u8,
+    /// Whether the current exchange has a classified server rejection eligible for synchronization.
     pub server_rejected: bool,
+    /// Whether the current exchange may have submitted a write whose result needs confirmation.
     pub write_submitted: bool,
     incoming: usize,
     outgoing: usize,
@@ -146,6 +162,7 @@ pub(crate) struct Wire {
 }
 
 impl Wire {
+    /// Wrap a verified transport and initialize startup message limits.
     pub fn new(socket: Transport) -> Self {
         Self {
             socket,
@@ -161,6 +178,7 @@ impl Wire {
             wanted: b'I',
         }
     }
+    /// Reset per-exchange byte, notice and outcome tracking after startup.
     pub fn reset(&mut self) {
         self.startup = false;
         self.incoming = 4 * MIB;
@@ -170,6 +188,7 @@ impl Wire {
         self.write_submitted = false;
         self.pending_flush = false;
     }
+    /// Charge and send a frontend message while recording the expected ready state.
     pub fn send(&mut self, packet: &[u8], wanted: u8, b: &mut Budget<'_>) -> Result<()> {
         if self.startup && packet.len() > 8192 {
             return Err(limit());
@@ -182,16 +201,19 @@ impl Wire {
         self.ready = 0;
         self.socket.write(packet, b)
     }
+    /// Send the bind and describe phase and track the need for Sync on rejection.
     pub fn send_flush(&mut self, packet: &[u8], b: &mut Budget<'_>) -> Result<()> {
         self.pending_flush = true;
         self.send(packet, self.ready, b)
     }
+    /// Send the execute phase after recording whether the command may change server state.
     pub fn send_execute(&mut self, packet: &[u8], write: bool, b: &mut Budget<'_>) -> Result<()> {
         self.pending_flush = false;
         b.check()?;
         self.write_submitted = write;
         self.send(packet, self.wanted, b)
     }
+    /// Attach the indeterminate outcome diagnostic to a failed write with no confirmed server rejection.
     pub fn outcome_error(&self, mut err: RuntimeError) -> RuntimeError {
         if self.write_submitted && !self.server_rejected && err.code() != "DB_OUTCOME_UNKNOWN" {
             if matches!(err.code(), "DB_CONNECTION_LOST" | "DB_TLS_FAILED") {
@@ -201,6 +223,7 @@ impl Wire {
         }
         err
     }
+    /// Read the next bounded message body, validating and accounting for intervening notices.
     fn read(&mut self, b: &mut Budget<'_>) -> Result<(u8, Bytes)> {
         loop {
             let mut header = [0; 5];
@@ -228,6 +251,7 @@ impl Wire {
             server_error(&body)?;
         }
     }
+    /// Read the next response or classify a server error and attempt to restore synchronization.
     pub fn next(&mut self, b: &mut Budget<'_>) -> Result<(u8, Bytes)> {
         let (tag, body) = self.read(b)?;
         if tag != b'E' {
@@ -249,6 +273,7 @@ impl Wire {
         }
         Err(primary)
     }
+    /// Send Sync when needed and verify the permissible ReadyForQuery state after rejection.
     fn sync_after_error(&mut self, b: &mut Budget<'_>) -> Result<()> {
         if self.pending_flush {
             self.pending_flush = false;
@@ -268,6 +293,7 @@ impl Wire {
         self.ready = body[0];
         Ok(())
     }
+    /// Read the next response body and require its expected message tag.
     pub fn expect(&mut self, tag: u8, b: &mut Budget<'_>) -> Result<Bytes> {
         let (actual, body) = self.next(b)?;
         if actual != tag {
@@ -275,13 +301,16 @@ impl Wire {
         }
         Ok(body)
     }
+    /// Require an acknowledgement of the expected tag with an empty body.
     pub fn empty(&mut self, tag: u8, b: &mut Budget<'_>) -> Result<()> {
         Reader(&self.expect(tag, b)?).end()
     }
+    /// Read ReadyForQuery and confirm the expected state and transport boundary.
     pub fn synced(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let body = self.expect(b'Z', b)?;
         self.accept_ready(&body, b)
     }
+    /// Validate a ReadyForQuery body and mark the wire reusable at the confirmed state.
     pub fn accept_ready(&mut self, body: &[u8], b: &mut Budget<'_>) -> Result<()> {
         if body != [self.wanted] {
             return Err(protocol());

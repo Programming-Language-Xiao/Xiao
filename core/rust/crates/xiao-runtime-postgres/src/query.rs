@@ -2,14 +2,19 @@
 use super::*;
 use wire::{Bytes, Reader, Wire, frame};
 
+/// Byte budget for a detached result, including row and column storage.
 const MAX_RESULT: usize = 2 * 1024 * 1024;
+/// Process-wide cap on simultaneously live PostgreSQL result snapshots.
 static RESULTS: Quota<32> = Quota::new();
+/// Report missing, duplicate or invalid prepared-statement bindings.
 pub(crate) fn binding() -> RuntimeError {
     error("DB_BIND")
 }
+/// Report a parameter or result type outside the supported PostgreSQL type set.
 fn unsupported() -> RuntimeError {
     error("DB_UNSUPPORTED_TYPE")
 }
+/// Report a column position outside the result metadata.
 fn index() -> RuntimeError {
     error("DB_INDEX")
 }
@@ -137,12 +142,15 @@ pub(crate) fn template(sql: &str, b: &mut Budget<'_>) -> Result<(&'static str, u
 }
 
 #[derive(Clone, PartialEq)]
+/// Validated column label and wire metadata used to check the described portal.
 pub(crate) struct Column {
+    /// UTF-8 label at this column position, preserving duplicate labels.
     pub name: String,
     oid: i32,
     metadata: [u8; 16],
 }
 
+/// Require a type OID supported by the binary parameter and row codec.
 fn supported(oid: i32) -> Result<()> {
     match oid {
         16 | 17 | 20 | 21 | 23 | 25 | 700 | 701 | 1043 => Ok(()),
@@ -150,6 +158,7 @@ fn supported(oid: i32) -> Result<()> {
     }
 }
 
+/// Decode a RowDescription or NoData reply and require the expected field format.
 fn description(tag: u8, data: &[u8], format: i16) -> Result<Vec<Column>> {
     if tag == b'n' && data.is_empty() {
         return Ok(Vec::new());
@@ -190,6 +199,7 @@ fn description(tag: u8, data: &[u8], format: i16) -> Result<Vec<Column>> {
 pub(crate) use xiao_runtime_db::Value as Cell;
 use xiao_runtime_db::{RowCursor, RowSet};
 
+/// Copy text into owned storage with a recoverable allocation error.
 pub(crate) fn copy_text(value: &str) -> Result<String> {
     let mut text = String::new();
     text.try_reserve_exact(value.len())
@@ -198,12 +208,14 @@ pub(crate) fn copy_text(value: &str) -> Result<String> {
     Ok(text)
 }
 
+/// Copy binary field data into fallibly allocated storage.
 fn copy_bytes(value: &[u8]) -> Result<Vec<u8>> {
     let mut data = buffer(value.len())?;
     data.extend_from_slice(value);
     Ok(data)
 }
 
+/// Encode an owned parameter in the binary format for its server type OID, preserving SQL NULL.
 fn encode(mut cell: Cell, oid: i32) -> Result<Option<Bytes>> {
     let value = match (&mut cell, oid) {
         (Cell::Null, _) => return Ok(None),
@@ -222,6 +234,7 @@ fn encode(mut cell: Cell, oid: i32) -> Result<Option<Bytes>> {
     Ok(Some(Bytes::new(value)))
 }
 
+/// Decode a binary result cell with the width and range required by its server type.
 fn decode(oid: i32, bytes: &[u8]) -> Result<Cell> {
     macro_rules! number {
         ($ty:ty) => {
@@ -251,8 +264,11 @@ fn decode(oid: i32, bytes: &[u8]) -> Result<Cell> {
     Ok(cell)
 }
 
+/// Detached row and column snapshot with a cursor and a process-wide result permit.
 pub(crate) struct Rows {
+    /// Owned cells and metadata in server order, independent of the connection.
     pub data: RowSet<Column>,
+    /// Count from CommandComplete, with `-1` for a SELECT with verified row count.
     pub affected: i64,
     cursor: RowCursor,
     remaining: usize,
@@ -260,6 +276,7 @@ pub(crate) struct Rows {
 }
 
 impl Rows {
+    /// Reserve a result slot and charge storage for the statement metadata and row capacity.
     fn new(columns: &[Column]) -> Result<Self> {
         let permit = RESULTS.reserve().ok_or_else(limit)?;
         let mut remaining = MAX_RESULT;
@@ -284,12 +301,15 @@ impl Rows {
             _permit: permit,
         })
     }
+    /// Advance to the next row and report whether it exists, staying exhausted after the last row.
     pub fn step(&mut self) -> bool {
         self.cursor.step(self.data.rows.len())
     }
+    /// Borrow column metadata by zero-based position independent of the cursor.
     pub fn column(&self, n: i64) -> Result<&Column> {
         self.data.columns.get(n as usize).ok_or_else(index)
     }
+    /// Borrow a cell at a zero-based column of the current row.
     pub fn cell(&self, n: i64) -> Result<&Cell> {
         self.cursor
             .current(&self.data.rows)
@@ -297,6 +317,7 @@ impl Rows {
             .get(n as usize)
             .ok_or_else(index)
     }
+    /// Validate and decode a DataRow, charging its storage to the snapshot before adding it.
     fn push(&mut self, data: &[u8], b: &mut Budget<'_>) -> Result<()> {
         if self.data.rows.len() >= MAX_ROWS {
             return Err(limit());
@@ -330,6 +351,7 @@ impl Rows {
     }
 }
 
+/// Validate CommandComplete against the expected verb and row count or return the write count.
 fn command(data: &[u8], verb: &str, rows: usize) -> Result<i64> {
     let mut r = Reader(data);
     let label = std::str::from_utf8(r.cstr()?).map_err(|_| protocol())?;
@@ -353,12 +375,16 @@ fn command(data: &[u8], verb: &str, rows: usize) -> Result<i64> {
     }
 }
 
+/// Parameter type and optional encoded binding, with an explicit representation for SQL NULL.
 struct Param {
     oid: i32,
     value: Option<Option<Bytes>>,
 }
+/// Named server statement with validated metadata and a bounded set of staged parameters.
 pub(crate) struct Statement {
+    /// Request-local identifier of the statement handle.
     pub id: u64,
+    /// Validated SQL verb expected in the server command-completion tag.
     pub verb: &'static str,
     name: String,
     columns: Vec<Column>,
@@ -367,6 +393,7 @@ pub(crate) struct Statement {
 }
 
 impl Statement {
+    /// Validate SQL, prepare a named statement and check its parameter and result descriptions.
     pub fn prepare(w: &mut Wire, sql: &str, id: u64, b: &mut Budget<'_>) -> Result<Self> {
         let (verb, count) = template(sql, b)?;
         let name = format!("s{id}\0");
@@ -412,6 +439,7 @@ impl Statement {
         result
     }
 
+    /// Encode a one-based parameter against the server type OID and charge it to the remaining binding budget.
     pub fn bind(&mut self, pos: i64, cell: impl FnOnce(usize) -> Result<Cell>) -> Result<()> {
         let p = self
             .params
@@ -427,6 +455,7 @@ impl Statement {
         Ok(())
     }
 
+    /// Release staged values and restore the full binding byte budget.
     pub fn clear(&mut self) {
         for p in &mut self.params {
             p.value = None;
@@ -434,6 +463,7 @@ impl Statement {
         self.remaining = MAX_BIND_BYTES;
     }
 
+    /// Bind and describe a binary portal, validate its shape and fully materialize the bounded result.
     pub fn execute(&self, w: &mut Wire, query: bool, b: &mut Budget<'_>) -> Result<Rows> {
         if query == self.columns.is_empty() {
             return Err(error("DB_RESULT_SHAPE"));
@@ -494,6 +524,7 @@ impl Statement {
         Ok(rows)
     }
 
+    /// Close the named statement on the server and verify the resulting synchronization point.
     pub fn close(&self, w: &mut Wire, b: &mut Budget<'_>) -> Result<()> {
         let mut pkt = Vec::new();
         frame(&mut pkt, b'C', &[b"S", self.name.as_bytes()])?;

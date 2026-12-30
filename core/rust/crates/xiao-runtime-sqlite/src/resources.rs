@@ -8,8 +8,10 @@ use xiao_runtime_db::{Bindings, MAX_SQL, MAX_VALUE, Output, Permit, Quota, Value
 
 use super::{Budget, Error, Op, RuntimeError, RuntimeResult, Tag, V, backend::Database, int, text};
 
+/// Process-wide cap on live SQLite connections, including those still opening.
 static CONNECTIONS: Quota<32> = Quota::new();
 
+/// Own a connection and quota permit together with its current transaction state.
 struct Session {
     db: Database,
     _permit: Permit,
@@ -17,6 +19,7 @@ struct Session {
     rollback_only: bool,
 }
 
+/// Store a validated SQL template and its staged bindings for one connection or transaction.
 struct Prepared {
     conn: u64,
     tx: Option<u64>,
@@ -25,6 +28,7 @@ struct Prepared {
 }
 
 #[derive(Default)]
+/// Registry of connections, statements and detached results owned by one request.
 pub(super) struct Resources {
     next: u64,
     sessions: HashMap<u64, Session>,
@@ -33,17 +37,20 @@ pub(super) struct Resources {
 }
 
 impl Resources {
+    /// Allocate a monotonically increasing handle key, with failure on exhaustion.
     pub fn next_key(&mut self) -> RuntimeResult<u64> {
         self.next = self.next.checked_add(1).ok_or(Error::Limit)?;
         Ok(self.next)
     }
 
+    /// Find the connection whose active transaction has the specified handle key.
     fn tx_owner(&self, key: u64) -> Option<u64> {
         self.sessions
             .iter()
             .find_map(|(&id, s)| (s.tx == Some(key)).then_some(id))
     }
 
+    /// Release the tagged resource and unwind any transaction and statements it owns.
     pub fn close(&mut self, tag: Tag, key: u64) -> RuntimeResult<()> {
         match tag {
             Tag::SqliteConn => {
@@ -75,6 +82,7 @@ impl Resources {
         Ok(())
     }
 
+    /// Run an authorized intrinsic against live registry entries and place any new resource at the reserved key.
     pub fn dispatch(
         &mut self,
         op: Op,
@@ -237,6 +245,7 @@ impl Resources {
     }
 }
 
+/// Copy a validated binding into an owned scalar, checking the byte budget during array conversion.
 fn binding(input: Option<&V>, budget: &Budget) -> RuntimeResult<Value> {
     Ok(match input {
         None => Value::Null,
@@ -264,6 +273,7 @@ fn binding(input: Option<&V>, budget: &Budget) -> RuntimeResult<Value> {
     })
 }
 
+/// Read affected rows or advance and access a detached query result according to the requested operation.
 fn read(result: &mut Output, op: Op, args: &[&V], budget: &Budget) -> RuntimeResult<V> {
     use Op::*;
     let rows = match (result, op) {

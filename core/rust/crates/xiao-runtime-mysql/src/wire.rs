@@ -18,6 +18,7 @@ use xiao_runtime::{
 };
 use zeroize::Zeroizing;
 
+/// Pinned TCP transport with TLS state and packet sequencing for one MySQL session.
 pub(crate) struct Wire {
     tcp: TcpStream,
     session: Option<tls::TlsSession>,
@@ -28,6 +29,7 @@ pub(crate) struct Wire {
     auth: bool,
 }
 
+/// Preserve host interruptions and classify runtime TLS failures as driver errors.
 fn tls_result<T>(result: std::result::Result<T, Failure<Error>>) -> Result<T> {
     result.map_err(|e| match e {
         Failure::Interrupted(error) => error,
@@ -40,6 +42,7 @@ fn tls_result<T>(result: std::result::Result<T, Failure<Error>>) -> Result<T> {
     })
 }
 
+/// Retry nonblocking I/O while respecting both the operation and idle deadlines.
 fn progress(b: &mut Budget<'_>, mut io: impl FnMut() -> io::Result<usize>) -> Result<usize> {
     let idle = Instant::now() + Duration::from_secs(1);
     loop {
@@ -62,6 +65,7 @@ fn progress(b: &mut Budget<'_>, mut io: impl FnMut() -> io::Result<usize>) -> Re
     }
 }
 
+/// Send the entire byte slice through the socket within the current budget.
 fn send(tcp: &mut TcpStream, mut bytes: &[u8], b: &mut Budget<'_>) -> Result<()> {
     while !bytes.is_empty() {
         let n = progress(b, || tcp.write(bytes))?;
@@ -70,6 +74,7 @@ fn send(tcp: &mut TcpStream, mut bytes: &[u8], b: &mut Budget<'_>) -> Result<()>
     Ok(())
 }
 
+/// Copy available plaintext or ciphertext from the TLS session into a bounded buffer.
 fn take(
     session: &mut tls::TlsSession,
     mask: u64,
@@ -94,6 +99,7 @@ fn take(
 }
 
 impl Wire {
+    /// Dial the profile through its host connector and verify the resulting numeric peer before use.
     pub fn open(profile: &Profile, mask: u64, b: &mut Budget<'_>) -> Result<Self> {
         let tcp_ms = b.remaining()?.as_millis().clamp(1, 2000) as i64;
         let mut check = || b.check();
@@ -120,6 +126,7 @@ impl Wire {
         })
     }
 
+    /// Complete and verify the TLS handshake for the profile host within the operation budget.
     pub fn upgrade(&mut self, profile: &Profile, b: &mut Budget<'_>) -> Result<()> {
         b.check()?;
         let text = |s: &str| {
@@ -168,6 +175,7 @@ impl Wire {
         }
     }
 
+    /// Drain pending TLS ciphertext to the pinned socket.
     fn flush(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let session = self.session.as_mut().ok_or(Error::Tls)?;
         let mut buf = [0; 4096];
@@ -181,6 +189,7 @@ impl Wire {
         }
     }
 
+    /// Read ciphertext from the socket and feed it to the TLS session.
     fn feed(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let mut buf = [0; 4096];
         let session = self.session.as_mut().ok_or(Error::Tls)?;
@@ -206,6 +215,7 @@ impl Wire {
         self.flush(b)
     }
 
+    /// Read available decrypted bytes, or raw bytes before the TLS upgrade.
     fn read_chunk(&mut self, dest: &mut [u8], b: &mut Budget<'_>) -> Result<usize> {
         while let Some(session) = &mut self.session {
             let n = take(session, self.mask, true, dest, b)?;
@@ -217,6 +227,7 @@ impl Wire {
         progress(b, || self.tcp.read(dest))
     }
 
+    /// Fill a frame buffer and distinguish a lost connection from a partial frame.
     fn read(&mut self, mut dest: &mut [u8], mut started: bool, b: &mut Budget<'_>) -> Result<()> {
         while !dest.is_empty() {
             let n = match self.read_chunk(dest, b) {
@@ -229,6 +240,7 @@ impl Wire {
         Ok(())
     }
 
+    /// Read one complete sequence-checked packet into a zeroizing buffer within the receive limits.
     pub fn receive(&mut self, b: &mut Budget<'_>) -> Result<Zeroizing<Vec<u8>>> {
         let mut header = [0; 4];
         self.read(&mut header, false, b)?;
@@ -248,6 +260,7 @@ impl Wire {
         Ok(data)
     }
 
+    /// Validate frame length and apply stricter size and sequence bounds during login.
     fn frame(&mut self, len: usize) -> Result<()> {
         if len == 0 {
             return Err(Error::Protocol);
@@ -259,6 +272,7 @@ impl Wire {
         Ok(())
     }
 
+    /// Send the fixed-size SSLRequest at the expected sequence before upgrading to TLS.
     pub fn ssl_request(&mut self, data: &[u8; 32], b: &mut Budget<'_>) -> Result<()> {
         if self.seq != 1 || self.session.is_some() {
             return Err(Error::Protocol);
@@ -268,6 +282,7 @@ impl Wire {
         send(&mut self.tcp, data, b)
     }
 
+    /// Send a bounded packet over TLS and advance the exchange sequence.
     pub fn packet(&mut self, data: &[u8], b: &mut Budget<'_>) -> Result<()> {
         let mut header = (data.len() as u32).to_le_bytes();
         header[3] = self.seq;
@@ -290,6 +305,7 @@ impl Wire {
         Ok(())
     }
 
+    /// Check the prior TLS boundary, reset exchange counters and send the command packet.
     pub fn command(&mut self, data: &[u8], b: &mut Budget<'_>) -> Result<()> {
         self.boundary(b)?;
         if self.encrypted.iter().any(|&n| n >= 10 * 1024 * 1024) {
@@ -301,6 +317,7 @@ impl Wire {
         self.packet(data, b)
     }
 
+    /// Require an empty pending plaintext buffer at a command boundary and check the budget.
     pub fn boundary(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let session = self.session.as_mut().ok_or(Error::Tls)?;
         if take(session, self.mask, true, &mut [0], b)? != 0 {
@@ -309,6 +326,7 @@ impl Wire {
         b.check()
     }
 
+    /// Send the quit command and flush the TLS close notification.
     pub fn finish(&mut self, b: &mut Budget<'_>) -> Result<()> {
         self.command(&[1], b)?;
         tls_result(tls::finish(
@@ -321,6 +339,7 @@ impl Wire {
 }
 
 impl Drop for Wire {
+    /// Destroy the TLS session when the wire leaves its owning scope.
     fn drop(&mut self) {
         if let Some(session) = &mut self.session {
             let _ = tls::destroy::<()>(session, || Ok(()));

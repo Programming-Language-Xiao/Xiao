@@ -13,8 +13,10 @@ use xiao_runtime_db::{
     Error, MAX_COLUMNS, MAX_PARAMS, MAX_ROWS, MAX_SQL, MAX_VALUE, Output, Rows, Value,
 };
 
+/// Disable virtual tables for caller-supplied SQL preparation.
 const USER_PREPARE_FLAGS: PrepFlags = PrepFlags::SQLITE_PREPARE_NO_VTAB;
 
+/// Convert extended SQLite failures to static database diagnostics.
 fn classify(error: rusqlite::Error) -> RuntimeError {
     use ErrorCode::*;
     match error.sqlite_error_code() {
@@ -41,12 +43,16 @@ fn classify(error: rusqlite::Error) -> RuntimeError {
 }
 
 #[derive(Clone)]
+/// Deadline and cancellation state shared by SQLite waits and the progress hook.
 pub(super) struct Budget {
+    /// Absolute cutoff for the operation, including time spent waiting on locks.
     pub deadline: Instant,
+    /// Optional runtime cancellation token consulted by budget checks.
     pub cancel: Option<RuntimeCancellation>,
 }
 
 impl Budget {
+    /// Check cancellation before comparing the current time with the deadline.
     pub fn check(&self) -> RuntimeResult<()> {
         if self
             .cancel
@@ -62,6 +68,7 @@ impl Budget {
     }
 }
 
+/// Use SQLite to isolate a single executable statement and require a whitespace-only tail.
 fn single_statement<'sql>(conn: &Connection, sql: &'sql str) -> RuntimeResult<&'sql str> {
     let start = sql.as_ptr().cast();
     let mut statement = std::ptr::null_mut();
@@ -106,6 +113,7 @@ fn single_statement<'sql>(conn: &Connection, sql: &'sql str) -> RuntimeResult<&'
     Ok(prefix)
 }
 
+/// Private SQLite connection with the requested read-only policy applied to caller SQL.
 pub(super) struct Database {
     conn: Connection,
     readonly: bool,
@@ -113,6 +121,7 @@ pub(super) struct Database {
 
 // Use SQLite's own open descriptor: closing a second descriptor on Unix may
 // release another connection's process-wide locks. Do this before reading the schema.
+/// Accept an empty file or a rollback-journal SQLite header using the active VFS descriptor.
 fn check_header(conn: &Connection) -> RuntimeResult<()> {
     let mut file = std::ptr::null_mut::<ffi::sqlite3_file>();
     let mut header = [0u8; 20];
@@ -152,6 +161,7 @@ fn check_header(conn: &Connection) -> RuntimeResult<()> {
 }
 
 impl Database {
+    /// Open a private in-memory or preflighted file database and configure defensive limits before use.
     pub fn open(path: &str, mode: &str, budget: &Budget) -> RuntimeResult<Self> {
         let readonly = mode == "ro";
         let flags = OpenFlags::SQLITE_OPEN_PRIVATE_CACHE | OpenFlags::SQLITE_OPEN_NO_MUTEX;
@@ -225,6 +235,7 @@ impl Database {
         Ok(db)
     }
 
+    /// Check the operation budget, cap lock waits and install its cancellation and deadline hook.
     pub fn start(&self, budget: &Budget) -> RuntimeResult<()> {
         budget.check()?;
         let left = budget.deadline.saturating_duration_since(Instant::now());
@@ -237,20 +248,24 @@ impl Database {
             .map_err(classify)
     }
 
+    /// Probe the main schema with a driver-owned read to verify the database is usable.
     pub fn ping(&self) -> RuntimeResult<()> {
         self.conn
             .query_row("SELECT count(*) FROM main.sqlite_schema", [], |_| Ok(()))
             .map_err(classify)
     }
 
+    /// Report whether SQLite is currently outside an explicit transaction.
     pub fn is_autocommit(&self) -> bool {
         self.conn.is_autocommit()
     }
 
+    /// Run fixed driver-owned commands for connection setup or transaction management.
     pub fn internal(&self, sql: &'static str) -> RuntimeResult<()> {
         self.conn.execute_batch(sql).map_err(classify)
     }
 
+    /// Roll back any open transaction, bypassing the progress hook for cleanup.
     pub fn rollback(&self) -> RuntimeResult<()> {
         if !self.is_autocommit() {
             self.undo("ROLLBACK")?;
@@ -258,6 +273,7 @@ impl Database {
         Ok(())
     }
 
+    /// Disable the operation progress hook so expired operations can still roll back.
     fn undo(&self, sql: &'static str) -> RuntimeResult<()> {
         self.conn
             .progress_handler(0, None::<fn() -> bool>)
@@ -267,6 +283,7 @@ impl Database {
 
     // The callback remains installed through step, including SQLite's automatic reprepare.
     // Only driver-owned commands run outside this scope.
+    /// Prepare a single permitted statement with positional parameters and enforce authorization through the callback.
     pub fn user<T>(
         &self,
         sql: &str,
@@ -323,6 +340,7 @@ impl Database {
         result
     }
 
+    /// Bind validated values and return a bounded snapshot or affected-row count, rolling back a failed write.
     pub fn execute(
         &self,
         sql: &str,
@@ -391,6 +409,7 @@ impl Database {
     }
 }
 
+/// Admit the supported main-schema actions and allow only the approved built-in functions.
 fn authorize(ctx: AuthContext<'_>, ddl: bool) -> Authorization {
     use AuthAction::*;
     let allow = ctx.accessor.is_none()
@@ -423,6 +442,7 @@ fn authorize(ctx: AuthContext<'_>, ddl: bool) -> Authorization {
     }
 }
 
+/// Copy rows and column labels into a detached snapshot within the runtime and result budgets.
 fn materialize(stmt: &mut Statement<'_>, budget: &Budget) -> RuntimeResult<Output> {
     let count = stmt.column_count();
     let names = (0..count)

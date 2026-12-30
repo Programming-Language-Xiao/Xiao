@@ -4,8 +4,10 @@ use zeroize::Zeroizing;
 
 use xiao_runtime_db::{MAX_BIND_BYTES, MAX_PARAMS};
 pub(crate) use xiao_runtime_db::{MAX_COLUMNS, MAX_RESULT, MAX_ROWS, MAX_VALUE as MAX_FIELD};
+/// Maximum payload bytes in a single MySQL packet.
 pub(crate) const MAX_PACKET: usize = 2 * 1024 * 1024;
 
+/// Charge a byte count and preserve the prior total on overflow or limit failure.
 pub(crate) fn debit(total: &mut usize, add: usize, limit: usize) -> Result<()> {
     *total = total
         .checked_add(add)
@@ -14,27 +16,34 @@ pub(crate) fn debit(total: &mut usize, add: usize, limit: usize) -> Result<()> {
     Ok(())
 }
 
+/// Borrowed cursor over the unconsumed bytes of a packet.
 pub(crate) struct Cursor<'a>(pub &'a [u8]);
 
 impl<'a> Cursor<'a> {
+    /// Advance by exactly `n` bytes and return that borrowed prefix, or report a truncated packet.
     pub fn take(&mut self, n: usize) -> Result<&'a [u8]> {
         let (bytes, rest) = self.0.split_at_checked(n).ok_or(Error::Protocol)?;
         self.0 = rest;
         Ok(bytes)
     }
+    /// Consume a NUL-terminated field and return the bytes before its terminator.
     pub fn nul(&mut self) -> Result<&'a [u8]> {
         let n = self.0.iter().position(|&b| b == 0).ok_or(Error::Protocol)?;
         Ok(&self.take(n + 1)?[..n])
     }
+    /// Consume a fixed-width field and return its bytes by value.
     pub fn fixed<const N: usize>(&mut self) -> Result<[u8; N]> {
         self.take(N)?.try_into().map_err(|_| Error::Protocol)
     }
+    /// Consume one byte from the remaining packet.
     pub fn byte(&mut self) -> Result<u8> {
         Ok(self.fixed::<1>()?[0])
     }
+    /// Consume a little-endian 16-bit unsigned field.
     pub fn short(&mut self) -> Result<u16> {
         Ok(u16::from_le_bytes(self.fixed()?))
     }
+    /// Read an unsigned MySQL length-encoded integer from its discriminator and payload.
     fn length(&mut self) -> Result<u64> {
         match self.byte()? {
             n @ 0..=250 => Ok(n.into()),
@@ -47,6 +56,7 @@ impl<'a> Cursor<'a> {
             _ => Err(Error::Protocol),
         }
     }
+    /// Read a length-encoded byte field within the per-field limit.
     fn field(&mut self) -> Result<&'a [u8]> {
         let n = usize::try_from(self.length()?).map_err(|_| Error::Limit)?;
         if n > MAX_FIELD {
@@ -54,11 +64,13 @@ impl<'a> Cursor<'a> {
         }
         self.take(n)
     }
+    /// Require that the packet contains exactly the fields already consumed.
     pub fn end(self) -> Result<()> {
         self.0.is_empty().then_some(()).ok_or(Error::Protocol)
     }
 }
 
+/// Classify an error packet by its validated header and server code.
 pub(crate) fn server_error(bytes: &[u8]) -> Error {
     let [0xff, a, b, b'#', state @ ..] = bytes else {
         return Error::Protocol;
@@ -86,6 +98,7 @@ pub(crate) fn server_error(bytes: &[u8]) -> Error {
     }
 }
 
+/// Verify transaction and autocommit status and reject unsupported result or cursor flags.
 pub(crate) fn status(bits: u16, in_tx: bool) -> Result<()> {
     // AUTOCOMMIT remains set during an explicit transaction. No next result or cursor.
     if bits & (0x0008 | 0x0040 | 0x0080 | 0x1000) != 0 {
@@ -97,18 +110,21 @@ pub(crate) fn status(bits: u16, in_tx: bool) -> Result<()> {
     Ok(())
 }
 
+/// Decode write statistics and check the reported status against the expected transaction state.
 pub(crate) fn ok(packet: &[u8], in_tx: bool) -> Result<Stats> {
     let (stats, bits) = ok_fields(packet)?;
     status(bits, in_tx)?;
     Ok(stats)
 }
 
+/// Validate login success while allowing the server default autocommit setting.
 pub(crate) fn auth_ok(packet: &[u8]) -> Result<()> {
     let (_, bits) = ok_fields(packet)?;
     // The global default may leave autocommit disabled until we initialize it.
     status(bits | 2, false)
 }
 
+/// Decode bounded numeric fields and status from an OK packet.
 fn ok_fields(packet: &[u8]) -> Result<(Stats, u16)> {
     let mut p = Cursor(packet);
     if p.byte()? != 0 {
@@ -129,6 +145,7 @@ fn ok_fields(packet: &[u8]) -> Result<(Stats, u16)> {
     ))
 }
 
+/// Validate the EOF packet and its status bits at a result boundary.
 pub(crate) fn eof(packet: &[u8], in_tx: bool) -> Result<()> {
     let [0xfe, _, _, lo, hi] = packet else {
         return Err(Error::Protocol);
@@ -136,6 +153,7 @@ pub(crate) fn eof(packet: &[u8], in_tx: bool) -> Result<()> {
     status(u16::from_le_bytes([*lo, *hi]), in_tx)
 }
 
+/// Decode the statement identifier and column and parameter counts from a prepare reply.
 pub(crate) fn prepare_ok(packet: &[u8]) -> Result<(u32, usize, usize)> {
     let mut p = Cursor(packet);
     if p.byte()? != 0 {
@@ -155,6 +173,7 @@ pub(crate) fn prepare_ok(packet: &[u8]) -> Result<(u32, usize, usize)> {
     Ok((id, params, cols))
 }
 
+/// Read a nonzero result column count within the column limit.
 pub(crate) fn count(packet: &[u8]) -> Result<usize> {
     let mut p = Cursor(packet);
     let n = p.length()?;
@@ -168,6 +187,7 @@ pub(crate) fn count(packet: &[u8]) -> Result<usize> {
     Ok(n as usize)
 }
 
+/// Decode a column or parameter definition and charge its metadata to the result budget.
 pub(crate) fn column(packet: &[u8], decoded: &mut usize, param: bool) -> Result<Column> {
     let mut p = Cursor(packet);
     if p.field()? != b"def" {
@@ -206,6 +226,7 @@ pub(crate) fn column(packet: &[u8], decoded: &mut usize, param: bool) -> Result<
     })
 }
 
+/// Wrap a finite floating-point result or report an out-of-range value.
 fn finite(value: f64) -> Result<Value> {
     if value.is_finite() {
         Ok(Value::Float(value))
@@ -214,6 +235,7 @@ fn finite(value: f64) -> Result<Value> {
     }
 }
 
+/// Decode a binary row using column metadata and charge decoded data against the result budget.
 pub(crate) fn row(packet: &[u8], cols: &[Column], decoded: &mut usize) -> Result<Vec<Value>> {
     let mut p = Cursor(packet);
     if p.byte()? != 0 {
@@ -274,6 +296,7 @@ pub(crate) fn row(packet: &[u8], cols: &[Column], decoded: &mut usize) -> Result
     Ok(row)
 }
 
+/// Encode a validated byte field with its MySQL length prefix.
 fn put_field(out: &mut Vec<u8>, field: &[u8]) {
     let len = field.len();
     match len {
@@ -290,6 +313,7 @@ fn put_field(out: &mut Vec<u8>, field: &[u8]) {
     out.extend_from_slice(field);
 }
 
+/// Serialize a bounded prepared-statement execution request into a zeroizing buffer.
 pub(crate) fn execute(id: u32, params: &[Value]) -> Result<Zeroizing<Vec<u8>>> {
     if params.len() > MAX_PARAMS {
         return Err(Error::Limit);

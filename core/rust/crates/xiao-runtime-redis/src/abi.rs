@@ -10,6 +10,7 @@ use xiao_runtime_db::authorize;
 
 use crate::{Failure, RedisContext};
 
+/// 将 intrinsic 参数类型映射为 ABI 标签和诊断中使用的类型名称。
 fn parameter_type(expected: ValueType) -> (XiaoValueTag, &'static str) {
     match expected {
         ValueType::Int => (XiaoValueTag::Int, "int"),
@@ -21,6 +22,7 @@ fn parameter_type(expected: ValueType) -> (XiaoValueTag, &'static str) {
     }
 }
 
+/// 校验借用输入和独立输出槽，在当前请求的权限范围内执行操作并发布成功结果。
 unsafe fn execute<const N: usize>(
     operation: RedisOperation,
     inputs: [*const XiaoValue; N],
@@ -162,6 +164,7 @@ redis_abi! {
 }
 
 #[cfg(test)]
+/// 校验原生 ABI 请求权限与输出槽的失败路径。
 mod tests {
     use std::ptr;
     use std::rc::Rc;
@@ -177,18 +180,22 @@ mod tests {
 
     use super::*;
 
+    /// 发起 Redis 网络操作所需的完整能力集合。
     const MASK: u64 =
         CAPABILITY_DATABASE | CAPABILITY_NETWORK | CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
 
+    /// 测试持有的已初始化 ABI 值槽，离开作用域时归还其载荷。
     struct Owned(XiaoValue);
 
     impl Drop for Owned {
+        /// 通过 ABI 释放测试值槽持有的载荷。
         fn drop(&mut self) {
             // SAFETY: this test owns the initialized slot.
             unsafe { xiao_runtime_value_release(&mut self.0) };
         }
     }
 
+    /// 构造用于测试未知配置的 ABI 字符串槽。
     fn profile() -> Owned {
         let bytes = b"redis-test-only";
         let mut handle = ptr::null_mut();
@@ -208,6 +215,7 @@ mod tests {
         }
     }
 
+    /// 提取当前原生调用失败报告中的机器错误码。
     fn take_error() -> String {
         let mut error = Owned(XiaoValue::none());
         let mut code = XiaoAbiBytes {
@@ -222,6 +230,7 @@ mod tests {
         }
     }
 
+    /// 尝试按指定能力调用配置连接，并检查失败后输出槽仍保有原值。
     fn error_for_profile(mask: u64) -> String {
         let name = profile();
         let mut output = Owned(XiaoValue::int(42));
@@ -237,6 +246,7 @@ mod tests {
         take_error()
     }
 
+    /// 验证获得宿主授权后，调用方掩码仍可限制连接操作。
     extern "C" fn authorized_entry() -> i32 {
         std::panic::catch_unwind(|| {
             let other = native::context(|_| Rc::new(73_u32), |_| Ok(()));
@@ -271,12 +281,14 @@ mod tests {
         .map_or(1, |()| 0)
     }
 
+    /// 在缺少宿主授权的原生请求中验证默认拒绝。
     extern "C" fn ungranted_entry() -> i32 {
         std::panic::catch_unwind(|| assert_eq!(error_for_profile(MASK), "X06-RUNTIME-026"))
             .map_or(1, |()| 0)
     }
 
     #[test]
+    /// 覆盖原生掩码与请求授权取交集，以及失败时的输出槽保留。
     fn native_mask_intersects_request_and_failures_preserve_output() {
         assert_eq!(error_for_profile(MASK), "X06-RUNTIME-026");
         // SAFETY: null with zero length denotes the empty environment snapshot.

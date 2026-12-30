@@ -5,6 +5,7 @@ use std::io::ErrorKind;
 use std::path::{Component, Path, PathBuf};
 use xiao_runtime_db::Error;
 
+/// Read metadata for a regular path, rejecting symlinks and Windows reparse points.
 fn metadata(path: &Path) -> Result<Option<fs::Metadata>, Error> {
     match fs::symlink_metadata(path) {
         Ok(meta) => {
@@ -25,6 +26,7 @@ fn metadata(path: &Path) -> Result<Option<fs::Metadata>, Error> {
     }
 }
 
+/// Reject reserved device names, trailing dots or spaces, and disallowed path characters.
 fn valid_name(name: &str) -> bool {
     let base = name
         .split('.')
@@ -48,6 +50,7 @@ fn valid_name(name: &str) -> bool {
             })
 }
 
+/// Resolve a trusted local file path, validate journal sidecars and create the file only when requested.
 pub(super) fn file(input: &str, create: bool, readonly: bool) -> Result<PathBuf, Error> {
     let path = Path::new(input);
     if input.is_empty()

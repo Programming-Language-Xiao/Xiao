@@ -12,6 +12,7 @@ use xiao_runtime::{
 };
 use xiao_runtime_abi::{XiaoAbiStatus, XiaoValue, XiaoValueTag as X};
 
+/// Translate intrinsic parameter types to MySQL ABI value tags.
 fn expected(ty: Ty) -> X {
     match ty {
         Ty::Int => X::Int,
@@ -27,6 +28,7 @@ fn expected(ty: Ty) -> X {
     }
 }
 
+/// Borrow the component handle or scalar represented by a validated input slot.
 unsafe fn borrow(input: &XiaoValue) -> Result<V, i32> {
     unsafe {
         match input.tag {
@@ -39,6 +41,7 @@ unsafe fn borrow(input: &XiaoValue) -> Result<V, i32> {
     }
 }
 
+/// Validate ABI slots and dispatch the intrinsic within the current host capability scope.
 unsafe fn execute<const N: usize>(
     op: Op,
     inputs: [*const XiaoValue; N],
