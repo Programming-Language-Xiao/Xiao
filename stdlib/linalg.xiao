@@ -1,0 +1,370 @@
+# Draft: [rows, cols, ...row-major entries]. Only work arrays are mutated.
+
+def _size(int rows, int cols) -> int
+    if rows < 1 or cols < 1
+        raise Error(code = "LINALG_INVALID_SHAPE")
+    if rows > 32 or cols > 32
+        raise ResourceError(code = "LINALG_LIMIT_EXCEEDED")
+    return rows * cols
+
+def _check([float] value) -> none
+    if len(value) < 2
+        raise Error(code = "LINALG_INVALID_SHAPE")
+    rows = value[0]
+    cols = value[1]
+    if cmath_trunc(rows) != rows or cmath_trunc(cols) != cols
+        raise Error(code = "LINALG_INVALID_SHAPE")
+    if rows < 1.0 or cols < 1.0
+        raise Error(code = "LINALG_INVALID_SHAPE")
+    if rows > 32.0 or cols > 32.0
+        raise ResourceError(code = "LINALG_LIMIT_EXCEEDED")
+    if len(value) != 2 + int(rows) * int(cols)
+        raise Error(code = "LINALG_INVALID_SHAPE")
+    for element in value
+        cmath_abs(element)
+    return none
+
+def _square([float] value) -> int
+    _check(value)
+    if value[0] != value[1]
+        raise Error(code = "LINALG_NOT_SQUARE")
+    return int(value[0])
+
+def make(int rows, int cols, [float] data) -> [float]
+    count = _size(rows, cols)
+    if len(data) != count
+        raise Error(code = "LINALG_INVALID_SHAPE")
+    result = [float(rows), float(cols)]
+    for element in data
+        cmath_abs(element)
+        array_push(result, element)
+    return result
+
+def zeros(int rows, int cols) -> [float]
+    count = _size(rows, cols)
+    result = [float(rows), float(cols)]
+    while count > 0
+        array_push(result, 0.0)
+        count = count - 1
+    return result
+
+def identity(int size) -> [float]
+    result = zeros(size, size)
+    i = 0
+    while i < size
+        result[2 + i * size + i] = 1.0
+        i = i + 1
+    return result
+
+def shape([float] value) -> [int]
+    _check(value)
+    return [int(value[0]), int(value[1])]
+
+def get([float] value, int row, int col) -> float
+    _check(value)
+    if row < 0 or row >= int(value[0]) or col < 0 or col >= int(value[1])
+        raise Error(code = "LINALG_INDEX_OUT_OF_RANGE")
+    return value[2 + row * int(value[1]) + col]
+
+def _combine([float] left, [float] right, bool subtract) -> [float]
+    _check(left)
+    _check(right)
+    if left[0] != right[0] or left[1] != right[1]
+        raise Error(code = "LINALG_SHAPE_MISMATCH")
+    result = [left[0], left[1]]
+    i = 2
+    while i < len(left)
+        if subtract
+            array_push(result, left[i] - right[i])
+        else
+            array_push(result, left[i] + right[i])
+        i = i + 1
+    return result
+
+def add([float] left, [float] right) -> [float]
+    return _combine(left, right, false)
+
+def sub([float] left, [float] right) -> [float]
+    return _combine(left, right, true)
+
+def scale([float] value, float scalar) -> [float]
+    _check(value)
+    cmath_abs(scalar)
+    result = [value[0], value[1]]
+    i = 2
+    while i < len(value)
+        array_push(result, value[i] * scalar)
+        i = i + 1
+    return result
+
+def mul([float] left, [float] right) -> [float]
+    _check(left)
+    _check(right)
+    if left[1] != right[0]
+        raise Error(code = "LINALG_SHAPE_MISMATCH")
+    rows = int(left[0])
+    inner = int(left[1])
+    cols = int(right[1])
+    result = [left[0], right[1]]
+    i = 0
+    while i < rows
+        j = 0
+        while j < cols
+            total = 0.0
+            k = 0
+            while k < inner
+                total = total + left[2 + i * inner + k] * right[2 + k * cols + j]
+                k = k + 1
+            array_push(result, total)
+            j = j + 1
+        i = i + 1
+    return result
+
+def transpose([float] value) -> [float]
+    _check(value)
+    rows = int(value[0])
+    cols = int(value[1])
+    result = [value[1], value[0]]
+    j = 0
+    while j < cols
+        i = 0
+        while i < rows
+            array_push(result, value[2 + i * cols + j])
+            i = i + 1
+        j = j + 1
+    return result
+
+def trace([float] value) -> float
+    n = _square(value)
+    total = 0.0
+    i = 0
+    while i < n
+        total = total + value[2 + i * n + i]
+        i = i + 1
+    return total
+
+def norm([float] value) -> float
+    _check(value)
+    # Normalize by max magnitude so the sum of squares stays bounded.
+    largest = 0.0
+    i = 2
+    while i < len(value)
+        largest = cmath_max(largest, cmath_abs(value[i]))
+        i = i + 1
+    if largest == 0.0
+        return 0.0
+    total = 0.0
+    i = 2
+    while i < len(value)
+        ratio = value[i] / largest
+        total = total + ratio * ratio
+        i = i + 1
+    return largest * cmath_sqrt(total)
+
+# Give indexed arithmetic a concrete element type even before the first push.
+def _buffer() -> [float]
+    return []
+
+def _singular(int width) -> [float]
+    if width == 0
+        return [0.0]
+    raise ArithmeticError(code = "LINALG_SINGULAR")
+
+def _check_rhs([float] rhs, int n, int width) -> none
+    if width < 0 or width > n or len(rhs) != n * width
+        raise Error(code = "LINALG_SHAPE_MISMATCH")
+    return none
+
+# Bareiss updates are minors of the original dyadic inputs, so each division
+# terminates exactly in lfloat. With an RHS, also eliminate above each pivot
+# so the final RHS entries are numerators over the last pivot.
+def _exact_eliminate([float] value, [float] rhs, int width) -> [float]
+    n = _square(value)
+    _check_rhs(rhs, n, width)
+    stride = n + width
+    work = [lfloat(value[2])]
+    i = 1
+    while i < n * stride
+        row = i // stride
+        col = i % stride
+        if col < n
+            array_push(work, lfloat(value[2 + row * n + col]))
+        else
+            array_push(work, lfloat(rhs[row * width + col - n]))
+        i = i + 1
+    sign = lfloat(1)
+    previous = lfloat(1)
+    k = 0
+    while k < n
+        pivot = k
+        while pivot < n and work[pivot * stride + k] == lfloat(0)
+            pivot = pivot + 1
+        if pivot == n
+            return _singular(width)
+        if pivot != k
+            sign = -sign
+            j = k
+            while j < stride
+                temp = work[k * stride + j]
+                work[k * stride + j] = work[pivot * stride + j]
+                work[pivot * stride + j] = temp
+                j = j + 1
+        diagonal = work[k * stride + k]
+        i = k + 1
+        if width > 0
+            i = 0
+        while i < n
+            if i != k
+                entry = work[i * stride + k]
+                j = k + 1
+                while j < stride
+                    index = i * stride + j
+                    cross = entry * work[k * stride + j]
+                    work[index] = (diagonal * work[index] - cross) / previous
+                    j = j + 1
+            i = i + 1
+        previous = diagonal
+        k = k + 1
+    if width == 0
+        return [float(sign * previous)]
+    result = _buffer()
+    i = 0
+    while i < n
+        j = n
+        while j < stride
+            quotient = lfloat_divide(work[i * stride + j], previous, 40, "half_even")
+            array_push(result, float(quotient))
+            j = j + 1
+        i = i + 1
+    return result
+
+# Eliminate [A | B] once. A missing B selects the determinant; otherwise
+# solve for all columns of B together, without forming a pivot product.
+def _eliminate([float] value, [float] rhs, int width) -> [float]
+    n = _square(value)
+    _check_rhs(rhs, n, width)
+    stride = n + width
+    work = _buffer()
+    row_growth = _buffer()
+    i = 0
+    while i < n
+        array_push(row_growth, 1.0)
+        j = 0
+        while j < n
+            array_push(work, value[2 + i * n + j])
+            j = j + 1
+        j = 0
+        while j < width
+            entry = rhs[i * width + j]
+            cmath_abs(entry)
+            array_push(work, entry)
+            j = j + 1
+        i = i + 1
+
+    sign = 1.0
+    recheck_scale = 2.220446049250313e-16 * float(n)
+    k = 0
+    while k < n
+        pivot = k
+        growth = row_growth[k]
+        i = k + 1
+        while i < n
+            if cmath_abs(work[i * stride + k]) > cmath_abs(work[pivot * stride + k])
+                pivot = i
+            growth = cmath_max(growth, row_growth[i])
+            i = i + 1
+        # The first column is still untouched. Later zeros may be rounded.
+        magnitude = cmath_abs(work[pivot * stride + k])
+        if magnitude == 0.0
+            if k == 0
+                return _singular(width)
+            return _exact_eliminate(value, rhs, width)
+        if k > 0
+            largest = 0.0
+            i = 0
+            while i < n
+                largest = cmath_max(largest, cmath_abs(value[2 + i * n + k]))
+                i = i + 1
+            relative = magnitude / largest
+            if relative <= recheck_scale * growth
+                return _exact_eliminate(value, rhs, width)
+            # Small earlier pivots can amplify rounding in later columns.
+            if relative < 1.0
+                recheck_scale = recheck_scale / relative
+        if pivot != k
+            sign = -sign
+            pivot_growth = row_growth[pivot]
+            row_growth[pivot] = row_growth[k]
+            row_growth[k] = pivot_growth
+            j = k
+            while j < stride
+                temp = work[k * stride + j]
+                work[k * stride + j] = work[pivot * stride + j]
+                work[pivot * stride + j] = temp
+                j = j + 1
+        i = k + 1
+        while i < n
+            factor = work[i * stride + k] / work[k * stride + k]
+            factor_size = cmath_abs(factor)
+            if factor_size != 0.0
+                # Bound the growth from successive row updates by absolute weights.
+                row_growth[i] = row_growth[i] + factor_size * row_growth[k]
+                # Earlier columns are never read again.
+                j = k + 1
+                while j < stride
+                    index = i * stride + j
+                    work[index] = work[index] - factor * work[k * stride + j]
+                    j = j + 1
+            i = i + 1
+        k = k + 1
+
+    if width == 0
+        # At most 32 exact binary64 lifts fit the decimal product budget.
+        product = lfloat(sign)
+        i = 0
+        while i < n
+            product = product * lfloat(work[i * stride + i])
+            i = i + 1
+        return [float(product)]
+
+    # Back substitution overwrites only the RHS block of the private copy.
+    i = n - 1
+    while i >= 0
+        j = n
+        while j < stride
+            total = work[i * stride + j]
+            k = i + 1
+            while k < n
+                total = total - work[i * stride + k] * work[k * stride + j]
+                k = k + 1
+            work[i * stride + j] = total / work[i * stride + i]
+            j = j + 1
+        i = i - 1
+    result = _buffer()
+    i = 0
+    while i < n
+        j = n
+        while j < stride
+            array_push(result, work[i * stride + j])
+            j = j + 1
+        i = i + 1
+    return result
+
+def det([float] value) -> float
+    result = _eliminate(value, [], 0)
+    return result[0]
+
+def solve([float] value, [float] rhs) -> [float]
+    return _eliminate(value, rhs, 1)
+
+def inverse([float] value) -> [float]
+    n = _square(value)
+    rhs = _buffer()
+    i = 0
+    while i < n * n
+        if i % (n + 1) == 0
+            array_push(rhs, 1.0)
+        else
+            array_push(rhs, 0.0)
+        i = i + 1
+    return make(n, n, _eliminate(value, rhs, n))

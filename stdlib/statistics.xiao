@@ -50,3 +50,62 @@ def variance([float] values, bool sample) -> float
 
 def stddev([float] values, bool sample) -> float
     return statistics_stddev(values, sample)
+
+# B5 均值已校验项数与每个元素，且落在两端值之间。加正零使选出的负零归一。
+def min_float([float] values) -> float
+    result = statistics_mean(values)
+    for value in values
+        if value < result
+            result = value
+    return result + 0.0
+
+def max_float([float] values) -> float
+    result = statistics_mean(values)
+    for value in values
+        if value > result
+            result = value
+    return result + 0.0
+
+def sum_float([float] values) -> float
+    # 先校验原数组，防止动态传入的空字符串或元组在计数、补零时被当成数组。
+    average = 0.0
+    try
+        average = statistics_mean(values)
+    catch failure as Error
+        if error_code(failure) == "STATISTICS_EMPTY"
+            return 0.0
+        raise failure
+    count = 0
+    for value in values
+        count = count + 1
+    # 补零到 2 的幂：在正规数区，B5 均值的最近偶数舍入与该缩放可交换。
+    width = 1
+    while width < count
+        width = width * 2
+    if width != count
+        padded = [values[0]]
+        index = 1
+        while index < count
+            array_push(padded, values[index])
+            index = index + 1
+        while index < width
+            array_push(padded, 0.0)
+            index = index + 1
+        average = statistics_mean(padded)
+    scale = float(width)
+    total = average * scale
+    smallest_normal = 2.2250738585072014e-308
+    if average > smallest_normal or average < -smallest_normal
+        return total
+
+    # 以最小次正规数为单位，真和与 total 相差至多 width/2。
+    # 大项都是 2*width 的倍数；小项加减偏置，精确取出同余的低位。
+    bound = 2.0 * scale * smallest_normal
+    bias = 2.0 * bound
+    tail = ((bias + total) - bias) - total
+    for value in values
+        if value > -bound and value < bound
+            tail = tail + (value - ((bias + value) - bias))
+    # middle 附近的间距为 2*width，减去最近倍数即恢复唯一的舍入残差。
+    middle = 1.5 * bound
+    return total + (tail - ((middle + tail) - middle))

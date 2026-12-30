@@ -3,6 +3,54 @@
   "schemaVersion": 1,
   "modules": [
     {
+      "id": "stdlib.unicode",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "stdlib/unicode.xiao",
+        "stdlib/unicode.md",
+        "stdlib/UNICODE-LICENSE.txt",
+        "tools/unicode",
+        "core/rust/crates/xiao-driver/src/frontend.rs",
+        "core/rust/crates/xiao-driver/src/module_loader.rs",
+        "core/rust/crates/xiao-driver/src/native.rs",
+        "core/rust/crates/xiao-codegen-llvm/src/dynamic.rs",
+        "core/rust/crates/xiao-codegen-llvm/src/dynamic/imports.rs",
+        "core/rust/crates/xiao-driver/src/compatibility.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/26_unicode.rs",
+        "tests/fixtures/docs/unicode"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/unicode.md",
+        "docs/DevDocs/26-unicode.md"
+      ]
+    },
+    {
+      "id": "stdlib.websocket",
+      "stage": "26.WEBSOCKET",
+      "status": "draft",
+      "code": [
+        "stdlib/websocket.xiao",
+        "stdlib/websocket.md",
+        "core/rust/crates/xiao-runtime-http/src/http/client/websocket",
+        "core/rust/crates/xiao-runtime-http/src/http/vm.rs",
+        "core/rust/crates/xiao-intrinsics/intrinsics.json",
+        "core/rust/crates/xiao-runtime-abi/src/websocket_v1.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/26_websocket.rs",
+        "core/rust/crates/xiao-runtime-http/src/http/client/tests/websocket.rs",
+        "core/rust/crates/xiao-runtime-http/src/abi_http_tests.rs",
+        "tests/fixtures/docs/websocket"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/websocket.md",
+        "docs/DevDocs/26-websocket-compatibility.md"
+      ]
+    },
+    {
       "id": "stdlib.http",
       "stage": "20O-B8",
       "status": "verified",
@@ -245,6 +293,29 @@
       ]
     },
     {
+      "id": "stdlib.statistics.float.reductions",
+      "stage": "26.STDLIB-STATS",
+      "status": "draft",
+      "code": [
+        "stdlib/statistics.xiao",
+        "stdlib/statistics.md",
+        "core/rust/crates/xiao-runtime/src/numeric_values/statistics.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime/src/numeric_values/statistics_tests.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+        "tests/fixtures/docs/statistics/tutorial.xiao",
+        "tests/fixtures/docs/statistics/tutorial.stdout",
+        "tests/fixtures/docs/statistics/reductions.xiao",
+        "tests/fixtures/docs/statistics/reductions.stdout"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/statistics.md",
+        "docs/UseDocs/library/statistics.md"
+      ]
+    },
+    {
       "id": "stdlib.random",
       "stage": "20O-B5",
       "status": "verified",
@@ -293,6 +364,25 @@
       "usedocs": [
         "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md",
         "docs/UseDocs/library/toml.md"
+      ]
+    },
+    {
+      "id": "stdlib.yaml",
+      "stage": "26.YAML",
+      "status": "draft",
+      "code": [
+        "stdlib/yaml.xiao",
+        "core/rust/crates/xiao-driver/src/frontend.rs",
+        "core/rust/crates/xiao-driver/src/module_loader.rs",
+        "core/rust/crates/xiao-driver/src/data_dependencies.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/26_yaml.rs",
+        "tests/fixtures/docs/yaml"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-yaml.md",
+        "docs/UseDocs/library/yaml.md"
       ]
     },
     {
@@ -415,6 +505,42 @@
         "docs/DevDocs/20o-b3-1-time-implementation-plan.md",
         "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/time.md",
         "docs/UseDocs/library/time.md"
+      ]
+    },
+    {
+      "id": "stdlib.complex",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "stdlib/complex.xiao",
+        "stdlib/complex.md",
+        "core/rust/crates/xiao-driver/src/module_loader.rs"
+      ],
+      "tests": [
+        "tests/fixtures/docs/complex",
+        "core/rust/crates/xiao-driver/tests/26_complex_linalg.rs"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/complex.md",
+        "docs/DevDocs/26-complex-linalg.md"
+      ]
+    },
+    {
+      "id": "stdlib.linalg",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "stdlib/linalg.xiao",
+        "stdlib/linalg.md",
+        "core/rust/crates/xiao-driver/src/module_loader.rs"
+      ],
+      "tests": [
+        "tests/fixtures/docs/linalg",
+        "core/rust/crates/xiao-driver/tests/26_complex_linalg.rs"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/linalg.md",
+        "docs/DevDocs/26-complex-linalg.md"
       ]
     },
     {

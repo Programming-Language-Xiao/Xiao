@@ -387,7 +387,15 @@ fn products_execute_and_export_only_the_frozen_names() {
             .collect();
         let mut expected_names = names.to_vec();
         match module {
-            "statistics" => expected_names.extend(["mean", "median", "variance", "stddev"]),
+            "statistics" => expected_names.extend([
+                "mean",
+                "median",
+                "variance",
+                "stddev",
+                "sum_float",
+                "min_float",
+                "max_float",
+            ]),
             "fmt" => expected_names.extend(["format_text", "format_integer", "format_float"]),
             _ => {}
         }

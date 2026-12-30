@@ -6,6 +6,8 @@ mod dns;
 mod pool;
 /// 明文和 B7 TLS 传输适配。
 mod transport;
+/// 独占连接的 RFC 6455 客户端，绝不进入 HTTP 空闲池。
+mod websocket;
 
 /// 隔离回环验收。
 #[cfg(test)]
@@ -125,6 +127,7 @@ impl HttpDrain {
 struct Client {
     generation: u64,
     active: bool,
+    websocket: Option<websocket::Socket>,
     _slot: Slot,
 }
 
@@ -195,6 +198,15 @@ impl HttpRuntime {
         let prepared = run.prepare();
         checkpoint(&mut run)?;
         prepared?;
+        Ok(self.register_client(slot, None)?)
+    }
+
+    /// 仅在所有预检、宿主操作和输出预留成功后发布一个代际。
+    fn register_client(
+        &self,
+        slot: Slot,
+        websocket: Option<websocket::Socket>,
+    ) -> RuntimeResult<HttpClient> {
         if self.drain.started() {
             return Err(Error::State.into());
         }
@@ -207,6 +219,7 @@ impl HttpRuntime {
         clients[index] = Some(Client {
             generation: id.generation,
             active: false,
+            websocket,
             _slot: slot,
         });
         Ok(HttpClient(id))

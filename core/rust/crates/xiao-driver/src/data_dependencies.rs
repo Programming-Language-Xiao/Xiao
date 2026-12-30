@@ -10,7 +10,7 @@ use xiao_ir::IrProgram;
 pub(super) fn from_program(
     ir: &IrProgram,
     program: &TacProgram,
-    include_http: bool,
+    reachable_modules: Option<&BTreeSet<String>>,
 ) -> Vec<String> {
     let imports: BTreeSet<_> = program
         .functions
@@ -41,17 +41,22 @@ pub(super) fn from_program(
         })
         .collect();
     let includes_root = imports.contains(xiao_standard_library::STANDARD_LIBRARY_NAMESPACE);
-    fingerprints(ir, |name| {
-        (includes_root || imports.contains(name) || (include_http && name == "stdlib.http"))
-            && (xiao_intrinsics::value_slot_module(name).is_some()
-                || xiao_intrinsics::crypto_module(name))
+    for_modules(ir, |name| {
+        // 静态链接可能移除导入指令，从调用闭包补齐实际使用的组件模块。
+        includes_root
+            || imports.contains(name)
+            || (matches!(name, "stdlib.http" | "stdlib.websocket")
+                && reachable_modules.is_some_and(|modules| modules.contains(name)))
+            || (name == "stdlib.json" && imports.contains("stdlib.yaml"))
     })
 }
 
 /// 从已编译模块的类型化函数体和导出生成与宿主路径无关的身份。
 pub(super) fn for_modules(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Vec<String> {
     fingerprints(ir, |name| {
-        (xiao_intrinsics::value_slot_module(name).is_some() || xiao_intrinsics::crypto_module(name))
+        (name == "stdlib.yaml"
+            || xiao_intrinsics::value_slot_module(name).is_some()
+            || xiao_intrinsics::crypto_module(name))
             && included(name)
     })
 }
@@ -96,4 +101,35 @@ fn fingerprints(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Vec<String> 
     fingerprints.sort_unstable();
     fingerprints.dedup();
     fingerprints
+}
+
+#[cfg(test)]
+mod tests {
+    use super::from_program;
+    use crate::{FrontendCompiler, FrontendRequest};
+
+    #[test]
+    fn xiaoc_yaml_import_includes_json_dependency() {
+        for source in [
+            "import std.yaml as y\ny.parse(\"x: 1\")\n",
+            "from stdlib import yaml as y\ny.parse(\"x: 1\")\n",
+            "from stdlib.yaml import parse\nparse(\"x: 1\")\n",
+        ] {
+            let artifact = FrontendCompiler::new()
+                .compile(&FrontendRequest::from_text(source))
+                .unwrap();
+            let dependencies = from_program(
+                &artifact.ir,
+                &xiao_bytecode::lower_program(&artifact.ir),
+                None,
+            );
+            let modules = dependencies
+                .iter()
+                .filter_map(|entry| entry.split_once(":sha256="))
+                .map(|(name, _)| name)
+                .filter(|name| name.starts_with("stdlib."))
+                .collect::<Vec<_>>();
+            assert_eq!(modules, ["stdlib.json", "stdlib.yaml"], "{source}");
+        }
+    }
 }

@@ -94,7 +94,8 @@ print(hash.hex_digest("sha256", []))
 冻结清单是 [day1.tsv](../../core/rust/crates/xiao-syntax/src/day1.tsv)，共 31 个模块。
 `stdlib.fmt.template` 记录覆盖 `fmt` 的功能；`first-modules` 对应 `text/path`；
 并发记录对应虚拟模块 `concurrent`；集合记录对应 `set`。Rust 实现记录不重复绑定。
-`dict/os/process` 等 draft、`statistics.float` 等 planned 记录不会加入。
+`dict/os/process` 等 `draft`、`statistics.float` 等 `planned` 记录不会加入。
+三项浮点归约的 `draft` 登记 `stdlib.statistics.float.reductions` 沿用 `statistics` 的模块绑定。
 构建时不读取 registry；清单升级必须修改随工具链发布的 TSV 并更新冻结回执。
 
 同一语句列表内，与任何显式模块导入或选择导入产生同名绑定均报 `X05-DAY1-002`，

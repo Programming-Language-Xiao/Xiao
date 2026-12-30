@@ -1,0 +1,19 @@
+import std.websocket as ws
+from std.args import argv
+
+client = ws.connect(argv()[0], 3000)
+try
+    ws.send_text(client, "hello", 3000)
+    text = ws.receive(client, 3000)
+    print(text[0])
+    print(len(text) - 1)
+    ws.send_binary(client, [0, 255], 3000)
+    data = ws.receive(client, 3000)
+    print(data[0])
+    print(data[2])
+    ws.ping(client, [42], 3000)
+    pong = ws.receive(client, 3000)
+    print(pong[0])
+    print(pong[1])
+finally
+    ws.close(client, 3000)

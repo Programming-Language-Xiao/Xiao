@@ -1,0 +1,283 @@
+//! WebSocket v1: 独占 TCP 连接，单线程调用，每次操作共享一个绝对期限。
+
+mod frames;
+mod handshake;
+
+use std::net::{IpAddr, SocketAddr, TcpStream};
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
+use xiao_intrinsics::Capability;
+use xiao_runtime::component_support::host::websocket_key;
+use xiao_runtime::component_support::values::{Failure, Result, require_capability};
+use xiao_runtime::{RuntimeError, RuntimeValue};
+
+use super::{
+    Active, CONNECT_TIME, HttpClient, HttpRuntime, RESPONSE_HEAD_TIME, WRITE_TIME, dns, pool,
+};
+use crate::http::budget::{Budget, DRAIN};
+use crate::http::host::{self, Wait};
+use crate::http::limits::{
+    self, ConnectionSlot, Memory, Sockets, WORK_BYTES, active_slot, client_slot,
+};
+use crate::http::protocol::{self, Target};
+use crate::http::{Error, Run, WsAction, allocate, checkpoint, output};
+
+/// RFC 6455 §4.1：同一解析后 IP 的握手串行，域名别名与端口共用预约。
+static OPENING: Mutex<[Option<IpAddr>; limits::CLIENT_LIMIT]> =
+    Mutex::new([None; limits::CLIENT_LIMIT]);
+
+struct Opening(usize);
+
+impl Opening {
+    fn acquire<C>(ip: IpAddr, wait: &Wait, budget: &mut Budget<'_, C>) -> Result<Self, C> {
+        loop {
+            budget.check()?;
+            {
+                let mut slots = OPENING.lock().expect("WebSocket 握手表");
+                if !slots.contains(&Some(ip)) {
+                    let index = slots.iter().position(Option::is_none).ok_or(Error::Limit)?;
+                    slots[index] = Some(ip);
+                    return Ok(Self(index));
+                }
+            }
+            wait.poll(&mut [], Duration::MAX, budget)?;
+        }
+    }
+}
+
+impl Drop for Opening {
+    fn drop(&mut self) {
+        OPENING.lock().expect("WebSocket 握手表")[self.0] = None;
+    }
+}
+
+/// 连接持有全部预约。先析构流，再归还内存、描述符和主机额度。
+pub(super) struct Socket {
+    stream: TcpStream,
+    pending: Vec<u8>,
+    pos: usize,
+    message: Vec<u8>,
+    fragments: usize,
+    _memory: Memory,
+    _socket: Sockets,
+    _host: ConnectionSlot,
+}
+
+/// 让 B7 在取熵前后检查同一调用的中断、期限和句柄状态。
+fn random<const N: usize, C>(mask: u64, budget: &mut Budget<'_, C>) -> Result<[u8; N], C> {
+    websocket_key(mask, || budget.check()).map_err(|error| match error {
+        Failure::Runtime(e) => Failure::Runtime(e),
+        Failure::Interrupted(e) => e,
+    })
+}
+
+fn timeout(ms: i64) -> xiao_runtime::RuntimeResult<Duration> {
+    if !(1..=30_000).contains(&ms) {
+        return Err(Error::InvalidInput.into());
+    }
+    Ok(Duration::from_millis(ms as u64))
+}
+
+impl HttpRuntime {
+    pub(crate) fn ws_connect<C>(
+        &self,
+        url: &str,
+        ms: i64,
+        mask: u64,
+        mut run: Run<'_, C>,
+    ) -> Result<HttpClient, C> {
+        let start = Instant::now();
+        self.check_owner(self.owner)?;
+        require_capability(mask, Capability::NetworkAndCrypto)?;
+        checkpoint(&mut run)?;
+        let live = || !self.drain.started();
+        let mut budget = Budget::new(run, start, timeout(ms)?, Some(&self.drain.deadline), &live);
+        budget.check()?;
+        let target = Target::websocket(url, &mut budget);
+        let target = budget.result(target)?;
+        let numeric = target.literal.map(dns::Addresses::literal).transpose();
+        let numeric = budget.result(numeric.map_err(Into::into))?;
+        budget.result(limits::admit(target.origin.host).map_err(Into::into))?;
+        let slot = budget.result(client_slot().map_err(Into::into))?;
+        let _active = budget.result(active_slot().map_err(Into::into))?;
+        let memory =
+            budget.result(Memory::reserve(&self.allocated, WORK_BYTES).map_err(Into::into))?;
+        budget.prepare()?;
+        pool::reap();
+        let wait = Wait::new(&mut budget)?;
+        let addresses = match numeric {
+            Some(addresses) => addresses,
+            None => dns::resolve(
+                &target,
+                &wait,
+                &mut budget,
+                #[cfg(test)]
+                self.resolver_server,
+            )?,
+        };
+        budget.phase(CONNECT_TIME, false)?;
+        let host = ConnectionSlot::reserve(target.origin.host)?;
+        let socket = Sockets::reserve(1)?;
+        for &ip in addresses.as_slice().iter().take(2) {
+            let peer = SocketAddr::new(ip, target.origin.port);
+            let _opening = Opening::acquire(ip, &wait, &mut budget)?;
+            #[cfg(test)]
+            super::tests::observe(super::tests::Event::Dial);
+            let stream = match host::dial(peer, &wait, &mut budget) {
+                Ok(stream) => stream,
+                Err(Failure::Runtime(error)) if error.code() == "HTTP_CONNECT_FAILED" => continue,
+                Err(error) => return Err(error),
+            };
+            let mut ws = Socket {
+                stream,
+                pending: allocate(protocol::HEAD)?,
+                pos: 0,
+                message: allocate(frames::MESSAGE + 1)?,
+                fragments: 0,
+                _memory: memory,
+                _socket: socket,
+                _host: host,
+            };
+            let result = ws.upgrade(&target, mask, &wait, &mut budget);
+            budget.result(result)?;
+            return Ok(self.register_client(slot, Some(ws))?);
+        }
+        Err(Error::Connect.into())
+    }
+
+    pub(crate) fn ws_call<C>(
+        &self,
+        client: HttpClient,
+        action: WsAction<'_>,
+        ms: i64,
+        mask: u64,
+        mut run: Run<'_, C>,
+    ) -> Result<RuntimeValue, C> {
+        let start = Instant::now();
+        let id = client.0;
+        self.check_owner(id.owner)?;
+        require_capability(mask, Capability::NetworkAndCrypto)?;
+        let close = matches!(action, WsAction::Close);
+        let _active = {
+            // 检查点可重入，必须在首次回调前占用本代句柄。
+            let mut clients = self.clients.borrow_mut();
+            match clients[id.index]
+                .as_mut()
+                .filter(|c| c.generation == id.generation)
+            {
+                Some(c) if c.active => return Err(Error::State.into()),
+                Some(c) => {
+                    c.active = true;
+                    Some(Active { runtime: self, id })
+                }
+                None => None,
+            }
+        };
+        let live = || {
+            self.clients.borrow()[id.index]
+                .as_ref()
+                .is_some_and(|c| c.generation == id.generation)
+        };
+        if let Err(error) = checkpoint(&mut run) {
+            self.take_client(id);
+            return Err(error);
+        }
+        if !live() {
+            return if close {
+                Ok(RuntimeValue::None)
+            } else {
+                Err(RuntimeError::resource_closed().into())
+            };
+        }
+        // 排空不再接纳交换；显式关闭仍可直接回收空闲的独占连接。
+        if self.drain.started() {
+            if close {
+                self.take_client(id);
+                return Ok(RuntimeValue::None);
+            }
+            return Err(Error::State.into());
+        }
+        let total = timeout(ms)?;
+        let mut budget = Budget::new(run, start, total, Some(&self.drain.deadline), &live);
+        // 先验应用参数；校验失败不消耗连接，控制中断则清退。
+        let valid = match action {
+            WsAction::Text(s) if s.len() > frames::MESSAGE => Err(Error::Limit.into()),
+            WsAction::Binary(data) if data.len() > frames::MESSAGE => Err(Error::Limit.into()),
+            WsAction::Ping(data) if data.len() > 125 => Err(Error::Limit.into()),
+            WsAction::Binary(data) | WsAction::Ping(data) => data.validate(&mut budget),
+            _ => Ok(()),
+        };
+        if let Err(error) = budget.result(valid) {
+            if !matches!(&error, Failure::Runtime(e) if matches!(e.code(), "HTTP_INVALID_INPUT" | "HTTP_LIMIT_EXCEEDED" | "X06-RUNTIME-002"))
+            {
+                self.take_client(id);
+            }
+            return Err(error);
+        }
+        // 调用检查点或等待时不持有 RefCell 借用。部分读写不能回滚，失败即销毁本代。
+        let mut ws = self.clients.borrow_mut()[id.index]
+            .as_mut()
+            .filter(|c| c.generation == id.generation)
+            .and_then(|c| c.websocket.take())
+            .ok_or(Error::State)?;
+        let result = ws.perform(self, action, mask, &mut budget);
+        match budget.result(result) {
+            Ok((value, false)) => {
+                let mut clients = self.clients.borrow_mut();
+                let entry = clients[id.index]
+                    .as_mut()
+                    .filter(|c| c.generation == id.generation)
+                    .ok_or(Error::State)?;
+                entry.websocket = Some(ws);
+                Ok(value)
+            }
+            result => {
+                drop(ws);
+                self.take_client(id);
+                result.map(|(value, _)| value)
+            }
+        }
+    }
+}
+
+impl Socket {
+    fn perform<C>(
+        &mut self,
+        runtime: &HttpRuntime,
+        action: WsAction<'_>,
+        mask: u64,
+        budget: &mut Budget<'_, C>,
+    ) -> Result<(RuntimeValue, bool), C> {
+        let _active = active_slot()?;
+        if matches!(action, WsAction::Receive) {
+            budget.prepare()?;
+        }
+        let wait = Wait::new(budget)?;
+        match action {
+            WsAction::Text(text) => self.send(1, text.as_bytes(), mask, &wait, budget)?,
+            WsAction::Binary(data) | WsAction::Ping(data) => {
+                let op = if matches!(action, WsAction::Ping(_)) {
+                    9
+                } else {
+                    2
+                };
+                let (bytes, _memory) = data.prepare(&runtime.allocated, budget)?;
+                self.send(op, &bytes, mask, &wait, budget)?;
+            }
+            WsAction::Receive => {
+                let event = self.receive(false, mask, &wait, budget)?;
+                let (value, _memory) = output::body(&event, &runtime.allocated, || budget.check())?;
+                budget.check()?;
+                return Ok((value, event[0] == 8));
+            }
+            WsAction::Close => {
+                budget.shorten(DRAIN);
+                self.send(8, &1000u16.to_be_bytes(), mask, &wait, budget)?;
+                self.receive(true, mask, &wait, budget)?;
+                return Ok((RuntimeValue::None, true));
+            }
+        }
+        Ok((RuntimeValue::None, false))
+    }
+}

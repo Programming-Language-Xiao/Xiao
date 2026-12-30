@@ -197,4 +197,10 @@ http_abi! {
     xiao_runtime_http_server_reply => HttpServerReply(request, status, headers, body);
     xiao_runtime_http_server_discard => HttpServerDiscard(request);
     xiao_runtime_http_server_close => HttpServerClose(server);
+    xiao_runtime_http_websocket_v1_connect => WebsocketConnect(url, timeout_ms);
+    xiao_runtime_http_websocket_v1_send_text => WebsocketSendText(client, text, timeout_ms);
+    xiao_runtime_http_websocket_v1_send_binary => WebsocketSendBinary(client, data, timeout_ms);
+    xiao_runtime_http_websocket_v1_ping => WebsocketPing(client, data, timeout_ms);
+    xiao_runtime_http_websocket_v1_receive => WebsocketReceive(client, timeout_ms);
+    xiao_runtime_http_websocket_v1_close => WebsocketClose(client, timeout_ms);
 }

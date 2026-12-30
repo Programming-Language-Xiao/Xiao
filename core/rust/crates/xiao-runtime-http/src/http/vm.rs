@@ -19,16 +19,17 @@ use xiao_runtime::{
 
 use super::{
     BodyInput, HeaderInput, HttpClient, HttpDrain, HttpRequest, HttpResponse, HttpRuntime,
-    HttpServer, Request, Run,
+    HttpServer, Request, Run, WsAction,
 };
 
 /// HTTP 操作保留 Runtime 错误和调用方的中断身份。
 pub use xiao_runtime::component_support::values::Failure;
 
-/// 四种内核令牌使用同一套栈槽与最后引用的清理逻辑。
+/// 两种出站令牌共享本地标签，分派时严格区分协议。
 #[derive(Clone, Copy)]
 enum Token {
     Client(HttpClient),
+    Websocket(HttpClient),
     Response(HttpResponse),
     Server(HttpServer),
     Request(HttpRequest),
@@ -58,7 +59,7 @@ impl ObjectPayload for Slot {
             return Ok(());
         };
         match token {
-            Token::Client(client) => owner.release_client(client),
+            Token::Client(client) | Token::Websocket(client) => owner.release_client(client),
             Token::Response(response) => owner.release_response(response)?,
             Token::Server(server) => owner.release_server(server),
             Token::Request(request) => owner.release_request(request),
@@ -139,7 +140,9 @@ impl HttpContext {
         }
         let prepared = RefCell::new(None);
         let handle_tag = match operation {
-            HttpOperation::HttpClientOpen => Some(RuntimeTypeTag::HttpClient),
+            HttpOperation::HttpClientOpen | HttpOperation::WebsocketConnect => {
+                Some(RuntimeTypeTag::HttpClient)
+            }
             HttpOperation::HttpRequest | HttpOperation::HttpRequestTls => {
                 Some(RuntimeTypeTag::HttpResponse)
             }
@@ -163,12 +166,13 @@ impl HttpContext {
         };
         // 在可能长时间等待的其它交换中，同样观察已交付请求的期限。
         let handlers = || self.check_handlers();
-        let checks_other_exchanges = matches!(
-            operation,
-            HttpOperation::HttpRequest
-                | HttpOperation::HttpRequestTls
-                | HttpOperation::HttpServerNext
-        );
+        let checks_other_exchanges = operation.module() == "stdlib.websocket"
+            || matches!(
+                operation,
+                HttpOperation::HttpRequest
+                    | HttpOperation::HttpRequestTls
+                    | HttpOperation::HttpServerNext
+            );
         let run = Run {
             checkpoint: &mut checkpoint,
             deadline,
@@ -182,7 +186,7 @@ impl HttpContext {
                 let handle = prepared.into_inner().expect("内核在登记前已预留返回槽");
                 handle.with_payload_mut(|slot: &mut Slot| slot.token = Some(token))?;
                 Ok(match token {
-                    Token::Client(_) => RuntimeValue::HttpClient(handle),
+                    Token::Client(_) | Token::Websocket(_) => RuntimeValue::HttpClient(handle),
                     Token::Response(_) => RuntimeValue::HttpResponse(handle),
                     Token::Server(_) => RuntimeValue::HttpServer(handle),
                     Token::Request(_) => RuntimeValue::HttpRequest(handle),
@@ -200,11 +204,38 @@ impl HttpContext {
         run: Run<'_, C>,
     ) -> Result<Output, C> {
         use Argument::{Array, Handle, Int, Str};
-        use Token::{Client, Request as Incoming, Response, Server};
+        use Token::{Client, Request as Incoming, Response, Server, Websocket};
         use xiao_intrinsics::HttpOperation::*;
 
         let runtime = &self.0;
         let value = match (op, args) {
+            (WebsocketConnect, [Str(url), Int(ms)]) => {
+                let client = url.with_str(|url| runtime.ws_connect(url, *ms, mask, run))??;
+                return Ok(Output::Handle(Websocket(client)));
+            }
+            (WebsocketSendText, [Handle(Websocket(client)), Str(text), Int(ms)]) => {
+                text.with_str(|s| runtime.ws_call(*client, WsAction::Text(s), *ms, mask, run))??
+            }
+            (
+                WebsocketSendBinary | WebsocketPing,
+                [Handle(Websocket(client)), Array(bytes), Int(ms)],
+            ) => bytes.with_elements(|values| {
+                let body = BodyInput::Values(values);
+                let action = if op == WebsocketPing {
+                    WsAction::Ping(body)
+                } else {
+                    WsAction::Binary(body)
+                };
+                runtime.ws_call(*client, action, *ms, mask, run)
+            })??,
+            (WebsocketReceive | WebsocketClose, [Handle(Websocket(client)), Int(ms)]) => {
+                let action = if op == WebsocketClose {
+                    WsAction::Close
+                } else {
+                    WsAction::Receive
+                };
+                runtime.ws_call(*client, action, *ms, mask, run)?
+            }
             (HttpClientOpen, []) => {
                 return runtime
                     .client_open(run)

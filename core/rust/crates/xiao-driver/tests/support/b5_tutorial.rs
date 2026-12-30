@@ -32,6 +32,34 @@ fn check_bytes(repo: &Path, freeze: &Path, case: &Value, kind: &str, actual: &[u
 }
 
 impl Tutorial {
+    /// 归约示例未进入 B5-0 冻结清单，单独对账源码与输出，不替换原教程。
+    pub(super) fn statistics_reductions() -> Self {
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(4)
+            .unwrap();
+        let page = fs::read_to_string(repo.join("docs/UseDocs/library/statistics.md")).unwrap();
+        let fixtures = repo.join("tests/fixtures/docs/statistics");
+        let source = block(&page, "statistics-reductions-example", "xiao");
+        let golden = block(&page, "statistics-reductions-stdout", "text").as_bytes();
+        assert_eq!(
+            source,
+            fs::read_to_string(fixtures.join("reductions.xiao")).unwrap()
+        );
+        assert_eq!(
+            golden,
+            fs::read(fixtures.join("reductions.stdout")).unwrap()
+        );
+        let swapped = source.replacen("import std.statistics ", "import stdlib.statistics ", 1);
+        assert_ne!(source, swapped);
+        Self {
+            sources: [("as-written", source.to_owned()), ("swapped", swapped)],
+            modules: vec!["stdlib.statistics".into()],
+            golden: golden.to_vec(),
+            capabilities: CAPABILITY_STDOUT,
+        }
+    }
+
     /// 从指定页面取出全文，另一变体只替换冻结清单所列的导入路径。
     pub(super) fn load(module: &str, test: &str, backend: &str) -> Self {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR"))

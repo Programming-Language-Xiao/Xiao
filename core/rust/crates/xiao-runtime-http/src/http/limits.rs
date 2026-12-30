@@ -378,6 +378,14 @@ pub(super) fn server_snapshot() -> [usize; 2] {
 
 /// 在独立的回环测试组之间切换速率窗。
 #[cfg(test)]
+pub(super) fn reset_client_rate() {
+    let mut window = RATE.lock().unwrap();
+    window.total = 0;
+    window.keys.fill(None);
+}
+
+/// 在独立的服务端测试组之间切换速率窗。
+#[cfg(test)]
 pub(super) fn reset_server_rate() {
     let mut window = SERVER_RATE.lock().unwrap();
     window.total = 0;

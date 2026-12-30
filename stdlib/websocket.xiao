@@ -1,0 +1,17 @@
+def connect(str url, int timeout_ms) -> HttpClient
+    return websocket_connect(url, timeout_ms)
+
+def send_text(HttpClient client, str text, int timeout_ms) -> none
+    websocket_send_text(client, text, timeout_ms)
+
+def send_binary(HttpClient client, [int] data, int timeout_ms) -> none
+    websocket_send_binary(client, data, timeout_ms)
+
+def ping(HttpClient client, [int] data, int timeout_ms) -> none
+    websocket_ping(client, data, timeout_ms)
+
+def receive(HttpClient client, int timeout_ms) -> [int]
+    return websocket_receive(client, timeout_ms)
+
+def close(HttpClient client, int timeout_ms) -> none
+    websocket_close(client, timeout_ms)

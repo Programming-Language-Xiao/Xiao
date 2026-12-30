@@ -791,6 +791,9 @@ fn standard_module_function_signatures(
             else {
                 continue;
             };
+            if !record.symbols.contains_key(name.unquoted_text(source)) {
+                continue;
+            }
             let generic_ids = type_parameters
                 .iter()
                 .enumerate()
@@ -950,9 +953,20 @@ fn plan_standard_link(
             .collect::<Vec<_>>();
         let module_name = ModuleName::new(module_name);
         let identity = module_name.to_string();
-        // 宿主库的公开函数沿规范模块入口调用，保留入口检查和模块身份。
-        if matches!(identity.as_str(), "args" | "cli" | "env" | "fs" | "log")
-            || xiao_intrinsics::value_slot_module(&format!("stdlib.{identity}")).is_some()
+        // 含同级导入的函数必须在官方模块内解析，不能拼入调用方作用域。
+        if standard
+            .graph
+            .edges
+            .get(&module_name)
+            .is_some_and(|edges| !edges.is_empty())
+        {
+            continue;
+        }
+        // 宿主库和 unicode 沿规范模块入口调用，保留模块身份和导入范围。
+        if matches!(
+            identity.as_str(),
+            "args" | "cli" | "env" | "fs" | "log" | "unicode"
+        ) || xiao_intrinsics::value_slot_module(&format!("stdlib.{identity}")).is_some()
             || xiao_intrinsics::crypto_module(&format!("stdlib.{identity}"))
         {
             continue;
@@ -1220,7 +1234,14 @@ impl FrontendCompiler {
 
         let parsed = parse(&request.source);
         diagnostics.extend(parsed.diagnostics.clone());
-        let mut project = request.context.project_root.as_deref().map(analyze_project);
+        let official_owner = module_identity.and_then(|id| id.strip_prefix("stdlib."));
+        let mut project = request.context.project_root.as_deref().map(|root| {
+            if official_owner.is_some() {
+                crate::module_loader::analyze_standard_library(root)
+            } else {
+                analyze_project(root)
+            }
+        });
         let standard_library_requested = parsed
             .program
             .as_ref()
@@ -1329,7 +1350,9 @@ impl FrontendCompiler {
         let mut standard_link = StandardLinkPlan::default();
         let mut standard_library = None;
         if standard_library_requested {
-            let standard = analyze_project(crate::module_loader::standard_library_root());
+            let standard = crate::module_loader::analyze_standard_library(
+                &crate::module_loader::standard_library_root(),
+            );
             diagnostics.extend(
                 standard
                     .diagnostics
@@ -1402,6 +1425,24 @@ impl FrontendCompiler {
         let mut standard_signatures = standard_library
             .as_ref()
             .map(standard_module_function_signatures);
+        // 仅在编译官方模块时为其同级导入提供签名，不向用户项目注入短名。
+        if let Some(owner) = official_owner
+            && let Some(project) = &project
+            && let Some(edges) = project
+                .graph
+                .edges
+                .get(&ModuleName::new(owner.split('.').map(str::to_owned)))
+            && !edges.is_empty()
+        {
+            let mut interfaces = standard_module_function_signatures(project);
+            for edge in edges {
+                if let Some(functions) = interfaces.remove(&format!("stdlib.{}", edge.target)) {
+                    standard_signatures
+                        .get_or_insert_with(BTreeMap::new)
+                        .insert(edge.target.to_string(), functions);
+                }
+            }
+        }
         // Project hook interfaces use the same resolved import bindings as ordinary module calls.
         if let Some(project) = &project {
             for (module, record) in &project.modules {

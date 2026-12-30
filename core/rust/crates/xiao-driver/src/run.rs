@@ -870,20 +870,22 @@ fn cache_xiaoc(
     let mut metadata = XiaocMetadata::new(request.resolved_module_name()).with_source_digest(
         Digest256::of_bytes(request.frontend.source.text().as_bytes()).as_hex(),
     );
-    let http_requirements = if xiao_codegen_llvm::program_imports_http(ir) {
+    let http = if xiao_codegen_llvm::program_imports_http(ir) {
         let mut frontend = request.frontend.clone();
         frontend.context.external_standard_library = true;
-        let closure = match crate::archive_closure::collect_archive_closure(frontend) {
-            Ok(closure) => closure,
-            Err(_) => return None,
-        };
-        closure.http_requirements()
+        let closure = crate::archive_closure::collect_archive_closure(frontend).ok()?;
+        closure
+            .http_requirements()
+            .map(|mask| (mask, closure.stdlib_modules))
     } else {
         None
     };
-    metadata.dependencies =
-        crate::data_dependencies::from_program(ir, program, http_requirements.is_some());
-    if let Some(mask) = http_requirements {
+    metadata.dependencies = crate::data_dependencies::from_program(
+        ir,
+        program,
+        http.as_ref().map(|(_, modules)| modules),
+    );
+    if let Some((mask, _)) = http {
         metadata.set_required_capabilities(mask);
         metadata
             .dependencies

@@ -25,7 +25,9 @@ pub(crate) struct ArchiveClosure {
 impl ArchiveClosure {
     /// 只在使用 HTTP 的载体登记可达调用的完整能力并集。
     pub(crate) fn http_requirements(&self) -> Option<u64> {
-        self.stdlib_modules.contains("stdlib.http").then(|| {
+        (self.stdlib_modules.contains("stdlib.http")
+            || self.stdlib_modules.contains("stdlib.websocket"))
+        .then(|| {
             self.intrinsics
                 .iter()
                 .filter_map(|id| xiao_intrinsics::active_by_id(*id))

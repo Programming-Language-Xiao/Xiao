@@ -110,6 +110,40 @@ B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解�
 
 退出：statistics内部可用；错误/精度明确。
 
+#### 26-STDLIB-STATS
+
+2026-12-21 后续扩展：`stdlib.statistics.float.reductions` 单独登记为 `draft`，
+原 `stdlib.statistics.float` 仍为 `planned`。这是与 `stdlib.fmt.template`
+同类的功能登记，不新增导入路径或 Day-1 别名。B1 三项和 [B5-0 四项](20o-b5-0-freeze.md#五statistics-浮点扩展)
+不变。新增 `sum_float`、`min_float`、`max_float`，统一签名 `([float] values) -> float`，
+避免重载改变 `sum([])` 等旧调用。空和为正零，其他空输入沿用 `STATISTICS_EMPTY`。
+参数、错误顺序、上限、零能力与正零约定见[教程](../UseDocs/library/statistics.md#b5-浮点统计)。
+
+三项复用已有 `statistics_mean`，不改 Runtime、ABI、标准库接口版本或冻结向量。
+先校验原数组的外层类型、项数、元素类型和有限性，避免将动态传入的其他可迭代值当作数组。
+舍入后的均值仍在两端值之间，可作为极值扫描的起点。求和只把 `STATISTICS_EMPTY` 转为正零，
+其他错误原样抛出。对非空数组计数，取最小的 2 的幂 `w ≥ n`，最多 65,536；
+若 `w = n` 则复用首次均值，否则将副本补零至 `w` 后再求一次均值。
+补零不改变原元素索引。按精确和 `S` 计算 `a = RN(S / w)`，其中 RN 为 binary64 最近偶数舍入。
+与直接计算 `mean(values) * n` 不同，此处只移动二进制指数。在正规区舍入网格随 `w` 同步缩放，
+故 `a * w` 给出 `RN(S)`，包括最大有限数上侧的溢出中点；超界由既有浮点乘法报 `X06-RUNTIME-009`。
+
+次正规区需要恢复低位。令 `u = 2^-1074`、`N = 2^-1022`。当 `|a| ≤ N` 时，
+`total = a * w` 精确，`|S - total| ≤ w*u/2`。取 `B = 2*w*N`，则：
+
+1. `|x| ≥ B` 的每个输入都是 `2*w*u` 的整数倍。对小项及 `total`，`2*B + x` 在 `[B, 3*B]`，
+   舍入网格为 `2*w*u` 或 `4*w*u`。减回偏置得到该模数的整数倍，减法精确（两数之比在 1/2 至 2 之间）。
+2. 每个余项绝对值至多 `2*w*u`，以 `u` 为单位的余项和（扣除 `total` 的余项）不超过
+   `2*w*(n+1) < 2^34`，可精确累加。其值与 `S - total` 同余。
+3. 在 `1.5*B` 附近间距固定为 `2*w*u`。对余项和加减此偏置，再扣掉最近倍数，
+   得到唯一在误差界内的差值。最后与 `total` 相加，仅此处对真和舍入。
+
+三项均耗时 O(n)，数组循环按索引借读。求和可临时使用 O(n) 的补零副本，另计原有 B5 归约暂存。
+独立[示例](../../tests/fixtures/docs/statistics/reductions.xiao)和[黄金](../../tests/fixtures/docs/statistics/reductions.stdout)
+由 `20o_b5_tutorial` 执行，`20o_b5_carrier` 覆盖精度、类型、能力、归档和资源边界。
+命名与空和选择待签收；升 `verified` 前需补齐本次扩展的三平台 VM/原生 O0/O3、资源和性能证据及完整工作区门禁。
+原 B5D 回执只覆盖冻结范围，不能替代新增入口的验收。
+
 ### B5-4：确定性`random`
 
 1. 固定算法/版本/种子/状态；

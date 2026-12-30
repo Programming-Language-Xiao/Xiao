@@ -14,6 +14,8 @@ mod resolver;
 mod resources;
 /// 固定测试证书和真实 TCP TLS 对端。
 mod tls_peer;
+/// 独占升级连接的 RFC 6455 互操作与拒绝矩阵。
+mod websocket;
 
 /// 明文请求所需的最小能力。
 const NET: u64 = CAPABILITY_NETWORK;
@@ -220,6 +222,7 @@ fn with_peer<T>(peer: impl FnOnce(TcpStream) + Send, client: impl FnOnce(&str) -
 #[test]
 fn b8_1_http_client() {
     let _lock = crate::TEST_LOCK.lock().unwrap();
+    limits::reset_client_rate();
     let before = limits::snapshot();
     preflight();
     positive_and_reuse();

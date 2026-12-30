@@ -33,7 +33,10 @@ impl<'a> DriverModuleLoader<'a> {
     /// 按需读取已校验的官方标准库模块索引。
     fn standard_library(&self) -> Option<&ProjectModuleResult> {
         self.standard_library
-            .get_or_init(|| load_standard_library(&self.standard_library_root))
+            .get_or_init(|| {
+                let project = analyze_standard_library(&self.standard_library_root);
+                project.is_success().then_some(project)
+            })
             .as_ref()
     }
 
@@ -110,6 +113,7 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "base64",
     "cli",
     "cmath",
+    "complex",
     "compression",
     "concurrent",
     "csv",
@@ -125,6 +129,7 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "hmac",
     "http",
     "json",
+    "linalg",
     "log",
     "math",
     "os",
@@ -137,7 +142,10 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "time",
     "tls",
     "toml",
+    "unicode",
     "url",
+    "websocket",
+    "yaml",
 ];
 
 /// 只核对实际请求的官方模块；项目/包名称不参与，未知或尚未接线模块明确拒绝。
@@ -153,10 +161,16 @@ pub(crate) fn require_executable_standard_module(identity: &str) -> Result<(), S
     Ok(())
 }
 
-/// 读取并校验工具链随附的标准库源码索引。
-fn load_standard_library(root: &Path) -> Option<ProjectModuleResult> {
-    let project = analyze_project(root);
-    project.is_success().then_some(project)
+/// Keep the YAML parser's implementation functions out of the official export index.
+pub(crate) fn analyze_standard_library(root: &Path) -> ProjectModuleResult {
+    let mut project = analyze_project(root);
+    if let Some(yaml) = project
+        .modules
+        .get_mut(&ModuleName::new(["yaml".to_owned()]))
+    {
+        yaml.symbols.retain(|name, _| name == "parse");
+    }
+    project
 }
 
 impl ModuleLoader for DriverModuleLoader<'_> {
@@ -278,7 +292,7 @@ mod tests {
     /// 已接线模块开放双导入，未登记源码不能因索引存在而自动执行。
     fn executable_standard_module_registration_is_explicit() {
         for prefix in ["std", "stdlib"] {
-            for module in ["cmath", "json", "toml"] {
+            for module in ["cmath", "json", "toml", "yaml"] {
                 assert!(require_executable_standard_module(&format!("{prefix}.{module}")).is_ok());
             }
             for module in ["future_data", "cmath.unknown", "missing"] {

@@ -1,0 +1,17 @@
+import std.statistics as stats
+
+values = [3.0, 1.0, float(2)]
+print(stats.sum_float(values))
+print(stats.min_float(values = values))
+print(stats.max_float(values))
+print(stats.mean(values))
+print(stats.median(values))
+print(stats.variance(values, sample = true))
+print(stats.stddev(values, sample = true))
+print(values[0])
+print(stats.sum_float([1e16, 1.0, -1e16]))
+print(stats.sum_float([]))
+try
+    stats.min_float([])
+catch failure as Error
+    print(error_code(failure))

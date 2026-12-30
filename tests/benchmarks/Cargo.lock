@@ -1000,9 +1000,11 @@ dependencies = [
 name = "xiao-runtime-http"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "c-ares",
  "httparse",
  "libc",
+ "ring",
  "windows-sys 0.61.2",
  "xiao-intrinsics",
  "xiao-runtime",

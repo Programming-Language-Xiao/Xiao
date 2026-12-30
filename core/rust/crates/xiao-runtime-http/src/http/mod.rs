@@ -16,6 +16,15 @@ type Headers = Vec<(String, String)>;
 mod input;
 use input::{BodyInput, HeaderInput};
 
+/// WebSocket v1 与 HTTP 使用同一组件，但只接纳本协议的私有令牌。
+pub(crate) enum WsAction<'a> {
+    Text(&'a str),
+    Binary(BodyInput<'a>),
+    Ping(BodyInput<'a>),
+    Receive,
+    Close,
+}
+
 /// 将 VM 值槽接入请求内核。
 pub(crate) mod vm;
 
