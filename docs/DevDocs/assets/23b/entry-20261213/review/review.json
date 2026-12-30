@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "batch": "23B/23C-REVIEW",
-  "date": "2026-12-21",
+  "date": "2026-12-30",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+  "reviewed_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
   "reviewed_scope": "commit",
   "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
   "commit_or_push": false,
-  "observation_delta": "The original REVIEW-49 counterexamples are addressed. Close C137-C139, C141 and C143-C146. C140 and C142 remain partially closed for source-log reconciliation and delegated call coverage. Open C147-C149 for digest conflicts, excerpt-only record loss and temporary-directory replacement. All 43 originals match 6127f8e1. Run 50807949487 remains restricted 23C evidence; C121 remains partially closed.",
+  "observation_delta": "Close the REVIEW-50 C140 source-log counterexamples, C142 effective overrides and EXE command checks, and C149 link replacement. C147 and C148 remain partially closed: the tested EXE/JSON conflicts and log boundary counterexamples are rejected, but pinned patch materials and archive boundary evidence still have gaps. C150-C153 cover those gaps, a contradictory Ninja failure and real temporary-directory replacement. Both hosts verified all 43 original receipts; run 50807949487 remains restricted 23C evidence. C121 remains partially closed.",
   "findings": [
     {
       "id": "R1",
@@ -202,8 +202,8 @@
     "R8 Windows lookup CLI, macOS exact inventory admission and root/lookup CLI, Windows and macOS live script-reference and native-input CLI, broader FLA coverage, blocking I/O, and whole-build hard RSS and deadline remain to be evidenced. WSL r8-admit covers the recorded inventory and lookup limits. WSL r8-inputs covers standalone and script-expanded 512 MiB plus one-byte refusals. WSL r8-exact512 covers exact 512 MiB graph admission and the FLA one-byte-over metadata refusal. WSL r8-exact-graph covers the three recorded exact graph limits with one-over refusals. Path traces for both baselines and the two large exact hits, and a fresh independent eleven-case CLI recapture, were not run. The macOS inventory receipt covers the SUB baseline and three above-limit refusals.",
     "Windows non-standard environments where taskkill is unavailable/misresolved or SystemRoot path is abnormal: fallback only child.kill is not a tree-kill (normal system taskkill path verified; non-blocking robustness boundary)"
   ],
-  "independent_checks": "review.json#/r8_macos_roots_c137_c146_reassessment/reruns",
-  "input_inventory": "review.json#/r8_macos_roots_c137_c146_reassessment/inputs",
+  "independent_checks": "review.json#/r8_macos_roots_c140_c149_reassessment/reruns",
+  "input_inventory": "review.json#/r8_macos_roots_c140_c149_reassessment/inputs",
   "report": "README.md",
   "history": [
     {
@@ -7973,6 +7973,111 @@
         "checked_at_utc": null,
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/50828314532"
       }
+    },
+    {
+      "review": "23C-REVIEW-51",
+      "date": "2026-12-30",
+      "reviewed_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "reviewed_scope": "commit",
+      "previous_reviewed_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "parent_commit": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "evidence_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+      "producing_workflow_head": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+      "producing_snapshot_head": "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26",
+      "branch": "codex/23c-review-51",
+      "verdict": "restricted_23c_continuation_23d_documentation_only",
+      "full_23b_acceptance": false,
+      "full_23c_acceptance": false,
+      "release_authorized": false,
+      "stage_23e_allowed": false,
+      "accepted_as": "restricted_23c_evidence",
+      "basis": "Close the REVIEW-50 C140 source-log counterexamples, C142 effective overrides and EXE command checks, and C149 link replacement. C147 and C148 remain partially closed: the tested EXE/JSON conflicts and log boundary counterexamples are rejected, but pinned patch materials and archive boundary evidence still have gaps. C150-C153 cover those gaps, a contradictory Ninja failure and real temporary-directory replacement. Both hosts verified all 43 original receipts; run 50807949487 remains restricted 23C evidence. C121 remains partially closed.",
+      "findings_closed": [
+        "C140",
+        "C142",
+        "C149"
+      ],
+      "findings_partially_closed": [
+        "C121",
+        "C147",
+        "C148"
+      ],
+      "findings_opened": [
+        "C150",
+        "C151",
+        "C152",
+        "C153"
+      ],
+      "remaining_medium": [
+        "C121",
+        "C147",
+        "C148",
+        "C150",
+        "C151",
+        "C152"
+      ],
+      "remaining_low": [
+        "C153"
+      ],
+      "residual_blockers": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "finding_statuses": {
+        "C115": "closed",
+        "C116": "closed",
+        "C117": "closed",
+        "C118": "closed",
+        "C119": "closed",
+        "C120": "closed",
+        "C121": "partially_closed",
+        "C122": "closed",
+        "C123": "closed",
+        "C124": "closed",
+        "C125": "closed",
+        "C126": "closed",
+        "C127": "closed",
+        "C128": "closed",
+        "C129": "closed",
+        "C130": "closed",
+        "C131": "closed",
+        "C132": "closed",
+        "C133": "closed",
+        "C134": "closed",
+        "C135": "closed",
+        "C136": "closed",
+        "C137": "closed",
+        "C138": "closed",
+        "C139": "closed",
+        "C140": "closed",
+        "C141": "closed",
+        "C142": "closed",
+        "C143": "closed",
+        "C144": "closed",
+        "C145": "closed",
+        "C146": "closed",
+        "C147": "partially_closed",
+        "C148": "partially_closed",
+        "C149": "closed",
+        "C150": "open",
+        "C151": "open",
+        "C152": "open",
+        "C153": "open"
+      },
+      "r8_status": "partially_closed",
+      "ci": {
+        "workflow": "Xiao workspace gates",
+        "run": null,
+        "head_sha": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+        "status": "pending_backfill",
+        "conclusion": null,
+        "checked_at_utc": null,
+        "url": null
+      }
     }
   ],
   "reviewed_commits": [
@@ -10420,14 +10525,15 @@
       "minimal_repro": "In separate copies change the applied_content_tree_sha256 prefix in prepare.log from 4f52 to 0f52, the fetched SHA in snapshot.log, Clang identification to 15.0.0, xiao-driver version to 9.9.9, or the 65-root xiao-codegen-llvm compile line to xiao-wrong.",
       "observed": "All five pass all three functions on both hosts. The originals name 6abf4c8c, the pinned observer final_identity, Clang 23.1.7 and both local crates at 0.1.0.",
       "impact": "Compare emitted identities, versions and affected package records across full logs and excerpt ledgers. A locally available commit need not cause a fetch.",
-      "status": "partially_closed",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "assessment": "All five REVIEW-49 edits now fail; an empty no-fetch log passes. Still partial: a snapshot.log containing only a fatal Git fetch diagnostic, all six observer Git lines moved after the build, or a CMake CXX check naming /usr/bin/clang++ instead of the pinned keg passes verify(), collect() and test-index verify_archive() on both hosts. Check fatal diagnostics, cross-record order and the emitted compiler paths as well as version strings.",
-      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "assessment": "Both hosts reject a fatal-only snapshot.log, the six observer Git lines placed after the Ninja link, and the C and CXX checks changed to /usr/bin/clang and /usr/bin/clang++ through verify(), collect() and test-index verify_archive(). On both hosts snapshot() used the pinned commit already in the local object database, emitted matching source metadata and made no fetch call. The empty snapshot log round-tripped. Ninja failure diagnostics are tracked in C152.",
+      "reassessed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
       "reassessed_scope": "commit",
-      "residual_location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:93-122; docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py:154-170"
+      "residual_location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:93-122; docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py:154-170",
+      "closed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a"
     },
     {
       "id": "C141",
@@ -10453,14 +10559,15 @@
       "minimal_repro": "In an isolated LF checkout remove Cargo --locked and Bun --frozen-lockfile together. Separately make the probe always select core 64 in XIAO_CORE_PATH and change the seal from chmod(0) to chmod(0o700).",
       "observed": "Windows check-contracts.py exits 0 for both trials. Neutralizing the workflow shell calls to probe, cleanup or verify is rejected. The original scripts use both locks, select the per-case core and seal the parent.",
       "impact": "Workflow shell digests do not test delegated Python operations. Exercise build and probe with captured arguments and access checks instead of relying solely on synthetic output.",
-      "status": "partially_closed",
+      "status": "closed",
       "discovered_at_head": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
       "blocks_acceptance": false,
       "current_blocks": [],
-      "assessment": "The two original combined mutations now fail the Windows self-check and both hosts reject them in check_calls(). Still partial: overriding TMPDIR to work only in case_env, or substituting true for the EXE subprocess, passes the full Windows contract and the call fixture on both hosts. It checks core, request, runtime and CLI argv but not the full effective overrides or actual EXE invocation. The submitted calls themselves use the intended paths.",
-      "reassessed_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "assessment": "The original build and probe call fixture passes on both hosts. Adding TMPDIR=str(work) only to case_env raises actual CLI or EXE overrides. Substituting true for the EXE argument raises actual EXE invocation; removing the subprocess entirely raises actual EXE invocation or stdout. The fixture observes argv, cwd, effective overrides and stream handles at a mocked subprocess boundary; no Mach-O execution was attempted.",
+      "reassessed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
       "reassessed_scope": "commit",
-      "residual_location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/check-contracts.py:713-748; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:136-149,158,176-178"
+      "residual_location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/check-contracts.py:713-748; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:136-149,158,176-178",
+      "closed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a"
     },
     {
       "id": "C143",
@@ -10534,10 +10641,13 @@
       "minimal_repro": "Replace the core 65 SHA-256 in summary.cores, its case, probe.log and core-65-build.log by the recorded EXE digest. Repeat with the digest of candidate-macos-65.json. Keep all sizes.",
       "observed": "Both hosts accept both variants through verify(), collect() and test-index verify_archive(). The 56875848 B core now has the same digest as the 1467024 B EXE or the 10496 B JSON candidate. The original index rejects both packages.",
       "impact": "The new pairwise checks exclude Runtime and the other core but do not reconcile known lengths for an identical digest across materials. Reject contradictory size or format claims, not legitimate aliases.",
-      "status": "open",
+      "status": "partially_closed",
       "discovered_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "All three entry points on both hosts reject the core 65 digest claim copied from the recorded EXE or the 10496 B candidate JSON at the original 56875848 B size. They also reject a 138198 B core using the same size and digest as success.json, exercising the format check. The original EXE/cache artifact aliases pass. A known 7900 B observer patch is absent from this accounting, see C151.",
+      "reassessed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C148",
@@ -10547,10 +10657,13 @@
       "minimal_repro": "Append a matching inline Runtime record and then a second record with bytes=35613082 prefixed by ESC[0m. Prepend ordinary LF lines to reach 131072 B, then add one LF at the start. Separately append a conflicting * branch line with 65537 leading spaces to the valid snapshot fetch and use the same sizes.",
       "observed": "Each 131072 B log fails raw verification. Both 131073 B variants pass raw, packaging and test-index archive verification on both hosts even though the conflicting text is visible in the tail. A lone matching colored Runtime record passes at 131072 B but fails at 131073 B. An uncolored duplicate fails at both sizes.",
       "impact": "The supplemental scan tests just the first chunk of each line without the complete-log normalization. Use consistent recognition across blocks and the excerpt boundary, keeping original offsets and bytes. The reviewed first run has no excerpts.",
-      "status": "open",
+      "status": "partially_closed",
       "discovered_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
       "blocks_acceptance": false,
-      "current_blocks": []
+      "current_blocks": [],
+      "assessment": "Both hosts reject conflicting colored and plain Runtime duplicates at 131072 and 131073 B and conflicting branch rows with 65537 leading spaces. A lone matching colored Runtime row round-trips at both sizes with its original byte offset and text in the ledger. An ordinary physical line with a branch-like suffix passes at 131072, 131073 and 131593 B. Changing its one-byte gap from 78 to 0a fails when the gap is supplied. Archive checks still accept omitted or false boundary information and a ledger row inconsistent with reconstructed bytes, see C150.",
+      "reassessed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "reassessed_scope": "commit"
     },
     {
       "id": "C149",
@@ -10560,8 +10673,68 @@
       "minimal_repro": "In a disposable work directory replace cli/tmp with a same-device symlink to work/real containing a.bc. Call state(cli, cli / \"sub-iterator\"). Repeat on WSL as UID 65534 with hidden.ll, hidden.bc and .xiao-obf-stage.",
       "observed": "The linked files are reachable through TMPDIR but state() reports no residue on Windows and WSL. The real directory reports its files. WSL rejects a symlink at .xiao-cache. The submitted probe initially creates a real cli/tmp; no evidence of such a replacement in the historical run.",
       "impact": "lstat avoids following links but never requires the configured temporary root to remain a real directory. Check the expected directory before and after the CLI; fail on disappearance or redirection rather than following an external link.",
-      "status": "open",
+      "status": "closed",
       "discovered_at_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+      "blocks_acceptance": false,
+      "current_blocks": [],
+      "assessment": "Both hosts report no residue for an empty real cli/tmp and three entries when populated, then reject a same-device directory symlink, a missing tmp and a regular file at tmp. WSL UID 65534 with the same three entries at modes 0700/000/0700 reports 3/PermissionError(13)/3. Identity replacement by another real directory is tracked in C153.",
+      "reassessed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "reassessed_scope": "commit",
+      "closed_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a"
+    },
+    {
+      "id": "C150",
+      "severity": "medium",
+      "type": "excerpt_boundary_not_reconciled_with_record_ledger",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py:292-342; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:88-94; docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py:96-129",
+      "minimal_repro": "Take a 131073 B snapshot log whose fatal: line starts at byte 65536. Keep the genuine head, tail and raw fingerprint, both correct fetch rows, and omit the one-byte gap from CI and verification ledgers. Independently, at 131136 B fill the 64 B gap with LF, retain the valid branch as the first tail line, and put the 55 B matching From row in the ledger at offset 65536 even though the recovered bytes there are LF. A third trial at 131137 B puts a conflicting branch at the first tail line and supplies an unrelated nonempty tail_prefix. Update the verification outputs and test archive index for each.",
+      "observed": "On Windows and WSL all three test-index archives verify as complete. Raw verification and collect() reject each corresponding raw log. The first-run index rejects the changed packages. Retaining the small gap but changing its byte fails with excerpt gap differs from original log.",
+      "impact": "Archive verification can accept a log that contradicts the source or omits a failure despite retaining enough bytes to disprove the relevant ledger claim. The reviewed original has no excerpts.",
+      "recommendation": "Require and reconstruct the exact small gap, then compare every retained ledger row and its boundaries to the reconstructed bytes and require every observed semantic row to be present. For larger gaps use explicitly framed LF boundaries or independently checked continuation context so a claimed prefix cannot suppress a complete visible line.",
+      "status": "open",
+      "discovered_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C151",
+      "severity": "medium",
+      "type": "pinned_observer_patch_missing_from_material_digest_check",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:38-46,355-375; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:128-134; docs/DevDocs/assets/23b/entry-20261213/xollvm-observation.patch",
+      "minimal_repro": "Read the pinned xollvm-observation.patch Git blob at 6abf4c8c. Its 7900 B digest matches fixed.patches[1]. Replace the core 65 SHA-256 claim in summary.cores, the case record, probe.log and the core-65 build JSON with that digest, retaining the original 56875848 B core size.",
+      "observed": "Windows and WSL accept the conflicting material claims through verify(), collect() and test-index verify_archive(). The first-run index rejects the altered package.",
+      "impact": "Receipts can assign the same recorded digest to a known text patch and a Mach-O core with incompatible sizes. The selected pinned source files cover only a subset of the known materials.",
+      "recommendation": "Register both pinned patch blobs and other known-size pinned recipe materials with their sizes and formats in the same comparison. Preserve aliases with matching signatures.",
+      "status": "open",
+      "discovered_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C152",
+      "severity": "medium",
+      "type": "observer_build_failure_accepted_after_ninja_progress",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/roots_contract.py:76-79,255-269; docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py:121-126; docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py:168-170",
+      "minimal_repro": "Replace only the [54/54] Linking CXX shared module Obfuscator.dylib line in prepare.log with ninja: build stopped: subcommand failed. Keep the first Ninja progress line, earlier observer records and CI success outcomes. Repeat with ordinary padding to 131585 B.",
+      "observed": "Both log sizes pass verify(), collect() and test-index verify_archive() on Windows and WSL. The first-run index rejects both changed packages.",
+      "impact": "The first Ninja progress row establishes sequence but does not establish successful observer compilation. A future receipt can claim success even though the same log reports a failed plugin build.",
+      "recommendation": "Recognize explicit Ninja build failure diagnostics during the full scan and archive checks. Bind a compatible successful plugin completion record to the expected build, after source and compiler checks.",
+      "status": "open",
+      "discovered_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "blocks_acceptance": false,
+      "current_blocks": []
+    },
+    {
+      "id": "C153",
+      "severity": "low",
+      "type": "replacement_real_tmp_directory_masks_residue",
+      "location": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/probe-macos-roots.py:22-62,133-134,175-177",
+      "minimal_repro": "Take state() on a real empty cli/tmp. Add a.bc under tmp, rename tmp to work/moved-tmp, recreate an empty real cli/tmp on the same device, and take state() again.",
+      "observed": "On Windows and WSL, including WSL UID 65534, the two snapshots agree and report no residue even though the original directory still contains a.bc and has a different inode. A link at tmp is rejected by the fixed check.",
+      "impact": "The scan establishes directory type at each call without establishing that it is still the directory allocated to TMPDIR. Moving the original directory out of the CLI tree can hide its residue from the probe. The test kept it inside work, where runner cleanup is a separate check.",
+      "recommendation": "Capture the temporary directory device and inode at setup and enforce that identity before and after the CLI, including during the scan where possible.",
+      "status": "open",
+      "discovered_at_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
       "blocks_acceptance": false,
       "current_blocks": []
     }
@@ -10718,16 +10891,20 @@
     "C137": "closed",
     "C138": "closed",
     "C139": "closed",
-    "C140": "partially_closed",
+    "C140": "closed",
     "C141": "closed",
-    "C142": "partially_closed",
+    "C142": "closed",
     "C143": "closed",
     "C144": "closed",
     "C145": "closed",
     "C146": "closed",
-    "C147": "open",
-    "C148": "open",
-    "C149": "open"
+    "C147": "partially_closed",
+    "C148": "partially_closed",
+    "C149": "closed",
+    "C150": "open",
+    "C151": "open",
+    "C152": "open",
+    "C153": "open"
   },
   "final_evidence_checks": {
     "macos": {
@@ -30245,6 +30422,340 @@
     "scope_limits": [
       "REVIEW-49 supplied the GitHub ZIP digest, trusted index and context. This review compared local Git and worktree bytes, not a new download, live runner or rebuilt macOS binary. The tests do not establish historical traversal completeness or device IDs.",
       "The findings affect future receipt checks or collection. R8 stays partially closed; macOS exact inventory admission, lookup boundaries and whole-build resource guarantees remain outstanding. Workspace gates 50828314532 pending backfill."
+    ]
+  },
+  "r8_macos_roots_c140_c149_reassessment": {
+    "review": "23C-REVIEW-51",
+    "date": "2026-12-30",
+    "reviewed_head": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+    "reviewed_scope": "commit",
+    "previous_reviewed_head": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+    "parent_commit": "47fc30c96b21f62c528e9bd61bf5d382d4764f09",
+    "evidence_commit": "6127f8e1ae7c76cbc5c1e19458e835914b9fa0bd",
+    "producing_workflow_head": "7f7bd905e45d61c11045d215d5ce86fd1d075512",
+    "producing_snapshot_head": "6abf4c8cfbeaa0b49aa42529fa9f8d93bd688f26",
+    "branch": "codex/23c-review-51",
+    "verdict": "restricted_23c_continuation_23d_documentation_only",
+    "full_23b_acceptance": false,
+    "full_23c_acceptance": false,
+    "release_authorized": false,
+    "stage_23e_allowed": false,
+    "accepted_as": "restricted_23c_evidence",
+    "basis": "Close the REVIEW-50 C140 source-log counterexamples, C142 effective overrides and EXE command checks, and C149 link replacement. C147 and C148 remain partially closed: the tested EXE/JSON conflicts and log boundary counterexamples are rejected, but pinned patch materials and archive boundary evidence still have gaps. C150-C153 cover those gaps, a contradictory Ninja failure and real temporary-directory replacement. Both hosts verified all 43 original receipts; run 50807949487 remains restricted 23C evidence. C121 remains partially closed.",
+    "findings_closed": [
+      "C140",
+      "C142",
+      "C149"
+    ],
+    "findings_partially_closed": [
+      "C121",
+      "C147",
+      "C148"
+    ],
+    "findings_opened": [
+      "C150",
+      "C151",
+      "C152",
+      "C153"
+    ],
+    "remaining_medium": [
+      "C121",
+      "C147",
+      "C148",
+      "C150",
+      "C151",
+      "C152"
+    ],
+    "remaining_low": [
+      "C153"
+    ],
+    "residual_blockers": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "finding_statuses": {
+      "C115": "closed",
+      "C116": "closed",
+      "C117": "closed",
+      "C118": "closed",
+      "C119": "closed",
+      "C120": "closed",
+      "C121": "partially_closed",
+      "C122": "closed",
+      "C123": "closed",
+      "C124": "closed",
+      "C125": "closed",
+      "C126": "closed",
+      "C127": "closed",
+      "C128": "closed",
+      "C129": "closed",
+      "C130": "closed",
+      "C131": "closed",
+      "C132": "closed",
+      "C133": "closed",
+      "C134": "closed",
+      "C135": "closed",
+      "C136": "closed",
+      "C137": "closed",
+      "C138": "closed",
+      "C139": "closed",
+      "C140": "closed",
+      "C141": "closed",
+      "C142": "closed",
+      "C143": "closed",
+      "C144": "closed",
+      "C145": "closed",
+      "C146": "closed",
+      "C147": "partially_closed",
+      "C148": "partially_closed",
+      "C149": "closed",
+      "C150": "open",
+      "C151": "open",
+      "C152": "open",
+      "C153": "open"
+    },
+    "r8_status": "partially_closed",
+    "ci": {
+      "workflow": "Xiao workspace gates",
+      "run": null,
+      "head_sha": "019b404dbb4d5112e7b853ce9da4da0b25d2531a",
+      "status": "pending_backfill",
+      "conclusion": null,
+      "checked_at_utc": null,
+      "url": null
+    },
+    "assessment": {
+      "C121": "Both macOS R8 workflows at 019b404d are dispatch-only. Neither workflow path is present at local origin/main 717e17e697390c370d32ddc63f4f074f049bd285. Governance assessment uses the local ref and prior review evidence. No remote recheck or dispatch in this review.",
+      "C140": "Both hosts reject a fatal-only snapshot.log, the six observer Git lines placed after the Ninja link, and the C and CXX checks changed to /usr/bin/clang and /usr/bin/clang++ through verify(), collect() and test-index verify_archive(). On both hosts snapshot() used the pinned commit already in the local object database, emitted matching source metadata and made no fetch call. The empty snapshot log round-tripped. Ninja failure diagnostics are tracked in C152.",
+      "C142": "The original build and probe call fixture passes on both hosts. Adding TMPDIR=str(work) only to case_env raises actual CLI or EXE overrides. Substituting true for the EXE argument raises actual EXE invocation; removing the subprocess entirely raises actual EXE invocation or stdout. The fixture observes argv, cwd, effective overrides and stream handles at a mocked subprocess boundary; no Mach-O execution was attempted.",
+      "C147": "All three entry points on both hosts reject the core 65 digest claim copied from the recorded EXE or the 10496 B candidate JSON at the original 56875848 B size. They also reject a 138198 B core using the same size and digest as success.json, exercising the format check. The original EXE/cache artifact aliases pass. A known 7900 B observer patch is absent from this accounting, see C151.",
+      "C148": "Both hosts reject conflicting colored and plain Runtime duplicates at 131072 and 131073 B and conflicting branch rows with 65537 leading spaces. A lone matching colored Runtime row round-trips at both sizes with its original byte offset and text in the ledger. An ordinary physical line with a branch-like suffix passes at 131072, 131073 and 131593 B. Changing its one-byte gap from 78 to 0a fails when the gap is supplied. Archive checks still accept omitted or false boundary information and a ledger row inconsistent with reconstructed bytes, see C150.",
+      "C149": "Both hosts report no residue for an empty real cli/tmp and three entries when populated, then reject a same-device directory symlink, a missing tmp and a regular file at tmp. WSL UID 65534 with the same three entries at modes 0700/000/0700 reports 3/PermissionError(13)/3. Identity replacement by another real directory is tracked in C153."
+    },
+    "inputs": {
+      "receipt_dir": "docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/macos-v1",
+      "receipt_tree": "1e43fda9efc7c5f0ee37a170bc6182fb43bc9d87",
+      "identical_tree_at": [
+        "6127f8e1",
+        "47fc30c9",
+        "019b404d"
+      ],
+      "byte_identical_to_git_blobs_on_windows_and_wsl": true,
+      "receipt_files": 43,
+      "receipt_bytes": 439852,
+      "largest_file": {
+        "path": "success.json",
+        "bytes": 138198
+      },
+      "artifact_index_entries": 42,
+      "index_sha256": "58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6",
+      "all_index_sizes_and_sha256_match": true,
+      "encoding": {
+        "utf8_no_bom_no_cr": true,
+        "nonempty_final_lf": 35,
+        "empty": 6,
+        "single_line_no_final_lf": [
+          "identity.json",
+          "success.json"
+        ]
+      },
+      "file_size_limit_exclusive": 1048576,
+      "batch_files": 53,
+      "batch_bytes": 579512,
+      "inventory_batch_files": 58,
+      "inventory_batch_bytes": 545901,
+      "both_batches_utf8_no_bom_no_cr_and_below_file_limit": true,
+      "workflow_triggers": {
+        ".github/workflows/ollvm-macos-r8-roots.yml": "workflow_dispatch",
+        ".github/workflows/ollvm-macos-r8.yml": "workflow_dispatch"
+      },
+      "workflow_git_lf": true,
+      "roots_workflow_bytes": 5597,
+      "inventory_workflow_bytes": 6270,
+      "workflows_unchanged_vs_parent": true,
+      "existing_review_json_bytes_at_head": 1342228
+    },
+    "reruns": {
+      "commands": [
+        "python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/check-contracts.py",
+        "python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/verify-macos-roots.py --repo . --receipt docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots/macos-v1 --trusted-index-sha256 58e210b271c0890d04155a075d9ab10b4537e29cbf192584046bd1070a4879f6 --trusted-run-id 50807949487 --trusted-run-attempt 1 --trusted-sha 7f7bd905e45d61c11045d215d5ce86fd1d075512 --trusted-ref refs/heads/codex/23a-ollvm-probe --trusted-event push",
+        "python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/check-contracts.py",
+        "python -B docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/verify-macos-r8.py --repo . --receipt docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory/macos-v1",
+        "python -B - (py_compile.compile(..., cfile=temporary_path, doraise=True) for each top-level Python script in docs/DevDocs/assets/23c/entry-20261215/r8-macos-roots and docs/DevDocs/assets/23c/entry-20261215/r8-macos-inventory)",
+        "python -B <temporary>/review51.py . (independent receipt, call and state fixtures)",
+        "setpriv --reuid=65534 --regid=65534 --clear-groups python3 -B <temporary>/review51.py <checkout> --state-only (WSL)",
+        "actionlint .github/workflows/ollvm-macos-r8-roots.yml .github/workflows/ollvm-macos-r8.yml (Windows, built offline from cached v1.7.7 module)",
+        "bun run check:docs",
+        "bun run check:usedocs",
+        "bun run check:layout",
+        "git diff --check 47fc30c9..019b404d",
+        "git diff --check"
+      ],
+      "windows": {
+        "python": "3.12.10",
+        "git": "2.56.1.windows.2",
+        "pyyaml": "6.0.4",
+        "roots_contract_exit": 0,
+        "archive_verify_exit": 0,
+        "inventory_contract_exit": 0,
+        "inventory_verify_exit": 0,
+        "python_scripts_compiled": 12,
+        "independent_fixture_exit": 0
+      },
+      "wsl": {
+        "distribution": "Ubuntu-26.04",
+        "python": "3.14.4",
+        "git": "2.53.0",
+        "pyyaml": "6.0.3",
+        "roots_contract_exit": 0,
+        "archive_verify_exit": 0,
+        "inventory_contract_exit": 0,
+        "inventory_verify_exit": 0,
+        "python_scripts_compiled": 12,
+        "independent_fixture_exit": 0,
+        "unprivileged_fixture_exit": 0,
+        "checkout": "Disposable LF checkout populated via git archive from 019b404d, using read-only local Git objects. Commands use python3."
+      },
+      "complete": true,
+      "cases": [
+        "roots-64",
+        "roots-64-hit",
+        "roots-65"
+      ],
+      "inventory_cases": [
+        "baseline-miss",
+        "baseline-hit",
+        "inventory-entries",
+        "inventory-depth",
+        "inventory-bytes"
+      ],
+      "archive_stdout_matches_verify_log_both_hosts": true,
+      "archive_stdout_bytes": 6538,
+      "raw_verify_function_matches_verification_json_both_hosts": true,
+      "method": "Independent fixtures start from disposable copies of the 43 first-run receipts. Run verify() under the first-run context and validate collect() and verify_archive() with local test indexes. For raw negatives, rebuild consistent hash declarations and assemble the archive variant separately to exercise its own checks. All changed packages reject the first-run index. Probe mutations are compiled from separate in-memory source strings and evaluated using the call observer.",
+      "controls_both_hosts": {
+        "result_order": [
+          "raw_verify",
+          "collect",
+          "test_index_archive_verify"
+        ],
+        "c140_source_log_variants_rejected": [
+          "fatal-only snapshot",
+          "six Git lines late",
+          "system C",
+          "system CXX"
+        ],
+        "c140_local_source_snapshot_no_fetch_round_tripped": true,
+        "c142_calls_original_passed": true,
+        "c142_mutations_rejected": [
+          "case_env TMPDIR override only",
+          "EXE argv replaced by true",
+          "EXE subprocess omitted"
+        ],
+        "c147_conflicting_receipt_material_rejected": [
+          "EXE at original core size",
+          "candidate-65 JSON at original core size",
+          "success JSON at equal size, distinct format"
+        ],
+        "c148_boundary_bytes": [
+          131072,
+          131073
+        ],
+        "c148_duplicate_colored_and_plain_runtime_rejected": true,
+        "c148_long_branch_leading_spaces": 65537,
+        "c148_conflicting_branch_rejected": true,
+        "c148_matching_colored_runtime_round_tripped": true,
+        "c148_original_colored_runtime_bytes_and_offset_preserved": true,
+        "c148_ordinary_line_round_tripped_at": [
+          131072,
+          131073,
+          131593
+        ],
+        "c148_replaced_gap_byte_rejected_with_test_index": true,
+        "c149_real_directory_residue_counts": [
+          0,
+          3
+        ],
+        "c149_same_device_symlink_missing_and_regular_file_rejected": true,
+        "c150_archive_only_variants": {
+          "missing_gap_131073": [
+            false,
+            false,
+            true
+          ],
+          "ledger_inside_gap_131136": [
+            false,
+            false,
+            true
+          ],
+          "false_tail_prefix_131137": [
+            false,
+            false,
+            true
+          ]
+        },
+        "c151_known_patch_claim": [
+          true,
+          true,
+          true
+        ],
+        "c152_failed_ninja_in_short_and_131585_b_logs": [
+          true,
+          true,
+          true
+        ],
+        "c153_real_directory_replacement_masks_residue": true
+      },
+      "wsl_unprivileged": {
+        "uid": 65534,
+        "tmp_modes": [
+          "0700",
+          "000",
+          "0700"
+        ],
+        "results": [
+          3,
+          "PermissionError:13",
+          3
+        ],
+        "real_same_device_symlink_rejected": true,
+        "new_real_directory_accepted": true
+      },
+      "local_checks": {
+        "actionlint": {
+          "version": "v1.7.7",
+          "host": "Windows",
+          "workflows": 2,
+          "exit": 0
+        },
+        "docs_exit": 0,
+        "usedocs_exit": 0,
+        "layout_exit": 0,
+        "commit_diff_check_exit": 0,
+        "worktree_diff_check_exit": 0,
+        "bun_version": "1.4.5"
+      },
+      "macos_candidate_build_and_cli_recapture": "not_run",
+      "actual_macos_evidence_run": 50807949487
+    },
+    "cleanup": {
+      "historical_runner_work": {
+        "work": "/Users/runner/work/_temp/23c-r8-macos-roots-50807949487-1.8rIHmr/work",
+        "removed": true
+      },
+      "runner_live_check": "not_run",
+      "local_temporary_directories_removed": true,
+      "contract_checked_cleanup_confinement_and_idempotence_both_hosts": true,
+      "unindexed_sentinel_excluded_both_hosts": true,
+      "private_key_label_fixture_rejected_and_omitted_both_hosts": true
+    },
+    "scope_limits": [
+      "The first-run artifact was reverified from the local originals against the REVIEW-49 trusted index and CI context. No new download, macOS build or CLI capture was used.",
+      "R8 stays partially closed. macOS exact inventory admission, lookup boundaries and whole-build resource guarantees remain outstanding. Workspace gates for 019b404d are pending backfill."
     ]
   }
 }
