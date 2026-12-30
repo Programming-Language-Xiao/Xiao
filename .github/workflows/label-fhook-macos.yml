@@ -30,7 +30,7 @@ jobs:
             brew install llvm
           fi
           printf 'LLVM_BIN=%s\n' "$(brew --prefix llvm 2>/dev/null)/bin" >> "$GITHUB_ENV"
-      - name: Run independent old baseline and current verification
+      - name: Run frozen baseline capture and current verification
         if: ${{ !cancelled() }}
         shell: bash
         run: |

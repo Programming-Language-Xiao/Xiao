@@ -592,8 +592,22 @@ impl<'source> TypeChecker<'source> {
             | DeclaredType::TlsSession
             | DeclaredType::HttpClient
             | DeclaredType::HttpResponse
+            | DeclaredType::RedisConnection
+            | DeclaredType::RedisResult
             | DeclaredType::HttpServer
+            | DeclaredType::MysqlConn
+            | DeclaredType::MysqlStmt
+            | DeclaredType::MysqlTx
+            | DeclaredType::MysqlResult
             | DeclaredType::HttpRequest
+            | DeclaredType::SqliteConn
+            | DeclaredType::SqliteStmt
+            | DeclaredType::SqliteTx
+            | DeclaredType::SqliteResult
+            | DeclaredType::PostgresConn
+            | DeclaredType::PostgresTx
+            | DeclaredType::PostgresStmt
+            | DeclaredType::PostgresResult
             | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
@@ -780,8 +794,22 @@ impl<'source> TypeChecker<'source> {
                 | DeclaredType::TlsSession
                 | DeclaredType::HttpClient
                 | DeclaredType::HttpResponse
+                | DeclaredType::RedisConnection
+                | DeclaredType::RedisResult
                 | DeclaredType::HttpServer
-                | DeclaredType::HttpRequest,
+                | DeclaredType::HttpRequest
+                | DeclaredType::SqliteConn
+                | DeclaredType::SqliteStmt
+                | DeclaredType::SqliteTx
+                | DeclaredType::SqliteResult
+                | DeclaredType::PostgresConn
+                | DeclaredType::PostgresTx
+                | DeclaredType::PostgresStmt
+                | DeclaredType::PostgresResult
+                | DeclaredType::MysqlConn
+                | DeclaredType::MysqlStmt
+                | DeclaredType::MysqlTx
+                | DeclaredType::MysqlResult,
             )
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
@@ -856,8 +884,22 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::TlsSession => Type::TlsSession,
                 DeclaredType::HttpClient => Type::HttpClient,
                 DeclaredType::HttpResponse => Type::HttpResponse,
+                DeclaredType::RedisConnection => Type::RedisConnection,
+                DeclaredType::RedisResult => Type::RedisResult,
                 DeclaredType::HttpServer => Type::HttpServer,
                 DeclaredType::HttpRequest => Type::HttpRequest,
+                DeclaredType::SqliteConn => Type::SqliteConn,
+                DeclaredType::SqliteStmt => Type::SqliteStmt,
+                DeclaredType::SqliteTx => Type::SqliteTx,
+                DeclaredType::SqliteResult => Type::SqliteResult,
+                DeclaredType::PostgresConn => Type::PostgresConn,
+                DeclaredType::PostgresTx => Type::PostgresTx,
+                DeclaredType::PostgresStmt => Type::PostgresStmt,
+                DeclaredType::PostgresResult => Type::PostgresResult,
+                DeclaredType::MysqlConn => Type::MysqlConn,
+                DeclaredType::MysqlStmt => Type::MysqlStmt,
+                DeclaredType::MysqlTx => Type::MysqlTx,
+                DeclaredType::MysqlResult => Type::MysqlResult,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -975,8 +1017,22 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
         DeclaredType::TlsSession => Type::TlsSession,
         DeclaredType::HttpClient => Type::HttpClient,
         DeclaredType::HttpResponse => Type::HttpResponse,
+        DeclaredType::RedisConnection => Type::RedisConnection,
+        DeclaredType::RedisResult => Type::RedisResult,
         DeclaredType::HttpServer => Type::HttpServer,
         DeclaredType::HttpRequest => Type::HttpRequest,
+        DeclaredType::SqliteConn => Type::SqliteConn,
+        DeclaredType::SqliteStmt => Type::SqliteStmt,
+        DeclaredType::SqliteTx => Type::SqliteTx,
+        DeclaredType::SqliteResult => Type::SqliteResult,
+        DeclaredType::PostgresConn => Type::PostgresConn,
+        DeclaredType::PostgresTx => Type::PostgresTx,
+        DeclaredType::PostgresStmt => Type::PostgresStmt,
+        DeclaredType::PostgresResult => Type::PostgresResult,
+        DeclaredType::MysqlConn => Type::MysqlConn,
+        DeclaredType::MysqlStmt => Type::MysqlStmt,
+        DeclaredType::MysqlTx => Type::MysqlTx,
+        DeclaredType::MysqlResult => Type::MysqlResult,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -1015,8 +1071,22 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::HttpClient => Type::HttpClient,
         FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        FunctionTypeAnnotation::RedisConnection => Type::RedisConnection,
+        FunctionTypeAnnotation::RedisResult => Type::RedisResult,
         FunctionTypeAnnotation::HttpServer => Type::HttpServer,
         FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
+        FunctionTypeAnnotation::SqliteConn => Type::SqliteConn,
+        FunctionTypeAnnotation::SqliteStmt => Type::SqliteStmt,
+        FunctionTypeAnnotation::SqliteTx => Type::SqliteTx,
+        FunctionTypeAnnotation::SqliteResult => Type::SqliteResult,
+        FunctionTypeAnnotation::PostgresConn => Type::PostgresConn,
+        FunctionTypeAnnotation::PostgresTx => Type::PostgresTx,
+        FunctionTypeAnnotation::PostgresStmt => Type::PostgresStmt,
+        FunctionTypeAnnotation::PostgresResult => Type::PostgresResult,
+        FunctionTypeAnnotation::MysqlConn => Type::MysqlConn,
+        FunctionTypeAnnotation::MysqlStmt => Type::MysqlStmt,
+        FunctionTypeAnnotation::MysqlTx => Type::MysqlTx,
+        FunctionTypeAnnotation::MysqlResult => Type::MysqlResult,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

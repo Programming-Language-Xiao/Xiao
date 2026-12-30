@@ -144,13 +144,13 @@ fn declaration_and_types() {
     use xiao_intrinsics::{AbiBinding, DeclarationStatus, ValueType, by_id};
 
     let freeze = frozen("freeze.json");
-    assert_eq!(xiao_runtime_abi::ABI_ENCODED_VERSION, 65_561);
-    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 33);
+    assert_eq!(xiao_runtime_abi::ABI_ENCODED_VERSION, 65_562);
+    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 34);
     assert_eq!(
         by_id(IntrinsicId::new(100).unwrap()).unwrap().status,
         DeclarationStatus::Tombstone
     );
-    assert!(active_by_id(IntrinsicId::new(179).unwrap()).is_none());
+    assert!(active_by_id(IntrinsicId::new(252).unwrap()).is_none());
 
     fn type_name(ty: ValueType) -> &'static str {
         match ty {
@@ -233,7 +233,7 @@ client(http.client_open())
             );
         }
     }
-    println!("B8-3A 160–178 冻结签名、ABI 1.25、生成器 33、TAC 四类签名双宽度");
+    println!("B8-3A 160–178 冻结签名、ABI 1.26、生成器 34、TAC 四类签名双宽度");
 }
 
 fn fixture(path: &Path) -> String {

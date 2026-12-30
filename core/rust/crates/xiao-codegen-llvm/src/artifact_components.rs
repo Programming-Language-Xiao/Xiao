@@ -11,6 +11,14 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
     if component == "http" {
         return http_operation(symbol).map(|_| "http");
     }
+    if matches!(component, "db" | "redis" | "mysql") {
+        return xiao_intrinsics::DATABASE_COMPONENTS
+            .iter()
+            .find(|component| {
+                symbol.starts_with(component.symbol_prefix) && database_capability(symbol).is_some()
+            })
+            .map(|component| component.name);
+    }
     (matches!(
         component,
         "json"
@@ -24,6 +32,23 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
             | "fmt"
     ) && symbol != "xiao_runtime_random_seed")
         .then_some(component)
+}
+
+/// Only declared database symbols belong to the static components.
+pub(crate) fn database_capability(symbol: &str) -> Option<xiao_intrinsics::Capability> {
+    use xiao_intrinsics::VmBinding;
+    xiao_intrinsics::declarations()
+        .iter()
+        .find_map(|declaration| {
+            let registered = match declaration.vm_binding {
+                VmBinding::Sqlite(op) => op.symbol(),
+                VmBinding::Redis(op) => op.symbol(),
+                VmBinding::Postgres(op) => op.symbol(),
+                VmBinding::Mysql(op) => op.symbol(),
+                _ => return None,
+            };
+            (registered == symbol).then_some(declaration.capability)
+        })
 }
 
 /// 仅把生成声明中的 HTTP C 符号归入 HTTP 组件。

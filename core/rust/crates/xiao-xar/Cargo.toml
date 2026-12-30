@@ -10,6 +10,12 @@ description = "Xiao XAR archive format"
 [lints]
 workspace = true
 
+[features]
+db-sqlite = ["xiao-vm/db-sqlite", "xiao-codegen-llvm/db-sqlite"]
+db-postgres = ["xiao-vm/db-postgres", "xiao-codegen-llvm/db-postgres"]
+db-mysql = ["xiao-vm/db-mysql", "xiao-codegen-llvm/db-mysql"]
+db-redis = ["xiao-vm/db-redis", "xiao-codegen-llvm/db-redis"]
+
 [lib]
 path = "src/lib.rs"
 

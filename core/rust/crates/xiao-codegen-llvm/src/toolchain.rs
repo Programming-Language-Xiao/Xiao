@@ -63,6 +63,7 @@ pub struct Toolchain {
     pub runtime_library: Option<PathBuf>,
     /// 为 HTTP 单独指定归档。默认使用核心库旁的 http 子目录。
     runtime_http_library: Option<PathBuf>,
+    db_libraries: std::collections::BTreeMap<&'static str, PathBuf>,
     /// 链接 Xiao Runtime staticlib 时由 Rust 工具链报告的原生库参数。
     ///
     /// 这里保存已经适合传给 clang 的参数（例如 `-lkernel32`），不在后端按平台
@@ -82,6 +83,7 @@ impl Toolchain {
             llc: None,
             runtime_library: None,
             runtime_http_library: None,
+            db_libraries: Default::default(),
             native_static_libraries: Vec::new(),
             versions: ToolchainVersions::default(),
         }
@@ -123,6 +125,58 @@ impl Toolchain {
                 ObjectFormat::Elf | ObjectFormat::MachO => "libxiao_runtime_http.a",
             })
         })
+    }
+
+    /// Select the Redis archive associated with the core archive.
+    #[must_use]
+    pub fn with_runtime_redis_library(self, path: impl Into<PathBuf>) -> Self {
+        self.with_database_library("redis", path)
+    }
+
+    /// Select the PostgreSQL archive associated with the core archive.
+    #[must_use]
+    pub fn with_runtime_postgres_library(self, path: impl Into<PathBuf>) -> Self {
+        self.with_database_library("postgres", path)
+    }
+
+    /// Select the MySQL archive associated with the core archive.
+    #[must_use]
+    pub fn with_runtime_mysql_library(self, path: impl Into<PathBuf>) -> Self {
+        self.with_database_library("mysql", path)
+    }
+
+    fn with_database_library(mut self, component: &'static str, path: impl Into<PathBuf>) -> Self {
+        self.db_libraries.insert(component, path.into());
+        self
+    }
+
+    fn database_library_path(&self, core: &Path, format: ObjectFormat, component: &str) -> PathBuf {
+        self.db_libraries
+            .get(component)
+            .cloned()
+            .unwrap_or_else(|| {
+                let name = match format {
+                    ObjectFormat::Coff => format!("xiao_runtime_{component}.lib"),
+                    ObjectFormat::Elf | ObjectFormat::MachO => {
+                        format!("libxiao_runtime_{component}.a")
+                    }
+                };
+                let installed = core.with_file_name(component).join(&name);
+                let cargo = core.with_file_name(name);
+                if installed.is_file() || !cargo.is_file() {
+                    installed
+                } else {
+                    cargo
+                }
+            })
+    }
+
+    fn shared_component_library(core: &Path, format: ObjectFormat) -> PathBuf {
+        let name = match format {
+            ObjectFormat::Coff => "xiao_runtime_components.lib",
+            ObjectFormat::Elf | ObjectFormat::MachO => "libxiao_runtime_components.a",
+        };
+        core.with_file_name(name)
     }
 
     /// 设置链接 Runtime staticlib 所需的原生库参数。
@@ -233,8 +287,36 @@ impl Toolchain {
                 format!(";runtime-http={}", runtime_fingerprint(&path))
             })
             .unwrap_or_default();
+        let database = self
+            .runtime_library
+            .as_deref()
+            .map(|core| {
+                components
+                    .iter()
+                    .filter(|name| crate::database_component(name).is_some())
+                    .map(|name| {
+                        format!(
+                            ";runtime-{name}={}",
+                            runtime_fingerprint(&self.database_library_path(
+                                core,
+                                target.object_format,
+                                name
+                            ))
+                        )
+                    })
+                    .collect::<String>()
+            })
+            .unwrap_or_default();
+        let shared = self
+            .runtime_library
+            .as_deref()
+            .filter(|_| !http.is_empty() || !database.is_empty())
+            .map(|core| Self::shared_component_library(core, target.object_format))
+            .filter(|library| library.is_file())
+            .map(|library| format!(";runtime-components={}", runtime_fingerprint(&library)))
+            .unwrap_or_default();
         let canonical = format!(
-            "codegen={codegen_version};abi={ABI_ENCODED_VERSION};optimization={optimization_level};plan={optimization_fingerprint};runtime={}{http};native={};{};clang={};llvm-as={};llc={};rustc={}",
+            "codegen={codegen_version};abi={ABI_ENCODED_VERSION};optimization={optimization_level};plan={optimization_fingerprint};runtime={}{http}{database}{shared};native={};{};clang={};llvm-as={};llc={};rustc={}",
             self.runtime_library
                 .as_deref()
                 .map(runtime_fingerprint)
@@ -346,10 +428,16 @@ impl Toolchain {
         output: impl AsRef<Path>,
         runtime_library: Option<&Path>,
     ) -> Result<PathBuf> {
-        let components = if text.contains("@xiao_runtime_http_") {
+        let components = if text.contains("@xiao_runtime_http_")
+            || xiao_intrinsics::DATABASE_COMPONENTS
+                .iter()
+                .any(|component| text.contains(component.symbol_prefix))
+        {
             crate::artifact::reachable_runtime_components(text)
                 .into_iter()
-                .filter(|component| component == "http")
+                .filter(|component| {
+                    component == "http" || crate::database_component(component).is_some()
+                })
                 .collect::<Vec<_>>()
         } else {
             Vec::new()
@@ -542,6 +630,23 @@ impl Toolchain {
         } else {
             None
         };
+        let mut database_libraries = Vec::new();
+        for name in runtime_components
+            .iter()
+            .filter(|name| crate::database_component(name).is_some())
+        {
+            let library = runtime_library
+                .map(|core| self.database_library_path(core, target.object_format, name));
+            let Some(library) =
+                library.filter(|path| path.is_file() && crate::database_component_enabled(name))
+            else {
+                return Err(CodegenError::ToolchainUnavailable {
+                    tool: format!("xiao-runtime-{name}"),
+                    message: format!("缺少启用的数据库组件 {name} 或配套归档"),
+                });
+            };
+            database_libraries.push(library);
+        }
         if optimization_level > 3 {
             return Err(CodegenError::ToolchainUnavailable {
                 tool: "clang".to_owned(),
@@ -679,14 +784,24 @@ impl Toolchain {
                     message: "链接 Xiao Runtime staticlib 前必须查询 native-static-libs".to_owned(),
                 });
             }
-            // HTTP 归档的核心引用由后面的核心归档解析，兼容 Unix 单遍扫描。
+            // Let the core archive resolve references from the component archives in one pass.
             if let Some(library) = &http_library {
                 args.push(path_text(library));
+            }
+            args.extend(database_libraries.iter().map(|library| path_text(library)));
+            if http_library.is_some() || !database_libraries.is_empty() {
+                let shared = Self::shared_component_library(runtime_library, target.object_format);
+                if shared.is_file() {
+                    args.push(path_text(&shared));
+                }
             }
             args.push(path_text(runtime_library));
             args.extend(self.native_static_libraries.iter().cloned());
             if target.object_format == ObjectFormat::Coff {
                 args.push("-Wl,bcrypt.lib,advapi32.lib".to_owned());
+                if !database_libraries.is_empty() {
+                    args.push("-Wl,ws2_32.lib".to_owned());
+                }
                 if http_library.is_some() {
                     args.push(
                         "-Wl,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"

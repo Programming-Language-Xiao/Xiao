@@ -23,7 +23,7 @@
 /// 当前 ABI 的主版本。
 pub const ABI_MAJOR_VERSION: u32 = 1;
 /// 当前 ABI 的次版本；新增兼容入口只递增此字段。
-pub const ABI_MINOR_VERSION: u32 = 25;
+pub const ABI_MINOR_VERSION: u32 = 26;
 
 /// 原生驱动向启动适配器传递单次 stdin 注入随机数的参数前缀。
 #[doc(hidden)]
@@ -46,9 +46,22 @@ pub use native_crypto::*;
 mod native_http;
 /// HTTP 标准库的 C 函数声明。
 pub use native_http::*;
+/// Optional SQLite component C ABI.
+mod native_sqlite;
+/// SQLite component C ABI declarations for borrowed inputs and owned result slots.
+pub use native_sqlite::*;
+mod native_postgres;
+/// PostgreSQL component C ABI declarations for borrowing inputs and returning results.
+pub use native_postgres::*;
+mod native_redis;
+/// Redis 标准库的 C 函数声明。
+pub use native_redis::*;
+mod native_mysql;
+/// Optional MySQL component declarations.
+pub use native_mysql::*;
 /// B5 数值的借读调用和拥有结果槽。
 mod numeric_values;
-/// 可选 WebSocket v1 组件，符号单独版本化，不属于基础 ABI 1.25。
+/// ABI 1.26 中由 HTTP 组件提供的 WebSocket v1 可选入口，符号独立版本化。
 pub mod websocket_v1;
 /// B5 数值的 C ABI 入口。
 pub use numeric_values::*;
@@ -57,6 +70,9 @@ pub use numeric_values::*;
 pub mod native_control;
 /// JSON/TOML 的借读调用与字节解析入口。
 pub use data::*;
+/// First Runtime ABI generation with the integrated database value slots.
+pub const DATABASE_ABI_VERSION: u64 = encoded_abi_version(1, 26);
+
 /// 兼容旧调用方的主版本常量。
 pub const ABI_VERSION: u32 = ABI_MAJOR_VERSION;
 /// ABI 版本编码的高位宽度。
@@ -530,6 +546,34 @@ impl XiaoValueTag {
     pub const HttpServer: Self = Self(29);
     /// 已交付的 HTTP 入站请求及回复权。
     pub const HttpRequest: Self = Self(30);
+    /// Request-local `SqliteConn` handle.
+    pub const SqliteConn: Self = Self(31);
+    /// Request-local `SqliteStmt` handle.
+    pub const SqliteStmt: Self = Self(32);
+    /// Request-local `SqliteTx` handle.
+    pub const SqliteTx: Self = Self(33);
+    /// Request-local `SqliteResult` handle.
+    pub const SqliteResult: Self = Self(34);
+    /// Request-local PostgresConn handle.
+    pub const PostgresConn: Self = Self(35);
+    /// Request-local PostgresTx handle.
+    pub const PostgresTx: Self = Self(36);
+    /// Request-local PostgresStmt handle.
+    pub const PostgresStmt: Self = Self(37);
+    /// Request-local PostgresResult handle.
+    pub const PostgresResult: Self = Self(38);
+    /// 请求内 Redis 直连。
+    pub const RedisConnection: Self = Self(41);
+    /// 独立物化的 Redis 结果。
+    pub const RedisResult: Self = Self(42);
+    /// Request-local MysqlConn handle.
+    pub const MysqlConn: Self = Self(48);
+    /// Request-local MysqlStmt handle.
+    pub const MysqlStmt: Self = Self(49);
+    /// Request-local MysqlTx handle.
+    pub const MysqlTx: Self = Self(50);
+    /// Request-local MysqlResult handle.
+    pub const MysqlResult: Self = Self(51);
 
     /// 从 ABI 原始标签构造值；未知标签由 Runtime 入口拒绝。
     #[must_use]
@@ -546,7 +590,10 @@ impl XiaoValueTag {
     /// 判断标签是否属于当前 ABI 版本。
     #[must_use]
     pub const fn is_known(self) -> bool {
-        self.0 <= Self::HttpRequest.0
+        self.0 <= Self::SqliteResult.0
+            || matches!(self, Self::RedisConnection | Self::RedisResult)
+            || (self.0 >= Self::PostgresConn.0 && self.0 <= Self::PostgresResult.0)
+            || (self.0 >= Self::MysqlConn.0 && self.0 <= Self::MysqlResult.0)
     }
 }
 
@@ -612,8 +659,22 @@ impl XiaoValueTag {
                 | Self::TlsSession
                 | Self::HttpClient
                 | Self::HttpResponse
+                | Self::RedisConnection
+                | Self::RedisResult
                 | Self::HttpServer
+                | Self::MysqlConn
+                | Self::MysqlStmt
+                | Self::MysqlTx
+                | Self::MysqlResult
                 | Self::HttpRequest
+                | Self::SqliteConn
+                | Self::SqliteStmt
+                | Self::SqliteTx
+                | Self::SqliteResult
+                | Self::PostgresConn
+                | Self::PostgresTx
+                | Self::PostgresStmt
+                | Self::PostgresResult
         )
     }
 
@@ -642,8 +703,22 @@ impl XiaoValueTag {
                 | Self::TlsSession
                 | Self::HttpClient
                 | Self::HttpResponse
+                | Self::RedisConnection
+                | Self::RedisResult
                 | Self::HttpServer
+                | Self::MysqlConn
+                | Self::MysqlStmt
+                | Self::MysqlTx
+                | Self::MysqlResult
                 | Self::HttpRequest
+                | Self::SqliteConn
+                | Self::SqliteStmt
+                | Self::SqliteTx
+                | Self::SqliteResult
+                | Self::PostgresConn
+                | Self::PostgresTx
+                | Self::PostgresStmt
+                | Self::PostgresResult
         )
     }
 
@@ -1596,9 +1671,32 @@ mod tests {
     #[test]
     /// 版本编码能区分主版本并保留次版本比较空间。
     fn version_encoding_is_stable() {
-        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0019);
+        assert_eq!(ABI_ENCODED_VERSION, 0x0001_001a);
         assert_eq!(ABI_MAJOR_VERSION, 1);
-        assert_eq!(ABI_MINOR_VERSION, 25);
+        assert_eq!(ABI_MINOR_VERSION, 26);
+    }
+
+    #[test]
+    fn database_tags_are_local_strong_handles() {
+        for (tag, raw) in [
+            (XiaoValueTag::SqliteConn, 31),
+            (XiaoValueTag::SqliteStmt, 32),
+            (XiaoValueTag::SqliteTx, 33),
+            (XiaoValueTag::SqliteResult, 34),
+            (XiaoValueTag::PostgresConn, 35),
+            (XiaoValueTag::PostgresTx, 36),
+            (XiaoValueTag::PostgresStmt, 37),
+            (XiaoValueTag::PostgresResult, 38),
+            (XiaoValueTag::RedisConnection, 41),
+            (XiaoValueTag::RedisResult, 42),
+            (XiaoValueTag::MysqlConn, 48),
+            (XiaoValueTag::MysqlStmt, 49),
+            (XiaoValueTag::MysqlTx, 50),
+            (XiaoValueTag::MysqlResult, 51),
+        ] {
+            assert_eq!(tag.raw(), raw);
+            assert!(tag.is_known() && tag.is_thread_local_data() && tag.owns_strong_handle());
+        }
     }
 
     #[test]
@@ -1616,6 +1714,13 @@ mod tests {
             Some(XiaoConcurrencyKind::LockGuard)
         );
         assert_eq!(XiaoConcurrencyKind::from_raw(99), None);
+    }
+
+    #[test]
+    fn unassigned_database_tag_gaps_are_unknown() {
+        for raw in (39..=40).chain(43..=47) {
+            assert!(!XiaoValueTag::from_raw(raw).is_known());
+        }
     }
 
     #[test]

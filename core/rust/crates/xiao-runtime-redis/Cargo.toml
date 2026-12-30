@@ -1,0 +1,26 @@
+[package]
+name = "xiao-runtime-redis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Xiao bounded single-node RESP2 driver"
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+xiao-intrinsics = { path = "../xiao-intrinsics" }
+xiao-runtime = { path = "../xiao-runtime" }
+xiao-runtime-abi = { path = "../xiao-runtime-abi" }
+xiao-runtime-db = { path = "../xiao-runtime-db" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.189"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", default-features = false, features = ["Win32_Networking_WinSock"] }

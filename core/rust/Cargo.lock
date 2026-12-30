@@ -177,6 +177,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
+name = "fallible-iterator"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+
+[[package]]
+name = "fallible-streaming-iterator"
+version = "0.1.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+
+[[package]]
 name = "filetime"
 version = "0.2.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -308,6 +320,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
+name = "libsqlite3-sys"
+version = "0.38.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1d20bef17f513b9b3004532233187769cd072d790971f4e4da0e346eb6401e8"
+dependencies = [
+ "cc",
+ "pkg-config",
+ "vcpkg",
+]
+
+[[package]]
 name = "log"
 version = "0.4.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -425,6 +448,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "rusqlite"
+version = "0.40.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b3492ea85308705c3a5cc24fb9b9cf77273d30590349070db42991202b214c4"
+dependencies = [
+ "bitflags",
+ "fallible-iterator",
+ "fallible-streaming-iterator",
+ "libsqlite3-sys",
+ "smallvec",
+]
+
+[[package]]
 name = "rustls"
 version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -524,6 +560,22 @@ name = "simd-adler32"
 version = "0.3.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
+
+[[package]]
+name = "smallvec"
+version = "1.16.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+
+[[package]]
+name = "socket2"
+version = "0.6.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
+]
 
 [[package]]
 name = "subtle"
@@ -858,6 +910,8 @@ dependencies = [
  "xiao-runtime",
  "xiao-runtime-abi",
  "xiao-runtime-http",
+ "xiao-runtime-mysql",
+ "xiao-runtime-postgres",
  "xiao-source",
  "xiao-standard-library",
  "xiao-syntax",
@@ -1005,6 +1059,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "xiao-runtime-db"
+version = "0.1.0"
+dependencies = [
+ "xiao-intrinsics",
+ "xiao-runtime",
+ "zeroize",
+]
+
+[[package]]
 name = "xiao-runtime-http"
 version = "0.1.0"
 dependencies = [
@@ -1018,6 +1081,57 @@ dependencies = [
  "xiao-intrinsics",
  "xiao-runtime",
  "xiao-runtime-abi",
+]
+
+[[package]]
+name = "xiao-runtime-mysql"
+version = "0.1.0"
+dependencies = [
+ "ring",
+ "rustls",
+ "xiao-intrinsics",
+ "xiao-runtime",
+ "xiao-runtime-abi",
+ "xiao-runtime-db",
+ "zeroize",
+]
+
+[[package]]
+name = "xiao-runtime-postgres"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "ring",
+ "rustls",
+ "socket2",
+ "xiao-intrinsics",
+ "xiao-runtime",
+ "xiao-runtime-abi",
+ "xiao-runtime-db",
+ "zeroize",
+]
+
+[[package]]
+name = "xiao-runtime-redis"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
+ "xiao-intrinsics",
+ "xiao-runtime",
+ "xiao-runtime-abi",
+ "xiao-runtime-db",
+]
+
+[[package]]
+name = "xiao-runtime-sqlite"
+version = "0.1.0"
+dependencies = [
+ "rusqlite",
+ "xiao-intrinsics",
+ "xiao-runtime",
+ "xiao-runtime-abi",
+ "xiao-runtime-db",
 ]
 
 [[package]]
@@ -1068,6 +1182,10 @@ dependencies = [
  "xiao-lifetime",
  "xiao-runtime",
  "xiao-runtime-http",
+ "xiao-runtime-mysql",
+ "xiao-runtime-postgres",
+ "xiao-runtime-redis",
+ "xiao-runtime-sqlite",
  "xiao-source",
  "xiao-standard-library",
  "xiao-syntax",

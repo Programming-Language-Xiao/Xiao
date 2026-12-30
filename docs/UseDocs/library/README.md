@@ -91,6 +91,15 @@ B5 冻结示例使用 Runtime ABI 1.22，平台与性能验收见 [B5D 回执](.
 
 - [在回环端收发文本、二进制和 Ping](websocket.md)：`draft`，仅 `ws://`，需要网络和取熵授权。
 
+## 26 数据库驱动
+
+各驱动草稿通过独立的 Cargo feature 启用，使用时须显式授权。
+
+- [SQLite 参数绑定、事务与本地文件](db/sqlite.md)
+- [PostgreSQL 首版驱动](db/postgres.md)
+- [MySQL 预处理语句与事务](db-mysql.md)
+- [Redis 回环客户端](db/redis.md)
+
 ## 首批模块
 
 - [`text`](text.md) —— 字符扫描、码点长度、查找/切片/切分；20M 增加 ASCII 首尾空白剥除、替换、重复与 ASCII 大写转换。

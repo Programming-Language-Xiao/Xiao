@@ -1,0 +1,16 @@
+[package]
+name = "xiao-runtime-db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Bounded database values and diagnostics for Xiao runtime components"
+
+[lints]
+workspace = true
+
+[dependencies]
+xiao-runtime = { path = "../xiao-runtime" }
+xiao-intrinsics = { path = "../xiao-intrinsics" }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }

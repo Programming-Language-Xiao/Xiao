@@ -263,11 +263,11 @@ fn vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution() {
         );
     }
     rejected(
-        dispatch(request(marker, options(None, 0x200))),
+        dispatch(request(marker, options(None, 0x400))),
         "X11-PROTOCOL-002",
     );
     rejected(
-        cli_run(marker, options(None, STDOUT | 0x200), false),
+        cli_run(marker, options(None, STDOUT | 0x400), false),
         "X11-PROTOCOL-002",
     );
 }

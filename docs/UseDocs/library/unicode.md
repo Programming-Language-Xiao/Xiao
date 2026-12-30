@@ -16,7 +16,7 @@ related:
 # Unicode 分类和大小写
 
 想知道某个字符是字母、数字还是标点时，先用 `str` 的下标取出一个 Unicode 标量。`std.unicode` 和 `stdlib.unicode` 是同一个模块。此页是草稿，请显式导入。
-适用版本为 Xiao `0.1.0`、Runtime ABI `1.25`、标准库接口 `1`。
+适用版本为 Xiao `0.1.0`、Runtime ABI `1.26`、标准库接口 `1`。
 
 ## 完整示例
 

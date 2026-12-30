@@ -34,7 +34,7 @@ impl<'a> DriverModuleLoader<'a> {
     fn standard_library(&self) -> Option<&ProjectModuleResult> {
         self.standard_library
             .get_or_init(|| {
-                let project = analyze_standard_library(&self.standard_library_root);
+                let project = standard_library_index(&self.standard_library_root);
                 project.is_success().then_some(project)
             })
             .as_ref()
@@ -117,7 +117,22 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "compression",
     "concurrent",
     "csv",
+    #[cfg(any(
+        feature = "db-sqlite",
+        feature = "db-postgres",
+        feature = "db-redis",
+        feature = "db-mysql"
+    ))]
+    "db",
+    #[cfg(feature = "db-sqlite")]
+    "db.sqlite",
+    #[cfg(feature = "db-postgres")]
+    "db.postgres",
+    #[cfg(feature = "db-redis")]
+    "db.redis",
     "decimal",
+    #[cfg(feature = "db-mysql")]
+    "db.mysql",
     "csprng",
     "dict",
     "fmt",
@@ -161,14 +176,23 @@ pub(crate) fn require_executable_standard_module(identity: &str) -> Result<(), S
     Ok(())
 }
 
-/// Keep the YAML parser's implementation functions out of the official export index.
-pub(crate) fn analyze_standard_library(root: &Path) -> ProjectModuleResult {
+/// 为静态前端和 VM 保留官方导出及本次构建启用的可选组件。
+pub(crate) fn standard_library_index(root: &Path) -> ProjectModuleResult {
     let mut project = analyze_project(root);
     if let Some(yaml) = project
         .modules
         .get_mut(&ModuleName::new(["yaml".to_owned()]))
     {
         yaml.symbols.retain(|name, _| name == "parse");
+    }
+    let db = ModuleName::new(["db".to_owned()]);
+    for component in xiao_intrinsics::DATABASE_COMPONENTS {
+        if !xiao_vm::database_component_enabled(component.name) {
+            project.modules.remove(&db.child(component.name.to_owned()));
+        }
+    }
+    if !project.modules.keys().any(|name| db.is_prefix_of(name)) {
+        project.namespaces.remove(&db);
     }
     project
 }
@@ -304,6 +328,20 @@ mod tests {
             }
         }
         assert!(require_executable_standard_module("project:cmath").is_ok());
+    }
+
+    #[cfg(not(feature = "db-redis"))]
+    #[test]
+    fn redis_is_disabled_in_the_default_driver() {
+        let loader = DriverModuleLoader::new(None, None);
+        for identity in ["std.db.redis", "stdlib.db.redis"] {
+            assert!(matches!(loader.compile(identity), Err(error)
+                if error.contains("stdlib.db.redis")));
+        }
+        assert_eq!(
+            xiao_intrinsics::DEFAULT_CAPABILITY_MASK & xiao_intrinsics::CAPABILITY_DATABASE,
+            0
+        );
     }
 
     #[test]

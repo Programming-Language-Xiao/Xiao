@@ -23,10 +23,21 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 VmBinding::Data(operation) => (operation.module(), operation.parameters()),
                 VmBinding::Crypto(operation) => (operation.module(), operation.parameters()),
                 VmBinding::Http(operation) => (operation.module(), operation.parameters()),
+                VmBinding::Sqlite(operation) => (operation.module(), operation.parameters()),
+                VmBinding::Postgres(operation) => (operation.module(), operation.parameters()),
+                VmBinding::Redis(operation) => (operation.module(), operation.parameters()),
+                VmBinding::Mysql(operation) => (operation.module(), operation.parameters()),
                 _ => unreachable!("值槽分派"),
             };
-            if matches!(binding, VmBinding::Crypto(_) | VmBinding::Http(_))
-                && self.current_module != module
+            if matches!(
+                binding,
+                VmBinding::Crypto(_)
+                    | VmBinding::Http(_)
+                    | VmBinding::Sqlite(_)
+                    | VmBinding::Postgres(_)
+                    | VmBinding::Redis(_)
+                    | VmBinding::Mysql(_)
+            ) && self.current_module != module
             {
                 return Err(mismatch());
             }
@@ -57,10 +68,127 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         })
                 }
                 VmBinding::Http(operation) => self.invoke_http(operation, values),
+                #[cfg(feature = "db-sqlite")]
+                VmBinding::Sqlite(operation) => {
+                    let context = self
+                        .sqlite_context
+                        .get_or_insert_with(Default::default)
+                        .clone();
+                    let deadline = self
+                        .cancellation
+                        .as_ref()
+                        .and_then(super::CancellationSource::deadline);
+                    let wake = self
+                        .concurrency
+                        .wake_token()
+                        .or_else(|| {
+                            self.cancellation
+                                .as_ref()
+                                .and_then(super::CancellationSource::wake_token)
+                        })
+                        .cloned();
+                    context
+                        .execute(operation, values, self.capabilities, deadline, wake, || {
+                            self.host_checkpoint()
+                        })
+                        .map(Some)
+                        .map_err(|failure| match failure {
+                            xiao_runtime_sqlite::Failure::Runtime(error) => Fault::Error(error),
+                            xiao_runtime_sqlite::Failure::Interrupted(control) => control,
+                        })
+                }
+                #[cfg(not(feature = "db-sqlite"))]
+                VmBinding::Sqlite(_) => Err(Fault::Error(RuntimeError::new(
+                    xiao_runtime::RuntimeErrorKind::Resource,
+                    "DB_UNSUPPORTED",
+                    "runtime.database",
+                    "SQLite component disabled",
+                ))),
+                #[cfg(feature = "db-postgres")]
+                VmBinding::Postgres(operation) => {
+                    use xiao_runtime_postgres::{Failure, PgContext};
+                    let context = self
+                        .postgres_context
+                        .get_or_insert_with(|| PgContext::new(self.clock.clone()))
+                        .clone();
+                    context
+                        .execute(operation, values, self.capabilities, || {
+                            self.http_control_checkpoint()
+                        })
+                        .map(Some)
+                        .map_err(|e| match e {
+                            Failure::Runtime(e) => Fault::Error(e),
+                            Failure::Interrupted(control) => control,
+                        })
+                }
+                #[cfg(not(feature = "db-postgres"))]
+                VmBinding::Postgres(_) => Err(Fault::Error(RuntimeError::invalid_value(
+                    "PostgreSQL component unavailable",
+                ))),
+                #[cfg(feature = "db-redis")]
+                VmBinding::Redis(operation) => self.invoke_redis(operation, values),
+                #[cfg(not(feature = "db-redis"))]
+                VmBinding::Redis(_) => Err(Fault::Error(RuntimeError::new(
+                    xiao_runtime::RuntimeErrorKind::Other,
+                    "DB_UNSUPPORTED",
+                    "runtime.database",
+                    "当前运行时未启用 Redis 组件",
+                ))),
+                #[cfg(feature = "db-mysql")]
+                VmBinding::Mysql(operation) => {
+                    use xiao_runtime::component_support::values::Failure;
+                    let context = self
+                        .mysql_context
+                        .get_or_insert_with(Default::default)
+                        .clone();
+                    context
+                        .execute(operation, values, self.capabilities, || {
+                            self.host_checkpoint()
+                        })
+                        .map(Some)
+                        .map_err(|error| match error {
+                            Failure::Runtime(error) => Fault::Error(error),
+                            Failure::Interrupted(control) => control,
+                        })
+                }
+                #[cfg(not(feature = "db-mysql"))]
+                VmBinding::Mysql(_) => Err(mismatch()),
                 _ => unreachable!("值槽分派"),
             }
         })();
         result.map_err(|fault| attach_fault_span(fault, span.start, span.end))
+    }
+
+    #[cfg(feature = "db-redis")]
+    fn invoke_redis(
+        &mut self,
+        operation: xiao_intrinsics::RedisOperation,
+        values: &[&RuntimeValue],
+    ) -> Result<Option<RuntimeValue>, Fault> {
+        use xiao_runtime_redis::Failure;
+
+        let context = self
+            .redis_context
+            .get_or_insert_with(Default::default)
+            .clone();
+        let wake = self
+            .concurrency
+            .wake_token()
+            .or_else(|| {
+                self.cancellation
+                    .as_ref()
+                    .and_then(super::CancellationSource::wake_token)
+            })
+            .cloned();
+        context
+            .execute(operation, values, self.capabilities, wake.as_ref(), || {
+                self.host_checkpoint()
+            })
+            .map(Some)
+            .map_err(|failure| match failure {
+                Failure::Runtime(error) => Fault::Error(error),
+                Failure::Interrupted(control) => control,
+            })
     }
 
     /// 将本执行单元的控制及唤醒令牌交给 HTTP 内核。

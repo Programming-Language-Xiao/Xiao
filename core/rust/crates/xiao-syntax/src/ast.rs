@@ -507,10 +507,38 @@ pub enum DeclaredType {
     HttpClient,
     /// 已物化 HTTP 响应。
     HttpResponse,
+    /// 请求内单节点 Redis 连接。
+    RedisConnection,
+    /// 独立物化的 Redis 结果。
+    RedisResult,
     /// HTTP 监听器。
     HttpServer,
     /// 已物化 HTTP 请求和回复权。
     HttpRequest,
+    /// Request-local `SqliteConn` handle.
+    SqliteConn,
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt,
+    /// Request-local `SqliteTx` handle.
+    SqliteTx,
+    /// Request-local `SqliteResult` handle.
+    SqliteResult,
+    /// Request-local PostgresConn handle.
+    PostgresConn,
+    /// Request-local PostgresTx handle.
+    PostgresTx,
+    /// Request-local PostgresStmt handle.
+    PostgresStmt,
+    /// Request-local PostgresResult handle.
+    PostgresResult,
+    /// Request-local MysqlConn handle.
+    MysqlConn,
+    /// Request-local MysqlStmt handle.
+    MysqlStmt,
+    /// Request-local MysqlTx handle.
+    MysqlTx,
+    /// Request-local MysqlResult handle.
+    MysqlResult,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -545,8 +573,22 @@ impl DeclaredType {
             | Self::TlsSession
             | Self::HttpClient
             | Self::HttpResponse
+            | Self::RedisConnection
+            | Self::RedisResult
             | Self::HttpServer
-            | Self::HttpRequest => None,
+            | Self::HttpRequest
+            | Self::SqliteConn
+            | Self::SqliteStmt
+            | Self::SqliteTx
+            | Self::SqliteResult
+            | Self::PostgresConn
+            | Self::PostgresTx
+            | Self::PostgresStmt
+            | Self::PostgresResult
+            | Self::MysqlConn
+            | Self::MysqlStmt
+            | Self::MysqlTx
+            | Self::MysqlResult => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -574,8 +616,22 @@ impl DeclaredType {
             | Self::TlsSession
             | Self::HttpClient
             | Self::HttpResponse
+            | Self::RedisConnection
+            | Self::RedisResult
             | Self::HttpServer
-            | Self::HttpRequest => None,
+            | Self::HttpRequest
+            | Self::SqliteConn
+            | Self::SqliteStmt
+            | Self::SqliteTx
+            | Self::SqliteResult
+            | Self::PostgresConn
+            | Self::PostgresTx
+            | Self::PostgresStmt
+            | Self::PostgresResult
+            | Self::MysqlConn
+            | Self::MysqlStmt
+            | Self::MysqlTx
+            | Self::MysqlResult => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -655,10 +711,38 @@ pub enum FunctionTypeAnnotation {
     HttpClient,
     /// 已物化 HTTP 响应。
     HttpResponse,
+    /// 请求内单节点 Redis 连接。
+    RedisConnection,
+    /// 独立物化的 Redis 结果。
+    RedisResult,
     /// HTTP 监听器。
     HttpServer,
     /// 已物化 HTTP 请求和回复权。
     HttpRequest,
+    /// Request-local `SqliteConn` handle.
+    SqliteConn,
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt,
+    /// Request-local `SqliteTx` handle.
+    SqliteTx,
+    /// Request-local `SqliteResult` handle.
+    SqliteResult,
+    /// Request-local PostgresConn handle.
+    PostgresConn,
+    /// Request-local PostgresTx handle.
+    PostgresTx,
+    /// Request-local PostgresStmt handle.
+    PostgresStmt,
+    /// Request-local PostgresResult handle.
+    PostgresResult,
+    /// Request-local MysqlConn handle.
+    MysqlConn,
+    /// Request-local MysqlStmt handle.
+    MysqlStmt,
+    /// Request-local MysqlTx handle.
+    MysqlTx,
+    /// Request-local MysqlResult handle.
+    MysqlResult,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -697,8 +781,22 @@ impl FunctionTypeAnnotation {
             DeclaredType::TlsSession => Self::TlsSession,
             DeclaredType::HttpClient => Self::HttpClient,
             DeclaredType::HttpResponse => Self::HttpResponse,
+            DeclaredType::RedisConnection => Self::RedisConnection,
+            DeclaredType::RedisResult => Self::RedisResult,
             DeclaredType::HttpServer => Self::HttpServer,
             DeclaredType::HttpRequest => Self::HttpRequest,
+            DeclaredType::SqliteConn => Self::SqliteConn,
+            DeclaredType::SqliteStmt => Self::SqliteStmt,
+            DeclaredType::SqliteTx => Self::SqliteTx,
+            DeclaredType::SqliteResult => Self::SqliteResult,
+            DeclaredType::PostgresConn => Self::PostgresConn,
+            DeclaredType::PostgresTx => Self::PostgresTx,
+            DeclaredType::PostgresStmt => Self::PostgresStmt,
+            DeclaredType::PostgresResult => Self::PostgresResult,
+            DeclaredType::MysqlConn => Self::MysqlConn,
+            DeclaredType::MysqlStmt => Self::MysqlStmt,
+            DeclaredType::MysqlTx => Self::MysqlTx,
+            DeclaredType::MysqlResult => Self::MysqlResult,
             _ => unreachable!("只接受线程局部值的类型"),
         }
     }
@@ -720,8 +818,22 @@ impl FunctionTypeAnnotation {
             Self::TlsSession => "TlsSession".to_owned(),
             Self::HttpClient => "HttpClient".to_owned(),
             Self::HttpResponse => "HttpResponse".to_owned(),
+            Self::RedisConnection => "RedisConnection".to_owned(),
+            Self::RedisResult => "RedisResult".to_owned(),
             Self::HttpServer => "HttpServer".to_owned(),
             Self::HttpRequest => "HttpRequest".to_owned(),
+            Self::SqliteConn => "SqliteConn".to_owned(),
+            Self::SqliteStmt => "SqliteStmt".to_owned(),
+            Self::SqliteTx => "SqliteTx".to_owned(),
+            Self::SqliteResult => "SqliteResult".to_owned(),
+            Self::PostgresConn => "PostgresConn".to_owned(),
+            Self::PostgresTx => "PostgresTx".to_owned(),
+            Self::PostgresStmt => "PostgresStmt".to_owned(),
+            Self::PostgresResult => "PostgresResult".to_owned(),
+            Self::MysqlConn => "MysqlConn".to_owned(),
+            Self::MysqlStmt => "MysqlStmt".to_owned(),
+            Self::MysqlTx => "MysqlTx".to_owned(),
+            Self::MysqlResult => "MysqlResult".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1235,8 +1347,22 @@ impl Statement {
                     | DeclaredType::TlsSession
                     | DeclaredType::HttpClient
                     | DeclaredType::HttpResponse
+                    | DeclaredType::RedisConnection
+                    | DeclaredType::RedisResult
                     | DeclaredType::HttpServer
+                    | DeclaredType::MysqlConn
+                    | DeclaredType::MysqlStmt
+                    | DeclaredType::MysqlTx
+                    | DeclaredType::MysqlResult
                     | DeclaredType::HttpRequest
+                    | DeclaredType::SqliteConn
+                    | DeclaredType::SqliteStmt
+                    | DeclaredType::SqliteTx
+                    | DeclaredType::SqliteResult
+                    | DeclaredType::PostgresConn
+                    | DeclaredType::PostgresTx
+                    | DeclaredType::PostgresStmt
+                    | DeclaredType::PostgresResult
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

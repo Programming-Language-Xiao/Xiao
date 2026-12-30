@@ -324,6 +324,15 @@ pub(super) fn run_xiaoc_request_response(
             "`.xiaoc` 的密码依赖指纹与工具链不一致".to_owned(),
         );
     }
+    for component in xiao_intrinsics::DATABASE_COMPONENTS {
+        if !xiao_codegen_llvm::database_dependencies_match(component, &file.metadata.dependencies) {
+            return xiaoc_error_response(
+                request_id,
+                path,
+                format!("{} 组件未启用或依赖指纹不匹配", component.module),
+            );
+        }
+    }
     if !xiao_codegen_llvm::http_dependencies_match(&file.metadata.dependencies) {
         return xiaoc_error_response(
             request_id,
@@ -333,13 +342,32 @@ pub(super) fn run_xiaoc_request_response(
     }
     if let Err(error) = file.metadata.validate_capabilities(options.capabilities) {
         return match error {
-            xiao_bytecode::XiaocError::CapabilityUnavailable(_) => archive_error_response(
-                request_id,
-                xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE,
-                "x17.xar.archive_capability_unavailable",
-                error.to_string(),
-                path,
-            ),
+            xiao_bytecode::XiaocError::CapabilityUnavailable(missing) => {
+                use xiao_intrinsics::Capability;
+                let database = file.metadata.dependencies.iter().any(|entry| {
+                    xiao_intrinsics::DATABASE_COMPONENTS
+                        .iter()
+                        .any(|c| entry.starts_with(c.fingerprint_prefix))
+                });
+                let capability = database
+                    .then(|| {
+                        Capability::DatabaseAndFilesystem
+                            .missing_from(!missing)
+                            .or_else(|| Capability::NetworkClockAndCrypto.missing_from(!missing))
+                    })
+                    .flatten();
+                let message = capability.map_or_else(
+                    || error.to_string(),
+                    |capability| format!("载体缺少能力：{}", capability.as_str()),
+                );
+                archive_error_response(
+                    request_id,
+                    xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE,
+                    "x17.xar.archive_capability_unavailable",
+                    message,
+                    path,
+                )
+            }
             _ => xiaoc_error_response(request_id, path, error.to_string()),
         };
     }

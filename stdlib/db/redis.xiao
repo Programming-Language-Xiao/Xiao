@@ -1,0 +1,29 @@
+def connect_local(str host, int port, int db, int timeout_ms) -> RedisConnection
+    return redis_connect_local(host, port, db, timeout_ms)
+
+def connect(str profile, int timeout_ms) -> RedisConnection
+    return redis_connect(profile, timeout_ms)
+
+def close(RedisConnection connection) -> none
+    redis_close(connection)
+
+def ping(RedisConnection connection, int timeout_ms) -> bool
+    return redis_ping(connection, timeout_ms)
+
+def command(RedisConnection connection, str verb, [[int]] args, int timeout_ms) -> RedisResult
+    return redis_command(connection, verb, args, timeout_ms)
+
+def count(RedisResult result) -> int
+    return redis_count(result)
+
+def kind(RedisResult result, int index) -> str
+    return redis_kind(result, index)
+
+def fetch_bytes(RedisResult result, int index) -> [int]
+    return redis_fetch_bytes(result, index)
+
+def fetch_int(RedisResult result, int index) -> int
+    return redis_fetch_int(result, index)
+
+def result_close(RedisResult result) -> none
+    redis_result_close(result)

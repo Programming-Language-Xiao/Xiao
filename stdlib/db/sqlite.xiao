@@ -1,0 +1,92 @@
+def connect(str path, str mode, int ms) -> SqliteConn
+    return db_sqlite_connect(path, mode, ms)
+
+def open_memory(int ms) -> SqliteConn
+    return db_sqlite_open_memory(ms)
+
+def close(SqliteConn conn, int ms) -> none
+    db_sqlite_close(conn, ms)
+
+def ping(SqliteConn conn, int ms) -> bool
+    return db_sqlite_ping(conn, ms)
+
+def begin(SqliteConn conn, int ms) -> SqliteTx
+    return db_sqlite_begin(conn, ms)
+
+def commit(SqliteTx tx, int ms) -> none
+    db_sqlite_commit(tx, ms)
+
+def rollback(SqliteTx tx, int ms) -> none
+    db_sqlite_rollback(tx, ms)
+
+def tx_close(SqliteTx tx, int ms) -> none
+    db_sqlite_tx_close(tx, ms)
+
+def prepare(SqliteConn conn, str sql, int ms) -> SqliteStmt
+    return db_sqlite_prepare(conn, sql, ms)
+
+def tx_prepare(SqliteTx tx, str sql, int ms) -> SqliteStmt
+    return db_sqlite_tx_prepare(tx, sql, ms)
+
+def bind_null(SqliteStmt stmt, int pos) -> none
+    db_sqlite_bind_null(stmt, pos)
+
+def bind_int(SqliteStmt stmt, int pos, int value) -> none
+    db_sqlite_bind_int(stmt, pos, value)
+
+def bind_bool(SqliteStmt stmt, int pos, bool value) -> none
+    db_sqlite_bind_bool(stmt, pos, value)
+
+def bind_float(SqliteStmt stmt, int pos, float value) -> none
+    db_sqlite_bind_float(stmt, pos, value)
+
+def bind_text(SqliteStmt stmt, int pos, str value) -> none
+    db_sqlite_bind_text(stmt, pos, value)
+
+def bind_bytes(SqliteStmt stmt, int pos, [int] value) -> none
+    db_sqlite_bind_bytes(stmt, pos, value)
+
+def query(SqliteStmt stmt, int ms) -> SqliteResult
+    return db_sqlite_query(stmt, ms)
+
+def exec(SqliteStmt stmt, int ms) -> SqliteResult
+    return db_sqlite_exec(stmt, ms)
+
+def rows_affected(SqliteResult result) -> int
+    return db_sqlite_rows_affected(result)
+
+def step(SqliteResult result) -> bool
+    return db_sqlite_step(result)
+
+def column_count(SqliteResult result) -> int
+    return db_sqlite_column_count(result)
+
+def column_name(SqliteResult result, int col) -> str
+    return db_sqlite_column_name(result, col)
+
+def kind(SqliteResult result, int col) -> str
+    return db_sqlite_kind(result, col)
+
+def is_null(SqliteResult result, int col) -> bool
+    return db_sqlite_is_null(result, col)
+
+def fetch_bool(SqliteResult result, int col) -> bool
+    return db_sqlite_fetch_bool(result, col)
+
+def fetch_int(SqliteResult result, int col) -> int
+    return db_sqlite_fetch_int(result, col)
+
+def fetch_float(SqliteResult result, int col) -> float
+    return db_sqlite_fetch_float(result, col)
+
+def fetch_text(SqliteResult result, int col) -> str
+    return db_sqlite_fetch_text(result, col)
+
+def fetch_bytes(SqliteResult result, int col) -> [int]
+    return db_sqlite_fetch_bytes(result, col)
+
+def result_close(SqliteResult result) -> none
+    db_sqlite_result_close(result)
+
+def stmt_close(SqliteStmt stmt, int ms) -> none
+    db_sqlite_stmt_close(stmt, ms)

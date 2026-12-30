@@ -51,6 +51,193 @@
       ]
     },
     {
+      "id": "stdlib.db",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "stdlib/db",
+        "core/rust/crates/xiao-driver/src/compatibility.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/db_sqlite_tutorial.rs",
+        "core/rust/crates/xiao-driver/tests/26_db_postgres.rs",
+        "core/rust/crates/xiao-driver/tests/26_db_redis.rs",
+        "tests/fixtures/docs/db/redis",
+        "core/rust/crates/xiao-driver/tests/26_db_mysql.rs",
+        "tests/fixtures/docs/db/mysql"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-db-sqlite-impl.md",
+        "docs/UseDocs/library/db/sqlite.md",
+        "docs/DevDocs/26-db-pgsql-impl.md",
+        "docs/UseDocs/library/db/postgres.md",
+        "docs/UseDocs/library/db/redis.md",
+        "docs/DevDocs/26-db-redis-impl.md",
+        "docs/UseDocs/library/db-mysql.md",
+        "docs/DevDocs/26-db-mysql-impl.md"
+      ]
+    },
+    {
+      "id": "stdlib.db.sqlite",
+      "stage": "26.P1",
+      "status": "draft",
+      "code": [
+        "stdlib/db/sqlite.xiao",
+        "core/rust/crates/xiao-runtime-sqlite"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/db_sqlite_tutorial.rs",
+        "tests/fixtures/docs/db/sqlite"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-db-sqlite-impl.md",
+        "docs/UseDocs/library/db/sqlite.md"
+      ]
+    },
+    {
+      "id": "stdlib.db.postgres",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "stdlib/db/postgres.xiao",
+        "core/rust/crates/xiao-runtime-postgres",
+        "core/rust/crates/xiao-driver"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime-postgres/src/tests.rs",
+        "core/rust/crates/xiao-driver/tests/26_db_postgres.rs",
+        "tests/fixtures/docs/db/postgres"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-db-pgsql-impl.md",
+        "docs/UseDocs/library/db/postgres.md"
+      ]
+    },
+    {
+      "id": "stdlib.db.mysql",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "stdlib/db",
+        "core/rust/crates/xiao-runtime-mysql",
+        "core/rust/crates/xiao-driver/src/compatibility.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/26_db_mysql.rs",
+        "tests/fixtures/docs/db/mysql"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/db-mysql.md",
+        "docs/DevDocs/26-db-mysql-impl.md"
+      ]
+    },
+    {
+      "id": "stdlib.db.redis",
+      "stage": "26DB.REDIS",
+      "status": "draft",
+      "code": [
+        "stdlib/db",
+        "stdlib/db/redis.xiao",
+        "core/rust/crates/xiao-driver/src/compatibility.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/26_db_redis.rs",
+        "tests/fixtures/docs/db/redis"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/db/redis.md",
+        "docs/DevDocs/26-db-redis-impl.md"
+      ]
+    },
+    {
+      "id": "rust.xiao-runtime-db",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "core/rust/crates/xiao-runtime-db"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime-sqlite/src/tests.rs",
+        "core/rust/crates/xiao-runtime-db/src/lib.rs",
+        "core/rust/crates/xiao-runtime-db/src/admission.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-db-sqlite-impl.md",
+        "docs/UseDocs/library/db/sqlite.md",
+        "docs/DevDocs/26-db-pgsql-impl.md",
+        "docs/UseDocs/library/db/postgres.md",
+        "docs/UseDocs/library/db/redis.md",
+        "docs/DevDocs/26-db-redis-impl.md",
+        "docs/UseDocs/library/db-mysql.md"
+      ]
+    },
+    {
+      "id": "rust.xiao-runtime-sqlite",
+      "stage": "26.P1",
+      "status": "draft",
+      "code": [
+        "core/rust/crates/xiao-runtime-sqlite"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime-sqlite/src/tests.rs",
+        "core/rust/crates/xiao-driver/tests/db_sqlite_tutorial.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-db-sqlite-impl.md",
+        "docs/UseDocs/library/db/sqlite.md"
+      ]
+    },
+    {
+      "id": "rust.xiao-runtime-postgres",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "core/rust/crates/xiao-runtime-postgres"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime-postgres/src/tests.rs",
+        "core/rust/crates/xiao-driver/tests/26_db_postgres.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/26-db-pgsql-impl.md",
+        "docs/UseDocs/library/db/postgres.md"
+      ]
+    },
+    {
+      "id": "rust.xiao-runtime-mysql",
+      "stage": "26",
+      "status": "draft",
+      "code": [
+        "core/rust/crates/xiao-runtime-mysql",
+        "core/rust/crates/xiao-runtime-abi/src/native_mysql.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime-mysql/src/tests.rs",
+        "core/rust/crates/xiao-runtime-mysql/src/fixture.rs",
+        "core/rust/crates/xiao-driver/tests/26_db_mysql.rs"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/db-mysql.md"
+      ]
+    },
+    {
+      "id": "rust.xiao-runtime-redis",
+      "stage": "26DB.REDIS",
+      "status": "draft",
+      "code": [
+        "core/rust/crates/xiao-runtime-redis",
+        "core/rust/crates/xiao-runtime-abi/src/native_redis.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime-redis/src",
+        "core/rust/crates/xiao-driver/tests/26_db_redis.rs"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/db/redis.md",
+        "docs/DevDocs/26-db-redis-impl.md"
+      ]
+    },
+    {
       "id": "stdlib.http",
       "stage": "20O-B8",
       "status": "verified",

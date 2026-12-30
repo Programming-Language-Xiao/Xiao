@@ -1,0 +1,36 @@
+import std.db.sqlite as sq
+from std.args import argv
+
+path = argv()[0]
+conn = sq.connect(path, "create", 3000)
+try
+    ddl = sq.prepare(conn, "CREATE TABLE notes(id INTEGER PRIMARY KEY, title TEXT)", 5000)
+    sq.result_close(sq.exec(ddl, 5000))
+    sq.stmt_close(ddl, 500)
+    tx = sq.begin(conn, 5000)
+    insert = sq.tx_prepare(tx, "INSERT INTO notes VALUES (?, ?)", 5000)
+    sq.bind_int(insert, 1, 1)
+    sq.bind_text(insert, 2, "hello")
+    sq.result_close(sq.exec(insert, 5000))
+    sq.stmt_close(insert, 500)
+    sq.commit(tx, 5000)
+    other = sq.begin(conn, 5000)
+    erase = sq.tx_prepare(other, "DELETE FROM notes", 5000)
+    sq.result_close(sq.exec(erase, 5000))
+    sq.stmt_close(erase, 500)
+    sq.rollback(other, 5000)
+finally
+    sq.close(conn, 500)
+
+reader = sq.connect(path, "ro", 3000)
+try
+    stmt = sq.prepare(reader, "SELECT id FROM notes WHERE title = ?", 5000)
+    sq.bind_text(stmt, 1, "hello")
+    rows = sq.query(stmt, 5000)
+    try
+        while sq.step(rows)
+            print(sq.fetch_int(rows, 0))
+    finally
+        sq.result_close(rows)
+finally
+    sq.close(reader, 500)

@@ -1,0 +1,65 @@
+26-MAIN-CI-FIX2 baseline capture and byte audit
+Capture date in workspace timezone: 2026-12-31
+Source: git archive 43d7b8f640c4f2abae61cb39af2075f972d72698, isolated copy
+Historical source: 91fb71a4cda32d7a93b1ba9e3ba34eb6e22e212d
+Rust: 1.96.0 (ac68faa20 2026-05-25), RUST_TEST_THREADS=4
+Windows: x86_64-pc-windows-msvc
+WSL: Ubuntu-26.04, x86_64-unknown-linux-gnu, Linux 6.18.58.1-microsoft-standard-WSL2
+POSIX input: /tmp/xiao-25-default-off-baseline/{plain,table}-project/main.xiao
+Windows input: D:/project/Xiao/Xiao/docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline/{plain,table}-project/main.xiao
+Capture command: cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-driver --test label_fhook_abi_capture -- --exact capture_abi_baseline
+
+Windows, original path, ABI 1.26/codegen 34: exit 0, 1 passed.
+Windows, new fixture path, ABI 1.26/codegen 34: exit 0, 1 passed (path control).
+Windows, original path, ABI 1.25/codegen 34: exit 0, 1 passed.
+Windows, original path, ABI 1.25/codegen 33: exit 0, 1 passed.
+WSL, ABI 1.26/codegen 34: exit 0, 1 passed.
+WSL, ABI 1.25/codegen 34: exit 0, 1 passed.
+WSL, ABI 1.25/codegen 33: exit 0, 1 passed.
+The ABI and codegen constants were changed only in isolated comparison sources and restored after the runs.
+WSL initially lacked the locked rusqlite index. A scratch Cargo home was seeded with 98 checksum-verified crate files and 96 index entries from local caches. Captures used --offline --locked.
+
+Windows and WSL public artifacts matched byte-for-byte, as did their respective same-name XARs.
+ABI 1.25/codegen 33 controls matched all 12 historical outputs per platform byte-for-byte.
+ABI 1.25/codegen 34 controls matched the standalone historical files and embedded xiaoc bytes. Archive generator_version and cache codegen_version/request_key reflected codegen 34.
+The new Windows fixture path control changed only request_key relative to the original path.
+XAR member SHA-256 and ZIP CRC32 verified. Cache object digests matched embedded xiaoc.
+
+Path, old and new sizes, delta classification, new SHA-256
+plain.bytecode ABI offset 8
+plain.xiaoc instruction checksum, ABI offsets (452, 792)
+plain-project/cache/objects/xiaoc/sha256/8e/8e566549c88e5f24921ff0d83bb30ec9fa0c8132020653602e537c4dc5e87d8c.xiaoc -> embedded xiaoc sha256 4b7935423fd59b2f1be52f12adb2d9a3d6243e5b7c990ba4923750317af88e99
+plain Windows moved fixture key differs: True
+table.bytecode ABI offset 8
+table.xiaoc instruction checksum, ABI offsets (452, 848)
+table-project/cache/objects/xiaoc/sha256/73/73198298f349085c01f5052e4f6971cb8f650c6849ba50ddb1a4f45aa48f653a.xiaoc -> embedded xiaoc sha256 92f16bfd9f4bf500d2f9f09ca19d2105a86adb8f4f2e10db9304ca3a2686e4e0
+table Windows moved fixture key differs: True
+plain-project/main.xiao 49 -> 49 identical 2f31974cb31070f42142e3264b994ca7d11d3fb3eaec95f72316e8baf73b4e88
+plain.bytecode 618 -> 618 ABI difference 7c938a98620055518c99303c440c5fbb174797de9b428d0f9762c8b1c9014442
+plain.ir.json 5623 -> 5623 identical 544abd1243412e2f5859da9778e7b78d869b0a2d2d191d372f0744196087165d
+plain.tac.txt 5701 -> 5701 ABI difference 6656c0b0e2c1a513b4a27589d4e1dafe52fbba00c0da4b4fa1ef7ff3dd3625d6
+plain.xiaoc 1860 -> 1860 ABI difference 92a33eccdab1118e41f96bf16d4ed776125d4557ddc09e97e9428cc4390c41db
+posix/plain.cache-index.pb 162 -> 162 ABI/generator difference 280a657c563667a60ff5593cd8dad8c29f20ef918e27166086e34801097c8ced
+posix/plain.xar 1486 -> 1489 ABI/generator difference 1bd375c2bc461cd0909aa2d6564761c03c244f44111362e4e0def44891ebea93
+posix/table.cache-index.pb 162 -> 162 ABI/generator difference 4b6ef56672c3d1396fb9d56d827a3c1ff08e4722e683d9765dc0c30ac3fb0a12
+posix/table.xar 1727 -> 1722 ABI/generator difference 07c65e304aa71ac38d3b18405335b7143bbb06ddf03d7ff0f0eb50f5713c00a2
+table-project/main.xiao 57 -> 57 identical b3409a1840db1d33b23919badf8b06ea6d459cd53bfbe4c0be5546ecc04ec876
+table.bytecode 1157 -> 1157 ABI difference 1f026a92203f24a9b0cb4faa8a2f182e09dd30bde677bb5f4603f08f635da821
+table.ir.json 7385 -> 7385 identical 223b4657db814d7b0207d772f0e5bb9d22fb7e43b355227a0d27a082575f8bdf
+table.tac.txt 8678 -> 8678 ABI difference e1b07f1e82b047a61ca83852aa9f0b00e032a3be83d5c294ab90af8b6055e49a
+table.xiaoc 2508 -> 2508 ABI difference b8277aad19a2ba3a213fa0875200332375861937f47d868b69a68adfcf573462
+windows/plain.cache-index.pb 162 -> 162 ABI/generator difference d4820d7d5c96e0e166e038bafcc92b967ff2db9ee318181334a61a72b860116c
+windows/plain.xar 1486 -> 1489 ABI/generator difference 1bd375c2bc461cd0909aa2d6564761c03c244f44111362e4e0def44891ebea93
+windows/table.cache-index.pb 162 -> 162 ABI/generator difference b1656bb79b7f1dddb073a09d505a9ab8eb352d9d3428c8897c450fb50283a596
+windows/table.xar 1727 -> 1722 ABI/generator difference 07c65e304aa71ac38d3b18405335b7143bbb06ddf03d7ff0f0eb50f5713c00a2
+
+
+Verification in the worktree on Windows and WSL (Rust 1.96.0, RUST_TEST_THREADS=4)
+cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-driver --test label_fhook_baseline
+Windows and WSL: exit 0, 1 passed each. Final capture.rs independently reproduced all 12 artifacts on each host.
+WSL validation used its own Cargo target after the initial reuse of the audit target produced stale ABI 1.25 output.
+
+cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-driver --test label_fhook_native
+Windows and WSL: exit 0, 1 passed and 5 ignored each.
+Additional toolchain-backed run in isolated copies, same command with -- --ignored: exit 101, 4 passed and 1 failed on each host.
+The first mismatch in native_default_off_baseline is scalar.ll in both cases. Its only byte difference is the ABI minor operand of xiao_runtime_abi_is_compatible (25 to 26).

@@ -31,11 +31,10 @@ pub(super) fn static_module_binding(
                 (item.binding_module != item.module).then_some(short),
             )
         }
-        (Some(selected), "stdlib") => (
-            static_module_identity(&format!("stdlib.{}", selected.text))?,
+        (Some(selected), namespace) => (
+            static_module_identity(&format!("{namespace}.{}", selected.text))?,
             None,
         ),
-        _ => return None,
     };
     modules
         .iter()
@@ -46,14 +45,19 @@ pub(super) fn static_module_binding(
 /// 提取模块别名或根命名空间成员的源码路径。
 pub(super) fn static_module_reference(
     expression: &IrExpression,
-) -> Option<(&xiao_ir::IrName, Option<&str>)> {
+) -> Option<(&xiao_ir::IrName, Option<String>)> {
     match &expression.kind {
         IrExpressionKind::Name { name } => Some((name, None)),
         IrExpressionKind::Member { object, member } => {
-            let (name, None) = static_module_reference(object)? else {
-                return None;
+            let (name, prefix) = static_module_reference(object)?;
+            let path = if let Some(mut prefix) = prefix {
+                prefix.push('.');
+                prefix.push_str(&member.text);
+                prefix
+            } else {
+                member.text.clone()
             };
-            Some((name, Some(&member.text)))
+            Some((name, Some(path)))
         }
         IrExpressionKind::Group { expression } => static_module_reference(expression),
         _ => None,

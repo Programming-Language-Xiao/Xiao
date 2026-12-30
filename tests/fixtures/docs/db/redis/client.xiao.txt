@@ -1,0 +1,26 @@
+import std.db.redis as redis
+from std.args import argv
+
+port = int(lfloat(argv()[0]))
+conn = redis.connect_local("127.0.0.1", port, 0, 2000)
+try
+    saved = redis.command(conn, "SET", [[107, 0], []], 1000)
+    redis.result_close(saved)
+    result = redis.command(conn, "GET", [[107, 0]], 1000)
+    try
+        print(redis.kind(result, 0))
+        print(len(redis.fetch_bytes(result, 0)))
+    finally
+        redis.result_close(result)
+    deleted = redis.command(conn, "DEL", [[107, 0]], 1000)
+    try
+        print(redis.fetch_int(deleted, 0))
+    finally
+        redis.result_close(deleted)
+    missing = redis.command(conn, "GET", [[107, 0]], 1000)
+    try
+        print(redis.kind(missing, 0))
+    finally
+        redis.result_close(missing)
+finally
+    redis.close(conn)

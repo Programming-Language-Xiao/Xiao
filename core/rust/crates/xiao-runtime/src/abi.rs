@@ -418,8 +418,22 @@ fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
                 | RuntimeTypeTag::TlsSession
                 | RuntimeTypeTag::HttpClient
                 | RuntimeTypeTag::HttpResponse
+                | RuntimeTypeTag::RedisConnection
+                | RuntimeTypeTag::RedisResult
                 | RuntimeTypeTag::HttpServer
+                | RuntimeTypeTag::MysqlConn
+                | RuntimeTypeTag::MysqlStmt
+                | RuntimeTypeTag::MysqlTx
+                | RuntimeTypeTag::MysqlResult
                 | RuntimeTypeTag::HttpRequest
+                | RuntimeTypeTag::SqliteConn
+                | RuntimeTypeTag::SqliteStmt
+                | RuntimeTypeTag::SqliteTx
+                | RuntimeTypeTag::SqliteResult
+                | RuntimeTypeTag::PostgresConn
+                | RuntimeTypeTag::PostgresTx
+                | RuntimeTypeTag::PostgresStmt
+                | RuntimeTypeTag::PostgresResult
         )
         .then(std::process::id),
         thread_local_data: matches!(
@@ -434,8 +448,22 @@ fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
                 | RuntimeTypeTag::TlsSession
                 | RuntimeTypeTag::HttpClient
                 | RuntimeTypeTag::HttpResponse
+                | RuntimeTypeTag::RedisConnection
+                | RuntimeTypeTag::RedisResult
                 | RuntimeTypeTag::HttpServer
+                | RuntimeTypeTag::MysqlConn
+                | RuntimeTypeTag::MysqlStmt
+                | RuntimeTypeTag::MysqlTx
+                | RuntimeTypeTag::MysqlResult
                 | RuntimeTypeTag::HttpRequest
+                | RuntimeTypeTag::SqliteConn
+                | RuntimeTypeTag::SqliteStmt
+                | RuntimeTypeTag::SqliteTx
+                | RuntimeTypeTag::SqliteResult
+                | RuntimeTypeTag::PostgresConn
+                | RuntimeTypeTag::PostgresTx
+                | RuntimeTypeTag::PostgresStmt
+                | RuntimeTypeTag::PostgresResult
         ),
         inners: RefCell::new(inners),
     }
@@ -846,8 +874,22 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         | RuntimeValue::TlsSession(_)
         | RuntimeValue::HttpClient(_)
         | RuntimeValue::HttpResponse(_)
+        | RuntimeValue::RedisConnection(_)
+        | RuntimeValue::RedisResult(_)
         | RuntimeValue::HttpServer(_)
-        | RuntimeValue::HttpRequest(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
+        | RuntimeValue::HttpRequest(_)
+        | RuntimeValue::SqliteConn(_)
+        | RuntimeValue::SqliteStmt(_)
+        | RuntimeValue::SqliteTx(_)
+        | RuntimeValue::SqliteResult(_)
+        | RuntimeValue::PostgresConn(_)
+        | RuntimeValue::PostgresTx(_)
+        | RuntimeValue::PostgresStmt(_)
+        | RuntimeValue::PostgresResult(_)
+        | RuntimeValue::MysqlConn(_)
+        | RuntimeValue::MysqlStmt(_)
+        | RuntimeValue::MysqlTx(_)
+        | RuntimeValue::MysqlResult(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
     }
 }
 
@@ -951,8 +993,22 @@ fn release_value_slot(value: &mut XiaoValue) {
         | XiaoValueTag::TlsSession
         | XiaoValueTag::HttpClient
         | XiaoValueTag::HttpResponse
+        | XiaoValueTag::RedisConnection
+        | XiaoValueTag::RedisResult
         | XiaoValueTag::HttpServer
-        | XiaoValueTag::HttpRequest => xiao_runtime_release(unsafe { value.payload.handle }),
+        | XiaoValueTag::HttpRequest
+        | XiaoValueTag::SqliteConn
+        | XiaoValueTag::SqliteStmt
+        | XiaoValueTag::SqliteTx
+        | XiaoValueTag::SqliteResult
+        | XiaoValueTag::PostgresConn
+        | XiaoValueTag::PostgresTx
+        | XiaoValueTag::PostgresStmt
+        | XiaoValueTag::PostgresResult
+        | XiaoValueTag::MysqlConn
+        | XiaoValueTag::MysqlStmt
+        | XiaoValueTag::MysqlTx
+        | XiaoValueTag::MysqlResult => xiao_runtime_release(unsafe { value.payload.handle }),
         XiaoValueTag::Concurrency => {
             abi_concurrency::release_handle(unsafe { value.payload.handle }.cast())
         }
@@ -1884,8 +1940,22 @@ pub extern "C" fn xiao_runtime_value_copy(value: *const XiaoValue, out: *mut Xia
         | XiaoValueTag::TlsSession
         | XiaoValueTag::HttpClient
         | XiaoValueTag::HttpResponse
+        | XiaoValueTag::RedisConnection
+        | XiaoValueTag::RedisResult
         | XiaoValueTag::HttpServer
-        | XiaoValueTag::HttpRequest => {
+        | XiaoValueTag::HttpRequest
+        | XiaoValueTag::SqliteConn
+        | XiaoValueTag::SqliteStmt
+        | XiaoValueTag::SqliteTx
+        | XiaoValueTag::SqliteResult
+        | XiaoValueTag::PostgresConn
+        | XiaoValueTag::PostgresTx
+        | XiaoValueTag::PostgresStmt
+        | XiaoValueTag::PostgresResult
+        | XiaoValueTag::MysqlConn
+        | XiaoValueTag::MysqlStmt
+        | XiaoValueTag::MysqlTx
+        | XiaoValueTag::MysqlResult => {
             let handle = unsafe { value.payload.handle };
             if let Err(status) = unsafe {
                 abi_value_validation::validate_structure(value, false)
@@ -1979,8 +2049,22 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         | XiaoValueTag::TlsSession
         | XiaoValueTag::HttpClient
         | XiaoValueTag::HttpResponse
+        | XiaoValueTag::RedisConnection
+        | XiaoValueTag::RedisResult
         | XiaoValueTag::HttpServer
+        | XiaoValueTag::MysqlConn
+        | XiaoValueTag::MysqlStmt
+        | XiaoValueTag::MysqlTx
+        | XiaoValueTag::MysqlResult
         | XiaoValueTag::HttpRequest
+        | XiaoValueTag::SqliteConn
+        | XiaoValueTag::SqliteStmt
+        | XiaoValueTag::SqliteTx
+        | XiaoValueTag::SqliteResult
+        | XiaoValueTag::PostgresConn
+        | XiaoValueTag::PostgresTx
+        | XiaoValueTag::PostgresStmt
+        | XiaoValueTag::PostgresResult
         | XiaoValueTag::ExternalResource => {
             xiao_runtime_release(unsafe { value.payload.handle });
             true

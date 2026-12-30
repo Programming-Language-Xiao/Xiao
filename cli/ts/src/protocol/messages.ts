@@ -67,12 +67,16 @@ export interface RunArguments {
 export const DEFAULT_CAPABILITY_MASK = 0x7f;
 /** 授权访问单次运行的环境快照。 */
 export const CAPABILITY_ENVIRONMENT = 1 << 7;
+/** Grants cryptographic operations to the request. */
+export const CAPABILITY_CRYPTO = 1 << 8;
+/** Grants database operations to the request. */
+export const CAPABILITY_DATABASE = 1 << 9;
 
 /** VM 请求的冻结运行选项。 */
 export interface RunOptions {
   /** 可选运行参数快照。 */
   arguments?: RunArguments;
-  /** 省略时使用 `0x7F`。环境访问需要显式授予位 7。 */
+  /** 省略时使用 `0x7F`。环境、密码和数据库访问需显式授权。 */
   capabilities?: number;
   max_call_depth: number;
   event_capacity: number;

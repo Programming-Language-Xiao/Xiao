@@ -662,11 +662,11 @@ impl<'source> Parser<'source> {
                 return None;
             };
             let _ = self.expect_delimiter(TokenKind::RightBracket, open.span());
-            // HTTP 头使用固定的二维字符串类型。
+            // HTTP 头和 Redis 参数分别使用固定的二维字符串和整数类型。
             let unsupported = match &element {
                 FunctionTypeAnnotation::Array(inner) => !matches!(
                     inner.as_ref(),
-                    FunctionTypeAnnotation::Scalar(ScalarType::Str)
+                    FunctionTypeAnnotation::Scalar(ScalarType::Str | ScalarType::Int)
                 ),
                 FunctionTypeAnnotation::Set(_) => true,
                 _ => false,
@@ -676,7 +676,7 @@ impl<'source> Parser<'source> {
                     INVALID_FUNCTION_TYPE_CODE,
                     "x04.parse.invalid_array_element_type",
                     open.span(),
-                    "本批数组注解不支持嵌套数组或集合元素类型".to_owned(),
+                    "数组注解仅支持二维 str 或 int，且不支持集合元素类型".to_owned(),
                 );
                 return None;
             }
@@ -971,8 +971,22 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::TlsSession
                 | FunctionTypeAnnotation::HttpClient
                 | FunctionTypeAnnotation::HttpResponse
+                | FunctionTypeAnnotation::RedisConnection
+                | FunctionTypeAnnotation::RedisResult
                 | FunctionTypeAnnotation::HttpServer
+                | FunctionTypeAnnotation::MysqlConn
+                | FunctionTypeAnnotation::MysqlStmt
+                | FunctionTypeAnnotation::MysqlTx
+                | FunctionTypeAnnotation::MysqlResult
                 | FunctionTypeAnnotation::HttpRequest
+                | FunctionTypeAnnotation::SqliteConn
+                | FunctionTypeAnnotation::SqliteStmt
+                | FunctionTypeAnnotation::SqliteTx
+                | FunctionTypeAnnotation::SqliteResult
+                | FunctionTypeAnnotation::PostgresConn
+                | FunctionTypeAnnotation::PostgresTx
+                | FunctionTypeAnnotation::PostgresStmt
+                | FunctionTypeAnnotation::PostgresResult
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1017,8 +1031,22 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::TlsSession
                 | FunctionTypeAnnotation::HttpClient
                 | FunctionTypeAnnotation::HttpResponse
+                | FunctionTypeAnnotation::RedisConnection
+                | FunctionTypeAnnotation::RedisResult
                 | FunctionTypeAnnotation::HttpServer
+                | FunctionTypeAnnotation::MysqlConn
+                | FunctionTypeAnnotation::MysqlStmt
+                | FunctionTypeAnnotation::MysqlTx
+                | FunctionTypeAnnotation::MysqlResult
                 | FunctionTypeAnnotation::HttpRequest
+                | FunctionTypeAnnotation::SqliteConn
+                | FunctionTypeAnnotation::SqliteStmt
+                | FunctionTypeAnnotation::SqliteTx
+                | FunctionTypeAnnotation::SqliteResult
+                | FunctionTypeAnnotation::PostgresConn
+                | FunctionTypeAnnotation::PostgresTx
+                | FunctionTypeAnnotation::PostgresStmt
+                | FunctionTypeAnnotation::PostgresResult
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1041,8 +1069,22 @@ impl<'source> Parser<'source> {
             | FunctionTypeAnnotation::TlsSession
             | FunctionTypeAnnotation::HttpClient
             | FunctionTypeAnnotation::HttpResponse
+            | FunctionTypeAnnotation::RedisConnection
+            | FunctionTypeAnnotation::RedisResult
             | FunctionTypeAnnotation::HttpServer
+            | FunctionTypeAnnotation::MysqlConn
+            | FunctionTypeAnnotation::MysqlStmt
+            | FunctionTypeAnnotation::MysqlTx
+            | FunctionTypeAnnotation::MysqlResult
             | FunctionTypeAnnotation::HttpRequest
+            | FunctionTypeAnnotation::SqliteConn
+            | FunctionTypeAnnotation::SqliteStmt
+            | FunctionTypeAnnotation::SqliteTx
+            | FunctionTypeAnnotation::SqliteResult
+            | FunctionTypeAnnotation::PostgresConn
+            | FunctionTypeAnnotation::PostgresTx
+            | FunctionTypeAnnotation::PostgresStmt
+            | FunctionTypeAnnotation::PostgresResult
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

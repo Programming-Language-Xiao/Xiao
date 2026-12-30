@@ -7,7 +7,7 @@ import { findProjectConfig, writeConfigValue, type ConfigEditorOptions } from ".
 import { resolveEffectiveLocale, type LocaleContext } from "../config/locale.ts";
 import { resolveOptimization } from "../config/optimization.ts";
 import { ProtocolClient, type CoreClientOptions } from "../protocol/client.ts";
-import { CAPABILITY_ENVIRONMENT, DEFAULT_CAPABILITY_MASK, type ToolchainSpec } from "../protocol/messages.ts";
+import { CAPABILITY_CRYPTO, CAPABILITY_DATABASE, CAPABILITY_ENVIRONMENT, DEFAULT_CAPABILITY_MASK, type ToolchainSpec } from "../protocol/messages.ts";
 import { renderCliError, renderProtocolResponse, CLI_EXIT_CODES, type DiagnosticRenderOptions, type RenderedDiagnostic } from "../diagnostics/render.ts";
 import { helpText as parserHelpText, type ParsedCommand } from "./parser.ts";
 import { discoverProjectTests, testModuleName } from "./test-discovery.ts";
@@ -225,6 +225,7 @@ async function executeTest(command: Extract<ParsedCommand, { kind: "test" }>, co
       },
     });
     const result = await client.testSources(sources, {
+      capabilities: requestedCapabilities(command),
       timeoutMs: command.timeoutMs ?? null,
       optimizationLevel: normalizedOptimization.level,
       signal: context.signal,
@@ -241,9 +242,12 @@ export function helpText(locale?: LocaleContext["tag"]): string {
   return parserHelpText(locale);
 }
 
-/** 仅在命令请求环境访问时覆盖核心的默认能力掩码。 */
-function requestedCapabilities(allowEnvironment: boolean): number | undefined {
-  return allowEnvironment ? DEFAULT_CAPABILITY_MASK | CAPABILITY_ENVIRONMENT : undefined;
+/** 仅在命令显式请求额外能力时覆盖核心的默认掩码。 */
+function requestedCapabilities(command: { allowEnvironment?: boolean; allowDatabase?: boolean; allowCrypto?: boolean }): number | undefined {
+  const grant = (command.allowEnvironment ? CAPABILITY_ENVIRONMENT : 0)
+    | (command.allowDatabase ? CAPABILITY_DATABASE : 0)
+    | (command.allowCrypto ? CAPABILITY_CRYPTO : 0);
+  return grant ? DEFAULT_CAPABILITY_MASK | grant : undefined;
 }
 
 /** 读取源码并通过协议客户端执行 `run`。 */
@@ -281,7 +285,7 @@ async function executeRun(command: Extract<ParsedCommand, { kind: "run" }>, cont
       spawnProcess: context.spawnProcess,
     });
     const result = await client.runSource(source, {
-      capabilities: requestedCapabilities(command.allowEnvironment),
+      capabilities: requestedCapabilities(command),
       arguments: snapshotForRun(command.file, command.applicationArguments ?? []),
       path,
       module: moduleFromPath(path),
@@ -334,7 +338,7 @@ async function executeXiaoc(command: Extract<ParsedCommand, { kind: "run" }>, co
       spawnProcess: context.spawnProcess,
     });
     const result = await client.runXiaoc(path, {
-      capabilities: requestedCapabilities(command.allowEnvironment),
+      capabilities: requestedCapabilities(command),
       arguments: snapshotForRun(command.file, command.applicationArguments ?? []),
       debug: command.options.debug,
       diagnostics: normalizedOptimization.config.diagnostics,
@@ -376,7 +380,7 @@ async function executeArchive(command: Extract<ParsedCommand, { kind: "xar" }>, 
       spawnProcess: context.spawnProcess,
     });
     const result = await client.runArchive(path, {
-      capabilities: requestedCapabilities(command.allowEnvironment),
+      capabilities: requestedCapabilities(command),
       arguments: snapshotForRun(command.file, command.applicationArguments ?? []),
       optimizationLevel: normalizedOptimization.level,
       debug: command.options.debug,
@@ -444,7 +448,7 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
       spawnProcess: context.spawnProcess,
     });
     const result = await client.buildSource(source, {
-      capabilities: requestedCapabilities(command.allowEnvironment),
+      capabilities: requestedCapabilities(command),
       path,
       module: moduleFromPath(path),
       optimizationLevel: normalizedOptimization.level,

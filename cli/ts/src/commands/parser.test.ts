@@ -75,13 +75,23 @@ describe("xiao 命令解析", () => {
     }
   });
 
+  test("各入口解析独立的数据库和密码授权", () => {
+    expect(parseArguments(["test", "--allow-database"])).toMatchObject({ kind: "test", allowDatabase: true });
+    expect(parseArguments(["build", "main.xiao", "--allow-crypto"])).toMatchObject({ kind: "build", allowCrypto: true });
+    expect(parseArguments(["main.xiao", "--allow-database", "--allow-crypto"])).toMatchObject({ kind: "run", allowDatabase: true, allowCrypto: true });
+    expect(() => parseArguments(["build", "-xar", "main.xiao", "--allow-database"])).toThrow(CliArgumentError);
+  });
+
   test("单行 REPL 与多行文件入口互不混淆", () => {
     expect(parseArguments([]).kind).toBe("repl");
     expect(parseArguments(["--inLF"])).toMatchObject({ kind: "repl", multiline: true });
     expect(parseArguments(["--inLF", "file.xiao"])).toMatchObject({ kind: "repl", multiline: true, file: "file.xiao" });
     expect(() => parseArguments(["--inLF", "file.txt"])).toThrow("X11-CLI-SAVE-001");
     expect(() => parseArguments(["--inLF", "a.xiao", "b.xiao"])).toThrow(CliArgumentError);
-    expect(parseArguments(["test"]).kind).toBe("test");
+    expect(parseArguments(["test"])).toMatchObject({ kind: "test", allowDatabase: false });
+    expect(parseArguments(["test", "--allow-database", "./project"])).toMatchObject({
+      kind: "test", allowDatabase: true, project: "./project",
+    });
     expect(parseArguments(["build", "main.xiao"]).kind).toBe("build");
     expect(parseArguments(["-debug"]).kind).toBe("repl");
   });

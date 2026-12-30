@@ -640,10 +640,38 @@ pub enum RuntimeValue {
     HttpClient(crate::component_support::ComponentHandle),
     /// 当前请求内的 HttpResponse 句柄。
     HttpResponse(crate::component_support::ComponentHandle),
+    /// 请求内单节点 Redis 连接。
+    RedisConnection(crate::component_support::ComponentHandle),
+    /// 独立物化的 Redis 结果。
+    RedisResult(crate::component_support::ComponentHandle),
     /// 当前请求内的 HttpServer 句柄。
     HttpServer(crate::component_support::ComponentHandle),
     /// 当前请求内的 HttpRequest 句柄。
     HttpRequest(crate::component_support::ComponentHandle),
+    /// Request-local `SqliteConn` handle.
+    SqliteConn(crate::component_support::ComponentHandle),
+    /// Request-local `SqliteStmt` handle.
+    SqliteStmt(crate::component_support::ComponentHandle),
+    /// Request-local `SqliteTx` handle.
+    SqliteTx(crate::component_support::ComponentHandle),
+    /// Request-local `SqliteResult` handle.
+    SqliteResult(crate::component_support::ComponentHandle),
+    /// Request-local PostgresConn handle.
+    PostgresConn(crate::component_support::ComponentHandle),
+    /// Request-local PostgresTx handle.
+    PostgresTx(crate::component_support::ComponentHandle),
+    /// Request-local PostgresStmt handle.
+    PostgresStmt(crate::component_support::ComponentHandle),
+    /// Request-local PostgresResult handle.
+    PostgresResult(crate::component_support::ComponentHandle),
+    /// Request-local MysqlConn handle.
+    MysqlConn(crate::component_support::ComponentHandle),
+    /// Request-local MysqlStmt handle.
+    MysqlStmt(crate::component_support::ComponentHandle),
+    /// Request-local MysqlTx handle.
+    MysqlTx(crate::component_support::ComponentHandle),
+    /// Request-local MysqlResult handle.
+    MysqlResult(crate::component_support::ComponentHandle),
     /// 空值。
     None,
 }
@@ -753,8 +781,22 @@ impl std::hash::Hash for RuntimeValue {
             | Self::TlsSession(_)
             | Self::HttpClient(_)
             | Self::HttpResponse(_)
+            | Self::RedisConnection(_)
+            | Self::RedisResult(_)
             | Self::HttpServer(_)
+            | Self::MysqlConn(_)
+            | Self::MysqlStmt(_)
+            | Self::MysqlTx(_)
+            | Self::MysqlResult(_)
             | Self::HttpRequest(_)
+            | Self::SqliteConn(_)
+            | Self::SqliteStmt(_)
+            | Self::SqliteTx(_)
+            | Self::SqliteResult(_)
+            | Self::PostgresConn(_)
+            | Self::PostgresTx(_)
+            | Self::PostgresStmt(_)
+            | Self::PostgresResult(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -776,8 +818,22 @@ impl RuntimeValue {
                 | Self::TlsSession(_)
                 | Self::HttpClient(_)
                 | Self::HttpResponse(_)
+                | Self::RedisConnection(_)
+                | Self::RedisResult(_)
                 | Self::HttpServer(_)
+                | Self::MysqlConn(_)
+                | Self::MysqlStmt(_)
+                | Self::MysqlTx(_)
+                | Self::MysqlResult(_)
                 | Self::HttpRequest(_)
+                | Self::SqliteConn(_)
+                | Self::SqliteStmt(_)
+                | Self::SqliteTx(_)
+                | Self::SqliteResult(_)
+                | Self::PostgresConn(_)
+                | Self::PostgresTx(_)
+                | Self::PostgresStmt(_)
+                | Self::PostgresResult(_)
         )
     }
 
@@ -798,8 +854,22 @@ impl RuntimeValue {
                 self,
                 Self::HttpClient(_)
                     | Self::HttpResponse(_)
+                    | Self::RedisConnection(_)
+                    | Self::RedisResult(_)
                     | Self::HttpServer(_)
+                    | Self::MysqlConn(_)
+                    | Self::MysqlStmt(_)
+                    | Self::MysqlTx(_)
+                    | Self::MysqlResult(_)
                     | Self::HttpRequest(_)
+                    | Self::SqliteConn(_)
+                    | Self::SqliteStmt(_)
+                    | Self::SqliteTx(_)
+                    | Self::SqliteResult(_)
+                    | Self::PostgresConn(_)
+                    | Self::PostgresTx(_)
+                    | Self::PostgresStmt(_)
+                    | Self::PostgresResult(_)
             )
     }
 
@@ -843,8 +913,22 @@ impl RuntimeValue {
             | Self::TlsSession(_)
             | Self::HttpClient(_)
             | Self::HttpResponse(_)
+            | Self::RedisConnection(_)
+            | Self::RedisResult(_)
             | Self::HttpServer(_)
-            | Self::HttpRequest(_) => {
+            | Self::HttpRequest(_)
+            | Self::SqliteConn(_)
+            | Self::SqliteStmt(_)
+            | Self::SqliteTx(_)
+            | Self::SqliteResult(_)
+            | Self::PostgresConn(_)
+            | Self::PostgresTx(_)
+            | Self::PostgresStmt(_)
+            | Self::PostgresResult(_)
+            | Self::MysqlConn(_)
+            | Self::MysqlStmt(_)
+            | Self::MysqlTx(_)
+            | Self::MysqlResult(_) => {
                 return Err(RuntimeError::type_mismatch("可显示值", self.type_name()));
             }
             Self::Table(_)
@@ -891,8 +975,22 @@ impl RuntimeValue {
             | Self::TlsSession(_)
             | Self::HttpClient(_)
             | Self::HttpResponse(_)
+            | Self::RedisConnection(_)
+            | Self::RedisResult(_)
             | Self::HttpServer(_)
+            | Self::MysqlConn(_)
+            | Self::MysqlStmt(_)
+            | Self::MysqlTx(_)
+            | Self::MysqlResult(_)
             | Self::HttpRequest(_)
+            | Self::SqliteConn(_)
+            | Self::SqliteStmt(_)
+            | Self::SqliteTx(_)
+            | Self::SqliteResult(_)
+            | Self::PostgresConn(_)
+            | Self::PostgresTx(_)
+            | Self::PostgresStmt(_)
+            | Self::PostgresResult(_)
             | Self::None => return None,
         })
     }
@@ -914,8 +1012,22 @@ impl RuntimeValue {
             Self::TlsSession(_) => "TlsSession".to_owned(),
             Self::HttpClient(_) => "HttpClient".to_owned(),
             Self::HttpResponse(_) => "HttpResponse".to_owned(),
+            Self::RedisConnection(_) => "RedisConnection".to_owned(),
+            Self::RedisResult(_) => "RedisResult".to_owned(),
             Self::HttpServer(_) => "HttpServer".to_owned(),
             Self::HttpRequest(_) => "HttpRequest".to_owned(),
+            Self::SqliteConn(_) => "SqliteConn".to_owned(),
+            Self::SqliteStmt(_) => "SqliteStmt".to_owned(),
+            Self::SqliteTx(_) => "SqliteTx".to_owned(),
+            Self::SqliteResult(_) => "SqliteResult".to_owned(),
+            Self::PostgresConn(_) => "PostgresConn".to_owned(),
+            Self::PostgresTx(_) => "PostgresTx".to_owned(),
+            Self::PostgresStmt(_) => "PostgresStmt".to_owned(),
+            Self::PostgresResult(_) => "PostgresResult".to_owned(),
+            Self::MysqlConn(_) => "MysqlConn".to_owned(),
+            Self::MysqlStmt(_) => "MysqlStmt".to_owned(),
+            Self::MysqlTx(_) => "MysqlTx".to_owned(),
+            Self::MysqlResult(_) => "MysqlResult".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

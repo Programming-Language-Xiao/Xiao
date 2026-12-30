@@ -870,26 +870,24 @@ fn cache_xiaoc(
     let mut metadata = XiaocMetadata::new(request.resolved_module_name()).with_source_digest(
         Digest256::of_bytes(request.frontend.source.text().as_bytes()).as_hex(),
     );
-    let http = if xiao_codegen_llvm::program_imports_http(ir) {
+    let components = if xiao_codegen_llvm::program_imports_runtime_component(ir) {
         let mut frontend = request.frontend.clone();
         frontend.context.external_standard_library = true;
-        let closure = crate::archive_closure::collect_archive_closure(frontend).ok()?;
-        closure
-            .http_requirements()
-            .map(|mask| (mask, closure.stdlib_modules))
+        Some(crate::archive_closure::collect_archive_closure(frontend).ok()?)
     } else {
         None
     };
     metadata.dependencies = crate::data_dependencies::from_program(
         ir,
         program,
-        http.as_ref().map(|(_, modules)| modules),
+        components.as_ref().map(|closure| &closure.stdlib_modules),
     );
-    if let Some((mask, _)) = http {
+    if let Some((mask, dependencies)) =
+        components.and_then(|closure| closure.component_requirements())
+    {
         metadata.set_required_capabilities(mask);
-        metadata
-            .dependencies
-            .push(xiao_codegen_llvm::http_dependency_fingerprint());
+        metadata.dependencies.extend(dependencies);
+        metadata.dependencies.sort_unstable();
     }
     if let Some(fingerprint) = optimization_fingerprint {
         metadata = metadata.with_optimization_fingerprint(fingerprint);

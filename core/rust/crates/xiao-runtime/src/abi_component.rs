@@ -26,6 +26,11 @@ impl Run {
         requested & self.0.as_ref().map_or(u64::MAX, |entry| entry.capabilities)
     }
 
+    /// Require a controlled entry grant before enabling a component capability.
+    pub fn scoped_capabilities(&self, requested: u64) -> u64 {
+        requested & self.0.as_ref().map_or(0, |entry| entry.capabilities)
+    }
+
     /// 返回映射到宿主单调钟的运行期限。
     pub fn deadline(&self) -> Option<Instant> {
         self.0
@@ -49,16 +54,29 @@ pub fn context<T: Any + Clone>(
     create: impl FnOnce(Arc<TimeContext>) -> T,
     checkpoint: fn(&dyn Any) -> RuntimeResult<()>,
 ) -> T {
+    request_context(|| create(current_clock()), checkpoint)
+}
+
+/// Borrow the native clock from an authorized component operation.
+pub fn current_clock() -> Arc<TimeContext> {
+    abi_time::current_clock()
+}
+
+/// Register a component without obtaining a clock during input validation.
+pub fn request_context<T: Any + Clone>(
+    create: impl FnOnce() -> T,
+    checkpoint: fn(&dyn Any) -> RuntimeResult<()>,
+) -> T {
     abi_env::ENTRY_COMPONENT.with_borrow_mut(|scope| {
-        scope
-            .get_or_insert_with(|| abi_env::ComponentEntry {
-                context: Box::new(create(abi_time::current_clock())),
-                checkpoint,
-            })
-            .context
-            .downcast_ref::<T>()
-            .expect("原生线程的组件请求")
-            .clone()
+        if let Some(current) = scope.iter().find_map(|e| e.context.downcast_ref::<T>()) {
+            return current.clone();
+        }
+        let current = create();
+        scope.push(abi_env::ComponentEntry {
+            context: Box::new(current.clone()),
+            checkpoint,
+        });
+        current
     })
 }
 
@@ -95,6 +113,10 @@ pub mod testing {
     /// 进入与外层请求隔离的原生作用域。
     pub fn enter_scope() -> impl Drop {
         abi_env::enter_environment(None)
+    }
+    /// Install a native request with an explicit authorization mask.
+    pub fn enter_scope_with_capabilities(capabilities: u64) -> impl Drop {
+        abi_env::enter_test_environment(capabilities)
     }
 
     /// 使用通用路径构造测试拥有槽。

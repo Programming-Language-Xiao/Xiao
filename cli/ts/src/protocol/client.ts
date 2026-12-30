@@ -241,6 +241,8 @@ export interface SourceTestOptions {
   runtimeVersion?: string;
   /** 每个测试用例的驱动器期限（毫秒）。 */
   timeoutMs?: number | null;
+  /** 传递给每个测试用例的授权掩码。 */
+  capabilities?: number;
   /** VM 调用深度。 */
   maxCallDepth?: number;
   /** 18A 归一化的优化级别。 */
@@ -524,6 +526,7 @@ export class ProtocolClient {
         return { module: source.module ?? moduleName(path), path, text: source.text };
       }),
       options: {
+        ...(options.capabilities === undefined ? {} : { capabilities: options.capabilities }),
         max_call_depth: options.maxCallDepth ?? 1024,
         event_capacity: options.eventCapacity ?? 256,
         timeout_ms: options.timeoutMs ?? null,

@@ -7,14 +7,14 @@
 公开签名以 [stdlib/websocket.xiao](../../stdlib/websocket.xiao) 为准，见[双导入教程](../UseDocs/library/websocket.md)。只有 `std.websocket`、`stdlib.websocket` 两种标准导入身份，不增加内建短名或普通包依赖。`receive` 一次返回一个 `[int]` 事件，首元素为 1/2/8/9/10，后接载荷。无字符串隐式转码、无依赖宿主回调的后台事件。
 
 - 复用 `HttpClient` 的静态限制、TAC 表示及 ABI 值槽。`Token::Websocket` 与普通 `Token::Client` 运行时互斥，误用为 `X06-RUNTIME-002`。同一代别名共享状态；跨线程和 VM transfer 拒绝 `X06-RUNTIME-010`，异请求或已关闭为 `X06-RUNTIME-025`。不允许容器、闭包捕获、日志或比较。单线程同步调用，检查点可重入但不能在同一连接重叠操作（`HTTP_STATE`）。
-- 新增私有 intrinsic 256 到 261，顺序为 `connect`、`send_text`、`send_binary`、`ping`、`receive`、`close`。不占用 179（保留 B8 未知编号负例），不改旧行、标签、错误码、限额、标准库接口版本 1、ABI 1.25 或生成器 33。HTTP 组件另导出 `xiao_runtime_http_websocket_v1_*` 六项，独立[声明](../../core/rust/crates/xiao-runtime-abi/src/websocket_v1.rs)，每项借读输入，独立拥有输出，末参为 `u64` 掩码，失败保留旧槽。组件归档门禁分别核对 19 个原符号与 6 个 v1 符号。
-- LLVM 选用 HTTP 组件。`.xiaoc`、`.xar` 沿用可达调用能力并集与现有依赖指纹检查；不增加编码。变更声明、源码树及锁文件会刷新指纹，旧的带指纹产物可能需要重建；不放宽校验。旧工具链或只含 B8 的静态库不具备 v1，不能只按 ABI 1.25 推断可用。新编号及扩展命名须在发布前协调登记。
+- 私有 intrinsic 256 到 261 依次为 `connect`、`send_text`、`send_binary`、`ping`、`receive`、`close`。与数据库驱动合流后使用 Runtime ABI 1.26 和生成器 34。旧 HTTP 的 ABI 1.25／生成器 33 兼容门槛、B8 声明和标签、错误码、限额及标准库接口版本 1 沿用原约定。HTTP 组件导出 `xiao_runtime_http_websocket_v1_*` 六项，见独立[声明](../../core/rust/crates/xiao-runtime-abi/src/websocket_v1.rs)。各入口借读输入，独立拥有输出，末参为 `u64` 掩码，失败保留旧槽。组件归档门禁分别核对 19 个 B8 符号与 6 个 v1 符号。
+- LLVM 选用 HTTP 组件。`.xiaoc`、`.xar` 沿用既有编码、可达调用能力并集与依赖指纹检查。声明、源码树及锁文件的更新会刷新指纹，旧的带指纹产物可能需要重建。原生链接需要实际使用的 v1 符号。
 
 ## 安全与传输
 
 B8 明文请求只需网络，HTTPS 使用 B7 客户端、固定根、认证主机名和 HTTP/1.1 ALPN，另需时钟和取熵。B7 绝对会话期限和 `close_notify` 不能被 WS 长连接绕过。首版 `wss://` 在宿主 I/O 前拒绝 `HTTP_UNSUPPORTED`，不降级、不引入其他 TLS 栈。后续 WSS 需单独设计三位授权、TLS 期限与双层关闭。暂不支持服务端、发布订阅、代理、重定向、子协议、压缩、凭据或自定义头。
 
-六项均在宿主 I/O 前检查 `network`（`0x008`）和 `crypto`（`0x100`），缺位返回 `X06-RUNTIME-026`，不解析 DNS、创建 socket 或取熵。默认 `0x7f` 和 CLI `--allow-environment` 的 `0xff` 都缺 `crypto`；使用受控宿主显式授权，无 CLI 行为变更。接收、关闭也可能发送掩码控制帧。B7 系统熵槽和保护预约只在取熵期间使用。运行时诊断仅给固定身份，不插入 URL、请求头、随机数、负载、关闭原因或底层错误文本。明文不保证机密性或对端身份。调用方应自行限制可信目标和网络出口，不能把 `network` 当成仅回环授权。
+六项均在宿主 I/O 前检查 `network`（`0x008`）和 `crypto`（`0x100`），缺位返回 `X06-RUNTIME-026`，不解析 DNS、创建 socket 或取熵。默认 `0x7f` 和 CLI `--allow-environment` 的 `0xff` 都缺 `crypto`。可通过合流工具链的 CLI `--allow-crypto` 或宿主运行选项显式授权。接收、关闭也可能发送掩码控制帧。B7 系统熵槽和保护预约只在取熵期间使用。运行时诊断仅给固定身份，不插入 URL、请求头、随机数、负载、关闭原因或底层错误文本。明文不保证机密性或对端身份。调用方应自行限制可信目标和网络出口，不能把 `network` 当成仅回环授权。
 
 按 [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) 第 4 到 8 节实现受限客户端：
 

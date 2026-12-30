@@ -848,8 +848,22 @@ pub(crate) fn runtime_value_matches(value: &RuntimeValue, expected: &Type) -> bo
         | Type::TlsSession
         | Type::HttpClient
         | Type::HttpResponse
+        | Type::RedisConnection
+        | Type::RedisResult
         | Type::HttpServer
-        | Type::HttpRequest => false,
+        | Type::HttpRequest
+        | Type::SqliteConn
+        | Type::SqliteStmt
+        | Type::SqliteTx
+        | Type::SqliteResult
+        | Type::PostgresConn
+        | Type::PostgresTx
+        | Type::PostgresStmt
+        | Type::PostgresResult
+        | Type::MysqlConn
+        | Type::MysqlStmt
+        | Type::MysqlTx
+        | Type::MysqlResult => false,
     }
 }
 

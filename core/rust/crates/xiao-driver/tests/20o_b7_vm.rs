@@ -390,7 +390,7 @@ fn b7_driver_capabilities() {
         assert_eq!(response["exit_code"], 0, "{response}");
         assert!(stderr.is_empty());
     }
-    let (response, stderr) = run_core(source, Some(0x200), None);
+    let (response, stderr) = run_core(source, Some(0x400), None);
     assert_eq!(response["exit_code"], 2, "{response}");
     assert_eq!(response["error"]["code"], "X11-PROTOCOL-002", "{response}");
     assert!(response["events"].as_array().is_none_or(Vec::is_empty));

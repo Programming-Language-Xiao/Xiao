@@ -13,6 +13,12 @@ workspace = true
 [lib]
 path = "src/lib.rs"
 
+[features]
+db-sqlite = []
+db-postgres = []
+db-mysql = []
+db-redis = []
+
 [dependencies]
 xiao-syntax = { path = "../xiao-syntax" }
 getrandom = "0.2"

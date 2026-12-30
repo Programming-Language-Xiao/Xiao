@@ -277,8 +277,22 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::TlsSession(_)
         | RuntimeValue::HttpClient(_)
         | RuntimeValue::HttpResponse(_)
+        | RuntimeValue::RedisConnection(_)
+        | RuntimeValue::RedisResult(_)
         | RuntimeValue::HttpServer(_)
-        | RuntimeValue::HttpRequest(_) => format!("<{kind}>"),
+        | RuntimeValue::HttpRequest(_)
+        | RuntimeValue::SqliteConn(_)
+        | RuntimeValue::SqliteStmt(_)
+        | RuntimeValue::SqliteTx(_)
+        | RuntimeValue::SqliteResult(_)
+        | RuntimeValue::PostgresConn(_)
+        | RuntimeValue::PostgresTx(_)
+        | RuntimeValue::PostgresStmt(_)
+        | RuntimeValue::PostgresResult(_)
+        | RuntimeValue::MysqlConn(_)
+        | RuntimeValue::MysqlStmt(_)
+        | RuntimeValue::MysqlTx(_)
+        | RuntimeValue::MysqlResult(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

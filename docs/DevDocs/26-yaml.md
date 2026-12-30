@@ -14,7 +14,7 @@
 
 ## 兼容性与验证
 
-规范身份 `stdlib.yaml`，标准库接口 1、Runtime ABI 1.25。无新 intrinsic、能力、错误码或生成器版本。官方库内同级 `import json` 由 VM 和归档按 `stdlib.json` 解析。驱动从官方源码的依赖边提供签名，并在发现官方 YAML 模块时只登记 `parse` 导出。便携缓存按 YAML 与 JSON 两份模块定义取指纹。未加入普通包依赖或 `day1`。
+规范身份 `stdlib.yaml`，标准库接口 1、Runtime ABI 1.26。无新 intrinsic、能力、错误码或生成器版本。官方库内同级 `import json` 由 VM 和归档按 `stdlib.json` 解析。驱动从官方源码的依赖边提供签名，并在发现官方 YAML 模块时只登记 `parse` 导出。便携缓存按 YAML 与 JSON 两份模块定义取指纹。未加入普通包依赖或 `day1`。
 
 用 `cargo test --manifest-path core/rust/Cargo.toml -j 1 -p xiao-driver --test 26_yaml -- --test-threads=1` 验证。大输入、长字符串和宽序列边界单独用 `--release` 加 `-- --ignored --test-threads=1` 执行。发布前仍须完成三平台、受控原生、资源实测和完整维护门禁。后续可评估原文诊断位置、块标量及省去中间文本的建树方案，不能据此放宽现有配额或启用对象构造。
 

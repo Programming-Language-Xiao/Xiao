@@ -23,7 +23,7 @@ related:
 cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --test 26_websocket websocket_vm_golden -- --exact
 ```
 
-宿主须显式授权 `network | crypto`（`0x108`）。握手和每个出站帧都需要系统随机数；接收也可能自动回包。示例另用参数和标准输出，合计 `0x12c`。默认运行和 `--allow-environment` 均不含取熵授权；上面的受控测试通过 `RunOptions.capabilities` 授权。
+宿主须显式授权 `network | crypto`（`0x108`）。握手和每个出站帧都需要系统随机数；接收也可能自动回包。示例另用参数和标准输出，合计 `0x12c`。命令行使用 `xiao run --allow-crypto` 授权取熵。上面的受控测试通过 `RunOptions.capabilities` 授权。
 
 ```xiao
 import std.websocket as ws

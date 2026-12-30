@@ -7,6 +7,9 @@ from pathlib import Path
 import shutil
 import subprocess
 import tarfile
+import tempfile
+
+ABI126_BASELINE_REVISION = "43d7b8f640c4f2abae61cb39af2075f972d72698"
 
 
 def main():
@@ -35,32 +38,44 @@ def main():
     def cargo(*parts):
         return ["cargo", *parts, "--manifest-path", "core/rust/Cargo.toml", "-j", "2"]
 
+    def archive_source(revision, folder, harness):
+        checkout = work / folder
+        checkout.mkdir()
+        with tempfile.TemporaryFile(dir=work) as archive:
+            subprocess.run(["git", "archive", revision], cwd=root, stdout=archive, check=True)
+            archive.seek(0)
+            with tarfile.open(fileobj=archive) as bundle:
+                bundle.extractall(checkout, filter="data")
+        shutil.copyfile(root / harness, checkout / "core/rust/crates/xiao-driver/tests/label_fhook_capture.rs")
+        return checkout
+
     try:
         run("versions", ["rustc", "-vV"])
         run("old-revision", ["git", "rev-parse", "91fb71a4"])
+        run("abi126-revision", ["git", "rev-parse", ABI126_BASELINE_REVISION])
         run("current-revision", ["git", "rev-parse", "HEAD"])
-        archive = work / "old.tar"
-        with archive.open("wb") as stream:
-            subprocess.run(["git", "archive", "91fb71a4"], cwd=root, stdout=stream, check=True)
-        old = work / "old"
-        old.mkdir()
-        with tarfile.open(archive) as bundle:
-            bundle.extractall(old, filter="data")
-        shutil.copyfile(root / "docs/DevDocs/assets/25-label-fhook/entry-20261216/25-3-capture.rs", old / "core/rust/crates/xiao-driver/tests/label_fhook_capture.rs")
+        abi126 = archive_source(
+            ABI126_BASELINE_REVISION, "abi126",
+            "docs/DevDocs/assets/25-label-fhook/entry-20261230/b1-baseline-abi126/capture.rs",
+        )
         baseline = work / "macos-baseline"
         native = work / "macos-native-baseline"
         env["XIAO_25_MACOS_BASELINE_DIR"] = str(baseline)
         env["XIAO_25_MACOS_NATIVE_BASELINE_DIR"] = str(native)
-        old_env = {"CARGO_TARGET_DIR": str(work / "old-target")}
-        captured = run("old-capture", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_capture") + ["--", "--exact", "capture_old_baseline"], old, old_env)
         env["CARGO_TARGET_DIR"] = str(work / "current-target")
+        captured = run(
+            "abi126-capture",
+            cargo("test", "--locked", "-p", "xiao-driver", "--test", "label_fhook_capture") + ["--", "--exact", "capture_abi_baseline"],
+            abi126,
+            {"CARGO_TARGET_DIR": str(work / "abi126-target"), "XIAO_ABI126_CAPTURE_OUT": str(baseline)},
+        )
         run("frontend-vm-bytecode", cargo("test", "-p", "xiao-syntax", "-p", "xiao-types", "-p", "xiao-i18n", "-p", "xiao-bytecode", "-p", "xiao-vm"))
         run("driver-vm-archive", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_vm", "--test", "type_directives"))
         if captured:
             run("baseline", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_baseline"))
             run("baseline-repeat", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_baseline"))
         else:
-            results["baseline"] = {"status": "not_run", "reason": "old capture failed"}
+            results["baseline"] = {"status": "not_run", "reason": "ABI 1.26 capture failed"}
         tools = {"XIAO_CLANG": "clang", "XIAO_LLVM_AS": "llvm-as", "XIAO_LLC": "llc", "XIAO_OPT": "opt"}
         missing = [name for name in tools.values() if not (args.llvm_bin / name).is_file()]
         if missing:
@@ -76,6 +91,11 @@ def main():
                     run(test, cargo("test", "-p", "xiao-driver", "--test", "label_fhook_native") + ["--", "--ignored", "--exact", test, "--nocapture", "--test-threads=1"])
                 # Old native capture may fail due to baseline backend/toolchain limitations;
                 # report failure instead of generating a new baseline with current code.
+                old = archive_source(
+                    "91fb71a4", "old",
+                    "docs/DevDocs/assets/25-label-fhook/entry-20261216/25-3-capture.rs",
+                )
+                old_env = {"CARGO_TARGET_DIR": str(work / "old-target")}
                 if run("old-native-capture", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_capture") + ["--", "--ignored", "--exact", "capture_old_native"], old, old_env):
                     run("native_default_off_baseline", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_native") + ["--", "--ignored", "--exact", "native_default_off_baseline", "--nocapture"])
             else:

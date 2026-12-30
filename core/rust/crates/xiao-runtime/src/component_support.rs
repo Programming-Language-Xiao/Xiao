@@ -100,6 +100,11 @@ impl ComponentHandle {
     pub fn with_payload_mut<T: Any, R>(&self, write: impl FnOnce(&mut T) -> R) -> RuntimeResult<R> {
         self.0.with_payload_mut(self.0.type_tag(), write)
     }
+
+    /// Refreshes the measured size after changing an interior-mutable component payload.
+    pub fn refresh_memory_usage(&self) {
+        self.0.refresh_memory_usage();
+    }
 }
 
 impl fmt::Debug for ComponentHandle {

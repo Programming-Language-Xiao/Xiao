@@ -1,0 +1,95 @@
+def connect(str profile, int ms) -> PostgresConn
+    return db_postgres_connect(profile, ms)
+
+def close(PostgresConn conn, int ms) -> none
+    db_postgres_close(conn, ms)
+
+def ping(PostgresConn conn, int ms) -> bool
+    return db_postgres_ping(conn, ms)
+
+def begin(PostgresConn conn, int ms) -> PostgresTx
+    return db_postgres_begin(conn, ms)
+
+def commit(PostgresTx tx, int ms) -> none
+    db_postgres_commit(tx, ms)
+
+def rollback(PostgresTx tx, int ms) -> none
+    db_postgres_rollback(tx, ms)
+
+def tx_close(PostgresTx tx, int ms) -> none
+    db_postgres_tx_close(tx, ms)
+
+def prepare(PostgresConn conn, str sql, int ms) -> PostgresStmt
+    return db_postgres_prepare(conn, sql, ms)
+
+def tx_prepare(PostgresTx tx, str sql, int ms) -> PostgresStmt
+    return db_postgres_tx_prepare(tx, sql, ms)
+
+def stmt_close(PostgresStmt stmt, int ms) -> none
+    db_postgres_stmt_close(stmt, ms)
+
+def query(PostgresStmt stmt, int ms) -> PostgresResult
+    return db_postgres_query(stmt, ms)
+
+def exec(PostgresStmt stmt, int ms) -> PostgresResult
+    return db_postgres_exec(stmt, ms)
+
+def abort(PostgresConn conn) -> none
+    db_postgres_abort(conn)
+
+def bind_null(PostgresStmt stmt, int pos) -> none
+    db_postgres_bind_null(stmt, pos)
+
+def bind_int(PostgresStmt stmt, int pos, int value) -> none
+    db_postgres_bind_int(stmt, pos, value)
+
+def bind_bool(PostgresStmt stmt, int pos, bool value) -> none
+    db_postgres_bind_bool(stmt, pos, value)
+
+def bind_float(PostgresStmt stmt, int pos, float value) -> none
+    db_postgres_bind_float(stmt, pos, value)
+
+def bind_text(PostgresStmt stmt, int pos, str value) -> none
+    db_postgres_bind_text(stmt, pos, value)
+
+def bind_bytes(PostgresStmt stmt, int pos, [int] value) -> none
+    db_postgres_bind_bytes(stmt, pos, value)
+
+def step(PostgresResult result) -> bool
+    return db_postgres_step(result)
+
+def row_count(PostgresResult result) -> int
+    return db_postgres_row_count(result)
+
+def rows_affected(PostgresResult result) -> int
+    return db_postgres_rows_affected(result)
+
+def column_count(PostgresResult result) -> int
+    return db_postgres_column_count(result)
+
+def column_name(PostgresResult result, int col) -> str
+    return db_postgres_column_name(result, col)
+
+def kind(PostgresResult result, int col) -> str
+    return db_postgres_kind(result, col)
+
+def is_null(PostgresResult result, int col) -> bool
+    return db_postgres_is_null(result, col)
+
+def fetch_int(PostgresResult result, int col) -> int
+    return db_postgres_fetch_int(result, col)
+
+def fetch_bool(PostgresResult result, int col) -> bool
+    return db_postgres_fetch_bool(result, col)
+
+def fetch_float(PostgresResult result, int col) -> float
+    return db_postgres_fetch_float(result, col)
+
+def fetch_text(PostgresResult result, int col) -> str
+    return db_postgres_fetch_text(result, col)
+
+def fetch_bytes(PostgresResult result, int col) -> [int]
+    return db_postgres_fetch_bytes(result, col)
+
+def result_close(PostgresResult result) -> none
+    db_postgres_result_close(result)

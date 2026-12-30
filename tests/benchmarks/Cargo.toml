@@ -4,6 +4,12 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+[features]
+db-sqlite = ["xiao-driver/db-sqlite"]
+db-postgres = ["xiao-driver/db-postgres"]
+db-redis = ["xiao-driver/db-redis"]
+db-mysql = ["xiao-driver/db-mysql"]
+
 [dependencies]
 xiao-bytecode = { path = "../../core/rust/crates/xiao-bytecode" }
 xiao-artifacts = { path = "../../core/rust/crates/xiao-artifacts" }
