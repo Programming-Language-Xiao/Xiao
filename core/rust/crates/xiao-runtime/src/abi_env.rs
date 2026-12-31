@@ -56,6 +56,8 @@ pub(super) struct NativeEnvironment {
     pub(super) capabilities: u64,
     control: NativeControl,
     pub(super) log: LogState<NativeStdout>,
+    /// Sendable component admission state shared by all tasks of this entry.
+    pub(super) shared_components: std::sync::Mutex<Vec<Arc<dyn Any + Send + Sync>>>,
 }
 
 /// 从私有启动握手读取的运行级截止和取消通知。
@@ -63,6 +65,8 @@ pub(super) struct NativeEnvironment {
 struct NativeControl {
     deadline_ns: Option<u128>,
     cancellation: Option<PathBuf>,
+    #[cfg(test)]
+    monotonic_override_ns: Option<Arc<std::sync::atomic::AtomicU64>>,
 }
 
 impl NativeControl {
@@ -73,7 +77,18 @@ impl NativeControl {
                 .map(|deadline| deadline.to_string_lossy().parse())
                 .transpose()?,
             cancellation: std::env::var_os(CANCEL_ENV).map(PathBuf::from),
+            #[cfg(test)]
+            monotonic_override_ns: None,
         })
+    }
+
+    /// 读取与启动器共享的单调时钟。
+    fn now(&self) -> std::io::Result<u128> {
+        #[cfg(test)]
+        if let Some(ticks) = &self.monotonic_override_ns {
+            return Ok(u128::from(ticks.load(std::sync::atomic::Ordering::Relaxed)));
+        }
+        monotonic_ns()
     }
 
     /// 返回取消优先于截止的中断原因。
@@ -87,7 +102,7 @@ impl NativeControl {
         }
         if self
             .deadline_ns
-            .is_some_and(|deadline| monotonic_ns().map_or(true, |now| now >= deadline))
+            .is_some_and(|deadline| self.now().map_or(true, |now| now >= deadline))
         {
             return Some(Interruption::Deadline);
         }
@@ -100,7 +115,7 @@ impl NativeEnvironment {
     pub(super) fn deadline(&self) -> Option<Instant> {
         let deadline = self.control.deadline_ns?;
         let now = Instant::now();
-        let remaining = deadline.saturating_sub(monotonic_ns().ok()?);
+        let remaining = deadline.saturating_sub(self.control.now().ok()?);
         now.checked_add(Duration::from_nanos(u64::try_from(remaining).ok()?))
     }
 
@@ -161,6 +176,7 @@ pub(super) fn enter_test_environment(capabilities: u64) -> EnvironmentGuard {
         capabilities,
         control: NativeControl::default(),
         log: LogState::new(NativeStdout::default()),
+        shared_components: Default::default(),
     })))
 }
 
@@ -178,6 +194,7 @@ fn run_entry(
                 capabilities,
                 control,
                 log: LogState::new(NativeStdout::default()),
+                shared_components: Default::default(),
             });
             let _environment = enter_environment(Some(Arc::clone(&environment)));
             entry(&environment.control)

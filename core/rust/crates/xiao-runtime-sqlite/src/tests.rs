@@ -12,6 +12,332 @@ const FILE: u64 = DB | xiao_intrinsics::CAPABILITY_FILESYSTEM;
 /// Default operation timeout for successful test calls.
 const MS: V = Int(1000);
 
+#[test]
+/// Exercise the Rust memory pool through the existing statement, result and transaction handles.
+fn memory_pool_returns_a_clean_connection_with_new_handles() {
+    use xiao_runtime_db::PoolStatus;
+
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    assert_eq!(
+        ctx.pool_open("memory", ":memory:", "memory", Some(2), DB)
+            .err()
+            .unwrap()
+            .code(),
+        "DB_INVALID_INPUT"
+    );
+    let pool = ctx
+        .pool_open("memory", ":memory:", "memory", None, DB)
+        .unwrap();
+    let lease = ctx.acquire(&pool, None, DB, None, None).unwrap();
+    assert_eq!(
+        ctx.acquire(&pool, None, DB, None, None).unwrap_err().code(),
+        "DB_POOL_BUSY"
+    );
+    assert_eq!(
+        SqliteContext::default()
+            .acquire(&pool, None, DB, None, None)
+            .unwrap_err()
+            .code(),
+        "X06-RUNTIME-025"
+    );
+
+    ctx.exec(&lease, "CREATE TABLE t(i INTEGER)");
+    ctx.exec(&lease, "INSERT INTO t VALUES (1)");
+    let tx = ctx.call(Begin, &[&lease, &MS]);
+    ctx.exec(&tx, "INSERT INTO t VALUES (2)");
+    let stmt = ctx.statement(&tx, "SELECT i FROM t ORDER BY i");
+    let rows = ctx.call(Query, &[&stmt, &MS]);
+    ctx.call(Close, &[&lease, &MS]);
+    ctx.reject(Prepare, &[&lease, &s("SELECT 1"), &MS], "X06-RUNTIME-025");
+    ctx.reject(Query, &[&stmt, &MS], "X06-RUNTIME-025");
+    ctx.reject(Commit, &[&tx, &MS], "DB_STATE");
+    assert_eq!(ctx.call(Step, &[&rows]), Bool(true));
+    assert_eq!(ctx.call(FetchInt, &[&rows, &Int(0)]), Int(1));
+
+    let next = ctx.acquire(&pool, None, DB, None, None).unwrap();
+    assert_eq!(ctx.count(&next), Int(1));
+    ctx.pool_close(&pool, None, DB, None, None).unwrap();
+    assert_eq!(pool.status(), PoolStatus::Closed);
+    ctx.reject(Ping, &[&next, &MS], "X06-RUNTIME-025");
+    assert_eq!(
+        ctx.acquire(&pool, None, DB, None, None).unwrap_err().code(),
+        "DB_POOL_CLOSED"
+    );
+}
+
+#[test]
+/// Exercise real file locks and the shared per-file quota across distinct access modes.
+fn file_pool_applies_mode_lock_and_target_limits() {
+    let dir = std::env::temp_dir().join(format!("xiao-sqlite-pool-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("database.sqlite");
+    let path = file.to_str().unwrap();
+    let ctx = SqliteContext::with_grant(FILE).unwrap();
+    assert_eq!(
+        ctx.pool_open("denied", path, "create", None, DB)
+            .err()
+            .unwrap()
+            .code(),
+        "X06-RUNTIME-026"
+    );
+    let create = ctx
+        .pool_open("create", path, "create", Some(2), FILE)
+        .unwrap();
+    assert!(!file.exists());
+    let a = ctx.acquire(&create, None, FILE, None, None).unwrap();
+    ctx.exec(&a, "CREATE TABLE t(i INTEGER)");
+    let b = ctx.acquire(&create, None, FILE, None, None).unwrap();
+    let rw = ctx.pool_open("rw", path, "rw", Some(2), FILE).unwrap();
+    let c = ctx.acquire(&rw, None, FILE, None, None).unwrap();
+    let ro = ctx.pool_open("ro", path, "ro", Some(2), FILE).unwrap();
+    let readonly = ctx.acquire(&ro, None, FILE, None, None).unwrap();
+    ctx.reject(Connect, &[&s(path), &s("rw"), &MS], "DB_LIMIT");
+    assert_eq!(
+        ctx.acquire(&ro, None, FILE, None, None).unwrap_err().code(),
+        "DB_LIMIT"
+    );
+    ctx.reject(
+        Prepare,
+        &[&readonly, &s("INSERT INTO t VALUES (1)"), &MS],
+        "DB_READ_ONLY",
+    );
+    ctx.pool_close(&ro, None, FILE, None, None).unwrap();
+
+    let tx = ctx.call(Begin, &[&a, &MS]);
+    ctx.exec(&tx, "INSERT INTO t VALUES (1)");
+    let write = ctx.statement(&b, "INSERT INTO t VALUES (2)");
+    ctx.reject(Exec, &[&write, &MS], "DB_BUSY");
+    ctx.call(Close, &[&a, &MS]);
+    assert_eq!(ctx.count(&c), Int(0));
+    assert_eq!(
+        ctx.call(RowsAffected, &[&ctx.call(Exec, &[&write, &MS])]),
+        Int(1)
+    );
+    let next = ctx.acquire(&create, None, FILE, None, None).unwrap();
+    assert_eq!(ctx.count(&next), Int(1));
+    ctx.pool_close(&create, None, FILE, None, None).unwrap();
+    ctx.pool_close(&rw, None, FILE, None, None).unwrap();
+    std::fs::remove_file(file).unwrap();
+    std::fs::remove_dir(dir).unwrap();
+}
+
+#[test]
+/// Aliases share a file identity and a create pool cannot recreate a pinned target.
+fn file_pool_stays_pinned_after_a_path_replacement() {
+    let dir = std::env::temp_dir().join(format!("xiao-sqlite-pin-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let file = dir.join("original.sqlite");
+    let moved = dir.join("moved.sqlite");
+    let path = file.to_str().unwrap();
+    let request = DbHost::global().request(FILE).unwrap();
+    let ctx = SqliteContext::for_request(request.clone());
+    let leases = SqliteContext::for_request(request);
+    let pool = ctx
+        .pool_open("pinned", path, "create", Some(4), FILE)
+        .unwrap();
+    let first = leases.acquire(&pool, None, FILE, None, None).unwrap();
+    leases.exec(&first, "CREATE TABLE t(i)");
+    let others: Vec<_> = (0..3)
+        .map(|_| leases.acquire(&pool, None, FILE, None, None).unwrap())
+        .collect();
+    let alias = format!("{}/./original.sqlite", dir.display());
+    ctx.reject(Connect, &[&s(&alias), &s("ro"), &MS], "DB_LIMIT");
+    drop(leases);
+    drop(others);
+    drop(first);
+    std::fs::rename(&file, moved).unwrap();
+    assert_eq!(
+        ctx.acquire(&pool, None, FILE, None, None)
+            .unwrap_err()
+            .code(),
+        "DB_OPEN"
+    );
+    assert!(!file.exists());
+    std::fs::File::create(&file).unwrap();
+    assert_eq!(
+        ctx.acquire(&pool, None, FILE, None, None)
+            .unwrap_err()
+            .code(),
+        "DB_TARGET_DENIED"
+    );
+    assert_eq!(std::fs::metadata(&file).unwrap().len(), 0);
+    ctx.pool_close(&pool, None, FILE, None, None).unwrap();
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+/// Bound a real peer lease wait and verify task cancellation and successful reuse on the same proxy.
+fn sqlite_proxy_wait_respects_timeout_and_cancel() {
+    let request = xiao_runtime_db::DbHost::global().request(DB).unwrap();
+    let ctx = SqliteContext::for_request(request.clone());
+    let pool = ctx
+        .pool_open("memory", ":memory:", "memory", None, DB)
+        .unwrap();
+    let held = ctx.acquire(&pool, None, DB, None, None).unwrap();
+    std::thread::scope(|scope| {
+        let (ready_tx, ready_rx) = std::sync::mpsc::channel();
+        let (released_tx, released_rx) = std::sync::mpsc::channel();
+        let peer = scope.spawn(move || {
+            let ctx = SqliteContext::for_request(request);
+            let proxy = ctx.pool_attach("memory", DB).unwrap();
+            assert_eq!(
+                ctx.acquire_proxy(&proxy, Some(20), DB, None, None)
+                    .unwrap_err()
+                    .code(),
+                "DB_POOL_TIMEOUT"
+            );
+            let cancel = RuntimeCancellation::default();
+            cancel.cancel();
+            assert_eq!(
+                ctx.acquire_proxy(&proxy, None, DB, None, Some(cancel))
+                    .unwrap_err()
+                    .code(),
+                "X06-RUNTIME-027"
+            );
+            ready_tx.send(()).unwrap();
+            released_rx
+                .recv_timeout(std::time::Duration::from_secs(2))
+                .unwrap();
+            let lease = ctx.acquire_proxy(&proxy, None, DB, None, None).unwrap();
+            assert_eq!(ctx.call(Ping, &[&lease, &MS]), Bool(true));
+            ctx.call(Close, &[&lease, &MS]);
+        });
+        ready_rx
+            .recv_timeout(std::time::Duration::from_secs(3))
+            .unwrap();
+        ctx.call(Close, &[&held, &MS]);
+        released_tx.send(()).unwrap();
+        peer.join().unwrap();
+    });
+    ctx.pool_close(&pool, None, DB, None, None).unwrap();
+}
+
+#[test]
+/// Drain an actual busy SQLite operation and verify retirement before the worker exits.
+fn draining_a_file_pool_interrupts_an_inflight_lock_wait() {
+    use std::sync::mpsc::channel;
+    use std::time::Duration;
+
+    let dir = std::env::temp_dir().join(format!("xiao-sqlite-drain-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let file = dir.join("main.sqlite");
+    let blocker = rusqlite::Connection::open(&file).unwrap();
+    blocker.execute_batch("CREATE TABLE t(i);").unwrap();
+    let request = DbHost::global().request(FILE).unwrap();
+    let owner = SqliteContext::for_request(request.clone());
+    let pool = owner
+        .pool_open("drain", file.to_str().unwrap(), "rw", None, FILE)
+        .unwrap();
+    let timeout = Duration::from_secs(3);
+    let (prepared, prepared_rx) = channel();
+    let (start, start_rx) = channel();
+    let (entered, entered_rx) = channel();
+
+    std::thread::scope(|scope| {
+        let worker = scope.spawn(move || {
+            let ctx = SqliteContext::for_request(request);
+            let proxy = ctx.pool_attach("drain", FILE).unwrap();
+            let conn = ctx.acquire_proxy(&proxy, None, FILE, None, None).unwrap();
+            let stmt = ctx.statement(&conn, "SELECT i FROM t");
+            backend::BUSY_ENTERED.replace(Some(entered));
+            prepared.send(()).unwrap();
+            start_rx.recv_timeout(timeout).unwrap();
+            ctx.reject(Query, &[&stmt, &MS], "DB_POOL_CLOSED");
+            ctx.reject(Ping, &[&conn, &MS], "X06-RUNTIME-025");
+        });
+        prepared_rx.recv_timeout(timeout).unwrap();
+        blocker.execute_batch("BEGIN EXCLUSIVE").unwrap();
+        start.send(()).unwrap();
+        entered_rx.recv_timeout(timeout).unwrap();
+        let closed = owner.pool_close(&pool, Some(10), FILE, None, None);
+        assert_eq!(closed.unwrap_err().code(), "DB_CLOSE_TIMEOUT");
+        worker.join().unwrap();
+        assert_eq!(pool.status(), xiao_runtime_db::PoolStatus::Closed);
+        blocker.execute_batch("ROLLBACK").unwrap();
+    });
+    drop(blocker);
+    std::fs::remove_file(file).unwrap();
+    std::fs::remove_dir(dir).unwrap();
+}
+
+#[test]
+/// Keep the root error across acquisition and close, and retire the creator's connection.
+fn pool_root_deadline_precedes_task_cancellation_and_retires_leases() {
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    let pool = ctx
+        .pool_open("root", ":memory:", "memory", None, DB)
+        .unwrap();
+    let lease = ctx.acquire(&pool, None, DB, None, None).unwrap();
+    let cancel = RuntimeCancellation::default();
+    cancel.cancel();
+    let root = Some(Instant::now());
+    assert_eq!(
+        ctx.acquire(&pool, Some(0), DB, root, Some(cancel.clone()))
+            .unwrap_err()
+            .code(),
+        "X09-DRIVER-002"
+    );
+    assert_eq!(
+        ctx.pool_close(&pool, Some(0), DB, root, Some(cancel))
+            .unwrap_err()
+            .code(),
+        "X09-DRIVER-002"
+    );
+    assert_eq!(pool.status(), xiao_runtime_db::PoolStatus::Closed);
+    ctx.reject(Ping, &[&lease, &MS], "X06-RUNTIME-025");
+}
+
+#[test]
+/// Verify that a timed, authorized pool close can be followed by reuse of the pool name.
+fn pool_generation_changes_without_rebinding_an_old_proxy() {
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    let first = ctx
+        .pool_open("same", ":memory:", "memory", None, DB)
+        .unwrap();
+    let old = ctx.pool_attach("same", DB).unwrap();
+    ctx.pool_close(&first, None, DB, None, None).unwrap();
+    let second = ctx
+        .pool_open("same", ":memory:", "memory", None, DB)
+        .unwrap();
+    assert_eq!(
+        ctx.acquire_proxy(&old, None, DB, None, None)
+            .unwrap_err()
+            .code(),
+        "DB_POOL_CLOSED"
+    );
+    let fresh = ctx.pool_attach("same", DB).unwrap();
+    let lease = ctx.acquire_proxy(&fresh, None, DB, None, None).unwrap();
+    ctx.pool_close(&second, None, DB, None, None).unwrap();
+    ctx.reject(Ping, &[&lease, &MS], "X06-RUNTIME-025");
+}
+
+#[test]
+/// Demonstrate that result and binding allocation share a byte budget and fail before publication.
+fn materialization_uses_the_request_memory_budget() {
+    use xiao_runtime_db::{DbHost, Driver, MAX_VALUE, REQUEST_MEMORY};
+
+    let request = DbHost::global().request(DB).unwrap();
+    let ctx = SqliteContext::for_request(request.clone());
+    let conn = ctx.memory();
+    let stmt = ctx.statement(&conn, "SELECT ? AS payload");
+    let value = s(&"x".repeat(MAX_VALUE));
+    let mut pressure = request.memory(Driver::Sqlite);
+    pressure.grow(REQUEST_MEMORY - 128 * 1024).unwrap();
+    ctx.reject(BindText, &[&stmt, &Int(1), &value], "DB_LIMIT");
+    drop(pressure);
+    ctx.call(BindText, &[&stmt, &Int(1), &value]);
+    let mut pressure = request.memory(Driver::Sqlite);
+    pressure
+        .grow(REQUEST_MEMORY - MAX_VALUE - 128 * 1024)
+        .unwrap();
+    ctx.reject(Query, &[&stmt, &MS], "DB_LIMIT");
+    drop(pressure);
+    ctx.call(BindText, &[&stmt, &Int(1), &value]);
+    let rows = ctx.call(Query, &[&stmt, &MS]);
+    assert_eq!(ctx.call(Step, &[&rows]), Bool(true));
+    assert_eq!(ctx.call(FetchText, &[&rows, &Int(0)]), value);
+}
+
 /// Construct a runtime string for an intrinsic test argument.
 fn s(text: &str) -> V {
     V::new_string(text).unwrap()
@@ -245,13 +571,17 @@ fn reject_sql_before_any_effect() {
 /// Check that a failed multi-row write leaves an enclosing transaction usable and unchanged by that write.
 fn a_failed_write_reverts_the_entire_statement_inside_a_transaction() {
     use super::backend::Database;
-    use xiao_runtime_db::{Output, Value};
+    use xiao_runtime_db::{DbHost, Driver, Output, Value};
 
     let budget = Budget {
         deadline: Instant::now() + std::time::Duration::from_secs(3),
+        root: None,
         cancel: None,
+        lease: None,
     };
-    let db = Database::open(":memory:", "memory", &budget).unwrap();
+    let request = DbHost::global().request(DB).unwrap();
+    let mut memory = request.memory(Driver::Sqlite);
+    let db = Database::open_memory(&budget).unwrap();
     db.internal("CREATE TABLE t(i INTEGER PRIMARY KEY); BEGIN; INSERT INTO t VALUES(1)")
         .unwrap();
     let outcome = db.execute(
@@ -259,10 +589,11 @@ fn a_failed_write_reverts_the_entire_statement_inside_a_transaction() {
         &[],
         false,
         &budget,
+        &mut memory,
     );
     assert!(matches!(outcome, Err(error) if error.code() == "DB_CONSTRAINT"));
     let Output::Query(mut rows) = db
-        .execute("SELECT count(*) FROM t", &[], true, &budget)
+        .execute("SELECT count(*) FROM t", &[], true, &budget, &mut memory)
         .unwrap()
     else {
         panic!("expected a query result");
@@ -289,7 +620,7 @@ fn resource_caps_and_interrupts() {
     else {
         panic!()
     };
-    assert_eq!(error.code(), "DB_TIMEOUT");
+    assert_eq!(error.code(), "X09-DRIVER-002");
     ctx.reject(Prepare, &[&conn, &s(&"x".repeat(65537)), &MS], "DB_LIMIT");
     let statements: Vec<_> = (0..8).map(|_| ctx.statement(&conn, "SELECT ?")).collect();
     ctx.reject(Prepare, &[&conn, &s("SELECT 1"), &MS], "DB_LIMIT");

@@ -35,6 +35,8 @@ pub enum ExecutionFailure<C> {
     Fatal(FatalError),
     /// 调用方提供的运行中断。
     Interrupted(C),
+    /// 运行中断后的暂存清理故障，主错误仍为原中断。
+    InterruptedWithCleanup(C, RuntimeError),
 }
 
 impl<C> From<Failure<C>> for ExecutionFailure<C> {

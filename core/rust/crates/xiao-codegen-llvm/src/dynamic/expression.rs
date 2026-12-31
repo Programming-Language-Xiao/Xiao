@@ -53,7 +53,15 @@ impl<'a> DynamicGenerator<'a> {
             IrExpressionKind::Literal { literal, text } => {
                 self.emit_literal(literal, text, &expression.ty, expression.span)
             }
-            IrExpressionKind::Name { name } => self.load_slot(name),
+            IrExpressionKind::Name { name } => {
+                if self.has_only_static_binding(name) {
+                    return Err(CodegenError::Unsupported {
+                        feature: format!("静态绑定 {} 的动态值", name.text),
+                        span: Some(expression.span),
+                    });
+                }
+                self.load_slot(name)
+            }
             IrExpressionKind::Group { expression } => self.emit_expression(expression),
             IrExpressionKind::Length { value } => self.emit_length(value, expression.span),
             IrExpressionKind::Array { elements } => self.emit_sequence(elements, false),
@@ -77,6 +85,14 @@ impl<'a> DynamicGenerator<'a> {
                 }
             }
             IrExpressionKind::Member { object, member } => {
+                if let Some(module) = self.static_module(object)
+                    && self.exported_module_function(module, member).is_some()
+                {
+                    return Err(CodegenError::Unsupported {
+                        feature: format!("模块函数 {}.{} 的动态值", module.name, member.text),
+                        span: Some(expression.span),
+                    });
+                }
                 if matches!(expression.ty, IrType::Function { .. }) {
                     return Err(CodegenError::Unsupported {
                         feature: "动态表方法值（A3）".to_owned(),
@@ -1172,13 +1188,26 @@ impl<'a> DynamicGenerator<'a> {
         Ok(result)
     }
 
+    /// 将调用对象中的限定符及成员路径解析为当前可见的模块。
+    fn static_module(&self, object: &IrExpression) -> Option<&'a xiao_ir::IrModule> {
+        let (binding, suffix) = super::imports::static_module_reference(object)?;
+        self.bindings
+            .modules
+            .get(&name_key(binding))?
+            .get(&suffix)
+            .copied()
+    }
+
     /// 发射已静态解析的顶层函数、表方法与错误构造调用。
     fn emit_call(
         &mut self,
-        callee: &IrExpression,
+        mut callee: &IrExpression,
         arguments: &[IrCallArgument],
         span: IrSpan,
     ) -> Result<String> {
+        while let IrExpressionKind::Group { expression } = &callee.kind {
+            callee = expression;
+        }
         if let IrExpressionKind::Member { object, member } = &callee.kind
             && matches!(&object.kind, IrExpressionKind::Name { name } if name.text == "random")
             && member.text == "seed"
@@ -1215,17 +1244,17 @@ impl<'a> DynamicGenerator<'a> {
                     | "difference"
             )
         {
-            let internal_name = format!("{SET_METHOD_FUNCTION_PREFIX}{}", member.text);
-            let function_name = if self.function_definitions.contains_key(&internal_name) {
-                internal_name
-            } else if self.function_definitions.contains_key(&member.text) {
-                member.text.clone()
-            } else {
-                return Err(CodegenError::Unsupported {
+            let internal_name = format!("ascii:{SET_METHOD_FUNCTION_PREFIX}{}", member.text);
+            let function = self
+                .bindings
+                .functions
+                .get(&internal_name)
+                .or_else(|| self.bindings.functions.get(&name_key(member)))
+                .copied()
+                .ok_or_else(|| CodegenError::Unsupported {
                     feature: format!("集合方法 {} 未静态链接", member.text),
                     span: Some(span),
-                });
-            };
+                })?;
             let mut bound = Vec::with_capacity(arguments.len() + 1);
             bound.push(IrCallArgument {
                 kind: "positional".to_owned(),
@@ -1234,7 +1263,7 @@ impl<'a> DynamicGenerator<'a> {
                 span: object.span,
             });
             bound.extend(arguments.iter().cloned());
-            return self.emit_function_call(&function_name, &bound, span);
+            return self.emit_bound_function_call(&member.text, function, &bound, span);
         }
         if let IrExpressionKind::Member { object, member } = &callee.kind
             && matches!(
@@ -1247,17 +1276,17 @@ impl<'a> DynamicGenerator<'a> {
                 "get" | "set" | "remove" | "contains" | "keys" | "values" | "size" | "is_empty"
             )
         {
-            let internal_name = format!("{DICT_METHOD_FUNCTION_PREFIX}{}", member.text);
-            let function_name = if self.function_definitions.contains_key(&internal_name) {
-                internal_name
-            } else if self.function_definitions.contains_key(&member.text) {
-                member.text.clone()
-            } else {
-                return Err(CodegenError::Unsupported {
+            let internal_name = format!("ascii:{DICT_METHOD_FUNCTION_PREFIX}{}", member.text);
+            let function = self
+                .bindings
+                .functions
+                .get(&internal_name)
+                .or_else(|| self.bindings.functions.get(&name_key(member)))
+                .copied()
+                .ok_or_else(|| CodegenError::Unsupported {
                     feature: format!("字典方法 {} 未静态链接", member.text),
                     span: Some(span),
-                });
-            };
+                })?;
             let mut bound = Vec::with_capacity(arguments.len() + 1);
             bound.push(IrCallArgument {
                 kind: "positional".to_owned(),
@@ -1266,7 +1295,7 @@ impl<'a> DynamicGenerator<'a> {
                 span: object.span,
             });
             bound.extend(arguments.iter().cloned());
-            return self.emit_function_call(&function_name, &bound, span);
+            return self.emit_bound_function_call(&member.text, function, &bound, span);
         }
         if let IrExpressionKind::Member { object, member } = &callee.kind
             && matches!(object.ty, IrType::Table { .. })
@@ -1274,17 +1303,12 @@ impl<'a> DynamicGenerator<'a> {
             return self.emit_table_method_call(object, member, arguments, span);
         }
         if let IrExpressionKind::Member { object, member } = &callee.kind
-            && let Some((binding, suffix)) = super::imports::static_module_reference(object)
-            && let Some(module) = self
-                .static_module_bindings
-                .get(&(super::predicate::name_key(binding), suffix))
+            && let Some(module) = self.static_module(object)
         {
             let function = self
-                .module_function_definitions
-                .get(&(module.clone(), member.text.clone()))
-                .copied()
+                .exported_module_function(module, member)
                 .ok_or_else(|| CodegenError::Unsupported {
-                    feature: format!("官方函数 {module}.{} 未静态链接", member.text),
+                    feature: format!("官方函数 {}.{} 未静态链接", module.name, member.text),
                     span: Some(span),
                 })?;
             return self.emit_bound_function_call(&member.text, function, arguments, span);
@@ -1295,10 +1319,10 @@ impl<'a> DynamicGenerator<'a> {
                 span: Some(span),
             });
         };
-        if self.function_definitions.contains_key(&name.text) {
-            return self.emit_function_call(&name.text, arguments, span);
+        if let Some(&function) = self.bindings.functions.get(&name_key(name)) {
+            return self.emit_bound_function_call(&name.text, function, arguments, span);
         }
-        if error_kind_of(&name.text).is_some() {
+        if !name.backticked && error_kind_of(&name.text).is_some() {
             return self.emit_error_new(&name.text, arguments, span);
         }
         Err(CodegenError::Unsupported {
@@ -1349,7 +1373,7 @@ impl<'a> DynamicGenerator<'a> {
                     span: Some(function_argument.span),
                 });
             };
-            let Some(statement) = self.function_definitions.get(&name.text).copied() else {
+            let Some(statement) = self.bindings.functions.get(&name_key(name)).copied() else {
                 return Err(CodegenError::InvalidIr {
                     message: format!("并发 trampoline 函数 {} 未登记", name.text),
                 });
@@ -1433,21 +1457,6 @@ impl<'a> DynamicGenerator<'a> {
         let result = self.next_temp();
         self.emit(format!("  {result} = load {VALUE_TYPE}, ptr {output}"));
         Ok(result)
-    }
-
-    /// 调用一个顶层动态函数；参数和返回值统一经 `%xiao.value` 指针槽传递。
-    fn emit_function_call(
-        &mut self,
-        name: &str,
-        arguments: &[IrCallArgument],
-        span: IrSpan,
-    ) -> Result<String> {
-        let Some(statement) = self.function_definitions.get(name).copied() else {
-            return Err(CodegenError::InvalidIr {
-                message: format!("函数 {name} 未登记"),
-            });
-        };
-        self.emit_bound_function_call(name, statement, arguments, span)
     }
 
     /// 以实际定义节点绑定模块或普通函数，保持来源及参数求值顺序。

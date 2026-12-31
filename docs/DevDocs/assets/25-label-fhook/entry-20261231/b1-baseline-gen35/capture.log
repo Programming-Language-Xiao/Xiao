@@ -1,0 +1,19 @@
+27-ARCHIVE-FIX2 generator 35 baseline capture
+Capture date: 2026-12-31
+Source: codex/27-archive-impl working tree above db62edad, Runtime ABI 1.26 (65562), generator 35
+Comparison: entry-20261230/b1-baseline-abi126 (43d7b8f6, generator 34)
+Toolchain on both platforms: Rust/Cargo 1.96.0, offline locked Cargo material, -j 4
+Windows: x86_64-pc-windows-msvc; LLVM 23.1.7; Python 3.12.10
+POSIX: Ubuntu-26.04 WSL2 Linux 6.18.58.1-microsoft-standard-WSL2; x86_64-unknown-linux-gnu; LLVM 21.1.8; Python 3.14.4
+Windows fixture: D:/project/Xiao/Xiao/docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline/{plain,table}-project/main.xiao (read only)
+POSIX fixture: /tmp/xiao-25-default-off-baseline/{plain,table}-project/main.xiao (private mount namespace; tmpfs under the worktree)
+Capture: cargo test --offline --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-driver --test label_fhook_gen35_capture -- --exact capture_abi_baseline
+Capture input switches: XIAO_ABI126_CAPTURE_OUT selected a fresh isolated output directory on both hosts; XIAO_ABI126_WINDOWS_FIXTURES selected the Windows fixture root above.
+Windows capture: exit 0, 1 passed.
+WSL capture: exit 0, 1 passed.
+Audit: Python compared previous manifest hashes, public output bytes on both hosts, raw protobuf fields, embedded xiaoc/cache object bytes, and complete XAR bytes after the expected index field and CRC32 updates.
+Audit result: 18 frozen assets verified; 4 cache records and 4 XAR pairs verified. See manifest.json and DIFF.md.
+Gate: cargo test --offline --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-driver --test label_fhook_baseline --test artifact_size_regression
+Windows strict generator 35 compare plus generator 34 replay: 2 passed. artifact_size_regression: 2 passed.
+WSL strict generator 35 compare plus generator 34 replay: 2 passed. artifact_size_regression: 2 passed.
+Windows gate override: XIAO_25_WINDOWS_BASELINE_FIXTURES points to the historical fixture root listed above.

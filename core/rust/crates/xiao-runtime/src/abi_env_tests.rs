@@ -41,6 +41,7 @@ fn environment(snapshot: EnvironmentSnapshot) -> Arc<NativeEnvironment> {
         capabilities: ENV,
         control: NativeControl::default(),
         log: LogState::new(NativeStdout::default()),
+        shared_components: Default::default(),
     })
 }
 
@@ -298,9 +299,10 @@ fn env_abi_runtime_deadline_preserves_value_entries_and_bytes() {
         capabilities: ENV,
         control: NativeControl {
             deadline_ns: Some(0),
-            cancellation: None,
+            ..NativeControl::default()
         },
         log: LogState::new(NativeStdout::default()),
+        shared_components: Default::default(),
     });
     let _entry = enter_environment(Some(Arc::clone(&environment)));
     let name = Value::text("Name");
@@ -334,4 +336,108 @@ fn env_abi_runtime_deadline_preserves_value_entries_and_bytes() {
         );
     }
     xiao_runtime_error_clear();
+}
+
+#[cfg(any(target_os = "linux", target_os = "macos", windows))]
+#[test]
+/// 根取消和截止发生在暂存建立后，首次清理失败附在 Fatal 上，析构完成回收。
+fn archive_abi_root_interrupt_preserves_stage_removal_failure() {
+    use crate::abi::abi_data::xiao_runtime_archive_extract_file;
+    use std::fs;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    use xiao_intrinsics::CAPABILITY_FILESYSTEM;
+
+    let root = std::env::temp_dir().join(format!("xiao-archive-fatal-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    let input = root.join("private-input.zip");
+    let target = root.join("private-target.bin");
+    let cancel_path = root.join("cancel");
+    let data = include_bytes!("../../../../../tests/fixtures/docs/archive/python.zip");
+    fs::write(&input, data).unwrap();
+    let archive = Value::text(input.to_str().unwrap());
+    let destination = Value::text(target.to_str().unwrap());
+    let format = Value::text("zip");
+    let member = Value::text("é.bin");
+    let mut out = Value::text("旧值");
+    let extract = |out: &mut Value| unsafe {
+        xiao_runtime_archive_extract_file(
+            &format.0,
+            &archive.0,
+            &member.0,
+            &destination.0,
+            &mut out.0,
+            CAPABILITY_FILESYSTEM,
+        )
+    };
+
+    for (cancelled, reason) in [
+        (true, Interruption::Cancelled),
+        (false, Interruption::Deadline),
+    ] {
+        fs::write(&cancel_path, []).unwrap();
+        let clock = Arc::new(AtomicU64::new(0));
+        let injected_path = cancel_path.clone();
+        let environment = Arc::new(NativeEnvironment {
+            snapshot: EnvironmentSnapshot::default(),
+            capabilities: CAPABILITY_FILESYSTEM,
+            control: NativeControl {
+                deadline_ns: Some(1),
+                cancellation: Some(cancel_path.clone()),
+                monotonic_override_ns: Some(Arc::clone(&clock)),
+            },
+            log: LogState::new(NativeStdout::default()),
+            shared_components: Default::default(),
+        });
+        assert!(environment.control.interruption().is_none());
+        let _entry = enter_environment(Some(environment));
+        crate::archive::fail_next_stage_removal(move || {
+            let parent = injected_path.parent().unwrap();
+            assert_eq!(fs::read_dir(parent).unwrap().count(), 3);
+            if cancelled {
+                fs::write(&injected_path, b"cancelled").unwrap();
+            }
+            clock.store(1, Ordering::Relaxed);
+            std::io::Error::other(format!(
+                "{}: private-input.zip private-target.bin private-payload",
+                parent.display()
+            ))
+        });
+
+        let previous = unsafe { out.0.payload.raw };
+        assert_eq!(extract(&mut out), XiaoAbiStatus::Fatal.code());
+        assert_eq!(unsafe { out.0.payload.raw }, previous);
+        assert_eq!(xiao_runtime_error_exit_code(), INTERRUPTED_EXIT);
+        PENDING_ERROR.with_borrow(|pending| {
+            let Some(PendingError::Fatal(error)) = pending else {
+                panic!("预期不可捕获的根中断");
+            };
+            assert_eq!(error.code(), reason.code());
+            assert_eq!(error.message(), reason.message());
+            assert!(error.cause().is_none());
+            let report = error.report();
+            assert_eq!(report.suppressed.len(), 1);
+            let cleanup = &report.suppressed[0];
+            assert_eq!(cleanup.code, "FS_IO_FAILED");
+            assert_eq!(cleanup.message_id, "runtime.fs_io_failed");
+            assert_eq!(
+                cleanup.params["operation"],
+                DiagnosticParam::Text("清理归档暂存".to_owned())
+            );
+            let rendered = render_builtin_localized_text(&report, "zh-CN");
+            assert!(rendered.contains("suppressed:"));
+            assert!(rendered.contains("FS_IO_FAILED"));
+            let serialized = format!("{report:?}\n{rendered}");
+            assert!(!serialized.contains(root.to_str().unwrap()));
+            for secret in ["private-input.zip", "private-target.bin", "private-payload"] {
+                assert!(!serialized.contains(secret));
+            }
+        });
+        xiao_runtime_error_clear();
+        assert!(!target.exists());
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 2);
+    }
+
+    assert_eq!(extract(&mut out), XiaoAbiStatus::Ok.code());
+    assert_eq!(fs::read(target).unwrap(), [65, 0, 255]);
+    fs::remove_dir_all(root).unwrap();
 }

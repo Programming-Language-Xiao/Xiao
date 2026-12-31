@@ -112,6 +112,25 @@ impl Clone for StringHandle {
 }
 
 impl StringHandle {
+    /// 以可恢复分配接收已登记容量的 UTF-8 文本与标量索引。
+    pub(crate) fn try_new_with_index(
+        value: String,
+        scalar_offsets: Option<Vec<usize>>,
+    ) -> RuntimeResult<Self> {
+        #[cfg(any(test, feature = "test-failpoints"))]
+        crate::allocation_testing::check_string_allocation()?;
+        let inner = try_allocate_payload(StringObject {
+            value,
+            scalar_offsets,
+        })?;
+        Ok(Self { inner })
+    }
+
+    /// 返回字符串对象头和固定载荷的堆字节数。
+    pub(crate) const fn allocation_overhead() -> usize {
+        ObjectLayout::for_type::<StringObject>(RuntimeTypeTag::String).allocation_overhead()
+    }
+
     /// 从 Runtime 内部强句柄恢复字符串包装；调用方必须已验证类型标签。
     pub(crate) fn from_strong_handle(inner: StrongHandle) -> RuntimeResult<Self> {
         if inner.type_tag() != RuntimeTypeTag::String {

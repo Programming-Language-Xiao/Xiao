@@ -176,7 +176,7 @@ def main():
     }
     write_json(root / "identity.json", {
         "schema": 1, "target": args.target, "host": platform.platform(), "processor": platform.processor(),
-        "profile": "release", "clock": "host", "versions": {"codegen": 34, "archive_index": [1, 1],
+        "profile": "release", "clock": "host", "versions": {"codegen": 35, "archive_index": [1, 1],
                                                                "abi": 65562, "stdlib_interface": 1},
         "runtime": runtime, "vm": descriptor(worker, root), "vm_cargo_path": str(executable),
         "source": descriptor(root / "source-before.json", root),

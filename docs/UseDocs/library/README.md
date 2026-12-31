@@ -77,6 +77,10 @@ B5 冻结示例使用 Runtime ABI 1.22，平台与性能验收见 [B5D 回执](.
 - [整块 gzip 与 zlib](compression.md)
 - [fmt 模板格式化](fmt-extensions.md)
 
+## 归档草稿
+
+[ZIP 与 USTAR](archive.md) 支持按显式清单写归档、枚举及读取单个文件。
+
 ## B7 密码与 TLS
 
 以下示例使用 Runtime ABI 1.24，各页标明运行所需的能力。文档状态为 `planned`。 [冻结契约](../../DevDocs/20o-b7-0-freeze.md)

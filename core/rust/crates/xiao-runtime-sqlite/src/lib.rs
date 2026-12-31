@@ -7,6 +7,8 @@ mod abi;
 mod backend;
 /// File and journal path preflight before opening a local database.
 mod path;
+/// Named pool entry points for Rust hosts.
+mod pool;
 /// Request ownership of database resources and typed intrinsic dispatch.
 mod resources;
 #[cfg(test)]
@@ -16,7 +18,7 @@ mod tests;
 use std::any::Any;
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use xiao_intrinsics::{Capability, SqliteOperation as Op, ValueType};
 use xiao_runtime::component_support::{ComponentHandle, ObjectPayload, values::Result};
@@ -24,17 +26,28 @@ use xiao_runtime::{
     ObjectLayout, RuntimeCancellation, RuntimeError, RuntimeResult, RuntimeTypeTag as Tag,
     RuntimeValue as V,
 };
-use xiao_runtime_db::{Error, authorize};
+/// Shared accounting identity and process host for Rust embedders.
+pub use xiao_runtime_db::{DbHost, DbRequest};
+use xiao_runtime_db::{Error, Timeout};
 
 use backend::Budget;
+/// SQLite named pools and same-request proxies for embedders.
+pub use pool::{SqlitePool, SqlitePoolProxy};
 use resources::Resources;
 /// Runtime failure type used to distinguish database errors from host interruptions.
 pub use xiao_runtime::component_support::values::Failure;
 
 /// The registry, not a value slot, owns the connections. Dropping the request
 /// destroys them even when an external ABI caller retains a stale handle.
-#[derive(Clone, Default)]
+#[derive(Clone)]
 pub struct SqliteContext(Rc<RefCell<Resources>>);
+
+impl Default for SqliteContext {
+    /// Compatibility constructor for Rust callers that already scope the call mask.
+    fn default() -> Self {
+        Self::with_grant(xiao_intrinsics::KNOWN_CAPABILITY_MASK).expect("valid SQLite host grant")
+    }
+}
 
 /// Runtime handle payload holding a resource key and a weak reference to its request owner.
 struct Slot {
@@ -97,21 +110,50 @@ fn int(value: &V) -> i64 {
     *i
 }
 
-/// Copy a validated string only after enforcing its byte limit.
-fn text(value: &V, limit: usize) -> RuntimeResult<String> {
-    let V::Str(s) = value else {
-        unreachable!("validated string")
-    };
-    s.with_str(|s| {
-        if s.len() > limit {
-            Err(Error::Limit.into())
-        } else {
-            Ok(s.to_owned())
-        }
-    })?
-}
-
 impl SqliteContext {
+    /// Use a host request shared by this thread and any same-request pool attachments.
+    pub fn for_request(request: DbRequest) -> Self {
+        Self(Rc::new(RefCell::new(Resources::new(request))))
+    }
+
+    /// Capture the host ceiling for a new controlled SQLite request.
+    pub fn with_grant(granted: u64) -> RuntimeResult<Self> {
+        Ok(Self::for_request(DbHost::global().request(granted)?))
+    }
+
+    /// Obtain the immutable request identity without borrowing through backend work.
+    fn request(&self) -> RuntimeResult<DbRequest> {
+        Ok(self
+            .0
+            .try_borrow()
+            .map_err(|_| Error::State)?
+            .request
+            .clone())
+    }
+
+    /// Reserve an output handle before the backend operation can have visible effects.
+    fn output_handle(&self, tag: Tag, file: bool) -> RuntimeResult<(u64, V)> {
+        let key = self
+            .0
+            .try_borrow_mut()
+            .map_err(|_| Error::State)?
+            .next_key()?;
+        let handle = ComponentHandle::try_new(Slot {
+            owner: Rc::downgrade(&self.0),
+            tag,
+            key,
+            file: file && tag != Tag::SqliteResult,
+        })?;
+        let value = match tag {
+            Tag::SqliteConn => V::SqliteConn(handle),
+            Tag::SqliteTx => V::SqliteTx(handle),
+            Tag::SqliteStmt => V::SqliteStmt(handle),
+            Tag::SqliteResult => V::SqliteResult(handle),
+            _ => unreachable!(),
+        };
+        Ok((key, value))
+    }
+
     /// Common VM and C ABI path. Root and task interrupts retain their original channel.
     pub fn execute<C>(
         &self,
@@ -154,31 +196,40 @@ impl SqliteContext {
                 file = origin;
             }
         }
-        authorize(mask, Capability::Database)?;
+        let request = self.request()?;
+        let mut granted = request
+            .authorize(mask, Capability::Database)
+            .map_err(RuntimeError::from)?;
         if let (Op::Connect, V::Str(path)) = (op, args[0]) {
             file = path.with_str(|p| p != ":memory:")?;
         }
         if file {
-            authorize(mask, Capability::Filesystem)?;
+            granted = request
+                .authorize(mask, Capability::DatabaseAndFilesystem)
+                .map_err(RuntimeError::from)?;
         }
         checkpoint().map_err(Failure::Interrupted)?;
-        let max = match op {
-            Op::Connect | Op::OpenMemory => 10_000,
-            Op::Close | Op::TxClose | Op::StmtClose => 2_000,
-            _ => 30_000,
+        backend::check_control(root, cancel.as_ref())?;
+        let cleanup = matches!(
+            op,
+            Op::Close | Op::TxClose | Op::StmtClose | Op::ResultClose
+        );
+        let timeout = match op {
+            Op::Connect | Op::OpenMemory => Timeout::Connect,
+            Op::Ping => Timeout::Ping,
+            Op::Close | Op::TxClose | Op::StmtClose | Op::ResultClose => Timeout::Cleanup,
+            _ => Timeout::Operation,
         };
-        let ms = if params.last().is_some_and(|p| p.0 == "ms") {
-            int(args[args.len() - 1])
-        } else {
-            max
-        };
-        if !(1..=max).contains(&ms) {
-            return Err(RuntimeError::from(Error::Invalid).into());
-        }
-        let local = start + Duration::from_millis(ms as u64);
+        let ms = params
+            .last()
+            .filter(|p| p.0 == "ms")
+            .map(|_| int(args[args.len() - 1]));
+        let local = start + timeout.duration(ms, None).map_err(RuntimeError::from)?;
         let budget = Budget {
             deadline: root.map_or(local, |r| r.min(local)),
+            root,
             cancel,
+            lease: None,
         };
         budget.check()?;
         reserve()?;
@@ -191,37 +242,35 @@ impl SqliteContext {
             Op::Query | Op::Exec => Some(Tag::SqliteResult),
             _ => None,
         };
-        let mut output_key = 0;
-        let output = if let Some(tag) = tag {
-            output_key = self
-                .0
-                .try_borrow_mut()
-                .map_err(|_| RuntimeError::from(Error::State))?
-                .next_key()?;
-            let h = ComponentHandle::try_new(Slot {
-                owner: Rc::downgrade(&self.0),
-                tag,
-                key: output_key,
-                file: file && tag != Tag::SqliteResult,
-            })?;
-            Some(match tag {
-                Tag::SqliteConn => V::SqliteConn(h),
-                Tag::SqliteTx => V::SqliteTx(h),
-                Tag::SqliteStmt => V::SqliteStmt(h),
-                Tag::SqliteResult => V::SqliteResult(h),
-                _ => unreachable!(),
-            })
-        } else {
-            None
-        };
+        let output = tag.map(|tag| self.output_handle(tag, file)).transpose()?;
+        let output_key = output.as_ref().map_or(0, |(key, _)| *key);
         let result = self
             .0
             .try_borrow_mut()
             .map_err(|_| RuntimeError::from(Error::State))?
-            .dispatch(op, args, key, output_key, &budget);
+            .dispatch(op, args, key, output_key, &budget, granted);
         checkpoint().map_err(Failure::Interrupted)?;
-        budget.check()?;
+        if let Err(mut control) = budget.check_control() {
+            if let Err(error) = result {
+                if error.code() == Error::OutcomeUnknown.code() {
+                    control.push_suppressed(error);
+                }
+            }
+            return Err(control.into());
+        }
+        if !result.as_ref().is_err_and(|error| {
+            error.code() == Error::OutcomeUnknown.code()
+                || error.code() == Error::CloseTimeout.code()
+        }) {
+            if let Err(error) = budget.check() {
+                return Err(if cleanup && error.code() == Error::Timeout.code() {
+                    Error::CloseTimeout.into()
+                } else {
+                    error.into()
+                });
+            }
+        }
         let result = result?;
-        Ok(output.unwrap_or(result))
+        Ok(output.map_or(result, |(_, output)| output))
     }
 }

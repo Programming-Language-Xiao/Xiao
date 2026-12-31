@@ -1,0 +1,67 @@
+generator 35 ABI 1.26 native baseline capture
+capture revision: 7cf6c12fa441cb5f91a3b77d91bbc4d83708d21d
+runtime ABI: 1.26 (65562)
+rust: 1.96.0 (ac68faa20 2026-05-25)
+
+Windows host
+-----------
+toolchain: XIAO LLVM 23.1.7, target x86_64-pc-windows-msvc
+linker: MSVC 14.52.37032.0
+windows SDK: 10.0.28000.0
+cmake generator: Ninja
+runtime: target/w35/release/xiao_runtime.lib, 46489918 bytes
+runtime sha256: 8a4d5890fc463c01a2612ad25d3ad76c29a2e934abc817dd7465d93b8de4fc3d
+
+call "D:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat"
+set CMAKE_GENERATOR=Ninja
+set XIAO_CLANG=D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\clang.exe
+set XIAO_LLVM_AS=D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\llvm-as.exe
+set XIAO_LLC=D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\llc.exe
+set CARGO_TARGET_DIR=%CD%\target\w35
+cargo build --offline --locked --manifest-path core\rust\Cargo.toml -j 4 -p xiao-runtime --release
+set XIAO_RUNTIME_LIBRARY=%CD%\target\w35\release\xiao_runtime.lib
+set XIAO_25_NATIVE_CAPTURE_DIR=%CD%\target\w35\capture
+cargo test --offline --locked --manifest-path core\rust\Cargo.toml -j 4 -p xiao-driver --test label_fhook_capture -- --exact capture_native_abi126 --nocapture
+
+capture output
+captured scalar: NativeRunResult { status: Some(0), stdout: "3\n", stderr: "" }
+captured table: NativeRunResult { status: Some(0), stdout: "7\n", stderr: "" }
+test capture_native_abi126 ... ok
+
+Linux / WSL host
+---------------
+host: Ubuntu 26.04.1 LTS, WSL 2
+toolchain: LLVM 21.1.8, target x86_64-unknown-linux-gnu
+linker: GNU ld 2.46
+cmake generator: Ninja
+runtime: target/l35/release/libxiao_runtime.a, 53962346 bytes
+runtime sha256: 52485e911844f74cd4e27d4ccd5d03e4245570349a0b4d0082377c07cb314500
+
+The first offline resolution reported a missing cached rusqlite source. The locked fetch completed before the capture. Cargo.lock remained unchanged.
+
+cd /mnt/d/project/Xiao/.xiao-orchestrator/worktrees/27-native-baseline35
+export CMAKE_GENERATOR=Ninja
+export XIAO_CLANG=/usr/lib/llvm-21/bin/clang
+export XIAO_LLVM_AS=/usr/lib/llvm-21/bin/llvm-as
+export XIAO_LLC=/usr/lib/llvm-21/bin/llc
+export CARGO_TARGET_DIR=$PWD/target/l35
+cargo build --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-runtime --release
+export XIAO_RUNTIME_LIBRARY=$PWD/target/l35/release/libxiao_runtime.a
+export XIAO_25_NATIVE_CAPTURE_DIR=$PWD/target/l35/capture
+cargo test --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-driver --test label_fhook_capture -- --exact capture_native_abi126 --nocapture
+
+capture output
+captured scalar: NativeRunResult { status: Some(0), stdout: "3\n", stderr: "" }
+captured table: NativeRunResult { status: Some(0), stdout: "7\n", stderr: "" }
+test capture_native_abi126 ... ok
+
+Frozen files
+------------
+Windows scalar.ll 15899 ee92f293b2a9a9d587bee646bd023cdf603cacab8ba57ca9615a3aafae99f978
+Windows table.ll 20586 07f1a92e9867b5feddd34cd13e9bbde4e1fb2ecf71aaf879d71daf680cb2cc20
+Windows scalar.identity 91 73e8e413c250344d02736c42d522b498bca3d81d087b40c3fe8c062a5b3ca49e
+Windows table.identity 91 73e8e413c250344d02736c42d522b498bca3d81d087b40c3fe8c062a5b3ca49e
+Linux scalar.ll 14780 03443044c97d4af3cee6f99b0d36878ea359c7c98c39b882c85446a41c832be3
+Linux table.ll 19239 81615e2bba230c0bf8cccf288acdbf1df34ead9ac1de1af28511eb08eb5c7882
+Linux scalar.identity 91 23c58f5282eb1e6d66f258dfa9daeaaf36d341fabd107dc4d80aa29b5fb6bc35
+Linux table.identity 91 23c58f5282eb1e6d66f258dfa9daeaaf36d341fabd107dc4d80aa29b5fb6bc35

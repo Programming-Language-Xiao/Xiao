@@ -35,6 +35,10 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::StrArrayArray => Type::array(Type::array(Type::scalar(ScalarType::Str))),
         ValueType::IntArrayArray => Type::array(Type::array(Type::scalar(ScalarType::Int))),
         ValueType::StrIntDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Int))),
+        ValueType::StrIntArrayDict => {
+            Type::DictTable(DictType::open(Type::array(Type::scalar(ScalarType::Int))))
+        }
+        ValueType::StrStrDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Str))),
         ValueType::None => Type::None,
         ValueType::Lint => Type::scalar(ScalarType::Lint),
         ValueType::Lfloat => Type::scalar(ScalarType::Lfloat),

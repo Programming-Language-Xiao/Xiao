@@ -36,7 +36,7 @@ Windows MSVC 内核实测 `sqlite_source_id()` 为 `2026-06-03 19:12:13 d6e03d8c
 - 支持私有 `:memory:` 和可信本地目录中的普通文件。拒绝 URI、父目录跳转、UNC、设备名、可识别的链接和重解析点。文件打开使用 `NOFOLLOW` 并复核实际模式。加载 schema 前，通过 SQLite 已持有的文件句柄检查文件头并拒绝 WAL。Unix 新建权限为 `0600`，Windows 按父目录继承 ACL。写打开失败后可能留有新建的空文件。
 - 应用用匿名 `?` 绑定外部值。SQLite 尾指针确认单条语句，应用语句使用 `SQLITE_PREPARE_NO_VTAB`，authorizer 在 prepare 和 step 期间拒绝未获准操作。连接开启 defensive、外键和内存临时存储，关闭可信 schema、触发器、视图、注释和双引号字符串。拒绝用户 PRAGMA、ATTACH 和扩展加载。
 - 逻辑 prepare 持有模板和绑定，执行时重新准备。VM 与 ABI 检查请求归属。显式事务用内部保存点撤销部分执行的失败写入，SQLite 自动回滚后失效对应事务和语句。提交遇 `DB_BUSY` 且事务仍活动时可以重试提交。连接关闭或释放时回滚并撤销语句。查询一次物化并按列位置读取。SQLite progress handler 可协作中断，锁等待上限 250 ms。
-- 有界池、跨驱动 Backend 契约、独立阻塞工作槽、强中断和事务总寿命尚未实现。文件隔离依赖可信目录，VFS 沙箱、远程卷和 ACL 验证、竞争条件下的文件身份、旁文件约束和精确堆计费尚未交付。同步 I/O 可以超过期限。写入或提交在最后一次检查前已完成时，应用可能收到中断并需要自行核对结果。尚未覆盖完整的 `DB_OUTCOME_UNKNOWN` 语义。
+- 27-DB-HOST 在 Rust 宿主接口提供私有内存/文件池、租约归还、目标与内存账本。现有 Xiao 入口继续使用 ABI 1.26，池 intrinsic、原生 C 堆计费与强中断 VFS 待接线。文件受信目录与同步 I/O 边界见 [27-DB-HOST 契约](27-db-host-contract.md)。
 
 ## 本地验证命令
 

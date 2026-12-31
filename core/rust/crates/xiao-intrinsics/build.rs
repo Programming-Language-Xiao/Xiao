@@ -98,6 +98,7 @@ fn main() {
                         210..=219 => "db.redis",
                         220..=251 => "db.postgres",
                         256..=261 => "websocket",
+                        262..=267 => "archive",
                         320..=353 => "db.mysql",
                         _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
@@ -131,7 +132,17 @@ fn main() {
                     let names: BTreeSet<_> = row.parameters.iter().map(|(name, _)| name).collect();
                     assert_eq!(names.len(), row.parameters.len());
                     assert_eq!(row.vm_binding, row.kind);
-                    if row.id >= 138 {
+                    if (262..=267).contains(&row.id) {
+                        assert_eq!(row.kind, "data");
+                        assert_eq!(row.abi_binding, "data");
+                        let (capability, effect) = match row.id {
+                            262..=264 => ("none", "allocates"),
+                            265 => ("filesystem", "reads_filesystem_and_allocates"),
+                            _ => ("filesystem", "reads_and_writes_filesystem_and_allocates"),
+                        };
+                        assert_eq!(row.capability, capability);
+                        assert_eq!(row.effect, effect);
+                    } else if row.id >= 138 {
                         let (kind, abi) = if (179..=209).contains(&row.id) {
                             assert_eq!(
                                 row.capability,
@@ -559,7 +570,7 @@ fn main() {
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
         (64..=251)
-            .chain(256..=261)
+            .chain(256..=267)
             .chain(320..=353)
             .all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
@@ -656,10 +667,10 @@ fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name:
             "&'static str",
         ),
         ("symbol", "返回借读 C ABI 的稳定符号。", "&'static str"),
+        ("capability", "返回生效前必须具备的能力。", "Capability"),
     ];
     if kind != "data" {
         methods.extend([
-            ("capability", "返回生效前必须具备的能力。", "Capability"),
             ("effects", "返回冻结的操作效果。", "&'static [&'static str]"),
             (
                 "errors_in_order",

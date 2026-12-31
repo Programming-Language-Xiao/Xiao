@@ -111,7 +111,27 @@ pub use xiao_optimizer::OptimizationReport;
 /// 版本 32 接通 ABI 1.24 的密码入口及三种 TAC 句柄类型。
 /// 版本 33 登记 ABI 1.25、HTTP intrinsic 与 TAC 类型。
 /// 版本 34 登记 ABI 1.26、四个数据库组件及其 TAC 类型，并纳入 WebSocket v1。
-pub const CODEGEN_VERSION: u32 = 34;
+/// 版本 35 登记 stdlib.archive 的六个借读入口和原生组件，沿用 ABI 1.26。
+pub const CODEGEN_VERSION: u32 = xiao_intrinsics::ARCHIVE_GENERATOR_VERSION;
+
+/// 绑定归档载体的 Runtime 静态依赖及 Unicode 16 路径数据。
+pub fn archive_dependency_fingerprint() -> String {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    hash.update(runtime_dependency_fingerprint("archive", &[]));
+    hash.update(include_bytes!(
+        "../../xiao-runtime/src/archive/unicode16.bin"
+    ));
+    format!("archive-dependencies:sha256={:x}", hash.finalize())
+}
+
+/// 归档载荷必须携带可核对的依赖身份，历史载荷保持原有规则。
+pub fn archive_dependencies_match(required: bool, dependencies: &[String]) -> bool {
+    /// 此前缀只表示归档组件的锁定依赖与数据身份。
+    const PREFIX: &str = "archive-dependencies:";
+    dependencies.iter().any(|entry| entry.starts_with(PREFIX)) == required
+        && dependency_fingerprint_matches(dependencies, PREFIX, archive_dependency_fingerprint)
+}
 
 /// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
 #[must_use]
@@ -244,7 +264,7 @@ fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
     module.runtime_components.iter().any(|component| {
         matches!(
             component.as_str(),
-            "time" | "args" | "fs" | "env" | "log" | "crypto" | "http"
+            "time" | "args" | "fs" | "env" | "log" | "crypto" | "http" | "archive"
         ) || database_component(component).is_some()
     })
 }
@@ -256,19 +276,21 @@ pub fn program_imports_http(program: &xiao_ir::IrProgram) -> bool {
     modules.contains("stdlib.http") || modules.contains("stdlib.websocket")
 }
 
-/// Whether the entry or its imports reference an optional Runtime component.
+/// Whether the entry or its imports reference a fingerprinted Runtime component.
 #[must_use]
 pub fn program_imports_runtime_component(program: &xiao_ir::IrProgram) -> bool {
     let modules = dynamic::reachable_modules(program);
-    (modules.contains("stdlib.http") || modules.contains("stdlib.websocket"))
+    (modules.contains("stdlib.http")
+        || modules.contains("stdlib.websocket")
+        || modules.contains("stdlib.archive"))
         || xiao_intrinsics::DATABASE_COMPONENTS
             .iter()
             .any(|component| modules.contains(component.module))
-        || (modules.contains("stdlib") || modules.contains("stdlib.db"))
-            && program
-                .modules
-                .iter()
-                .any(|module| module.name.starts_with("stdlib.db."))
+        || program.modules.iter().any(|module| {
+            (modules.contains("stdlib") && module.name == "stdlib.archive")
+                || ((modules.contains("stdlib") || modules.contains("stdlib.db"))
+                    && module.name.starts_with("stdlib.db."))
+        })
 }
 
 fn database_component(name: &str) -> Option<xiao_intrinsics::DatabaseComponent> {
@@ -379,13 +401,19 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
             .runtime_components
             .iter()
             .any(|component| component == "crypto");
-        if !database.is_empty() || http || crypto {
+        let archive = module
+            .runtime_components
+            .iter()
+            .any(|component| component == "archive");
+        if archive || !database.is_empty() || http || crypto {
             if !matches!(
                 options.target.triple.as_str(),
                 "x86_64-pc-windows-msvc" | "x86_64-unknown-linux-gnu" | "aarch64-apple-darwin"
             ) {
                 return Err(CodegenError::NativeMetadata {
-                    code: if database.iter().any(|component| component.name == "mysql") {
+                    code: if archive {
+                        "ARCHIVE_UNSUPPORTED"
+                    } else if database.iter().any(|component| component.name == "mysql") {
                         "MYSQL_UNSUPPORTED_PLATFORM"
                     } else if !database.is_empty() {
                         "DB_UNSUPPORTED_PLATFORM"
@@ -395,7 +423,9 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
                         "CRYPTO_UNSUPPORTED_PLATFORM"
                     }
                     .to_owned(),
-                    message: if !database.is_empty() {
+                    message: if archive {
+                        "当前目标不支持归档静态组件"
+                    } else if !database.is_empty() {
                         "当前目标不支持所需的数据库组件"
                     } else if http {
                         "当前目标不支持 HTTP 标准库"
@@ -411,6 +441,9 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
             hash.update(module.codegen_fingerprint.as_bytes());
             for component in database {
                 hash.update(database_dependency_fingerprint(component).as_bytes());
+            }
+            if archive {
+                hash.update(archive_dependency_fingerprint().as_bytes());
             }
             if http {
                 hash.update(http_dependency_fingerprint().as_bytes());

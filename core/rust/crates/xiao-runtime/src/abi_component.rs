@@ -42,6 +42,46 @@ impl Run {
     pub fn checkpoint(&self) -> Result<(), i32> {
         abi_data::checkpoint(self.0.as_deref())
     }
+
+    /// Obtain or publish sendable state shared by every task of this controlled entry.
+    pub fn shared_request<T: Any + Send + Sync>(
+        &self,
+        create: impl FnOnce() -> RuntimeResult<T>,
+    ) -> RuntimeResult<Arc<T>> {
+        let Some(entry) = &self.0 else {
+            return create().map(Arc::new);
+        };
+        let lock = || {
+            entry
+                .shared_components
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+        };
+        let find = |components: &[Arc<dyn Any + Send + Sync>]| {
+            components
+                .iter()
+                .find(|value| value.is::<T>())
+                .and_then(|value| value.clone().downcast::<T>().ok())
+        };
+        if let Some(current) = find(&lock()) {
+            return Ok(current);
+        }
+        let candidate = Arc::new(create()?);
+        let mut components = lock();
+        if let Some(current) = find(&components) {
+            return Ok(current);
+        }
+        components.try_reserve(1).map_err(|_| {
+            RuntimeError::new(
+                crate::RuntimeErrorKind::Resource,
+                crate::ALLOCATION_CODE,
+                "runtime.allocation",
+                "Cannot allocate component admission state",
+            )
+        })?;
+        components.push(candidate.clone());
+        Ok(candidate)
+    }
 }
 
 /// 返回挂接宿主等待通知所需的任务取消上下文。

@@ -1,6 +1,6 @@
 //! Borrow inputs and reserve an independent result before visiting the backend.
 
-use super::{ComponentHandle, Failure, Op, RuntimeError, SqliteContext, Tag, V, ValueType};
+use super::{ComponentHandle, DbHost, Failure, Op, RuntimeError, SqliteContext, Tag, V, ValueType};
 use xiao_runtime::component_support::native::{self, OutputBox, invalid_slot, status_from_error};
 use xiao_runtime_abi::{XiaoAbiStatus, XiaoValue, XiaoValueTag as T};
 
@@ -69,7 +69,16 @@ unsafe fn call<const N: usize>(
         }
         let run = native::Run::current();
         let granted = run.scoped_capabilities(mask);
-        let context = native::request_context(SqliteContext::default, |_| Ok(()));
+        let request = run
+            .shared_request(|| {
+                Ok(DbHost::global()
+                    .request(run.scoped_capabilities(xiao_intrinsics::KNOWN_CAPABILITY_MASK))?)
+            })
+            .map_err(|error| status_from_error(&error))?;
+        let context = native::request_context(
+            || SqliteContext::for_request((*request).clone()),
+            |_| Ok(()),
+        );
         let mut owned = None;
         let result = context
             .execute_with_output(

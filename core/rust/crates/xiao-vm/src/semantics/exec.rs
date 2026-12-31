@@ -237,6 +237,9 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
     /// 每次执行独立持有的 HTTP 内核和资源。
     http_context: Option<xiao_runtime_http::HttpContext>,
+    /// SQLite child VMs share quotas while owning separate local handles.
+    #[cfg(feature = "db-sqlite")]
+    sqlite_request: Option<xiao_runtime_sqlite::DbRequest>,
     #[cfg(feature = "db-sqlite")]
     sqlite_context: Option<xiao_runtime_sqlite::SqliteContext>,
     #[cfg(feature = "db-postgres")]
@@ -309,6 +312,8 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             capabilities,
             crypto_request: None,
             http_context: None,
+            #[cfg(feature = "db-sqlite")]
+            sqlite_request: None,
             #[cfg(feature = "db-sqlite")]
             sqlite_context: None,
             #[cfg(feature = "db-postgres")]
@@ -471,6 +476,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         #[cfg(feature = "db-sqlite")]
         {
             self.sqlite_context = None;
+            self.sqlite_request = None;
         }
         #[cfg(feature = "db-postgres")]
         {

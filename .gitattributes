@@ -41,6 +41,10 @@ docs/UseDocs/library/websocket.md text eol=lf
 tests/fixtures/docs/websocket/*.stdout text eol=lf
 tests/fixtures/docs/websocket/*.xiao.txt text eol=lf
 docs/UseDocs/library/unicode.md text eol=lf
+docs/UseDocs/library/archive.md text eol=lf
+core/rust/crates/xiao-runtime/src/archive/UNICODE-LICENSE.txt text eol=lf
+tests/fixtures/docs/archive/*.zip binary
+tests/fixtures/docs/archive/*.tar binary
 tests/fixtures/docs/unicode/*.stdout text eol=lf
 docs/DevDocs/assets/25-label-fhook/entry-20261216/*-baseline/** text=auto eol=lf
 docs/DevDocs/assets/25-label-fhook/entry-20261230/*-baseline*/** text=auto eol=lf
@@ -50,3 +54,7 @@ docs/UseDocs/library/db-mysql.md text eol=lf
 docs/DevDocs/26-db*.md text eol=lf
 tests/fixtures/docs/db/**/*.stdout text eol=lf
 tests/fixtures/docs/db/**/*.txt text eol=lf
+docs/DevDocs/assets/25-label-fhook/entry-20261231/b1-baseline-gen35/** text=auto eol=lf
+docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/** text=auto eol=lf
+# The frozen LLVM output includes its generated blank line at EOF.
+docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/*-baseline/*.ll whitespace=-blank-at-eof

@@ -1,0 +1,8 @@
+import std.archive as archive
+
+entries = {"hello.bin" = [65, 0, 255], "empty/" = []}
+bytes = archive.write_bytes(format="zip", entries=entries, method="deflate")
+for name in archive.list_bytes("zip", bytes)
+    print(name)
+plain = archive.read_bytes("zip", bytes, "hello.bin")
+print(plain[0], plain[1], plain[2])

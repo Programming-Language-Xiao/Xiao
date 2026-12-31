@@ -1455,6 +1455,7 @@ pub(crate) fn required_native_capabilities(text: &str) -> u64 {
                         .map(xiao_intrinsics::HttpOperation::capability)
                 })
                 .or_else(|| artifact_components::database_capability(symbol))
+                .or_else(|| artifact_components::archive_capability(symbol))
         })
         .filter_map(xiao_intrinsics::Capability::bit)
         .fold(0, |mask, bits| mask | bits)

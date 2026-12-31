@@ -1,10 +1,15 @@
 //! 动态降低器的语句、条件与控制流发射。
 
+use std::rc::Rc;
+
 use xiao_diagnostics::{CatchTypeKind, error_kind_of};
 use xiao_ir::{
-    IrCatchClause, IrExpression, IrExpressionKind, IrSpan, IrStatement, IrStatementKind, IrType,
+    IrCatchClause, IrExpression, IrExpressionKind, IrImportItem, IrModule, IrName, IrSpan,
+    IrStatement, IrStatementKind, IrType,
 };
 
+use super::imports::{ResolvedImport, is_static_only_module};
+use super::predicate::name_key;
 use super::{CleanupContext, DynamicGenerator, LoopLabels, VALUE_TYPE};
 use crate::error::{CodegenError, Result};
 
@@ -84,6 +89,177 @@ struct CleanupFailure {
 }
 
 impl<'a> DynamicGenerator<'a> {
+    /// 让内层局部变量遮蔽同名的静态绑定。
+    pub(super) fn shadow_static_binding(&mut self, name: &IrName) {
+        let key = name_key(name);
+        if self.bindings.functions.contains_key(&key) || self.bindings.modules.contains_key(&key) {
+            let bindings = Rc::make_mut(&mut self.bindings);
+            bindings.functions.remove(&key);
+            bindings.modules.remove(&key);
+        }
+    }
+
+    /// Direct-call bindings have no corresponding Runtime value unless the module exposes values.
+    pub(super) fn has_only_static_binding(&self, name: &IrName) -> bool {
+        let key = name_key(name);
+        self.bindings.functions.contains_key(&key)
+            || self.bindings.modules.get(&key).is_some_and(|paths| {
+                !paths.get(&None).is_some_and(|module| {
+                    module.symbols.iter().any(|symbol| symbol.kind == "value")
+                })
+            })
+    }
+
+    /// 拒绝对仅支持静态调用的绑定写入动态值。
+    fn check_static_assignment(&self, name: &IrName) -> Result<()> {
+        let key = name_key(name);
+        if self.bindings.functions.contains_key(&key) || self.bindings.modules.contains_key(&key) {
+            return Err(CodegenError::Unsupported {
+                feature: format!("动态覆盖静态绑定 {}", name.text),
+                span: Some(name.span),
+            });
+        }
+        Ok(())
+    }
+
+    /// 绑定模块内部可见的函数，包括私有辅助函数。
+    pub(super) fn bind_module_functions(&mut self, module: &IrModule) {
+        if let Some(functions) = self.module_function_definitions.get(module.name.as_str()) {
+            Rc::make_mut(&mut self.bindings).functions.extend(
+                functions
+                    .iter()
+                    .map(|(name, &function)| (name.clone(), function)),
+            );
+        }
+    }
+
+    /// 通过目标模块的导出表与函数表绑定调用。
+    pub(super) fn exported_module_function(
+        &self,
+        module: &IrModule,
+        name: &IrName,
+    ) -> Option<&'a IrStatement> {
+        if !module
+            .symbols
+            .iter()
+            .any(|symbol| symbol.kind == "function" && symbol.name == name.text)
+        {
+            return None;
+        }
+        self.module_function_definitions
+            .get(module.name.as_str())?
+            .get(&name_key(name))
+            .copied()
+    }
+
+    /// 将导入的函数或模块登记到当前生成作用域。
+    pub(super) fn bind_static_import(
+        &mut self,
+        item: &IrImportItem,
+        import: &ResolvedImport<'a>,
+    ) -> bool {
+        let Some(module) = import.module else {
+            return false;
+        };
+        if let Some(selected) = import.selected {
+            let Some(function) = self.exported_module_function(module, selected) else {
+                return false;
+            };
+            self.shadow_static_binding(&item.binding);
+            Rc::make_mut(&mut self.bindings)
+                .functions
+                .insert(name_key(&item.binding), function);
+        } else {
+            if !self
+                .module_function_definitions
+                .contains_key(module.name.as_str())
+            {
+                return false;
+            }
+            // 无别名的 `import std.json` 绑定的是根，调用路径保留 json 段。
+            let member = if item.selected.is_none() && item.binding_module != item.module {
+                item.module
+                    .split_once('.')
+                    .map(|(_, member)| member.to_owned())
+            } else {
+                None
+            };
+            let key = name_key(&item.binding);
+            if member.is_none()
+                || self.bindings.functions.contains_key(&key)
+                || self
+                    .bindings
+                    .modules
+                    .get(&key)
+                    .is_some_and(|paths| paths.contains_key(&None))
+            {
+                self.shadow_static_binding(&item.binding);
+            }
+            Rc::make_mut(&mut self.bindings)
+                .modules
+                .entry(key)
+                .or_default()
+                .insert(member, module);
+        }
+        true
+    }
+
+    /// 使用模块图解析的目标初始化模块，再在导入方作用域建立绑定。
+    fn emit_import(&mut self, item: &'a IrImportItem, span: IrSpan) -> Result<()> {
+        let import = self.imports.get(item);
+        // 并发入口由既有的 IrConcurrencyCall 计划直接降低。
+        if import.identity == "stdlib.concurrent" {
+            return Ok(());
+        }
+        let Some(module) = import.module else {
+            return Err(CodegenError::Unsupported {
+                feature: format!("原生模块 {} 不在前端模块图中", import.identity),
+                span: Some(span),
+            });
+        };
+        if let Some(selected) = import.selected
+            && module.name.starts_with("stdlib.")
+            && module
+                .symbols
+                .iter()
+                .any(|symbol| symbol.kind == "function" && symbol.name == selected.text)
+            && self.exported_module_function(module, selected).is_none()
+        {
+            return Err(CodegenError::Unsupported {
+                feature: format!("官方函数 {}.{} 未静态链接", module.name, selected.text),
+                span: Some(span),
+            });
+        }
+        if !is_static_only_module(&module.name)
+            && self.initialized_modules.insert(module.name.clone())
+        {
+            let previous_module = std::mem::replace(&mut self.hook_module, module.name.clone());
+            let previous_bindings = std::mem::take(&mut self.bindings);
+            self.bind_module_functions(module);
+            let result = self.emit_statements(&module.body);
+            self.bindings = previous_bindings;
+            self.hook_module = previous_module;
+            result?;
+        }
+        let bound = self.bind_static_import(item, import);
+        if !bound {
+            self.shadow_static_binding(&item.binding);
+        }
+        if let Some(selected) = import.selected {
+            if !bound
+                && (selected.text != item.binding.text
+                    || selected.backticked != item.binding.backticked)
+            {
+                let value = self.load_slot(selected)?;
+                self.store_slot(&item.binding, value)?;
+            }
+        } else if !bound || module.symbols.iter().any(|symbol| symbol.kind == "value") {
+            let namespace = self.emit_module_namespace(module, bound)?;
+            self.store_slot(&item.binding, namespace)?;
+        }
+        Ok(())
+    }
+
     /// 发射一条顶层语句；异常展开留给 N0-C。
     fn emit_statement(&mut self, statement: &'a IrStatement) -> Result<()> {
         // 子执行单元在动态函数的语句边界消费 22B safe_point。Root 入口没有
@@ -104,9 +280,13 @@ impl<'a> DynamicGenerator<'a> {
         match &statement.kind {
             IrStatementKind::Assignment { target, value }
             | IrStatementKind::ConstDeclaration { target, value, .. } => {
+                if matches!(statement.kind, IrStatementKind::Assignment { .. }) {
+                    self.check_static_assignment(target)?;
+                }
                 let value_type = value.ty.clone();
                 let emitted = self.emit_expression(value)?;
                 self.record_observation(&emitted, &value_type);
+                self.shadow_static_binding(target);
                 self.store_slot(target, emitted)?;
             }
             IrStatementKind::Declaration { target, value, .. } => {
@@ -119,6 +299,7 @@ impl<'a> DynamicGenerator<'a> {
                 if let Some(value_type) = value_type {
                     self.record_observation(&emitted, &value_type);
                 }
+                self.shadow_static_binding(target);
                 self.store_slot(target, emitted)?;
             }
             IrStatementKind::Expression { value } => {
@@ -214,120 +395,7 @@ impl<'a> DynamicGenerator<'a> {
             IrStatementKind::Function { .. } => {}
             IrStatementKind::Import { items, .. } => {
                 for item in items {
-                    // `std.concurrent` 的函数身份已经冻结在 `IrConcurrencyCall`；
-                    // 原生后端只消费计划，不物化尚未实现函数体的标准库模块。
-                    if matches!(item.module.as_str(), "std.concurrent" | "stdlib.concurrent") {
-                        continue;
-                    }
-                    let module_identity =
-                        xiao_standard_library::canonical_module_identity(&item.module)
-                            .unwrap_or_else(|| item.module.clone());
-                    if let Some((identity, member)) = super::imports::static_module_binding(
-                        item,
-                        &module_identity,
-                        &self.program.modules,
-                    ) {
-                        let key = (
-                            super::predicate::name_key(&item.binding),
-                            member.map(str::to_owned),
-                        );
-                        self.static_module_bindings.insert(key, identity.to_owned());
-                        continue;
-                    }
-                    if self.initialized_modules.insert(module_identity.clone()) {
-                        let Some(module) = self
-                            .program
-                            .modules
-                            .iter()
-                            .find(|module| module.name == module_identity)
-                        else {
-                            return Err(CodegenError::Unsupported {
-                                feature: format!("原生模块 {} 不在前端模块图中", item.module),
-                                span: Some(statement.span),
-                            });
-                        };
-                        let previous =
-                            std::mem::replace(&mut self.hook_module, module.name.clone());
-                        let saved = self.function_definitions.clone();
-                        if !module.hooks.is_empty() {
-                            for ((origin, name), function) in &self.module_function_definitions {
-                                if origin == &module.name {
-                                    self.function_definitions.insert(name.clone(), function);
-                                }
-                            }
-                        }
-                        self.emit_statements(&module.body)?;
-                        self.function_definitions = saved;
-                        self.hook_module = previous;
-                        if item.selected.is_none() && !module.hooks.is_empty() {
-                            self.static_module_bindings.insert(
-                                (super::predicate::name_key(&item.binding), None),
-                                module_identity.clone(),
-                            );
-                            continue;
-                        }
-                        if item.selected.is_none() {
-                            let namespace = self.emit_module_namespace(module)?;
-                            self.store_slot(&item.binding, namespace)?;
-                            continue;
-                        }
-                    }
-                    if item.selected.is_none()
-                        && self.program.modules.iter().any(|module| {
-                            module.name == module_identity && !module.hooks.is_empty()
-                        })
-                    {
-                        self.static_module_bindings.insert(
-                            (super::predicate::name_key(&item.binding), None),
-                            module_identity.clone(),
-                        );
-                        continue;
-                    }
-                    if let Some(selected) = &item.selected {
-                        let module_function = self
-                            .module_function_definitions
-                            .get(&(module_identity.clone(), selected.text.clone()))
-                            .copied();
-                        if let Some(function) = module_function {
-                            // 无别名的选择导入也必须按模块身份绑定，不能沿用其它模块的同名函数。
-                            self.function_definitions
-                                .insert(item.binding.text.clone(), function);
-                            continue;
-                        }
-                        if module_identity.starts_with("stdlib.")
-                            && self.program.modules.iter().any(|module| {
-                                module.name == module_identity
-                                    && module.symbols.iter().any(|symbol| {
-                                        symbol.name == selected.text && symbol.kind == "function"
-                                    })
-                            })
-                        {
-                            return Err(CodegenError::Unsupported {
-                                feature: format!(
-                                    "官方函数 {module_identity}.{} 未静态链接",
-                                    selected.text
-                                ),
-                                span: Some(statement.span),
-                            });
-                        }
-                        if selected.text != item.binding.text
-                            || selected.backticked != item.binding.backticked
-                        {
-                            if let Some(function) =
-                                self.function_definitions.get(&selected.text).copied()
-                            {
-                                // 静态链接的标准库函数没有运行时值槽；把别名
-                                // 直接映射到同一个函数定义，避免把函数名误当
-                                // 成模块成员槽读取。
-                                self.function_definitions
-                                    .insert(item.binding.text.clone(), function);
-                            } else {
-                                let value = self.load_slot(selected)?;
-                                self.store_slot(&item.binding, value)?;
-                            }
-                        }
-                        continue;
-                    }
+                    self.emit_import(item, statement.span)?;
                 }
             }
             IrStatementKind::Try {
@@ -342,6 +410,7 @@ impl<'a> DynamicGenerator<'a> {
                 value,
             } => {
                 if let IrExpressionKind::Name { name } = &target.kind {
+                    self.check_static_assignment(name)?;
                     let combined = IrExpression {
                         kind: IrExpressionKind::Binary {
                             operator: operator.strip_suffix('=').unwrap_or(operator).to_owned(),
@@ -440,6 +509,21 @@ impl<'a> DynamicGenerator<'a> {
         Ok(())
     }
 
+    /// 内层导入与声明只在该语句块中参与静态解析。
+    fn emit_scoped_statements(
+        &mut self,
+        statements: &'a [IrStatement],
+        local: Option<&IrName>,
+    ) -> Result<()> {
+        let previous = self.bindings.clone();
+        if let Some(name) = local {
+            self.shadow_static_binding(name);
+        }
+        let result = self.emit_statements(statements);
+        self.bindings = previous;
+        result
+    }
+
     /// 发射主动 `raise`，先把错误值交给 Runtime，再跳入当前最内层错误派发块。
     fn emit_raise(&mut self, expression: &IrExpression, span: IrSpan) -> Result<()> {
         let value = self.emit_expression(expression)?;
@@ -489,7 +573,6 @@ impl<'a> DynamicGenerator<'a> {
         let continuation = self.next_label("dynamic.try.continue");
         let try_scope = self.region_scope(span, "try");
         let finally_scope = self.region_scope(span, "finally");
-
         let cleanup_snapshot = self.cleanup_stack.clone();
         self.cleanup_stack.push(CleanupContext {
             finally_body,
@@ -634,7 +717,7 @@ impl<'a> DynamicGenerator<'a> {
                 failure_target: outer_target.clone(),
             });
             self.push_error_context(catch_failure.clone());
-            self.emit_statements(&catch.body)?;
+            self.emit_scoped_statements(&catch.body, Some(&catch.binding))?;
             self.pop_error_context();
             self.cleanup_stack = cleanup_snapshot;
             if !self.terminated {
@@ -968,7 +1051,7 @@ impl<'a> DynamicGenerator<'a> {
         self.terminated = true;
         self.emit_label(&then_label);
         let cleanup_snapshot = self.cleanup_stack.clone();
-        self.emit_statements(body)?;
+        self.emit_scoped_statements(body, None)?;
         self.cleanup_stack = cleanup_snapshot;
         if !self.terminated {
             self.emit(format!("  br label %{merge_label}"));
@@ -977,7 +1060,7 @@ impl<'a> DynamicGenerator<'a> {
         self.emit_label(&else_label);
         if elif_branches.is_empty() {
             if let Some(else_body) = else_body {
-                self.emit_statements(else_body)?;
+                self.emit_scoped_statements(else_body, None)?;
             }
         } else {
             self.emit_elif_chain(elif_branches, else_body, &merge_label)?;
@@ -1007,7 +1090,7 @@ impl<'a> DynamicGenerator<'a> {
         self.terminated = true;
         self.emit_label(&then_label);
         let cleanup_snapshot = self.cleanup_stack.clone();
-        self.emit_statements(&branch.body)?;
+        self.emit_scoped_statements(&branch.body, None)?;
         self.cleanup_stack = cleanup_snapshot;
         if !self.terminated {
             self.emit(format!("  br label %{merge_label}"));
@@ -1017,7 +1100,7 @@ impl<'a> DynamicGenerator<'a> {
         if branches.len() > 1 {
             self.emit_elif_chain(&branches[1..], else_body, merge_label)?;
         } else if let Some(else_body) = else_body {
-            self.emit_statements(else_body)?;
+            self.emit_scoped_statements(else_body, None)?;
         }
         Ok(())
     }
@@ -1042,7 +1125,7 @@ impl<'a> DynamicGenerator<'a> {
             end: end_label.clone(),
             cleanup_depth: self.cleanup_stack.len(),
         });
-        let body_result = self.emit_statements(body);
+        let body_result = self.emit_scoped_statements(body, None);
         self.cleanup_stack = cleanup_snapshot;
         self.loop_stack.pop();
         body_result?;
@@ -1130,7 +1213,7 @@ impl<'a> DynamicGenerator<'a> {
             protected_scope: loop_scope,
             failure_target: failure_label.clone(),
         });
-        let body_result = self.emit_statements(body);
+        let body_result = self.emit_scoped_statements(body, Some(target));
         self.cleanup_stack = cleanup_snapshot;
         self.loop_stack.pop();
         body_result?;

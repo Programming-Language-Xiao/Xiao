@@ -337,6 +337,7 @@ PostgreSQL 首版垂直切片记录见 [26-DB-PGSQL-IMPL](26-db-pgsql-impl.md)�
 | 20P | [Day-1 官方库架构](20p-day1-library-architecture.md) | 模块/错误/生命周期/能力/发布、每库教程与数据库架构；D-13～D-22 裁定 | **规划中（2026-11-01）**：方向已逐条确认；独立数据库能力位、首批有界连接池、固定教程示例与状态门槛、分平台证据；精确契约待后续批次 |
 | 26-WEBSOCKET | [WebSocket 客户端兼容记录](26-websocket-compatibility.md) | `ws://` 客户端、能力、资源、扩展符号与本地黄金 | **draft**：不包含 WSS 或服务端，不扩大 B8 验收范围 |
 | 26-DB | [数据库驱动合流回执](26-db-integration.md) | 共享层、编号、两锁和联合载体验证 | **draft** |
+| 27-DB-HOST | [DB 公共池与限额冻结契约](27-db-host-contract.md) | D-NEXT-3 批准值、公共池与账本、SQLite Rust 宿主接线和后续驱动清单 | **契约冻结草案，Windows 本地验证通过**。SQLite 语言层池入口和网络驱动接线待交付 |
 | 26-DB | [数据库驱动架构](26-database-drivers-plan.md) | 数据库驱动首版 | **draft** |
 | 26-DB | [SQLite 规格](26-db-sqlite-spec.md) | 数据库驱动首版 | **draft** |
 | 26-DB | [PostgreSQL 规格](26-db-pgsql-spec.md) | 数据库驱动首版 | **draft** |
@@ -344,6 +345,7 @@ PostgreSQL 首版垂直切片记录见 [26-DB-PGSQL-IMPL](26-db-pgsql-impl.md)�
 | 26-DB | [Redis 规格](26-db-redis-spec.md) | 数据库驱动首版 | **draft** |
 | 26DB.REDIS | [Redis 驱动垂直切片](26-db-redis-impl.md) | 回环 RESP2、静态组件、能力与载体 | **draft**，profile、TLS 和服务端互操作待后续验收 |
 | 26 | [MySQL 首版切片](26-db-mysql-impl.md) | 独连、TLS、预处理、事务、VM 与静态组件 | **draft（2026-12-21）**：仅内部回环验收，未发布 |
+| 27-DB-SERVICES | [固定版本数据库服务夹具](27-db-services.md) | PostgreSQL 18、MySQL 8.4、Redis RESP2，回环和 CI 入口 | 已完成本机起停与服务探针验证，四驱动互操作待 27-DB-DRIVER |
 | 20C-首批 | [官方库首批模块：`text` 与 `path`](20c-first-modules.md) | 接口已冻结为 `text.contains_char(str text, str needle) -> bool` 与 `path.join(str base, str leaf) -> str`；两模块均为纯 Xiao、无新增 intrinsic。固定 `stdlib.` VM 加载器、LLVM 静态函数接线、移除验证和边界同步已落地；P-5 与覆盖口径订正已登记 | **受控双路径已由维护回归 `38550284761` 复核**（Windows `115806283501` / Linux `115806283515`）；10R 其它遗留证据按各自文档登记 |
 | 20C | [官方 Xiao 库：能力探测、模块清单与兼容身份](20c-official-xiao-library.md) | 10 系列已按七项条件正式关闭，O6/B1/T4/F-3 的剩余证据保留原归属；20C 双路径能力探测、六条冻结、入口骨架、固定标准库加载边界和首批 `text`/`path` 接口已完成；官方模块仍不进入普通依赖图 | **首批实现与受控双路径实跑已完成（2026-10-14）**；维护回归 `38550284761` 已回填，10R 其它遗留证据仍按各自清单登记 |
 | 10R-收尾 | [静态数值路径的收尾、证据接线与 20C 入口准备](10r-closeout.md) | 前置批次的 D1/D2 已经审核实跑复核（那行 `X11-DIAGNOSTIC-CHANNEL-001` 确已消失、身份/span/退出码不变；6 个 ignored 测试全过且断言不弱：IR 里没有 `llvm.trap`、依赖面不含 `WS2_32.dll`、13 个边界用例含除零 013、真非法指令仍 Fatal）。本批收 10R 出口条件的剩下三项（19D 基线判定、产物可重复性、F-3），并**并入两条修补**：**P-2 在修补前的核心证据在 push 上没有执行点**（当前两平台原生作业改用 workspace ignored）、**P-1 归档证据过期且 20C 那句建议方向已反**；另实现 10Z-D 并修复动态错误参数的原生释放差分/VM span；20C 入口四项只建骨架、不写库模块 | **实施中（2026-10-13）**：Windows workspace ignored 原生门禁已通过（含 15E、D19A 和 D4）；Linux/macOS 复跑、真实 push 运行号、产物级重复构建、F-3 与 O-1 仍待外部执行点 |
@@ -445,3 +447,7 @@ A0 通过后才进入第 01 阶段的最小 Token 闭环：读取 UTF-8 源码�
 ## 批次 26：标准库扩展
 
 [26-YAML 单文档安全子集](26-yaml.md)：纯 Xiao 解析，复用 `json_value`；草稿，未进入冻结的 day1 清单。
+
+## 批次 27：归档
+
+归档首版状态为 `draft`，实现 USTAR、经典 ZIP 和静态 Runtime 接入。 [实施与验证](26-archive.md) · [接口契约](26-archive-contract.md) · [生成器 35 基线](assets/25-label-fhook/entry-20261231/b1-baseline-gen35/README.md) · [ABI 1.26 原生基线](assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/README.md)

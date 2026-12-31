@@ -5,6 +5,19 @@ use xiao_intrinsics::{DataOperation, ValueType, VmBinding};
 use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
+    /// Obtain the SQLite quota identity also inherited by child VMs.
+    #[cfg(feature = "db-sqlite")]
+    pub(super) fn sqlite_request(&mut self) -> Result<xiao_runtime_sqlite::DbRequest, Fault> {
+        if let Some(request) = &self.sqlite_request {
+            return Ok(request.clone());
+        }
+        let request = xiao_runtime_sqlite::DbHost::global()
+            .request(self.capabilities)
+            .map_err(|error| Fault::Error(error.into()))?;
+        self.sqlite_request = Some(request.clone());
+        Ok(request)
+    }
+
     /// 以必填参数的声明顺序借读值，保留错误和根中断的原始身份。
     pub(super) fn execute_data(
         &mut self,
@@ -70,10 +83,14 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 VmBinding::Http(operation) => self.invoke_http(operation, values),
                 #[cfg(feature = "db-sqlite")]
                 VmBinding::Sqlite(operation) => {
-                    let context = self
-                        .sqlite_context
-                        .get_or_insert_with(Default::default)
-                        .clone();
+                    let context = if let Some(context) = &self.sqlite_context {
+                        context.clone()
+                    } else {
+                        let context =
+                            xiao_runtime_sqlite::SqliteContext::for_request(self.sqlite_request()?);
+                        self.sqlite_context = Some(context.clone());
+                        context
+                    };
                     let deadline = self
                         .cancellation
                         .as_ref()
@@ -89,7 +106,8 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         .cloned();
                     context
                         .execute(operation, values, self.capabilities, deadline, wake, || {
-                            self.host_checkpoint()
+                            self.http_control_checkpoint()?;
+                            self.check_http_handlers()
                         })
                         .map(Some)
                         .map_err(|failure| match failure {
@@ -237,13 +255,29 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         operation: DataOperation,
         values: &[&RuntimeValue],
     ) -> Result<Option<RuntimeValue>, Fault> {
-        xiao_runtime::data_intrinsics::execute(operation, values, || self.host_checkpoint())
-            .map(Some)
-            .map_err(|error| match error {
-                Failure::Runtime(error) => Fault::Error(error),
-                Failure::Fatal(error) => Fault::Fatal(error),
-                Failure::Interrupted(control) => control,
-            })
+        xiao_runtime::data_intrinsics::execute_with_capabilities(
+            operation,
+            values,
+            self.capabilities,
+            || self.host_checkpoint(),
+        )
+        .map(Some)
+        .map_err(|error| match error {
+            Failure::Runtime(error) => Fault::Error(error),
+            Failure::Fatal(error) => Fault::Fatal(error),
+            Failure::Interrupted(control) => control,
+            Failure::InterruptedWithCleanup(control, cleanup) => {
+                match control {
+                    Fault::Cancelled => self.cancelled_fs_cleanup = Some(cleanup),
+                    Fault::Error(mut primary) => {
+                        primary.push_suppressed(cleanup);
+                        return Fault::Error(primary);
+                    }
+                    _ => {}
+                }
+                control
+            }
+        })
     }
 }
 

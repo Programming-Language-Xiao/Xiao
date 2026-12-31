@@ -1,0 +1,73 @@
+{
+  "baseline": "7cf6c12fa441cb5f91a3b77d91bbc4d83708d21d",
+  "baseline_label": "codex/27-integration generator 35 capture source",
+  "runtime_abi": "1.26",
+  "runtime_abi_encoded": 65562,
+  "codegen_version": 35,
+  "rust": "1.96.0",
+  "capture_harness": {
+    "path": "capture.rs",
+    "bytes": 2624,
+    "sha256": "e9825cf72d3460e9ff8117f72f3c44a5209d9c51548c0c29c3fe28d322c22db1"
+  },
+  "platforms": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "llvm": "23.1.7",
+      "linker": "MSVC 14.52.37032.0",
+      "windows_sdk": "10.0.28000.0",
+      "cmake_generator": "Ninja",
+      "runtime": {
+        "name": "xiao_runtime.lib",
+        "bytes": 46489918,
+        "sha256": "8a4d5890fc463c01a2612ad25d3ad76c29a2e934abc817dd7465d93b8de4fc3d"
+      }
+    },
+    "linux": {
+      "host": "Ubuntu 26.04.1 LTS (WSL 2)",
+      "target": "x86_64-unknown-linux-gnu",
+      "llvm": "21.1.8",
+      "linker": "GNU ld 2.46",
+      "cmake_generator": "Ninja",
+      "runtime": {
+        "name": "libxiao_runtime.a",
+        "bytes": 53962346,
+        "sha256": "52485e911844f74cd4e27d4ccd5d03e4245570349a0b4d0082377c07cb314500"
+      }
+    }
+  },
+  "files": {
+    "windows-baseline/scalar.identity": {
+      "bytes": 91,
+      "sha256": "73e8e413c250344d02736c42d522b498bca3d81d087b40c3fe8c062a5b3ca49e"
+    },
+    "windows-baseline/scalar.ll": {
+      "bytes": 15899,
+      "sha256": "ee92f293b2a9a9d587bee646bd023cdf603cacab8ba57ca9615a3aafae99f978"
+    },
+    "windows-baseline/table.identity": {
+      "bytes": 91,
+      "sha256": "73e8e413c250344d02736c42d522b498bca3d81d087b40c3fe8c062a5b3ca49e"
+    },
+    "windows-baseline/table.ll": {
+      "bytes": 20586,
+      "sha256": "07f1a92e9867b5feddd34cd13e9bbde4e1fb2ecf71aaf879d71daf680cb2cc20"
+    },
+    "linux-baseline/scalar.identity": {
+      "bytes": 91,
+      "sha256": "23c58f5282eb1e6d66f258dfa9daeaaf36d341fabd107dc4d80aa29b5fb6bc35"
+    },
+    "linux-baseline/scalar.ll": {
+      "bytes": 14780,
+      "sha256": "03443044c97d4af3cee6f99b0d36878ea359c7c98c39b882c85446a41c832be3"
+    },
+    "linux-baseline/table.identity": {
+      "bytes": 91,
+      "sha256": "23c58f5282eb1e6d66f258dfa9daeaaf36d341fabd107dc4d80aa29b5fb6bc35"
+    },
+    "linux-baseline/table.ll": {
+      "bytes": 19239,
+      "sha256": "81615e2bba230c0bf8cccf288acdbf1df34ead9ac1de1af28511eb08eb5c7882"
+    }
+  }
+}

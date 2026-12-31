@@ -265,6 +265,9 @@ impl<'a> DynamicGenerator<'a> {
         let IrExpressionKind::Name { name } = &expression.kind else {
             return None;
         };
+        if self.has_only_static_binding(name) {
+            return None;
+        }
         self.slots
             .get(&name_key(name))
             .or_else(|| self.slots.get(&name.text))

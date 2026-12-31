@@ -80,6 +80,7 @@ fn context(control: NativeControl, capture: &Arc<Mutex<Capture>>) -> Environment
         capabilities: MASK,
         control,
         log: LogState::new(NativeStdout::with_output(Output(Arc::clone(capture)))),
+        shared_components: Default::default(),
     })))
 }
 
@@ -156,6 +157,7 @@ fn native_log_run_cancellation_precedes_deadline() {
         NativeControl {
             deadline_ns: Some(0),
             cancellation: Some(cancel.clone()),
+            ..NativeControl::default()
         },
         &capture,
     );

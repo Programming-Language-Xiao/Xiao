@@ -168,6 +168,10 @@ pub enum ValueType {
     Str,
     StrArray,
     StrIntDict,
+    /// 以字符串为键、字节数组为值的字典表。
+    StrIntArrayDict,
+    /// 以字符串为键和值的字典表。
+    StrStrDict,
     Bool,
     Set,
     SetElement,
@@ -249,6 +253,8 @@ pub enum Effects {
     ReadsStdin,
     ReadsFilesystem,
     ReadsFilesystemAndAllocates,
+    /// 借读文件、分配暂存并提交新文件。
+    ReadsAndWritesFilesystemAndAllocates,
     WritesFilesystem,
     SpawnsProcess,
     WaitsProcess,
@@ -316,6 +322,9 @@ pub struct DatabaseComponent {
 
 /// First generator version supporting the integrated database components.
 pub const DATABASE_GENERATOR_VERSION: u32 = 34;
+
+/// 首个包含归档借读入口和静态组件的生成器版本。
+pub const ARCHIVE_GENERATOR_VERSION: u32 = 35;
 
 /// All optional database components in intrinsic ID order.
 pub const DATABASE_COMPONENTS: [DatabaseComponent; 4] = [
@@ -901,7 +910,7 @@ pub fn validate_table() -> Result<(), ContractError> {
                         return Err(ContractError::MissingVmBinding(declaration.id));
                     };
                     if declaration.abi_binding != AbiBinding::Data(operation)
-                        || declaration.capability != Capability::None
+                        || declaration.capability != operation.capability()
                     {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
@@ -1272,7 +1281,7 @@ mod tests {
             active,
             (1..=251)
                 .filter(|&id| id != 100)
-                .chain(256..=261)
+                .chain(256..=267)
                 .chain(320..=353)
                 .collect::<Vec<_>>()
         );
