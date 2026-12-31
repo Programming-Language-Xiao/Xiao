@@ -1,0 +1,105 @@
+name: "赞助与支持（中文）"
+description: "提出资金、基础设施、算力或服务赞助，并说明希望支持的方向"
+title: "[Sponsorship]: "
+labels:
+  - "sponsorship"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你考虑支持 Xiao。请只填写适合公开展示的内容。不要在 Issue 中提交密码、密钥、个人隐私或其他敏感信息。
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "提交前确认"
+      description: "两项均需勾选后才能提交。"
+      options:
+        - label: "这不是安全漏洞或 Bug；相关内容请使用对应的安全报告入口、错误报告模板或功能请求模板。"
+          required: true
+        - label: "我了解公开 Issue 的内容对所有人可见，并确认不会填写敏感信息。"
+          required: true
+
+  - type: dropdown
+    id: sponsorship-type
+    attributes:
+      label: "赞助类型"
+      description: "选择最符合本次支持的类型。"
+      options:
+        - "个人"
+        - "企业"
+        - "组织"
+        - "基金或基金会"
+        - "其他"
+    validations:
+      required: true
+
+  - type: input
+    id: sponsor-contact
+    attributes:
+      label: "赞助方与联系人"
+      description: "填写适合公开的名称或 GitHub 用户名。"
+      placeholder: "例如：某某公司 / @github-user"
+    validations:
+      required: true
+
+  - type: textarea
+    id: contact-method
+    attributes:
+      label: "联系方式"
+      description: "可以说明希望使用的非公开联系渠道，不必公开私人邮箱。"
+      placeholder: "例如：请通过 GitHub 私信联系；或填写适合公开的组织邮箱、网站或其他渠道。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sponsorship-form-and-scale
+    attributes:
+      label: "赞助形式与规模"
+      description: "说明资金、基础设施、算力、服务或其他支持形式，以及周期或金额范围。无需公开具体数字。"
+      placeholder: "例如：按季度提供 CI 算力；或提供一年的托管服务；金额范围可写为未定或不公开。"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority-directions
+    attributes:
+      label: "优先支持方向"
+      description: "选择最优先的方向。若涉及多个方向，请在附加信息中补充。"
+      options:
+        - "标准库"
+        - "数据库驱动"
+        - "编译器与运行时"
+        - "文档与教程"
+        - "CI 与基础设施"
+        - "不限定"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: public-thanks
+    attributes:
+      label: "公开致谢意愿"
+      description: "选择是否愿意在项目页面、发布说明或其他公开渠道致谢。"
+      options:
+        - "是"
+        - "否"
+        - "协商"
+    validations:
+      required: true
+
+  - type: textarea
+    id: compliance-conflicts
+    attributes:
+      label: "合规与利益冲突说明"
+      description: "说明适用的合规要求、采购或捐赠限制、品牌使用要求和潜在利益冲突。没有已知事项时请填写 无。"
+      placeholder: "合规要求、利益冲突或限制；没有已知事项时填写 无。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: "附加信息"
+      description: "补充支持背景、时间安排、相关链接或其他适合公开的信息。"
+      placeholder: "补充信息、链接或 无。"

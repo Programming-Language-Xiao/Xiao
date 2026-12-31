@@ -1,0 +1,124 @@
+name: "Feature Request (English)"
+description: "Propose an actionable improvement to the Xiao compiler, standard library, runtime, database drivers, CLI, or documentation toolchain"
+title: "[Feature]: "
+labels:
+  - "enhancement"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing an improvement. Describe the need and the real usage scenario clearly, and provide behavior, API, or syntax that can be tested and accepted.
+        For proposals involving security, capability authorization, resource limits, or compatibility, include the constraints and expected impact.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-submission checks"
+      description: "Both checks must be selected before submitting."
+      options:
+        - label: "I searched existing Issues, PRs, the roadmap, and documentation and found no duplicate or already-resolved request. If a related item exists, I linked it below."
+          required: true
+        - label: "I confirmed that examples, logs, and attachments contain no public keys, tokens, passwords, credentials, personal data, or other sensitive information."
+          required: true
+
+  - type: textarea
+    id: problem-background
+    attributes:
+      label: "Need and problem background"
+      description: "Explain the current limitation, the affected users or projects, and why existing capabilities do not meet the need."
+      placeholder: "The current approach is ..., which causes ... in ... scenarios. The affected users or projects include ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: desired-behavior
+    attributes:
+      label: "Desired behavior and usage scenario"
+      description: "Describe the result and typical flow users should get. State whether VM, native LLVM, .xiaoc, or .xar paths should all support it when relevant."
+      placeholder: "After the user runs ..., the result should be ... In the ... scenario, the expected behavior is ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: "Proposed solution, API, or syntax draft"
+      description: "Provide a suggested interface, command, configuration, syntax, or implementation direction. You may use code fences and list error codes, capability bits, and default behavior that should be preserved."
+      placeholder: |
+        Suggested API or syntax:
+        ~~~xiao
+        // Draft
+        ~~~
+
+        Compatibility with existing behavior: ...
+        Required CLI flags or configuration: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives considered"
+      description: "List alternatives you tried or considered and explain why they do not fully solve the problem. Enter None when there are no alternatives."
+      placeholder: "Option A: ... Limitations: ... Option B: ... Limitations: ..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Domain or module"
+      description: "Select the primary area affected. Mention other related modules in the proposal when needed."
+      options:
+        - "Standard library (std.* / stdlib.*)"
+        - "Compiler or language frontend"
+        - "Runtime or native LLVM backend"
+        - "Database drivers"
+        - "CLI, REPL, or packaged artifacts (.xiaoc / .xar)"
+        - "Documentation or toolchain"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Compatibility, security, limits, and performance impact"
+      description: "Describe the impact on existing source, ABI, platforms, capability authorization, data security, resource limits, build time, and runtime performance. Enter No known impact when applicable."
+      placeholder: |
+        Compatibility: ...
+        Security and authorization: ...
+        Resource limits: ...
+        Performance: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance criteria or examples"
+      description: "List objective completion conditions, inputs and outputs, error behavior, platform requirements, or test cases."
+      placeholder: |
+        - [ ] Running xiao ... produces ...
+        - [ ] VM and native LLVM results match
+        - [ ] Windows, Linux, and macOS pass ...
+        - [ ] Requests that exceed capabilities or limits return ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: "Willingness to participate"
+      description: "Select any that apply so follow-up design, testing, and implementation work can be coordinated."
+      options:
+        - label: "I am willing to submit a PR or help split the implementation into tasks."
+        - label: "I am willing to participate in API, syntax, compatibility, or security design discussions."
+        - label: "I am willing to help with testing, reproduction, performance measurement, or documentation."
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: "Additional information"
+      description: "Add related Issue or PR links, design documents, prototypes, screenshots, benchmark data, or other background material."
+      placeholder: "Additional details, links, or None."

@@ -1,0 +1,105 @@
+name: "Sponsorship (English)"
+description: "Propose financial, infrastructure, compute, or service sponsorship and describe the area you want to support"
+title: "[Sponsorship]: "
+labels:
+  - "sponsorship"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for considering support for Xiao. Only enter information suitable for public display. Do not include passwords, keys, personal privacy, or other sensitive information in an Issue.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-submission checks"
+      description: "Both checks must be selected before submitting."
+      options:
+        - label: "This is not a security vulnerability or a bug. Use the private security report entry, bug report template, or feature request template for those topics."
+          required: true
+        - label: "I understand that public Issue content is visible to everyone and confirm that I will not enter sensitive information."
+          required: true
+
+  - type: dropdown
+    id: sponsorship-type
+    attributes:
+      label: "Sponsorship type"
+      description: "Select the type that best describes this support."
+      options:
+        - "Individual"
+        - "Company"
+        - "Organization"
+        - "Fund or foundation"
+        - "Other"
+    validations:
+      required: true
+
+  - type: input
+    id: sponsor-contact
+    attributes:
+      label: "Sponsor and contact"
+      description: "Enter a public name or GitHub username."
+      placeholder: "For example, Example Company / @github-user"
+    validations:
+      required: true
+
+  - type: textarea
+    id: contact-method
+    attributes:
+      label: "Contact method"
+      description: "You may describe a non-public contact channel. You do not need to publish a private email address."
+      placeholder: "For example, please contact me by GitHub private message, or provide a public organization email, website, or other channel."
+    validations:
+      required: true
+
+  - type: textarea
+    id: sponsorship-form-and-scale
+    attributes:
+      label: "Sponsorship form and scale"
+      description: "Describe the form of support, such as funding, infrastructure, compute, or services, and the period or amount range. You do not need to publish exact figures."
+      placeholder: "For example, quarterly CI compute or one year of hosting. The amount range may be stated as undecided or private."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority-directions
+    attributes:
+      label: "Priority support area"
+      description: "Select the highest-priority area. Mention multiple areas in additional information when needed."
+      options:
+        - "Standard library"
+        - "Database drivers"
+        - "Compiler and runtime"
+        - "Documentation and tutorials"
+        - "CI and infrastructure"
+        - "No preference"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: public-thanks
+    attributes:
+      label: "Public acknowledgment preference"
+      description: "Choose whether you would like acknowledgment on project pages, release notes, or another public channel."
+      options:
+        - "Yes"
+        - "No"
+        - "Discuss"
+    validations:
+      required: true
+
+  - type: textarea
+    id: compliance-conflicts
+    attributes:
+      label: "Compliance and conflict-of-interest notes"
+      description: "Describe applicable compliance requirements, procurement or donation limits, brand-use requirements, and potential conflicts of interest. Enter None when there are no known items."
+      placeholder: "Compliance requirements, conflicts, or restrictions. Enter None when there are no known items."
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: "Additional information"
+      description: "Add support background, timing, related links, or other information suitable for public display."
+      placeholder: "Additional details, links, or None."

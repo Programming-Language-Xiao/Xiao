@@ -1,0 +1,111 @@
+name: "Collaboration (English)"
+description: "Propose research, integration, joint development, ecosystem, education, or security review collaboration"
+title: "[Collaboration]: "
+labels:
+  - "collaboration"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for considering collaboration with Xiao. Enter only an overview suitable for public display. Do not include confidential information, personal data, credentials, or unfixed security vulnerabilities in an Issue.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-submission checks"
+      description: "Both checks must be selected before submitting."
+      options:
+        - label: "I confirm that this public Issue contains no confidential or sensitive information. Details that require confidentiality will be discussed through a non-public channel."
+          required: true
+        - label: "If this concerns a security vulnerability, I will use the private security report entry and will not disclose it in a public Issue."
+          required: true
+
+  - type: dropdown
+    id: collaboration-type
+    attributes:
+      label: "Collaboration type"
+      description: "Select the main collaboration direction."
+      options:
+        - "Research"
+        - "Enterprise integration and adoption"
+        - "Joint development"
+        - "Ecosystem or community"
+        - "Education and training"
+        - "Security review"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: organization-background
+    attributes:
+      label: "Organization or team background"
+      description: "Introduce the public background of the organization, team, project, or individual and experience relevant to this collaboration."
+      placeholder: "We are ..., work mainly on ..., and our relevant public experience includes ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: goals-and-use-cases
+    attributes:
+      label: "Collaboration goals and use cases"
+      description: "Describe the problem to solve, target users, Xiao usage scenarios, and expected outcomes."
+      placeholder: "The collaboration should achieve ... The use case is ... Expected outcomes include ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-role-and-support
+    attributes:
+      label: "Expected roles and support needed"
+      description: "Explain the roles expected from the Xiao project, maintainers, community, or other partners, and the technical, documentation, testing, or operational support needed."
+      placeholder: "We would like the project to handle ... We can handle ... We need support with ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-scope
+    attributes:
+      label: "Technical scope and modules involved"
+      description: "List the compiler, standard library, database drivers, runtime, native backend, CLI, .xiaoc, .xar, or other modules involved, and describe the interface or integration boundary."
+      placeholder: "Modules involved: ... Technical boundaries, interfaces, or dependencies: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: timeline-and-milestones
+    attributes:
+      label: "Timeline and milestones"
+      description: "Provide the expected start date, phases, deliverables, acceptance points, and dependencies."
+      placeholder: |
+        Expected start: ...
+        Milestone 1: ...
+        Milestone 2: ...
+        Dependencies or deadline: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: public-confidentiality-ip-compliance
+    attributes:
+      label: "Public and confidential boundaries, intellectual property, and compliance"
+      description: "Write only a public overview here. Explain what can be public, what requires confidentiality, and any intellectual property, licensing, data-handling, or other compliance requirements. For confidential details, state a non-public contact channel."
+      placeholder: "Public scope: ... Confidential scope and non-public contact channel: ... Intellectual property, licensing, or compliance requirements: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: contact-method
+    attributes:
+      label: "Contact method"
+      description: "Provide a public GitHub username, organization website, or other contact channel, or explain how to continue through a non-public channel."
+      placeholder: "For example, @github-user, an organization website, or please contact me by GitHub private message."
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: "Additional information"
+      description: "Add public project links, prototypes, documents, related Issues or PRs, or other background."
+      placeholder: "Additional details, links, or None."
