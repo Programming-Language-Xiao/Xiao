@@ -9,7 +9,7 @@ import subprocess
 import tarfile
 import tempfile
 
-ABI126_BASELINE_REVISION = "43d7b8f640c4f2abae61cb39af2075f972d72698"
+GEN35_MACOS_BASELINE = "docs/DevDocs/assets/25-label-fhook/entry-20261231/b1-baseline-gen35/macos"
 
 
 def main():
@@ -52,30 +52,20 @@ def main():
     try:
         run("versions", ["rustc", "-vV"])
         run("old-revision", ["git", "rev-parse", "91fb71a4"])
-        run("abi126-revision", ["git", "rev-parse", ABI126_BASELINE_REVISION])
         run("current-revision", ["git", "rev-parse", "HEAD"])
-        abi126 = archive_source(
-            ABI126_BASELINE_REVISION, "abi126",
-            "docs/DevDocs/assets/25-label-fhook/entry-20261230/b1-baseline-abi126/capture.rs",
-        )
-        baseline = work / "macos-baseline"
+        supplied_baseline = env.get("XIAO_25_MACOS_BASELINE_DIR")
+        baseline = Path(supplied_baseline).resolve() if supplied_baseline else root / GEN35_MACOS_BASELINE
         native = work / "macos-native-baseline"
         env["XIAO_25_MACOS_BASELINE_DIR"] = str(baseline)
         env["XIAO_25_MACOS_NATIVE_BASELINE_DIR"] = str(native)
         env["CARGO_TARGET_DIR"] = str(work / "current-target")
-        captured = run(
-            "abi126-capture",
-            cargo("test", "--locked", "-p", "xiao-driver", "--test", "label_fhook_capture") + ["--", "--exact", "capture_abi_baseline"],
-            abi126,
-            {"CARGO_TARGET_DIR": str(work / "abi126-target"), "XIAO_ABI126_CAPTURE_OUT": str(baseline)},
-        )
         run("frontend-vm-bytecode", cargo("test", "-p", "xiao-syntax", "-p", "xiao-types", "-p", "xiao-i18n", "-p", "xiao-bytecode", "-p", "xiao-vm"))
         run("driver-vm-archive", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_vm", "--test", "type_directives"))
-        if captured:
+        if baseline.is_dir():
             run("baseline", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_baseline"))
             run("baseline-repeat", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_baseline"))
         else:
-            results["baseline"] = {"status": "not_run", "reason": "ABI 1.26 capture failed"}
+            results["baseline"] = {"status": "not_run", "reason": "missing frozen macOS generator 35 baseline"}
         tools = {"XIAO_CLANG": "clang", "XIAO_LLVM_AS": "llvm-as", "XIAO_LLC": "llc", "XIAO_OPT": "opt"}
         missing = [name for name in tools.values() if not (args.llvm_bin / name).is_file()]
         if missing:

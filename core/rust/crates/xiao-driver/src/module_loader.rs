@@ -109,6 +109,7 @@ pub(crate) fn standard_library_root() -> PathBuf {
 /// 新增官方模块须在接线与验收齐备时同步登记；未登记源码不能被预载索引意外开放。
 const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "aead",
+    "archive",
     "args",
     "base64",
     "cli",

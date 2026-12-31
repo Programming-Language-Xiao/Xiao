@@ -40,6 +40,8 @@ mod vm_concurrency;
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
 mod aead;
+/// USTAR 与经典 ZIP 的有界应用数据归档。
+mod archive;
 /// B7 运行控制证据所用的线程局部观测和预算快照。
 #[cfg(all(
     feature = "b7-evidence",

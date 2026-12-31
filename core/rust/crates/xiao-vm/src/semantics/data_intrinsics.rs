@@ -237,13 +237,29 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         operation: DataOperation,
         values: &[&RuntimeValue],
     ) -> Result<Option<RuntimeValue>, Fault> {
-        xiao_runtime::data_intrinsics::execute(operation, values, || self.host_checkpoint())
-            .map(Some)
-            .map_err(|error| match error {
-                Failure::Runtime(error) => Fault::Error(error),
-                Failure::Fatal(error) => Fault::Fatal(error),
-                Failure::Interrupted(control) => control,
-            })
+        xiao_runtime::data_intrinsics::execute_with_capabilities(
+            operation,
+            values,
+            self.capabilities,
+            || self.host_checkpoint(),
+        )
+        .map(Some)
+        .map_err(|error| match error {
+            Failure::Runtime(error) => Fault::Error(error),
+            Failure::Fatal(error) => Fault::Fatal(error),
+            Failure::Interrupted(control) => control,
+            Failure::InterruptedWithCleanup(control, cleanup) => {
+                match control {
+                    Fault::Cancelled => self.cancelled_fs_cleanup = Some(cleanup),
+                    Fault::Error(mut primary) => {
+                        primary.push_suppressed(cleanup);
+                        return Fault::Error(primary);
+                    }
+                    _ => {}
+                }
+                control
+            }
+        })
     }
 }
 

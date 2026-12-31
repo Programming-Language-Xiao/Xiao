@@ -946,6 +946,55 @@ pub struct TacProgram {
 }
 
 impl TacProgram {
+    /// 沿入口和静态调用检查可达归档导入及 intrinsic。
+    pub(crate) fn entry_references_archive(&self) -> bool {
+        let mut pending = vec![FuncId::new(0)];
+        let mut seen = std::collections::BTreeSet::new();
+        while let Some(id) = pending.pop() {
+            if !seen.insert(id) {
+                continue;
+            }
+            let Some(function) = self.functions.get(id.get() as usize) else {
+                continue;
+            };
+            let references_archive = reachable_block_matches(function, |block| {
+                block.instructions.iter().enumerate().any(|(index, instruction)| {
+                    match &instruction.op {
+                        TacOp::Call { callee, signature, .. } => {
+                            let intrinsic = self.signatures.get(*signature)
+                                .and_then(|signature| signature.intrinsic_id());
+                            if let Some(id) = intrinsic {
+                                return xiao_intrinsics::IntrinsicId::new(id)
+                                    .and_then(xiao_intrinsics::active_by_id)
+                                    .is_some_and(|declaration| {
+                                        matches!(declaration.vm_binding,
+                                            xiao_intrinsics::VmBinding::Data(operation)
+                                                if operation.module() == "stdlib.archive")
+                                    });
+                            }
+                            pending.push(*callee);
+                            false
+                        }
+                        TacOp::ImportModule { module, .. } => match module.as_str() {
+                            "std.archive" | "stdlib.archive" => true,
+                            "std" | "stdlib" => block.instructions.get(index + 1).is_some_and(|selection| {
+                                selection.span == instruction.span
+                                    && matches!(&selection.op, TacOp::MemberGet { object, member }
+                                        if Some(*object) == instruction.dst && member == "ascii:archive")
+                            }),
+                            _ => false,
+                        },
+                        _ => false,
+                    }
+                })
+            });
+            if references_archive {
+                return true;
+            }
+        }
+        false
+    }
+
     /// Finds reachable database references in the carrier entry independently of metadata.
     pub(crate) fn entry_references_database(
         &self,
@@ -954,7 +1003,7 @@ impl TacProgram {
         let Some(entry) = self.functions.first() else {
             return false;
         };
-        let imports_component = |block: &TacBlock| {
+        reachable_block_matches(entry, |block| {
             block.instructions.iter().enumerate().any(|(i, instruction)| {
                 if let TacOp::Call { signature, .. } = &instruction.op {
                     let binding = self.signatures.get(*signature)
@@ -982,21 +1031,28 @@ impl TacProgram {
                         selection.span == instruction.span && matches!(&selection.op, TacOp::MemberGet { object, member } if Some(*object) == instruction.dst && member.strip_prefix("ascii:") == Some(component.name))
                     })
             })
-        };
-        let mut successors = crate::cfg::successors(entry);
-        crate::cfg::protected_successors(entry, &mut successors);
-        let mut pending = vec![entry.entry];
-        let mut seen = std::collections::BTreeSet::new();
-        while let Some(id) = pending.pop() {
-            if seen.insert(id) {
-                if entry.block(id).is_some_and(imports_component) {
-                    return true;
-                }
-                pending.extend(successors.get(&id).into_iter().flatten().copied());
-            }
-        }
-        false
+        })
     }
+}
+
+/// 在函数的可达块中查找指令，包含异常处理的控制流。
+fn reachable_block_matches(
+    function: &TacFunction,
+    mut matches: impl FnMut(&TacBlock) -> bool,
+) -> bool {
+    let mut successors = crate::cfg::successors(function);
+    crate::cfg::protected_successors(function, &mut successors);
+    let mut pending = vec![function.entry];
+    let mut seen = std::collections::BTreeSet::new();
+    while let Some(id) = pending.pop() {
+        if seen.insert(id) {
+            if function.block(id).is_some_and(&mut matches) {
+                return true;
+            }
+            pending.extend(successors.get(&id).into_iter().flatten().copied());
+        }
+    }
+    false
 }
 
 /// 表接口与已降低方法之间的程序级关联。

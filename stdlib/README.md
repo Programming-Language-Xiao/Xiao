@@ -44,6 +44,8 @@
 
 - [`yaml`](yaml.xiao) 以纯 Xiao 解析单文档安全子集，复用 `json_value`。显式导入 `std.yaml` 或 `stdlib.yaml`，规范身份 `stdlib.yaml`，接口版本 1，登记为 `draft`。[教程](../docs/UseDocs/library/yaml.md) · [26-YAML 设计与兼容性](../docs/DevDocs/26-yaml.md)
 
+- [`archive`](archive.md) 提供经典 ZIP 与 USTAR 的内存接口和文件接口，登记为 `draft`。 [教程](../docs/UseDocs/library/archive.md)
+
 `stdlib.xiao-standard-library` 的 registry 条目是工具链骨架登记，维持 `draft`；它不适用
 `verified` 状态。20C/20M 可交付模块登记在 `stdlib.xiao-standard-library-first-modules`；
 B1七库分别使用`stdlib.<module>`条目，CLOSE阶段为verified；code/tests/usedocs指向实际产品、执行夹具和教程。

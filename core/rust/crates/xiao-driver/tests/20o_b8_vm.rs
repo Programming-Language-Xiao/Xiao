@@ -145,7 +145,7 @@ fn declaration_and_types() {
 
     let freeze = frozen("freeze.json");
     assert_eq!(xiao_runtime_abi::ABI_ENCODED_VERSION, 65_562);
-    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 34);
+    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 35);
     assert_eq!(
         by_id(IntrinsicId::new(100).unwrap()).unwrap().status,
         DeclarationStatus::Tombstone
@@ -233,7 +233,10 @@ client(http.client_open())
             );
         }
     }
-    println!("B8-3A 160–178 冻结签名、ABI 1.26、生成器 34、TAC 四类签名双宽度");
+    println!(
+        "B8-3A 160–178 冻结签名、ABI 1.26、生成器 {}、TAC 四类签名双宽度",
+        xiao_codegen_llvm::CODEGEN_VERSION
+    );
 }
 
 fn fixture(path: &Path) -> String {

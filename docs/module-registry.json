@@ -3,6 +3,27 @@
   "schemaVersion": 1,
   "modules": [
     {
+      "id": "stdlib.archive",
+      "stage": "27",
+      "status": "draft",
+      "code": [
+        "stdlib/archive.xiao",
+        "stdlib/archive.md",
+        "core/rust/crates/xiao-runtime/src/archive",
+        "core/rust/crates/xiao-runtime-abi/src/archive.rs",
+        "tools/unicode/generate-archive.py"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-runtime/src/archive/tests.rs",
+        "core/rust/crates/xiao-driver/tests/26_archive.rs",
+        "tests/fixtures/docs/archive"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/archive.md",
+        "docs/DevDocs/26-archive.md"
+      ]
+    },
+    {
       "id": "stdlib.unicode",
       "stage": "26",
       "status": "draft",

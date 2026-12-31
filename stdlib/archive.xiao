@@ -1,0 +1,17 @@
+def list_bytes(str format, [int] archive) -> [str]
+    return archive_list_bytes(format, archive)
+
+def read_bytes(str format, [int] archive, str name) -> [int]
+    return archive_read_bytes(format, archive, name)
+
+def write_bytes(str format, dict<str, [int]> entries, str method) -> [int]
+    return archive_write_bytes(format, entries, method)
+
+def list_file(str format, str archive_path) -> [str]
+    return archive_list_file(format, archive_path)
+
+def extract_file(str format, str archive_path, str name, str destination) -> none
+    archive_extract_file(format, archive_path, name, destination)
+
+def write_file(str format, dict<str, str> entries, str method, str destination) -> none
+    archive_write_file(format, entries, method, destination)

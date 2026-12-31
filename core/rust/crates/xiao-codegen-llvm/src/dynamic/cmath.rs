@@ -41,7 +41,10 @@ impl<'a> DynamicGenerator<'a> {
             order,
             span,
             true,
-            None,
+            operation
+                .capability()
+                .bit()
+                .map(|_| self.options.capabilities),
         )
     }
 

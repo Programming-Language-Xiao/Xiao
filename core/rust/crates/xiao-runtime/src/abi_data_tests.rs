@@ -23,6 +23,40 @@ fn parse(text: &[u8]) -> XiaoValue {
 }
 
 #[test]
+/// 归档槽在类型、数据和能力失败后保留调用方的旧拥有值。
+fn archive_abi_validates_before_replacing_the_output() {
+    let mut format = runtime_to_value(&RuntimeValue::new_string("zip").unwrap()).unwrap();
+    let mut path = runtime_to_value(&RuntimeValue::new_string("absent.zip").unwrap()).unwrap();
+    let mut out = runtime_to_value(&RuntimeValue::new_string("preserved").unwrap()).unwrap();
+    let before = unsafe { out.payload.raw };
+    let unchanged = |status, code, out: &XiaoValue| {
+        assert_ne!(status, 0);
+        assert_eq!(pending().code(), code);
+        assert_eq!(unsafe { out.payload.raw }, before);
+        xiao_runtime_error_clear();
+    };
+    let status = unsafe { xiao_runtime_archive_list_bytes(&format, &XiaoValue::int(0), &mut out) };
+    unchanged(status, "X06-RUNTIME-002", &out);
+    let status = unsafe { xiao_runtime_archive_list_file(&format, &path, &mut out, 0) };
+    unchanged(status, "X06-RUNTIME-026", &out);
+    let fixture = include_bytes!("../../../../../tests/fixtures/docs/archive/python.zip");
+    let items = fixture
+        .iter()
+        .map(|&byte| RuntimeValue::Int(i64::from(byte)))
+        .collect();
+    let mut fixture =
+        runtime_to_value(&RuntimeValue::Array(ArrayHandle::new(items).unwrap())).unwrap();
+    assert_eq!(
+        unsafe { xiao_runtime_archive_list_bytes(&format, &fixture, &mut out) },
+        0
+    );
+    assert_eq!(out.tag, XiaoValueTag::Array);
+    for value in [&mut out, &mut fixture, &mut path, &mut format] {
+        xiao_runtime_value_release_strong(value);
+    }
+}
+
+#[test]
 /// 借读、附加位置、类型拒绝、跨线程以及失败后重试的同一值槽。
 fn data_abi_borrows_and_preserves_output() {
     let _trace = start_release_trace();

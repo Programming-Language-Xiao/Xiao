@@ -1231,6 +1231,19 @@ fn validate_archive_index(index: &ArchiveIndex) -> Result<(), XarError> {
         ))
         .into());
     }
+    if index
+        .stdlib_modules
+        .iter()
+        .any(|name| name == "stdlib.archive")
+        && (index.generator_version.unwrap_or_default()
+            < xiao_intrinsics::ARCHIVE_GENERATOR_VERSION
+            || index.runtime_abi_min < xiao_runtime_abi::encoded_abi_version(1, 26))
+    {
+        return Err(ArtifactError::ArchiveVersionIncompatible(
+            "stdlib.archive 的载体版本不匹配".to_owned(),
+        )
+        .into());
+    }
     for component in xiao_intrinsics::DATABASE_COMPONENTS {
         if index
             .stdlib_modules
@@ -1370,6 +1383,18 @@ fn validate_archive_xiaoc(
     if mask.is_some_and(|mask| mask != index.required_capabilities) {
         return Err(ArtifactError::ArchiveVersionIncompatible(
             "归档索引与载荷能力要求不一致".to_owned(),
+        )
+        .into());
+    }
+    if !xiao_codegen_llvm::archive_dependencies_match(
+        index
+            .stdlib_modules
+            .iter()
+            .any(|name| name == "stdlib.archive"),
+        &file.metadata.dependencies,
+    ) {
+        return Err(ArtifactError::ArchiveVersionIncompatible(
+            "归档载荷的 stdlib.archive 依赖指纹与工具链不一致".to_owned(),
         )
         .into());
     }

@@ -317,7 +317,18 @@ pub(super) fn run_xiaoc_request_response(
             return xiaoc_error_response(request_id, path, format!("`.xiaoc` 校验失败：{error}"));
         }
     };
-    if !xiao_codegen_llvm::crypto_dependencies_match(&file.metadata.dependencies) {
+    let dependencies = &file.metadata.dependencies;
+    let uses_archive = dependencies.iter().any(|entry| {
+        entry.starts_with("stdlib.archive:sha256=") || entry.starts_with("archive-dependencies:")
+    });
+    if !xiao_codegen_llvm::archive_dependencies_match(uses_archive, dependencies) {
+        return xiaoc_error_response(
+            request_id,
+            path,
+            "归档载体的依赖指纹与工具链不一致".to_owned(),
+        );
+    }
+    if !xiao_codegen_llvm::crypto_dependencies_match(dependencies) {
         return xiaoc_error_response(
             request_id,
             path,

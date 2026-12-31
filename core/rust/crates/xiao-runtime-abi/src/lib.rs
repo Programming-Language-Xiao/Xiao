@@ -32,10 +32,14 @@ pub const NATIVE_ENVIRONMENT_STDIN_PREFIX: &str = "--__xiao-run-environment-stdi
 #[doc(hidden)]
 pub const NATIVE_ENVIRONMENT_NONCE_ENV: &str = "XIAO_INTERNAL_RUN_ENVIRONMENT_NONCE";
 
+/// USTAR 与经典 ZIP 的借读参数和独立拥有输出槽。
+mod archive;
 /// 共享 JSON/TOML 值的 ABI 入口。
 mod data;
 /// B6 正则、压缩和模板格式化的借读调用。
 mod native_tools;
+/// 归档六个操作的 C ABI 声明。
+pub use archive::*;
 /// B6 的 C ABI 入口。
 pub use native_tools::*;
 /// B7 密码标准库的稳定借读入口。

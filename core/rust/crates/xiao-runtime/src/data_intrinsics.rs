@@ -17,8 +17,21 @@ pub type Result<T, C> = std::result::Result<T, Failure<C>>;
 pub fn execute<C>(
     operation: DataOperation,
     arguments: &[&RuntimeValue],
+    checkpoint: impl FnMut() -> std::result::Result<(), C>,
+) -> Result<RuntimeValue, C> {
+    execute_with_capabilities(operation, arguments, 0, checkpoint)
+}
+
+/// 为包含文件操作的借读调用提供当前已授权能力。
+pub fn execute_with_capabilities<C>(
+    operation: DataOperation,
+    arguments: &[&RuntimeValue],
+    capabilities: u64,
     mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
 ) -> Result<RuntimeValue, C> {
+    if operation.module() == "stdlib.archive" {
+        return crate::archive::execute(operation, arguments, capabilities, checkpoint);
+    }
     use DataOperation::*;
     use RuntimeValue::{
         Array, Bool, Decimal, Float, Fraction, Int, JsonValue, Lfloat, Lint, RandomState,

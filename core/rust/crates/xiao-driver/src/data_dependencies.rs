@@ -43,9 +43,10 @@ pub(super) fn from_program(
     let includes_root = imports.contains(xiao_standard_library::STANDARD_LIBRARY_NAMESPACE);
     for_modules(ir, |name| {
         let reachable = reachable_modules.is_some_and(|modules| modules.contains(name));
-        if xiao_intrinsics::DATABASE_COMPONENTS
-            .iter()
-            .any(|component| component.module == name)
+        if name == "stdlib.archive"
+            || xiao_intrinsics::DATABASE_COMPONENTS
+                .iter()
+                .any(|component| component.module == name)
         {
             return reachable;
         }

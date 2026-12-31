@@ -59,12 +59,17 @@ unsafe fn execute<const N: usize>(
     operation: DataOperation,
     inputs: [*const XiaoValue; N],
     out: *mut XiaoValue,
+    capabilities: u64,
 ) -> i32 {
     let run = || {
-        let check_publication = !matches!(operation.module(), "stdlib.json" | "stdlib.toml");
+        let check_publication = !matches!(operation.module(), "stdlib.json" | "stdlib.toml")
+            && !matches!(
+                operation,
+                DataOperation::ArchiveExtractFile | DataOperation::ArchiveWriteFile
+            );
         let native_tools = matches!(
             operation.module(),
-            "stdlib.regex" | "stdlib.compression" | "stdlib.fmt"
+            "stdlib.regex" | "stdlib.compression" | "stdlib.fmt" | "stdlib.archive"
         );
         if inputs
             .iter()
@@ -96,6 +101,8 @@ unsafe fn execute<const N: usize>(
                 ValueType::Lfloat => (XiaoValueTag::Lfloat, "lfloat"),
                 ValueType::FloatArray => (XiaoValueTag::Array, "[float]"),
                 ValueType::IntArray => (XiaoValueTag::Array, "[int]"),
+                ValueType::StrIntArrayDict => (XiaoValueTag::DictTable, "dict<str, [int]>"),
+                ValueType::StrStrDict => (XiaoValueTag::DictTable, "dict<str, str>"),
                 ValueType::Decimal => (XiaoValueTag::Decimal, "decimal"),
                 ValueType::Fraction => (XiaoValueTag::Fraction, "fraction"),
                 ValueType::RandomState => (XiaoValueTag::RandomState, "random_state"),
@@ -111,11 +118,44 @@ unsafe fn execute<const N: usize>(
             *slot = unsafe { value_to_runtime(input) }.map_err(invalid_slot)?;
         }
         let entry = entry_environment();
-        let result = data_intrinsics::execute(operation, &values.each_ref(), || {
-            checkpoint(entry.as_deref())
-        })
+        if xiao_intrinsics::validate_capability_mask(capabilities).is_err() {
+            return Err(invalid_slot(XiaoAbiStatus::InvalidArgument.code()));
+        }
+        let capabilities = entry
+            .as_ref()
+            .map_or(capabilities, |entry| capabilities & entry.capabilities);
+        let result = data_intrinsics::execute_with_capabilities(
+            operation,
+            &values.each_ref(),
+            capabilities,
+            || checkpoint(entry.as_deref()),
+        )
         .map_err(|failure| match failure {
             data_intrinsics::Failure::Interrupted(status) => status,
+            data_intrinsics::Failure::InterruptedWithCleanup(status, cleanup) => {
+                PENDING_ERROR.with_borrow_mut(|pending| {
+                    match pending.as_mut() {
+                        Some(PendingError::Recoverable(primary)) => {
+                            primary.push_suppressed(cleanup)
+                        }
+                        Some(PendingError::Fatal(primary)) => {
+                            // Fatal 的错误链使用 FatalError 节点。清理故障保留原诊断身份和参数。
+                            let mut diagnostic = FatalError::new(
+                                FatalKind::Internal,
+                                cleanup.code(),
+                                cleanup.message_id(),
+                                cleanup.message(),
+                            );
+                            for (name, value) in cleanup.params() {
+                                diagnostic = diagnostic.with_param(name.clone(), value.clone());
+                            }
+                            primary.push_suppressed(diagnostic);
+                        }
+                        None => {}
+                    }
+                });
+                status
+            }
             data_intrinsics::Failure::Runtime(error) => runtime_status(&error),
             data_intrinsics::Failure::Fatal(error) => {
                 set_pending_error(PendingError::Fatal(error));
@@ -222,13 +262,38 @@ macro_rules! data_abi {
             /// 句柄须来自当前 Runtime，借读槽由调用者持有。
             #[unsafe(no_mangle)]
             pub unsafe extern "C" fn $symbol($($input: *const XiaoValue,)* out: *mut XiaoValue) -> i32 {
-                unsafe { execute(DataOperation::$operation, [$($input),*], out) }
+                unsafe { execute(DataOperation::$operation, [$($input),*], out, 0) }
             }
         )+
     };
 }
 
+/// 生成保持独立输出槽并显式传入文件能力的归档入口。
+macro_rules! file_archive_abi {
+    ($($symbol:ident => $operation:ident($($input:ident),*);)+) => {
+        $(
+            /// 借读实参，成功后将拥有结果写入独立输出槽。
+            ///
+            /// # Safety
+            /// 所有槽须有效、对齐且已初始化，输出须独立。句柄须属于当前线程。
+            #[unsafe(no_mangle)]
+            pub unsafe extern "C" fn $symbol($($input: *const XiaoValue,)* out: *mut XiaoValue, capabilities: u64) -> i32 {
+                unsafe { execute(DataOperation::$operation, [$($input),*], out, capabilities) }
+            }
+        )+
+    };
+}
+
+file_archive_abi! {
+    xiao_runtime_archive_list_file => ArchiveListFile(format, archive_path);
+    xiao_runtime_archive_extract_file => ArchiveExtractFile(format, archive_path, name, destination);
+    xiao_runtime_archive_write_file => ArchiveWriteFile(format, entries, method, destination);
+}
+
 data_abi! {
+    xiao_runtime_archive_list_bytes => ArchiveListBytes(format, archive);
+    xiao_runtime_archive_read_bytes => ArchiveReadBytes(format, archive, name);
+    xiao_runtime_archive_write_bytes => ArchiveWriteBytes(format, entries, method);
     xiao_runtime_regex_compile => RegexCompile(pattern);
     xiao_runtime_regex_find => RegexFind(program, text);
     xiao_runtime_regex_is_full_match => RegexIsFullMatch(program, text);
