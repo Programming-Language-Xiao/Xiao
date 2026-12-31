@@ -371,7 +371,7 @@ fn std_alias_archives_record_canonical_host_requirements() {
 }
 
 #[test]
-/// 原生别名与规范路径同样绑定静态函数，也保留既有模块值/限定调用拒绝边界。
+/// 原生别名与规范路径同样绑定静态模块函数。
 fn std_alias_native_lowering_matches_the_canonical_capability_boundary() {
     for &(label, source, _) in STD_ALIAS_CASES {
         let canonical = source.replace("std.text", "stdlib.text");
@@ -384,20 +384,8 @@ fn std_alias_native_lowering_matches_the_canonical_capability_boundary() {
         let options = xiao_codegen_llvm::CodegenOptions::default();
         let alias = xiao_codegen_llvm::NativeBuild::new().lower(&alias.ir, &options);
         let original = xiao_codegen_llvm::NativeBuild::new().lower(&original.ir, &options);
-        if matches!(label, "std-selected-alias" | "std-local-alias") {
-            assert!(alias.is_ok(), "{label}: {alias:?}");
-            assert!(original.is_ok(), "{label}: {original:?}");
-        } else {
-            let (
-                Err(CodegenError::InvalidIr { message: alias }),
-                Err(CodegenError::InvalidIr { message: original }),
-            ) = (alias, original)
-            else {
-                panic!("{label}: 规范路径与别名都应保留原生模块值的既有拒绝边界");
-            };
-            assert_eq!(alias, original, "{label}");
-            assert!(alias.contains("没有动态值槽"), "{label}: {alias}");
-        }
+        assert!(alias.is_ok(), "{label}: {alias:?}");
+        assert!(original.is_ok(), "{label}: {original:?}");
     }
 }
 

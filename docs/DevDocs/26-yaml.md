@@ -1,6 +1,6 @@
 # 26-YAML：单文档安全子集
 
-状态：`draft`。这是实现说明，不是冻结提案。[教程与错误表](../UseDocs/library/yaml.md) · [源码](../../stdlib/yaml.xiao) · [VM 与归档测试](../../core/rust/crates/xiao-driver/tests/26_yaml.rs)
+状态：`draft`。这是实现说明，不是冻结提案。[教程与错误表](../UseDocs/library/yaml.md) · [源码](../../stdlib/yaml.xiao) · [VM 与归档测试](../../core/rust/crates/xiao-driver/tests/26_yaml.rs) · [原生差分测试](../../core/rust/crates/xiao-driver/tests/26_native_module_imports.rs)
 
 ## 值与解析
 
@@ -14,9 +14,9 @@
 
 ## 兼容性与验证
 
-规范身份 `stdlib.yaml`，标准库接口 1、Runtime ABI 1.26。无新 intrinsic、能力、错误码或生成器版本。官方库内同级 `import json` 由 VM 和归档按 `stdlib.json` 解析。驱动从官方源码的依赖边提供签名，并在发现官方 YAML 模块时只登记 `parse` 导出。便携缓存按 YAML 与 JSON 两份模块定义取指纹。未加入普通包依赖或 `day1`。
+规范身份 `stdlib.yaml`，标准库接口 1、Runtime ABI 1.26、原生生成器版本 34。官方库内的 `import json` 在 VM、归档和 LLVM 原生构建中均解析到 `stdlib.json`。驱动从官方源码依赖边提供签名，只登记 `parse` 导出。便携缓存按 YAML 与 JSON 两份模块定义取指纹。未加入普通包依赖或 `day1`。
 
-用 `cargo test --manifest-path core/rust/Cargo.toml -j 1 -p xiao-driver --test 26_yaml -- --test-threads=1` 验证。大输入、长字符串和宽序列边界单独用 `--release` 加 `-- --ignored --test-threads=1` 执行。发布前仍须完成三平台、受控原生、资源实测和完整维护门禁。后续可评估原文诊断位置、块标量及省去中间文本的建树方案，不能据此放宽现有配额或启用对象构造。
+用 `cargo test --manifest-path core/rust/Cargo.toml -j 1 -p xiao-driver --test 26_yaml -- --test-threads=1` 验证 VM 和归档。大输入、长字符串和宽序列边界单独用 `--release` 加 `-- --ignored --test-threads=1` 执行。后续可评估原文诊断位置、块标量及省去中间文本的建树方案，配额和对象构造仍以当前草案为准。
 
 ## 本地记录（2026-12-21）
 
@@ -30,8 +30,24 @@ Windows 工作树，基线 `717e17e6`。定向离线构建 `xiao-core`，未做�
 
 修复了 flow 普通键的冒号分隔、缩进内 `---` / `...` 文本的误拒绝，以及原文 U+FFFE / U+FFFF 的漏拒绝。官方模块只导出 `parse`。PyYAML 6.0.4 的 SafeLoader 和 CSafeLoader 在 15 个共同用例上均与 VM `-O0`、`-O3` 的结果一致。另核对 10 个子集拒绝用例和 3 个约定边界。
 
-Windows 原生构建探测中，两种 YAML 导入形式在代码生成阶段返回 `X11-PROTOCOL-007`。模块文档将当前执行范围标为 VM 与 `.xar`，原生路径仍待实施。
+当时的 Windows 原生探测在导入降低阶段返回 `X11-PROTOCOL-007`。该限制已由所属模块解析和静态导出绑定修复，下一节记录实现和原生回归。
 
 - Windows 定向验证使用 Cargo `--offline --locked -j 1` 与 `--test-threads=1`。`26_yaml` 常规 9 项通过，B4 与 `day1` 非原生回归 13 项、驱动缓存指纹与加载器 4 项、共享 JSON/TOML Runtime 19 项通过。4 项既有原生回归维持跳过。
 - `26_yaml` 大配额用例以 `--release` 显式执行，7 个向量合计 138.80 秒。覆盖 UTF-8 字符串 262,144 字节、节点 65,536 个、原文 1,048,576 字节的边界及越界，以及原文合格但转换后的 JSON 超限。
 - `check:docs`、`check:usedocs`、`check:layout`、改动 Rust 文件格式和 `git diff --check` 通过。独立复审结论为 `accept_draft`，适用范围为 VM 和 `.xar`。
+
+## LLVM 原生导入（2026-12-31）
+
+原生后端按导入语句所属模块解析目标。同一份解析结果用于遍历依赖闭包、初始化模块和绑定导出函数。模块函数使用各自定义模块的导入，调用方的 `import std.toml as data` 不会改变 YAML 内部 `data` 的身份。原生驱动只移除前端已经拼入入口的选择导入，保留 YAML 的模块边界。
+
+O0 与 O3 支持 `import std.yaml as yaml`、`import stdlib.yaml as yaml` 以及两种拼写的 `from … import parse`。差分测试覆盖教程的重复键捕获、调用方同名别名、函数内首次选择导入、纯 Xiao 和直接 JSON 对照。`complex`、`linalg` 教程及 `text` 的前后缀示例也覆盖了两种拼写的整模块函数调用。比较 VM 与原生程序的退出码、完整 stdout 和空 stderr。
+
+从仓库根运行以下命令执行原生回归。提供本机的 `XIAO_TARGET_TRIPLE`、`XIAO_CLANG`、`XIAO_LLVM_AS`、`XIAO_LLC` 和 ABI 1.26 的 `XIAO_RUNTIME_LIBRARY`。
+
+```sh
+cargo test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 26_native_module_imports -- --include-ignored --test-threads=1
+```
+
+`label_fhook_baseline` 的 Windows 冻结缓存键含采集时的规范源码路径。隔离 worktree 中可用 `XIAO_25_WINDOWS_BASELINE_FIXTURES` 指向原位置的 `docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline`，只读源码夹具，继续逐字节比较既有基线。见[基线采集记录](assets/25-label-fhook/entry-20261230/b1-baseline-abi126/README.md)。
+
+原生差分范围为直接函数调用。macOS、原生大配额向量、性能与内存峰值仍待验证。

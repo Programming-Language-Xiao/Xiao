@@ -209,6 +209,12 @@ fn unreachable_module_cannot_pull_in_planned_cmath() {
             .insert(0, import(&format!("{prefix}.cmath"), "abs", "unused_abs"));
         let mut cmath = module("stdlib.cmath", &[]);
         cmath.body = vec![function("abs", &[], call("cmath_abs", &[]))];
+        cmath.symbols = vec![IrSymbol {
+            name: "abs".to_owned(),
+            kind: "function".to_owned(),
+            origin: "local".to_owned(),
+            span: span(),
+        }];
         program.modules.extend([unused, cmath]);
         for reverse in [false, true] {
             if reverse {

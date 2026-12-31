@@ -62,10 +62,10 @@ fn default_off_bytes_match_baseline() {
             fs::write(&input, &source).unwrap();
             input
         } else {
-            let input = evidence
-                .join("entry-20261215/b1-baseline")
-                .join(&project_name)
-                .join("main.xiao");
+            let fixtures = std::env::var_os("XIAO_25_WINDOWS_BASELINE_FIXTURES")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| evidence.join("entry-20261215/b1-baseline"));
+            let input = fixtures.join(&project_name).join("main.xiao");
             assert_eq!(
                 fs::read(&input).unwrap(),
                 source.as_bytes(),

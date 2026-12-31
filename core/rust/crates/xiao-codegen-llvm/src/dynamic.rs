@@ -6,6 +6,7 @@
 //! 而链接 Runtime。
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 use xiao_ir::{IrExpression, IrProgram, IrSpan, IrStatement};
 use xiao_optimizer::OptimizationReport;
@@ -91,6 +92,15 @@ struct ErrorContext {
     dispatch: String,
 }
 
+/// 当前可见的直接调用绑定，内层作用域共享未修改的绑定。
+#[derive(Clone, Debug, Default)]
+struct StaticBindings<'a> {
+    /// 本地函数与选择导入按规范名称绑定。
+    functions: BTreeMap<String, &'a IrStatement>,
+    /// 模块别名及无别名导入合并的根命名空间成员。
+    modules: BTreeMap<String, BTreeMap<Option<String>, &'a xiao_ir::IrModule>>,
+}
+
 /// 当前非局部退出需要经过的作用域清理区域。
 #[derive(Clone, Debug)]
 struct CleanupContext<'a> {
@@ -122,7 +132,8 @@ pub(crate) fn lower_program_with_concurrency(
             span: Some(program.span),
         });
     }
-    let mut generator = DynamicGenerator::new(program, options, concurrency_plan);
+    let imports = imports::ModuleImports::new(program);
+    let mut generator = DynamicGenerator::new(program, options, concurrency_plan, &imports);
     generator.http_checkpoints = crate::program_imports_runtime_component(program);
     generator.generate()
 }
@@ -147,6 +158,8 @@ struct DynamicGenerator<'a> {
     options: &'a CodegenOptions,
     /// 同一份 IR 建立的只读并发计划。
     concurrency_plan: &'a NativeConcurrencyPlan,
+    /// 导入目标与可达模块闭包来自同一轮解析。
+    imports: &'a imports::ModuleImports<'a>,
     /// 当前生成上下文的语句体；入口使用 `program.body`，函数使用自身 body。
     body: &'a [IrStatement],
     slots: BTreeMap<String, Slot>,
@@ -165,12 +178,10 @@ struct DynamicGenerator<'a> {
     error_terminal_label: String,
     cleanup_stack: Vec<CleanupContext<'a>>,
     finally_stack_saves: Vec<String>,
-    /// 当前程序中可调用的顶层函数定义。
-    function_definitions: BTreeMap<String, &'a IrStatement>,
-    /// 按标准库模块和导出名称保存函数定义，避免不同模块的同名导出互相覆盖。
-    module_function_definitions: BTreeMap<(String, String), &'a IrStatement>,
-    /// 支持限定调用的静态模块，以词法导入名称指向规范身份。
-    static_module_bindings: BTreeMap<(String, Option<String>), String>,
+    /// 当前词法作用域的直接调用绑定。
+    bindings: Rc<StaticBindings<'a>>,
+    /// 按模块身份和名称保存可达的模块函数，包括模块内使用的私有函数。
+    module_function_definitions: BTreeMap<&'a str, BTreeMap<String, &'a IrStatement>>,
     /// 表名与规范成员名共同定位方法，隔离不同表的同名函数。
     method_definitions: BTreeMap<(String, String), &'a IrStatement>,
     /// 当前回调上下文；字段初始化使用合成帧，其余方法消费原函数释放计划。
@@ -212,11 +223,13 @@ impl<'a> DynamicGenerator<'a> {
         program: &'a IrProgram,
         options: &'a CodegenOptions,
         concurrency_plan: &'a NativeConcurrencyPlan,
+        imports: &'a imports::ModuleImports<'a>,
     ) -> Self {
         Self {
             program,
             options,
             concurrency_plan,
+            imports,
             body: &program.body,
             slots: BTreeMap::new(),
             value_slots: BTreeMap::new(),
@@ -234,9 +247,8 @@ impl<'a> DynamicGenerator<'a> {
             error_terminal_label: "xiao.error.terminal".to_owned(),
             cleanup_stack: Vec::new(),
             finally_stack_saves: Vec::new(),
-            function_definitions: BTreeMap::new(),
+            bindings: Rc::default(),
             module_function_definitions: BTreeMap::new(),
-            static_module_bindings: BTreeMap::new(),
             method_definitions: BTreeMap::new(),
             callback: None,
             function_texts: Vec::new(),
@@ -288,53 +300,51 @@ impl<'a> DynamicGenerator<'a> {
             self.declarations
                 .insert("declare i32 @xiao_native_debug_start()".to_owned());
         }
-        self.function_definitions = self
+        Rc::make_mut(&mut self.bindings).functions = self
             .program
             .body
             .iter()
             .filter_map(|statement| match &statement.kind {
                 xiao_ir::IrStatementKind::Function { name, .. } => {
-                    Some((name.text.clone(), statement))
+                    Some((predicate::name_key(name), statement))
                 }
                 _ => None,
             })
             .collect();
         // 只登记实际导入图里的模块函数，避免 planned 模块的未接线原语影响降低。
-        // 沿用既有未限定函数绑定。json、toml 和 unicode 由导入语句绑定到规范模块。
-        let imported_standard_modules = imports::reachable_modules(self.program);
-        let capture_arguments = imported_standard_modules.contains("stdlib.args")
-            || imported_standard_modules.contains("stdlib.cli");
+        let reachable = &self.imports.reachable;
+        let capture_arguments =
+            reachable.contains("stdlib.args") || reachable.contains("stdlib.cli");
         for module in self.program.modules.iter().filter(|module| {
             (module.name.starts_with("stdlib.") || !module.hooks.is_empty())
                 && module.kind == "file"
-                && imported_standard_modules.contains(&module.name)
+                && reachable.contains(&module.name)
         }) {
+            let functions = self
+                .module_function_definitions
+                .entry(&module.name)
+                .or_default();
             for statement in &module.body {
                 let xiao_ir::IrStatementKind::Function { name, .. } = &statement.kind else {
                     continue;
                 };
-                if !matches!(
-                    module.name.as_str(),
-                    "stdlib.json" | "stdlib.toml" | "stdlib.unicode"
-                ) {
-                    self.function_definitions
-                        .entry(name.text.clone())
-                        .or_insert(statement);
-                }
-                self.module_function_definitions
-                    .insert((module.name.clone(), name.text.clone()), statement);
+                functions.insert(predicate::name_key(name), statement);
             }
         }
+        let entry_functions = Rc::clone(&self.bindings);
         self.emit_entry()?;
-        // 导入语句在入口发射期间才会把别名函数登记到
-        // `function_definitions`。trampoline 必须在这之后准备，否则函数表的
-        // BTreeMap 位置会因别名插入而改变，生成的目标符号会与实际定义脱节。
         self.prepare_concurrency_trampolines()?;
         let mut seen_functions = BTreeSet::new();
         let functions = self
-            .function_definitions
+            .bindings
+            .functions
             .values()
-            .chain(self.module_function_definitions.values())
+            .chain(entry_functions.functions.values())
+            .chain(
+                self.module_function_definitions
+                    .values()
+                    .flat_map(BTreeMap::values),
+            )
             .copied()
             .filter(|statement| {
                 // 不用源码区间去重：不同模块可以合法拥有相同的局部 span，
@@ -564,8 +574,12 @@ impl<'a> DynamicGenerator<'a> {
             || self.function_symbol_for_statement(statement),
             |context| context.symbol.clone(),
         );
-        let mut generator =
-            DynamicGenerator::new(self.program, self.options, self.concurrency_plan);
+        let mut generator = DynamicGenerator::new(
+            self.program,
+            self.options,
+            self.concurrency_plan,
+            self.imports,
+        );
         generator.hook_module = frame_module.clone();
         generator.callback = callback;
         generator.body = body;
@@ -579,17 +593,25 @@ impl<'a> DynamicGenerator<'a> {
             .iter()
             .find(|scope| scope.kind == "function" && scope.span == statement.span)
             .map(|scope| scope.id);
-        generator.function_definitions = self.function_definitions.clone();
-        // 模块函数的未限定内部调用属于自身模块，不能继承入口最后导入的同名绑定。
-        for ((module, name), function) in &self.module_function_definitions {
-            if module == &frame_module {
-                generator
-                    .function_definitions
-                    .insert(name.clone(), function);
+        generator.module_function_definitions = self.module_function_definitions.clone();
+        if frame_module == "entry" {
+            generator.bindings = self.bindings.clone();
+        } else if let Some(module) = self
+            .program
+            .modules
+            .iter()
+            .find(|module| module.name == frame_module)
+        {
+            // 模块函数使用定义处的导入，包含仅在函数内首次导入该模块的情况。
+            generator.bind_module_functions(module);
+            for statement in &module.body {
+                if let xiao_ir::IrStatementKind::Import { items, .. } = &statement.kind {
+                    for item in items {
+                        generator.bind_static_import(item, generator.imports.get(item));
+                    }
+                }
             }
         }
-        generator.module_function_definitions = self.module_function_definitions.clone();
-        generator.static_module_bindings = self.static_module_bindings.clone();
         generator.method_definitions = self.method_definitions.clone();
         generator.table_initializers = self.table_initializers.clone();
         generator.concurrency_trampolines = self.concurrency_trampolines.clone();
@@ -597,6 +619,7 @@ impl<'a> DynamicGenerator<'a> {
         generator.error_terminal_label = "xiao.fn.error".to_owned();
         generator.collect_slots(body)?;
         for parameter in parameters {
+            generator.shadow_static_binding(&parameter.name);
             let key = crate::dynamic::predicate::name_key(&parameter.name);
             let index = generator.slots.len();
             generator.slots.entry(key).or_insert(Slot { index });
@@ -798,7 +821,7 @@ impl<'a> DynamicGenerator<'a> {
     /// 为一份具体函数定义生成稳定且不冲突的 LLVM 符号名。
     ///
     /// 导入别名可能在根入口或函数体内晚于 trampoline 准备阶段登记；符号必须
-    /// 绑定实际函数定义节点，而不能绑定当前 `function_definitions` 中的别名键。
+    /// 所有导入别名共享实际定义节点的符号。
     fn function_symbol_for_statement(&self, statement: &IrStatement) -> String {
         let (origin, name) = self.function_origin(statement).unwrap_or_else(|| {
             let name = match &statement.kind {
@@ -862,8 +885,14 @@ impl<'a> DynamicGenerator<'a> {
         }
         let mut seen_definitions = BTreeSet::new();
         let definitions = self
-            .function_definitions
+            .bindings
+            .functions
             .values()
+            .chain(
+                self.module_function_definitions
+                    .values()
+                    .flat_map(BTreeMap::values),
+            )
             .copied()
             .filter(|statement| seen_definitions.insert(*statement as *const IrStatement as usize))
             .collect::<Vec<_>>();

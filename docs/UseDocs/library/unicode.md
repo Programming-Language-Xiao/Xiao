@@ -92,4 +92,4 @@ STRASSE
 | `X04-TYPE-002` | 传入非 `str` 参数，编译器拒绝调用。请传入字符串。 |
 | `X06-RUNTIME-012` | 用 `chr` 构造负数、代理码点或大于 U+10FFFF 的值时，`chr` 拒绝该值。请先验证码点范围。 |
 
-在 LLVM 原生构建中，`import std.text as t` 可能因既有的 `contains_char` 动态值槽限制失败。需要混用时，可选择导入所用的函数，例如 `from std.text import length`，再用 `length(u.upper("ß"))` 得到 `2`。
+在 LLVM 原生构建中，可用 `import std.text as t` 搭配 Unicode 模块。`t.length(u.upper("ß"))` 得到 `2`。
