@@ -1,0 +1,231 @@
+name: "错误报告"
+description: "报告可复现的编译、运行时、原生后端、标准库、数据库驱动或 CLI 问题"
+title: "[Bug]: "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告 Xiao 的问题。请尽量提供一个可独立复现的最小案例，并保留稳定错误码、命令输出和必要的环境信息。
+        提交前请先完成下面的确认项，日志、配置和附件中的密钥、令牌、密码、连接串及个人数据必须先脱敏。
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "提交前确认"
+      description: "两项均需勾选后才能提交。"
+      options:
+        - label: "我已搜索现有 Issue、PR 和文档，确认没有相同问题；如有相近条目，已在下方附上链接。"
+          required: true
+        - label: "我确认没有公开密钥、令牌、密码、凭据、个人数据或未经脱敏的生产日志。"
+          required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "问题概述"
+      description: "说明发生了什么、在哪个阶段发生，以及问题与预期的主要差异。"
+      placeholder: "例如：使用 `xiao build` 编译包含 `std.fs` 的程序时，VM 可以运行，但原生 LLVM 构建失败。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: "复现步骤"
+      description: "从干净目录或最小项目开始，按实际执行顺序列出命令、配置和每一步结果。"
+      placeholder: |
+        1. 创建文件或项目：...
+        2. 执行：`...`
+        3. 执行：`...`
+        4. 在第 ... 步看到错误：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: minimal-repro
+    attributes:
+      label: "最小可复现代码与命令"
+      description: "粘贴能稳定触发问题的最小 Xiao 源码、配置片段和完整命令。请使用代码围栏，并删除无关依赖。"
+      placeholder: |
+        ```xiao
+        // 最小源码
+        ```
+
+        ```shell
+        xiao run example.xiao
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: "预期行为"
+      description: "描述按照当前文档、规格或已有行为，程序应该产生的结果。"
+      placeholder: "例如：`xiao run` 与原生构建都应返回 0，并输出同样的结果。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: "实际行为"
+      description: "描述实际结果，包括退出码、生成的产物、崩溃位置或 VM 与原生路径之间的差异。"
+      placeholder: "例如：原生程序退出码为 1，未生成目标文件；VM 路径成功。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "错误码、输出与日志"
+      description: "请优先提供稳定错误码（例如 `X05-*`、`X06-RUNTIME-*`、`X11-*`、`X17-*`）、`message_id`、退出码以及相关 stdout/stderr。可在 CLI 命令中添加 `--json`，或将标准错误重定向到文件后，粘贴最小相关片段。提交前请脱敏。没有错误输出时填写 `无`。"
+      placeholder: |
+        错误码：X06-RUNTIME-...
+        退出码：...
+        命令输出：
+        ```text
+        ...
+        ```
+        日志来源或获取命令：...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "操作系统"
+      description: "选择实际运行 Xiao 的系统。"
+      options:
+        - "Windows"
+        - "Linux"
+        - "macOS"
+        - "其他或容器环境"
+    validations:
+      required: true
+
+  - type: input
+    id: architecture
+    attributes:
+      label: "架构"
+      description: "填写 CPU 架构和必要的构建目标三元组。"
+      placeholder: "例如：x86_64、aarch64、x86_64-pc-windows-msvc"
+    validations:
+      required: true
+
+  - type: input
+    id: xiao-version
+    attributes:
+      label: "Xiao 版本或 Git 提交"
+      description: "填写发布版本、分支和完整或短 Git 提交。若从源码构建，请同时说明仓库状态。"
+      placeholder: "例如：0.1.0 / main @ db62edad / working tree clean"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution-mode
+    attributes:
+      label: "运行或构建方式"
+      description: "选择触发问题的执行路径。"
+      options:
+        - "VM（`xiao run` 或字节码路径）"
+        - "原生 LLVM（`xiao build`）"
+        - "`.xiaoc` 产物"
+        - "`.xar` 归档"
+        - "CLI、REPL 或其他入口"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: optimization-level
+    attributes:
+      label: "优化级别"
+      description: "选择命令实际使用的优化级别。"
+      options:
+        - "-O0"
+        - "-O1"
+        - "-O2"
+        - "-O3"
+        - "未指定或不适用"
+    validations:
+      required: true
+
+  - type: input
+    id: capabilities
+    attributes:
+      label: "能力位与授权参数"
+      description: "填写能力掩码、授权参数或默认值；如果问题与宿主能力无关，请填写 `无`。"
+      placeholder: "例如：network | crypto、0x108、required_capabilities:000、无"
+    validations:
+      required: true
+
+  - type: textarea
+    id: toolchain-and-modules
+    attributes:
+      label: "工具链、标准库模块与 DB feature"
+      description: "列出 `rustc -Vv`、`cargo -V`、`bun --version`、LLVM/Clang、链接器等版本，以及涉及的 `std.*`、`stdlib.*` 模块、数据库驱动和 feature。"
+      placeholder: |
+        Rust：...
+        Cargo：...
+        Bun：...
+        LLVM/Clang/链接器：...
+        模块或 feature：例如 `std.fs`、`stdlib.db.sqlite`、`postgres`、无
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact-scope
+    attributes:
+      label: "影响范围"
+      description: "选择当前已确认的受影响范围。"
+      options:
+        - "仅单个输入、项目或模块"
+        - "特定平台或架构"
+        - "多个平台或构建路径"
+        - "大多数用户或公共标准库接口"
+        - "数据损坏、安全边界或无法恢复的状态"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "严重度"
+      description: "按当前影响选择最高匹配项。"
+      options:
+        - "阻断或严重（无法编译、无法运行、数据损坏或安全问题）"
+        - "高（主要功能不可用或存在明显回归）"
+        - "中（有稳定绕过方式的功能问题）"
+        - "低（局部错误、提示或文档问题）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: "是否回归"
+      description: "说明问题是否在之前可用的版本或提交中不存在。"
+      options:
+        - "是，之前版本或提交可用"
+        - "否，从未正常工作或属于新路径"
+        - "不确定，尚未完成对比"
+    validations:
+      required: true
+
+  - type: input
+    id: last-working-version
+    attributes:
+      label: "上一个可用版本或提交"
+      description: "若不是回归或无法确定，请填写 `不适用` 或 `未知`；若是回归，请给出最后确认可用的版本或 Git 提交。"
+      placeholder: "例如：0.1.0 / abc1234 / 不适用"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: "附加信息与附件"
+      description: "可提供相关 Issue/PR 链接、补充测试结果、堆栈、截图或可下载附件。附件和链接必须已脱敏，并说明如何使用。"
+      placeholder: "补充信息、链接、附件说明或 `无`。"
