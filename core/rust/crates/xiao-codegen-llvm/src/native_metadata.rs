@@ -27,7 +27,7 @@ const MAX_METADATA_BYTES: usize = 64 * 1024;
 const MAGIC: &[u8; 8] = b"XIAOMETA";
 /// B7 原生元数据仅登记实际密码操作要求的外部能力。
 const CRYPTO_CAPABILITIES: u64 = CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
-/// B8 登记网络，B9 登记数据库及 SQLite 文件要求。
+/// 网络、数据库和归档文件入口需要各自已有的授权位。
 const NATIVE_CAPABILITIES: u64 =
     CRYPTO_CAPABILITIES | CAPABILITY_NETWORK | CAPABILITY_DATABASE | CAPABILITY_FILESYSTEM;
 /// 密码 ABI 槽与入口开始可用的版本。
@@ -46,7 +46,7 @@ pub struct NativeMetadata {
     pub runtime_abi_max: u64,
     /// 冻结并发能力位，不含 archive_requirements。
     pub required_features: u64,
-    /// 可达密码和 HTTP 操作实际要求的能力位。
+    /// 可达静态 Runtime 组件实际要求的能力位。
     #[serde(default)]
     pub required_capabilities: u64,
     /// LLVM 生成器版本。
@@ -264,7 +264,9 @@ impl NativeMetadata {
         if self.version != NATIVE_METADATA_VERSION
             || self.required_capabilities & !NATIVE_CAPABILITIES != 0
             || (self.required_capabilities & CAPABILITY_FILESYSTEM != 0
-                && self.required_capabilities & CAPABILITY_DATABASE == 0)
+                && self.required_capabilities & CAPABILITY_DATABASE == 0
+                && (self.generator_version < xiao_intrinsics::ARCHIVE_GENERATOR_VERSION
+                    || self.runtime_abi_min < xiao_runtime_abi::encoded_abi_version(1, 26)))
             || (self.required_capabilities & CAPABILITY_DATABASE != 0
                 && (self.runtime_abi_min < xiao_runtime_abi::DATABASE_ABI_VERSION
                     || self.generator_version < xiao_intrinsics::DATABASE_GENERATOR_VERSION))

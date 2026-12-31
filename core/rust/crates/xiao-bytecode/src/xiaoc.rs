@@ -1617,6 +1617,30 @@ fn validate_metadata_against_program(
         }
     }
     let required_capabilities = metadata.required_capabilities()?;
+    let archive = metadata
+        .dependencies
+        .iter()
+        .any(|dependency| dependency.starts_with("archive-dependencies:sha256="));
+    if !archive
+        && (metadata
+            .dependencies
+            .iter()
+            .any(|dependency| dependency.starts_with("stdlib.archive:sha256="))
+            || program.entry_references_archive())
+    {
+        return Err(XiaocError::InvalidMetadata(
+            "stdlib.archive 载体缺少组件指纹".to_owned(),
+        ));
+    }
+    if archive
+        && (required_capabilities.is_none()
+            || u64::from(program.abi.runtime_abi_version)
+                < xiao_runtime_abi::encoded_abi_version(1, 26))
+    {
+        return Err(XiaocError::InvalidMetadata(
+            "stdlib.archive 载体需要声明能力及 Runtime ABI 1.26".to_owned(),
+        ));
+    }
     for component in xiao_intrinsics::DATABASE_COMPONENTS {
         let recorded = component.has_fingerprint(&metadata.dependencies);
         if (program.entry_references_database(component)

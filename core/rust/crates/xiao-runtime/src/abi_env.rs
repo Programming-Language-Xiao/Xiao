@@ -63,6 +63,8 @@ pub(super) struct NativeEnvironment {
 struct NativeControl {
     deadline_ns: Option<u128>,
     cancellation: Option<PathBuf>,
+    #[cfg(test)]
+    monotonic_override_ns: Option<Arc<std::sync::atomic::AtomicU64>>,
 }
 
 impl NativeControl {
@@ -73,7 +75,18 @@ impl NativeControl {
                 .map(|deadline| deadline.to_string_lossy().parse())
                 .transpose()?,
             cancellation: std::env::var_os(CANCEL_ENV).map(PathBuf::from),
+            #[cfg(test)]
+            monotonic_override_ns: None,
         })
+    }
+
+    /// 读取与启动器共享的单调时钟。
+    fn now(&self) -> std::io::Result<u128> {
+        #[cfg(test)]
+        if let Some(ticks) = &self.monotonic_override_ns {
+            return Ok(u128::from(ticks.load(std::sync::atomic::Ordering::Relaxed)));
+        }
+        monotonic_ns()
     }
 
     /// 返回取消优先于截止的中断原因。
@@ -87,7 +100,7 @@ impl NativeControl {
         }
         if self
             .deadline_ns
-            .is_some_and(|deadline| monotonic_ns().map_or(true, |now| now >= deadline))
+            .is_some_and(|deadline| self.now().map_or(true, |now| now >= deadline))
         {
             return Some(Interruption::Deadline);
         }
@@ -100,7 +113,7 @@ impl NativeEnvironment {
     pub(super) fn deadline(&self) -> Option<Instant> {
         let deadline = self.control.deadline_ns?;
         let now = Instant::now();
-        let remaining = deadline.saturating_sub(monotonic_ns().ok()?);
+        let remaining = deadline.saturating_sub(self.control.now().ok()?);
         now.checked_add(Duration::from_nanos(u64::try_from(remaining).ok()?))
     }
 

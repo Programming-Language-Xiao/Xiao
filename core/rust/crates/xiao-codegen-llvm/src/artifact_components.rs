@@ -8,6 +8,9 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
     if matches!(component, "hash" | "hmac" | "csprng" | "aead" | "tls") {
         return crypto_operation(symbol).map(|_| "crypto");
     }
+    if component == "archive" {
+        return archive_capability(symbol).map(|_| "archive");
+    }
     if component == "http" {
         return http_operation(symbol).map(|_| "http");
     }
@@ -32,6 +35,20 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
             | "fmt"
     ) && symbol != "xiao_runtime_random_seed")
         .then_some(component)
+}
+
+/// 返回已登记的归档 ABI 符号要求的能力。
+pub(crate) fn archive_capability(symbol: &str) -> Option<xiao_intrinsics::Capability> {
+    xiao_intrinsics::declarations()
+        .iter()
+        .find_map(|declaration| match declaration.abi_binding {
+            xiao_intrinsics::AbiBinding::Data(operation)
+                if operation.module() == "stdlib.archive" && operation.symbol() == symbol =>
+            {
+                Some(operation.capability())
+            }
+            _ => None,
+        })
 }
 
 /// Only declared database symbols belong to the static components.

@@ -179,7 +179,7 @@ fn resource_error(code: &str, message_id: &str, message: &str) -> RuntimeError {
 }
 
 /// 宿主缺少操作要求的目录项语义。
-fn unsupported(operation: &str) -> RuntimeError {
+pub(crate) fn unsupported(operation: &str) -> RuntimeError {
     resource_error(
         "FS_UNSUPPORTED",
         "runtime.fs_unsupported",
@@ -189,7 +189,7 @@ fn unsupported(operation: &str) -> RuntimeError {
 }
 
 /// 保留宿主错误原因和可用的系统编号。
-fn io_error(operation: &str, error: io::Error) -> RuntimeError {
+pub(crate) fn io_error(operation: &str, error: io::Error) -> RuntimeError {
     let mut report = resource_error(
         "FS_IO_FAILED",
         "runtime.fs_io_failed",
@@ -204,7 +204,7 @@ fn io_error(operation: &str, error: io::Error) -> RuntimeError {
 }
 
 /// 从实际提交结果区分存在冲突、原子语义缺失和其他 IO 错误。
-fn rename_error(operation: &str, error: io::Error, overwrite: bool) -> RuntimeError {
+pub(crate) fn rename_error(operation: &str, error: io::Error, overwrite: bool) -> RuntimeError {
     match error.kind() {
         io::ErrorKind::AlreadyExists if !overwrite => {
             resource_error("FS_EXISTS", "runtime.fs_exists", "目标目录项已存在")

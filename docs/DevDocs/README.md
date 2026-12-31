@@ -445,3 +445,7 @@ A0 通过后才进入第 01 阶段的最小 Token 闭环：读取 UTF-8 源码�
 ## 批次 26：标准库扩展
 
 [26-YAML 单文档安全子集](26-yaml.md)：纯 Xiao 解析，复用 `json_value`；草稿，未进入冻结的 day1 清单。
+
+## 批次 27：归档
+
+归档首版状态为 `draft`，实现 USTAR、经典 ZIP 和静态 Runtime 接入。 [实施与验证](26-archive.md) · [接口契约](26-archive-contract.md) · [生成器 35 基线](assets/25-label-fhook/entry-20261231/b1-baseline-gen35/README.md)

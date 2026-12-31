@@ -26,6 +26,9 @@ impl ArchiveClosure {
     /// 登记可达组件的依赖指纹和操作能力并集。
     pub(crate) fn component_requirements(&self) -> Option<(u64, Vec<String>)> {
         let mut dependencies = Vec::new();
+        if self.stdlib_modules.contains("stdlib.archive") {
+            dependencies.push(xiao_codegen_llvm::archive_dependency_fingerprint());
+        }
         if self.stdlib_modules.contains("stdlib.http")
             || self.stdlib_modules.contains("stdlib.websocket")
         {
