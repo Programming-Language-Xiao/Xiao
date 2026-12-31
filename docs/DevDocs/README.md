@@ -450,4 +450,4 @@ A0 通过后才进入第 01 阶段的最小 Token 闭环：读取 UTF-8 源码�
 
 ## 批次 27：归档
 
-归档首版状态为 `draft`，实现 USTAR、经典 ZIP 和静态 Runtime 接入。 [实施与验证](26-archive.md) · [接口契约](26-archive-contract.md) · [生成器 35 基线](assets/25-label-fhook/entry-20261231/b1-baseline-gen35/README.md)
+归档首版状态为 `draft`，实现 USTAR、经典 ZIP 和静态 Runtime 接入。 [实施与验证](26-archive.md) · [接口契约](26-archive-contract.md) · [生成器 35 基线](assets/25-label-fhook/entry-20261231/b1-baseline-gen35/README.md) · [ABI 1.26 原生基线](assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/README.md)

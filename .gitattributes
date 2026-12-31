@@ -55,3 +55,6 @@ docs/DevDocs/26-db*.md text eol=lf
 tests/fixtures/docs/db/**/*.stdout text eol=lf
 tests/fixtures/docs/db/**/*.txt text eol=lf
 docs/DevDocs/assets/25-label-fhook/entry-20261231/b1-baseline-gen35/** text=auto eol=lf
+docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/** text=auto eol=lf
+# The frozen LLVM output includes its generated blank line at EOF.
+docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/*-baseline/*.ll whitespace=-blank-at-eof

@@ -10,6 +10,8 @@ import tarfile
 import tempfile
 
 GEN35_MACOS_BASELINE = "docs/DevDocs/assets/25-label-fhook/entry-20261231/b1-baseline-gen35/macos"
+ABI126_NATIVE_BASELINE_REVISION = "7cf6c12f"
+ABI126_NATIVE_BASELINE = "docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35"
 
 
 def main():
@@ -51,7 +53,7 @@ def main():
 
     try:
         run("versions", ["rustc", "-vV"])
-        run("old-revision", ["git", "rev-parse", "91fb71a4"])
+        run("abi126-native-revision", ["git", "rev-parse", ABI126_NATIVE_BASELINE_REVISION])
         run("current-revision", ["git", "rev-parse", "HEAD"])
         supplied_baseline = env.get("XIAO_25_MACOS_BASELINE_DIR")
         baseline = Path(supplied_baseline).resolve() if supplied_baseline else root / GEN35_MACOS_BASELINE
@@ -79,15 +81,40 @@ def main():
             if built:
                 for test in ["native_hooks_execution", "native_module_hooks", "native_inline_and_overflow", "native_call_transparency"]:
                     run(test, cargo("test", "-p", "xiao-driver", "--test", "label_fhook_native") + ["--", "--ignored", "--exact", test, "--nocapture", "--test-threads=1"])
-                # Old native capture may fail due to baseline backend/toolchain limitations;
-                # report failure instead of generating a new baseline with current code.
-                old = archive_source(
-                    "91fb71a4", "old",
-                    "docs/DevDocs/assets/25-label-fhook/entry-20261216/25-3-capture.rs",
+                native_source = archive_source(
+                    ABI126_NATIVE_BASELINE_REVISION,
+                    "abi126-native",
+                    f"{ABI126_NATIVE_BASELINE}/capture.rs",
                 )
-                old_env = {"CARGO_TARGET_DIR": str(work / "old-target")}
-                if run("old-native-capture", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_capture") + ["--", "--ignored", "--exact", "capture_old_native"], old, old_env):
-                    run("native_default_off_baseline", cargo("test", "-p", "xiao-driver", "--test", "label_fhook_native") + ["--", "--ignored", "--exact", "native_default_off_baseline", "--nocapture"])
+                native_target = work / "abi126-native-target"
+                capture_env = {"CARGO_TARGET_DIR": str(native_target)}
+                captured = run(
+                    "abi126-native-runtime",
+                    cargo("build", "--locked", "--release", "-p", "xiao-runtime"),
+                    native_source,
+                    capture_env,
+                )
+                fixed_runtime = {"XIAO_RUNTIME_LIBRARY": str(native_target / "release/libxiao_runtime.a")}
+                if captured:
+                    captured = run(
+                        "abi126-native-capture",
+                        cargo("test", "--locked", "-p", "xiao-driver", "--test", "label_fhook_capture")
+                        + ["--", "--exact", "capture_native_abi126", "--nocapture"],
+                        native_source,
+                        capture_env | fixed_runtime | {"XIAO_25_NATIVE_CAPTURE_DIR": str(native)},
+                    )
+                if captured:
+                    run(
+                        "native_default_off_baseline",
+                        cargo("test", "-p", "xiao-driver", "--test", "label_fhook_native")
+                        + ["--", "--ignored", "--exact", "native_default_off_baseline", "--nocapture"],
+                        extra=fixed_runtime,
+                    )
+                else:
+                    results["native_default_off_baseline"] = {
+                        "status": "not_run",
+                        "reason": "generator 35 ABI 1.26 native capture failed",
+                    }
             else:
                 results["native"] = {"status": "not_run", "reason": "Runtime build failed"}
         results["baseline_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in baseline.glob("*.*") if p.is_file()}
