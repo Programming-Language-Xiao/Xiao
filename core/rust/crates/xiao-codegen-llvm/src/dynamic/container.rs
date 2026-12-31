@@ -9,12 +9,18 @@ use super::{BYTES_TYPE, DynamicGenerator, TABLE_DESCRIPTOR_TYPE, TABLE_FIELD_TYP
 use crate::error::{CodegenError, Result};
 
 impl<'a> DynamicGenerator<'a> {
-    /// 把已执行模块的导出绑定物化为字典命名空间，供 `import module` 的成员访问读取。
-    pub(super) fn emit_module_namespace(&mut self, module: &xiao_ir::IrModule) -> Result<String> {
+    /// 把已执行模块中需要动态值槽的导出物化为字典命名空间。
+    pub(super) fn emit_module_namespace(
+        &mut self,
+        module: &xiao_ir::IrModule,
+        static_functions: bool,
+    ) -> Result<String> {
         let entries = module
             .symbols
             .iter()
-            .filter(|symbol| symbol.kind == "value" || symbol.kind == "function")
+            .filter(|symbol| {
+                symbol.kind == "value" || (!static_functions && symbol.kind == "function")
+            })
             .map(|symbol| xiao_ir::IrDictEntry {
                 key: format!("ascii:{}", symbol.name),
                 value: IrExpression {

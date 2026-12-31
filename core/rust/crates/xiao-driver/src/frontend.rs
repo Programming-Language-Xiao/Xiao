@@ -1169,6 +1169,8 @@ pub struct FrontendArtifact {
     pub ir: IrProgram,
     /// 非错误级别的前端诊断（例如警告）。
     pub diagnostics: Vec<Diagnostic>,
+    /// 已拼入入口的函数导入，最终 IR 仍保留原语句供 VM 加载。
+    pub(crate) linked_import_spans: BTreeSet<(usize, usize)>,
 }
 
 impl FrontendArtifact {
@@ -1692,7 +1694,11 @@ impl FrontendCompiler {
             diagnostics.extend(validation.errors.iter().map(validation_diagnostic));
             return Err(FrontendError { diagnostics });
         }
-        Ok(FrontendArtifact { ir, diagnostics })
+        Ok(FrontendArtifact {
+            ir,
+            diagnostics,
+            linked_import_spans: standard_link.import_spans,
+        })
     }
 }
 
