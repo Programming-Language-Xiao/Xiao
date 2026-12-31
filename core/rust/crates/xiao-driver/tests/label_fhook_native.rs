@@ -3,8 +3,7 @@ use std::{fs, path::PathBuf};
 use xiao_codegen_llvm::{BuildRequest, CodegenOptions, NativeBuild, TargetDescription, Toolchain};
 use xiao_driver::{FrontendCompiler, FrontendRequest};
 fn evidence() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../../docs/DevDocs/assets/25-label-fhook/entry-20261216")
+    std::env::temp_dir().join(format!("xiao-25-label-fhook-native-{}", std::process::id()))
 }
 fn toolchain() -> Toolchain {
     Toolchain::new(std::env::var_os("XIAO_CLANG").unwrap())
@@ -19,114 +18,122 @@ fn toolchain() -> Toolchain {
 }
 #[test]
 #[ignore = "requires native toolchain"]
-/// Capture only before implementation, then compare exact LLVM/identity and normalized executable bytes.
+/// Compare against the frozen ABI 1.26 LLVM and identity, then relink under the same toolchain.
 fn native_default_off_baseline() {
-    let root = if cfg!(target_os = "macos") {
-        PathBuf::from(
-            std::env::var_os("XIAO_25_MACOS_NATIVE_BASELINE_DIR")
-                .expect("macOS native baseline must be captured from 91fb71a4"),
-        )
-    } else {
-        evidence().join(if cfg!(windows) {
-            "windows-baseline"
-        } else {
-            "linux-baseline"
-        })
+    let evidence = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(
+        "../../../../docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35",
+    );
+    let baseline = match std::env::consts::OS {
+        "windows" => evidence.join("windows-baseline"),
+        "linux" => evidence.join("linux-baseline"),
+        "macos" => PathBuf::from(
+            std::env::var_os("XIAO_25_MACOS_NATIVE_BASELINE_DIR").expect(
+                "set XIAO_25_MACOS_NATIVE_BASELINE_DIR to the ABI 1.26 capture from 7cf6c12f",
+            ),
+        ),
+        other => panic!("ABI 1.26 native baseline unsupported platform: {other}"),
     };
-    fs::create_dir_all(&root).unwrap();
-    for (name, source) in [
+    assert!(
+        baseline.is_dir(),
+        "missing ABI 1.26 native baseline at {}",
+        baseline.display()
+    );
+    let scratch = NativeBaselineScratch::new();
+    let target = TargetDescription::host();
+    let toolchain = toolchain();
+    for (name, source, expected) in [
         (
             "scalar",
             "def f(int n) -> int\n    return n + 1\nprint(f(2))\n",
+            "3\n",
         ),
         (
             "table",
             "[T]\n    def f(self) -> int\n        return 7\nprint(T.f())\n",
+            "7\n",
         ),
     ] {
         let artifact = FrontendCompiler::new()
             .compile(&FrontendRequest::from_text(source))
             .unwrap();
-        let options = CodegenOptions::for_target(TargetDescription::host());
-        let output = root.join(format!(
+        let output = scratch.0.join(format!(
             "{name}.{}",
             if cfg!(windows) { "exe" } else { "bin" }
         ));
         let build = NativeBuild::new()
             .build(
-                &BuildRequest::new(
-                    artifact.ir.clone(),
-                    TargetDescription::host(),
-                    toolchain(),
-                    &output,
-                )
-                .with_options(options),
+                &BuildRequest::new(artifact.ir, target.clone(), toolchain.clone(), &output)
+                    .with_options(CodegenOptions::for_target(target.clone())),
             )
             .unwrap();
-        let capture = std::env::var_os("XIAO_25_CAPTURE_NATIVE").is_some();
         let identity = format!(
             "{}\n{:?}\n{:?}",
             build.module.codegen_fingerprint, build.native_metadata, build.toolchain_fingerprint
         );
-        for (ext, data) in [
-            ("ll", build.module.text.as_bytes()),
-            ("identity", identity.as_bytes()),
-        ] {
-            let path = root.join(format!("{name}.{ext}"));
-            if capture {
-                fs::write(path, data).unwrap();
-            } else {
-                assert_eq!(fs::read(path).unwrap(), data);
-            }
-        }
-        let baseline_ir = root.join(format!("{name}.ll"));
-        let baseline_object = root.join(format!("{name}.compare.obj"));
-        let current_object = baseline_object.clone();
-        let current_ir = root.join(format!("{name}.current.ll"));
-        fs::write(&current_ir, &build.module.text).unwrap();
-        let stable_input = root.join("object-input.ll");
-        let mut before_object = Vec::new();
-        for (input, output) in [
-            (&baseline_ir, &baseline_object),
-            (&current_ir, &current_object),
-        ] {
-            fs::write(&stable_input, fs::read(input).unwrap()).unwrap();
+        let baseline_file = |extension| {
+            let path = baseline.join(format!("{name}.{extension}"));
+            fs::read_to_string(&path).unwrap_or_else(|error| {
+                panic!("read ABI 1.26 native baseline {}: {error}", path.display())
+            })
+        };
+        let baseline_text = baseline_file("ll");
+        assert_eq!(
+            baseline_text, build.module.text,
+            "ABI 1.26 native {name}.ll"
+        );
+        assert_eq!(
+            baseline_file("identity"),
+            identity,
+            "ABI 1.26 native {name}.identity"
+        );
+
+        let stable_input = scratch.0.join("object-input.ll");
+        let object = scratch.0.join(format!("{name}.compare.obj"));
+        let compile_object = |text: &str| {
+            fs::write(&stable_input, text).unwrap();
             let result = std::process::Command::new(std::env::var_os("XIAO_CLANG").unwrap())
-                .arg("-c")
-                .arg("-O0")
-                .arg("-x")
-                .arg("ir")
+                .args(["-c", "-O0", "-x", "ir"])
                 .arg(&stable_input)
                 .arg("-o")
-                .arg(output)
+                .arg(&object)
                 .output()
                 .unwrap();
             assert!(
                 result.status.success(),
-                "{}",
+                "ABI 1.26 native {name} object: {}",
                 String::from_utf8_lossy(&result.stderr)
             );
-            if input == &baseline_ir {
-                before_object = fs::read(output).unwrap();
-            }
-        }
+            fs::read(&object).unwrap()
+        };
         let report = xiao_codegen_llvm::compare_artifact_bytes(
-            &before_object,
-            &fs::read(current_object).unwrap(),
-            TargetDescription::host().object_format,
+            &compile_object(&baseline_text),
+            &compile_object(&build.module.text),
+            target.object_format,
             &[],
         );
-        assert!(report.passed(), "{report:?}");
-        let baseline_executable = output.clone();
-        let current_executable_bytes = fs::read(&output).unwrap();
-        let toolchain = toolchain();
-        let baseline_text = fs::read_to_string(&baseline_ir).unwrap();
+        assert!(
+            report.identical,
+            "ABI 1.26 native {name} object: {report:?}"
+        );
+        println!("ABI 1.26 native {name} object: {report:?}");
+
+        let result = xiao_codegen_llvm::NativeRun::new(&build).run().unwrap();
+        assert_eq!(result.status, Some(0), "ABI 1.26 native {name}: {result:?}");
+        assert_eq!(result.stdout, expected, "ABI 1.26 native {name}");
+        assert!(
+            result.stderr.is_empty(),
+            "ABI 1.26 native {name}: {result:?}"
+        );
+        println!("ABI 1.26 native {name}: {result:?}");
+
+        let current_bytes = fs::read(&output).unwrap();
+        // Reuse the output path and the toolchain's fixed xiao-native-input.ll basename.
         if build.module.uses_runtime {
             toolchain
                 .compile_with_runtime_components_at_level(
                     &baseline_text,
-                    &TargetDescription::host(),
-                    &baseline_executable,
+                    &target,
+                    &output,
                     None,
                     &build.module.runtime_components,
                     0,
@@ -134,42 +141,46 @@ fn native_default_off_baseline() {
                 .unwrap();
         } else {
             toolchain
-                .compile_without_runtime_at_level(
-                    &baseline_text,
-                    &TargetDescription::host(),
-                    &baseline_executable,
-                    0,
-                )
+                .compile_without_runtime_at_level(&baseline_text, &target, &output, 0)
                 .unwrap();
         }
-        let baseline_bytes = fs::read(&baseline_executable).unwrap();
-        let current_bytes = current_executable_bytes;
-        fs::write(
-            root.join(format!("{name}.baseline.generated")),
-            &baseline_bytes,
-        )
-        .unwrap();
-        fs::write(
-            root.join(format!("{name}.current.generated")),
-            &current_bytes,
-        )
-        .unwrap();
-        fs::write(&output, &current_bytes).unwrap();
         let report = xiao_codegen_llvm::compare_artifact_bytes(
-            &baseline_bytes,
+            &fs::read(&output).unwrap(),
             &current_bytes,
-            TargetDescription::host().object_format,
+            target.object_format,
             &[],
         );
-        assert!(report.passed(), "{name}: {report:?}");
-        fs::write(
-            root.join(format!("{name}.exe-compare.txt")),
-            format!("{report:?}; fixed LLVM input basename xiao-native-input.ll\n"),
-        )
-        .unwrap();
-        let result = xiao_codegen_llvm::NativeRun::new(&build).run().unwrap();
-        assert_eq!(result.status, Some(0));
-        println!("baseline {name}: {:?}", result);
+        assert!(
+            report.identical,
+            "ABI 1.26 native {name} executable: {report:?}"
+        );
+        println!("ABI 1.26 native {name} executable: {report:?}");
+    }
+}
+
+/// Holds intermediate objects and executables outside the frozen capture directory.
+struct NativeBaselineScratch(PathBuf);
+
+impl NativeBaselineScratch {
+    /// Create a private output directory for this run.
+    fn new() -> Self {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "xiao-25-native-baseline-{}-{stamp}",
+            std::process::id()
+        ));
+        fs::create_dir(&root).unwrap();
+        Self(root)
+    }
+}
+
+impl Drop for NativeBaselineScratch {
+    /// Remove generated files after either a successful comparison or a failed assertion.
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
     }
 }
 
