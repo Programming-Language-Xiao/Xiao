@@ -25,6 +25,7 @@ pub(super) fn accept(key: &[u8]) -> [u8; 28] {
 }
 
 impl Socket {
+    /// 写入固定 Upgrade 请求，校验 101 并保留首帧的预读字节。
     pub(super) fn upgrade<C>(
         &mut self,
         target: &Target<'_>,
@@ -85,6 +86,7 @@ impl Socket {
     }
 }
 
+/// 校验严格的 CRLF、行长、字段数及唯一的握手字段。
 fn verify(head: &[u8], expected: &[u8]) -> std::result::Result<(), Error> {
     let mut lines = head.split_inclusive(|&b| b == b'\n');
     let start = lines.next().ok_or(Error::Protocol)?;
@@ -175,6 +177,7 @@ fn verify(head: &[u8], expected: &[u8]) -> std::result::Result<(), Error> {
 }
 
 #[test]
+/// 对照 RFC 挑战向量，逐位变异 Accept 并拒绝歧义字段。
 fn websocket_rfc6455_challenge_and_strict_headers() {
     let answer = accept(b"dGhlIHNhbXBsZSBub25jZQ==");
     assert_eq!(&answer, b"s3pPLMBiTxaQ9kYGzzhZRbK+xOo=");
@@ -187,11 +190,17 @@ fn websocket_rfc6455_challenge_and_strict_headers() {
         ("Upgrade\r", "not-upgrade\r"),
         ("\r\n", "\n"),
         ("Connection:", " Connection:"),
+        ("Connection:", "Connection :"),
+        ("Upgrade\r\nSec-", "Upgrade\r\n\tSec-"),
+        ("Switching Protocols", "Switching\x00Protocols"),
     ] {
         assert!(verify(head.replace(from, to).as_bytes(), &answer).is_err());
     }
     for extra in [
         "Sec-WebSocket-Accept: duplicate",
+        "Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=",
+        "Upgrade: websocket",
+        "Connection: Upgrade",
         "Content-Length: 0",
         "Transfer-Encoding: chunked",
         "Sec-WebSocket-Extensions: permessage-deflate",
@@ -199,5 +208,13 @@ fn websocket_rfc6455_challenge_and_strict_headers() {
     ] {
         let invalid = head.replace("\r\n\r\n", &format!("\r\n{extra}\r\n\r\n"));
         assert!(verify(invalid.as_bytes(), &answer).is_err());
+    }
+    let start = head.find(std::str::from_utf8(&answer).unwrap()).unwrap();
+    for offset in start..start + answer.len() {
+        for bit in 0..8 {
+            let mut mutated = head.as_bytes().to_vec();
+            mutated[offset] ^= 1 << bit;
+            assert!(matches!(verify(&mutated, &answer), Err(Error::Protocol)));
+        }
     }
 }

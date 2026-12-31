@@ -13,7 +13,7 @@ use xiao_runtime_abi::{
 /// 在本测试二进制中挂接共用的堆故障注入。
 #[path = "../../xiao-runtime/src/heap_observation.rs"]
 #[allow(dead_code, reason = "HTTP ABI 测试只使用共用堆观察器的单次失败注入")]
-mod heap_observation;
+pub(crate) mod heap_observation;
 use heap_observation::HeapCallScope;
 
 const NET: u64 = xiao_intrinsics::CAPABILITY_NETWORK;
@@ -63,7 +63,10 @@ fn websocket_v1_abi_preflight() {
     let _lock = crate::TEST_LOCK.lock().unwrap();
     let _scope = enter_scope();
     let mut out = Slot(XiaoValue::int(42));
-    let url = Slot::owned(RuntimeValue::new_string("wss://example.invalid/").unwrap());
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let url = format!("wss://{}/", listener.local_addr().unwrap());
+    let url = Slot::owned(RuntimeValue::new_string(&url).unwrap());
     for (mask, expected) in [(NET, "X06-RUNTIME-026"), (NET | CRYPTO, "HTTP_UNSUPPORTED")] {
         assert_ne!(
             unsafe {
@@ -78,6 +81,10 @@ fn websocket_v1_abi_preflight() {
         );
         error(expected);
         out.assert_int(42);
+        assert_eq!(
+            listener.accept().unwrap_err().kind(),
+            std::io::ErrorKind::WouldBlock
+        );
     }
 }
 

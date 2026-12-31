@@ -6,6 +6,9 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use ring::digest::{SHA1_FOR_LEGACY_USE_ONLY, digest};
 use xiao_runtime::RuntimeCancellation;
 
+#[path = "websocket_properties.rs"]
+mod properties;
+
 const WS: u64 = NET | CAPABILITY_CRYPTO;
 
 fn upgrade(stream: &mut TcpStream, first: &[u8]) {
@@ -18,8 +21,17 @@ fn upgrade(stream: &mut TcpStream, first: &[u8]) {
 }
 
 fn upgrade_at(stream: &mut TcpStream, first: &[u8], host: &str, target: &str) {
+    let mut response = upgrade_head(stream, host, target).into_bytes();
+    response.extend_from_slice(b"\r\n");
+    response.extend_from_slice(first);
+    stream.write_all(&response).unwrap();
+}
+
+/// 核对线上请求并生成未附结束空行的 101 头，供边界夹具增补字段。
+fn upgrade_head(stream: &mut TcpStream, host: &str, target: &str) -> String {
     let head = String::from_utf8(request_head(stream)).unwrap();
     assert!(head.starts_with(&format!("GET {target} HTTP/1.1\r\nHost: {host}\r\n")));
+    assert_eq!(head.lines().count(), 7);
     for field in [
         "Upgrade: websocket",
         "Connection: Upgrade",
@@ -34,9 +46,9 @@ fn upgrade_at(stream: &mut TcpStream, first: &[u8], host: &str, target: &str) {
     assert_eq!(STANDARD.decode(key).unwrap().len(), 16);
     let input = format!("{key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
     let accept = STANDARD.encode(digest(&SHA1_FOR_LEGACY_USE_ONLY, input.as_bytes()));
-    let mut response = format!("HTTP/1.1 101 Switching Protocols\r\nUpgrade: WebSocket\r\nConnection: keep-alive, Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n").into_bytes();
-    response.extend_from_slice(first);
-    stream.write_all(&response).unwrap();
+    format!(
+        "HTTP/1.1 101 Switching Protocols\r\nUpgrade: WebSocket\r\nConnection: keep-alive, Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n"
+    )
 }
 
 fn masked(stream: &mut TcpStream, expected: u8, bytes: &[u8]) {
@@ -183,7 +195,9 @@ fn websocket_fragmentation_control_mask_and_close() {
 fn websocket_preflight_bad_accept() {
     let _lock = crate::TEST_LOCK.lock().unwrap();
     limits::reset_client_rate();
-    let rt = runtime();
+    let resolver = resolver::socket();
+    let mut rt = runtime();
+    rt.resolver_server = Some(resolver.local_addr().unwrap());
     let before = limits::snapshot();
     let observed = EVENTS.get();
     for mask in [0, NET, CAPABILITY_CRYPTO, 0xff] {
@@ -367,6 +381,7 @@ fn websocket_partial_frame_timeout_and_cancel() {
 }
 
 #[test]
+/// 检查取消等待、域名与数值别名共用预约，以及预约释放后的接入。
 fn websocket_local_dns_and_handshake_serialization() {
     let _lock = crate::TEST_LOCK.lock().unwrap();
     limits::reset_client_rate();
@@ -404,13 +419,101 @@ fn websocket_local_dns_and_handshake_serialization() {
                     TIMEOUT,
                 );
             }
+            let polls = count(Event::Poll);
+            let mut checkpoint = || {
+                if count(Event::Poll) > polls {
+                    Err(CHILD_CANCEL)
+                } else {
+                    Ok(())
+                }
+            };
+            let rt = runtime();
+            code(
+                rt.ws_connect(
+                    &format!("ws://{other_addr}/"),
+                    1000,
+                    WS,
+                    run(&mut checkpoint),
+                ),
+                CHILD_CANCEL,
+            );
             assert_eq!(count(Event::Dial), 0);
             resume_tx.send(()).unwrap();
+            let client = rt
+                .ws_connect(
+                    &format!("ws://{other_addr}/echo?q=1"),
+                    2000,
+                    WS,
+                    run(&mut || Ok(())),
+                )
+                .unwrap();
+            event(&rt, client, &[8]);
+            assert_eq!(count(Event::Dial), 1);
+        });
+        scope.spawn(|| {
+            let mut stream = checked_accept(&other_listener);
+            upgrade(&mut stream, b"\x88\x00");
+            masked(&mut stream, 0x88, b"");
+            peer_closed(&mut stream);
         });
         let client = rt.ws_connect(&url, 3000, WS, run(&mut || Ok(()))).unwrap();
         event(&rt, client, &[8]);
         second.join().unwrap();
     });
+    assert_eq!(limits::snapshot(), before);
+}
+
+#[test]
+/// 在外层提交检查点取消接收，并核对预约及同槽位的新代际。
+fn websocket_receive_reservation_and_generation() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    limits::reset_client_rate();
+    let before = limits::snapshot();
+    let rt = runtime();
+    let stale = with_peer(
+        |mut stream| {
+            upgrade(&mut stream, b"\x82\x01a");
+            peer_closed(&mut stream);
+        },
+        |url| {
+            let url = format!("{}/echo?q=1", url.replacen("http:", "ws:", 1));
+            let client = rt.ws_connect(&url, 3000, WS, run(&mut || Ok(()))).unwrap();
+            let open = limits::snapshot()[5];
+            let mut staged = false;
+            let mut checkpoint = || {
+                let counts = limits::snapshot();
+                if staged && counts[2] == before[2] {
+                    assert!(counts[5] > open, "待交付的结果应保持内存预约");
+                    return Err(CHILD_CANCEL);
+                }
+                staged |= counts[5] > open;
+                Ok(())
+            };
+            code(
+                rt.ws_call(client, WsAction::Receive, 3000, WS, run(&mut checkpoint)),
+                CHILD_CANCEL,
+            );
+            assert_eq!(limits::snapshot(), before);
+            client
+        },
+    );
+    with_peer(
+        |mut stream| {
+            upgrade(&mut stream, b"\x88\x00");
+            masked(&mut stream, 0x88, b"");
+            peer_closed(&mut stream);
+        },
+        |url| {
+            let url = format!("{}/echo?q=1", url.replacen("http:", "ws:", 1));
+            let next = rt.ws_connect(&url, 3000, WS, run(&mut || Ok(()))).unwrap();
+            assert_eq!(stale.0.index, next.0.index);
+            assert_ne!(stale.0.generation, next.0.generation);
+            call(&rt, stale, WsAction::Close).unwrap();
+            rt.release_client(stale);
+            code(call(&rt, stale, WsAction::Receive), "X06-RUNTIME-025");
+            event(&rt, next, &[8]);
+        },
+    );
     assert_eq!(limits::snapshot(), before);
 }
 

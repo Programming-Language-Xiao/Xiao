@@ -24,7 +24,7 @@ use crate::{Failure, HttpContext};
 ))]
 #[path = "abi_http_tests.rs"]
 /// 值槽、能力与发布失败回归。
-mod tests;
+pub(crate) mod tests;
 
 /// 先比对全部外层标签，随后才借读非原子载荷。
 fn parameter_type(expected: ValueType) -> (XiaoValueTag, &'static str) {
