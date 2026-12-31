@@ -1,0 +1,231 @@
+name: "Bug Report (English)"
+description: "Report a reproducible compiler, runtime, native backend, standard library, database driver, or CLI issue"
+title: "[Bug]: "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem in Xiao. Please provide a self-contained minimal reproduction whenever possible, including stable error codes, command output, and the relevant environment details.
+        Before submitting, complete the checks below. Remove keys, tokens, passwords, connection strings, and personal data from logs, configuration, and attachments.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Pre-submission checks"
+      description: "Both checks must be selected before submitting."
+      options:
+        - label: "I searched existing Issues, PRs, and documentation and found no duplicate. If a related item exists, I linked it below."
+          required: true
+        - label: "I confirmed that no public keys, tokens, passwords, credentials, personal data, or unsanitized production logs are included."
+          required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Problem summary"
+      description: "Explain what happened, at which stage it happened, and the main difference from the expected result."
+      placeholder: "For example, xiao build fails for a program using std.fs, while the VM path runs successfully."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Starting from a clean directory or minimal project, list commands, configuration, and the result of each step in the order you ran them."
+      placeholder: |
+        1. Create the file or project: ...
+        2. Run: xiao ...
+        3. Run: xiao ...
+        4. Observe this error at step ...: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: minimal-repro
+    attributes:
+      label: "Minimal reproducible code and commands"
+      description: "Paste the smallest Xiao source, configuration fragment, and complete command that reliably triggers the issue. Use code fences and remove unrelated dependencies."
+      placeholder: |
+        ~~~xiao
+        // Minimal source
+        ~~~
+
+        ~~~shell
+        xiao run example.xiao
+        ~~~
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: "Expected behavior"
+      description: "Describe the result the program should produce according to the current documentation, specification, or established behavior."
+      placeholder: "For example, both xiao run and the native build should return 0 and print the same result."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: "Actual behavior"
+      description: "Describe the actual result, including exit code, generated artifacts, crash location, or differences between VM and native paths."
+      placeholder: "For example, the native program exits with code 1 and produces no target file, while the VM path succeeds."
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "Error codes, output, and logs"
+      description: "Prefer stable error codes such as X05-*, X06-RUNTIME-*, X11-*, or X17-*, together with message_id, exit code, and relevant stdout/stderr. You can add --json to a CLI command or redirect stderr to a file. Sanitize before submitting. Enter None when there is no error output."
+      placeholder: |
+        Error code: X06-RUNTIME-...
+        Exit code: ...
+        Command output:
+        ~~~text
+        ...
+        ~~~
+        Log source or collection command: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "Operating system"
+      description: "Select the system where Xiao actually ran."
+      options:
+        - "Windows"
+        - "Linux"
+        - "macOS"
+        - "Other or container environment"
+    validations:
+      required: true
+
+  - type: input
+    id: architecture
+    attributes:
+      label: "Architecture"
+      description: "Enter the CPU architecture and, when relevant, the build target triple."
+      placeholder: "For example, x86_64, aarch64, or x86_64-pc-windows-msvc"
+    validations:
+      required: true
+
+  - type: input
+    id: xiao-version
+    attributes:
+      label: "Xiao version or Git commit"
+      description: "Enter the release version, branch, and full or abbreviated Git commit. If built from source, also describe the repository state."
+      placeholder: "For example, 0.1.0 / main @ db62edad / working tree clean"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution-mode
+    attributes:
+      label: "Execution or build path"
+      description: "Select the path that triggers the issue."
+      options:
+        - "VM (xiao run or bytecode path)"
+        - "Native LLVM (xiao build)"
+        - ".xiaoc artifact"
+        - ".xar archive"
+        - "CLI, REPL, or another entry point"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: optimization-level
+    attributes:
+      label: "Optimization level"
+      description: "Select the optimization level actually used by the command."
+      options:
+        - "-O0"
+        - "-O1"
+        - "-O2"
+        - "-O3"
+        - "Not specified or not applicable"
+    validations:
+      required: true
+
+  - type: input
+    id: capabilities
+    attributes:
+      label: "Capabilities and authorization parameters"
+      description: "Enter the capability mask, authorization parameters, or defaults. Enter None when the issue is unrelated to host capabilities."
+      placeholder: "For example, network | crypto, 0x108, required_capabilities:000, or None"
+    validations:
+      required: true
+
+  - type: textarea
+    id: toolchain-and-modules
+    attributes:
+      label: "Toolchain, standard library modules, and DB features"
+      description: "List versions for rustc -Vv, cargo -V, bun --version, LLVM/Clang, the linker, and other relevant tools. Include affected std.* or stdlib.* modules, database drivers, and features."
+      placeholder: |
+        Rust: ...
+        Cargo: ...
+        Bun: ...
+        LLVM/Clang/linker: ...
+        Modules or features: for example std.fs, stdlib.db.sqlite, postgres, or None
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact-scope
+    attributes:
+      label: "Impact scope"
+      description: "Select the scope currently confirmed to be affected."
+      options:
+        - "One input, project, or module"
+        - "A specific platform or architecture"
+        - "Multiple platforms or build paths"
+        - "Most users or a public standard library interface"
+        - "Data corruption, a security boundary, or an unrecoverable state"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Severity"
+      description: "Select the highest matching level for the current impact."
+      options:
+        - "Blocking or critical (cannot compile, cannot run, data corruption, or a security issue)"
+        - "High (a major feature is unavailable or there is a clear regression)"
+        - "Medium (a feature issue with a stable workaround)"
+        - "Low (a localized error, message, or documentation issue)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: "Is this a regression?"
+      description: "State whether the problem was absent in a previously working version or commit."
+      options:
+        - "Yes, a previous version or commit worked"
+        - "No, it never worked or belongs to a new path"
+        - "Uncertain, comparison is not complete"
+    validations:
+      required: true
+
+  - type: input
+    id: last-working-version
+    attributes:
+      label: "Last working version or commit"
+      description: "Enter Not applicable or Unknown when this is not a regression or cannot be determined. For a regression, provide the last version or Git commit you confirmed as working."
+      placeholder: "For example, 0.1.0 / abc1234 / Not applicable"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: "Additional information and attachments"
+      description: "Add related Issue or PR links, extra test results, stack traces, screenshots, or downloadable attachments. Sanitize attachments and links, and explain how to use them."
+      placeholder: "Additional details, links, attachment instructions, or None."
