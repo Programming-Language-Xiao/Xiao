@@ -386,6 +386,7 @@ fn archive_abi_root_interrupt_preserves_stage_removal_failure() {
                 monotonic_override_ns: Some(Arc::clone(&clock)),
             },
             log: LogState::new(NativeStdout::default()),
+            shared_components: Default::default(),
         });
         assert!(environment.control.interruption().is_none());
         let _entry = enter_environment(Some(environment));
