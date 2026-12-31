@@ -1,0 +1,103 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:18.7-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    environment:
+      POSTGRES_DB: xiao_fixture
+      POSTGRES_USER: xiao_fixture
+      POSTGRES_PASSWORD: xiao_pg_fixture_password
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -h 127.0.0.1
+          -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+          -v ON_ERROR_STOP=1 -Atc 'SELECT 1'
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 45s
+
+  mysql:
+    image: docker.io/library/mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    command: ['--mysqlx=OFF']
+    environment:
+      MYSQL_DATABASE: xiao_fixture
+      MYSQL_USER: xiao_fixture
+      MYSQL_PASSWORD: xiao_mysql_fixture_password
+      MYSQL_ROOT_PASSWORD: xiao_mysql_fixture_root_password
+      MYSQL_ROOT_HOST: localhost
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql --no-defaults --protocol=TCP -h 127.0.0.1
+          -u "$$MYSQL_USER" -D "$$MYSQL_DATABASE" -Nse 'SELECT 1'
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  redis:
+    image: docker.io/library/redis:8.4.10-alpine3.22@sha256:0c0e8ac24792a847348f32f0f319315f450ce05b497cc5ca73aaaa60021e3b45
+    command: ['redis-server', '--save', '', '--appendonly', 'no', '--protected-mode', 'no']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'test "$$(redis-cli -2 -e -h 127.0.0.1 PING)" = PONG']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  loopback:
+    image: ${XIAO_DB_HAPROXY_REGISTRY:-docker.io}/library/haproxy:3.2.31-alpine@sha256:8599e41b8a250dbec0e12c70f3a824cd3e447354aacc0083c27cfbec8cd0bcf5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:15432:5432'
+      - '127.0.0.1:13306:3306'
+      - '127.0.0.1:16379:6379'
+    networks:
+      - default
+      - ingress
+    dns: [127.0.0.1]
+    volumes:
+      - type: bind
+        source: ./haproxy.cfg
+        target: /usr/local/etc/haproxy/haproxy.cfg
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          nc -z -w 2 127.0.0.1 5432 && nc -z -w 2 127.0.0.1 3306 && nc -z -w 2 127.0.0.1 6379
+      interval: 2s
+      timeout: 7s
+      retries: 15
+
+networks:
+  default:
+    internal: true
+  ingress:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: 'false'
+
+volumes:
+  postgres-data:
+  mysql-data:
+  redis-data:

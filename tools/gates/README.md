@@ -2,6 +2,8 @@
 
 工程期：仓库维护与 20O-B1。存放工作区门禁、平台入口和 B1 精确执行点的计数守卫。
 
+27-DB-SERVICES 的 PostgreSQL、MySQL 和 Redis 夹具入口为 `bun run db:services verify`。[数据库服务夹具](db-services/README.md)
+
 `b1-probe-guards.ps1` 直接从维护回归工作流提取默认 Bash、Linux/macOS 原生 Bash 和
 Windows PowerShell 的判断代码，模拟七类 cargo 输出/退出码，共 28 个场景：单项通过、
 零匹配、多匹配、ignored、失败、绿色文字但退出失败、重复汇总。它不运行产品或外部服务。
