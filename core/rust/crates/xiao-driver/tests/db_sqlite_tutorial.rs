@@ -107,6 +107,37 @@ fn sqlite_vm_permissions() {
 
 #[cfg(feature = "db-sqlite")]
 #[test]
+/// The parent and a child task use one SQLite quota while keeping their handles local.
+fn sqlite_vm_child_shares_the_parent_connection_limit() {
+    let mut source = String::from(
+        r#"import std.db.sqlite as sq
+from std.concurrent import current_runtime, spawn, join
+def worker() -> int
+    db = sq.open_memory(1000)
+    sq.close(db, 500)
+    return 7
+rt = current_runtime()
+"#,
+    );
+    for i in 0..8 {
+        source.push_str(&format!("db{i} = sq.open_memory(1000)\n"));
+    }
+    let mut full = source.clone();
+    full.push_str("task = spawn(rt, worker)\nprint(join(task))\n");
+    let response = run(&full, 0x220, None);
+    assert_ne!(response["exit_code"], 0, "{response}");
+    assert!(
+        response["report"].to_string().contains("DB_LIMIT"),
+        "{response}"
+    );
+
+    source.push_str("sq.close(db0, 500)\ntask = spawn(rt, worker)\nprint(join(task))\n");
+    let response = run(&source, 0x220, None);
+    assert_eq!(response["exit_code"], 0, "{response}");
+}
+
+#[cfg(feature = "db-sqlite")]
+#[test]
 fn sqlite_namespace_imports_compile_for_vm_and_native() {
     use xiao_codegen_llvm::{CodegenOptions, TargetDescription, lower_program};
     use xiao_driver::{FrontendCompiler, FrontendRequest};

@@ -56,6 +56,8 @@ pub(super) struct NativeEnvironment {
     pub(super) capabilities: u64,
     control: NativeControl,
     pub(super) log: LogState<NativeStdout>,
+    /// Sendable component admission state shared by all tasks of this entry.
+    pub(super) shared_components: std::sync::Mutex<Vec<Arc<dyn Any + Send + Sync>>>,
 }
 
 /// 从私有启动握手读取的运行级截止和取消通知。
@@ -161,6 +163,7 @@ pub(super) fn enter_test_environment(capabilities: u64) -> EnvironmentGuard {
         capabilities,
         control: NativeControl::default(),
         log: LogState::new(NativeStdout::default()),
+        shared_components: Default::default(),
     })))
 }
 
@@ -178,6 +181,7 @@ fn run_entry(
                 capabilities,
                 control,
                 log: LogState::new(NativeStdout::default()),
+                shared_components: Default::default(),
             });
             let _environment = enter_environment(Some(Arc::clone(&environment)));
             entry(&environment.control)

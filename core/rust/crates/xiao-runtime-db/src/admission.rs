@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 use xiao_intrinsics::{Capability, validate_capability_mask};
 use xiao_runtime::{RuntimeError, RuntimeResult};
 
-use crate::{Error, Result};
+use crate::{Error, LeaseControl, Result, Stage, Timeout};
 
 /// Check the complete grant before obtaining a clock, profile or external resource.
 pub fn authorize(mask: u64, required: Capability) -> RuntimeResult<()> {
@@ -34,7 +34,7 @@ impl DbContext {
     }
 
     /// Validate the requested mask and require the capability in the intersection with the host grant.
-    fn check(self, requested: u64, required: Capability) -> Result<u64> {
+    pub(crate) fn check(self, requested: u64, required: Capability) -> Result<u64> {
         validate_capability_mask(requested).map_err(|_| Error::InvalidOption)?;
         let actual = self.0 & requested;
         if let Some(missing) = required.missing_from(actual) {
@@ -86,6 +86,9 @@ pub struct Budget<'a, E = RuntimeError> {
     check_host: &'a mut dyn FnMut() -> std::result::Result<(), E>,
     end: Option<Instant>,
     stage: Option<Instant>,
+    progress: Option<Instant>,
+    timed: bool,
+    lease: Option<LeaseControl>,
 }
 
 impl<'a, E: From<Error>> Budget<'a, E> {
@@ -95,6 +98,9 @@ impl<'a, E: From<Error>> Budget<'a, E> {
             check_host,
             end: None,
             stage: None,
+            progress: None,
+            timed: false,
+            lease: None,
         }
     }
 
@@ -106,7 +112,7 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         let end = Instant::now()
             .checked_add(Duration::from_millis(ms as u64))
             .ok_or(invalid)?;
-        self.shorten(end);
+        self.set_deadline(end);
         Ok(())
     }
 
@@ -115,9 +121,106 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         self.end = Some(self.end.map_or(until, |end| end.min(until)));
     }
 
+    /// Carry an already configured call deadline into a new budget scope.
+    pub fn set_deadline(&mut self, end: Instant) {
+        self.shorten(end);
+        self.timed = true;
+    }
+
+    /// Borrow the host checkpoint and timing state for a single pool callback.
+    pub(super) fn during_lease(&mut self, lease: LeaseControl) -> Budget<'_, E> {
+        Budget {
+            check_host: self.check_host,
+            end: self.end,
+            stage: self.stage,
+            progress: self.progress,
+            timed: self.timed,
+            lease: Some(lease),
+        }
+    }
+
+    /// Carry live pool control into synchronous backend callbacks.
+    pub fn lease_control(&self) -> Option<LeaseControl> {
+        self.lease.clone()
+    }
+
     /// Bound a phase independently of progress and the operation deadline.
     pub fn stage(&mut self, ms: u64) {
-        self.stage = Some(Instant::now() + Duration::from_millis(ms));
+        let now = Instant::now();
+        self.stage = Some(now.checked_add(Duration::from_millis(ms)).unwrap_or(now));
+    }
+
+    /// Apply the configured absolute timeout from the caller's entry instant.
+    pub fn start_at(
+        &mut self,
+        start: Instant,
+        kind: Timeout,
+        requested: Option<i64>,
+        driver_max_ms: Option<i64>,
+    ) -> std::result::Result<(), E> {
+        self.set_deadline(
+            start
+                .checked_add(kind.duration(requested, driver_max_ms)?)
+                .ok_or(Error::Invalid)?,
+        );
+        Ok(())
+    }
+
+    /// Supply the default when needed and clamp an existing deadline to the per-call phase maximum.
+    pub(super) fn bound(
+        &mut self,
+        kind: Timeout,
+        driver_max_ms: Option<i64>,
+    ) -> std::result::Result<(), E> {
+        let (_, max) = kind.bounds();
+        let requested = self.timed.then_some(driver_max_ms.unwrap_or(max).min(max));
+        self.start_at(Instant::now(), kind, requested, driver_max_ms)
+    }
+
+    /// Start a phase with the common cap and an optional stricter driver allowance.
+    pub fn start_stage(&mut self, phase: Stage, driver_cap: Option<Duration>) {
+        let cap = phase.cap();
+        let until = Instant::now().checked_add(cap.min(driver_cap.unwrap_or(cap)));
+        if matches!(phase, Stage::NoProgress) {
+            self.progress = until;
+        } else {
+            self.stage = until;
+        }
+    }
+
+    /// End the phase while retaining all enclosing absolute deadlines.
+    pub fn clear_stage(&mut self) {
+        self.stage = None;
+        self.progress = None;
+    }
+
+    /// Earliest absolute deadline among applicable enclosing and phase limits.
+    pub fn deadline(&self) -> Option<Instant> {
+        self.end
+            .into_iter()
+            .chain(self.stage)
+            .chain(self.progress)
+            .chain(self.lease.as_ref().and_then(LeaseControl::deadline))
+            .min()
+    }
+
+    /// Check host control independently of local expiry so it can keep its identity.
+    pub fn check_host(&mut self) -> std::result::Result<(), E> {
+        (self.check_host)()
+    }
+
+    /// Inspect a local clock cutoff using the phase's error identity, after host control.
+    pub fn remaining_as(&self, now: Instant, expired: Error) -> std::result::Result<Duration, E> {
+        if let Some(lease) = &self.lease {
+            lease.check()?;
+        }
+        match self.deadline() {
+            Some(end) => end
+                .checked_duration_since(now)
+                .filter(|d| !d.is_zero())
+                .ok_or_else(|| expired.into()),
+            None => Ok(Duration::MAX),
+        }
     }
 
     /// Check host cancellation before the local deadline.
@@ -127,14 +230,8 @@ impl<'a, E: From<Error>> Budget<'a, E> {
 
     /// Check the host, then return the remaining allowance for a timed wait.
     pub fn remaining(&mut self) -> std::result::Result<Duration, E> {
-        (self.check_host)()?;
-        match self.end.into_iter().chain(self.stage).min() {
-            Some(end) => end
-                .checked_duration_since(Instant::now())
-                .filter(|d| !d.is_zero())
-                .ok_or_else(|| Error::Timeout.into()),
-            None => Ok(Duration::MAX),
-        }
+        self.check_host()?;
+        self.remaining_as(Instant::now(), Error::Timeout)
     }
 }
 
@@ -204,5 +301,21 @@ mod tests {
         let mut budget = Budget::new(&mut checkpoint);
         budget.shorten(Instant::now());
         assert_eq!(budget.check(), Err(Error::Cancelled));
+    }
+
+    #[test]
+    /// A new no-progress observation cannot extend a shorter stage or enclosing deadline.
+    fn phase_and_progress_deadlines_combine_with_enclosing_deadlines() {
+        let mut check = || Ok::<_, Error>(());
+        let mut budget = Budget::new(&mut check);
+        budget.start_stage(Stage::Dns, None);
+        let dns = budget.deadline().unwrap();
+        budget.start_stage(Stage::NoProgress, None);
+        assert_eq!(budget.deadline(), Some(dns));
+        let root = Instant::now() - Duration::from_millis(1);
+        budget.shorten(root);
+        budget.clear_stage();
+        assert_eq!(budget.deadline(), Some(root));
+        assert_eq!(budget.check(), Err(Error::Timeout));
     }
 }

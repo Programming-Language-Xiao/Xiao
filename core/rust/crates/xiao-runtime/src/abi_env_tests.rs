@@ -41,6 +41,7 @@ fn environment(snapshot: EnvironmentSnapshot) -> Arc<NativeEnvironment> {
         capabilities: ENV,
         control: NativeControl::default(),
         log: LogState::new(NativeStdout::default()),
+        shared_components: Default::default(),
     })
 }
 
@@ -301,6 +302,7 @@ fn env_abi_runtime_deadline_preserves_value_entries_and_bytes() {
             cancellation: None,
         },
         log: LogState::new(NativeStdout::default()),
+        shared_components: Default::default(),
     });
     let _entry = enter_environment(Some(Arc::clone(&environment)));
     let name = Value::text("Name");
