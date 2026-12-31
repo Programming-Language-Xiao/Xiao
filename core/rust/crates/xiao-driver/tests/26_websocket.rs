@@ -58,9 +58,10 @@ fn run(source: &str, capabilities: u64, url: Option<String>) -> Value {
     .unwrap()
 }
 
-fn peer(listener: TcpListener, echo: bool) {
+/// 在总时限内接受一次回环连接，并为后续夹具读写设置时限。
+fn accept(listener: TcpListener) -> TcpStream {
     let end = Instant::now() + WAIT;
-    let mut stream: TcpStream = loop {
+    let stream = loop {
         match listener.accept() {
             Ok((stream, addr)) if addr.ip().is_loopback() => break stream,
             Err(e) if e.kind() == io::ErrorKind::WouldBlock && Instant::now() < end => {
@@ -72,18 +73,36 @@ fn peer(listener: TcpListener, echo: bool) {
     stream.set_nonblocking(false).unwrap();
     stream.set_read_timeout(Some(WAIT)).unwrap();
     stream.set_write_timeout(Some(WAIT)).unwrap();
-    let mut reader = BufReader::new(&stream);
+    stream
+}
+
+/// 读取夹具所验证的客户端 Upgrade 请求头。
+fn request_head(stream: &TcpStream) -> String {
+    let mut reader = BufReader::new(stream);
     let mut head = String::new();
     while !head.ends_with("\r\n\r\n") {
         assert!(head.len() < 16384 && reader.read_line(&mut head).unwrap() > 0);
     }
-    assert!(head.starts_with("GET /echo HTTP/1.1\r\n"));
-    let key = head
-        .lines()
+    head
+}
+
+/// 从回环请求提取握手挑战供对端计算和脱敏断言。
+fn request_key(head: &str) -> &str {
+    head.lines()
         .find_map(|s| s.strip_prefix("Sec-WebSocket-Key: "))
-        .unwrap();
+        .unwrap()
+}
+
+/// 计算手写对端的 RFC 6455 Accept 字段。
+fn challenge(key: &str) -> String {
     let input = format!("{key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
-    let accept = STANDARD.encode(digest(&SHA1_FOR_LEGACY_USE_ONLY, input.as_bytes()));
+    STANDARD.encode(digest(&SHA1_FOR_LEGACY_USE_ONLY, input.as_bytes()))
+}
+
+fn peer(mut stream: TcpStream, echo: bool) {
+    let head = request_head(&stream);
+    assert!(head.starts_with("GET /echo HTTP/1.1\r\n"));
+    let accept = challenge(request_key(&head));
     write!(stream, "HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Accept: {accept}\r\n\r\n").unwrap();
     if !echo {
         assert_eq!(stream.read(&mut [0]).unwrap(), 0);
@@ -111,13 +130,19 @@ fn peer(listener: TcpListener, echo: bool) {
 }
 
 fn loopback(echo: bool, test: impl FnOnce(String)) {
+    with_peer(move |stream| peer(stream, echo), test);
+}
+
+/// 用测试线程隔离手写对端，并回收连接及对端观察结果。
+fn with_peer<T: Send>(peer: impl FnOnce(TcpStream) -> T + Send, test: impl FnOnce(String)) -> T {
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
     listener.set_nonblocking(true).unwrap();
     let url = format!("ws://{}/echo", listener.local_addr().unwrap());
     thread::scope(|scope| {
-        scope.spawn(move || peer(listener, echo));
+        let peer = scope.spawn(move || peer(accept(listener)));
         test(url);
-    });
+        peer.join().unwrap()
+    })
 }
 
 #[test]
@@ -245,7 +270,7 @@ fn websocket_contract_and_denials() {
         assert_eq!(op.capability().bit(), Some(WS));
         assert!(op.symbol().starts_with("xiao_runtime_http_websocket_v1_"));
     }
-    let code = "import std.websocket as ws\nws.connect(\"wss://example.invalid/\", 3000)\n";
+    let code = "import std.websocket as ws\nws.connect(\"wss://127.0.0.1:9/\", 3000)\n";
     for (mask, missing) in [
         (0, "network"),
         (0x100, "network"),
@@ -278,6 +303,49 @@ fn websocket_contract_and_denials() {
     assert_eq!(run(wrong, WS, None)["report"]["code"], "X06-RUNTIME-002");
     let capture = "import std.websocket as ws\nclient = ws.connect(\"\", 1)\nvalues = [client]\n";
     assert_eq!(run(capture, WS, None)["exit_code"], 1);
+}
+
+#[test]
+/// 校验驱动器错误报告不会回显 URL 查询、握手字段、挑战或关闭原因。
+fn websocket_protocol_diagnostics_redact_wire_and_url() {
+    let source = "import std.websocket as ws\nfrom std.args import argv\nclient = ws.connect(argv()[0], 3000)\nws.receive(client, 3000)\n";
+    let query = "private-query-marker";
+    let header = "private-header-marker";
+    let reason = "private-body-marker";
+    for bad_accept in [true, false] {
+        let mut result = Value::Null;
+        let (key, accept) = with_peer(
+            |mut stream| {
+                let head = request_head(&stream);
+                assert!(head.starts_with(&format!("GET /echo?token={query} HTTP/1.1\r\n")));
+                let key = request_key(&head).to_owned();
+                let accept = challenge(&key);
+                let answer = if bad_accept { header } else { &accept };
+                write!(stream, "HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Accept: {answer}\r\nX-Peer: {header}\r\n\r\n").unwrap();
+                if !bad_accept {
+                    stream
+                        .write_all(&[0x88, (3 + reason.len()) as u8, 3, 232])
+                        .unwrap();
+                    stream.write_all(reason.as_bytes()).unwrap();
+                    stream.write_all(&[0xff]).unwrap();
+                }
+                let _ = stream.read(&mut [0; 8]);
+                (key, accept)
+            },
+            |url| {
+                result = run(
+                    source,
+                    WS | CAPABILITY_PROCESS,
+                    Some(format!("{url}?token={query}")),
+                );
+            },
+        );
+        assert_eq!(result["report"]["code"], "HTTP_PROTOCOL");
+        let report = result.to_string();
+        for private in [query, header, reason, key.as_str(), accept.as_str()] {
+            assert!(!report.contains(private));
+        }
+    }
 }
 
 #[test]
@@ -314,7 +382,7 @@ fn websocket_archive_and_llvm_requirements() {
         ArchiveBuildRequest, CancellationToken, FrontendCompiler, FrontendRequest, build_archive,
     };
 
-    let source = "import std.websocket as ws\ntry\n    ws.connect(\"wss://example.invalid/\", 1000)\ncatch err as Error\n    print(error_code(err))\n";
+    let source = "import std.websocket as ws\ndef dial() -> none\n    ws.connect(\"wss://127.0.0.1:9/\", 1000)\ntry\n    dial()\ncatch err as Error\n    print(error_code(err))\n";
     let frontend = FrontendCompiler::new()
         .compile(&FrontendRequest::from_text(source))
         .unwrap();

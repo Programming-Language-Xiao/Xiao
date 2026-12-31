@@ -42,12 +42,15 @@
       "tests": [
         "core/rust/crates/xiao-driver/tests/26_websocket.rs",
         "core/rust/crates/xiao-runtime-http/src/http/client/tests/websocket.rs",
+        "core/rust/crates/xiao-runtime-http/src/http/client/tests/websocket_properties.rs",
         "core/rust/crates/xiao-runtime-http/src/abi_http_tests.rs",
-        "tests/fixtures/docs/websocket"
+        "tests/fixtures/docs/websocket",
+        "tools/gates/websocket"
       ],
       "usedocs": [
         "docs/UseDocs/library/websocket.md",
-        "docs/DevDocs/26-websocket-compatibility.md"
+        "docs/DevDocs/26-websocket-compatibility.md",
+        "docs/DevDocs/27-websocket-hardening.md"
       ]
     },
     {

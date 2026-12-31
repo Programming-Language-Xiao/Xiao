@@ -27,9 +27,11 @@ use crate::http::{Error, Run, WsAction, allocate, checkpoint, output};
 static OPENING: Mutex<[Option<IpAddr>; limits::CLIENT_LIMIT]> =
     Mutex::new([None; limits::CLIENT_LIMIT]);
 
+/// 持有某个数值 IP 的在途握手预约。
 struct Opening(usize);
 
 impl Opening {
+    /// 在连接阶段期限内等待同 IP 的上一条握手退出。
     fn acquire<C>(ip: IpAddr, wait: &Wait, budget: &mut Budget<'_, C>) -> Result<Self, C> {
         loop {
             budget.check()?;
@@ -47,6 +49,7 @@ impl Opening {
 }
 
 impl Drop for Opening {
+    /// 成功、失败或取消都允许同 IP 再次握手。
     fn drop(&mut self) {
         OPENING.lock().expect("WebSocket 握手表")[self.0] = None;
     }
@@ -72,6 +75,7 @@ fn random<const N: usize, C>(mask: u64, budget: &mut Budget<'_, C>) -> Result<[u
     })
 }
 
+/// 校验调用方的本地总期限。
 fn timeout(ms: i64) -> xiao_runtime::RuntimeResult<Duration> {
     if !(1..=30_000).contains(&ms) {
         return Err(Error::InvalidInput.into());
@@ -80,6 +84,7 @@ fn timeout(ms: i64) -> xiao_runtime::RuntimeResult<Duration> {
 }
 
 impl HttpRuntime {
+    /// 通过授权和资源预检后，在数值地址上完成握手并发布句柄。
     pub(crate) fn ws_connect<C>(
         &self,
         url: &str,
@@ -146,6 +151,7 @@ impl HttpRuntime {
         Err(Error::Connect.into())
     }
 
+    /// 独占同代句柄，提交完整操作或释放已无法复用的连接。
     pub(crate) fn ws_call<C>(
         &self,
         client: HttpClient,
@@ -204,7 +210,7 @@ impl HttpRuntime {
         let valid = match action {
             WsAction::Text(s) if s.len() > frames::MESSAGE => Err(Error::Limit.into()),
             WsAction::Binary(data) if data.len() > frames::MESSAGE => Err(Error::Limit.into()),
-            WsAction::Ping(data) if data.len() > 125 => Err(Error::Limit.into()),
+            WsAction::Ping(data) if data.len() > frames::CONTROL => Err(Error::Limit.into()),
             WsAction::Binary(data) | WsAction::Ping(data) => data.validate(&mut budget),
             _ => Ok(()),
         };
@@ -223,7 +229,7 @@ impl HttpRuntime {
             .ok_or(Error::State)?;
         let result = ws.perform(self, action, mask, &mut budget);
         match budget.result(result) {
-            Ok((value, false)) => {
+            Ok((value, false, _memory)) => {
                 let mut clients = self.clients.borrow_mut();
                 let entry = clients[id.index]
                     .as_mut()
@@ -235,20 +241,21 @@ impl HttpRuntime {
             result => {
                 drop(ws);
                 self.take_client(id);
-                result.map(|(value, _)| value)
+                result.map(|(value, _, _memory)| value)
             }
         }
     }
 }
 
 impl Socket {
+    /// 驱动一次收发，并将结果、关闭状态及暂存预约一起交给提交路径。
     fn perform<C>(
         &mut self,
         runtime: &HttpRuntime,
         action: WsAction<'_>,
         mask: u64,
         budget: &mut Budget<'_, C>,
-    ) -> Result<(RuntimeValue, bool), C> {
+    ) -> Result<(RuntimeValue, bool, Option<Memory>), C> {
         let _active = active_slot()?;
         if matches!(action, WsAction::Receive) {
             budget.prepare()?;
@@ -266,18 +273,21 @@ impl Socket {
                 self.send(op, &bytes, mask, &wait, budget)?;
             }
             WsAction::Receive => {
-                let event = self.receive(false, mask, &wait, budget)?;
-                let (value, _memory) = output::body(&event, &runtime.allocated, || budget.check())?;
+                let mut control = [0; frames::CONTROL + 1];
+                let event = self.receive(&mut control, false, mask, &wait, budget)?;
+                let (value, memory) = output::body(event, &runtime.allocated, || budget.check())?;
                 budget.check()?;
-                return Ok((value, event[0] == 8));
+                // 结果在外层提交检查点之后才移交给调用方。
+                return Ok((value, event[0] == 8, memory));
             }
             WsAction::Close => {
                 budget.shorten(DRAIN);
                 self.send(8, &1000u16.to_be_bytes(), mask, &wait, budget)?;
-                self.receive(true, mask, &wait, budget)?;
-                return Ok((RuntimeValue::None, true));
+                let mut control = [0; frames::CONTROL + 1];
+                self.receive(&mut control, true, mask, &wait, budget)?;
+                return Ok((RuntimeValue::None, true, None));
             }
         }
-        Ok((RuntimeValue::None, false))
+        Ok((RuntimeValue::None, false, None))
     }
 }

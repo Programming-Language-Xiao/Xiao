@@ -1,13 +1,19 @@
 //! RFC 6455 §5–8。先校验方向、最短长度与累计长度，再读入载荷。
 
-use super::{Budget, Error, Socket, Wait, allocate, host, protocol, random};
+use super::{Budget, Error, Socket, Wait, host, protocol, random};
 use xiao_runtime::component_support::values::{CHECKPOINT_BYTES, Failure, Result};
 
+/// 单个数据帧的载荷上限。
 const FRAME: usize = 64 * 1024;
+/// 重组后单条文本或二进制消息的载荷上限。
 pub(super) const MESSAGE: usize = 128 * 1024;
+/// Ping、Pong 和 Close 的载荷上限。
+pub(super) const CONTROL: usize = 125;
+/// 每条消息包含的首帧和续帧总数上限。
 const FRAGMENTS: usize = 1024;
 
 impl Socket {
+    /// 按帧上限拆分消息，每帧使用新的客户端掩码。
     pub(super) fn send<C>(
         &self,
         opcode: u8,
@@ -56,6 +62,7 @@ impl Socket {
         }
     }
 
+    /// 先消费 Upgrade 之后预读的字节，再按同一预算完成读取。
     fn exact<C>(
         &mut self,
         mut out: &mut [u8],
@@ -77,6 +84,7 @@ impl Socket {
         Ok(())
     }
 
+    /// 读取线上长度，交给调用方校验最短编码及限额。
     fn length<C>(&mut self, size: u8, wait: &Wait, budget: &mut Budget<'_, C>) -> Result<u64, C> {
         let mut bytes = [0; 8];
         match size {
@@ -88,13 +96,14 @@ impl Socket {
     }
 
     /// 返回 [opcode, payload...]；控制帧不会覆盖正在组装的数据消息。
-    pub(super) fn receive<C>(
-        &mut self,
+    pub(super) fn receive<'a, C>(
+        &'a mut self,
+        control: &'a mut [u8; CONTROL + 1],
         closing: bool,
         mask: u64,
         wait: &Wait,
         budget: &mut Budget<'_, C>,
-    ) -> Result<Vec<u8>, C> {
+    ) -> Result<&'a [u8], C> {
         // RFC 6455 §7.1.7：已升级时尽力通知一次；不等待回包，不掩盖控制中断。
         let reject = |socket: &Self, code: u16, budget: &mut Budget<'_, C>| {
             if !closing
@@ -110,7 +119,6 @@ impl Socket {
             }
             .into())
         };
-        let mut event = allocate(MESSAGE + 1)?;
         loop {
             budget.check()?;
             let mut header = [0; 2];
@@ -122,34 +130,35 @@ impl Socket {
                 return reject(self, 1002, budget);
             }
             if op >= 8 {
-                if !fin || size > 125 || (op == 8 && size == 1) {
+                if !fin || usize::from(size) > CONTROL || (op == 8 && size == 1) {
                     return reject(self, 1002, budget);
                 }
-                event.clear();
-                event.push(op);
-                event.resize(1 + usize::from(size), 0);
-                self.exact(&mut event[1..], wait, budget)?;
+                let end = 1 + usize::from(size);
+                control[0] = op;
+                self.exact(&mut control[1..end], wait, budget)?;
+                let payload = &control[1..end];
                 if op == 8 {
-                    if let Err(code) = validate_close(&event[1..]) {
+                    if let Err(code) = validate_close(payload) {
                         return reject(self, code, budget);
                     }
                     if !closing {
-                        self.send(8, &event[1..], mask, wait, budget)?;
+                        self.send(8, payload, mask, wait, budget)?;
                     }
-                    return Ok(event);
+                    return Ok(&control[..end]);
                 }
                 if op == 9 {
-                    self.send(10, &event[1..], mask, wait, budget)?;
+                    self.send(10, payload, mask, wait, budget)?;
                 }
                 if !closing {
-                    return Ok(event);
+                    return Ok(&control[..end]);
                 }
                 continue;
             }
-            if (op == 0) == self.message.is_empty() {
+            if (op == 0) == (self.fragments == 0) {
                 return reject(self, 1002, budget);
             }
             if op != 0 {
+                self.message.clear();
                 self.message.push(op);
             }
             let n = self.length(size, wait, budget)?;
@@ -168,23 +177,21 @@ impl Socket {
             let start = message.len();
             message.resize(start + n as usize, 0);
             self.exact(&mut message[start..], wait, budget)?;
+            self.message = message;
             if fin {
-                if message[0] == 1 && std::str::from_utf8(&message[1..]).is_err() {
+                if self.message[0] == 1 && std::str::from_utf8(&self.message[1..]).is_err() {
                     return reject(self, 1007, budget);
                 }
                 self.fragments = 0;
                 if !closing {
-                    event.clear();
-                    self.message = event;
-                    return Ok(message);
+                    return Ok(&self.message);
                 }
-                message.clear();
             }
-            self.message = message;
         }
     }
 }
 
+/// 校验服务端关闭码及 UTF-8 原因，返回应通知对端的失败状态码。
 fn validate_close(bytes: &[u8]) -> std::result::Result<(), u16> {
     if bytes.is_empty() {
         return Ok(());

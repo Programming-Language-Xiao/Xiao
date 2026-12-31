@@ -36,7 +36,9 @@ WebSocket 独占 TCP，建连前回收 HTTP 池中的过期连接。连接整个
 
 仅在 HTTP 支持目标和 driver 测试中新增直接依赖边：`base64 =0.23.1`（MIT OR Apache-2.0）、`ring =0.17.14`（Apache-2.0 AND ISC），均关闭默认 feature、显式 `std`。沿用 `httparse =1.10.1`（MIT OR Apache-2.0）和原有 c-ares。许可据已缓存清单；发行仍需随附各许可。主锁和 benchmark 锁无新外部包、版本或校验和。核心 Runtime 不依赖 HTTP 组件；新帧逻辑及 Base64 可能增加 HTTP 静态归档体积，未测量发布二进制增量，不推定零成本。
 
-## 本地验证
+## 首版验证（2026-12-30）
+
+2026-12-31 的 Bun 互操作、定种子回归和安全审阅见[第 27 批复审记录](27-websocket-hardening.md)。
 
 2026-12-30 独立复审在 Windows x64 MSVC 上运行，使用 Rust 1.96.0 和 LLVM 23.1.7。Cargo 并发为 2，libtest 使用单线程。WebSocket 夹具使用限时回环 TCP 和隔离 DNS。
 
@@ -73,4 +75,4 @@ $env:XIAO_LLC = (Get-Command llc).Source
 cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --test 26_websocket websocket_native_golden -- --ignored --exact
 ```
 
-`not_run` 项包括 Linux 和 macOS 的归档与原生运行、全量工作区回归、B8 压力门禁、同机基线体积与性能对比、协议模糊测试、更多对端互操作和依赖公告复扫。登记维持 `draft`。WSS 接入需单独验证 B7 信任策略、会话期限和关闭序列。
+首版 `not_run` 项包括 Linux 和 macOS 的归档与原生运行、全量工作区回归、B8 压力门禁、同机基线体积与性能对比、协议模糊测试、更多对端互操作和依赖公告复扫。WSS 接入需单独验证 B7 信任策略、会话期限和关闭序列。
