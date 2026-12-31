@@ -98,6 +98,8 @@ Rust `1.96.0` 与 Bun `1.4.0`，用法见文件头部注释。容器只用于开
 准备方式见 [10D 环境依赖测试专项规范](./docs/DevDocs/10d-environment-gated-test-spec.md)；
 四平台 CI 会执行全部门控测试，因此这些测试并非只在本地可用。
 
+数据库服务夹具可用 `bun run db:services verify` 启动、验证并清理。固定版本、回环端口和 CI 用法见 [27-DB-SERVICES](./docs/DevDocs/27-db-services.md)。
+
 ## 阅读路线
 
 | 你想了解什么 | 从这里开始 |

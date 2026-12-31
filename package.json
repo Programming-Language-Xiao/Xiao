@@ -13,6 +13,7 @@
     "@types/node": "^22.10.0"
   },
   "scripts": {
+    "db:services": "bun tools/gates/db-services/services.mjs",
     "check:layout": "bun tools/repo-check/src/cli.ts layout",
     "check:docs": "bun tools/repo-check/src/cli.ts docs",
     "check:usedocs": "bun tools/repo-check/src/cli.ts usedocs",
