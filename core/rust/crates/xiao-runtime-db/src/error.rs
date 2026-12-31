@@ -44,6 +44,10 @@ codes! {
     Constraint => "DB_CONSTRAINT";
     Busy => "DB_BUSY";
     Timeout => "DB_TIMEOUT";
+    PoolBusy => "DB_POOL_BUSY";
+    PoolTimeout => "DB_POOL_TIMEOUT";
+    PoolClosed => "DB_POOL_CLOSED";
+    CloseTimeout => "DB_CLOSE_TIMEOUT";
     Interrupted => "DB_INTERRUPTED";
     Limit => "DB_LIMIT";
     Io => "DB_IO";
@@ -101,6 +105,10 @@ impl<C> From<Error> for Failure<C> {
 pub fn error(code: &'static str) -> RuntimeError {
     let kind = match code {
         "DB_BUSY"
+        | "DB_POOL_BUSY"
+        | "DB_POOL_TIMEOUT"
+        | "DB_POOL_CLOSED"
+        | "DB_CLOSE_TIMEOUT"
         | "DB_LIMIT"
         | "DB_LIMIT_EXCEEDED"
         | "DB_TIMEOUT"
@@ -133,6 +141,10 @@ pub fn error(code: &'static str) -> RuntimeError {
         "DB_CONSTRAINT" => "Database constraint failed",
         "DB_BUSY" => "Database is busy",
         "DB_TIMEOUT" => "Database deadline elapsed",
+        "DB_POOL_BUSY" => "Database pool is held by the caller",
+        "DB_POOL_TIMEOUT" => "Database pool wait deadline elapsed",
+        "DB_POOL_CLOSED" => "Database pool is draining or closed",
+        "DB_CLOSE_TIMEOUT" => "Database cleanup deadline elapsed",
         "DB_INTERRUPTED" => "Database operation interrupted",
         "DB_LIMIT" => "Database limit exceeded",
         "DB_IO" => "Database I/O failed",

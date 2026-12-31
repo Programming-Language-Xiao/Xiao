@@ -80,6 +80,7 @@ fn context(control: NativeControl, capture: &Arc<Mutex<Capture>>) -> Environment
         capabilities: MASK,
         control,
         log: LogState::new(NativeStdout::with_output(Output(Arc::clone(capture)))),
+        shared_components: Default::default(),
     })))
 }
 

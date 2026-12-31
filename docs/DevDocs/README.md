@@ -337,6 +337,7 @@ PostgreSQL 首版垂直切片记录见 [26-DB-PGSQL-IMPL](26-db-pgsql-impl.md)�
 | 20P | [Day-1 官方库架构](20p-day1-library-architecture.md) | 模块/错误/生命周期/能力/发布、每库教程与数据库架构；D-13～D-22 裁定 | **规划中（2026-11-01）**：方向已逐条确认；独立数据库能力位、首批有界连接池、固定教程示例与状态门槛、分平台证据；精确契约待后续批次 |
 | 26-WEBSOCKET | [WebSocket 客户端兼容记录](26-websocket-compatibility.md) | `ws://` 客户端、能力、资源、扩展符号与本地黄金 | **draft**：不包含 WSS 或服务端，不扩大 B8 验收范围 |
 | 26-DB | [数据库驱动合流回执](26-db-integration.md) | 共享层、编号、两锁和联合载体验证 | **draft** |
+| 27-DB-HOST | [DB 公共池与限额冻结契约](27-db-host-contract.md) | D-NEXT-3 批准值、公共池与账本、SQLite Rust 宿主接线和后续驱动清单 | **契约冻结草案，Windows 本地验证通过**。SQLite 语言层池入口和网络驱动接线待交付 |
 | 26-DB | [数据库驱动架构](26-database-drivers-plan.md) | 数据库驱动首版 | **draft** |
 | 26-DB | [SQLite 规格](26-db-sqlite-spec.md) | 数据库驱动首版 | **draft** |
 | 26-DB | [PostgreSQL 规格](26-db-pgsql-spec.md) | 数据库驱动首版 | **draft** |
