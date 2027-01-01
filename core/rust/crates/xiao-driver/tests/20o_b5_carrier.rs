@@ -10,6 +10,8 @@ use carrier::*;
 
 #[path = "20o_b5_carrier/isolation.rs"]
 mod isolation;
+#[path = "support/stdlib_evidence_native.rs"]
+mod native;
 #[path = "support/value_slot_carrier_products.rs"]
 mod products;
 #[path = "20o_b5_carrier/types.rs"]
@@ -106,11 +108,7 @@ fn carrier_capabilities_and_run_control() {
     });
 }
 
-/// 零能力执行归约，验证抵消、最近偶数中点、次正规残差和只读语义。
-#[test]
-fn statistics_float_precision() {
-    let result = run_source(
-        r#"from stdlib.statistics import sum_float, min_float, max_float
+const REDUCTION_PRECISION: &str = r#"from stdlib.statistics import sum_float, min_float, max_float
 
 def require(bool ok) -> none
     if not ok
@@ -142,10 +140,12 @@ require(str(min_float([1.0, -0.0])) == "0")
 require(str(max_float(values = [-1.0, -0.0])) == "0")
 require(str(sum_float([-0.0])) == "0" and str(sum_float([])) == "0")
 require(sum_float([float(9007199254740993), -9007199254740992.0]) == 0.0)
-"#,
-        None,
-        0,
-    );
+"#;
+
+/// 零能力执行归约，验证抵消、最近偶数中点、次正规残差和只读语义。
+#[test]
+fn statistics_float_precision() {
+    let result = run_source(REDUCTION_PRECISION, None, 0);
     assert_eq!(result["exit_code"], 0, "{}", result["report"]);
 }
 
@@ -167,11 +167,7 @@ sum_float(inputs[key])
     assert_eq!(report["params"]["index"]["value"], 1, "{report}");
 }
 
-/// 65,535 项补零不改变输入；上限内成功，多一项时全部按资源错误拒绝。
-#[test]
-fn statistics_float_item_limit() {
-    let result = run_source(
-        r#"from std.statistics import sum_float as sum, min_float as min, max_float as max
+const REDUCTION_LIMIT: &str = r#"from std.statistics import sum_float as sum, min_float as min, max_float as max
 values = [5e-324]
 count = 1
 while count < 65535
@@ -201,11 +197,29 @@ catch failure as ResourceError
         rejected = rejected + 1
 if rejected != 3
     raise Error(code = "STATISTICS_TEST_FAILED")
-"#,
-        None,
-        0,
-    );
+"#;
+
+/// 65,535 项补零不改变输入；上限内成功，多一项时全部按资源错误拒绝。
+#[test]
+fn statistics_float_item_limit() {
+    let result = run_source(REDUCTION_LIMIT, None, 0);
     assert_eq!(result["exit_code"], 0, "{}", result["report"]);
+}
+
+/// 以零能力验证两个原生优化档的舍入与资源边界。
+#[test]
+#[ignore = "requires explicit LLVM tools and this worktree's release Runtime"]
+fn statistics_reductions_boundaries_native() {
+    let native = native::NativeEvidence::new();
+    for (name, source) in [
+        ("precision", REDUCTION_PRECISION),
+        ("limit", REDUCTION_LIMIT),
+    ] {
+        for level in [0, 3] {
+            let executable = native.build(name, source, level, 0);
+            native::NativeEvidence::check(&executable, b"");
+        }
+    }
 }
 
 /// 使用同一程序对比 VM、O0 与 O3，核对产品验证器与退出码。

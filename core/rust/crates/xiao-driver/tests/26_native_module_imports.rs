@@ -37,7 +37,7 @@ fn cases() -> Vec<(&'static str, String, &'static str)> {
     let yaml_from = YAML
         .replacen("import std.yaml as yaml", "from std.yaml import parse", 1)
         .replace("yaml.parse(", "parse(");
-    vec![
+    let mut cases = vec![
         ("yaml-std", YAML.to_owned(), YAML_STDOUT),
         (
             "yaml-stdlib",
@@ -119,7 +119,31 @@ print(json.stringify((std.yaml.parse)("answer: 5")))
             TEXT.replace("std.text", "stdlib.text"),
             "true\ntrue\n",
         ),
-    ]
+    ];
+    for (short, full, module, source, golden) in [
+        (
+            "complex-boundary-std",
+            "complex-boundary-stdlib",
+            "complex",
+            include_str!("../../../../../tests/fixtures/docs/complex/boundary.xiao"),
+            include_str!("../../../../../tests/fixtures/docs/complex/boundary.stdout"),
+        ),
+        (
+            "linalg-boundary-std",
+            "linalg-boundary-stdlib",
+            "linalg",
+            include_str!("../../../../../tests/fixtures/docs/linalg/boundary.xiao"),
+            include_str!("../../../../../tests/fixtures/docs/linalg/boundary.stdout"),
+        ),
+    ] {
+        cases.push((
+            short,
+            source.replace(&format!("stdlib.{module}"), &format!("std.{module}")),
+            golden,
+        ));
+        cases.push((full, source.to_owned(), golden));
+    }
+    cases
 }
 
 /// 每次测试在同一档位使用相同的原生目标和 stdout 能力。

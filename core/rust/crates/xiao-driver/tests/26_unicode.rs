@@ -12,6 +12,8 @@ use xiao_driver::{
 use xiao_intrinsics::CAPABILITY_STDOUT;
 use xiao_vm::VmEvent;
 
+const UNICODE: &str = include_str!("../../../../../stdlib/unicode.xiao");
+
 /// Match the entire documented example and stdout, including the last newline.
 fn example() -> ([(&'static str, String); 2], &'static str) {
     let page = include_str!("../../../../../docs/UseDocs/library/unicode.md");
@@ -78,12 +80,29 @@ fn unicode_tutorial_native() {
     let cases = sources
         .into_iter()
         .map(|(alias, source)| (alias, source, golden))
-        .chain(std::iter::once((
-            "stdlib-select",
-            "from stdlib.unicode import lower\nprint(lower(\"AİΣ\" + chr(93856)))\n".to_owned(),
-            "ai\u{307}σ\u{16ebb}\n",
-        )));
+        .chain([
+            (
+                "stdlib-select",
+                "from stdlib.unicode import lower\nprint(lower(\"AİΣ\" + chr(93856)))\n".to_owned(),
+                "ai\u{307}σ\u{16ebb}\n",
+            ),
+            (
+                "std-boundaries",
+                r#"import std.unicode as u
+print(u.category("") == "" and u.category("e" + chr(769)) == "")
+print(u.is_space(chr(133)) and not u.is_space(chr(8203)))
+for point in [-1, 55296, 57343, 1114112]
+    try
+        u.upper(chr(point))
+    catch failure as TypeError
+        print(error_code(failure))
+"#
+                .to_owned(),
+                "true\ntrue\nX06-RUNTIME-012\nX06-RUNTIME-012\nX06-RUNTIME-012\nX06-RUNTIME-012\n",
+            ),
+        ]);
     for (alias, source, expected) in cases {
+        vm(&source, CAPABILITY_STDOUT, expected);
         for level in [0, 3] {
             let task = root.join(format!("{alias}-o{level}"));
             fs::create_dir(&task).unwrap();
@@ -303,8 +322,7 @@ fn unicode_uses_existing_error_codes() {
 #[test]
 fn unicode_mapping_data_matches_rust() {
     assert_eq!(char::UNICODE_VERSION, (17, 0, 0));
-    let source = include_str!("../../../../../stdlib/unicode.xiao");
-    let mut tables = source
+    let mut tables = UNICODE
         .lines()
         .filter_map(|line| line.trim().strip_prefix("mappings = \"")?.strip_suffix('"'));
     for upper in [false, true] {
@@ -332,4 +350,191 @@ fn unicode_mapping_data_matches_rust() {
         assert_eq!(actual.next(), None);
     }
     assert_eq!(tables.next(), None);
+}
+
+/// Compare every legal scalar through the VM. The UCD gate independently checks the table
+/// used here as a classification oracle; Rust supplies the two mapping oracles.
+#[test]
+#[ignore = "sweep of all Unicode scalars; use a release test profile"]
+fn unicode_all_scalars_vm() {
+    assert_eq!(char::UNICODE_VERSION, (17, 0, 0));
+    let encoded = UNICODE
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("runs = \"")?.strip_suffix('"'))
+        .unwrap();
+    let ranges: Vec<_> = encoded
+        .as_bytes()
+        .chunks_exact(6)
+        .map(|row| {
+            let start = row[..4]
+                .iter()
+                .fold(0, |acc, digit| acc * 40 + u32::from(digit - b'0'));
+            (start, std::str::from_utf8(&row[4..]).unwrap())
+        })
+        .collect();
+    assert_eq!(ranges[0].0, 0);
+    let chunks: Vec<_> = [(0, 128), (128, 0xd800), (0xe000, 0x110000)]
+        .into_iter()
+        .flat_map(|(first, last)| {
+            (first..last)
+                .step_by(16_384)
+                .map(move |start| (start, last.min(start + 16_384)))
+        })
+        .collect();
+    let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
+    let count: u32 = std::thread::scope(|scope| {
+        let jobs: Vec<_> = chunks
+            .chunks(chunks.len().div_ceil(workers))
+            .map(|work| {
+                let ranges = &ranges;
+                scope.spawn(move || {
+                    for &(start, end) in work {
+                        check_scalar_chunk(start, end, ranges);
+                    }
+                    let checked: u32 = work.iter().map(|(start, end)| end - start).sum();
+                    println!(
+                        "Unicode VM U+{:04X}..U+{:04X}: {checked} scalars",
+                        work[0].0,
+                        work.last().unwrap().1 - 1
+                    );
+                    checked
+                })
+            })
+            .collect();
+        jobs.into_iter().map(|job| job.join().unwrap()).sum()
+    });
+    unicode_ascii_case_matches_rust();
+    assert_eq!(count, 1_112_064);
+    println!("Unicode VM category/lower/upper: {count} scalars each");
+}
+
+/// Each worker owns its VM. The expected classes are decoded with a forward scan.
+fn check_scalar_chunk(start: u32, end: u32, ranges: &[(u32, &str)]) {
+    let mut range = ranges.partition_point(|(next, _)| *next <= start) - 1;
+    let mut categories = String::new();
+    for point in start..end {
+        while ranges
+            .get(range + 1)
+            .is_some_and(|(next, _)| *next <= point)
+        {
+            range += 1;
+        }
+        categories.push_str(ranges[range].1);
+    }
+    let mut source = format!(
+        r#"import stdlib.unicode as u
+expected = "{categories}"
+point = {start}
+offset = 0
+while point < {end}
+    if u.category(chr(point)) != expected[offset] + expected[offset + 1]
+        raise Error(code = "CATEGORY_" + str(point))
+    offset = offset + 2
+    point = point + 1
+"#
+    );
+    if start >= 128 {
+        // Separators preserve per-scalar boundaries even when the map expands.
+        let mut input = String::new();
+        let mut lower = String::new();
+        let mut upper = String::new();
+        for point in start..end {
+            let c = char::from_u32(point).unwrap();
+            input.extend([c, '|']);
+            lower.extend(c.to_lowercase().chain(['|']));
+            upper.extend(c.to_uppercase().chain(['|']));
+        }
+        source.push_str(&format!(
+            r#"input = "{input}"
+if u.lower(input) != "{lower}"
+    raise Error(code = "LOWER_{start}")
+if u.upper(input) != "{upper}"
+    raise Error(code = "UPPER_{start}")
+"#
+        ));
+    }
+    vm(&source, 0, "");
+}
+
+/// The real resolver must reject a removed export through either spelling and import form.
+#[test]
+fn unicode_each_api_requires_its_export() {
+    let removed = "XIAO_TEST_REMOVED_UNICODE_API";
+    if let Ok(api) = std::env::var(removed) {
+        for prefix in ["std", "stdlib"] {
+            for text in [
+                format!("from {prefix}.unicode import {api} as op\nop(\"é\")\n"),
+                format!("import {prefix}.unicode as u\nu.{api}(\"é\")\n"),
+            ] {
+                let error = FrontendCompiler::new()
+                    .compile(&FrontendRequest::from_text(&text))
+                    .unwrap_err();
+                assert!(
+                    error
+                        .diagnostics()
+                        .iter()
+                        .any(|d| d.is_error()
+                            && d.code() == xiao_modules::MISSING_IMPORT_SYMBOL_CODE),
+                    "{text}: {error:?}"
+                );
+            }
+        }
+        let retained = if api == "upper" { "lower" } else { "upper" };
+        vm(
+            &format!("from std.unicode import {retained}\n{retained}(\"é\")\n"),
+            0,
+            "",
+        );
+        return;
+    }
+
+    let stamp = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+    let library = std::env::temp_dir().join(format!(
+        "xiao-unicode-removal-{}-{}",
+        std::process::id(),
+        stamp.as_nanos()
+    ));
+    fs::create_dir(&library).unwrap();
+    for api in [
+        "category",
+        "is_letter",
+        "is_number",
+        "is_mark",
+        "is_punctuation",
+        "is_symbol",
+        "is_control",
+        "is_space",
+        "lower",
+        "upper",
+    ] {
+        let signature = format!("def {api}(");
+        let start = UNICODE.find(&signature).unwrap();
+        let modified = if api == "category" {
+            // The predicates still need the same internal implementation.
+            UNICODE.replace("category(", "_category(")
+        } else {
+            let end = UNICODE[start + 1..]
+                .find("\ndef ")
+                .map_or(UNICODE.len(), |offset| start + offset + 2);
+            format!("{}{}", &UNICODE[..start], &UNICODE[end..])
+        };
+        fs::write(library.join("unicode.xiao"), modified).unwrap();
+        let output = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "unicode_each_api_requires_its_export",
+                "--exact",
+                "--nocapture",
+            ])
+            .env(removed, api)
+            .env("XIAO_STDLIB_ROOT", &library)
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success() && output.stderr.is_empty(),
+            "{api}: {}\n{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    fs::remove_dir_all(library).unwrap();
 }
