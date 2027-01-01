@@ -13,15 +13,100 @@ use xiao_runtime_db::{
 
 use super::{
     Budget, Error, Op, RuntimeError, RuntimeResult, Tag, V,
-    backend::{Database, copy_text},
+    backend::{Database, SavepointKind, copy_text, savepoint_action},
     int,
 };
+
+/// Maximum number of user savepoints retained by one SQLite transaction.
+const MAX_SAVEPOINTS: usize = 8;
+
+/// Inline savepoint name, bounded by the backend's identifier limit.
+#[derive(Clone, Copy, Eq, PartialEq)]
+struct SavepointName {
+    bytes: [u8; 64],
+    len: u8,
+}
+
+impl SavepointName {
+    /// Copy a validated ASCII identifier without allocating.
+    fn new(name: &str) -> Self {
+        let mut bytes = [0; 64];
+        bytes[..name.len()].copy_from_slice(name.as_bytes());
+        Self {
+            bytes,
+            len: name.len() as u8,
+        }
+    }
+}
+
+/// Names and private byte charges for the user savepoint stack.
+struct Savepoints {
+    names: [Option<SavepointName>; MAX_SAVEPOINTS],
+    memory: Memory,
+}
+
+impl Savepoints {
+    /// Create an empty fixed-capacity savepoint stack in the request ledger.
+    fn new(request: &DbRequest) -> Self {
+        Self {
+            names: std::array::from_fn(|_| None),
+            memory: request.memory(Driver::Sqlite),
+        }
+    }
+
+    /// Number of active savepoints.
+    fn len(&self) -> usize {
+        self.names.iter().take_while(|name| name.is_some()).count()
+    }
+
+    /// Whether the transaction has any active user savepoints.
+    fn is_empty(&self) -> bool {
+        self.names[0].is_none()
+    }
+
+    /// Check the top name without exposing the owned string.
+    fn top_is(&self, name: SavepointName) -> bool {
+        self.len()
+            .checked_sub(1)
+            .and_then(|index| self.names[index])
+            .is_some_and(|top| top == name)
+    }
+
+    /// Push a new name after reserving its bytes and using a fixed slot.
+    fn push(&mut self, name: SavepointName) -> RuntimeResult<()> {
+        let index = self.len();
+        if index >= MAX_SAVEPOINTS {
+            return Err(Error::Limit.into());
+        }
+        self.memory.grow(name.len as usize)?;
+        self.names[index] = Some(name);
+        Ok(())
+    }
+
+    /// Pop the top name and release its private bytes.
+    fn pop(&mut self) {
+        let Some(index) = self.len().checked_sub(1) else {
+            return;
+        };
+        if let Some(name) = self.names[index].take() {
+            self.memory.shrink(name.len as usize);
+        }
+    }
+
+    /// Clear all names when the enclosing transaction ends.
+    fn clear(&mut self) {
+        while !self.is_empty() {
+            self.pop();
+        }
+    }
+}
 
 /// Own a connection and quota permit together with its current transaction state.
 struct Session {
     connection: SessionConnection,
     tx: Option<(u64, Instant)>,
     rollback_only: bool,
+    savepoints: Savepoints,
 }
 
 /// Both direct and pooled connections use the same existing statement/result dispatch.
@@ -231,6 +316,7 @@ impl Resources {
                 connection,
                 tx: None,
                 rollback_only: false,
+                savepoints: Savepoints::new(&self.request),
             },
         );
     }
@@ -264,6 +350,13 @@ impl Resources {
     fn evict(&mut self, key: u64) {
         self.statements.retain(|stmt| stmt.conn != key);
         self.sessions.remove(&key);
+    }
+
+    /// Retire the physical session after a write or commit loses terminal confirmation.
+    pub fn evict_operation(&mut self, op: Op, key: u64) {
+        if let Some(conn) = self.business_connection(op, key) {
+            self.evict(conn);
+        }
     }
 
     /// Allocate a monotonically increasing handle key, with failure on exhaustion.
@@ -351,6 +444,7 @@ impl Resources {
                     }
                     session.tx = None;
                     session.rollback_only = false;
+                    session.savepoints.clear();
                 }
             }
             Tag::SqliteStmt => {
@@ -364,6 +458,19 @@ impl Resources {
         Ok(())
     }
 
+    /// Return only a pooled connection through the dedicated host pool surface.
+    pub fn pool_return(&mut self, key: u64, budget: &Budget, mask: u64) -> RuntimeResult<()> {
+        let pooled = self
+            .sessions
+            .get(&key)
+            .ok_or_else(RuntimeError::resource_closed)
+            .map(|session| matches!(session.connection, SessionConnection::Pooled(_)))?;
+        if !pooled {
+            return Err(Error::State.into());
+        }
+        self.close_with_budget(Tag::SqliteConn, key, budget, mask)
+    }
+
     /// Run an authorized intrinsic against live registry entries and place any new resource at the reserved key.
     pub fn dispatch(
         &mut self,
@@ -373,6 +480,7 @@ impl Resources {
         out: u64,
         budget: &Budget,
         mask: u64,
+        pool_return: bool,
     ) -> RuntimeResult<V> {
         use Op::*;
         if let Some(conn) = self.business_connection(op, key) {
@@ -383,16 +491,23 @@ impl Resources {
                 let mut permit = self.request.connection(Driver::Sqlite, None)?;
                 self.reserve_session()?;
                 let db = if op == OpenMemory {
-                    Database::open_memory(budget)?
+                    Database::open_memory_accounted(budget, self.request.memory(Driver::Sqlite))?
                 } else {
                     let mut scratch = self.request.memory(Driver::Sqlite);
                     let path = copy_arg(args[0], 4096, budget, &mut scratch)?;
                     let mode = copy_arg(args[1], 16, budget, &mut scratch)?;
-                    Database::open(&path, &mode, &mut permit, budget)?
+                    Database::open_accounted(
+                        &path,
+                        &mode,
+                        &mut permit,
+                        self.request.memory(Driver::Sqlite),
+                        budget,
+                    )?
                 };
                 permit.transition(ConnectionPhase::Leased)?;
                 self.insert_session(out, SessionConnection::Direct(db, permit));
             }
+            Close if pool_return => self.pool_return(key, budget, mask)?,
             Close => self.close_with_budget(Tag::SqliteConn, key, budget, mask)?,
             StmtClose => self.close_with_budget(Tag::SqliteStmt, key, budget, mask)?,
             ResultClose => self.close_with_budget(Tag::SqliteResult, key, budget, mask)?,
@@ -439,7 +554,10 @@ impl Resources {
             Commit => {
                 let conn = self.tx_owner(key).ok_or(Error::State)?;
                 let session = self.sessions.get_mut(&conn).ok_or(Error::Internal)?;
-                if session.rollback_only || self.statements.values().any(|s| s.tx == Some(key)) {
+                if session.rollback_only
+                    || !session.savepoints.is_empty()
+                    || self.statements.values().any(|s| s.tx == Some(key))
+                {
                     return Err(Error::State.into());
                 }
                 let (db, budget) = session.operation(budget, mask)?;
@@ -463,7 +581,16 @@ impl Resources {
                     return Err(error);
                 }
                 session.tx = None;
-                budget.check()?;
+                if let Err(error) = budget.check() {
+                    self.evict(conn);
+                    let mut unknown = RuntimeError::from(xiao_runtime_db::write_outcome(
+                        true,
+                        false,
+                        Error::Timeout,
+                    ));
+                    unknown.push_suppressed(error);
+                    return Err(unknown);
+                }
             }
             Prepare | TxPrepare => {
                 let tx = (op == TxPrepare).then_some(key);
@@ -487,6 +614,9 @@ impl Resources {
                 self.statements.reserve()?;
                 let (db, budget) = session.operation(budget, mask)?;
                 let sql = copy_arg(args[1], MAX_SQL, &budget, &mut memory)?;
+                if tx.is_none() && savepoint_action(&sql).is_some() {
+                    return Err(Error::State.into());
+                }
                 db.start(&budget)?;
                 let bindings = db.user(&sql, |stmt, _| {
                     Bindings::accounted(stmt.parameter_count(), self.request.memory(Driver::Sqlite))
@@ -520,6 +650,25 @@ impl Resources {
                     .ok_or_else(RuntimeError::resource_closed)?;
                 if session.tx.map(|tx| tx.0) != stmt.tx || session.rollback_only {
                     return Err(Error::State.into());
+                }
+                let savepoint = savepoint_action(&stmt.sql)
+                    .map(|(kind, name)| (kind, SavepointName::new(name)));
+                if let Some((kind, name)) = savepoint {
+                    if stmt.tx.is_none() || session.tx.is_none() {
+                        return Err(Error::State.into());
+                    }
+                    match kind {
+                        SavepointKind::Begin => {
+                            if session.savepoints.len() >= MAX_SAVEPOINTS {
+                                return Err(Error::Limit.into());
+                            }
+                        }
+                        SavepointKind::Rollback | SavepointKind::Release => {
+                            if !session.savepoints.top_is(name) {
+                                return Err(Error::State.into());
+                            }
+                        }
+                    }
                 }
                 if !matches!(op, Query | Exec) {
                     let (_, budget) = session.operation(budget, mask)?;
@@ -563,6 +712,22 @@ impl Resources {
                 }
                 match executed {
                     Ok(result) => {
+                        if let Some((kind, name)) = savepoint {
+                            let update = match kind {
+                                SavepointKind::Begin => session.savepoints.push(name),
+                                SavepointKind::Rollback => Ok(()),
+                                SavepointKind::Release => {
+                                    session.savepoints.pop();
+                                    Ok(())
+                                }
+                            };
+                            if let Err(error) = update {
+                                self.evict(conn);
+                                let mut unknown = RuntimeError::from(Error::OutcomeUnknown);
+                                unknown.push_suppressed(error);
+                                return Err(unknown);
+                            }
+                        }
                         budget.check()?;
                         self.results.insert(
                             out,

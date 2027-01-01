@@ -15,6 +15,12 @@ const FILE: &str = include_str!("../../../../../tests/fixtures/docs/db/sqlite/cl
 const MEMORY_OUT: &str = include_str!("../../../../../tests/fixtures/docs/db/sqlite/memory.stdout");
 #[cfg(feature = "db-sqlite")]
 const FILE_OUT: &str = include_str!("../../../../../tests/fixtures/docs/db/sqlite/client.stdout");
+#[cfg(feature = "db-sqlite")]
+const SAVEPOINT: &str =
+    include_str!("../../../../../tests/fixtures/docs/db/sqlite/savepoint.xiao.txt");
+#[cfg(feature = "db-sqlite")]
+const SAVEPOINT_OUT: &str =
+    include_str!("../../../../../tests/fixtures/docs/db/sqlite/savepoint.stdout");
 
 fn run(source: &str, capabilities: u64, path: Option<PathBuf>) -> Value {
     serde_json::to_value(dispatch(ProtocolRequest::Run {
@@ -75,6 +81,21 @@ fn sqlite_vm_golden() {
             assert_eq!(text, expected.replace("\r\n", "\n"));
         }
     }
+}
+
+#[cfg(feature = "db-sqlite")]
+#[test]
+fn sqlite_vm_savepoint_golden() {
+    let response = run(SAVEPOINT, 0x220, None);
+    assert_eq!(response["exit_code"], 0, "{}", response["report"]);
+    let text: String = response["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|event| event["kind"] == "intrinsic_output")
+        .map(|event| event["data"]["text"].as_str().unwrap())
+        .collect();
+    assert_eq!(text, SAVEPOINT_OUT.replace("\r\n", "\n"));
 }
 
 #[cfg(feature = "db-sqlite")]

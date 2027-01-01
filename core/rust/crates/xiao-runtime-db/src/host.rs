@@ -583,6 +583,11 @@ impl PhaseTracker {
 }
 
 impl ConnectionPermit {
+    /// Create a driver-owned byte scope sharing this connection's request ledger.
+    pub fn memory(&self, driver: Driver) -> Memory {
+        self.reservation.request.memory(driver)
+    }
+
     /// The identity currently charged for the connection.
     pub fn target(&self) -> Option<&Target> {
         self.target.as_ref()

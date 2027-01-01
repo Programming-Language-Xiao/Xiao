@@ -84,7 +84,15 @@ pub(super) fn validate(input: &str) -> Result<&Path, Error> {
 }
 
 /// Resolve a trusted local file path, validate journal sidecars and create the file only when requested.
-pub(super) fn file(input: &str, create: bool, readonly: bool) -> Result<PathBuf, Error> {
+pub(super) struct OpenedPath {
+    /// Normalized path passed to SQLite.
+    pub(super) path: PathBuf,
+    /// Whether this call created a previously absent file.
+    pub(super) created: bool,
+}
+
+/// Resolve a trusted local file path, validate journal sidecars and create the file only when requested.
+pub(super) fn file(input: &str, create: bool, readonly: bool) -> Result<OpenedPath, Error> {
     let path = validate(input)?;
     let absolute = std::path::absolute(path).map_err(|_| Error::Open)?;
     for parent in absolute.ancestors().skip(1) {
@@ -101,6 +109,7 @@ pub(super) fn file(input: &str, create: bool, readonly: bool) -> Result<PathBuf,
         _ => absolute,
     };
     check_sidecars(&absolute, readonly)?;
+    let mut created = false;
     match existing {
         Some(meta) if !meta.is_file() => return Err(Error::Denied),
         Some(meta) if (1..20).contains(&meta.len()) => return Err(Error::Corrupt),
@@ -115,7 +124,7 @@ pub(super) fn file(input: &str, create: bool, readonly: bool) -> Result<PathBuf,
                 options.mode(0o600);
             }
             match options.open(&absolute) {
-                Ok(_) => {}
+                Ok(_) => created = true,
                 Err(error) if error.kind() == ErrorKind::AlreadyExists => {
                     if !metadata(&absolute)?.is_some_and(|meta| meta.is_file()) {
                         return Err(Error::Open);
@@ -124,14 +133,20 @@ pub(super) fn file(input: &str, create: bool, readonly: bool) -> Result<PathBuf,
                     {
                         let actual = canonical_path(&absolute)?;
                         check_sidecars(&actual, readonly)?;
-                        return Ok(actual);
+                        return Ok(OpenedPath {
+                            path: actual,
+                            created: false,
+                        });
                     }
                 }
                 Err(_) => return Err(Error::Open),
             }
         }
     }
-    Ok(absolute)
+    Ok(OpenedPath {
+        path: absolute,
+        created,
+    })
 }
 
 /// Check the sidecars of the spelling actually used by SQLite.

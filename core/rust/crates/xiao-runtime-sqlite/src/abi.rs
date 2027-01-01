@@ -107,6 +107,7 @@ unsafe fn call<const N: usize>(
                     }
                     Ok(())
                 },
+                false,
             )
             .map_err(|e| match e {
                 Failure::Runtime(e) => status_from_error(&e),

@@ -514,9 +514,6 @@ impl<T> Pool<T> {
             let now = Instant::now();
             let end = state.drain_end.expect("drain has a deadline");
             if state.status == PoolStatus::Closed {
-                if now >= end {
-                    return Err(Error::CloseTimeout.into());
-                }
                 return Ok(());
             }
             let self_held = state
@@ -1095,6 +1092,10 @@ mod tests {
         assert_eq!(error, Error::PoolClosed);
         drop(lease);
         assert_eq!(pool.status(), PoolStatus::Closed);
+        assert_eq!(
+            budget(|budget| pool.close(CAPABILITY_DATABASE, budget)),
+            Ok(())
+        );
         assert_eq!(
             budget(|budget| pool.close(CAPABILITY_DATABASE, budget)),
             Ok(())

@@ -28,7 +28,7 @@ use xiao_runtime::{
 };
 /// Shared accounting identity and process host for Rust embedders.
 pub use xiao_runtime_db::{DbHost, DbRequest};
-use xiao_runtime_db::{Error, Timeout};
+use xiao_runtime_db::{Error, Timeout, write_outcome};
 
 use backend::Budget;
 /// SQLite named pools and same-request proxies for embedders.
@@ -164,7 +164,7 @@ impl SqliteContext {
         cancel: Option<RuntimeCancellation>,
         checkpoint: impl FnMut() -> std::result::Result<(), C>,
     ) -> Result<V, C> {
-        self.execute_with_output(op, args, mask, root, cancel, checkpoint, || Ok(()))
+        self.execute_with_output(op, args, mask, root, cancel, checkpoint, || Ok(()), false)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -178,6 +178,7 @@ impl SqliteContext {
         cancel: Option<RuntimeCancellation>,
         mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
         reserve: impl FnOnce() -> RuntimeResult<()>,
+        pool_return: bool,
     ) -> Result<V, C> {
         let start = Instant::now();
         let params = op.parameters();
@@ -248,13 +249,31 @@ impl SqliteContext {
             .0
             .try_borrow_mut()
             .map_err(|_| RuntimeError::from(Error::State))?
-            .dispatch(op, args, key, output_key, &budget, granted);
-        checkpoint().map_err(Failure::Interrupted)?;
+            .dispatch(op, args, key, output_key, &budget, granted, pool_return);
+        if let Err(interrupted) = checkpoint() {
+            if outcome_can_be_unknown(op) {
+                self.0
+                    .try_borrow_mut()
+                    .map_err(|_| RuntimeError::from(Error::State))?
+                    .evict_operation(op, key);
+            }
+            return Err(Failure::Interrupted(interrupted));
+        }
         if let Err(mut control) = budget.check_control() {
-            if let Err(error) = result {
-                if error.code() == Error::OutcomeUnknown.code() {
-                    control.push_suppressed(error);
+            if outcome_can_be_unknown(op) {
+                self.0
+                    .try_borrow_mut()
+                    .map_err(|_| RuntimeError::from(Error::State))?
+                    .evict_operation(op, key);
+            }
+            match &result {
+                Err(error) if error.code() == Error::OutcomeUnknown.code() => {
+                    control.push_suppressed(error.clone());
                 }
+                Ok(_) if outcome_can_be_unknown(op) => {
+                    control.push_suppressed(RuntimeError::from(Error::OutcomeUnknown));
+                }
+                _ => {}
             }
             return Err(control.into());
         }
@@ -263,6 +282,16 @@ impl SqliteContext {
                 || error.code() == Error::CloseTimeout.code()
         }) {
             if let Err(error) = budget.check() {
+                if outcome_can_be_unknown(op) {
+                    self.0
+                        .try_borrow_mut()
+                        .map_err(|_| RuntimeError::from(Error::State))?
+                        .evict_operation(op, key);
+                    let mut unknown =
+                        RuntimeError::from(write_outcome(true, false, Error::Timeout));
+                    unknown.push_suppressed(error);
+                    return Err(unknown.into());
+                }
                 return Err(if cleanup && error.code() == Error::Timeout.code() {
                     Error::CloseTimeout.into()
                 } else {
@@ -273,4 +302,9 @@ impl SqliteContext {
         let result = result?;
         Ok(output.map_or(result, |(_, output)| output))
     }
+}
+
+/// Writes and commits can have durable effects before a root control check observes cancellation.
+fn outcome_can_be_unknown(op: Op) -> bool {
+    matches!(op, Op::Exec | Op::Commit)
 }
