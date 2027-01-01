@@ -5,22 +5,29 @@
     {
       "id": "stdlib.archive",
       "stage": "27",
-      "status": "draft",
+      "status": "verified",
       "code": [
         "stdlib/archive.xiao",
         "stdlib/archive.md",
         "core/rust/crates/xiao-runtime/src/archive",
         "core/rust/crates/xiao-runtime-abi/src/archive.rs",
-        "tools/unicode/generate-archive.py"
+        "tools/unicode/generate-archive.py",
+        "core/rust/crates/xiao-codegen-llvm/src/artifact.rs",
+        "tools/gates/archive_macos.py",
+        ".github/workflows/archive-macos.yml"
       ],
       "tests": [
         "core/rust/crates/xiao-runtime/src/archive/tests.rs",
         "core/rust/crates/xiao-driver/tests/26_archive.rs",
-        "tests/fixtures/docs/archive"
+        "core/rust/crates/xiao-codegen-llvm/src/artifact.rs",
+        "core/rust/crates/xiao-runtime/src/abi_env_tests.rs",
+        "tests/fixtures/docs/archive",
+        "docs/DevDocs/assets/27-archive/macos-v1"
       ],
       "usedocs": [
         "docs/UseDocs/library/archive.md",
-        "docs/DevDocs/26-archive.md"
+        "docs/DevDocs/26-archive.md",
+        "docs/DevDocs/assets/27-archive/macos-v1/README.md"
       ]
     },
     {

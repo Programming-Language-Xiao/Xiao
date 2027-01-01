@@ -1,0 +1,58 @@
+argv=['cargo', 'test', '--offline', '--locked', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '-p', 'xiao-driver', '--test', '26_archive']
+env_overrides={}
+   Compiling serde_json v1.0.157
+   Compiling cmake v0.1.58
+   Compiling rustls v0.23.48
+   Compiling vcpkg v0.2.15
+   Compiling fs_extra v1.3.0
+   Compiling xiao-i18n v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+   Compiling httparse v1.10.1
+   Compiling pkg-config v0.3.34
+   Compiling xiao-diagnostics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+   Compiling log v0.4.34
+   Compiling c-ares-sys v13.0.0
+   Compiling crc32fast v1.5.2
+   Compiling xiao-types v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+   Compiling xiao-modules v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules)
+   Compiling xiao-lifetime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir)
+   Compiling xiao-optimizer v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+   Compiling base64 v0.23.1
+   Compiling c-types v6.0.0
+   Compiling either v1.19.0
+   Compiling c-ares v13.1.0
+   Compiling itertools v0.15.0
+   Compiling flate2 v1.1.10
+   Compiling xiao-standard-library v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library)
+   Compiling bitflags v2.13.2
+   Compiling bytes v1.12.1
+   Compiling http v1.5.0
+   Compiling xiao-runtime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+   Compiling xiao-bytecode v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode)
+   Compiling xiao-lock v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock)
+   Compiling ureq-proto v0.6.4
+   Compiling xiao-codegen-llvm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+   Compiling xiao-config v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-config)
+   Compiling utf8-zero v0.8.1
+   Compiling percent-encoding v2.3.2
+   Compiling ureq v3.4.2
+   Compiling xiao-artifacts v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts)
+   Compiling xiao-package v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-package)
+   Compiling xiao-runtime-http v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http)
+   Compiling xiao-vm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm)
+   Compiling xiao-xar v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+   Compiling xiao-driver v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 02s
+     Running tests/26_archive.rs (core/rust/target/debug/deps/26_archive-c57d0b177cec0c9d)
+
+running 6 tests
+test archive_native_o0_o3 ... ignored, requires explicit LLVM tools and this worktree's release Runtime
+test archive_native_metadata_generator_and_abi_gate ... ok
+test archive_vm_rejects_missing_capability_and_catches_archive_error ... ok
+test archive_carrier_tracks_reachable_static_calls ... ok
+test archive_carriers_replay_without_source_and_preflight_requirements ... ok
+test archive_tutorial_dual_import_and_file_vm ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 5.13s
+

@@ -1,0 +1,26 @@
+argv=['cargo', 'test', '--offline', '--locked', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '-p', 'xiao-runtime', '--lib', '--', '--exact', 'archive::tests::measure::process_private_budget_is_shared_by_calls', '--include-ignored', '--nocapture', '--test-threads=1']
+env_overrides={}
+warning: function `client_with_test_roots` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:551:8
+    |
+551 | pub fn client_with_test_roots<C>(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_provider` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:574:8
+    |
+574 | pub fn test_provider() -> rustls::crypto::CryptoProvider {
+    |        ^^^^^^^^^^^^^
+
+warning: `xiao-runtime` (lib test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime-3572c30e5e0432bc)
+
+running 1 test
+test archive::tests::measure::process_private_budget_is_shared_by_calls ... archive-rss process_private_budget=256MiB calls_held=268435456 partial_rejected=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 463 filtered out; finished in 0.00s
+

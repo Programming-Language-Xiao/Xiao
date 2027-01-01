@@ -1,6 +1,6 @@
 # 27-ARCHIVE-IMPL 归档首版实施
 
-状态为 `draft`。27-ARCHIVE-HARDENING 后因 macOS ARM64 未实跑、独立安全审阅未签收，`stdlib.archive` 仍保持 `draft`（星崽已批准证据齐备后可升 `verified`）。采用 D-ARCH-1 至 D-ARCH-7 的推荐。运行 ABI 固定为 1.26，标准库接口与 TAC/字节码沿用现有编码，`.xar` 索引沿用 1.1。 [契约](26-archive-contract.md) · [用法](../UseDocs/library/archive.md)
+状态为 `verified`。macOS ARM64 实跑 artifact 已归档，独立复审和安全审阅已签收，星崽已批准升级。采用 D-ARCH-1 至 D-ARCH-7 的推荐。运行 ABI 固定为 1.26，标准库接口与 TAC/字节码沿用现有编码，`.xar` 索引沿用 1.1。 [契约](26-archive-contract.md) · [用法](../UseDocs/library/archive.md)
 
 ## 接线与兼容
 
@@ -93,11 +93,26 @@ USTAR 另冻结 100 字节 `name`、155 字节 `prefix` 与 10 KiB 结束后整�
 
 ## 验证记录
 
-两平台均使用 Rust/Cargo 1.96.0。Windows x64 MSVC 使用 LLVM 23.1.7 和 Python 3.12.10。WSL Ubuntu 26.04 的 Linux x64 GNU 使用 LLVM 21.1.8 和 Python 3.14.4。
+Windows、WSL 和 macOS 均使用 Rust/Cargo 1.96.0。Windows x64 MSVC 使用 LLVM 23.1.7 和 Python 3.12.10。WSL Ubuntu 26.04 的 Linux x64 GNU 使用 LLVM 21.1.8 和 Python 3.14.4。macOS runner 使用 LLVM 21.1.8 和 Python 3.15.3。
 
 Runtime 用例覆盖 USTAR、ZIP Store/Deflate、Python 双向互操作、1.5 MiB 展开流、路径和成员类型拒绝、校验与限额、取消后的暂存回收。Windows CLI 另跑了 64 MiB USTAR 写出和提取，内容摘要相同，超出一字节的源文件被拒绝且暂存已清理。驱动验证了 `.xar` 冷热缓存、删源后的 `.xar` 与独立 `.xiaoc` 回放、文件能力预检和 `.xiaoc` 依赖指纹失配。原生用例还核对了六个调用的保留、`filesystem` 元数据和生成器 34 的版本拒绝。 [Runtime 单测](../../core/rust/crates/xiao-runtime/src/archive/tests.rs) · [驱动测试](../../core/rust/crates/xiao-driver/tests/26_archive.rs) · [Python 夹具](../../tests/fixtures/docs/archive/README.md)
 
 WSL 文件用例在 worktree 的临时挂载点内使用独立 mount namespace 和 tmpfs。先前在 WSL 的 Windows 挂载盘上，`renameat2(RENAME_NOREPLACE)` 返回 `EINVAL`，Runtime 交付 `FS_UNSUPPORTED` 并清理暂存。
+
+### macOS ARM64 实跑
+
+手动 workflow run `53137724913`、attempt `2` 在 head `4fbde493cb52d0ef8e8f23bbd24fa53ab53d6fd3` 上完成，artifact 名为 `archive-macos-53137724913-2`。原始文件、下载命令、SHA-256 清单和逐项交叉核对保存在 [macos-v1](assets/27-archive/macos-v1/README.md)。
+
+| 检查 | 结果 |
+| --- | --- |
+| Runtime 归档筛选 | 45 项通过，0 失败，0 忽略 |
+| 独立 RSS 与进程私有预算 | 64 MiB 成员、4 并发 × 4 MiB 和 256 MiB 共享预算均通过；独立读数总增量分别为 4,194,304、835,584 字节，预算用例拒绝部分申请 |
+| `26_archive` | 5 项通过，0 失败，1 项常规轮忽略；显式 O0/O3 原生用例另有 1 项通过 |
+| 归档静态组件 | codegen 组件测试 1 项通过 |
+| Python 夹具重建 | 9/9 文件逐字节摘要一致 |
+| release Runtime | 构建退出码 0 |
+
+Runtime 日志中的 RSS 行与 `summary.json`、`checklist.json` 对账一致。独立进程峰值读数和 `ARCHIVE_LIMIT_EXCEEDED` 共享预算断言见 [RUN.md](assets/27-archive/macos-v1/RUN.md)。
 
 测试命令在仓库根执行。Runtime 测试设定 `XIAO_ARCHIVE_PYTHON`，驱动原生测试使用本机 LLVM 和本批 release Runtime，由 `XIAO_RUNTIME_LIBRARY` 指定静态库。
 
@@ -155,7 +170,7 @@ plain/table 的八份公共产物及两份源码夹具与生成器 34 基线逐�
 | `cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check` | Windows 与 WSL 退出 0 |
 | `git diff --check` | 退出 0，另用临时索引覆盖含未跟踪文件的全部 101 个变更路径 |
 
-门禁使用 Bun 1.4.5 和离线 Cargo 物料。两份 `Cargo.lock` 相对 `db62edad` 各只新增一行 `xiao-runtime → tar` 依赖边。双锁检查把预期内容载入 worktree 内的临时 Git 索引，两端 Cargo 检查前后的锁文件 SHA-256 一致。文档覆盖率为公共 API 100%（7,103/7,103），总体 90.25%（16,212/17,964）。`stdlib.archive` 在 registry 中登记为 `draft`，登记路径及 DevDocs、UseDocs、stdlib 索引均已核对。 [模块登记](../module-registry.json) · [门禁脚本](../../package.json)
+门禁使用 Bun 1.4.5 和离线 Cargo 物料。两份 `Cargo.lock` 相对 `db62edad` 各只新增一行 `xiao-runtime → tar` 依赖边。双锁检查把预期内容载入 worktree 内的临时 Git 索引，两端 Cargo 检查前后的锁文件 SHA-256 一致。文档覆盖率为公共 API 100%（7,103/7,103），总体 90.25%（16,212/17,964）。`stdlib.archive` 现已在 registry 登记为 `verified`，登记路径及 DevDocs、UseDocs、stdlib 索引均已核对。 [模块登记](../module-registry.json) · [门禁脚本](../../package.json)
 
 ### 27-ARCHIVE-HARDENING 收口
 
@@ -167,7 +182,7 @@ plain/table 的八份公共产物及两份源码夹具与生成器 34 基线逐�
 - **静态组件与跨代载体**：新增归档六个 Runtime 符号到 `archive` 组件的映射与“已声明组件未观察到”拒绝测试；新增原生元数据要求校验（带 `filesystem` 能力的产物要求生成器 35 与 ABI 1.26，旧代/旧 ABI 报 `X17-XAR-007`，无文件系统能力的生成器 34 载体仍接受）；扩充载体的错误指纹矩阵（错误归档指纹、正确与错误指纹并存、缺能力声明均拒绝）。
 - **Python 互操作扩展**：夹具新增空 USTAR/ZIP、嵌套目录与 USTAR `prefix/name` 拆分、Unicode、Store/Deflate 混合与额外字段/注释、仅 Store 样本；Runtime 测试读取全部夹具并核对内存/文件模式；Python `tarfile`/`zipfile` 反向核对 Runtime 的 USTAR 与 ZIP（嵌套、长前缀、Unicode、空目录/空文件、确定性重复写出）。
 - **64 MiB RSS 与进程预算**：新增独立测量用例与子进程预算用例；测量方法、原始读数与增量见下表。
-- **macOS 可复现入口**：新增 `.github/workflows/archive-macos.yml`（`macos-15` 手动触发）与 `tools/gates/archive_macos.py`，输出 `summary.json`、`checklist.json` 与逐项日志；未运行项在清单中记为 `not_run`，不伪造平台结果。运行清单：版本与宿主身份、Runtime 归档筛选（含 RSS）、独立 RSS/进程预算、`26_archive`、归档静态组件测试、Python 夹具确定性重建、LLVM 可用时的 release Runtime 构建与 O0/O3 原生矩阵。工作流固定 Rust 1.96.0，先 `cargo fetch --locked` 再离线执行；脚本默认同样固定工具链。
+- **macOS 可复现入口**：新增 `.github/workflows/archive-macos.yml`（`macos-15` 手动触发）与 `tools/gates/archive_macos.py`，输出 `summary.json`、`checklist.json` 与逐项日志；未运行项在清单中记为 `not_run`，不伪造平台结果。run `53137724913` attempt `2` 已将全部通过项和原生 O0/O3 日志归档到 [macos-v1](assets/27-archive/macos-v1/README.md)。运行清单：版本与宿主身份、Runtime 归档筛选（含 RSS）、独立 RSS/进程预算、`26_archive`、归档静态组件测试、Python 夹具确定性重建、LLVM 可用时的 release Runtime 构建与 O0/O3 原生矩阵。工作流固定 Rust 1.96.0，先 `cargo fetch --locked` 再离线执行；脚本默认同样固定工具链。
 
 #### 实测结果（Windows x64 MSVC）
 
@@ -218,13 +233,15 @@ WSL 未安装 Bun，因此 `bun run check` 只在 Windows 执行；WSL 以 Cargo
 
 说明：首次 `bun run check` 暴露新增测试中的 `clippy::needless_borrows_for_generic_args` 与 `vectors.rs` 结构字段缺文档；修正后重跑通过。
 
-#### 安全审阅自查记录（非独立签收）
+#### 安全审阅与独立复审签收
+
+`27-archive-review --skip-native` 的 `accept_draft` 复核已关闭 Fatal 清理和 VM `027` 清理映射问题，复核了错误、限额、RSS、故障、跨代和安全边界。独立安全审阅由 Claude 子 Agent 完成，发现的一项产品缺陷已修复，没有未修复的高危或中危项。以下自查清单保留为实现过程记录。
 
 自查覆盖：路径穿越与绝对/盘符/UNC/设备名/控制字符、重复与 NFC/完全默认折叠等价冲突、文件占据父目录、符号链接与 Windows 重解析点、目录/设备/FIFO/链接条目、ZIP EOCD 伪签名与重叠/空洞/越界区间、整数溢出与 32/64 位字段边界、截断尾随、Deflate 回溯/无效块/截断/尾随、zip bomb 与实产展开预算、展开比、无界分配（`try_reserve`/上限预检/固定栈 scratch）、`unwrap`/`expect`/`unreachable` 可达性、临时文件残留与原子不覆盖发布、错误文本泄露（固定消息与脱敏宿主错误，不回显原始名称/路径/自定义文本）。
 
 - 发现并修复：Fatal 主错误丢失清理诊断（已在上方修复并回归）；测试代码自身的问题（非法字节转义、错误的 Fatal 常量、子进程输出检查位置）已修正。独立复审发现并修复 VM 并发 027 取消丢弃清理 suppressed 的缺陷，另修正了 macOS 工作流的 Rust 1.96.0 固定与 `cargo fetch --locked` 步骤、资源表中两处与实现不符的描述，并补充宿主路径/写端名称/USTAR 条目数/Deflate 写端超限边界；未发现其他产品安全缺陷。
-- 未发现新的产品缺陷；未进行覆盖率引导模糊测试或独立第三方安全审阅，现有随机/变异测试为固定种子、离线、确定性、耗时可控。
-- 残余风险：`zlib-rs`/`miniz_oxide` 后端异常路径仅按受控样本验证；持久删除失败时暂存项可能残留（已附诊断，依赖宿主恢复）；文件期限在检查点观测、阻塞系统调用依赖宿主返回；macOS `renameatx_np` 与 APFS 语义待实际运行。
+- 未进行覆盖率引导模糊测试；现有随机/变异测试为固定种子、离线、确定性、耗时可控。独立复审没有发现新的未修复产品缺陷。
+- 残余风险：`zlib-rs`/`miniz_oxide` 后端异常路径仅按受控样本验证；持久删除失败时暂存项可能残留（已附诊断，依赖宿主恢复）；文件期限在检查点观测、阻塞系统调用依赖宿主返回；macOS `renameatx_np` 与 APFS 语义已在本次 runner 实跑，但仍受宿主文件系统行为约束。
 
 #### 三平台与 registry 状态
 
@@ -232,14 +249,13 @@ WSL 未安装 Bun，因此 `bun run check` 只在 Windows 执行；WSL 以 Cargo
 | --- | --- | --- |
 | Windows x64 MSVC | 上述 Runtime 44 项、`26_archive` 5 项、静态组件测试、夹具 9/9、独立 RSS 与预算、门禁 | 已实跑通过 |
 | Linux x64 GNU（WSL） | Runtime 45 项、`26_archive` 5 项、夹具 9/9、独立 RSS 与预算 | 已实跑通过 |
-| macOS ARM64 | 本机无法运行；已提供 `.github/workflows/archive-macos.yml` + `tools/gates/archive_macos.py`，清单输出至 artifact | **未运行（待 dispatch）** |
-| 独立安全审阅 | 实现者自查与本轮独立复审安全视角检查（修复 VM 027 清理映射，无其他产品安全缺陷）；正式独立签收仍缺 | **待签收** |
+| macOS ARM64 | run `53137724913` attempt `2`，Runtime 45 项、`26_archive` 5 项、显式 O0/O3 1 项、codegen 1 项、夹具 9/9、独立 RSS 与预算 | 已实跑通过，[artifact 证据](assets/27-archive/macos-v1/README.md) |
+| 独立安全审阅 | Claude 子 Agent 完成独立审阅，修复 1 项产品缺陷，无未修复高危/中危 | 已签收 |
 
-结论：`docs/module-registry.json` 中 `stdlib.archive` 继续登记为 `draft`；距 `verified` 还缺 macOS ARM64 实跑（workflow 产物）与独立安全审阅签收（以及可选的 Windows/WSL 原生 O0/O3 重跑）。不修改旧错误码、ABI 1.26、生成器 35、intrinsic 262–267 或历史证据字节。
+结论：`docs/module-registry.json` 中 `stdlib.archive` 已登记为 `verified`。Windows 44、WSL 45、macOS 45 的 Runtime 证据、macOS 原生 O0/O3、静态组件、RSS 与夹具清单已入库，ARCHIVE 错误身份和资源限额冻结文本保持不变。未修改旧错误码、ABI 1.26、生成器 35、intrinsic 262–267 或历史证据字节。
 
 ## 剩余缺口
 
-- macOS ARM64 的构建、文件发布语义、VM/原生矩阵与独立生成器 35 冻结产物：需 dispatch `.github/workflows/archive-macos.yml` 并归档 `summary.json`/`checklist.json`（LLVM 可用时含 O0/O3）。
-- 独立安全审阅签收；覆盖引导或更大规模模糊测试不在本轮范围。
-- 携带密码、HTTP 或数据库依赖指纹的历史载体、缺静态组件的跨代原生矩阵，以及后续批次的 `label_fhook_native` 原生冻结基线。
-- 宿主持续拒绝删除时暂存项残留；文件期限在检查点观测，阻塞系统调用依赖宿主返回。
+- 覆盖率引导 fuzz 和更大规模模糊测试不在本轮范围，现有变异与属性测试使用固定种子。
+- 携带密码、HTTP 或数据库依赖指纹的历史载体矩阵、缺静态组件的跨代原生矩阵，以及后续批次的 `label_fhook_native` 原生冻结基线仍未补齐。
+- `zlib-rs`/`miniz_oxide` 后端异常路径仅按受控样本验证。宿主持续拒绝删除时暂存项可能残留，文件期限只在检查点观测，阻塞系统调用的完成时机仍依赖宿主返回。
