@@ -36,7 +36,7 @@ Windows MSVC 内核实测 `sqlite_source_id()` 为 `2026-06-03 19:12:13 d6e03d8c
 - 支持私有 `:memory:` 和可信本地目录中的普通文件。拒绝 URI、父目录跳转、UNC、设备名、可识别的链接和重解析点。文件打开使用 `NOFOLLOW` 并复核实际模式。加载 schema 前，通过 SQLite 已持有的文件句柄检查文件头并拒绝 WAL。Unix 新建权限为 `0600`，Windows 按父目录继承 ACL。写打开失败后可能留有新建的空文件。
 - 应用用匿名 `?` 绑定外部值。SQLite 尾指针确认单条语句，应用语句使用 `SQLITE_PREPARE_NO_VTAB`，authorizer 在 prepare 和 step 期间拒绝未获准操作。连接开启 defensive、外键和内存临时存储，关闭可信 schema、触发器、视图、注释和双引号字符串。拒绝用户 PRAGMA、ATTACH 和扩展加载。
 - 逻辑 prepare 持有模板和绑定，执行时重新准备。VM 与 ABI 检查请求归属。显式事务用内部保存点撤销部分执行的失败写入，SQLite 自动回滚后失效对应事务和语句。提交遇 `DB_BUSY` 且事务仍活动时可以重试提交。连接关闭或释放时回滚并撤销语句。查询一次物化并按列位置读取。SQLite progress handler 可协作中断，锁等待上限 250 ms。
-- 27-DB-HOST 在 Rust 宿主接口提供私有内存/文件池、租约归还、目标与内存账本。现有 Xiao 入口继续使用 ABI 1.26，池 intrinsic、原生 C 堆计费与强中断 VFS 待接线。文件受信目录与同步 I/O 边界见 [27-DB-HOST 契约](27-db-host-contract.md)。
+- 27-DB-HOST 在 Rust 宿主接口提供私有内存/文件池、租约归还、目标与内存账本。SQLite 现已接入 pool_open、pool_attach、acquire、acquire_proxy、pool_borrow、pool_borrow_proxy、pool_return、pool_close 宿主面，用户保存点通过现有 tx_prepare/exec 通路提供受限包装并在事务内维护最多 8 层的栈顶状态。保存点包装沿用现有 intrinsic，因此 Xiao 侧使用受限名称包装，不新增研究稿中的令牌 intrinsic。连接打开和执行会观测 SQLite C 堆、页缓存、语句状态与 journal sidecar，并把增长计入请求账本。ABI 1.26、intrinsic 179–209 和强中断 VFS 入口保持不变。文件受信目录与同步 I/O 边界见 [27-DB-HOST 契约](27-db-host-contract.md)。
 
 ## 本地验证命令
 

@@ -13,9 +13,9 @@ use rusqlite::{Connection, ErrorCode, OpenFlags, PrepFlags, Statement};
 use xiao_runtime::{RuntimeCancellation, RuntimeError, RuntimeErrorKind, RuntimeResult};
 use xiao_runtime_abi::native_control::Interruption;
 use xiao_runtime_db::{
-    CHECK_BYTES, Checkpoints, ConnectionPermit, Error, FileIdentity, FileMode, LeaseControl,
-    MAX_COLUMNS, MAX_PARAMS, MAX_RESULT, MAX_ROWS, MAX_SQL, MAX_VALUE, Memory, Output,
-    ResultLimits, Rows, Target, Value, write_outcome,
+    CHECK_BYTES, Checkpoints, ConnectionPermit, Driver, Error, FileIdentity, FileMode,
+    LeaseControl, MAX_COLUMNS, MAX_PARAMS, MAX_RESULT, MAX_ROWS, MAX_SQL, MAX_VALUE, Memory,
+    Output, ResultLimits, Rows, Target, Value, write_outcome,
 };
 
 /// Disable virtual tables for caller-supplied SQL preparation.
@@ -162,8 +162,116 @@ fn single_statement<'sql>(conn: &Connection, sql: &'sql str) -> RuntimeResult<&'
 pub(super) struct Database {
     conn: Connection,
     busy: Box<RefCell<Option<Busy>>>,
+    accounting: RefCell<CAccounting>,
     readonly: bool,
     file: Option<(PathBuf, FileIdentity)>,
+}
+
+/// Conservative accounting for SQLite-owned heap, cache, statement and journal storage.
+/// SQLite exposes the first three through status counters. Journal files are charged from
+/// their observed sidecar sizes while the connection keeps the trusted path alive.
+struct CAccounting {
+    memory: Option<Memory>,
+    baseline: usize,
+    charged: usize,
+}
+
+impl CAccounting {
+    /// Start from the process-wide SQLite heap watermark before this connection's allocations.
+    fn new(memory: Option<Memory>, baseline: usize) -> Self {
+        Self {
+            memory,
+            baseline,
+            charged: 0,
+        }
+    }
+
+    /// Refresh the hard charge without trusting a single transient SQLite counter.
+    fn refresh(&mut self, conn: &Connection, file: Option<&Path>) -> RuntimeResult<()> {
+        let heap = sqlite_heap_used().saturating_sub(self.baseline);
+        let cache = db_status(conn, ffi::SQLITE_DBSTATUS_CACHE_USED)?;
+        let statements = db_status(conn, ffi::SQLITE_DBSTATUS_STMT_USED)?;
+        let journal = file.map_or(Ok(0), journal_bytes)?;
+        // Heap status includes cache and statement allocations. Use the larger observed
+        // component total, then add sidecar bytes which are outside SQLite's heap.
+        let components = cache.checked_add(statements).ok_or(Error::Limit)?;
+        let total = heap
+            .max(components)
+            .checked_add(journal)
+            .ok_or(Error::Limit)?;
+        if total > self.charged {
+            if let Some(memory) = &mut self.memory {
+                memory.grow(total - self.charged)?;
+            }
+            self.charged = total;
+        }
+        Ok(())
+    }
+}
+
+/// Read SQLite's process-wide heap counter without changing the high-water mark.
+fn sqlite_heap_used() -> usize {
+    let mut current = 0_i64;
+    let mut highwater = 0_i64;
+    // SAFETY: SQLite writes two scalar counters to valid local pointers.
+    let rc = unsafe {
+        ffi::sqlite3_status64(
+            ffi::SQLITE_STATUS_MEMORY_USED,
+            &raw mut current,
+            &raw mut highwater,
+            0,
+        )
+    };
+    (rc == ffi::SQLITE_OK)
+        .then_some(current)
+        .and_then(|value| usize::try_from(value).ok())
+        .unwrap_or(0)
+}
+
+/// Read one per-connection SQLite status counter.
+fn db_status(conn: &Connection, status: i32) -> RuntimeResult<usize> {
+    let mut current = 0_i32;
+    let mut highwater = 0_i32;
+    // SAFETY: the live connection and local output pointers are valid for this call.
+    let rc = unsafe {
+        ffi::sqlite3_db_status(
+            conn.handle(),
+            status,
+            &raw mut current,
+            &raw mut highwater,
+            0,
+        )
+    };
+    if rc != ffi::SQLITE_OK {
+        return Err(Error::Internal.into());
+    }
+    usize::try_from(current).map_err(|_| Error::Internal.into())
+}
+
+/// Sum rollback journal sidecars without following a path outside the trusted parent.
+fn journal_bytes(path: &Path) -> RuntimeResult<usize> {
+    ["-journal", "-wal", "-shm"]
+        .into_iter()
+        .filter_map(|suffix| {
+            let mut sidecar = path.as_os_str().to_os_string();
+            sidecar.push(suffix);
+            let metadata = std::fs::symlink_metadata(PathBuf::from(sidecar))
+                .ok()
+                .filter(|meta| {
+                    #[cfg(windows)]
+                    {
+                        use std::os::windows::fs::MetadataExt;
+                        if meta.file_attributes() & 0x400 != 0 {
+                            return false;
+                        }
+                    }
+                    meta.is_file()
+                });
+            metadata.and_then(|meta| usize::try_from(meta.len()).ok())
+        })
+        .try_fold(0usize, |total, size| {
+            total.checked_add(size).ok_or_else(|| Error::Limit.into())
+        })
 }
 
 /// Per-operation lock wait allowance, shared by all SQLite busy callback invocations.
@@ -260,49 +368,92 @@ impl Database {
     }
 
     /// Open a private in-memory or preflighted file database and configure defensive limits before use.
+    #[allow(dead_code)]
     pub fn open(
         path: &str,
         mode: &str,
         permit: &mut ConnectionPermit,
         budget: &Budget,
     ) -> RuntimeResult<Self> {
+        let memory = permit.memory(Driver::Sqlite);
+        Self::open_accounted(path, mode, permit, memory, budget)
+    }
+
+    /// Open a connection with an explicit request-scoped SQLite C-memory ledger.
+    pub fn open_accounted(
+        path: &str,
+        mode: &str,
+        permit: &mut ConnectionPermit,
+        memory: Memory,
+        budget: &Budget,
+    ) -> RuntimeResult<Self> {
         if path == ":memory:" {
             if !matches!(mode, "memory" | "create" | "rwc") {
                 return Err(Error::Invalid.into());
             }
-            Self::open_memory(budget)
+            Self::open_memory_accounted(budget, memory)
         } else {
-            Self::open_file(path, Self::mode(mode)?, permit, budget)
+            Self::open_file_accounted(path, Self::mode(mode)?, permit, memory, budget)
         }
     }
 
     /// Open a private SQLite database that exists only for this physical session.
+    #[allow(dead_code)]
     pub fn open_memory(budget: &Budget) -> RuntimeResult<Self> {
+        Self::open_memory_inner(budget, None)
+    }
+
+    /// Open an in-memory database with request-scoped C allocation accounting.
+    pub fn open_memory_accounted(budget: &Budget, memory: Memory) -> RuntimeResult<Self> {
+        Self::open_memory_inner(budget, Some(memory))
+    }
+
+    fn open_memory_inner(budget: &Budget, memory: Option<Memory>) -> RuntimeResult<Self> {
         budget.check()?;
+        let baseline = sqlite_heap_used();
         let flags = OpenFlags::SQLITE_OPEN_PRIVATE_CACHE
             | OpenFlags::SQLITE_OPEN_NO_MUTEX
             | OpenFlags::SQLITE_OPEN_READ_WRITE
             | OpenFlags::SQLITE_OPEN_CREATE;
         let conn = Connection::open_in_memory_with_flags(flags).map_err(classify)?;
-        Self::configure(conn, false, None, budget)
+        Self::configure(conn, false, None, memory, baseline, budget)
     }
 
     /// Pin the file identity before SQLite opens it and confirm that it still matches after open.
+    #[allow(dead_code)]
     pub fn open_file(
         path: &str,
         mode: FileMode,
         permit: &mut ConnectionPermit,
         budget: &Budget,
     ) -> RuntimeResult<Self> {
+        let memory = permit.memory(Driver::Sqlite);
+        Self::open_file_accounted(path, mode, permit, memory, budget)
+    }
+
+    /// Open a file database with request-scoped C allocation accounting.
+    pub fn open_file_accounted(
+        path: &str,
+        mode: FileMode,
+        permit: &mut ConnectionPermit,
+        memory: Memory,
+        budget: &Budget,
+    ) -> RuntimeResult<Self> {
         budget.check()?;
         let readonly = mode == FileMode::ReadOnly;
-        let path = super::path::file(
+        let opened = super::path::file(
             path,
             mode == FileMode::Create && permit.target().is_none(),
             readonly,
         )?;
+        let path = opened.path;
         let identity = super::path::identity(&path)?;
-        permit.pin(Target::SqliteFile(identity))?;
+        if let Err(error) = permit.pin(Target::SqliteFile(identity)) {
+            if opened.created {
+                let _ = std::fs::remove_file(&path);
+            }
+            return Err(error.into());
+        }
         budget.check()?;
         let access = if readonly {
             OpenFlags::SQLITE_OPEN_READ_ONLY
@@ -313,12 +464,20 @@ impl Database {
             | OpenFlags::SQLITE_OPEN_PRIVATE_CACHE
             | OpenFlags::SQLITE_OPEN_NO_MUTEX
             | OpenFlags::SQLITE_OPEN_NOFOLLOW;
+        let baseline = sqlite_heap_used();
         let conn = Connection::open_with_flags(&path, flags).map_err(classify)?;
         if opened_identity(&conn, &path)? != identity {
             return Err(Error::TargetDenied.into());
         }
         check_header(&conn)?;
-        Self::configure(conn, readonly, Some((path, identity)), budget)
+        Self::configure(
+            conn,
+            readonly,
+            Some((path, identity)),
+            Some(memory),
+            baseline,
+            budget,
+        )
     }
 
     /// Set and read back the native limits before preparing application SQL.
@@ -326,6 +485,8 @@ impl Database {
         conn: Connection,
         readonly: bool,
         file: Option<(PathBuf, FileIdentity)>,
+        memory: Option<Memory>,
+        baseline: usize,
         budget: &Budget,
     ) -> RuntimeResult<Self> {
         if conn.is_readonly("main").map_err(classify)? != readonly {
@@ -367,6 +528,7 @@ impl Database {
         let db = Self {
             conn,
             busy: Box::new(RefCell::new(None)),
+            accounting: RefCell::new(CAccounting::new(memory, baseline)),
             readonly,
             file,
         };
@@ -382,6 +544,7 @@ impl Database {
         if rc != ffi::SQLITE_OK {
             return Err(Error::Internal.into());
         }
+        db.refresh_accounting()?;
         db.start(budget)?;
         db.internal("PRAGMA temp_store=MEMORY; PRAGMA mmap_size=0; PRAGMA cache_size=-2048;")?;
         if readonly {
@@ -412,12 +575,14 @@ impl Database {
         let ping = db.ping();
         budget.check()?;
         ping?;
+        db.refresh_accounting()?;
         Ok(db)
     }
 
     /// Check the operation budget, cap lock waits and install its cancellation and deadline hook.
     pub fn start(&self, budget: &Budget) -> RuntimeResult<()> {
         budget.check()?;
+        self.refresh_accounting()?;
         self.busy.replace(Some(Busy {
             budget: budget.clone(),
             left: Duration::from_millis(250),
@@ -426,6 +591,12 @@ impl Database {
         self.conn
             .progress_handler(1000, Some(move || budget.check().is_err()))
             .map_err(classify)
+    }
+
+    /// Refresh request-scoped charges after a SQLite operation or before a new one starts.
+    pub fn refresh_accounting(&self) -> RuntimeResult<()> {
+        let file = self.file.as_ref().map(|(path, _)| path.as_path());
+        self.accounting.borrow_mut().refresh(&self.conn, file)
     }
 
     /// Probe the main schema with a driver-owned read to verify the database is usable.
@@ -444,7 +615,8 @@ impl Database {
     pub fn validate(&self) -> RuntimeResult<()> {
         if let Some((path, identity)) = &self.file {
             let path =
-                super::path::file(path.to_str().ok_or(Error::Internal)?, false, self.readonly)?;
+                super::path::file(path.to_str().ok_or(Error::Internal)?, false, self.readonly)?
+                    .path;
             if super::path::identity(&path)? != *identity {
                 return Err(Error::TargetDenied.into());
             }
@@ -526,18 +698,20 @@ impl Database {
             .unwrap_or("");
         let ddl = keyword.eq_ignore_ascii_case("create");
         let query = keyword.eq_ignore_ascii_case("select");
+        let savepoint = savepoint_statement(sql);
         if !ddl
             && !query
             && !["insert", "update", "delete"]
                 .iter()
                 .any(|word| keyword.eq_ignore_ascii_case(word))
+            && !savepoint
         {
             return Err(Error::Unsupported.into());
         }
         if self.readonly && !query {
             return Err(Error::ReadOnly.into());
         }
-        let _authorizer = UserAuthorizer::install(&self.conn, ddl)?;
+        let _authorizer = UserAuthorizer::install(&self.conn, ddl, savepoint)?;
         {
             // The wrapper would prepare a nonempty tail with different flags.
             let sql = single_statement(&self.conn, sql)?;
@@ -567,8 +741,9 @@ impl Database {
         budget: &Budget,
         memory: &mut Memory,
     ) -> RuntimeResult<Output> {
-        let own_tx = !query && self.is_autocommit();
-        if !query {
+        let user_savepoint = !query && savepoint_statement(sql);
+        let own_tx = !query && !user_savepoint && self.is_autocommit();
+        if !query && !user_savepoint {
             self.internal(if own_tx {
                 "BEGIN DEFERRED"
             } else {
@@ -603,7 +778,7 @@ impl Database {
             })
             .and_then(|out| {
                 budget.check()?;
-                if !query {
+                if !query && !user_savepoint {
                     if own_tx {
                         self.commit(budget)?;
                     } else {
@@ -612,8 +787,21 @@ impl Database {
                 }
                 Ok(out)
             });
+        let result = match (result, self.refresh_accounting()) {
+            (Err(mut primary), Err(accounting)) => {
+                primary.push_suppressed(accounting);
+                Err(primary)
+            }
+            (Ok(_), Err(accounting)) if !query => {
+                let mut unknown = RuntimeError::from(write_outcome(true, false, Error::Io));
+                unknown.push_suppressed(accounting);
+                Err(unknown)
+            }
+            (Ok(_), Err(accounting)) => Err(accounting),
+            (result, Ok(())) => result,
+        };
         match result {
-            Err(mut error) if !query && !self.is_autocommit() => {
+            Err(mut error) if !query && !user_savepoint && !self.is_autocommit() => {
                 if let Err(cleanup) = self.undo(if own_tx {
                     "ROLLBACK"
                 } else {
@@ -659,8 +847,10 @@ struct UserAuthorizer<'a>(&'a Connection);
 
 impl<'a> UserAuthorizer<'a> {
     /// Use an opaque flag so SQLite does not borrow Rust data between callbacks.
-    fn install(connection: &'a Connection, ddl: bool) -> RuntimeResult<Self> {
-        let flag = std::ptr::without_provenance_mut::<c_void>(usize::from(ddl));
+    fn install(connection: &'a Connection, ddl: bool, savepoint: bool) -> RuntimeResult<Self> {
+        let flag = std::ptr::without_provenance_mut::<c_void>(
+            usize::from(ddl) | (usize::from(savepoint) << 1),
+        );
         // SAFETY: the connection is live and exclusively used by this call. SQLite
         // passes the opaque flag back without dereferencing it.
         let code =
@@ -691,7 +881,9 @@ unsafe extern "C" fn authorize(
 ) -> c_int {
     // SAFETY: SQLite supplies NUL-terminated argument strings or NULL for this callback.
     let bytes = |arg| unsafe { CStr::from_ptr(arg) }.to_bytes();
-    let ddl = !flag.is_null();
+    let flags = flag.addr();
+    let ddl = flags & 1 != 0;
+    let savepoint = flags & 2 != 0;
     let allow = accessor.is_null()
         && (database.is_null() || bytes(database) == b"main")
         && match action {
@@ -724,6 +916,7 @@ unsafe extern "C" fn authorize(
                         .iter()
                         .any(|name| bytes(second).eq_ignore_ascii_case(name))
             }
+            ffi::SQLITE_TRANSACTION | ffi::SQLITE_SAVEPOINT => savepoint,
             _ => false,
         };
     if allow {
@@ -731,6 +924,78 @@ unsafe extern "C" fn authorize(
     } else {
         ffi::SQLITE_DENY
     }
+}
+
+/// Classify the small, identifier-only savepoint language exposed by the standard library.
+#[derive(Clone, Copy)]
+pub(super) enum SavepointKind {
+    /// Create a nested savepoint.
+    Begin,
+    /// Roll back to the top savepoint while retaining it.
+    Rollback,
+    /// Release the top savepoint.
+    Release,
+}
+
+/// Recognize one savepoint operation and borrow its validated identifier.
+/// Quoted names, comments, and trailing statements remain rejected by the single-statement path.
+pub(super) fn savepoint_action(sql: &str) -> Option<(SavepointKind, &str)> {
+    let mut tokens = [None; 4];
+    let mut count = 0;
+    for token in sql.split_ascii_whitespace() {
+        if count == tokens.len() {
+            return None;
+        }
+        tokens[count] = Some(token);
+        count += 1;
+    }
+    let action = match (count, tokens) {
+        (2, [Some(keyword), Some(name), None, None])
+            if keyword.eq_ignore_ascii_case("savepoint") =>
+        {
+            Some((SavepointKind::Begin, name))
+        }
+        (2, [Some(keyword), Some(name), None, None]) if keyword.eq_ignore_ascii_case("release") => {
+            Some((SavepointKind::Release, name))
+        }
+        (3, [Some(keyword), Some(savepoint), Some(name), None])
+            if keyword.eq_ignore_ascii_case("release")
+                && savepoint.eq_ignore_ascii_case("savepoint") =>
+        {
+            Some((SavepointKind::Release, name))
+        }
+        (3, [Some(keyword), Some(to), Some(name), None])
+            if keyword.eq_ignore_ascii_case("rollback") && to.eq_ignore_ascii_case("to") =>
+        {
+            Some((SavepointKind::Rollback, name))
+        }
+        (4, [Some(keyword), Some(to), Some(savepoint), Some(name)])
+            if keyword.eq_ignore_ascii_case("rollback")
+                && to.eq_ignore_ascii_case("to")
+                && savepoint.eq_ignore_ascii_case("savepoint") =>
+        {
+            Some((SavepointKind::Rollback, name))
+        }
+        _ => None,
+    };
+    action.filter(|(_, name)| valid_savepoint_name(name))
+}
+
+/// Recognize a savepoint statement without exposing its operation to the SQL authorizer.
+fn savepoint_statement(sql: &str) -> bool {
+    savepoint_action(sql).is_some()
+}
+
+/// Keep savepoint names deterministic and separate from SQL expression syntax.
+fn valid_savepoint_name(name: &str) -> bool {
+    (1..=64).contains(&name.len())
+        && name
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+        && name
+            .as_bytes()
+            .first()
+            .is_some_and(|byte| byte.is_ascii_alphabetic() || *byte == b'_')
 }
 
 /// Copy rows and column labels into a detached snapshot within the runtime and result budgets.
@@ -873,5 +1138,23 @@ mod tests {
             db.execute("SELECT 1", &[], true, &budget, &mut memory)
                 .is_ok()
         );
+    }
+
+    #[test]
+    /// Charge observable SQLite-owned heap and connection status before the request publishes work.
+    fn c_memory_accounting_tracks_sqlite_status() {
+        let budget = Budget {
+            deadline: Instant::now() + Duration::from_secs(2),
+            root: None,
+            cancel: None,
+            lease: None,
+        };
+        let request = DbHost::global().request(0).unwrap();
+        let db = Database::open_memory_accounted(&budget, request.memory(Driver::Sqlite)).unwrap();
+        let initial = db.accounting.borrow().charged;
+        assert!(initial > 0);
+        db.internal("CREATE TABLE t(value TEXT)").unwrap();
+        db.refresh_accounting().unwrap();
+        assert!(db.accounting.borrow().charged >= initial);
     }
 }
