@@ -5,7 +5,7 @@
 从仓库根目录运行以下命令。
 
 ```sh
-bun run db:services verify
+bun run db:services verify -- bun tools/gates/db-services/smoke.mjs
 # 分步运行
 bun run db:services up
 bun run db:services check
@@ -14,10 +14,14 @@ bun run db:services down
 
 | 服务端点 | 夹具身份 |
 | --- | --- |
-| PostgreSQL `127.0.0.1:15432` | 数据库及用户 `xiao_fixture`，口令 `xiao_pg_fixture_password` |
-| MySQL `127.0.0.1:13306` | 数据库及用户 `xiao_fixture`，口令 `xiao_mysql_fixture_password` |
-| Redis `127.0.0.1:16379` | DB 0，单节点 RESP2，无认证 |
+| PostgreSQL 18.7 `127.0.0.1:15432` | 数据库及用户 `xiao_fixture`，口令 `xiao_pg_fixture_password` |
+| MySQL 8.4.13 `127.0.0.1:13306` | 数据库及用户 `xiao_fixture`，口令 `xiao_mysql_fixture_password` |
+| Redis 8.4.10 `127.0.0.1:16379` | DB 0，单节点 RESP2，无认证 |
 
-`verify -- <命令> [参数...]` 在探针通过后运行测试命令，退出时清理该工作树的容器、卷和网络。`verify --keep` 在成功时保留项目，便于诊断。`up` 和 `down` 均可重复执行，同一 Docker 主机上的这组端口供一个运行中的夹具使用。
+`verify` 通过 `up --wait-timeout 150` 等待服务就绪，检查版本及回环端口，然后运行 `--` 后的命令。失败时在 10 秒内尝试收集每容器末尾 80 行日志，随后清理该工作树的容器、卷和网络。`verify --keep` 在成功时保留项目，便于诊断。`up` 和 `down` 均可重复执行，同一 Docker 主机上的这组端口供一个运行中的夹具使用。
 
-[镜像标签与摘要、镜像站用法、CI 配置和实测记录](../../../docs/DevDocs/27-db-services.md)
+## CI 与驱动测试
+
+GitHub Actions 独立 Linux 作业按 DB 相关路径在 PR 和 `main` 推送时触发，也支持手动触发。作业复用 Compose 中的固定镜像摘要和上面的宿主 smoke，验证命令限时 6 分钟，失败或取消后另有 `down` 兜底步骤。[DB 服务工作流](../../../.github/workflows/db-services.yml)
+
+`verify --` 为子命令设置 `XIAO_DB_POSTGRES_DSN`、`XIAO_DB_MYSQL_DSN` 和 `XIAO_DB_REDIS_DSN`。当前 smoke 从宿主执行两条 `SELECT 1` 和一个 RESP2 `PING`。Xiao 真服务测试合入后可在同一入口运行，SQL TLS 测试使用调用方提供的 CA 文件和证书主机名。[镜像标签与摘要、连接变量、诊断和实测记录](../../../docs/DevDocs/27-db-services.md)
