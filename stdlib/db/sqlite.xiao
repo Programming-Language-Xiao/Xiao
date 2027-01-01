@@ -22,6 +22,24 @@ def rollback(SqliteTx tx, int ms) -> none
 def tx_close(SqliteTx tx, int ms) -> none
     db_sqlite_tx_close(tx, ms)
 
+def savepoint(SqliteTx tx, str name, int ms) -> none
+    stmt = tx_prepare(tx, "SAVEPOINT " + name, ms)
+    result = exec(stmt, ms)
+    stmt_close(stmt, 500)
+    result_close(result)
+
+def release_savepoint(SqliteTx tx, str name, int ms) -> none
+    stmt = tx_prepare(tx, "RELEASE SAVEPOINT " + name, ms)
+    result = exec(stmt, ms)
+    stmt_close(stmt, 500)
+    result_close(result)
+
+def rollback_to_savepoint(SqliteTx tx, str name, int ms) -> none
+    stmt = tx_prepare(tx, "ROLLBACK TO SAVEPOINT " + name, ms)
+    result = exec(stmt, ms)
+    stmt_close(stmt, 500)
+    result_close(result)
+
 def prepare(SqliteConn conn, str sql, int ms) -> SqliteStmt
     return db_sqlite_prepare(conn, sql, ms)
 

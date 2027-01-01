@@ -3,7 +3,7 @@
 mod frames;
 mod handshake;
 
-use std::net::{IpAddr, SocketAddr, TcpStream};
+use std::net::{IpAddr, SocketAddr};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
@@ -12,9 +12,9 @@ use xiao_runtime::component_support::host::websocket_key;
 use xiao_runtime::component_support::values::{Failure, Result, require_capability};
 use xiao_runtime::{RuntimeError, RuntimeValue};
 
-use super::{
-    Active, CONNECT_TIME, HttpClient, HttpRuntime, RESPONSE_HEAD_TIME, WRITE_TIME, dns, pool,
-};
+use super::pool::CONNECTION_LIFE;
+use super::transport::Flow;
+use super::{Active, CONNECT_TIME, HttpClient, HttpRuntime, dns, pool};
 use crate::http::budget::{Budget, DRAIN};
 use crate::http::host::{self, Wait};
 use crate::http::limits::{
@@ -57,11 +57,12 @@ impl Drop for Opening {
 
 /// 连接持有全部预约。先析构流，再归还内存、描述符和主机额度。
 pub(super) struct Socket {
-    stream: TcpStream,
+    stream: Flow,
     pending: Vec<u8>,
     pos: usize,
     message: Vec<u8>,
     fragments: usize,
+    until: Option<Instant>,
     _memory: Memory,
     _socket: Sockets,
     _host: ConnectionSlot,
@@ -83,6 +84,16 @@ fn timeout(ms: i64) -> xiao_runtime::RuntimeResult<Duration> {
     Ok(Duration::from_millis(ms as u64))
 }
 
+/// 明文沿用 WebSocket 的 network|crypto，WSS 追加 B7 所需的时钟能力。
+fn require_websocket_capability(mask: u64, tls: bool) -> xiao_runtime::RuntimeResult<()> {
+    let required = if tls {
+        Capability::NetworkClockAndCrypto
+    } else {
+        Capability::NetworkAndCrypto
+    };
+    require_capability(mask, required)
+}
+
 impl HttpRuntime {
     /// 通过授权和资源预检后，在数值地址上完成握手并发布句柄。
     pub(crate) fn ws_connect<C>(
@@ -94,7 +105,7 @@ impl HttpRuntime {
     ) -> Result<HttpClient, C> {
         let start = Instant::now();
         self.check_owner(self.owner)?;
-        require_capability(mask, Capability::NetworkAndCrypto)?;
+        require_websocket_capability(mask, url.strip_prefix("wss://").is_some())?;
         checkpoint(&mut run)?;
         let live = || !self.drain.started();
         let mut budget = Budget::new(run, start, timeout(ms)?, Some(&self.drain.deadline), &live);
@@ -134,12 +145,32 @@ impl HttpRuntime {
                 Err(Failure::Runtime(error)) if error.code() == "HTTP_CONNECT_FAILED" => continue,
                 Err(error) => return Err(error),
             };
+            let until = target
+                .origin
+                .scheme
+                .tls()
+                .then(|| Instant::now() + CONNECTION_LIFE);
+            budget.connection(until);
+            let mut flow = Flow::new(stream);
+            if target.origin.scheme.tls() {
+                budget.phase(super::TLS_TIME, true)?;
+                flow.handshake(
+                    target.origin,
+                    &self.clock,
+                    mask,
+                    &wait,
+                    &mut budget,
+                    #[cfg(any(test, feature = "b8-evidence"))]
+                    self.tls_roots.as_ref(),
+                )?;
+            }
             let mut ws = Socket {
-                stream,
+                stream: flow,
                 pending: allocate(protocol::HEAD)?,
                 pos: 0,
                 message: allocate(frames::MESSAGE + 1)?,
                 fragments: 0,
+                until,
                 _memory: memory,
                 _socket: socket,
                 _host: host,
@@ -163,7 +194,12 @@ impl HttpRuntime {
         let start = Instant::now();
         let id = client.0;
         self.check_owner(id.owner)?;
-        require_capability(mask, Capability::NetworkAndCrypto)?;
+        let tls = self.clients.borrow()[id.index]
+            .as_ref()
+            .filter(|client| client.generation == id.generation)
+            .and_then(|client| client.websocket.as_ref())
+            .is_some_and(|socket| socket.stream.encrypted());
+        require_websocket_capability(mask, tls)?;
         let close = matches!(action, WsAction::Close);
         let _active = {
             // 检查点可重入，必须在首次回调前占用本代句柄。
@@ -206,6 +242,14 @@ impl HttpRuntime {
         }
         let total = timeout(ms)?;
         let mut budget = Budget::new(run, start, total, Some(&self.drain.deadline), &live);
+        // WebSocket 独占连接沿用 B7 的绝对会话寿命，不能由每次调用续期。
+        if let Some(socket) = self.clients.borrow()[id.index]
+            .as_ref()
+            .filter(|c| c.generation == id.generation)
+            .and_then(|c| c.websocket.as_ref())
+        {
+            budget.connection(socket.until);
+        }
         // 先验应用参数；校验失败不消耗连接，控制中断则清退。
         let valid = match action {
             WsAction::Text(s) if s.len() > frames::MESSAGE => Err(Error::Limit.into()),
@@ -274,17 +318,27 @@ impl Socket {
             }
             WsAction::Receive => {
                 let mut control = [0; frames::CONTROL + 1];
-                let event = self.receive(&mut control, false, mask, &wait, budget)?;
-                let (value, memory) = output::body(event, &runtime.allocated, || budget.check())?;
+                let (value, memory, closed) = {
+                    let event = self.receive(&mut control, false, mask, &wait, budget)?;
+                    let closed = event[0] == 8;
+                    let (value, memory) =
+                        output::body(event, &runtime.allocated, || budget.check())?;
+                    (value, memory, closed)
+                };
+                if closed {
+                    budget.shorten(DRAIN);
+                    self.stream.drain(&wait, budget)?;
+                }
                 budget.check()?;
                 // 结果在外层提交检查点之后才移交给调用方。
-                return Ok((value, event[0] == 8, memory));
+                return Ok((value, closed, memory));
             }
             WsAction::Close => {
                 budget.shorten(DRAIN);
                 self.send(8, &1000u16.to_be_bytes(), mask, &wait, budget)?;
                 let mut control = [0; frames::CONTROL + 1];
                 self.receive(&mut control, true, mask, &wait, budget)?;
+                self.stream.drain(&wait, budget)?;
                 return Ok((RuntimeValue::None, true, None));
             }
         }

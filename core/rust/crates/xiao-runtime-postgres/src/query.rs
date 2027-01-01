@@ -1,11 +1,10 @@
 //! Named statements, binary scalar bindings and bounded, detached rows.
 use super::*;
 use wire::{Bytes, Reader, Wire, frame};
+use xiao_runtime_db::{DbRequest, Driver, Memory, Reservation, Resource};
 
 /// Byte budget for a detached result, including row and column storage.
 const MAX_RESULT: usize = 2 * 1024 * 1024;
-/// Process-wide cap on simultaneously live PostgreSQL result snapshots.
-static RESULTS: Quota<32> = Quota::new();
 /// Report missing, duplicate or invalid prepared-statement bindings.
 pub(crate) fn binding() -> RuntimeError {
     error("DB_BIND")
@@ -141,7 +140,7 @@ pub(crate) fn template(sql: &str, b: &mut Budget<'_>) -> Result<(&'static str, u
     Ok((verb, max))
 }
 
-#[derive(Clone, PartialEq)]
+#[derive(PartialEq)]
 /// Validated column label and wire metadata used to check the described portal.
 pub(crate) struct Column {
     /// UTF-8 label at this column position, preserving duplicate labels.
@@ -159,7 +158,13 @@ fn supported(oid: i32) -> Result<()> {
 }
 
 /// Decode a RowDescription or NoData reply and require the expected field format.
-fn description(tag: u8, data: &[u8], format: i16) -> Result<Vec<Column>> {
+fn description(
+    tag: u8,
+    data: &[u8],
+    format: i16,
+    memory: &mut Memory,
+    b: &mut Budget<'_>,
+) -> Result<Vec<Column>> {
     if tag == b'n' && data.is_empty() {
         return Ok(Vec::new());
     }
@@ -171,15 +176,18 @@ fn description(tag: u8, data: &[u8], format: i16) -> Result<Vec<Column>> {
     if count == 0 {
         return Err(protocol());
     }
+    memory
+        .grow_items(count, size_of::<Column>())
+        .map_err(admission_error)?;
     let mut columns = buffer(count)?;
     for _ in 0..count {
+        b.check()?;
         let name = r.cstr()?;
         if name.len() > 63 {
             return Err(limit());
         }
-        let name = std::str::from_utf8(name)
-            .map_err(|_| protocol())?
-            .to_owned();
+        memory.grow(name.len()).map_err(admission_error)?;
+        let name = copy_text(std::str::from_utf8(name).map_err(|_| protocol())?)?;
         let metadata: [u8; 16] = r.take(16)?.try_into().unwrap();
         let oid = Reader(&metadata[6..]).int()?;
         supported(oid)?;
@@ -206,6 +214,22 @@ pub(crate) fn copy_text(value: &str) -> Result<String> {
         .map_err(|_| allocation())?;
     text.push_str(value);
     Ok(text)
+}
+
+/// Copy a potentially large UTF-8 value under the current cancellation checkpoint.
+pub(crate) fn copy_text_checked(value: &str, b: &mut Budget<'_>) -> Result<String> {
+    let mut bytes = copy_bytes_checked(value.as_bytes(), b)?;
+    String::from_utf8(std::mem::take(&mut *bytes)).map_err(|_| protocol())
+}
+
+/// Copy a binary value with bounded chunks and erase partial output on interruption.
+fn copy_bytes_checked(value: &[u8], b: &mut Budget<'_>) -> Result<Bytes> {
+    let mut data = Bytes::new(buffer(value.len())?);
+    for chunk in value.chunks(4096) {
+        b.check()?;
+        data.extend_from_slice(chunk);
+    }
+    Ok(data)
 }
 
 /// Copy binary field data into fallibly allocated storage.
@@ -235,7 +259,7 @@ fn encode(mut cell: Cell, oid: i32) -> Result<Option<Bytes>> {
 }
 
 /// Decode a binary result cell with the width and range required by its server type.
-fn decode(oid: i32, bytes: &[u8]) -> Result<Cell> {
+fn decode(oid: i32, bytes: &[u8], b: &mut Budget<'_>) -> Result<Cell> {
     macro_rules! number {
         ($ty:ty) => {
             <$ty>::from_be_bytes(bytes.try_into().map_err(|_| protocol())?)
@@ -252,10 +276,11 @@ fn decode(oid: i32, bytes: &[u8]) -> Result<Cell> {
         23 => Cell::Int(number!(i32).into()),
         700 => Cell::Float(number!(f32).into()),
         701 => Cell::Float(number!(f64)),
-        25 | 1043 if !bytes.contains(&0) => Cell::Text(copy_text(
+        25 | 1043 if !bytes.contains(&0) => Cell::Text(copy_text_checked(
             std::str::from_utf8(bytes).map_err(|_| protocol())?,
+            b,
         )?),
-        17 => Cell::Bytes(copy_bytes(bytes)?),
+        17 => Cell::Bytes(std::mem::take(&mut *copy_bytes_checked(bytes, b)?)),
         _ => return Err(protocol()),
     };
     if matches!(cell,Cell::Float(v) if !v.is_finite()) {
@@ -272,33 +297,46 @@ pub(crate) struct Rows {
     pub affected: i64,
     cursor: RowCursor,
     remaining: usize,
-    _permit: Permit,
+    /// Shared request/process result-handle reservation.
+    _permit: Reservation,
+    /// Detached result storage charged until the result handle is released.
+    _memory: Memory,
 }
 
 impl Rows {
     /// Reserve a result slot and charge storage for the statement metadata and row capacity.
-    fn new(columns: &[Column]) -> Result<Self> {
-        let permit = RESULTS.reserve().ok_or_else(limit)?;
+    fn new(request: &DbRequest, columns: &[Column]) -> Result<Self> {
+        let permit = request
+            .reserve(Driver::Postgres, Resource::Result)
+            .map_err(admission_error)?;
+        let mut memory = request.memory(Driver::Postgres);
         let mut remaining = MAX_RESULT;
-        charge(
-            &mut remaining,
-            std::mem::size_of::<Self>() + MAX_ROWS * std::mem::size_of::<Vec<Cell>>(),
-        )?;
+        let base = std::mem::size_of::<Self>() + MAX_ROWS * std::mem::size_of::<Vec<Cell>>();
+        charge(&mut remaining, base)?;
+        memory.grow(base).map_err(admission_error)?;
         for col in columns {
-            charge(
-                &mut remaining,
-                std::mem::size_of::<Column>() + col.name.len(),
-            )?;
+            let cost = std::mem::size_of::<Column>() + col.name.len();
+            charge(&mut remaining, cost)?;
+            memory.grow(cost).map_err(admission_error)?;
+        }
+        let mut column_snapshot = buffer(columns.len())?;
+        for col in columns {
+            column_snapshot.push(Column {
+                name: copy_text(&col.name)?,
+                oid: col.oid,
+                metadata: col.metadata,
+            });
         }
         Ok(Self {
             data: RowSet {
-                columns: columns.to_vec(),
+                columns: column_snapshot,
                 rows: buffer(MAX_ROWS)?,
             },
             affected: -1,
             cursor: RowCursor::default(),
             remaining,
             _permit: permit,
+            _memory: memory,
         })
     }
     /// Advance to the next row and report whether it exists, staying exhausted after the last row.
@@ -326,10 +364,9 @@ impl Rows {
         if self.data.columns.is_empty() || r.count(MAX_COLUMNS)? != self.data.columns.len() {
             return Err(protocol());
         }
-        charge(
-            &mut self.remaining,
-            self.data.columns.len() * std::mem::size_of::<Cell>(),
-        )?;
+        let cells_cost = self.data.columns.len() * std::mem::size_of::<Cell>();
+        charge(&mut self.remaining, cells_cost)?;
+        self._memory.grow(cells_cost).map_err(admission_error)?;
         let mut row = buffer(self.data.columns.len())?;
         for col in &self.data.columns {
             b.check()?;
@@ -343,7 +380,8 @@ impl Rows {
                 return Err(limit());
             }
             charge(&mut self.remaining, n)?;
-            row.push(decode(col.oid, r.take(n)?)?);
+            self._memory.grow(n).map_err(admission_error)?;
+            row.push(decode(col.oid, r.take(n)?, b)?);
         }
         r.end()?;
         self.data.rows.push(row);
@@ -378,7 +416,13 @@ fn command(data: &[u8], verb: &str, rows: usize) -> Result<i64> {
 /// Parameter type and optional encoded binding, with an explicit representation for SQL NULL.
 struct Param {
     oid: i32,
-    value: Option<Option<Bytes>>,
+    value: Option<Bound>,
+}
+
+/// A value staged for Bind, including an explicit SQL NULL.
+struct Bound {
+    bytes: Option<Bytes>,
+    _memory: Memory,
 }
 /// Named server statement with validated metadata and a bounded set of staged parameters.
 pub(crate) struct Statement {
@@ -390,22 +434,33 @@ pub(crate) struct Statement {
     columns: Vec<Column>,
     params: Vec<Param>,
     remaining: usize,
+    _parameter: Option<Reservation>,
+    _metadata: Memory,
 }
 
 impl Statement {
     /// Validate SQL, prepare a named statement and check its parameter and result descriptions.
     pub fn prepare(w: &mut Wire, sql: &str, id: u64, b: &mut Budget<'_>) -> Result<Self> {
         let (verb, count) = template(sql, b)?;
+        let parameter = (count != 0)
+            .then(|| w.request.reserve(Driver::Postgres, Resource::Parameter))
+            .transpose()
+            .map_err(admission_error)?;
         let name = format!("s{id}\0");
-        let mut pkt = Bytes::new(buffer(sql.len() + 128)?);
-        frame(
-            &mut pkt,
-            b'P',
-            &[name.as_bytes(), sql.as_bytes(), b"\0\0\0"],
-        )?;
-        frame(&mut pkt, b'D', &[b"S", name.as_bytes()])?;
-        frame(&mut pkt, b'S', &[])?;
-        w.send(&pkt, w.ready, b)?;
+        {
+            let mut memory = w.request.memory(Driver::Postgres);
+            memory.grow(sql.len() + 128).map_err(admission_error)?;
+            let mut pkt = Bytes::new(buffer(sql.len() + 128)?);
+            frame(
+                &mut pkt,
+                b'P',
+                &[name.as_bytes(), sql.as_bytes(), b"\0\0\0"],
+                b,
+            )?;
+            frame(&mut pkt, b'D', &[b"S", name.as_bytes()], b)?;
+            frame(&mut pkt, b'S', &[], b)?;
+            w.send(&pkt, w.ready, b)?;
+        }
         w.empty(b'1', b)?;
         let result = (|| {
             let data = w.expect(b't', b)?;
@@ -413,6 +468,11 @@ impl Statement {
             if r.count(MAX_PARAMS)? != count {
                 return Err(binding());
             }
+            let mut metadata = w.request.memory(Driver::Postgres);
+            metadata.grow(name.capacity()).map_err(admission_error)?;
+            metadata
+                .grow_items(count, size_of::<Param>())
+                .map_err(admission_error)?;
             let mut params = buffer(count)?;
             for _ in 0..count {
                 let oid = r.int()?;
@@ -421,7 +481,7 @@ impl Statement {
             }
             r.end()?;
             let (tag, desc) = w.next(b)?;
-            let columns = description(tag, &desc, 0)?;
+            let columns = description(tag, &desc, 0, &mut metadata, b)?;
             w.synced(b)?;
             Ok(Self {
                 id,
@@ -430,6 +490,8 @@ impl Statement {
                 columns,
                 params,
                 remaining: MAX_BIND_BYTES,
+                _parameter: parameter,
+                _metadata: metadata,
             })
         })();
         if result.is_err() {
@@ -440,7 +502,12 @@ impl Statement {
     }
 
     /// Encode a one-based parameter against the server type OID and charge it to the remaining binding budget.
-    pub fn bind(&mut self, pos: i64, cell: impl FnOnce(usize) -> Result<Cell>) -> Result<()> {
+    pub fn bind(
+        &mut self,
+        request: &DbRequest,
+        pos: i64,
+        cell: impl FnOnce(usize, &mut Memory) -> Result<Cell>,
+    ) -> Result<()> {
         let p = self
             .params
             .get_mut(usize::try_from(pos).map_err(|_| binding())?.wrapping_sub(1))
@@ -448,10 +515,26 @@ impl Statement {
         if p.value.is_some() {
             return Err(binding());
         }
-        let bytes = encode(cell(self.remaining.min(MAX_VALUE))?, p.oid)?;
+        let mut memory = request.memory(Driver::Postgres);
+        let cell = cell(self.remaining.min(MAX_VALUE), &mut memory)?;
+        let scalar_bytes = match (&cell, p.oid) {
+            (Cell::Bool(_), 16) => 1,
+            (Cell::Int(_), 21) => 2,
+            (Cell::Int(_), 23) | (Cell::Float(_), 700) => 4,
+            (Cell::Int(_), 20) | (Cell::Float(_), 701) => 8,
+            _ => 0,
+        };
+        if scalar_bytes > self.remaining {
+            return Err(limit());
+        }
+        memory.grow(scalar_bytes).map_err(admission_error)?;
+        let bytes = encode(cell, p.oid)?;
         let n = bytes.as_ref().map_or(0, |v| v.len());
         charge(&mut self.remaining, n)?;
-        p.value = Some(bytes);
+        p.value = Some(Bound {
+            bytes,
+            _memory: memory,
+        });
         Ok(())
     }
 
@@ -464,39 +547,54 @@ impl Statement {
     }
 
     /// Bind and describe a binary portal, validate its shape and fully materialize the bounded result.
-    pub fn execute(&self, w: &mut Wire, query: bool, b: &mut Budget<'_>) -> Result<Rows> {
+    pub fn execute(
+        &self,
+        request: &DbRequest,
+        w: &mut Wire,
+        query: bool,
+        b: &mut Budget<'_>,
+    ) -> Result<Rows> {
         if query == self.columns.is_empty() {
             return Err(error("DB_RESULT_SHAPE"));
         }
-        let mut rows = Rows::new(&self.columns)?;
-        let mut args = Bytes::new(buffer(
-            MAX_BIND_BYTES - self.remaining + 4 * self.params.len() + 2,
-        )?);
-        args.extend_from_slice(&(self.params.len() as i16).to_be_bytes());
-        for p in &self.params {
-            let data = p.value.as_ref().ok_or_else(binding)?;
-            args.extend_from_slice(&data.as_ref().map_or(-1, |v| v.len() as i32).to_be_bytes());
-            if let Some(v) = data {
-                for chunk in v.chunks(4096) {
-                    b.check()?;
-                    args.extend_from_slice(chunk);
+        let mut rows = Rows::new(request, &self.columns)?;
+        {
+            let args_size = MAX_BIND_BYTES - self.remaining + 4 * self.params.len() + 2;
+            let mut memory = request.memory(Driver::Postgres);
+            memory
+                .grow(args_size + args_size + 128)
+                .map_err(admission_error)?;
+            let mut args = Bytes::new(buffer(args_size)?);
+            args.extend_from_slice(&(self.params.len() as i16).to_be_bytes());
+            for p in &self.params {
+                let data = &p.value.as_ref().ok_or_else(binding)?.bytes;
+                args.extend_from_slice(&data.as_ref().map_or(-1, |v| v.len() as i32).to_be_bytes());
+                if let Some(v) = data {
+                    for chunk in v.chunks(4096) {
+                        b.check()?;
+                        args.extend_from_slice(chunk);
+                    }
                 }
             }
+            let mut pkt = Bytes::new(buffer(args.len() + 128)?);
+            let binary = b"\0\x01\0\x01";
+            frame(
+                &mut pkt,
+                b'B',
+                &[b"\0", self.name.as_bytes(), binary, &args, binary],
+                b,
+            )?;
+            frame(&mut pkt, b'D', &[b"P\0"], b)?;
+            frame(&mut pkt, b'H', &[], b)?;
+            w.send_flush(&pkt, b)?;
         }
-        let mut pkt = Bytes::new(buffer(args.len() + 128)?);
-        let binary = b"\0\x01\0\x01";
-        frame(
-            &mut pkt,
-            b'B',
-            &[b"\0", self.name.as_bytes(), binary, &args, binary],
-        )?;
-        frame(&mut pkt, b'D', &[b"P\0"])?;
-        frame(&mut pkt, b'H', &[])?;
-        w.send_flush(&pkt, b)?;
         w.empty(b'2', b)?;
-        let (tag, desc) = w.next(b)?;
-        if description(tag, &desc, 1)? != self.columns {
-            return Err(protocol());
+        {
+            let (tag, desc) = w.next(b)?;
+            let mut memory = request.memory(Driver::Postgres);
+            if description(tag, &desc, 1, &mut memory, b)? != self.columns {
+                return Err(protocol());
+            }
         }
         w.socket.boundary(b)?;
 
@@ -505,8 +603,9 @@ impl Statement {
             &mut pkt,
             b'E',
             &[b"\0", &(MAX_ROWS as i32 + 1).to_be_bytes()],
+            b,
         )?;
-        frame(&mut pkt, b'S', &[])?;
+        frame(&mut pkt, b'S', &[], b)?;
         w.send_execute(&pkt, self.verb != "SELECT", b)?;
         loop {
             let (tag, data) = w.next(b)?;
@@ -527,8 +626,8 @@ impl Statement {
     /// Close the named statement on the server and verify the resulting synchronization point.
     pub fn close(&self, w: &mut Wire, b: &mut Budget<'_>) -> Result<()> {
         let mut pkt = Vec::new();
-        frame(&mut pkt, b'C', &[b"S", self.name.as_bytes()])?;
-        frame(&mut pkt, b'S', &[])?;
+        frame(&mut pkt, b'C', &[b"S", self.name.as_bytes()], b)?;
+        frame(&mut pkt, b'S', &[], b)?;
         w.send(&pkt, w.ready, b)?;
         w.empty(b'3', b)?;
         w.synced(b)

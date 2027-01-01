@@ -71,3 +71,34 @@ Windows 本机原生验证用 `tools/gates/b8-runtime-archives.py --component my
 - 发布配置的核心、HTTP、MySQL 和 HTTP+MySQL 链接在 O0/O3 通过。MySQL 归档有 34 个导出，HTTP 有 19 个，核心库无这两类符号，归档间无重复 Xiao ABI 定义。两份组件归档拆分时各移除的 619 个共享对象实例均与核心归档对应对象逐字节相同。B7 的 22 个密码 ABI 符号全部保留。两个锁文件各有 92 个外部包，版本、来源及校验和与基线相同。
 
 结论为 `accept_draft`，registry 维持 `draft`。MySQL 隔离稿仍用 ABI 1.25／生成器 33，SQLite 和 PostgreSQL 候选均用 1.26／34。合入 main 前须统一 ABI、生成器、共享 `xiao-runtime-db`、编号及载体兼容策略，再验证合流后的双锁和静态组合。
+
+## 27-DB-MYSQL-REAL 接线记录
+
+2027-01-01 基于 `9942a8c8`，按[公共池与限额冻结契约](27-db-host-contract.md)迁移 MySQL。当前发行载体使用 Runtime ABI 1.26、生成器 35 和 MySQL intrinsic 320–353。Rust 宿主提供命名池接口，Xiao、VM 和 C 入口使用直连签名。
+
+- `MysqlContext::for_request` 直接使用宿主 `DbRequest`。VM 根/子任务与原生受控入口按请求共享 SQLite 和 MySQL 账本。MySQL 保留进程 8 条物理连接、每上下文 1 条直连、每租约 1 个语句和 1 个事务、每请求 2 个结果。命名池可同时借出多个连接，直连和池中各阶段共用物理和目标额度。帧头、认证、编解码、绑定、结果和读取转换由公共 32/128 MiB 账本预约，早于 MySQL 的 64/256 MiB 私有限值。帧 payload 2 MiB，认证帧 16 KiB、至多 8 包。单结果包与紧凑解码数据各 4 MiB，保留 1,024 行、64 列与单值 256 KiB。
+- 宿主以 `pool_open` 注册，以 `pool_attach` 在同请求其他线程附着，借用时提交当前可信 `Profile`。池键固定规范主机和端口、数值 peer、库、用户、认证模式及 `with_generations` 指定的凭据和 TLS 策略代次。命中时复核授权和实际 peer，只有新会话在 TLS 验证后调用一次取密。轮换时由创建者 drain 旧池后用新代次重注册，旧代理继续绑定旧代。跨线程只移交已复位的物理会话。
+- 公共 FIFO 负责排队、自持拒绝、惰性淘汰和 drain。获取默认 1 秒、至多 5 秒，建连继承获取截止。空闲 10 秒、物理寿命 90 秒。显式归还先使租约和依附句柄失效，再关闭语句、回滚、确认 `COM_RESET_CONNECTION`，重新设置 autocommit、utf8mb4、UTC、严格模式及默认库。复位失败、撤销、失步和超时隔离的连接由持有线程销毁，销毁前继续占额度。脱离连接的结果可独立读取和释放。
+- 写入和 COMMIT 从首次实际发送到通过终态校验之间失去确认时逐出连接，禁止自动重放。普通协议/断链故障使用 `DB_OUTCOME_UNKNOWN`。根中断、任务取消、局部超时和池撤销保留主错误，并在 VM、原生或 Rust `execute_controlled` 的诊断上附加脱敏的未知结果原因。显式关闭、归还和 drain 默认共用 500 ms 清退窗口，各自上限 2 s。
+
+### 真实服务
+
+Windows x64 MSVC 连接 Docker Engine 29.10.1 的 Linux amd64 固定镜像 `mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea`。探针报告 `SELECT VERSION() = 8.4.13`。在 Bun 1.4.5、Rust 1.96.0 上执行 `bun run db:services verify --`，实库用例 1 项通过。退出后该项目的容器、卷和网络计数均为 0。复现命令和临时证书注入见[夹具说明](../../tools/gates/db-services/README.md)。
+
+实库验证覆盖 TLS 1.3 的 `caching_sha2_password` 完整和快速认证、错误口令、二进制和 utf8mb4 绑定、提交可见性、显式回滚和池归还回滚、临时表清理、SQLSTATE 映射、行与字段边界、共享内存与目标配额、InnoDB 锁等待超时和取消、跨线程借还、旧代代理、自持拒绝和 drain 后的租约撤销。
+
+### 工程验证
+
+| 检查 | Windows x64 MSVC 结果 |
+| --- | --- |
+| 公共层和 MySQL `cargo test --all-features` | 20 项和 11 项通过。真库用例由服务门禁单独运行。 |
+| 公共层与四驱动联合库测试 | 公共层 20、MySQL 11、PostgreSQL 20、Redis 13、SQLite 18 项通过。 |
+| 默认关闭的四驱动入口 | SQLite 1 项，MySQL 2 项通过。PostgreSQL 和 Redis 在特性关闭时各注册 0 项。 |
+| 四驱动联合驱动回归 | 使用 LLVM 23.1.7，串行 `--include-ignored --test-threads=1` 下 MySQL 7、PostgreSQL 4、Redis 6、SQLite 6 项通过，含 O0/O3 原生归档。并行首轮 Redis VM 用例触发驱动器截止，串行整组复跑通过。 |
+| 四驱动联合严格 Clippy | 通过。 |
+| 发布归档 | 锁定发布构建拆分通过，MySQL 组件归档含 34 个 MySQL C 导出，核心归档含 0 个。扫描 7 个归档，固定回环测试根命中数为 0。 |
+| 工程门禁 | `bun run check` 的 `all`、严格 Clippy 及核心和基准双锁检查通过。`check:docs`、`check:usedocs`、`check:layout`、workspace fmt、`git diff --check` 和门禁脚本语法检查通过。 |
+
+### 尚未验证
+
+MariaDB、Linux/macOS 宿主、真实服务在独立原生映像中的 TLS 成功链路、公网信任根互操作、用户变量与会话锁的独立复位探针、1,000 轮压力和全进程内存峰值、服务端主动取消、恶意协议模糊测试与独立发布审计待验证。宿主拨号回调需协作响应截止，驱动可拒绝迟到结果并在实际销毁前保留额度。锁等待中断后服务端语句的终态需由业务键核验。测试用 CA 仅由夹具命令注入测试进程，独立原生证据使用默认发布特性和固定 B7 信任路径。

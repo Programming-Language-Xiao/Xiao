@@ -1,4 +1,4 @@
-//! 为数据模块的便携产物登记工具与规范模块指纹。
+//! 为便携产物登记相关标准库模块与工具指纹。
 
 use std::collections::BTreeSet;
 
@@ -61,8 +61,10 @@ pub(super) fn from_program(
 /// 从已编译模块的类型化函数体和导出生成与宿主路径无关的身份。
 pub(super) fn for_modules(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Vec<String> {
     fingerprints(ir, |name| {
-        (name == "stdlib.yaml"
-            || xiao_intrinsics::value_slot_module(name).is_some()
+        (matches!(
+            name,
+            "stdlib.complex" | "stdlib.linalg" | "stdlib.unicode" | "stdlib.yaml"
+        ) || xiao_intrinsics::value_slot_module(name).is_some()
             || xiao_intrinsics::crypto_module(name))
             && included(name)
     })

@@ -5,6 +5,20 @@ use xiao_intrinsics::{IntrinsicDecl, VmBinding, time_parameters};
 use xiao_runtime::{RuntimeError, RuntimeValue, time};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
+    /// 取出宿主操作在根取消时保存的清理报告。
+    pub(crate) fn take_cancelled_cleanup(&mut self) -> Option<xiao_diagnostics::ReportRecord> {
+        self.cancelled_cleanup.take().map(|error| error.report())
+    }
+
+    /// Keep a secondary diagnostic while a root interruption unwinds host operations.
+    pub(super) fn record_cancelled_cleanup(&mut self, error: RuntimeError) {
+        if let Some(first) = &mut self.cancelled_cleanup {
+            first.push_suppressed(error);
+        } else {
+            self.cancelled_cleanup = Some(error);
+        }
+    }
+
     /// 把 Runtime 或运行控制的故障关联到语言调用区间。
     pub(super) fn execute_time(
         &mut self,
@@ -117,6 +131,18 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             return Err(Fault::Cancelled);
         }
         self.concurrent_checkpoint()
+    }
+
+    /// 在既有指令安全点检查活动服务端交换，异常交给当前帧展开。
+    pub(super) fn http_instruction_checkpoint(&mut self) -> Result<(), Fault> {
+        if self.http_context.is_some()
+            && self.options.checkpoints_enabled
+            && self.checkpoint_counter.get() % self.options.checkpoint_interval as u64 == 0
+        {
+            self.http_control_checkpoint()?;
+            self.check_http_handlers()?;
+        }
+        Ok(())
     }
 
     /// 在非 HTTP 宿主操作的安全点同样检查待回复交换。

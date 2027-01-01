@@ -397,9 +397,9 @@ fn names_result<'m, C>(
     let _headers = call.memory.reserve(
         ArrayHandle::allocation_overhead() + entries.len() * StringHandle::allocation_overhead(),
     )?;
-    let mut slots = Buffer::with_capacity(call.memory, entries.len())?;
     let mut charges: Buffer<'_, Reservation<'_>> =
         Buffer::with_capacity(call.memory, entries.len() * 2)?;
+    let mut slots = Buffer::with_capacity(call.memory, entries.len())?;
     let (entries, _index) = entries.into_parts();
     for Entry { name, .. } in entries {
         let path::Text { value, reservation } = name.canonical;

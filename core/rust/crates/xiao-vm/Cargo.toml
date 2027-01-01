@@ -11,16 +11,17 @@ description = "Xiao Rust bytecode virtual machine"
 workspace = true
 
 [features]
-db-sqlite = ["dep:xiao-runtime-sqlite", "xiao-runtime-sqlite/db-sqlite"]
-db-postgres = ["dep:xiao-runtime-postgres"]
-db-mysql = ["dep:xiao-runtime-mysql"]
+db-sqlite = ["dep:xiao-runtime-db", "dep:xiao-runtime-sqlite", "xiao-runtime-sqlite/db-sqlite"]
+db-postgres = ["dep:xiao-runtime-db", "dep:xiao-runtime-postgres"]
+db-mysql = ["dep:xiao-runtime-db", "dep:xiao-runtime-mysql"]
 b7-evidence = []
-db-redis = ["dep:xiao-runtime-redis"]
+db-redis = ["dep:xiao-runtime-db", "dep:xiao-runtime-redis"]
 
 [lib]
 path = "src/lib.rs"
 
 [dependencies]
+xiao-runtime-db = { path = "../xiao-runtime-db", optional = true }
 xiao-runtime-sqlite = { path = "../xiao-runtime-sqlite", optional = true }
 xiao-runtime-postgres = { path = "../xiao-runtime-postgres", optional = true }
 xiao-bytecode = { path = "../xiao-bytecode" }

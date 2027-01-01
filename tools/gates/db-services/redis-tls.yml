@@ -1,0 +1,46 @@
+services:
+  redis-tls:
+    image: docker.io/library/redis:8.4.10-alpine3.22@sha256:0c0e8ac24792a847348f32f0f319315f450ce05b497cc5ca73aaaa60021e3b45
+    command:
+      - redis-server
+      - --port
+      - '0'
+      - --tls-port
+      - '6380'
+      - --tls-protocols
+      - TLSv1.3
+      - --tls-cert-file
+      - /fixture/server.pem
+      - --tls-key-file
+      - /fixture/server.key
+      - --tls-ca-cert-file
+      - /fixture/root.pem
+      - --tls-auth-clients
+      - 'no'
+      - --aclfile
+      - /fixture/users.acl
+      - --save
+      - ''
+      - --appendonly
+      - 'no'
+    environment:
+      REDISCLI_AUTH: xiao_redis_fixture_password
+    volumes:
+      - type: bind
+        source: ${XIAO_DB_REDIS_TLS_DIR:?redis TLS fixture directory is required}
+        target: /fixture
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ['CMD-SHELL', 'test "$$(redis-cli -2 -e --tls --sni redis.xiao.test --cacert /fixture/root.pem -h 127.0.0.1 -p 6380 PING)" = PONG']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  loopback:
+    depends_on:
+      redis-tls:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:16380:6380'

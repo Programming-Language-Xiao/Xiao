@@ -13,7 +13,7 @@ use super::predicate::name_key;
 use super::{CleanupContext, DynamicGenerator, LoopLabels, VALUE_TYPE};
 use crate::error::{CodegenError, Result};
 
-/// 单槽赋值接受动态下标和长度未知数组的常量整数路径。
+/// 单槽赋值接受动态下标和数组的常量整数路径。
 enum DirectWriteIndex<'a> {
     /// 类型化的动态下标表达式。
     Expression(&'a IrExpression),
@@ -25,6 +25,7 @@ enum DirectWriteIndex<'a> {
 fn direct_write_index<'a>(
     source: &IrExpression,
     item: &'a xiao_ir::IrSelectorItem,
+    scalar_matches: bool,
 ) -> Option<DirectWriteIndex<'a>> {
     use xiao_ir::{IrArrayShape, IrPathSegmentKind, IrSelectorItem};
     match item {
@@ -33,11 +34,11 @@ fn direct_write_index<'a>(
         }
         IrSelectorItem::Exact { path, .. }
             if matches!(
-                source.ty,
+                &source.ty,
                 IrType::Array {
-                    shape: IrArrayShape::Unknown | IrArrayShape::Homogeneous { length: None, .. },
+                    shape: IrArrayShape::Unknown | IrArrayShape::Homogeneous { length: None, .. }
                 }
-            ) =>
+            ) || (scalar_matches && matches!(&source.ty, IrType::Array { .. })) =>
         {
             let [segment] = path.segments.as_slice() else {
                 return None;
@@ -431,7 +432,11 @@ impl<'a> DynamicGenerator<'a> {
                         ..
                     } = &target.kind
                     && selector.items.len() == 1
-                    && let Some(index) = direct_write_index(source, &selector.items[0])
+                    && let Some(index) = direct_write_index(
+                        source,
+                        &selector.items[0],
+                        matches!(target.ty, IrType::Scalar { .. }) && target.ty == value.ty,
+                    )
                 {
                     let source_value = self.emit_expression(source)?;
                     let index_value = match index {

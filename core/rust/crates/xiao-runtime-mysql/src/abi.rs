@@ -1,13 +1,15 @@
 //! Borrowed C slots, guarded unwind and atomic publication.
-use crate::MysqlContext;
-use xiao_intrinsics::{MysqlOperation as Op, ValueType as Ty, validate_capability_mask};
+use crate::{DbHost, MysqlContext};
+use xiao_intrinsics::{
+    KNOWN_CAPABILITY_MASK, MysqlOperation as Op, ValueType as Ty, validate_capability_mask,
+};
 use xiao_runtime::{
     RuntimeError, RuntimeTypeTag as Tag, RuntimeValue as V,
     component_support::{
         native::{
             self, OutputBox, guarded, invalid_slot, status_from_error, validate_output, write_value,
         },
-        values::Failure,
+        values::ExecutionFailure,
     },
 };
 use xiao_runtime_abi::{XiaoAbiStatus, XiaoValue, XiaoValueTag as X};
@@ -77,18 +79,32 @@ unsafe fn execute<const N: usize>(
             *arg = unsafe { borrow(input) }?;
         }
         let run = native::Run::current();
-        let context = native::request_context(MysqlContext::default, |_| Ok(()));
+        let request = run
+            .shared_request(|| {
+                Ok(DbHost::global().request(run.scoped_capabilities(KNOWN_CAPABILITY_MASK))?)
+            })
+            .map_err(|error| status_from_error(&error))?;
+        let context =
+            native::request_context(|| MysqlContext::for_request((*request).clone()), |_| Ok(()));
         let (owned, value) = context
             .execute_with_output(
                 op,
                 &args.each_ref(),
                 run.scoped_capabilities(requested),
+                run.deadline(),
                 || run.checkpoint(),
                 || OutputBox::try_new("MySQL result allocation"),
             )
             .map_err(|e| match e {
-                Failure::Runtime(error) => status_from_error(&error),
-                Failure::Interrupted(status) => status,
+                ExecutionFailure::Runtime(error) => status_from_error(&error),
+                ExecutionFailure::Interrupted(status) => status,
+                ExecutionFailure::InterruptedWithCleanup(status, diagnostic) => {
+                    run.suppress_on_interruption(diagnostic);
+                    status
+                }
+                ExecutionFailure::Fatal(_) => {
+                    unreachable!("MySQL operations return classified failures")
+                }
             })?;
         let value = match value {
             V::None => XiaoValue::none(),

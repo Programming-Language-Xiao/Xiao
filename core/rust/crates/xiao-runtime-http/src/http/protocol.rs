@@ -234,14 +234,14 @@ impl<'a> Target<'a> {
 
     /// 只复用明文地址策略和 origin-form 校验，不向 HTTP 开放 Upgrade。
     pub(super) fn websocket<C>(url: &'a str, budget: &mut Budget<'_, C>) -> Result<Self, C> {
-        if url
-            .get(.."wss://".len())
-            .is_some_and(|prefix| prefix.eq_ignore_ascii_case("wss://"))
-        {
-            return Err(Error::Unsupported.into());
-        }
-        let raw = url.strip_prefix("ws://").ok_or(Error::InvalidInput)?;
-        Self::parse_parts(Scheme::Http, raw, url.len(), 80, budget)
+        let (scheme, prefix, default_port) = if let Some(raw) = url.strip_prefix("wss://") {
+            (Scheme::HttpsB7, raw, 443)
+        } else if let Some(raw) = url.strip_prefix("ws://") {
+            (Scheme::Http, raw, 80)
+        } else {
+            return Err(Error::InvalidInput.into());
+        };
+        Self::parse_parts(scheme, prefix, url.len(), default_port, budget)
     }
 
     fn parse_parts<C>(

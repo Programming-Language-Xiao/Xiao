@@ -1563,6 +1563,10 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
 #[path = "artifact_link_tests.rs"]
 mod link_tests;
 
+#[cfg(test)]
+#[path = "artifact_archive_tests.rs"]
+mod archive_tests;
+
 #[path = "artifact_components.rs"]
 /// Runtime 符号的组件映射。
 mod artifact_components;
@@ -2281,7 +2285,7 @@ entry:
     }
 
     /// 将内存中的受控对象格式夹具写入临时文件并执行验证。
-    fn verify_fixture(
+    pub(super) fn verify_fixture(
         name: &str,
         bytes: &[u8],
         target: &TargetDescription,
@@ -2421,7 +2425,7 @@ entry:
     }
 
     /// 构造带给定符号表的最小 PE/COFF 夹具。
-    fn pe_fixture(symbols: &[&str]) -> Vec<u8> {
+    pub(super) fn pe_fixture(symbols: &[&str]) -> Vec<u8> {
         let optional_offset = 0x58;
         let optional_size = 0xf0;
         let symbol_offset = optional_offset + optional_size;

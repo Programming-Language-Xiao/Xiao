@@ -43,6 +43,20 @@ impl Run {
         abi_data::checkpoint(self.0.as_deref())
     }
 
+    /// Attach a classified secondary diagnostic to an already reported interruption.
+    pub fn suppress_on_interruption(&self, error: RuntimeError) {
+        PENDING_ERROR.with_borrow_mut(|pending| match pending {
+            Some(PendingError::Recoverable(primary)) => primary.push_suppressed(error),
+            Some(PendingError::Fatal(primary)) => primary.push_suppressed(FatalError::new(
+                FatalKind::Internal,
+                error.code(),
+                error.message_id(),
+                error.message(),
+            )),
+            None => (),
+        });
+    }
+
     /// Obtain or publish sendable state shared by every task of this controlled entry.
     pub fn shared_request<T: Any + Send + Sync>(
         &self,
@@ -87,6 +101,26 @@ impl Run {
 /// 返回挂接宿主等待通知所需的任务取消上下文。
 pub fn current_cancellation() -> Option<RuntimeCancellation> {
     crate::scheduler::current_cancellation_context()
+}
+
+/// Attach a component cause to the pending host diagnostic without changing its classification.
+pub fn suppress_pending(error: RuntimeError) {
+    PENDING_ERROR.with_borrow_mut(|pending| match pending.as_mut() {
+        Some(PendingError::Recoverable(primary)) => primary.push_suppressed(error),
+        Some(PendingError::Fatal(primary)) => {
+            let mut cause = FatalError::new(
+                FatalKind::Internal,
+                error.code(),
+                error.message_id(),
+                error.message(),
+            );
+            for (name, value) in error.params() {
+                cause = cause.with_param(name.clone(), value.clone());
+            }
+            primary.push_suppressed(cause);
+        }
+        None => {}
+    });
 }
 
 /// 按需建立当前请求的组件上下文，并注册原生语句安全点的检查函数。

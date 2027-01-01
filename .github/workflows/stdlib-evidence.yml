@@ -1,0 +1,39 @@
+name: Draft stdlib evidence on macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      RUSTUP_TOOLCHAIN: '1.96.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust and LLVM
+        run: |
+          rustup toolchain install 1.96.0 --profile minimal
+          brew install llvm@21
+      - name: Run VM, native, portable, quota and workload evidence
+        run: |
+          test "$(uname -m)" = arm64
+          python3 -B tools/gates/stdlib_evidence.py --llvm-bin "$(brew --prefix llvm@21)/bin" \
+            --target-dir "$RUNNER_TEMP/stdlib-target" --output "$RUNNER_TEMP/stdlib-evidence" \
+            --suite all --ucd=--fetch
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: stdlib-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/stdlib-evidence/*.log
+            ${{ runner.temp }}/stdlib-evidence/receipt.json
+            ${{ runner.temp }}/stdlib-evidence/stdlib-carriers/**/*.json
+          if-no-files-found: warn

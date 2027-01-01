@@ -1,6 +1,20 @@
 //! 共享不可变值运算的运行控制和错误通道。
 
-use crate::{FatalError, RuntimeError};
+use crate::{FatalError, FatalKind, RuntimeError};
+
+/// 在 Fatal 错误链中保留清理诊断的身份与参数。
+pub(crate) fn fatal_cleanup(error: &RuntimeError) -> FatalError {
+    let mut cleanup = FatalError::new(
+        FatalKind::Internal,
+        error.code(),
+        error.message_id(),
+        error.message(),
+    );
+    for (name, value) in error.params() {
+        cleanup = cleanup.with_param(name.clone(), value.clone());
+    }
+    cleanup
+}
 
 /// 两次安全点之间累计处理的字节上限。
 pub const CHECKPOINT_BYTES: usize = 4_096;

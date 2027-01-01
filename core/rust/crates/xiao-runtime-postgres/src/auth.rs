@@ -6,7 +6,7 @@ use ring::{
     rand::{SecureRandom, SystemRandom},
 };
 use std::num::NonZeroU32;
-use wire::{Bytes, Reader, Wire, frame};
+use wire::{Bytes, Payload, Reader, Wire, frame};
 
 /// Report a redacted PostgreSQL authentication failure.
 fn auth() -> RuntimeError {
@@ -53,7 +53,7 @@ fn challenge<'a>(input: &'a str, client: &str) -> Result<(&'a str, Vec<u8>, NonZ
 }
 
 /// Read an Authentication message with the code expected at this stage of startup.
-fn request(w: &mut Wire, expected: i32, b: &mut Budget<'_>) -> Result<Bytes> {
+fn request(w: &mut Wire, expected: i32, b: &mut Budget<'_>) -> Result<Payload> {
     let packet = w.expect(b'R', b)?;
     let code = Reader(&packet).int()?;
     if code != expected {
@@ -96,6 +96,7 @@ fn scram(w: &mut Wire, password: &[u8], b: &mut Budget<'_>) -> Result<()> {
             &(initial.len() as i32).to_be_bytes(),
             initial.as_bytes(),
         ],
+        b,
     )?;
     w.send(&packet, b'I', b)?;
 
@@ -131,6 +132,7 @@ fn scram(w: &mut Wire, password: &[u8], b: &mut Budget<'_>) -> Result<()> {
         &mut response,
         b'p',
         &[last.as_bytes(), b",p=", encoded.as_bytes()],
+        b,
     )?;
     w.send(&response, b'I', b)?;
     let final_message = request(w, 12, b)?;
@@ -167,6 +169,7 @@ pub(crate) fn startup(w: &mut Wire, p: Profile, b: &mut Budget<'_>) -> Result<()
             p.database.as_bytes(),
             b"\0client_encoding\0UTF8\0\0",
         ],
+        b,
     )?;
     w.send(&packet, b'I', b)?;
     scram(w, &p.password, b)?;

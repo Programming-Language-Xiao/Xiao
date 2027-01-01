@@ -62,3 +62,7 @@ python -B -X utf8 tools/gates/b3-log-audit.py --platform <directory>
 复核三端 CI 时，将每次产物的 tar 内容解包到同名目录，用 `--ci-run` 指定当前 `gh run view` JSON，
 用 `--prior-run` 逐次提供此前尝试的 JSON，用 `--ci-artifacts` 指定包含这些同名目录的父目录。
 [B3-5 实施规划](../../docs/DevDocs/20o-b3-5-log-implementation-plan.md)
+
+## 27-ARCHIVE 收口
+
+`archive_macos.py` 是归档三平台证据入口，`.github/workflows/archive-macos.yml` 在 macOS ARM64 上手动触发。脚本运行 Runtime 归档筛选（含 64 MiB/并发 RSS 与进程预算）、`26_archive`、归档静态组件核对、Python 夹具确定性重建，并在提供 `--llvm-bin` 时构建 release Runtime 后运行 O0/O3 原生矩阵；输出目录须为新目录或空目录，产物含 `summary.json`、`checklist.json` 与逐项日志，不伪造未运行平台的结果。本地可用同参数在 Windows 或 WSL 复跑，并在 `summary.json` 的 `versions.platform` 与 `git-status` 记录实际宿主。脚本固定 Rust 1.96.0 并离线运行；全新宿主先执行 `cargo fetch --locked --manifest-path core/rust/Cargo.toml`（工作流已包含该步骤）。证据与剩余缺口见 [26-archive.md](../../docs/DevDocs/26-archive.md)。

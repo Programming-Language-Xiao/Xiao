@@ -25,6 +25,8 @@
 
 PostgreSQL 首版垂直切片记录见 [26-DB-PGSQL-IMPL](26-db-pgsql-impl.md)，当前状态为 draft，真实 PostgreSQL、三平台和 native 最终链接仍是后续验收项。
 
+浮点归约、复数、线代、Unicode 和 YAML 的本地验证与三平台复现见 [27 标准库证据报告](27-stdlib-evidence.md)。
+
 ### 状态说明
 
 - **未开始**：尚未进入实现。

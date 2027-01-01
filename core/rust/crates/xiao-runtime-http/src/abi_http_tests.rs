@@ -67,7 +67,11 @@ fn websocket_v1_abi_preflight() {
     listener.set_nonblocking(true).unwrap();
     let url = format!("wss://{}/", listener.local_addr().unwrap());
     let url = Slot::owned(RuntimeValue::new_string(&url).unwrap());
-    for (mask, expected) in [(NET, "X06-RUNTIME-026"), (NET | CRYPTO, "HTTP_UNSUPPORTED")] {
+    for (mask, expected) in [
+        (NET, "X06-RUNTIME-026"),
+        (NET | CRYPTO, "X06-RUNTIME-026"),
+        (NET | CLOCK | CRYPTO, "HTTP_INVALID_INPUT"),
+    ] {
         assert_ne!(
             unsafe {
                 xiao_runtime_abi::websocket_v1::xiao_runtime_http_websocket_v1_connect(

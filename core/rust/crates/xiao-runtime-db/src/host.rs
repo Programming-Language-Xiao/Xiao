@@ -62,6 +62,11 @@ impl Endpoint {
             port,
         })
     }
+
+    /// Length of the retained canonical DNS name or numeric test address.
+    pub(super) fn host_bytes(&self) -> usize {
+        self.host.len()
+    }
 }
 
 /// Stable filesystem identity used for SQLite accounting across path aliases and open modes.
@@ -139,13 +144,22 @@ impl Charge {
             Self::Resource(Result) => (
                 8,
                 32,
-                if driver == Driver::Postgres { 4 } else { 8 },
+                match driver {
+                    Driver::Postgres => 4,
+                    Driver::Mysql => 2,
+                    _ => 8,
+                },
                 unlimited,
             ),
             Self::Resource(PostgresOperation) => (unlimited, 8, unlimited, unlimited),
             Self::Resource(PostgresSocket) => (unlimited, 64, unlimited, unlimited),
             Self::Resource(Dns) => (unlimited, 4, unlimited, unlimited),
-            Self::Connection => (8, 32, if driver == Driver::Postgres { 4 } else { 8 }, 16),
+            // The shared contract allows eight PostgreSQL physical connections per
+            // request.  The old vertical slice used four here, which made the
+            // driver-specific quota stricter than the approved host ledger and
+            // meant a PG request could never exercise the common N-1/N/N+1
+            // boundary.
+            Self::Connection => (8, 32, 8, if driver == Driver::Mysql { 8 } else { 16 }),
             Self::Memory => (
                 REQUEST_MEMORY,
                 PROCESS_MEMORY,
@@ -525,12 +539,13 @@ impl Memory {
         }
         let size = size_of::<T>();
         let old_bytes = old.checked_mul(size).ok_or(Error::Limit)?;
+        let new_bytes = capacity.checked_mul(size).ok_or(Error::Limit)?;
         if old_bytes > self.0.amount {
             return Err(Error::Internal);
         }
-        self.grow_items(capacity, size)?;
+        self.grow(new_bytes)?;
         if vec.try_reserve_exact(capacity - vec.len()).is_err() {
-            self.shrink(capacity * size);
+            self.shrink(new_bytes);
             return Err(Error::Allocation);
         }
         self.shrink(old_bytes);
@@ -583,6 +598,11 @@ impl PhaseTracker {
 }
 
 impl ConnectionPermit {
+    /// Create a driver-owned byte scope sharing this connection's request ledger.
+    pub fn memory(&self, driver: Driver) -> Memory {
+        self.reservation.request.memory(driver)
+    }
+
     /// The identity currently charged for the connection.
     pub fn target(&self) -> Option<&Target> {
         self.target.as_ref()
@@ -640,6 +660,15 @@ mod tests {
     fn memory_reservations_combine_driver_and_process_limits() {
         let host = DbHost::isolated();
         let request = host.request(0).unwrap();
+        let mut vector_memory = request.memory(Driver::Mysql);
+        let mut values = Vec::<u64>::new();
+        assert_eq!(
+            vector_memory.reserve_vec(&mut values, usize::MAX),
+            Err(Error::Limit)
+        );
+        vector_memory.grow(1).unwrap();
+        drop(vector_memory);
+
         let mut pg = request.memory(Driver::Postgres);
         assert_eq!(pg.grow_items(usize::MAX, 2), Err(Error::Limit));
         pg.grow(REQUEST_MEMORY / 2).unwrap();
@@ -722,14 +751,78 @@ mod tests {
             request.reserve(Driver::Postgres, Resource::Result).err(),
             Some(Error::Limit)
         );
-        let mysql: Vec<_> = (0..4)
+        let mysql: Vec<_> = (0..2)
             .map(|_| request.reserve(Driver::Mysql, Resource::Result).unwrap())
+            .collect();
+        assert_eq!(
+            request.reserve(Driver::Mysql, Resource::Result).err(),
+            Some(Error::Limit)
+        );
+        let redis: Vec<_> = (0..2)
+            .map(|_| request.reserve(Driver::Redis, Resource::Result).unwrap())
             .collect();
         assert_eq!(
             request.reserve(Driver::Redis, Resource::Result).err(),
             Some(Error::Limit)
         );
-        drop((pg, mysql));
+        drop((pg, mysql, redis));
         drop(request.reserve(Driver::Redis, Resource::Result).unwrap());
+    }
+
+    #[test]
+    /// PostgreSQL uses the common eight-connection request boundary and its
+    /// shared in-flight operation/socket buckets.
+    fn postgres_request_and_operation_boundaries() {
+        let host = DbHost::isolated();
+        let request = host.request(0).unwrap();
+        let targets: Vec<_> = (0..8)
+            .map(|port| Target::Network(Endpoint::new(&format!("pg{port}.example"), 5432).unwrap()))
+            .collect();
+        let connections: Vec<_> = targets
+            .iter()
+            .map(|target| {
+                request
+                    .connection(Driver::Postgres, Some(target.clone()))
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            request
+                .connection(Driver::Postgres, Some(targets[0].clone()))
+                .err(),
+            Some(Error::Limit)
+        );
+        let operations: Vec<_> = (0..8)
+            .map(|_| {
+                request
+                    .reserve(Driver::Postgres, Resource::PostgresOperation)
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            request
+                .reserve(Driver::Postgres, Resource::PostgresOperation)
+                .err(),
+            Some(Error::Limit)
+        );
+        let sockets: Vec<_> = (0..64)
+            .map(|_| {
+                request
+                    .reserve(Driver::Postgres, Resource::PostgresSocket)
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            request
+                .reserve(Driver::Postgres, Resource::PostgresSocket)
+                .err(),
+            Some(Error::Limit)
+        );
+        drop((connections, operations, sockets));
+        assert!(
+            request
+                .connection(Driver::Postgres, Some(targets[0].clone()))
+                .is_ok()
+        );
     }
 }

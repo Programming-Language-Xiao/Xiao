@@ -6,6 +6,10 @@ use super::{
 use xiao_intrinsics::{MysqlOperation as Op, MysqlOperation::*};
 use xiao_runtime::{RuntimeValue as V, StringHandle, component_support::values::Failure};
 
+/// Service evidence using the pinned MySQL Docker fixture.
+#[path = "real_service.rs"]
+mod real_service;
+
 /// Full capability grant used by the MySQL fixture calls.
 const CAP: u64 = 0x30a;
 /// Default fixture operation deadline in milliseconds.
@@ -201,6 +205,24 @@ fn rollback_only_and_unconfirmed_commit() {
 }
 
 #[test]
+/// A malformed write confirmation retires the connection just like a lost COMMIT confirmation.
+fn malformed_execute_acknowledgement_has_unknown_outcome() {
+    run(Mode::MalformedWrite, || {
+        let c = &MysqlContext::default();
+        let conn = connect(c);
+        let stmt = call(
+            c,
+            MysqlPrepare,
+            &[&conn, &text("INSERT INTO items (v) VALUES (?)"), &MS],
+        );
+        fail(c, MysqlExec, &[&stmt, &MS], "DB_BIND");
+        bind(c, &stmt);
+        fail(c, MysqlExec, &[&stmt, &MS], "DB_OUTCOME_UNKNOWN");
+        fail(c, MysqlPing, &[&conn, &MS], "X06-RUNTIME-025");
+    });
+}
+
+#[test]
 /// Drive a stalled operation to its timeout or request cancellation.
 fn cancellation_and_timeout_abort_io() {
     for cancel in [false, true] {
@@ -229,6 +251,18 @@ fn cancellation_and_timeout_abort_io() {
 /// Exercise binary result conversion and decoder size bounds.
 fn binary_cells_and_budgets() {
     use codec::*;
+    let request = DbHost::global().request(CAP).unwrap();
+    let mut checkpoint = || Ok(());
+    let mut budget = Budget::new(&mut checkpoint);
+    let mut decode = |packet: &[u8], cols: &[Column], decoded| {
+        row(
+            packet,
+            cols,
+            &mut { decoded },
+            &mut request.memory(xiao_runtime_db::Driver::Mysql),
+            &mut budget,
+        )
+    };
     let cols = [
         (6, 0, 63),
         (1, 0, 63),
@@ -248,7 +282,7 @@ fn binary_cells_and_budgets() {
     packet.extend(u64::MAX.to_le_bytes());
     packet.extend(1.25f64.to_le_bytes());
     packet.extend([2, 0xc3, 0xa9, 2, 0, 255]);
-    let cells = row(&packet, &cols, &mut 0).unwrap();
+    let cells = decode(&packet, &cols, 0).unwrap();
     assert!(
         cells
             == [
@@ -262,15 +296,15 @@ fn binary_cells_and_budgets() {
             ]
     );
     assert!(matches!(
-        row(&packet, &cols, &mut { MAX_RESULT }),
+        decode(&packet, &cols, MAX_RESULT),
         Err(Error::Limit)
     ));
     assert!(matches!(
-        row(&[0, 0, 1, 255], &cols[4..5], &mut 0),
+        decode(&[0, 0, 1, 255], &cols[4..5], 0),
         Err(Error::Encoding)
     ));
     assert!(matches!(
-        row(&[0, 0, 253, 1, 0, 4], &cols[4..5], &mut 0),
+        decode(&[0, 0, 253, 1, 0, 4], &cols[4..5], 0),
         Err(Error::Limit)
     ));
     assert_eq!(count(&[65]), Err(Error::Limit));
@@ -288,17 +322,25 @@ fn binary_cells_and_budgets() {
             Value::Bool(true),
             Value::Text("a".into()),
             Value::Bytes(vec![0]),
-        ],
+        ]
+        .map(Some),
+        &request,
+        &mut budget,
     )
     .unwrap();
     assert_eq!(
         &bound[10..],
         &[1, 1, 6, 0, 1, 0, 253, 0, 252, 0, 1, 1, 97, 1, 0]
     );
-    let mut values: Vec<_> = (0..4).map(|_| Value::Bytes(vec![0; MAX_FIELD])).collect();
-    assert!(execute(1, &values).is_ok());
-    values.push(Value::Int(1));
-    assert!(matches!(execute(1, &values), Err(Error::Limit)));
+    let mut values: Vec<_> = (0..4)
+        .map(|_| Some(Value::Bytes(vec![0; MAX_FIELD])))
+        .collect();
+    assert!(execute(1, &values, &request, &mut budget).is_ok());
+    values.push(Some(Value::Int(1)));
+    assert!(matches!(
+        execute(1, &values, &request, &mut budget),
+        Err(Error::Limit)
+    ));
 }
 
 #[test]

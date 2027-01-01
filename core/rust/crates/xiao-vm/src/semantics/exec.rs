@@ -30,6 +30,13 @@ use xiao_intrinsics::DEFAULT_CAPABILITY_MASK;
 use xiao_intrinsics::{AbiBinding, IntrinsicId, VmBinding, active_by_id};
 use xiao_runtime::arguments::{ArgumentsSnapshot, EMPTY_ARGUMENTS};
 use xiao_runtime::{CatchRoute, RuntimeDriver, RuntimeValue};
+#[cfg(any(
+    feature = "db-sqlite",
+    feature = "db-mysql",
+    feature = "db-redis",
+    feature = "db-postgres"
+))]
+use xiao_runtime_db::{DbHost, DbRequest};
 use xiao_source::SourceSpan;
 use xiao_syntax::ScalarType;
 /// 数组追加 intrinsic 的执行绑定。
@@ -228,7 +235,7 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     /// 可注入的取消与截止时间来源。
     cancellation: Option<CancellationSource>,
     /// 根运行取消时，保留宿主操作失败的清理原因。
-    cancelled_fs_cleanup: Option<XiaoError>,
+    cancelled_cleanup: Option<XiaoError>,
     /// 跨普通调用帧和析构帧共享的检查点计数器。
     checkpoint_counter: Rc<Cell<u64>>,
     /// 当前请求的不可变能力位。
@@ -237,9 +244,14 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
     /// 每次执行独立持有的 HTTP 内核和资源。
     http_context: Option<xiao_runtime_http::HttpContext>,
-    /// SQLite child VMs share quotas while owning separate local handles.
-    #[cfg(feature = "db-sqlite")]
-    sqlite_request: Option<xiao_runtime_sqlite::DbRequest>,
+    /// DB drivers and child VMs share quotas while owning separate thread-local handles.
+    #[cfg(any(
+        feature = "db-sqlite",
+        feature = "db-mysql",
+        feature = "db-redis",
+        feature = "db-postgres"
+    ))]
+    db_request: Option<DbRequest>,
     #[cfg(feature = "db-sqlite")]
     sqlite_context: Option<xiao_runtime_sqlite::SqliteContext>,
     #[cfg(feature = "db-postgres")]
@@ -307,13 +319,18 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             pending_base: 0,
             metadata,
             cancellation: None,
-            cancelled_fs_cleanup: None,
+            cancelled_cleanup: None,
             checkpoint_counter: Rc::new(Cell::new(0)),
             capabilities,
             crypto_request: None,
             http_context: None,
-            #[cfg(feature = "db-sqlite")]
-            sqlite_request: None,
+            #[cfg(any(
+                feature = "db-sqlite",
+                feature = "db-mysql",
+                feature = "db-redis",
+                feature = "db-postgres"
+            ))]
+            db_request: None,
             #[cfg(feature = "db-sqlite")]
             sqlite_context: None,
             #[cfg(feature = "db-postgres")]
@@ -348,11 +365,6 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
     /// 设置当前执行共享的取消与截止时间来源。
     pub(crate) fn set_cancellation_source(&mut self, cancellation: Option<CancellationSource>) {
         self.cancellation = cancellation;
-    }
-
-    /// 取出宿主操作在根取消时保存的清理报告。
-    pub(crate) fn take_cancelled_fs_cleanup(&mut self) -> Option<xiao_diagnostics::ReportRecord> {
-        self.cancelled_fs_cleanup.take().map(|error| error.report())
     }
 
     pub(crate) fn set_module_loader(&mut self, loader: Option<&'p dyn ModuleLoader>) {
@@ -394,18 +406,6 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         Ok(())
     }
 
-    /// 在既有指令安全点检查活动服务端交换，异常交给当前帧展开。
-    fn http_instruction_checkpoint(&mut self) -> Result<(), Fault> {
-        if self.http_context.is_some()
-            && self.options.checkpoints_enabled
-            && self.checkpoint_counter.get() % self.options.checkpoint_interval as u64 == 0
-        {
-            self.http_control_checkpoint()?;
-            self.check_http_handlers()?;
-        }
-        Ok(())
-    }
-
     /// 递增跨帧共享的指令检查计数器。
     fn count_instruction(&self) {
         self.checkpoint_counter
@@ -442,7 +442,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         &mut self,
         arguments: &[BoundArgument],
     ) -> (RunResult, Option<RuntimeValue>) {
-        self.cancelled_fs_cleanup = None;
+        self.cancelled_cleanup = None;
         if let Err(error) = self.options.validate() {
             let fatal = FatalError::runtime_invariant(format!("运行参数无效：{error}"));
             self.session.tables.fatal.set(true);
@@ -476,7 +476,15 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         #[cfg(feature = "db-sqlite")]
         {
             self.sqlite_context = None;
-            self.sqlite_request = None;
+        }
+        #[cfg(any(
+            feature = "db-sqlite",
+            feature = "db-mysql",
+            feature = "db-redis",
+            feature = "db-postgres"
+        ))]
+        {
+            self.db_request = None;
         }
         #[cfg(feature = "db-postgres")]
         {

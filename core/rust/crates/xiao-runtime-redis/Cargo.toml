@@ -18,6 +18,11 @@ xiao-intrinsics = { path = "../xiao-intrinsics" }
 xiao-runtime = { path = "../xiao-runtime" }
 xiao-runtime-abi = { path = "../xiao-runtime-abi" }
 xiao-runtime-db = { path = "../xiao-runtime-db" }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+xiao-runtime = { path = "../xiao-runtime", features = ["tls-test-support"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "=0.2.189"

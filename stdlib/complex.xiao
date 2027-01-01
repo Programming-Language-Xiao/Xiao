@@ -78,18 +78,21 @@ def arg([float] value) -> float
     scale = cmath_max(x, y)
     if scale == 0.0
         raise ArithmeticError(code = "COMPLEX_ARG_ZERO")
-    # Two half-angle reductions give 0 <= t <= tan(pi/16) < 0.2.
     t = cmath_min(x, y) / scale
-    t = t / (1.0 + cmath_sqrt(1.0 + t * t))
-    t = t / (1.0 + cmath_sqrt(1.0 + t * t))
-    term = t
+    # For small ratios atan(t) rounds to t; halving could erase subnormal bits.
     angle = t
-    divisor = 3.0
-    while divisor <= 25.0
-        term = -term * t * t
-        angle = angle + term / divisor
-        divisor = divisor + 2.0
-    angle = angle * 4.0
+    if t > 1.0e-8
+        # Two half-angle reductions give 0 <= t <= tan(pi/16) < 0.2.
+        t = t / (1.0 + cmath_sqrt(1.0 + t * t))
+        t = t / (1.0 + cmath_sqrt(1.0 + t * t))
+        term = t
+        angle = t
+        divisor = 3.0
+        while divisor <= 25.0
+            term = -term * t * t
+            angle = angle + term / divisor
+            divisor = divisor + 2.0
+        angle = angle * 4.0
     if y > x
         angle = 1.5707963267948966 - angle
     if value[0] < 0.0

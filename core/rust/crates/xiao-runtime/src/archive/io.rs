@@ -7,7 +7,7 @@ use std::path::Path;
 use super::budget::{Buffer, CHUNK, Call, add, bound};
 use super::{Error, Result, host};
 use crate::RuntimeValue;
-use crate::filesystem::io_error;
+use host::io_error;
 
 /// 输入来源统一支持有界的偏移读取。
 pub(super) enum Source<'a> {
@@ -95,7 +95,11 @@ impl<'a> Input<'a> {
                     let mut rest = chunk;
                     while !rest.is_empty() {
                         let count = call
-                            .host(|| file.read(rest))?
+                            .host(|| {
+                                #[cfg(test)]
+                                host::faults::check(host::faults::Step::Read)?;
+                                file.read(rest)
+                            })?
                             .map_err(|error| io_error("读取归档输入", error))?;
                         if count == 0 {
                             return Err(io_error(
@@ -238,7 +242,11 @@ impl<'a, 'm> Output<'a, 'm> {
 fn write<C>(file: &mut File, mut bytes: &[u8], call: &mut Call<'_, '_, C>) -> Result<(), C> {
     while !bytes.is_empty() {
         let count = call
-            .host(|| file.write(bytes))?
+            .host(|| {
+                #[cfg(test)]
+                host::faults::check(host::faults::Step::Write)?;
+                file.write(bytes)
+            })?
             .map_err(|error| io_error("写入归档暂存", error))?;
         if count == 0 {
             return Err(io_error("写入归档暂存", io::ErrorKind::WriteZero.into()).into());

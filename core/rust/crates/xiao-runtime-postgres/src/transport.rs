@@ -11,6 +11,8 @@ use zeroize::Zeroize;
 
 /// Maximum bytes passed through the runtime TLS interface in one I/O step.
 const STEP: usize = 4096;
+/// At most one runtime-value transfer buffer is live at a time outside B7.
+pub(crate) const STAGING_BYTES: usize = STEP * size_of::<V>();
 /// PostgreSQL startup packet requesting permission to begin TLS.
 pub(crate) const SSL_REQUEST: [u8; 8] = [0, 0, 0, 8, 4, 210, 22, 47];
 /// Report an interrupted or lost transport connection.
@@ -42,8 +44,8 @@ fn wait(b: &mut Budget<'_>) -> Result<()> {
     b.check()
 }
 
-/// Open a budgeted TCP connection and verify its peer against the trusted numeric target.
-fn tcp(profile: &Profile, b: &mut Budget<'_>) -> Result<TcpStream> {
+/// Admit a DNS TLS name and a pinned, usable numeric peer without I/O.
+pub(crate) fn validate_target(profile: &Profile) -> Result<()> {
     let addr = profile.peer;
     let ip = addr.ip().to_canonical();
     if addr.port() == 0
@@ -55,6 +57,17 @@ fn tcp(profile: &Profile, b: &mut Budget<'_>) -> Result<TcpStream> {
     {
         return Err(error("DB_TARGET_DENIED"));
     }
+    Ok(())
+}
+
+/// Compare addresses after normalizing IPv4-mapped IPv6 addresses.
+fn same_peer(actual: std::net::SocketAddr, expected: std::net::SocketAddr) -> bool {
+    actual.ip().to_canonical() == expected.ip().to_canonical() && actual.port() == expected.port()
+}
+
+/// Open a budgeted TCP connection and verify its peer against the trusted numeric target.
+fn tcp(profile: &Profile, b: &mut Budget<'_>) -> Result<TcpStream> {
+    let addr = profile.peer;
     b.stage(3000);
     b.check()?;
     let fail = |_| error("DB_CONNECT_FAILED");
@@ -73,7 +86,7 @@ fn tcp(profile: &Profile, b: &mut Budget<'_>) -> Result<TcpStream> {
             return Err(fail(e));
         }
         if let Ok(peer) = stream.peer_addr() {
-            if peer.ip().to_canonical() != ip || peer.port() != addr.port() {
+            if !same_peer(peer, addr) {
                 return Err(error("DB_TARGET_DENIED"));
             }
             stream.set_nodelay(true).map_err(fail)?;
@@ -138,6 +151,17 @@ pub(crate) struct Transport {
 }
 
 impl Transport {
+    /// Recheck the pinned numeric peer before reusing a session.
+    pub(crate) fn peer_matches(&self, expected: std::net::SocketAddr) -> Result<()> {
+        let actual = self
+            .socket
+            .peer_addr()
+            .map_err(|_| error("DB_CONNECTION_LOST"))?;
+        same_peer(actual, expected)
+            .then_some(())
+            .ok_or_else(|| error("DB_TARGET_DENIED"))
+    }
+
     /// Open the pinned peer, negotiate the SSLRequest and verify TLS for the profile host.
     pub(crate) fn open(
         p: &Profile,
@@ -163,13 +187,23 @@ impl Transport {
                 .saturating_duration_since(Instant::now())
                 .as_millis() as i64,
         );
-        let production = |b: &mut Budget<'_>| {
+        let production = |clock, b: &mut Budget<'_>| {
             tls::client_in(&host, &alpn, &ms, clock, mask, || b.check(), || Ok(()))
         };
         #[cfg(not(any(test, feature = "pg-evidence")))]
-        let session = checked(production(b))?;
+        let session = checked(production(clock, b))?;
         #[cfg(any(test, feature = "pg-evidence"))]
-        let session = if p.peer.ip().is_loopback() && p.host == crate::fixture::NAME {
+        let session = if let Some(roots) = crate::fixture::service_roots(p) {
+            checked(tls::client_with_test_roots(
+                &host,
+                &alpn,
+                &ms,
+                clock,
+                mask,
+                || b.check(),
+                roots,
+            ))?
+        } else if p.peer.ip().is_loopback() && p.host.eq_ignore_ascii_case(crate::fixture::NAME) {
             let clock = Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000));
             checked(tls::client_with_test_roots(
                 &host,
@@ -181,7 +215,7 @@ impl Transport {
                 crate::fixture::roots(),
             ))?
         } else {
-            checked(production(b))?
+            checked(production(clock, b))?
         };
         let mut stream = Self {
             socket,
@@ -303,6 +337,18 @@ impl Transport {
             return Err(protocol());
         }
         b.check()
+    }
+
+    /// Reject queued transport data or EOF before handing a session to another borrower.
+    pub(crate) fn idle_boundary(&self, b: &mut Budget<'_>) -> Result<()> {
+        // The prior ReadyForQuery check drained plaintext. An idle socket has
+        // not fed any further records into TLS.
+        b.check()?;
+        match self.socket.peek(&mut [0]) {
+            Err(e) if e.kind() == io::ErrorKind::WouldBlock => b.check(),
+            Ok(0) => Err(lost()),
+            _ => Err(protocol()),
+        }
     }
 
     /// Exchange TLS close notifications and verify the terminal transport state.

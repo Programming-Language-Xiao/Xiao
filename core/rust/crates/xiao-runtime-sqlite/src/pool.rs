@@ -10,8 +10,8 @@ use xiao_runtime_db::{
 };
 
 use super::{
-    Budget, Capability, Error, RuntimeCancellation, RuntimeError, RuntimeResult, SqliteContext,
-    Tag, V,
+    Budget, Capability, Error, Failure, RuntimeCancellation, RuntimeError, RuntimeResult,
+    SqliteContext, Tag, V,
     backend::{Database, check_control},
     path,
 };
@@ -97,6 +97,18 @@ impl SqliteContext {
         })
     }
 
+    /// Public host spelling for an exclusive pool borrow.
+    pub fn pool_borrow(
+        &self,
+        pool: &SqlitePool,
+        ms: Option<i64>,
+        mask: u64,
+        root: Option<Instant>,
+        cancel: Option<RuntimeCancellation>,
+    ) -> RuntimeResult<V> {
+        self.acquire(pool, ms, mask, root, cancel)
+    }
+
     /// Take an exclusive lease through a same-request attachment.
     pub fn acquire_proxy(
         &self,
@@ -125,6 +137,47 @@ impl SqliteContext {
                 |target, permit, budget| open(target, permit, budget, root, &cancel),
                 validate,
             )
+        })
+    }
+
+    /// Public host spelling for a borrow through a same-request pool attachment.
+    pub fn pool_borrow_proxy(
+        &self,
+        proxy: &SqlitePoolProxy,
+        ms: Option<i64>,
+        mask: u64,
+        root: Option<Instant>,
+        cancel: Option<RuntimeCancellation>,
+    ) -> RuntimeResult<V> {
+        self.acquire_proxy(proxy, ms, mask, root, cancel)
+    }
+
+    /// Return a borrowed connection through the normal close path, which rolls back and resets it.
+    pub fn pool_return(
+        &self,
+        conn: &V,
+        ms: Option<i64>,
+        mask: u64,
+        root: Option<Instant>,
+        cancel: Option<RuntimeCancellation>,
+    ) -> RuntimeResult<()> {
+        let timeout = V::Int(ms.unwrap_or(500));
+        let args = [conn, &timeout];
+        let checkpoint_cancel = cancel.clone();
+        self.execute_with_output(
+            xiao_intrinsics::SqliteOperation::Close,
+            &args,
+            mask,
+            root,
+            cancel,
+            || check_control(root, checkpoint_cancel.as_ref()),
+            || Ok(()),
+            true,
+        )
+        .map(|_| ())
+        .map_err(|failure| match failure {
+            Failure::Runtime(error) => error,
+            Failure::Interrupted(error) => error,
         })
     }
 
@@ -249,9 +302,12 @@ fn open(
 ) -> RuntimeResult<Database> {
     let budget = backend_budget(budget, root, cancel);
     match target {
-        PoolTarget::SqliteMemory => Database::open_memory(&budget),
+        PoolTarget::SqliteMemory => {
+            Database::open_memory_accounted(&budget, permit.memory(Driver::Sqlite))
+        }
         PoolTarget::SqliteFile { path, mode, .. } => {
-            Database::open_file(path, *mode, permit, &budget)
+            let memory = permit.memory(Driver::Sqlite);
+            Database::open_file_accounted(path, *mode, permit, memory, &budget)
         }
         PoolTarget::Network { .. } => Err(Error::Internal.into()),
     }

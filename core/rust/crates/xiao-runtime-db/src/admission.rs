@@ -127,8 +127,8 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         self.timed = true;
     }
 
-    /// Borrow the host checkpoint and timing state for a single pool callback.
-    pub(super) fn during_lease(&mut self, lease: LeaseControl) -> Budget<'_, E> {
+    /// Borrow the host checkpoint and timing state for an operation on a pool lease.
+    pub fn during_lease(&mut self, lease: LeaseControl) -> Budget<'_, E> {
         Budget {
             check_host: self.check_host,
             end: self.end,
@@ -139,9 +139,19 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         }
     }
 
+    /// Apply the live lease cutoff to a single driver operation.
+    pub fn bind_lease(&mut self, lease: LeaseControl) {
+        self.lease = Some(lease);
+    }
+
     /// Carry live pool control into synchronous backend callbacks.
     pub fn lease_control(&self) -> Option<LeaseControl> {
         self.lease.clone()
+    }
+
+    /// Include the live drain and physical expiry in an operation on an existing lease.
+    pub fn watch_lease(&mut self, lease: LeaseControl) {
+        self.lease = Some(lease);
     }
 
     /// Bound a phase independently of progress and the operation deadline.

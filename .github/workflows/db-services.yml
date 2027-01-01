@@ -1,0 +1,58 @@
+name: Xiao database service fixtures
+
+on:
+  push:
+    branches: [main]
+    paths: &db-paths
+      - ".github/workflows/db-services.yml"
+      - "tools/gates/db-services/**"
+      - "docs/DevDocs/27-db-services.md"
+      - "package.json"
+      - "stdlib/db/**"
+      - "tests/fixtures/docs/db/**"
+      - "core/rust/crates/xiao-runtime-db/**"
+      - "core/rust/crates/xiao-runtime-postgres/**"
+      - "core/rust/crates/xiao-runtime-mysql/**"
+      - "core/rust/crates/xiao-runtime-redis/**"
+      - "core/rust/crates/xiao-runtime-sqlite/**"
+      - "core/rust/crates/xiao-driver/tests/26_db_*.rs"
+      - "core/rust/crates/xiao-driver/tests/db_*.rs"
+  pull_request:
+    paths: *db-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  db-services-smoke:
+    name: Database service fixture smoke (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Verify the fixture and run host database probes
+        id: verify
+        shell: bash
+        timeout-minutes: 8
+        run: >-
+          exec timeout --kill-after=45s 6m bun tools/gates/db-services/services.mjs
+          verify -- bun tools/gates/db-services/smoke.mjs
+
+      - name: Retry fixture cleanup after failure or cancellation
+        if: ${{ always() && (steps.verify.outcome == 'failure' || steps.verify.outcome == 'cancelled') }}
+        timeout-minutes: 1
+        run: bun run db:services down

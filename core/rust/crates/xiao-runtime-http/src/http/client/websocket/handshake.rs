@@ -7,10 +7,8 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use ring::digest::{Context, SHA1_FOR_LEGACY_USE_ONLY};
 use xiao_runtime::component_support::values::Result;
 
-use super::{
-    Budget, Error, RESPONSE_HEAD_TIME, Socket, Target, WRITE_TIME, Wait, allocate, host, protocol,
-    random,
-};
+use super::super::{RESPONSE_HEAD_TIME, WRITE_TIME};
+use super::{Budget, Error, Socket, Target, Wait, allocate, protocol, random};
 
 /// SHA-1 只用于 RFC 6455 §4.2.2 指定的公开挑战响应，不提供认证或通用摘要入口。
 pub(super) fn accept(key: &[u8]) -> [u8; 28] {
@@ -54,19 +52,20 @@ impl Socket {
             target.origin.host.as_str()
         )
         .map_err(|_| Error::Internal)?;
-        if target.origin.port != 80 {
+        let default_port = if target.origin.scheme.tls() { 443 } else { 80 };
+        if target.origin.port != default_port {
             write!(request, ":{}", target.origin.port).map_err(|_| Error::Internal)?;
         }
         request.extend_from_slice(b"\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: ");
         request.extend_from_slice(&key);
         request.extend_from_slice(b"\r\n\r\n");
         budget.phase(WRITE_TIME, true)?;
-        host::write(&self.stream, &request, wait, budget)?;
+        self.stream.write(&request, &[], wait, budget)?;
         budget.phase(RESPONSE_HEAD_TIME, true)?;
         self.pending.resize(protocol::HEAD, 0);
         let mut used = 0;
         while used < protocol::HEAD {
-            let count = host::read(&self.stream, &mut self.pending[used..], wait, budget, false)?;
+            let count = self.stream.read(&mut self.pending[used..], wait, budget)?;
             if count == 0 {
                 return Err(Error::Io.into());
             }

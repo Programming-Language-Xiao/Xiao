@@ -10,6 +10,9 @@ use xiao_driver::{
 };
 use xiao_vm::{ModuleLoader, VmEvent};
 
+#[path = "support/stdlib_evidence_native.rs"]
+mod native;
+
 fn output(source: &str) -> String {
     let request = DriverRequest::new(FrontendRequest::from_text(source))
         .with_capabilities(xiao_intrinsics::CAPABILITY_STDOUT)
@@ -50,6 +53,11 @@ fn tutorial_matches_page_and_vm() {
 }
 
 fn check(cases: &[(&str, &str)]) {
+    let (program, golden) = yaml_program(cases);
+    assert_eq!(output(&program), golden);
+}
+
+fn yaml_program(cases: &[(&str, &str)]) -> (String, String) {
     let mut program = String::from(
         r#"import stdlib.yaml as yaml
 import std.json as json
@@ -67,7 +75,7 @@ def show(str source) -> none
         writeln!(program, "show({})", serde_json::to_string(source).unwrap()).unwrap();
         writeln!(golden, "{expected}").unwrap();
     }
-    assert_eq!(output(&program), golden);
+    (program, golden)
 }
 
 #[test]
@@ -229,13 +237,18 @@ fn limits_span_block_and_flow() {
 }
 
 #[test]
-#[ignore = "large VM quota vectors; run explicitly with --ignored"]
+#[ignore = "large quota vectors; use a release test profile"]
 fn large_utf8_and_node_limits() {
+    let (program, golden) = large_quota_program();
+    assert_eq!(output(&program), golden);
+}
+
+fn large_quota_program() -> (String, String) {
     let field = "雪".repeat(87_381) + "x";
     let nodes = format!("[{}0]", "0,".repeat(65_534));
     let comment = format!("#{}abc", "\u{1f642}".repeat(262_143));
     let backslashes = "\\".repeat(262_144);
-    check(&[
+    yaml_program(&[
         (&field, &format!("\"{field}\"")),
         (
             &format!("{field}x"),
@@ -255,7 +268,60 @@ fn large_utf8_and_node_limits() {
             &format!("x: {backslashes}\ny: {backslashes}"),
             "ResourceError/DATA_INPUT_LIMIT_EXCEEDED",
         ),
+    ])
+}
+
+#[test]
+#[ignore = "requires explicit LLVM tools and this worktree's release Runtime"]
+fn yaml_native_rejections() {
+    let at_depth = format!("{}1{}", "[".repeat(64), "]".repeat(64));
+    let number = "9".repeat(256);
+    let (program, golden) = yaml_program(&[
+        ("x: &anchor [1]", "TypeError/JSON_SYNTAX"),
+        ("x: *anchor", "TypeError/JSON_SYNTAX"),
+        ("x: !unknown [1]", "TypeError/JSON_SYNTAX"),
+        ("x: 2\n---\nx: 3", "TypeError/JSON_SYNTAX"),
+        (r#"{a: 1, "\u0061": 2}"#, "TypeError/JSON_DUPLICATE_KEY"),
+        (r#""\uD800""#, "TypeError/JSON_SYNTAX"),
+        (&at_depth, &at_depth),
+        (
+            &format!("- {at_depth}"),
+            "ResourceError/DATA_DEPTH_LIMIT_EXCEEDED",
+        ),
+        (&number, &number),
+        (&"9".repeat(257), "ResourceError/DATA_NUMBER_LIMIT_EXCEEDED"),
+        (
+            "url: 'https://host/#literal'",
+            r#"{"url":"https://host/#literal"}"#,
+        ),
     ]);
+    let native = native::NativeEvidence::new();
+    for (name, source) in [
+        ("stdlib", program.clone()),
+        ("std", program.replacen("stdlib.yaml", "std.yaml", 1)),
+    ] {
+        assert_eq!(output(&source), golden);
+        for level in [0, 3] {
+            let executable = native.build(name, &source, level, xiao_intrinsics::CAPABILITY_STDOUT);
+            native::NativeEvidence::check(&executable, golden.as_bytes());
+        }
+    }
+}
+
+#[test]
+#[ignore = "large quota vectors; requires explicit LLVM tools and a release Runtime"]
+fn yaml_large_quotas_native() {
+    let (program, golden) = large_quota_program();
+    let native = native::NativeEvidence::new();
+    for level in [0, 3] {
+        let executable = native.build(
+            "yaml-quotas",
+            &program,
+            level,
+            xiao_intrinsics::CAPABILITY_STDOUT,
+        );
+        native::NativeEvidence::check(&executable, golden.as_bytes());
+    }
 }
 
 #[test]

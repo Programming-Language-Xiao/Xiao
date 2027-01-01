@@ -9,6 +9,14 @@ use xiao_intrinsics::{CAPABILITY_FILESYSTEM, DataOperation::*};
 use super::*;
 use crate::DictKind;
 
+mod host_faults;
+mod interop;
+mod limits;
+mod measure;
+mod property;
+mod security;
+mod vectors;
+
 /// Python tarfile 生成的带记录填充 USTAR。
 const TAR: &[u8] = include_bytes!("../../../../../../tests/fixtures/docs/archive/python.tar");
 /// Python zipfile 写出的带签名描述符 ZIP。
@@ -19,6 +27,21 @@ const LARGE: &[u8] =
 /// 超过允许展开比的 Deflate ZIP。
 const RATIO: &[u8] =
     include_bytes!("../../../../../../tests/fixtures/docs/archive/python-ratio.zip");
+/// Python tarfile 写出的空归档（仅结束块与记录填充）。
+const EMPTY_TAR: &[u8] =
+    include_bytes!("../../../../../../tests/fixtures/docs/archive/python-empty.tar");
+/// Python zipfile 写出的空归档。
+const EMPTY_ZIP: &[u8] =
+    include_bytes!("../../../../../../tests/fixtures/docs/archive/python-empty.zip");
+/// Python tarfile 写出的嵌套目录、Unicode 与 USTAR 前缀拆分样本。
+const NESTED_TAR: &[u8] =
+    include_bytes!("../../../../../../tests/fixtures/docs/archive/python-nested.tar");
+/// Python zipfile 写出的嵌套目录、Unicode、时间戳额外字段与注释样本。
+const NESTED_ZIP: &[u8] =
+    include_bytes!("../../../../../../tests/fixtures/docs/archive/python-nested.zip");
+/// Python zipfile 仅 Store 写出的目录与 Unicode 样本。
+const STORE_ZIP: &[u8] =
+    include_bytes!("../../../../../../tests/fixtures/docs/archive/python-store.zip");
 /// 同一测试进程中的临时目录后缀。
 static NEXT: AtomicU32 = AtomicU32::new(0);
 
@@ -710,27 +733,46 @@ fn concurrent_publication_keeps_one_complete_file() {
 
 #[test]
 #[ignore = "requires XIAO_ARCHIVE_PYTHON for the reference reader"]
-/// 以 Python tarfile 和 zipfile 独立读取 Runtime 产物。
+/// 以 Python tarfile 和 zipfile 独立读取 Runtime 产物（嵌套、Unicode、前缀与空文件）。
 fn python_reads_runtime_output() {
     let scratch = Scratch::new();
-    let source = scratch.fixture("source.bin", &[65, 0, 255]);
-    let files = dict([("hello.bin", source), ("empty/", text(""))]);
+    let empty = scratch.fixture("empty.bin", b"");
+    let hello = scratch.fixture("hello.bin", &[65, 0, 255]);
+    let cafe = scratch.fixture("cafe.bin", b"cafe\x00\xff");
+    let long = scratch.fixture("long.bin", &[65, 0, 255]);
+    let child = scratch.fixture("child.bin", b"child\n");
+    let long_name = format!("{}/child.bin", "d".repeat(120));
+    let files = dict([
+        ("café.txt", cafe),
+        (long_name.as_str(), long),
+        ("dir/", text("")),
+        ("dir/child.bin", child),
+        ("empty/", text("")),
+        ("hello.bin", hello),
+        ("zero.bin", empty),
+    ]);
     for (format, method, name) in [
         ("ustar", "store", "ustar.tar"),
         ("zip", "store", "store.zip"),
         ("zip", "deflate", "deflate.zip"),
     ] {
+        let target = scratch.0.join(name);
         call(
             ArchiveWriteFile,
             CAPABILITY_FILESYSTEM,
-            &[
-                &text(format),
-                &files,
-                &text(method),
-                &path_value(&scratch.0.join(name)),
-            ],
+            &[&text(format), &files, &text(method), &path_value(&target)],
         )
         .unwrap();
+        // 相同输入必须产生逐字节相同的归档。
+        let repeated = scratch.0.join(format!("repeat-{name}"));
+        call(
+            ArchiveWriteFile,
+            CAPABILITY_FILESYSTEM,
+            &[&text(format), &files, &text(method), &path_value(&repeated)],
+        )
+        .unwrap();
+        assert_eq!(fs::read(&target).unwrap(), fs::read(&repeated).unwrap());
+        fs::remove_file(&repeated).unwrap();
     }
     let script = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../../../tests/fixtures/docs/archive/fixtures.py");

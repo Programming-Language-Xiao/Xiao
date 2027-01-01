@@ -20,7 +20,8 @@ use xiao_driver::{
     dispatch,
 };
 use xiao_intrinsics::{
-    CAPABILITY_PROCESS, CAPABILITY_STDOUT, HttpOperation, IntrinsicId, VmBinding, active_by_id,
+    CAPABILITY_CLOCK, CAPABILITY_PROCESS, CAPABILITY_STDOUT, HttpOperation, IntrinsicId, VmBinding,
+    active_by_id,
 };
 use xiao_runtime::{RuntimeValue, VmTransferValue};
 use xiao_runtime_http::{Failure, HttpContext};
@@ -276,6 +277,7 @@ fn websocket_contract_and_denials() {
         (0x100, "network"),
         (RunOptions::default().capabilities, "crypto"),
         (0xff, "crypto"),
+        (WS, "clock"),
     ] {
         let result = run(code, mask, None);
         assert_eq!(result["report"]["code"], "X06-RUNTIME-026", "{result}");
@@ -285,13 +287,22 @@ fn websocket_contract_and_denials() {
                 .contains(missing)
         );
     }
-    assert_eq!(run(code, WS, None)["report"]["code"], "HTTP_UNSUPPORTED");
+    assert_eq!(
+        run(code, WS | CAPABILITY_CLOCK, None)["report"]["code"],
+        "HTTP_INVALID_INPUT"
+    );
     let private = "ws://user:secret-pass@127.0.0.1:9/?token=private-value";
     let source =
         "import std.websocket as ws\nfrom std.args import argv\nws.connect(argv()[0], 1000)\n";
     let denied = run(source, WS | 4, Some(private.into()));
     assert_eq!(denied["report"]["code"], "HTTP_INVALID_INPUT");
     for secret in ["secret-pass", "private-value", "127.0.0.1:9"] {
+        assert!(!denied.to_string().contains(secret));
+    }
+    let private_wss = "wss://user:secret-pass@server.xiao.test/?token=private-value";
+    let denied = run(source, WS | CAPABILITY_CLOCK | 4, Some(private_wss.into()));
+    assert_eq!(denied["report"]["code"], "HTTP_INVALID_INPUT");
+    for secret in ["secret-pass", "private-value", "server.xiao.test"] {
         assert!(!denied.to_string().contains(secret));
     }
     assert_eq!(
@@ -457,7 +468,7 @@ fn websocket_archive_and_llvm_requirements() {
     fs::write(&bytecode, bytes).unwrap();
     fs::remove_file(&path).unwrap();
     for (path, op) in [(&bytecode, "run_xiaoc"), (&archive.output, "run_archive")] {
-        for mask in [0x28, 0x120, WS | 32] {
+        for mask in [0x28, 0x120, WS | 32 | CAPABILITY_CLOCK] {
             let request = serde_json::json!({
                 "type": op, "request_id": "ws-replay", "path": path,
                 "protocol_version": PROTOCOL_VERSION, "core_version": CORE_VERSION,
@@ -465,14 +476,14 @@ fn websocket_archive_and_llvm_requirements() {
             });
             let result =
                 serde_json::to_value(dispatch(serde_json::from_value(request).unwrap())).unwrap();
-            if mask == WS | 32 {
+            if mask == WS | 32 | CAPABILITY_CLOCK {
                 assert_eq!(result["exit_code"], 0, "{result}");
                 assert!(
                     result["events"]
                         .as_array()
                         .unwrap()
                         .iter()
-                        .any(|e| e["data"]["text"] == "HTTP_UNSUPPORTED\n")
+                        .any(|e| e["data"]["text"] == "HTTP_INVALID_INPUT\n")
                 );
             } else {
                 assert_eq!(result["error"]["code"], "X06-RUNTIME-026", "{result}");

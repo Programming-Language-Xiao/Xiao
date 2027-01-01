@@ -18,6 +18,14 @@ fn memory_pool_returns_a_clean_connection_with_new_handles() {
     use xiao_runtime_db::PoolStatus;
 
     let ctx = SqliteContext::with_grant(DB).unwrap();
+    let direct = ctx.memory();
+    assert_eq!(
+        ctx.pool_return(&direct, None, DB, None, None)
+            .unwrap_err()
+            .code(),
+        "DB_STATE"
+    );
+    ctx.call(Close, &[&direct, &MS]);
     assert_eq!(
         ctx.pool_open("memory", ":memory:", "memory", Some(2), DB)
             .err()
@@ -47,7 +55,7 @@ fn memory_pool_returns_a_clean_connection_with_new_handles() {
     ctx.exec(&tx, "INSERT INTO t VALUES (2)");
     let stmt = ctx.statement(&tx, "SELECT i FROM t ORDER BY i");
     let rows = ctx.call(Query, &[&stmt, &MS]);
-    ctx.call(Close, &[&lease, &MS]);
+    ctx.pool_return(&lease, None, DB, None, None).unwrap();
     ctx.reject(Prepare, &[&lease, &s("SELECT 1"), &MS], "X06-RUNTIME-025");
     ctx.reject(Query, &[&stmt, &MS], "X06-RUNTIME-025");
     ctx.reject(Commit, &[&tx, &MS], "DB_STATE");
@@ -119,6 +127,69 @@ fn file_pool_applies_mode_lock_and_target_limits() {
     ctx.pool_close(&rw, None, FILE, None, None).unwrap();
     std::fs::remove_file(file).unwrap();
     std::fs::remove_dir(dir).unwrap();
+}
+
+#[test]
+/// Keep user savepoints inside the explicit transaction while statement cleanup remains automatic.
+fn user_savepoints_rollback_and_release_without_leaking_handles() {
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    let conn = ctx.memory();
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+    let tx = ctx.call(Begin, &[&conn, &MS]);
+    let save = ctx.statement(&tx, "SAVEPOINT nested");
+    let save_result = ctx.call(Exec, &[&save, &MS]);
+    ctx.call(ResultClose, &[&save_result]);
+    ctx.call(StmtClose, &[&save, &MS]);
+    ctx.exec(&tx, "INSERT INTO t VALUES (1)");
+    let rollback = ctx.statement(&tx, "ROLLBACK TO SAVEPOINT nested");
+    let rollback_result = ctx.call(Exec, &[&rollback, &MS]);
+    ctx.call(ResultClose, &[&rollback_result]);
+    ctx.call(StmtClose, &[&rollback, &MS]);
+    ctx.exec(&tx, "INSERT INTO t VALUES (2)");
+    let release = ctx.statement(&tx, "RELEASE SAVEPOINT nested");
+    let release_result = ctx.call(Exec, &[&release, &MS]);
+    ctx.call(ResultClose, &[&release_result]);
+    ctx.call(StmtClose, &[&release, &MS]);
+    ctx.call(Commit, &[&tx, &MS]);
+    assert_eq!(ctx.count(&conn), Int(1));
+    ctx.call(Close, &[&conn, &MS]);
+}
+
+#[test]
+/// Enforce explicit-transaction ownership, top-of-stack order and the eight-savepoint cap.
+fn savepoints_are_bounded_and_commit_requires_release() {
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    let conn = ctx.memory();
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+    ctx.reject(Prepare, &[&conn, &s("SAVEPOINT outside"), &MS], "DB_STATE");
+
+    let tx = ctx.call(Begin, &[&conn, &MS]);
+    let first = ctx.statement(&tx, "SAVEPOINT first");
+    let first_result = ctx.call(Exec, &[&first, &MS]);
+    ctx.call(ResultClose, &[&first_result]);
+    ctx.call(StmtClose, &[&first, &MS]);
+    ctx.reject(Commit, &[&tx, &MS], "DB_STATE");
+
+    let second = ctx.statement(&tx, "SAVEPOINT second");
+    let second_result = ctx.call(Exec, &[&second, &MS]);
+    ctx.call(ResultClose, &[&second_result]);
+    ctx.call(StmtClose, &[&second, &MS]);
+    let wrong_release = ctx.statement(&tx, "RELEASE SAVEPOINT first");
+    ctx.reject(Exec, &[&wrong_release, &MS], "DB_STATE");
+    ctx.call(StmtClose, &[&wrong_release, &MS]);
+
+    for index in 0..6 {
+        let sql = format!("SAVEPOINT extra{index}");
+        let stmt = ctx.statement(&tx, &sql);
+        let result = ctx.call(Exec, &[&stmt, &MS]);
+        ctx.call(ResultClose, &[&result]);
+        ctx.call(StmtClose, &[&stmt, &MS]);
+    }
+    let over = ctx.statement(&tx, "SAVEPOINT over");
+    ctx.reject(Exec, &[&over, &MS], "DB_LIMIT");
+    ctx.call(StmtClose, &[&over, &MS]);
+    ctx.call(Rollback, &[&tx, &MS]);
+    ctx.call(Close, &[&conn, &MS]);
 }
 
 #[test]
@@ -651,6 +722,24 @@ fn resource_caps_and_interrupts() {
     ctx.reject(Connect, &[&s(":memory:"), &s("memory"), &MS], "DB_LIMIT");
     drop(connections);
     assert_eq!(ctx.call(Ping, &[&conn, &MS]), Bool(true));
+}
+
+#[test]
+/// Retire a connection when a post-dispatch checkpoint interrupts a write.
+fn post_dispatch_write_interrupt_discards_the_connection() {
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    let conn = ctx.memory();
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+    let stmt = ctx.statement(&conn, "INSERT INTO t VALUES (1)");
+    let mut checkpoints = 0;
+    assert!(matches!(
+        ctx.execute(Exec, &[&stmt, &MS], DB, None, None, || {
+            checkpoints += 1;
+            if checkpoints == 2 { Err(9) } else { Ok(()) }
+        }),
+        Err(Failure::Interrupted(9))
+    ));
+    ctx.reject(Ping, &[&conn, &MS], "X06-RUNTIME-025");
 }
 
 #[test]

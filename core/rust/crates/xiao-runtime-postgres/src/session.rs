@@ -6,9 +6,10 @@ use std::time::{Duration, Instant};
 use transport::Transport;
 use wire::{Wire, frame};
 use xiao_runtime::time::TimeContext;
-
-/// Process-wide quota for live and opening PostgreSQL sessions.
-static CONNECTIONS: Quota<4> = Quota::new();
+use xiao_runtime_db::{
+    ConnectionPermit, ConnectionPhase, DbRequest, Driver, Endpoint, Memory, PoolTarget,
+    Reservation, Resource, Target,
+};
 
 /// One synchronized connection with its transaction, statement and operation budgets.
 pub(crate) struct Session {
@@ -18,37 +19,96 @@ pub(crate) struct Session {
     pub tx: Option<u64>,
     /// The prepared statement currently owned by this session.
     pub stmt: Option<Statement>,
+    pool_target: Option<PoolTarget>,
     wire: Wire,
     idle: Instant,
     tx_end: Option<Instant>,
     calls: usize,
-    _permit: Permit,
+    /// Shared physical connection accounting, retained until the transport is dropped.
+    _connection: Option<ConnectionPermit>,
+    /// Socket accounting includes the resolver/wakeup phase and the live socket.
+    _socket: Reservation,
+    /// Bounded driver-owned session bookkeeping and TLS staging bytes.
+    _memory: Memory,
 }
 
 impl Session {
     /// Reserve a session, resolve its authorized profile and complete TLS startup within the budget.
     pub fn connect(
+        request: &DbRequest,
         id: u64,
         alias: &str,
         clock: Arc<TimeContext>,
         mask: u64,
         b: &mut Budget<'_>,
     ) -> Result<Self> {
-        let permit = CONNECTIONS.reserve().ok_or_else(limit)?;
         b.check()?;
-        let p = profile(alias)?;
+        let (p, _) = profile(alias)?;
         b.check()?;
-        let mut wire = Wire::new(Transport::open(&p, clock, mask, b)?);
+        let endpoint = Endpoint::new(&p.host, p.peer.port())?;
+        let connection = request
+            .connection(Driver::Postgres, Some(Target::Network(endpoint)))
+            .map_err(admission_error)?;
+        Self::from_profile(request, id, p, clock, mask, b, Some(connection))
+    }
+
+    /// Open a session for the generic shared pool.  The pool owns the physical
+    /// connection permit, so this value retains only the socket reservation.
+    pub(crate) fn connect_pooled(
+        request: &DbRequest,
+        profile: Profile,
+        target: PoolTarget,
+        clock: Arc<TimeContext>,
+        mask: u64,
+        b: &mut Budget<'_>,
+    ) -> Result<Self> {
+        let mut session = Self::from_profile(request, 0, profile, clock, mask, b, None)?;
+        session.pool_target = Some(target);
+        Ok(session)
+    }
+
+    /// Open transport and authenticate while the caller's physical slot stays charged.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "direct and pooled constructors share one bounded transport setup"
+    )]
+    fn from_profile(
+        request: &DbRequest,
+        id: u64,
+        p: Profile,
+        clock: Arc<TimeContext>,
+        mask: u64,
+        b: &mut Budget<'_>,
+        mut connection: Option<ConnectionPermit>,
+    ) -> Result<Self> {
+        let socket = request
+            .reserve(Driver::Postgres, Resource::PostgresSocket)
+            .map_err(admission_error)?;
+        let mut memory = request.memory(Driver::Postgres);
+        // B7 accounts for its own TLS state. This reservation covers the driver
+        // transfer buffer and bounded startup/control working storage.
+        memory
+            .grow(size_of::<Self>() + transport::STAGING_BYTES + 16 * 1024)
+            .map_err(admission_error)?;
+        let mut wire = Wire::new(Transport::open(&p, clock, mask, b)?, request.clone());
+        wire.socket.peer_matches(p.peer)?;
         auth::startup(&mut wire, p, b)?;
+        b.check()?;
+        if let Some(connection) = connection.as_mut() {
+            connection.transition(ConnectionPhase::Leased)?;
+        }
         Ok(Self {
             id,
             tx: None,
             stmt: None,
+            pool_target: None,
             wire,
             idle: Instant::now(),
             tx_end: None,
             calls: 0,
-            _permit: permit,
+            _connection: connection,
+            _socket: socket,
+            _memory: memory,
         })
     }
 
@@ -76,6 +136,24 @@ impl Session {
         b.check()
     }
 
+    /// Validate the profile and pinned peer before a pooled session is reused.
+    pub(crate) fn validate_profile(&self, target: &PoolTarget, b: &mut Budget<'_>) -> Result<()> {
+        if self.pool_target.as_ref() != Some(target) {
+            return Err(error("DB_TARGET_DENIED"));
+        }
+        let PoolTarget::Network { peer, .. } = target else {
+            return Err(error("DB_TARGET_DENIED"));
+        };
+        self.wire.socket.peer_matches(*peer)?;
+        if self.wire.ready != b'I' || self.tx.is_some() || self.stmt.is_some() {
+            return Err(protocol());
+        }
+        if Instant::now() >= self.wire.socket.expires {
+            return Err(RuntimeError::resource_closed());
+        }
+        self.wire.socket.idle_boundary(b)
+    }
+
     /// Only synchronized states can be put back in the request. A failed transaction
     /// keeps its owner solely for rollback; the server may have invalidated its portal.
     pub fn reusable(&mut self) -> bool {
@@ -98,7 +176,7 @@ impl Session {
     /// Send a fixed control query and verify its command tag and final ready state.
     fn control(&mut self, command: &'static [u8], wanted: u8, b: &mut Budget<'_>) -> Result<()> {
         let mut packet = Vec::new();
-        frame(&mut packet, b'Q', &[command])?;
+        frame(&mut packet, b'Q', &[command], b)?;
         b.check()?;
         self.wire.write_submitted = command == b"COMMIT\0";
         self.wire.send(&packet, wanted, b)?;
@@ -139,10 +217,15 @@ impl Session {
     }
 
     /// Execute the prepared statement and clear staged parameter values after the attempt.
-    pub fn execute(&mut self, query: bool, b: &mut Budget<'_>) -> Result<Rows> {
+    pub fn execute(
+        &mut self,
+        request: &DbRequest,
+        query: bool,
+        b: &mut Budget<'_>,
+    ) -> Result<Rows> {
         self.active()?;
         let stmt = self.stmt.as_mut().ok_or_else(state)?;
-        let outcome = stmt.execute(&mut self.wire, query, b);
+        let outcome = stmt.execute(request, &mut self.wire, query, b);
         stmt.clear();
         outcome
     }
@@ -191,5 +274,25 @@ impl Session {
         }
         self.wire.send(b"X\0\0\0\x04", 0, b)?;
         self.wire.socket.finish(b)
+    }
+
+    /// Restore a pooled session to PostgreSQL's idle baseline before making it
+    /// visible to another borrower.  `DISCARD ALL` also removes named
+    /// statements and session-local settings that a failed caller could have
+    /// left behind.
+    pub fn reset_for_pool(&mut self, b: &mut Budget<'_>) -> Result<()> {
+        b.shorten(self.wire.socket.expires);
+        b.check()?;
+        self.wire.reset();
+        self.stmt = None;
+        match (self.tx, self.wire.ready) {
+            (Some(_), b'T' | b'E') => self.end(false, b)?,
+            (None, b'I') => (),
+            _ => return Err(protocol()),
+        }
+        self.control(b"DISCARD ALL\0", b'I', b)?;
+        self.wire.socket.idle_boundary(b)?;
+        self.idle = Instant::now();
+        Ok(())
     }
 }
