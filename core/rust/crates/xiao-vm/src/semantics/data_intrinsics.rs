@@ -6,7 +6,12 @@ use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
     /// Obtain the shared DB quota identity also inherited by child VMs.
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+    #[cfg(any(
+        feature = "db-sqlite",
+        feature = "db-mysql",
+        feature = "db-redis",
+        feature = "db-postgres"
+    ))]
     pub(super) fn db_request(&mut self) -> Result<super::DbRequest, Fault> {
         if let Some(request) = &self.db_request {
             return Ok(request.clone());
@@ -125,9 +130,10 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 #[cfg(feature = "db-postgres")]
                 VmBinding::Postgres(operation) => {
                     use xiao_runtime_postgres::{Failure, PgContext};
+                    let request = self.db_request()?;
                     let context = self
                         .postgres_context
-                        .get_or_insert_with(|| PgContext::new(self.clock.clone()))
+                        .get_or_insert_with(|| PgContext::with_request(self.clock.clone(), request))
                         .clone();
                     context
                         .execute(operation, values, self.capabilities, || {

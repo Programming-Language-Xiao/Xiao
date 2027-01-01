@@ -37,6 +37,12 @@ use xiao_runtime::{CatchRoute, RuntimeDriver, RuntimeValue};
 use xiao_runtime_db::{DbHost, DbRequest};
 #[cfg(feature = "db-mysql")]
 use xiao_runtime_mysql::{DbHost, DbRequest};
+#[cfg(all(
+    not(feature = "db-mysql"),
+    not(any(feature = "db-sqlite", feature = "db-redis")),
+    feature = "db-postgres"
+))]
+use xiao_runtime_postgres::{DbHost, DbRequest};
 use xiao_source::SourceSpan;
 use xiao_syntax::ScalarType;
 /// 数组追加 intrinsic 的执行绑定。
@@ -245,7 +251,12 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     /// 每次执行独立持有的 HTTP 内核和资源。
     http_context: Option<xiao_runtime_http::HttpContext>,
     /// DB drivers and child VMs share quotas while owning separate thread-local handles.
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+    #[cfg(any(
+        feature = "db-sqlite",
+        feature = "db-mysql",
+        feature = "db-redis",
+        feature = "db-postgres"
+    ))]
     db_request: Option<DbRequest>,
     #[cfg(feature = "db-sqlite")]
     sqlite_context: Option<xiao_runtime_sqlite::SqliteContext>,
@@ -319,7 +330,12 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             capabilities,
             crypto_request: None,
             http_context: None,
-            #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+            #[cfg(any(
+                feature = "db-sqlite",
+                feature = "db-mysql",
+                feature = "db-redis",
+                feature = "db-postgres"
+            ))]
             db_request: None,
             #[cfg(feature = "db-sqlite")]
             sqlite_context: None,
@@ -479,7 +495,12 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         {
             self.sqlite_context = None;
         }
-        #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+        #[cfg(any(
+            feature = "db-sqlite",
+            feature = "db-mysql",
+            feature = "db-redis",
+            feature = "db-postgres"
+        ))]
         {
             self.db_request = None;
         }

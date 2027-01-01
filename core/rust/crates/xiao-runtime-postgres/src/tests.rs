@@ -694,3 +694,441 @@ fn abi_uses_the_controlled_grant() {
         assert_eq!(run(MASK), 0);
     });
 }
+
+#[test]
+/// A release rolls back and resets the wire before reuse on another thread.
+fn pooled_session_resets_before_reuse() {
+    serve(
+        |p| {
+            command(p, b"BEGIN\0", b'T');
+            receive(p, b'P');
+            receive(p, b'D');
+            receive(p, b'S');
+            send(p, b'1', &[]);
+            send(p, b't', b"\0\0");
+            send(p, b'n', &[]);
+            send(p, b'Z', b"T");
+            command(p, b"ROLLBACK\0", b'I');
+            command(p, b"DISCARD ALL\0", b'I');
+            receive(p, b'S');
+            send(p, b'Z', b"I");
+            command(p, b"DISCARD ALL\0", b'I');
+            assert!(!matches!(p.read(&mut [0]), Ok(1)));
+        },
+        || {
+            let request = DbHost::global().request(MASK).unwrap();
+            let owner = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+            let other = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+            let pool = owner
+                .pool_open("fixture-pool", "tutorial", Some(1), MASK, None, || Ok(()))
+                .unwrap();
+            let first = owner.acquire(&pool, MASK, None, None, || Ok(())).unwrap();
+            assert_eq!(
+                other
+                    .acquire(&pool, MASK, None, None, || Ok(()))
+                    .unwrap_err()
+                    .code(),
+                "DB_POOL_BUSY"
+            );
+            let ms = V::Int(1500);
+            let tx = call(&owner, DbPostgresBegin, &[&first, &ms]).unwrap();
+            let stmt = call(
+                &owner,
+                DbPostgresTxPrepare,
+                &[&tx, &string("DELETE FROM fixtures"), &ms],
+            )
+            .unwrap();
+            owner.release(&first, MASK, None, None, || Ok(())).unwrap();
+            assert_eq!(
+                call(&owner, DbPostgresExec, &[&stmt, &ms])
+                    .unwrap_err()
+                    .code(),
+                "X06-RUNTIME-025"
+            );
+            let (profile, _) = profile("tutorial").unwrap();
+            std::thread::spawn(move || {
+                with_versioned_profiles(
+                    move |_| Some(fixture_profile(&profile, 1)),
+                    || {
+                        let context =
+                            PgContext::with_request(Arc::new(TimeContext::host()), request);
+                        let proxy = context
+                            .pool_attach("fixture-pool", "tutorial", MASK, None, || Ok(()))
+                            .unwrap();
+                        let second = context
+                            .acquire_proxy(&proxy, MASK, None, None, || Ok(()))
+                            .unwrap();
+                        let ms = V::Int(1500);
+                        assert_eq!(
+                            call(&context, DbPostgresPing, &[&second, &ms]),
+                            Ok(V::Bool(true))
+                        );
+                        context
+                            .release(&second, MASK, None, None, || Ok(()))
+                            .unwrap();
+                    },
+                )
+            })
+            .join()
+            .unwrap();
+            owner
+                .pool_close(&pool, MASK, None, None, || Ok(()))
+                .unwrap();
+        },
+    );
+}
+
+/// Recreate a thread-local fixture profile with the specified credential generation.
+fn fixture_profile(profile: &Profile, generation: u64) -> VersionedProfile {
+    VersionedProfile {
+        profile: Profile {
+            host: profile.host.clone(),
+            peer: profile.peer,
+            database: profile.database.clone(),
+            user: profile.user.clone(),
+            password: profile.password.clone(),
+        },
+        credential_generation: generation,
+        tls_policy: 1,
+    }
+}
+
+#[test]
+/// Rotation closes the old pool generation and invalidates its attachments.
+fn pool_rotation_retires_idle_and_old_proxy() {
+    use xiao_runtime_db::PoolStatus;
+
+    serve(
+        |p| {
+            command(p, b"DISCARD ALL\0", b'I');
+            assert!(!matches!(p.read(&mut [0]), Ok(1)));
+        },
+        || {
+            let (profile, _) = profile("tutorial").unwrap();
+            let owner = context();
+            let pool = owner
+                .pool_open("pg", "tutorial", Some(1), MASK, None, || Ok(()))
+                .unwrap();
+            let proxy = owner
+                .pool_attach("pg", "tutorial", MASK, None, || Ok(()))
+                .unwrap();
+            let conn = owner.acquire(&pool, MASK, None, None, || Ok(())).unwrap();
+            owner.release(&conn, MASK, None, None, || Ok(())).unwrap();
+            with_versioned_profiles(
+                move |_| Some(fixture_profile(&profile, 2)),
+                || {
+                    assert_eq!(
+                        owner
+                            .acquire_proxy(&proxy, MASK, None, None, || Ok(()))
+                            .unwrap_err()
+                            .code(),
+                        "DB_TARGET_DENIED"
+                    );
+                    assert_eq!(pool.status(), PoolStatus::Closed);
+                    let replacement = owner
+                        .pool_open("pg", "tutorial", Some(1), MASK, None, || Ok(()))
+                        .unwrap();
+                    assert_eq!(
+                        owner
+                            .acquire_proxy(&proxy, MASK, None, None, || Ok(()))
+                            .unwrap_err()
+                            .code(),
+                        "DB_POOL_CLOSED"
+                    );
+                    owner
+                        .pool_close(&replacement, MASK, None, None, || Ok(()))
+                        .unwrap();
+                },
+            );
+        },
+    );
+}
+
+#[test]
+/// Canceled and timed-out waiters release their tickets and a failed reset evicts the socket.
+fn pg_pool_cancel_timeout_and_failed_reset_release_capacity() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use xiao_runtime_db::Error;
+
+    serve(
+        |p| {
+            assert_eq!(receive(p, b'Q'), b"DISCARD ALL\0");
+            send(p, b'C', b"unexpected\0");
+            assert!(!matches!(p.read(&mut [0]), Ok(1)));
+        },
+        || {
+            let request = DbHost::global().request(MASK).unwrap();
+            let owner = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+            let pool = owner
+                .pool_open("pg", "tutorial", Some(1), MASK, None, || Ok(()))
+                .unwrap();
+            let conn = owner.acquire(&pool, MASK, None, None, || Ok(())).unwrap();
+            let (profile, _) = profile("tutorial").unwrap();
+            std::thread::spawn(move || {
+                with_versioned_profiles(
+                    move |_| Some(fixture_profile(&profile, 1)),
+                    || {
+                        let context =
+                            PgContext::with_request(Arc::new(TimeContext::host()), request);
+                        let proxy = context
+                            .pool_attach("pg", "tutorial", MASK, None, || Ok(()))
+                            .unwrap();
+                        let checks = AtomicUsize::new(0);
+                        let canceled = context.acquire_proxy(&proxy, MASK, None, None, || {
+                            if checks.fetch_add(1, Ordering::Relaxed) >= 6 {
+                                return Err(Error::Cancelled.into());
+                            }
+                            Ok(())
+                        });
+                        assert_eq!(canceled.unwrap_err().code(), "X06-RUNTIME-027");
+                        assert_eq!(
+                            context
+                                .acquire_proxy(&proxy, MASK, Some(70), None, || Ok(()))
+                                .unwrap_err()
+                                .code(),
+                            "DB_POOL_TIMEOUT"
+                        );
+                    },
+                )
+            })
+            .join()
+            .unwrap();
+            assert_eq!(
+                owner
+                    .release(&conn, MASK, None, None, || Ok(()))
+                    .unwrap_err()
+                    .code(),
+                "DB_PROTOCOL"
+            );
+            assert_eq!(
+                call(&owner, DbPostgresPing, &[&conn, &V::Int(500)])
+                    .unwrap_err()
+                    .code(),
+                "X06-RUNTIME-025"
+            );
+            owner
+                .pool_close(&pool, MASK, None, None, || Ok(()))
+                .unwrap();
+        },
+    );
+}
+
+#[test]
+/// Both direct connection and pool registration honor an injected grant before profile lookup.
+fn shared_grant_is_checked_before_reading_a_profile() {
+    let request = DbHost::global().request(0x200).unwrap();
+    let context = PgContext::with_request(Arc::new(TimeContext::host()), request);
+    with_profiles(
+        |_| panic!("authorization must precede profile lookup"),
+        || {
+            assert_eq!(
+                call(
+                    &context,
+                    DbPostgresConnect,
+                    &[&string("tutorial"), &V::Int(100)]
+                )
+                .unwrap_err()
+                .code(),
+                "X06-RUNTIME-026"
+            );
+            assert_eq!(
+                context
+                    .pool_open("pg", "tutorial", None, MASK, None, || Ok(()))
+                    .err()
+                    .unwrap()
+                    .code(),
+                "X06-RUNTIME-026"
+            );
+        },
+    );
+}
+
+#[test]
+/// Direct PostgreSQL, a PostgreSQL pool and SQLite compete for the eight request slots.
+fn shared_connection_limit_applies_to_a_pool_next_to_direct_pg() {
+    use xiao_runtime_db::Driver;
+
+    serve(terminate, || {
+        let request = DbHost::global().request(MASK).unwrap();
+        let sqlite: Vec<_> = (0..7)
+            .map(|_| request.connection(Driver::Sqlite, None).unwrap())
+            .collect();
+        let direct = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+        let owner = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+        let conn = connect(&direct);
+        let pool = owner
+            .pool_open("pg", "tutorial", Some(1), MASK, None, || Ok(()))
+            .unwrap();
+        assert_eq!(
+            owner
+                .acquire(&pool, MASK, None, None, || Ok(()))
+                .unwrap_err()
+                .code(),
+            "DB_LIMIT"
+        );
+        call(&direct, DbPostgresClose, &[&conn, &V::Int(1500)]).unwrap();
+        assert!(request.connection(Driver::Postgres, None).is_ok());
+        drop(sqlite);
+    });
+}
+
+#[test]
+/// Reject a valid frame length at the memory boundary before waiting for the payload.
+fn incoming_frame_memory_is_reserved_before_the_body_is_read() {
+    use xiao_runtime_db::Driver;
+
+    serve(
+        |p| {
+            receive(p, b'S');
+            p.write_all(b"D\0\x0f\xff\xff").unwrap();
+            p.flush().unwrap();
+            assert!(!matches!(p.read(&mut [0]), Ok(1)));
+        },
+        || {
+            let request = DbHost::global().request(MASK).unwrap();
+            let context = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+            let conn = connect(&context);
+            let mut held = request.memory(Driver::Postgres);
+            held.grow(15 * 1024 * 1024).unwrap();
+            assert_eq!(
+                call(&context, DbPostgresPing, &[&conn, &V::Int(1500)])
+                    .unwrap_err()
+                    .code(),
+                "DB_LIMIT_EXCEEDED"
+            );
+            drop(held);
+            assert!(
+                request
+                    .memory(Driver::Postgres)
+                    .grow(16 * 1024 * 1024)
+                    .is_ok()
+            );
+        },
+    );
+}
+
+#[test]
+/// Lost autocommit DML confirmation invalidates the connection without replay.
+fn unknown_implicit_commit_evicts_without_replay() {
+    serve(
+        |p| {
+            receive(p, b'P');
+            receive(p, b'D');
+            receive(p, b'S');
+            send(p, b'1', &[]);
+            send(p, b't', b"\0\0");
+            send(p, b'n', &[]);
+            send(p, b'Z', b"I");
+            receive(p, b'B');
+            receive(p, b'D');
+            receive(p, b'H');
+            send(p, b'2', &[]);
+            send(p, b'n', &[]);
+            receive(p, b'E');
+            receive(p, b'S');
+        },
+        || {
+            let context = context();
+            let conn = connect(&context);
+            let ms = V::Int(1500);
+            let stmt = call(
+                &context,
+                DbPostgresPrepare,
+                &[&conn, &string("DELETE FROM fixtures"), &ms],
+            )
+            .unwrap();
+            assert_eq!(
+                call(&context, DbPostgresExec, &[&stmt, &ms])
+                    .unwrap_err()
+                    .code(),
+                "DB_OUTCOME_UNKNOWN"
+            );
+            assert_eq!(
+                call(&context, DbPostgresPing, &[&conn, &ms])
+                    .unwrap_err()
+                    .code(),
+                "X06-RUNTIME-025"
+            );
+        },
+    );
+}
+
+#[test]
+/// A late in-flight lease keeps charging the request after the pool's drain cutoff.
+fn pg_drain_revokes_in_flight_lease_and_charges_until_socket_drops() {
+    use std::sync::{
+        atomic::{AtomicBool, Ordering},
+        mpsc,
+    };
+    use xiao_runtime_db::{Driver, PoolStatus};
+
+    let ping_received = Arc::new(AtomicBool::new(false));
+    let received_on_server = ping_received.clone();
+    serve(
+        move |p| {
+            receive(p, b'S');
+            received_on_server.store(true, Ordering::Release);
+            assert!(!matches!(p.read(&mut [0]), Ok(1)));
+        },
+        || {
+            let request = DbHost::global().request(MASK).unwrap();
+            let held: Vec<_> = (0..7)
+                .map(|_| request.connection(Driver::Sqlite, None).unwrap())
+                .collect();
+            let owner = PgContext::with_request(Arc::new(TimeContext::host()), request.clone());
+            let pool = owner
+                .pool_open("pg", "tutorial", Some(1), MASK, None, || Ok(()))
+                .unwrap();
+            let worker_request = request.clone();
+            let (profile, _) = profile("tutorial").unwrap();
+            let (entered, wait_for_worker) = mpsc::channel();
+            let (resume, resume_worker) = mpsc::channel();
+            let worker = std::thread::spawn(move || {
+                with_versioned_profiles(
+                    move |_| Some(fixture_profile(&profile, 1)),
+                    || {
+                        let context =
+                            PgContext::with_request(Arc::new(TimeContext::host()), worker_request);
+                        let proxy = context
+                            .pool_attach("pg", "tutorial", MASK, None, || Ok(()))
+                            .unwrap();
+                        let conn = context
+                            .acquire_proxy(&proxy, MASK, None, None, || Ok(()))
+                            .unwrap();
+                        let mut blocked = false;
+                        let error = context
+                            .execute(DbPostgresPing, &[&conn, &V::Int(1800)], MASK, || {
+                                if !blocked && ping_received.load(Ordering::Acquire) {
+                                    blocked = true;
+                                    entered.send(()).unwrap();
+                                    resume_worker.recv_timeout(Duration::from_secs(2)).unwrap();
+                                }
+                                Ok::<_, ()>(())
+                            })
+                            .unwrap_err();
+                        assert!(
+                            matches!(error, Failure::Runtime(error) if error.code() == "DB_POOL_CLOSED")
+                        );
+                    },
+                );
+            });
+            wait_for_worker
+                .recv_timeout(Duration::from_secs(2))
+                .unwrap();
+            assert_eq!(
+                owner
+                    .pool_close(&pool, MASK, Some(40), None, || Ok(()))
+                    .unwrap_err()
+                    .code(),
+                "DB_CLOSE_TIMEOUT"
+            );
+            assert_eq!(pool.status(), PoolStatus::Draining);
+            assert!(request.connection(Driver::Postgres, None).is_err());
+            resume.send(()).unwrap();
+            worker.join().unwrap();
+            assert_eq!(pool.status(), PoolStatus::Closed);
+            assert!(request.connection(Driver::Postgres, None).is_ok());
+            drop(held);
+        },
+    );
+}

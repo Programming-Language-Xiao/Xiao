@@ -139,6 +139,11 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         }
     }
 
+    /// Apply the live lease cutoff to a single driver operation.
+    pub fn bind_lease(&mut self, lease: LeaseControl) {
+        self.lease = Some(lease);
+    }
+
     /// Carry live pool control into synchronous backend callbacks.
     pub fn lease_control(&self) -> Option<LeaseControl> {
         self.lease.clone()

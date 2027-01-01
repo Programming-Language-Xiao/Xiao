@@ -11,7 +11,7 @@ use rustls::{
 };
 use std::{
     io::{Read, Write},
-    net::{TcpListener, TcpStream},
+    net::{SocketAddr, TcpListener, TcpStream},
     sync::Arc,
     time::{Duration, Instant},
 };
@@ -34,6 +34,50 @@ pub(crate) fn roots() -> RootCertStore {
         .add(CertificateDer::from(&der!("root.der")[..]))
         .unwrap();
     store
+}
+
+/// Scoped test trust for a single explicit service name and loopback peer.
+struct ServiceTrust {
+    host: String,
+    peer: SocketAddr,
+    roots: RootCertStore,
+}
+
+thread_local! {
+    static SERVICE_TRUST: RefCell<Option<ServiceTrust>> = const { RefCell::new(None) };
+}
+
+/// Verify a real loopback fixture using its isolated CA and the normal TLS name check.
+pub fn with_service_roots<T>(
+    host: String,
+    peer: SocketAddr,
+    roots: RootCertStore,
+    run: impl FnOnce() -> T,
+) -> T {
+    /// Restore the enclosing fixture trust scope across ordinary returns and unwinding.
+    struct Restore(Option<ServiceTrust>);
+    impl Drop for Restore {
+        /// End this fixture's trust override on the current thread.
+        fn drop(&mut self) {
+            SERVICE_TRUST.replace(self.0.take());
+        }
+    }
+    let _restore = Restore(SERVICE_TRUST.replace(Some(ServiceTrust { host, peer, roots })));
+    run()
+}
+
+/// Select test roots only for the configured service name and numeric loopback peer.
+pub(crate) fn service_roots(profile: &Profile) -> Option<RootCertStore> {
+    SERVICE_TRUST.with_borrow(|trust| {
+        trust
+            .as_ref()
+            .filter(|trust| {
+                profile.peer.ip().to_canonical().is_loopback()
+                    && trust.peer == profile.peer
+                    && trust.host.eq_ignore_ascii_case(&profile.host)
+            })
+            .map(|trust| trust.roots.clone())
+    })
 }
 
 /// Server-side TLS stream used by the PostgreSQL loopback fixture.
@@ -200,14 +244,18 @@ pub(crate) fn serve_with_auth<T>(
         script(&mut peer);
         assert!(server.accept().is_err());
     });
-    let result = with_profiles(
+    let result = with_versioned_profiles(
         move |alias| {
-            (alias == "tutorial").then(|| Profile {
-                host: NAME.into(),
-                peer,
-                user: "fixture".into(),
-                database: "fixture".into(),
-                password: password.clone(),
+            (alias == "tutorial").then(|| VersionedProfile {
+                profile: Profile {
+                    host: NAME.into(),
+                    peer,
+                    user: "fixture".into(),
+                    database: "fixture".into(),
+                    password: password.clone(),
+                },
+                credential_generation: 1,
+                tls_policy: 1,
             })
         },
         run,

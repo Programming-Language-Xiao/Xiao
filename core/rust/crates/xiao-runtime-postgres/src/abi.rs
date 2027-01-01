@@ -72,7 +72,16 @@ unsafe fn execute<const N: usize>(
     if matches!(op, Op::DbPostgresConnect) {
         xiao_runtime_db::authorize(granted, op.capability()).map_err(|e| status_from_error(&e))?;
     }
-    let context = native::request_context(PgContext::native, |_| Ok(()));
+    let request = run
+        .shared_request(|| {
+            Ok(xiao_runtime_db::DbHost::global()
+                .request(run.scoped_capabilities(xiao_intrinsics::KNOWN_CAPABILITY_MASK))?)
+        })
+        .map_err(|error| status_from_error(&error))?;
+    let context = native::request_context(
+        || PgContext::native_with_request((*request).clone()),
+        |_| Ok(()),
+    );
     let mut owned = None;
     let result = context
         .execute_with_output(

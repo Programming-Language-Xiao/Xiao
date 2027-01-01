@@ -425,7 +425,12 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         return Err(error);
                     }
                 };
-                #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+                #[cfg(any(
+                    feature = "db-sqlite",
+                    feature = "db-mysql",
+                    feature = "db-redis",
+                    feature = "db-postgres"
+                ))]
                 let db_request = self.db_request()?;
                 let options = self.options;
                 let capabilities = self.capabilities;
@@ -461,7 +466,8 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         #[cfg(any(
                             feature = "db-sqlite",
                             feature = "db-mysql",
-                            feature = "db-redis"
+                            feature = "db-redis",
+                            feature = "db-postgres"
                         ))]
                         db_request,
                         external,
@@ -856,7 +862,12 @@ fn execute_child(
     arguments: Vec<VmTransferValue>,
     options: VmOptions,
     capabilities: u64,
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+    #[cfg(any(
+        feature = "db-sqlite",
+        feature = "db-mysql",
+        feature = "db-redis",
+        feature = "db-postgres"
+    ))]
     db_request: super::DbRequest,
     external: Option<CancellationSource>,
     clock: Arc<xiao_runtime::time::TimeContext>,
@@ -895,7 +906,12 @@ fn execute_child(
     vm.set_shared_log(log);
     vm.cancellation = external;
     vm.module_loader = Some(&loader);
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+    #[cfg(any(
+        feature = "db-sqlite",
+        feature = "db-mysql",
+        feature = "db-redis",
+        feature = "db-postgres"
+    ))]
     {
         vm.db_request = Some(db_request);
     }

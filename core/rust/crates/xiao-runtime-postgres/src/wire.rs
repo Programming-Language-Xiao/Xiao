@@ -1,9 +1,25 @@
 //! Strict v3 frame boundaries and ordered Sync / ReadyForQuery handling.
 use super::*;
+use std::ops::Deref;
 use transport::Transport;
+use xiao_runtime_db::{DbRequest, Driver, Memory};
 
 /// Owned protocol payload that zeroizes its byte buffer on drop.
 pub(crate) type Bytes = Zeroizing<Vec<u8>>;
+/// Incoming frame payload and the charge that outlives its allocation.
+pub(crate) struct Payload {
+    bytes: Bytes,
+    _memory: Memory,
+}
+
+impl Deref for Payload {
+    type Target = [u8];
+
+    /// Borrow the bytes while retaining their reservation.
+    fn deref(&self) -> &[u8] {
+        &self.bytes
+    }
+}
 /// Binary mebibyte used for frame and exchange limits.
 const MIB: usize = 1024 * 1024;
 
@@ -123,7 +139,7 @@ pub(crate) fn payload_size(length: i32, max: usize, left: &mut usize) -> Result<
 }
 
 /// Append a complete frontend message. All inputs have already passed operation quotas.
-pub(crate) fn frame(out: &mut Vec<u8>, tag: u8, parts: &[&[u8]]) -> Result<()> {
+pub(crate) fn frame(out: &mut Vec<u8>, tag: u8, parts: &[&[u8]], b: &mut Budget<'_>) -> Result<()> {
     let size = parts
         .iter()
         .try_fold(4usize, |n, part| n.checked_add(part.len()))
@@ -137,7 +153,10 @@ pub(crate) fn frame(out: &mut Vec<u8>, tag: u8, parts: &[&[u8]]) -> Result<()> {
     }
     out.extend_from_slice(&(size as i32).to_be_bytes());
     for part in parts {
-        out.extend_from_slice(part);
+        for chunk in part.chunks(4096) {
+            b.check()?;
+            out.extend_from_slice(chunk);
+        }
     }
     Ok(())
 }
@@ -146,6 +165,8 @@ pub(crate) fn frame(out: &mut Vec<u8>, tag: u8, parts: &[&[u8]]) -> Result<()> {
 pub(crate) struct Wire {
     /// Verified transport for frontend and backend messages.
     pub socket: Transport,
+    /// Ledger for protocol allocations and retained statement state.
+    pub request: DbRequest,
     /// Zero means no confirmed sync point. A failed operation must discard this socket.
     pub ready: u8,
     /// Whether the current exchange has a classified server rejection eligible for synchronization.
@@ -163,9 +184,10 @@ pub(crate) struct Wire {
 
 impl Wire {
     /// Wrap a verified transport and initialize startup message limits.
-    pub fn new(socket: Transport) -> Self {
+    pub fn new(socket: Transport, request: DbRequest) -> Self {
         Self {
             socket,
+            request,
             ready: 0,
             server_rejected: false,
             write_submitted: false,
@@ -224,7 +246,7 @@ impl Wire {
         err
     }
     /// Read the next bounded message body, validating and accounting for intervening notices.
-    fn read(&mut self, b: &mut Budget<'_>) -> Result<(u8, Bytes)> {
+    fn read(&mut self, b: &mut Budget<'_>) -> Result<(u8, Payload)> {
         loop {
             let mut header = [0; 5];
             self.socket.read(&mut header, b)?;
@@ -241,9 +263,15 @@ impl Wire {
                 max,
                 &mut self.incoming,
             )?;
-            let mut body = Zeroizing::new(buffer(n)?);
-            body.resize(n, 0);
-            self.socket.read(&mut body, b)?;
+            let mut memory = self.request.memory(Driver::Postgres);
+            memory.grow(n).map_err(admission_error)?;
+            let mut bytes = Zeroizing::new(buffer(n)?);
+            bytes.resize(n, 0);
+            self.socket.read(&mut bytes, b)?;
+            let body = Payload {
+                bytes,
+                _memory: memory,
+            };
             if tag != b'N' {
                 return Ok((tag, body));
             }
@@ -252,7 +280,7 @@ impl Wire {
         }
     }
     /// Read the next response or classify a server error and attempt to restore synchronization.
-    pub fn next(&mut self, b: &mut Budget<'_>) -> Result<(u8, Bytes)> {
+    pub fn next(&mut self, b: &mut Budget<'_>) -> Result<(u8, Payload)> {
         let (tag, body) = self.read(b)?;
         if tag != b'E' {
             return Ok((tag, body));
@@ -294,7 +322,7 @@ impl Wire {
         Ok(())
     }
     /// Read the next response body and require its expected message tag.
-    pub fn expect(&mut self, tag: u8, b: &mut Budget<'_>) -> Result<Bytes> {
+    pub fn expect(&mut self, tag: u8, b: &mut Budget<'_>) -> Result<Payload> {
         let (actual, body) = self.next(b)?;
         if actual != tag {
             return Err(if actual == b's' { limit() } else { protocol() });
