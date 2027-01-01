@@ -58,3 +58,8 @@ docs/DevDocs/assets/25-label-fhook/entry-20261231/b1-baseline-gen35/** text=auto
 docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/** text=auto eol=lf
 # The frozen LLVM output includes its generated blank line at EOF.
 docs/DevDocs/assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/*-baseline/*.ll whitespace=-blank-at-eof
+# The macOS R8 contracts compare workflow and toolchain inputs byte-for-byte.
+/.gitattributes text eol=lf
+.github/workflows/ollvm-macos-r8.yml text eol=lf
+.github/workflows/ollvm-macos-r8-roots.yml text eol=lf
+core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json text eol=lf

@@ -1,0 +1,1976 @@
+[
+  {
+    "path": ".github/workflows/build.yml",
+    "sha256": "8806040b6a035a7801060f1a2947071a25b08be9d037bee1465f6f880b890f02",
+    "bytes": 16561,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": ".github/workflows/release.yml",
+    "sha256": "555288db067c68d5998635e8684e170a8404dc772d120280b5e8d2bc51bc136f",
+    "bytes": 3646,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "a1609cb3680dc1f1797f58ce3f812fe376a60f5468711c67d46577672ece4ebb",
+    "bytes": 1009,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/ArchBackend.cpp",
+    "sha256": "3fb150549e3f4215cd5847ecbc96ae871bf163dd3e798dd147e271660f018bcd",
+    "bytes": 634,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Arch_AArch64.cpp",
+    "sha256": "7de19532f48884b939a948aca89e5bf465718e859931ea3f12fd72c9781a70cc",
+    "bytes": 1892,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Arch_X86_64.cpp",
+    "sha256": "c8bc189f4c21ce8ef85c42cc17be877082d7dc650bb93488691d9f22b1626d14",
+    "bytes": 2721,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/GadgetPool.cpp",
+    "sha256": "6942551048f345a3ae4b8c611ba6c212b454a06c790995d410a8a8e95b065dbd",
+    "bytes": 4895,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_AliasConfusion.cpp",
+    "sha256": "5a39c09d8466b3866d9a70b19dd3ed664ed6d95ff5d821862cb873229ca5c3de",
+    "bytes": 2960,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_AsmGadgets.cpp",
+    "sha256": "fe8b7c65c1460dbe6e28eaab0288b8271c258fec32b7359d447f89b685d926c2",
+    "bytes": 3581,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_CallTrampoline.cpp",
+    "sha256": "64fa26a976071121d70a9ce61d49804b0887cf3c5167a9a6f3ce18a56de629d9",
+    "bytes": 3696,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_ConstLaunder.cpp",
+    "sha256": "d9fa0e7d6d78990b18db8c3dc67005b269ca5d4af78dfc6796f1b88f92e826b6",
+    "bytes": 6005,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_DeadDecoy.cpp",
+    "sha256": "5db347db4c49a7729ecbe6abdc9540841ee5415ee6c15709e2750c5de66776b0",
+    "bytes": 6322,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_FakeLoop.cpp",
+    "sha256": "58caa2d0c1e91dd0b9b861fbdad11d9e84329d75b8d70ef43ad18d479839f0a1",
+    "bytes": 4575,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_IndirectBr.cpp",
+    "sha256": "39c71b06f243ca2d2a303a2c4eabe3c6af6ab4e33e68b74559b1f9be189779fa",
+    "bytes": 5707,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_RdtscStretch.cpp",
+    "sha256": "b6a8148981a4042ddfebe5fd7b08eb65ca706716a663b5d611232a817729da47",
+    "bytes": 3520,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Tech_StackPollution.cpp",
+    "sha256": "bd0157adfd442c522e8268823ccfc5d07e3a5acf6d6def7f34562816d462735e",
+    "bytes": 3462,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ADec/Technique.cpp",
+    "sha256": "993cad8aca5bee7212deeda0c8ce2be2a9eecf4faa99f7e5db0d0c9eabd38200",
+    "bytes": 1517,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "AntiDecompiler.cpp",
+    "sha256": "e28de2987aac9de02357e1c20a7ba44519ce08259bfee0df731287aa35d282a2",
+    "bytes": 11321,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "AntiOptimizationShield.cpp",
+    "sha256": "738b49d2d7eec632c9b4d0ba94f9a16b60c572891585c14e7eb19dceaaabe638",
+    "bytes": 15883,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "BogusControlFlow.cpp",
+    "sha256": "0ac6c28392d9146c84d078e7b8629caed10519576a4612eb424db925d7b97189",
+    "bytes": 17645,
+    "changed_in_23b": true,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "CMakeLists.txt",
+    "sha256": "8d72b9479227da9ca3ac8d6b05425172eb3eef6ec3524a68dbb0e02dfe72cc68",
+    "bytes": 8101,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ConstantEncryption.cpp",
+    "sha256": "fe03d282f2bfd3d993abd24a58884961bd0c1782e207705acd9a4a73246834e6",
+    "bytes": 13247,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "EHUtils.cpp",
+    "sha256": "6f63d68186ec877c618fddfb322eb5742aa6676e52c7a3b2572c07b5cc373ca7",
+    "bytes": 2085,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "Flattening.cpp",
+    "sha256": "f8d98b365cb5fb7414011534a4815188b7a39984bc3f20b9606c71937f53d145",
+    "bytes": 53114,
+    "changed_in_23b": true,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "FunctionMerging.cpp",
+    "sha256": "82cbf2412a1d64ca434317a83c89d765bcb4faf1c4c1f7b0745320871a915f47",
+    "bytes": 29630,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "FunctionObfContextAnalysis.cpp",
+    "sha256": "cdbe753b7a0d1bcad773cc4fabcdcc945c73a91efea7b01b03928ee1f831e6dd",
+    "bytes": 2978,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "a9ed3eae930adbc631b83300b78ab5d228c9b1e4560d64ec4b4ea2bcf69f4569",
+    "bytes": 15420,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "MBAObfuscation.cpp",
+    "sha256": "9a0ce7b699e23f2749bf0c38b56e170062d7b35a7875ac77e38e50741f4008da",
+    "bytes": 15155,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "MBAUtils.cpp",
+    "sha256": "e76dad1214e9f2a78225e44e2f0ccbb4b1caf4b29500ab17c6cc86fad89ca179",
+    "bytes": 40381,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfDebug.cpp",
+    "sha256": "31c600b26784dbb7020df492d6726d2520e1ff9997457c9638be08978f2f023f",
+    "bytes": 1980,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfMetrics.cpp",
+    "sha256": "d7ea6b2454e55ef4b03f06f541f22e0820e3fc3590cf7d72a20b30dd995d60c1",
+    "bytes": 3894,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfReport.cpp",
+    "sha256": "52fdb03f8da04cf6a496cd3a47d9f6efc8158ca06c567d09b3ea293c2cd7e205",
+    "bytes": 13677,
+    "changed_in_23b": true,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfuscationAnnotationAnalysis.cpp",
+    "sha256": "a68b5b9f9b1a2b7752458ac2087b437ec11750a2bf19fe6ca8fe2f04a5573fc8",
+    "bytes": 2294,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfuscationConfig.cpp",
+    "sha256": "82fe8eb6c88ccb50dae4843516bcc559f0f9ec96b060559fecfbcf76f351da2c",
+    "bytes": 40050,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfuscationOptions.cpp",
+    "sha256": "18bc98a5a438effb141055b8226e487631288e91e081089844dcb992b9cd8391",
+    "bytes": 7196,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "ObfuscationPipeline.cpp",
+    "sha256": "5739097291f5e78a1d18b9e239da3e1bcee93cfaf7e88690c4de17a2c0e22f8a",
+    "bytes": 14854,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "OpaqueUtils.cpp",
+    "sha256": "363eac9667b1c18557e569d88431e0787265e9b4b95fbf56d5af9faa84bec94a",
+    "bytes": 39530,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "README.md",
+    "sha256": "f27494e8949ec77332596cb4ad123e504d28742a6ab33a761d40f9b540b28931",
+    "bytes": 10176,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "SemanticDiffusion.cpp",
+    "sha256": "d4bf868e74a7a86e97a9642f51ff1c3e552af5efaaaa83c329ace326c76a99da",
+    "bytes": 10229,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "SplitBasicBlock.cpp",
+    "sha256": "81edd2b5109fc044d2a3ad8bf59ae2a6f64d5c417bcc4712dc8a2ce1b35b9be4",
+    "bytes": 8712,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "StringEncryption.cpp",
+    "sha256": "6422ccadc8e7375c50a7b36e7d71c78054d540673e44676bcce0342dd3fa07ba",
+    "bytes": 93965,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "Substitution.cpp",
+    "sha256": "1004c11d7552e20f1274556895afb55a09e2d8e7c612436fa0873ad1b3905f5b",
+    "bytes": 26839,
+    "changed_in_23b": true,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "TargetCompat.cpp",
+    "sha256": "74ac6401a7e70f0522245b20a908cd15bdb319bf627f0c354cc8dff0c4bcdbb1",
+    "bytes": 4771,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "Utils.cpp",
+    "sha256": "0890409e58c3c0e276b7fc66e3038bcf3d3e49589915e469f1e701037b1f6d30",
+    "bytes": 16478,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass.cpp",
+    "sha256": "66832d65f5fca5090b63bb830300e4df465d91ef67122f39c0ee5da1fbd2297b",
+    "bytes": 8800,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_AntiDebug.cpp",
+    "sha256": "45afa5ac089d0310aa134fcb9348b444189998a11eb86f27e733d7a363320a17",
+    "bytes": 27811,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Crypto.cpp",
+    "sha256": "eaff03f87bd7fc14863a2a29db6d9db62fc8aceff4c2fb1b558ad8252078b056",
+    "bytes": 17767,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Decoys.cpp",
+    "sha256": "64ab37fd4e61442049fa9be221f6ad8cd4dac3940294302033cd68d929b52a63",
+    "bytes": 10127,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Dispatch.cpp",
+    "sha256": "13b5ada4d314c025a9c70c99c616ca471679dee53348fb760f7503bd29e53b74",
+    "bytes": 29665,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Emitter.cpp",
+    "sha256": "48d73e2c7cc4008e6f829d47e63c23584678a8d57fc4b04b1f3dfdc4021c10fb",
+    "bytes": 48925,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Handlers.cpp",
+    "sha256": "b91248672ca45a08a733401c0df09a14e9103c90da1ddb11c31c654ebf7b3f1b",
+    "bytes": 52928,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Harden.cpp",
+    "sha256": "6f19faf3129bfd446dd75e1fac6c374cd65cd57c87f550c8d47f4260d254e0e8",
+    "bytes": 22406,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Impl.cpp",
+    "sha256": "996cd9795db61ef16ff95fe8a9bf99c0782ae9b1def61e22e948a73cf0f32ce1",
+    "bytes": 12563,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Nested.cpp",
+    "sha256": "0fdf718573ae1d74f13429e5ac6488c3db1d62f0586aa9d5f3598741e0506973",
+    "bytes": 26966,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Verifier.cpp",
+    "sha256": "a234545c54717037dea07bd56c201bc83ea2cc149679b1f35647355afed3c2c3",
+    "bytes": 24160,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VMPass_Wrapper.cpp",
+    "sha256": "e8e8412bfe623ca816f1b1aaadc6e0f0918e1f5f71da91b191012831a46f7e79",
+    "bytes": 35294,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "VirtualCall.cpp",
+    "sha256": "67693f1a622e05954f4865c50f190473453f5ef833bbd15a1cb7351a196b6da7",
+    "bytes": 32548,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "aes_stub/CMakeLists.txt",
+    "sha256": "8423c4057028f825a585e46d4c25dc48bf2d642c44cae9b2f37acd3e0e917168",
+    "bytes": 1968,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "aes_stub/aes_bin2c.py",
+    "sha256": "2dce54e0f5ebeb1c7b4938f5f8f6993692bc96bc5d12d52ddd6357c7aab0854a",
+    "bytes": 902,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "aes_stub/aes_stub.c",
+    "sha256": "befe0c90d95c377ca0f5595e88859bd6cf4af0753c6eae7cee2c55a933e6c0c5",
+    "bytes": 16545,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/BUILD.md",
+    "sha256": "b71e897cf3f65e43941935bd765fa086c83776fab9a0238501a143e7744ecb20",
+    "bytes": 8671,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/DEV.md",
+    "sha256": "7f849b85c71b5f0c46a5927496fedfad4dbbbf4113baba7086ea67b4a2f4c5d3",
+    "bytes": 27327,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/FMERGE.md",
+    "sha256": "7a20837532971ce6cfa061a2aa510d91c9b26913fa0442a066fbb5109bb7fbaf",
+    "bytes": 12529,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/TESTS.md",
+    "sha256": "c6c532b31478086c44ccc70e1488f7057be1f19d5ec735cbd5dde92edfbe6e4f",
+    "bytes": 16575,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/USER.md",
+    "sha256": "5cbcc6d356f6c85c8e738350a01b9054779c47bff1a32c0823aff226c4d9a988",
+    "bytes": 38469,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/VM.md",
+    "sha256": "741de40b4d56878dba8576b9493265ec7f5e292f587c2db51e70d000cfb0072b",
+    "bytes": 58249,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/embind-signatures.md",
+    "sha256": "955d96ea56cc2885a243b42ee8c12a91662ef3f2d03e2a628b344509afcee189",
+    "bytes": 939,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/global-strings.md",
+    "sha256": "3d17d4af378eed4994ddc52a4f57f2dee49e952a06811f45b2a855c630023f8a",
+    "bytes": 2016,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/advanced_mba.png",
+    "sha256": "78ed1f86fa45deb059b6aa8a98c7c012f867b61f8a2266a8112ce9f0bc2aaa92",
+    "bytes": 135572,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/architecture.svg",
+    "sha256": "01bd50a0cd53daee847cca5d83b67d41eb1d5bcdfab1ff889c394f6aa4f68628",
+    "bytes": 7253,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/basic_no_transform_cfg.png",
+    "sha256": "fe085d9e4a8efd5b210d24003d32e9b628fa4745d7316741752a7b2ee033babf",
+    "bytes": 14069,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/bcf.png",
+    "sha256": "d7e339b4c8e13fc84e2d0c183dff78cafacc41d4a6a18d6d7a35daa02f55731c",
+    "bytes": 53162,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_adec.svg",
+    "sha256": "af5446540150953726b44f3b413307f6e956ca93b9f15b94a074fc2b3060bc9f",
+    "bytes": 29844,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_bcf.svg",
+    "sha256": "ca9d12253742eb3213b3a86696b8819155ed574d297e7d8410ac0086dcc7cc2f",
+    "bytes": 52655,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_before.svg",
+    "sha256": "eb901dd0871f0c85a96dc77b8481a9c546f618770688374a6689eb5f03defce1",
+    "bytes": 13220,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_flattening.svg",
+    "sha256": "96d701a3b9f8d218bfd1f123aa9cc380ccfde2a0143f70a34dac483fc6390645",
+    "bytes": 21272,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_pair_bcf.svg",
+    "sha256": "0dd644e07ac5593850071ac9d170136ff5ab0d2026716bfcaf79461bbddbd11e",
+    "bytes": 63632,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_pair_flattening.svg",
+    "sha256": "ba1d90eebbd346b57c0223f496328ba27bd912c971cc3d3dbd7d6f75c0ed855c",
+    "bytes": 31779,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_pair_vm.svg",
+    "sha256": "834958157195241402e6ae1c89001fcf0a1277c2db887a1dccdf853b34877c59",
+    "bytes": 13912,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_split.svg",
+    "sha256": "e3acdcbbaa07121135971229111deef040518155b15e904b9195191bae60330f",
+    "bytes": 31363,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cfg_vm.svg",
+    "sha256": "6e575b6b725bfffc39591be5ab9b46ca7695bca9a9b0d5f5fd0aa80f7a15d35c",
+    "bytes": 3353,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/cross_arch_tests.png",
+    "sha256": "a230d959ea23738ffcb5cb09c867d9f2049e4ccea2edc186b1598cb883e83bc8",
+    "bytes": 33581,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/flattening_cfg.png",
+    "sha256": "4ea04d8ff3c74b2955061af939c01be9dd69b5b13885e780bd4605aca41668ca",
+    "bytes": 17479,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/hexray_no_transform.png",
+    "sha256": "f23a677cba0a719d9394abb42e63fad989f2b60fd8534e101336cd389b6ad869",
+    "bytes": 48602,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/mba.png",
+    "sha256": "6e668d782e85729b74bf749193ca0e3b1aa242f50a55c7e34288e605ee812790",
+    "bytes": 136245,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/ollvm.png",
+    "sha256": "0a28d56d31a5eac123f3b64f6f048aff0128a973e60bacd3fed130700a031d50",
+    "bytes": 1394120,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/pipeline_order.svg",
+    "sha256": "075f0829f3442fde680c5e0f281ac53a9a9566c51972bfe4ea16d696b321ebf6",
+    "bytes": 4226,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/pipeline_overview.svg",
+    "sha256": "b3e3216b20d98a40323bd6ddb72f410982a8aa988fa98185c87dca99d197076c",
+    "bytes": 5852,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/runtime_tests.png",
+    "sha256": "de37e40766220aa19a61043d0380def0556ffaaf2addaf3c37786d0ee1baba27",
+    "bytes": 156083,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/seed_hierarchy.svg",
+    "sha256": "c4e0e7f2caaf5e823539c9c0f2fe9dd1e4b22b8c5ea168755550e51ac563cc8f",
+    "bytes": 4020,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/test_html_report1.png",
+    "sha256": "c57eeceaa6e72dc7f58350cd429513bb8b491476f890b45a97a52934017bd4cc",
+    "bytes": 305819,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/test_html_report2.png",
+    "sha256": "3f0aa0cb3c20fc361d126e49ae28711c7b028d36417895390aa742a3e72da2d7",
+    "bytes": 408825,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/vm_dispatch_loop.svg",
+    "sha256": "a493eda3bf632f418c97f0a1f49fead9c60364babcefd38e24e2af29a974af2b",
+    "bytes": 5382,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/vm_hardening_layers.svg",
+    "sha256": "b51d8d1122c711848e57deba3fbfa9762e445b8a9875bf9fcc913af0c7ef3a14",
+    "bytes": 4786,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/img/vm_overview.svg",
+    "sha256": "136d16c1a8724be0ecab776b19ecc08ae245c81d8ca12bd061bc3f889ec9b6ce",
+    "bytes": 4344,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/obf_annotations.h",
+    "sha256": "dc3e06608b1d4f86ccc452a27435d4a71ec3cab8a7df58aa18b9b157582485a1",
+    "bytes": 23741,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/optional-rdtsc.md",
+    "sha256": "3c79b8e2a011afdfa100a4fb00106707164ad04ab69f8d923759a26712be447e",
+    "bytes": 842,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/string-sections.md",
+    "sha256": "005cc780fd7b5a3abe13f146ebe5a50a8ad452f1aea2778c5f39dfbf95217de6",
+    "bytes": 693,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "docs/whole-program.md",
+    "sha256": "5164847565a403596e9b8234ceae0bb8465d1f91ae1d9ab62ae9b97f032b4e34",
+    "bytes": 839,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator.h",
+    "sha256": "73838daf9d20ea19c510819632682ae1fa0efcc43fce87275ba52f9444f3c9f1",
+    "bytes": 22763,
+    "changed_in_23b": true,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ADec/ArchBackend.h",
+    "sha256": "289048587d264f1352e97f18d71ea8b585b72f7b2aee201a91fbe9cc9614534c",
+    "bytes": 1644,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ADec/GadgetPool.h",
+    "sha256": "ac3aeeb9c45b62f3ae19df7b1011eaf63453539ed1fdbf40cea6ab43cc037d19",
+    "bytes": 2546,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ADec/Technique.h",
+    "sha256": "e47d4a87875ff58860286c76e282717a3ca1962de284343c0b098a50adf6667d",
+    "bytes": 2092,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ADec/Types.h",
+    "sha256": "9b6749b8d97053a4f84b1c34a64f7a1ed37d65a0598aaede818f7429c5d1f14c",
+    "bytes": 2798,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/AESStubBitcode.h",
+    "sha256": "c8525413e80c3c6f62b001805600a603faba4782daffed8d037183c798e58c5a",
+    "bytes": 1167,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/AntiDecompiler.h",
+    "sha256": "a93e80506cf4283a6113e5d27810519882b86d84528f02ed9c355621933e2f72",
+    "bytes": 287,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/AntiOptimizationShield.h",
+    "sha256": "b72f58c221208103cc36180fb2bc0bad28fa5f495747b42ecc2be055447f55c5",
+    "bytes": 1778,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/BogusControlFlow.h",
+    "sha256": "04905c5747e6aabb734302e35ee5a6621d798b94624acd83916cd45aa39e406a",
+    "bytes": 298,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ConstantEncryption.h",
+    "sha256": "120e82d5e07c4eee6cbc64fcb0ef80aeb44568cdc4272d6d25fa4f36a8c582b4",
+    "bytes": 282,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/EHUtils.h",
+    "sha256": "d56b6c7a2a5fe6bd5911eb3fb48401c6424698550a644a6089be5104df4d0e26",
+    "bytes": 1033,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/Flattening.h",
+    "sha256": "dbc76abce6c4cb751b2de00bec0a0c4bd1c6ec4c08b3047b92b530f15facc95d",
+    "bytes": 289,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/FunctionMerging.h",
+    "sha256": "67eacef3d4807db67a708af63f09aa91a3dc7c3c88878ab1c8ed67d2c3618c49",
+    "bytes": 293,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/FunctionObfContext.h",
+    "sha256": "ee2a94c92e9a062c3d061e5e6406c890ba8401c299aec3eb54168c09ceef9619",
+    "bytes": 3056,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/FunctionObfContextAnalysis.h",
+    "sha256": "b3c0e6efc474034bc3ae6c6dc153f1a4849a384b7056eaf12b22cd87563c6db1",
+    "bytes": 447,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/IRBudget.h",
+    "sha256": "e9f8fbaf97d1f8dc083cb27e5a31869878f68b6ec1bf2e873053f5f52ea365a1",
+    "bytes": 8134,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/MBAObfuscation.h",
+    "sha256": "52df1ee7a3d5d6124001243b917de6b4dfe42486694cfbf64e7cafa2d71d1a61",
+    "bytes": 273,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/MBASlePool.inc",
+    "sha256": "7c8d8939ad568010a8c20da1ba1dfefe72b366a3e3f07b0ec683c6110d206f46",
+    "bytes": 1501,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/MBAUtils.h",
+    "sha256": "3954f038fdf0ffccb4dba8d0431657e2742a48292090a010969ecb29f60dfc6b",
+    "bytes": 14566,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfDebug.h",
+    "sha256": "92282e5b33c627b5f310d4a1a4b66b51de67f18e02a41960e43be84c6c26341d",
+    "bytes": 288,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfMetrics.h",
+    "sha256": "38f22b74e4dff52a4253740a867f72ba9eb715a311377eb33c237a5d1efbd13e",
+    "bytes": 438,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfRepairSSA.h",
+    "sha256": "2b760fc8624660b3233e5af4253b35eeaff8e9476b48ccba00fbccb3b6ef7fb1",
+    "bytes": 697,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfReport.h",
+    "sha256": "71081af89a508944ed1995d46dd67395374ad494e7f38acb270f135e9a5bc14b",
+    "bytes": 4371,
+    "changed_in_23b": true,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfVerify.h",
+    "sha256": "6e1b7f58d359fc6476fcb3934dd29aaf0d51a6742a49032ff8e549d345e02b5f",
+    "bytes": 1687,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfuscationAnnotationAnalysis.h",
+    "sha256": "3fc406cd0e6e75b1d3c2b6d535a858b3a1f3d1db75b228e3b5b45d3c4bb460f7",
+    "bytes": 2864,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfuscationConfig.h",
+    "sha256": "4c39b0dc52ccfb3d1b912a72bb7f9073e8514a0564f91b60d9d110b98ee9b835",
+    "bytes": 17498,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfuscationOptions.h",
+    "sha256": "50b9fa7b2d007dbb95ae7610db8fe7fc2bf231b7898d7daf9fc51bdca7da4e39",
+    "bytes": 4961,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/ObfuscationPipeline.h",
+    "sha256": "37d75310046b33b7e0486db161232314cb9dcc94979e1fc855f4ba0b2286b451",
+    "bytes": 2924,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/OpaqueUtils.h",
+    "sha256": "70b20d5512c1c7bc20d4db1fa73865c2d95ce6ec3cc792ec5a5cf9e003777b2b",
+    "bytes": 5752,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/PassCtx.h",
+    "sha256": "dcf3c3afdea467aa01049ce82fb0e7708ec8c67f4fdd1b4b3ac7e018e79044c9",
+    "bytes": 1404,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/PassIds.h",
+    "sha256": "e91c5e2539ec006a4d7a65859c2a8af0bc533ee135ecf2615f3c83eb8419bf61",
+    "bytes": 1720,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/PassRng.h",
+    "sha256": "fef5f9002ec99eebc414779ae24261cdc4b3f44d241c815362a10b3b128008e3",
+    "bytes": 1103,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/Rng.h",
+    "sha256": "deee410cdbef4522abe264bae6963880ffe23f0b5ef103c9c45fcda539a44c5a",
+    "bytes": 3104,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/SeedManifest.h",
+    "sha256": "e950136ae20cd18670b82790b9156e20c8946ad184e8f959355b0cffad6949d3",
+    "bytes": 1846,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/SemanticDiffusion.h",
+    "sha256": "810034053efcdaf5f63a218585591fb8b1366f81b364cbfa7123c3106bbc08e2",
+    "bytes": 650,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/SplitBasicBlock.h",
+    "sha256": "02b3ce4fdb551f708d527a3739867c6bb241950168e6c9bc2c4af79e8705e4fb",
+    "bytes": 295,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/StringEncryption.h",
+    "sha256": "1b4ba68aba85e3dd70ca904402d3e4ba1dd893e485d6d10ed88ad726a172d8d6",
+    "bytes": 293,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/Substitution.h",
+    "sha256": "23fd9a07311a53132a1a24c129c5705fbf6cbc5cda3306878fd27dedaf026eab",
+    "bytes": 292,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/TargetCompat.h",
+    "sha256": "5d2bed86748f401f277bbd05745e6ebac2cc1cbb471c6897b6b16f24a4be7146",
+    "bytes": 3214,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/Utils.h",
+    "sha256": "88c2b04eb69c2aced15183dc33f065526ba18e8d420dfb7256fd886734ef5852",
+    "bytes": 5129,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/VMPass.h",
+    "sha256": "7fc8b5860d8f106d667b0317424ecfd8e6ca145c209e7f0563043ceec01e5c4a",
+    "bytes": 3805,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/VMPass_Emitter.h",
+    "sha256": "4b8098e783f30c831dd9d03d03936b5fbb0f472963f84479089fef5873c5cbe0",
+    "bytes": 19363,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/VMPass_ISA.h",
+    "sha256": "0e6845ccaba4b6bec90cc214fce8451c4dd907dd22818692c0d6ad003dc1551d",
+    "bytes": 22929,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/VMPass_Impl.h",
+    "sha256": "945e8e8d1b7bb6137dc5266738ee3f5aeb4d3147ef4fabf47ec7fbd16d4dfd1d",
+    "bytes": 48637,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/VMPass_Verifier.h",
+    "sha256": "df0a552d55316ff8e0c4188f62e150bb483e9920ac0809edb85db8323fab9300",
+    "bytes": 2008,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "include/llvm/Transforms/Obfuscator/VirtualCall.h",
+    "sha256": "26cfcec05563bd2c74b8205d9961ef9788c1853e7250688a855b10a07b072e9b",
+    "bytes": 295,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "registration/ObfPasses.inc",
+    "sha256": "c2571a5c36d7a90aa02d8f4350e38911997a2b13940cc08020ed4f69d2c35350",
+    "bytes": 1838,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "registration/PluginEntry.cpp",
+    "sha256": "406b70b786ab4a8d3113606e5b2767fcdc745d605c539e87b842727235c8132e",
+    "bytes": 5972,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/__init__.py",
+    "sha256": "e62807168e5c9c1328608755a5ac8ba0fc75bad8e190b3eb52e14b627e8b13ba",
+    "bytes": 1446,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/_common.py",
+    "sha256": "d63569ff5302295bb02f7623cf40389c00eb8677a3061efc02b5bea4d0844259",
+    "bytes": 25380,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/_runner.py",
+    "sha256": "e20f816cc34b1950ba4faa1fa89fb6c280b593b944c1a013b6a05613cf817751",
+    "bytes": 19739,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/adec.py",
+    "sha256": "6cccfbfbbfb3d7676d22d3b2a21674a7c56681143b707d0847a88af79b7d35c7",
+    "bytes": 2286,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/budget.py",
+    "sha256": "82216c8f5bd435ef20d70394db9e81bf005a9635fd3684547dc8202910903ca6",
+    "bytes": 4599,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/constenc.py",
+    "sha256": "91575a6e52fe91033c7957da53a71fe08b88aed90ff3149bf3f1fa82e9b06889",
+    "bytes": 3899,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/edge.py",
+    "sha256": "bb854293e78d7dafc908a3a7c476018813fcda4a52bd16020fdd02c9523b9a23",
+    "bytes": 3281,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/eh.py",
+    "sha256": "1d2cb81f4e4c02c1698573df38bdabc370c3cc36151fb06d0c709cb76cd18062",
+    "bytes": 998,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/exhaustive.py",
+    "sha256": "084e5853d9efdf901660446e68a2b0757038a2a316603f44d02e0f32beb80608",
+    "bytes": 1896,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/extended.py",
+    "sha256": "097db2427a9a7b53a71dbf77734bdc449916ed7dbb96e89d1bdd7a24106c0669",
+    "bytes": 9983,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/features.py",
+    "sha256": "bbd6424859c62a4cb6eb07a410c4fadd48e932119909149a3ee30591fefba612",
+    "bytes": 1310,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/fmerge.py",
+    "sha256": "088b2e043a1e1c51e13efd0e818c878465d66e916f787bba1c41b47edaff38c0",
+    "bytes": 5978,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/passes.py",
+    "sha256": "549b84b9d2fdb8bee41084bfe8598f94f5710e44fe2a97c3099d9feb3f04e5b5",
+    "bytes": 3398,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/seed.py",
+    "sha256": "a3e0f2525d1cbda0768a3a3b0a11e7368c5c8cf7a73bbd85c0bd117f215a2125",
+    "bytes": 413,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/strenc.py",
+    "sha256": "067ef1351b29d8a3b188e6375d8b431a2e739b1f85283e03fbacbe3b213c4825",
+    "bytes": 5533,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/vm.py",
+    "sha256": "397fe2baf5b5e1111fc8a6eb4e21b88a07d9cd0a943cb38199861ca8f4031484",
+    "bytes": 70377,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cases/whole_program.py",
+    "sha256": "d1d5012b73a59cac01146cf6dc256326097f4819f6eaef1f5875a60d38b0299b",
+    "bytes": 1487,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/cfg_svg.py",
+    "sha256": "501015d000eab2cade35511de268affce6a124b8dddcc2458aa4d69679fac785",
+    "bytes": 19383,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/__init__.py",
+    "sha256": "a2ef742763ea64af55efb72ae1464d7ec2bb946f1c5d5921cef7dc912ee549ec",
+    "bytes": 290,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/__init__.py",
+    "sha256": "67b0e5441910f4d5bac680e15443a38bf72e5113896d38ae73935483d82e4afa",
+    "bytes": 3270,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/call_target_recovery.py",
+    "sha256": "e2c094350ba707e97e4a76280804e942fb7b1084d7d3a6825dcb40f3787eefb7",
+    "bytes": 4460,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/cfg_recovery.py",
+    "sha256": "3ad6207fd1644eb01bb6b478057a91d09804d022f13bcb36c7fcbced4de4c424",
+    "bytes": 4950,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/decompile_quality.py",
+    "sha256": "313ffa9dd68eb66638084fbd17d5ff050d8c2365cfbb979a305f6b104375bb4b",
+    "bytes": 5976,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/dse_coverage.py",
+    "sha256": "7b467234c47347bf52a1af05852f8139f8e29da062e0824b645d6dce1b4bba10",
+    "bytes": 6755,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/handler_sig.py",
+    "sha256": "7be186453b609e785346419b151fd516e078ba5361e68f5b27fe40bc138b4773",
+    "bytes": 6608,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/latopq_opaque.py",
+    "sha256": "501a079fd384d495160a0ce7869dc45eb044529faa0185d84749e29982c95b18",
+    "bytes": 6909,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/mba_smt.py",
+    "sha256": "34cadaeaf86f4a4d2a1132b33ab8684e003fa785c5aad67c16befd9593e0f7a4",
+    "bytes": 15852,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/opaque_predicate.py",
+    "sha256": "ada47a31d64b0e655bc84ba5fcb7915f2285cde56dc07b78a8b713807484fe22",
+    "bytes": 7767,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/opt_survival.py",
+    "sha256": "744730769917a02fc4445a45f328ba8d4acd83c5c57efbdd2d77180f5f49ef09",
+    "bytes": 5500,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/simba.py",
+    "sha256": "b0517951df7c64b40db4c8c55580884563f4e328daf7d9a78714473fc658ebc1",
+    "bytes": 10236,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/string_extract.py",
+    "sha256": "8fda4bfa57aee6743c4b8bee53295d23786961a4f981710ce1e9dd0bdc41145b",
+    "bytes": 9728,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/attacks/vm_bytecode.py",
+    "sha256": "c7a0b0daa28ebdfb8b7ff8d0205059e98ecfebde25ed268a13917409b1cd6fb0",
+    "bytes": 10387,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/bench.py",
+    "sha256": "e374c5338cf342956920242caf549dab0c3a77c029c5e5b4620659c88780e914",
+    "bytes": 3030,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/cases.py",
+    "sha256": "f71a62456c5704f486a0fa92eebf38da095e3d249452065e49911bbb0583a55e",
+    "bytes": 23818,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/cli.py",
+    "sha256": "458dc1c2a79868f831a3a1735247f10e8338da359fa016098bf8de297cc07f80",
+    "bytes": 6075,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/report.py",
+    "sha256": "a7e2cbf81f836dd1b5fd19e9c578804eb2789fc0fa6797a3f51a8d9359463f27",
+    "bytes": 3027,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/runner_glue.py",
+    "sha256": "bc2c166ca3494d8a4540415610b9d10b8ec5a266a9035f01d22bac11b8747635",
+    "bytes": 4809,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/deobf_bench/scorer.py",
+    "sha256": "5ab821dbc71bbe0cf2e763050faf13b35082ece78a0721100afb27c5ed337861",
+    "bytes": 2198,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/__init__.py",
+    "sha256": "c00c62d31f7fd5ec9cbce83f4ad00002e81555170aa6d658edf8cfed17206ea7",
+    "bytes": 2330,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/_ir.py",
+    "sha256": "67e3bccaed6d80db8a655b9d50bdda2f6dca632154e3ebc580a39a05e56b2484",
+    "bytes": 776,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/adec.py",
+    "sha256": "877c833fa2ebc5ed49f94307d02862dc4a9eba7c92a8360d4e1694f7cc08a4ce",
+    "bytes": 1280,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/aes_stub.py",
+    "sha256": "9c26cbb71894d06f431e9b2d5df81711610c12a5a347ac1f5e0c8b75f91319ea",
+    "bytes": 2128,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/budget.py",
+    "sha256": "755fda53553ef1ba554366d8c02c8332d12c5c86cbb830fe41aa3b88a3973c1a",
+    "bytes": 1562,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/constenc.py",
+    "sha256": "095732e0d2a705cf3beb89185b6ab441b98e0aa837442099cad0bfaccbe3aeb2",
+    "bytes": 2132,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/fmerge.py",
+    "sha256": "dfccf75ea6d26adf48d7e576b6153b66735822fdcaefc4b0d14e27da3031c260",
+    "bytes": 3482,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/mba.py",
+    "sha256": "e79f2c541009bd6ee520f630e80e9937225981016e466218c394849c425921dc",
+    "bytes": 1181,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/seed.py",
+    "sha256": "46b126437c1cab4a01c3a3ec7777ac33368d9640e85203f0f837a3bdca1bd409",
+    "bytes": 740,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/strenc.py",
+    "sha256": "783672bc21088442df6b12a3fb02c3d43711dcea69e496b3aecc32c83245ecb3",
+    "bytes": 3197,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/vm.py",
+    "sha256": "95420444eefafe0d520716454cd1fc59114e7057ae0f9841305fc5f5568358e6",
+    "bytes": 28908,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/vm_engine.py",
+    "sha256": "6396cf80242d77e0d89e53c69d3e0419386aba0c52d94117c6d2e758e3dae74f",
+    "bytes": 4212,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/vm_hardened.py",
+    "sha256": "5e048df1078d16ca16901d2885f81a2b2a587bb0821ae34b60d9bae90629baa9",
+    "bytes": 1851,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/gates/vm_regenc.py",
+    "sha256": "b8d4d5a3edac41caabf5d3a03822fefa42a76a4a1eabecb9e940d724cd8e17d5",
+    "bytes": 2176,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/mba_correctness.py",
+    "sha256": "47665ccb84a4588e327769533a3e33f8a6009f16bbdc27895b2e3b5d1713c646",
+    "bytes": 10768,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/mba_fold_check.py",
+    "sha256": "0086480329a624b1a088db36f8ad80f14ed53926b84625888e0a3c31e62e1ac4",
+    "bytes": 8095,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/mba_sle_gen.py",
+    "sha256": "03afc4eedf343ff6cb6000f94252db721aefe25d068b95ad9007c5bde6f1d62f",
+    "bytes": 15290,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/mba_sle_verify.py",
+    "sha256": "bb103b8c95dcc35e33feed6b1f9c4fcc0e54387b90082cf2688de6cbe3a1497c",
+    "bytes": 2539,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/obf_cross_test_wsl.py",
+    "sha256": "4d204f6a1cfe8ae964bbd553dc500240bdfe536661d7219cd886423057ae819c",
+    "bytes": 846,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/obf_report_html.py",
+    "sha256": "f582134b6c04868276b4016cb07598e329454ac6264b6931da12c91d21f56033",
+    "bytes": 46783,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/obf_runtime_tests.py",
+    "sha256": "39e647f2d908b61937589c279452e80f9100769c277f1063002cc48a7c7e36e6",
+    "bytes": 529,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/__init__.py",
+    "sha256": "e0ff869c7a59f4014cb7b4b47310352d68c901e45dca8500d2724e60b6ae1cab",
+    "bytes": 1277,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/aes_stub/obfuscated.c.tmpl",
+    "sha256": "20de9762e6c739fbfdcb89023d68efba9b7c46d751a56885d6c5d9be4d29b3f6",
+    "bytes": 351,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/aes_stub/passes.c.tmpl",
+    "sha256": "7a7a88b3c58c28049f6cb71b886bc886bf97b2567e96431cbf265cd45087d4c0",
+    "bytes": 354,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/base/complex_logic.c.tmpl",
+    "sha256": "a63b7d3ce4c48f4481f6bb0e4e90d14fd06795db9c6f4b1b77ce3648f1dc9b11",
+    "bytes": 982,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/base/host_arith.c.tmpl",
+    "sha256": "4400996e433afc97be699446bb4a04bbf994f28c00392d35d7caa95c44955726",
+    "bytes": 1677,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/budget/recursive_flatten.c.tmpl",
+    "sha256": "9a3f234606bc58e97a4bc4d62e511f7ebcc2a03cd37e73f4e76bd172025428ee",
+    "bytes": 1486,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/constenc/basic.c.tmpl",
+    "sha256": "7ffb5c4330ee2432ab971049b70a1ad0deac8166a4bdf4aae199910b4162e9ec",
+    "bytes": 1352,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/constenc/traps.c.tmpl",
+    "sha256": "c11d577d5d15a50b05c133a8564404a7ecce668f164cd88ae943f55a30a95e76",
+    "bytes": 2770,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/indirectbr_cgoto.c.tmpl",
+    "sha256": "68eb7e48887c3793d9e8cf3f22452774db6f085a48a47f762ed66bc73a703bbc",
+    "bytes": 826,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/indirectbr_phi.c.tmpl",
+    "sha256": "12540bdfebfcf87b08e1c8232a447b02d72a73eeebec92b2db3add2978cc93e4",
+    "bytes": 1110,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/int_widths.c.tmpl",
+    "sha256": "ad6de11ca792a86dc53c70bc5be3517a08896a4e6e2be172c87973c6ac202cf4",
+    "bytes": 1073,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/loops_nested.c.tmpl",
+    "sha256": "0560f964491444b8e190a9563601b1cd6e5aa48f648a32eb9e35b5d9f4f4b7c1",
+    "bytes": 1042,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/recursion_direct.c.tmpl",
+    "sha256": "1003d48123bc5a8aa77a7d458c6554087c0062e92ca3397da4ef0948ab0902db",
+    "bytes": 657,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/recursion_mutual.c.tmpl",
+    "sha256": "281fe3f28688746357761366f0c0fe7e9b343410c5f0f169852f2c3400e073db",
+    "bytes": 928,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/struct_value.c.tmpl",
+    "sha256": "e30b475d7434cfbab4703887f2b7f5725ffee187ca59a0f64caf98ab4dc25c69",
+    "bytes": 881,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/switch_jumptable.c.tmpl",
+    "sha256": "46f2ffe3b26a3377b432db532f6f23cc1921637796fe40091f1d60ec4d42b2bb",
+    "bytes": 1282,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/switch_sparse.c.tmpl",
+    "sha256": "a31148dbed973f27f71baa1a63eefe487f506315be775bb585d1ed66bd631651",
+    "bytes": 910,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/tail_calls.c.tmpl",
+    "sha256": "de7c9a3587a77f951958289edf95914508f269a9ea536428375564cab0117c17",
+    "bytes": 1193,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/edge/vector_i32x4.c.tmpl",
+    "sha256": "496bc8b7edf807b2b63860de4bd1ac3cbced63df2e7c76b5428b3a28a14107da",
+    "bytes": 779,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/eh/throw_catch.cpp.tmpl",
+    "sha256": "65b6d443dea901a7d8835c86dbc6e07c8bb016874a13428e8f29ff4ec0f155bf",
+    "bytes": 1022,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/fmerge/basic.c.tmpl",
+    "sha256": "2a0a7d060a9b4c474cda3aee5791c06e9bdf083c338bd1290596d1e7a4f481b6",
+    "bytes": 1496,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/fmerge/combo.c.tmpl",
+    "sha256": "130af3f2653542b52b65bbdc50855043a75ee8271fa8ba7c4f19e6ad239dbe31",
+    "bytes": 1478,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/fmerge/thunk.c.tmpl",
+    "sha256": "863e17346d006d3c7c20d3b62c0db2e04ffe4f4094aad1a2037b94ade0259dcc",
+    "bytes": 1390,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/mba_ops/add32.c.tmpl",
+    "sha256": "dcb2a5fa68ded4c37155dfd58c8fbb9f8828f4e36b9f05572076d0f88dda535f",
+    "bytes": 391,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/mba_ops/and32.c.tmpl",
+    "sha256": "d7c3ce7dd48a5ab7115a894316a685d60f770604f289db33bb1664b2ce906fa0",
+    "bytes": 391,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/mba_ops/or32.c.tmpl",
+    "sha256": "4ba9dc73e9a276afa223df71987e0b02bb03a54605d98765efa799fd0f765893",
+    "bytes": 391,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/mba_ops/poison_operand.c.tmpl",
+    "sha256": "e8a85d18313efaf61a6c9c5d83aea1b14e65b93a291fa644bd543ffd00a17da5",
+    "bytes": 1960,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/mba_ops/sub32.c.tmpl",
+    "sha256": "780d75e33c4c32ebd14ec659e0c1370e2788ac07d2c65ba39ad471083779b490",
+    "bytes": 391,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/mba_ops/xor32.c.tmpl",
+    "sha256": "be61a3c6735b3b5e62eae6cfb707144dd066bdc091d3ebff4df9edc07d742a10",
+    "bytes": 391,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/strenc/basic.c.tmpl",
+    "sha256": "7a297132b0de83a9c49f515fd691a8130708e7a9cc7599a003388a00242f5c9b",
+    "bytes": 376,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/strenc/global_table.c.tmpl",
+    "sha256": "1ff558360e53d5bcc91850bd568b96a46fd401282abd5c0c81029ab671279231",
+    "bytes": 2393,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/strenc/minlen.c.tmpl",
+    "sha256": "0c29de75c605be1dbd69707b9e27a8fbd7e20b41b98b018dc9f0c68812892974",
+    "bytes": 416,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/strenc/multi.c.tmpl",
+    "sha256": "47b525be3bfbdf54df92de2a0544c7442bcff77e73a4993b1811654c0adeeab5",
+    "bytes": 431,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/strenc/xor_fallback.c.tmpl",
+    "sha256": "0dbc72f6a421a08c765aec33bf23c2815d534b001b1acefa62e21b42e26e38f9",
+    "bytes": 346,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/andcmpz.c.tmpl",
+    "sha256": "2ec1fa1ec9c23b8fe8a63ea99420e4b8cebceb74e79eb389ad741fb82f2cedd5",
+    "bytes": 1440,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/call.c.tmpl",
+    "sha256": "5f01bfb727f229ba646caa8b6c4f868508e0ff7e61e7a4780ec58bb53262040a",
+    "bytes": 730,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/call_i64_args.c.tmpl",
+    "sha256": "791e536bdf6d544b03aaf2231b653220a3b7ef51a34ca869f51da4655bad431b",
+    "bytes": 787,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/call_i64_ret.c.tmpl",
+    "sha256": "c36b073a3489be91f2650f674e9121dcabba904cdcb686f002d713515c57e698",
+    "bytes": 789,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/call_vararg.c.tmpl",
+    "sha256": "affdc97a058ed560bd35990a9f7a12c23cadb9beafc20fbe7d0573f85c6e372b",
+    "bytes": 862,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/casts.c.tmpl",
+    "sha256": "29043017a7a89b5d230df57fae108638722c6cd50b60a99c210d9c7ed63500f3",
+    "bytes": 892,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/cmpsel.c.tmpl",
+    "sha256": "939816c5fc6c3aad125bfed17bb9801c551b95b08a95804eb4722d71493da44a",
+    "bytes": 1660,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/enginepool.c.tmpl",
+    "sha256": "3a4b3547a112884ed306da488820639f59eb815296dfd34eda6e4e49c48d7b01",
+    "bytes": 2623,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/float_basic.c.tmpl",
+    "sha256": "dd03dee6721bc151be013a6dae437cffe9f070eecedd8da3d27ac6294353bcbb",
+    "bytes": 1037,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/float_cast.c.tmpl",
+    "sha256": "cf536f3d1c5b09d50e69444fd50a895a782759fc8b4486c0344819d3331238c2",
+    "bytes": 1451,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/float_comprehensive.c.tmpl",
+    "sha256": "bb28172cc999ca062cd369bb593587f02bddd1232e46e8bc33b1fc2fe6ba0316",
+    "bytes": 1769,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/float_fcmp.c.tmpl",
+    "sha256": "79131272da2ac1a323582ec67c99ba11a598cf5889980fadbb3f61b54cff6d28",
+    "bytes": 1041,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/float_mem.c.tmpl",
+    "sha256": "8407a833b6bb04456ac6375cd925afc6a26c5b403b4ed931bc6099e7720dbc17",
+    "bytes": 867,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/float_ret.c.tmpl",
+    "sha256": "8c738a402b5a4795ee07e486b315472cf8c07c737bd55b159375f903acc71cad",
+    "bytes": 707,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/gep_chain.c.tmpl",
+    "sha256": "cad515c0d26f227c7925f7a22b764eb2f90dec0cae1e533b6970a81c87cfdb37",
+    "bytes": 936,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/i64_ops.c.tmpl",
+    "sha256": "afc783a02597a4d35e66430b49ad0803a83f7bbef172ab7d7235d9d70959ace6",
+    "bytes": 1839,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/i64_ret_highslot.c.tmpl",
+    "sha256": "6a855db3eb80237da4069552fa6a33622d446f36ce62752645ea7b69fcf519a1",
+    "bytes": 1226,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/icmp.c.tmpl",
+    "sha256": "020f91a7f61a81099dfbb561918e30238affe710f74499c94562ca3f1fddf113",
+    "bytes": 641,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/memory.c.tmpl",
+    "sha256": "4e19cf61a91298db1d4fa55f2a790936f58a07f515b3dae5e1b51a94c302b7fc",
+    "bytes": 755,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/multi_fn_aes.c.tmpl",
+    "sha256": "9f0cdd48166b639af7961a03b1546f95c8369ff917ee28a7971611fdbbaee8d6",
+    "bytes": 683,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/multi_function.c.tmpl",
+    "sha256": "961e471621ab061e21c3cd2a4f391d24eee55614b272a8c2b05932eb63e55c62",
+    "bytes": 878,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/multiblock.c.tmpl",
+    "sha256": "ba0e15e35aec9f54a0d50e6cd9a067da2cb3191566937129c9babaf15e2df87a",
+    "bytes": 893,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/shladd.c.tmpl",
+    "sha256": "7ae7c427003cc884aa458d9b23c261d5329c425221c2105198bd0cae15d4e80f",
+    "bytes": 992,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/superops_muladd.c.tmpl",
+    "sha256": "928f1514eaf126e87af17652d3280c1c32c64c533d7a38047d1634a9f27c8a42",
+    "bytes": 960,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/programs/vm/switch_dispatch.c.tmpl",
+    "sha256": "08b5bf192e9106e39fa2730c5bfe77064d5742c3455b23159784e2738a374043",
+    "bytes": 1447,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/cli.py",
+    "sha256": "a8937aa954d6ed01b158e36089d70e75c12b3a9294573a4821d5e2ca30cc759f",
+    "bytes": 18380,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/config.py",
+    "sha256": "e1efb827f68c9b50a7f35bb05d61d1b8db2ea5417eba70a4887920f9c278158e",
+    "bytes": 1126,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/cross.py",
+    "sha256": "04e8373daa9bf298eca699bbca1697d74845ecfccd50af0edc42daa95cc8abbd",
+    "bytes": 2193,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/fmt.py",
+    "sha256": "0c77872c7322fc710119f85d91926d4def6750bb15d58edf9eb26160d694440f",
+    "bytes": 3125,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/pipeline.py",
+    "sha256": "f26488d144e0270e6287d44492d0a5a6d85261b7bf28b99ce8602bad61bb3ab1",
+    "bytes": 4679,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/reporter/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/reporter/console.py",
+    "sha256": "bef05a9b0cb76d29c505fe3c3df793f009de92ed9dc9ca4507e01110e5b0aeb9",
+    "bytes": 2823,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/reporter/html.py",
+    "sha256": "38d6e9f1e2c79a1b1f0571aae9820f8f3364997c3bf5c6132df66bc788695146",
+    "bytes": 3679,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/reporter/json_report.py",
+    "sha256": "fdad13c61222e4dddfebe25814980253c3834dd553b5ae11849f9ccb5afe673f",
+    "bytes": 1408,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/targets.py",
+    "sha256": "1732edca772590b842ac137f689f290b5b1cd4b1ed34ec65fe7b828f5c6baa76",
+    "bytes": 2638,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/runner/util.py",
+    "sha256": "952c2ac84c92d46879888e2a2ffed1418bbde803dec70486439fc0e69d63a707",
+    "bytes": 4804,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/sle_pool.txt",
+    "sha256": "75cc4c259764f98835df1ae09c9699dc95f698219c0ad5c688ee86d45e15697b",
+    "bytes": 10437,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/test_embind_signatures.py",
+    "sha256": "005f831639a688841f6bf7937681560e5d960b71ae343e54f0b5438cecb18430",
+    "bytes": 1677,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/test_global_strings.py",
+    "sha256": "4d76bc8eae90b3377d5b1d678c9b690c9cb5c4d60e9323c7dc59ed6bc9703f4b",
+    "bytes": 3100,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/test_string_sections.py",
+    "sha256": "100e89f7f610ea24fe0e7e2167099db0b82d267c3ba8a0d9ef78ca4cfa3f8b34",
+    "bytes": 1725,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  },
+  {
+    "path": "utils/test_whole_program.py",
+    "sha256": "3d8f31921d2c76cb213f8b62125625f8a4e040f512989b31f09f8b8c058b6ee0",
+    "bytes": 1839,
+    "changed_in_23b": false,
+    "provenance_signed_off": false
+  }
+]
