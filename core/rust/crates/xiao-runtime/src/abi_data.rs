@@ -133,26 +133,12 @@ unsafe fn execute<const N: usize>(
         .map_err(|failure| match failure {
             data_intrinsics::Failure::Interrupted(status) => status,
             data_intrinsics::Failure::InterruptedWithCleanup(status, cleanup) => {
-                PENDING_ERROR.with_borrow_mut(|pending| {
-                    match pending.as_mut() {
-                        Some(PendingError::Recoverable(primary)) => {
-                            primary.push_suppressed(cleanup)
-                        }
-                        Some(PendingError::Fatal(primary)) => {
-                            // Fatal 的错误链使用 FatalError 节点。清理故障保留原诊断身份和参数。
-                            let mut diagnostic = FatalError::new(
-                                FatalKind::Internal,
-                                cleanup.code(),
-                                cleanup.message_id(),
-                                cleanup.message(),
-                            );
-                            for (name, value) in cleanup.params() {
-                                diagnostic = diagnostic.with_param(name.clone(), value.clone());
-                            }
-                            primary.push_suppressed(diagnostic);
-                        }
-                        None => {}
+                PENDING_ERROR.with_borrow_mut(|pending| match pending.as_mut() {
+                    Some(PendingError::Recoverable(primary)) => primary.push_suppressed(cleanup),
+                    Some(PendingError::Fatal(primary)) => {
+                        primary.push_suppressed(crate::operation_control::fatal_cleanup(&cleanup));
                     }
+                    None => {}
                 });
                 status
             }

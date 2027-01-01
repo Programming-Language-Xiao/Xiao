@@ -267,18 +267,27 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             Failure::Fatal(error) => Fault::Fatal(error),
             Failure::Interrupted(control) => control,
             Failure::InterruptedWithCleanup(control, cleanup) => {
-                match control {
-                    Fault::Cancelled => self.cancelled_fs_cleanup = Some(cleanup),
-                    Fault::Error(mut primary) => {
-                        primary.push_suppressed(cleanup);
-                        return Fault::Error(primary);
-                    }
-                    _ => {}
-                }
-                control
+                attach_data_cleanup(control, cleanup, &mut self.cancelled_fs_cleanup)
             }
         })
     }
+}
+
+/// 把中断后的清理诊断附回取消、并发 027 或可恢复错误通道。
+fn attach_data_cleanup(
+    control: Fault,
+    cleanup: RuntimeError,
+    cancelled: &mut Option<RuntimeError>,
+) -> Fault {
+    let mut control = control;
+    match &mut control {
+        Fault::Cancelled => *cancelled = Some(cleanup),
+        Fault::ConcurrencyCancelled(primary) | Fault::Error(primary) => {
+            primary.push_suppressed(cleanup);
+        }
+        Fault::Fatal(_) => {}
+    }
+    control
 }
 
 /// 把位置和关键字实参重排到声明顺序。
@@ -305,4 +314,49 @@ fn bind_slots<'a>(
         }
     }
     Some(values.map(|value| value.unwrap_or(&RuntimeValue::None)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use xiao_runtime::RuntimeError;
+
+    #[test]
+    /// 并发 027 与可恢复错误携带清理 suppressed，取消通道单独保存清理。
+    fn interrupted_cleanup_is_preserved_for_all_control_channels() {
+        for (control, concurrency) in [
+            (
+                Fault::ConcurrencyCancelled(RuntimeError::invalid_value("并发取消")),
+                true,
+            ),
+            (Fault::Error(RuntimeError::invalid_value("主错误")), false),
+        ] {
+            let mut cancelled = None;
+            let result = attach_data_cleanup(
+                control,
+                RuntimeError::invalid_value("清理失败"),
+                &mut cancelled,
+            );
+            assert!(cancelled.is_none());
+            match result {
+                Fault::ConcurrencyCancelled(primary) if concurrency => {
+                    assert_eq!(primary.suppressed().len(), 1);
+                    assert_eq!(primary.suppressed()[0].message(), "清理失败");
+                }
+                Fault::Error(primary) if !concurrency => {
+                    assert_eq!(primary.suppressed().len(), 1);
+                    assert_eq!(primary.suppressed()[0].message(), "清理失败");
+                }
+                other => panic!("{other:?}"),
+            }
+        }
+        let mut cancelled = None;
+        let result = attach_data_cleanup(
+            Fault::Cancelled,
+            RuntimeError::invalid_value("清理失败"),
+            &mut cancelled,
+        );
+        assert!(matches!(result, Fault::Cancelled));
+        assert_eq!(cancelled.unwrap().message(), "清理失败");
+    }
 }

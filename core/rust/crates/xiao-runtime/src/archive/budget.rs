@@ -60,6 +60,18 @@ impl Limits {
     pub(super) const fn with_work_limit(self, work: usize) -> Self {
         Self { work, ..self }
     }
+
+    #[cfg(test)]
+    /// 访问实际配置以验证两种模式的工作量边界。
+    pub(super) const fn work_limit(self) -> usize {
+        self.work
+    }
+}
+
+#[cfg(test)]
+/// 读取进程级归档私有内存上限供预算测试核对。
+pub(super) const fn process_private_limit() -> usize {
+    PROCESS_PRIVATE
 }
 
 /// 单次调用的工作量、展开额度和根控制。
