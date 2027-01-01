@@ -7,8 +7,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use super::budget::{Call, bound};
 use super::{Error, Failure, Result};
-use crate::RuntimeResult;
-use crate::filesystem::{io_error, rename_error};
+use crate::operation_control::fatal_cleanup;
+use crate::{RuntimeError, RuntimeResult};
 
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 #[path = "host_unix.rs"]
@@ -47,6 +47,23 @@ pub(crate) fn fail_next_stage_removal(inject: impl FnOnce() -> io::Error + 'stat
     );
 }
 
+#[cfg(test)]
+#[path = "tests/faults.rs"]
+pub(super) mod faults;
+
+/// 宿主错误仅保留系统编号或标准类别，避免附带宿主自定义文本。
+fn sanitized(error: io::Error) -> io::Error {
+    error.raw_os_error().map_or_else(
+        || io::Error::from(error.kind()),
+        io::Error::from_raw_os_error,
+    )
+}
+
+/// 交给共享文件系统错误通道生成诊断。
+pub(super) fn io_error(operation: &str, error: io::Error) -> RuntimeError {
+    crate::filesystem::io_error(operation, sanitized(error))
+}
+
 /// 按宿主路径模型保留相对目录和路径拼写。
 pub(super) fn path(text: &str) -> RuntimeResult<&Path> {
     bound(text.len(), HOST_PATH_BYTES, "宿主路径字节")?;
@@ -58,6 +75,8 @@ pub(super) fn path(text: &str) -> RuntimeResult<&Path> {
 
 /// 移交给校验末段的宿主输入原语。
 pub(super) fn open_input(path: &Path) -> io::Result<File> {
+    #[cfg(test)]
+    faults::check(faults::Step::OpenInput)?;
     platform::open_input(path)
 }
 
@@ -91,6 +110,8 @@ impl Stage {
             if let Some(error) = self.first_remove_error.take() {
                 return Err(error);
             }
+            #[cfg(test)]
+            faults::check(faults::Step::Discard)?;
             platform::discard(&self.directory, &self.file, &self.temp)?;
             self.pending = false;
         }
@@ -184,23 +205,25 @@ pub(super) fn staged<'m, C>(
         let result = (|| {
             call.check()?;
             build(&mut stage.file, call)?;
-            call.host(|| stage.file.sync_all())?
-                .map_err(|error| io_error("清刷归档暂存", error))?;
+            call.host(|| {
+                #[cfg(test)]
+                faults::check(faults::Step::Sync)?;
+                stage.file.sync_all()
+            })?
+            .map_err(|error| io_error("清刷归档暂存", error))?;
             call.check()?;
-            platform::publish(&stage.directory, &stage.file, &stage.temp, target_name)
-                .map_err(|error| rename_error("原子发布归档文件", error, false))?;
+            platform::publish(&stage.directory, &stage.file, &stage.temp, target_name).map_err(
+                |error| {
+                    crate::filesystem::rename_error("原子发布归档文件", sanitized(error), false)
+                },
+            )?;
             stage.pending = false;
             Ok(())
         })();
         return result.map_err(|failure| match stage.remove() {
             Ok(()) => failure,
             Err(error) => {
-                // 仅保留宿主错误类别与编号，避免自定义错误文本进入公开报告。
-                let safe = error.raw_os_error().map_or_else(
-                    || io::Error::from(error.kind()),
-                    io::Error::from_raw_os_error,
-                );
-                let cleanup = io_error("清理归档暂存", safe);
+                let cleanup = io_error("清理归档暂存", error);
                 match failure {
                     Failure::Runtime(mut primary) => {
                         primary.push_suppressed(cleanup);
@@ -208,6 +231,10 @@ pub(super) fn staged<'m, C>(
                     }
                     Failure::Interrupted(control) => {
                         Failure::InterruptedWithCleanup(control, cleanup)
+                    }
+                    Failure::Fatal(mut primary) => {
+                        primary.push_suppressed(fatal_cleanup(&cleanup));
+                        Failure::Fatal(primary)
                     }
                     other => other,
                 }

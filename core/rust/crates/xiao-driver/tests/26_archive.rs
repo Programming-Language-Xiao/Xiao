@@ -263,6 +263,103 @@ fn archive_carriers_replay_without_source_and_preflight_requirements() {
     assert!(
         matches!(run_xiaoc(), ProtocolResponse::Error { exit_code: 2, error, .. } if error.code == "X11-XIAOC-001")
     );
+
+    // 归档载体缺少能力声明或在正确指纹外混入另一条归档指纹均在启动前拒绝。
+    let mut no_capabilities = xiao_bytecode::decode_xiaoc(&entry).unwrap();
+    no_capabilities
+        .metadata
+        .dependencies
+        .retain(|dependency| !dependency.starts_with("required_capabilities:"));
+    assert!(matches!(
+        xiao_bytecode::encode_xiaoc(&no_capabilities.program, no_capabilities.metadata),
+        Err(xiao_bytecode::XiaocError::InvalidMetadata(_))
+    ));
+    let mut duplicate = xiao_bytecode::decode_xiaoc(&entry).unwrap();
+    duplicate
+        .metadata
+        .dependencies
+        .push(format!("archive-dependencies:sha256={}", "0".repeat(64)));
+    fs::write(
+        &xiaoc,
+        xiao_bytecode::encode_xiaoc(&duplicate.program, duplicate.metadata).unwrap(),
+    )
+    .unwrap();
+    assert!(matches!(
+        run_xiaoc(),
+        ProtocolResponse::Error { exit_code: 2, error, .. } if error.code == "X11-XIAOC-001"
+    ));
+    assert!(!xiao_codegen_llvm::archive_dependencies_match(true, &[]));
+    assert!(!xiao_codegen_llvm::archive_dependencies_match(
+        false,
+        std::slice::from_ref(&original)
+    ));
+    assert!(xiao_codegen_llvm::archive_dependencies_match(
+        true,
+        std::slice::from_ref(&original)
+    ));
+}
+
+#[test]
+/// 归档原生元数据要求生成器 35 与 ABI 1.26，缺少文件系统能力则在启动前拒绝。
+fn archive_native_metadata_generator_and_abi_gate() {
+    use xiao_codegen_llvm::{NATIVE_METADATA_VERSION, NativeMetadata};
+    let target = TargetDescription::host();
+    let support = NativeRuntimeSupport::default();
+    let metadata = NativeMetadata {
+        version: NATIVE_METADATA_VERSION,
+        runtime_abi_min: xiao_runtime_abi::ABI_ENCODED_VERSION,
+        runtime_abi_max: xiao_runtime_abi::ABI_ENCODED_VERSION,
+        required_features: 0,
+        required_capabilities: CAPABILITY_FILESYSTEM,
+        generator_version: 35,
+        target: target.triple.clone(),
+        pointer_width: 64,
+        stdlib: xiao_standard_library::current_standard_library_identity(),
+    };
+    metadata.validate(&target, &support, 0).unwrap();
+    assert_eq!(
+        metadata
+            .validate_capabilities(CAPABILITY_STDOUT)
+            .unwrap_err()
+            .code,
+        "X06-RUNTIME-026"
+    );
+    metadata
+        .validate_capabilities(CAPABILITY_FILESYSTEM)
+        .unwrap();
+    let mut old_generator = metadata.clone();
+    old_generator.generator_version = 34;
+    assert_eq!(
+        old_generator
+            .validate(&target, &support, 0)
+            .unwrap_err()
+            .code,
+        "X17-XAR-007"
+    );
+    let mut old_abi = metadata.clone();
+    old_abi.runtime_abi_min = xiao_runtime_abi::encoded_abi_version(1, 25);
+    old_abi.runtime_abi_max = xiao_runtime_abi::encoded_abi_version(1, 25);
+    assert_eq!(
+        old_abi.validate(&target, &support, 0).unwrap_err().code,
+        "X17-XAR-007"
+    );
+    // 不带文件系统入口的普通载体仍接受生成器 34 与同一 ABI。
+    let mut plain = metadata;
+    plain.required_capabilities = 0;
+    plain.generator_version = 34;
+    plain.validate(&target, &support, 0).unwrap();
+    assert!(
+        plain
+            .validate(
+                &target,
+                &NativeRuntimeSupport {
+                    generator_version: 34,
+                    ..support
+                },
+                0
+            )
+            .is_ok()
+    );
 }
 
 #[test]
