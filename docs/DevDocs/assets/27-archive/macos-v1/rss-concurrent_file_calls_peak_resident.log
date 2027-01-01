@@ -1,0 +1,26 @@
+argv=['cargo', 'test', '--offline', '--locked', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '-p', 'xiao-runtime', '--lib', '--', '--exact', 'archive::tests::measure::concurrent_file_calls_peak_resident', '--include-ignored', '--nocapture', '--test-threads=1']
+env_overrides={}
+warning: function `client_with_test_roots` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:551:8
+    |
+551 | pub fn client_with_test_roots<C>(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_provider` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:574:8
+    |
+574 | pub fn test_provider() -> rustls::crypto::CryptoProvider {
+    |        ^^^^^^^^^^^^^
+
+warning: `xiao-runtime` (lib test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime-3572c30e5e0432bc)
+
+running 1 test
+test archive::tests::measure::concurrent_file_calls_peak_resident ... archive-rss concurrent=4 member=4MiB baseline_peak=8355840 peak=9191424 current=8880128 delta=835584 elapsed_ms=364
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 463 filtered out; finished in 3.13s
+

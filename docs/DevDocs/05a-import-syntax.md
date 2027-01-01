@@ -91,7 +91,7 @@ print(text.length("雪😀"))
 print(hash.hex_digest("sha256", []))
 ```
 
-冻结清单是 [day1.tsv](../../core/rust/crates/xiao-syntax/src/day1.tsv)，共 31 个模块。
+冻结清单是 [day1.tsv](../../core/rust/crates/xiao-syntax/src/day1.tsv)，共 32 个模块。
 `stdlib.fmt.template` 记录覆盖 `fmt` 的功能；`first-modules` 对应 `text/path`；
 并发记录对应虚拟模块 `concurrent`；集合记录对应 `set`。Rust 实现记录不重复绑定。
 `dict/os/process` 等 `draft`、`statistics.float` 等 `planned` 记录不会加入。

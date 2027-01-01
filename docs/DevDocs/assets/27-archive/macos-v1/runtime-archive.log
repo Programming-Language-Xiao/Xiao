@@ -1,0 +1,137 @@
+argv=['cargo', 'test', '--offline', '--locked', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '-p', 'xiao-runtime', '--lib', 'archive', '--', '--include-ignored', '--nocapture']
+env_overrides={}
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.230
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.5
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling typenum v1.20.1
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling autocfg v1.5.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling digest v0.10.7
+   Compiling cc v1.5.1
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling num-traits v0.2.19
+   Compiling xiao-runtime-abi v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi)
+   Compiling xiao-i18n v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+   Compiling ring v0.17.14
+   Compiling xiao-intrinsics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics)
+   Compiling xiao-source v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-source)
+   Compiling zeroize v1.9.2
+   Compiling rustls-pki-types v1.15.1
+   Compiling xiao-diagnostics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+   Compiling getrandom v0.2.17
+   Compiling libm v0.2.16
+   Compiling crc32fast v1.5.2
+   Compiling untrusted v0.9.0
+   Compiling num-integer v0.1.47
+   Compiling xiao-syntax v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+   Compiling bigdecimal v0.4.11
+   Compiling simd-adler32 v0.3.10
+   Compiling equivalent v1.0.3
+   Compiling rustls v0.23.48
+   Compiling hashbrown v0.17.2
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling indexmap v2.14.2
+   Compiling xiao-types v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+   Compiling rustls-webpki v0.103.17
+   Compiling num-bigint v0.4.8
+   Compiling filetime v0.2.29
+   Compiling once_cell v1.21.4
+   Compiling regex-syntax v0.8.12
+   Compiling winnow v0.7.15
+   Compiling toml_datetime v0.6.11
+   Compiling subtle v2.6.1
+   Compiling toml_edit v0.22.27
+   Compiling regex-automata v0.4.19
+   Compiling tar v0.4.46
+   Compiling flate2 v1.1.10
+   Compiling xiao-lifetime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+   Compiling webpki-roots v1.0.12
+   Compiling zlib-rs v0.6.9
+   Compiling xiao-runtime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+warning: function `client_with_test_roots` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:551:8
+    |
+551 | pub fn client_with_test_roots<C>(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_provider` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:574:8
+    |
+574 | pub fn test_provider() -> rustls::crypto::CryptoProvider {
+    |        ^^^^^^^^^^^^^
+
+warning: `xiao-runtime` (lib test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 54.16s
+     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime-3572c30e5e0432bc)
+
+running 45 tests
+test abi::abi_data::tests::archive_abi_validates_before_replacing_the_output ... ok
+test archive::tests::classic_unsigned_data_descriptor_uses_the_local_interval ... ok
+test archive::tests::eocd_signature_inside_comment_is_not_a_second_directory ... ok
+test archive::tests::concurrent_publication_keeps_one_complete_file ... ok
+test archive::tests::existing_target_and_cancelled_commit_leave_no_temp ... ok
+test archive::tests::host_faults::denied_capability_does_not_enter_host_or_root_checkpoint ... ok
+test archive::tests::host_faults::persistent_cleanup_fault_keeps_primary_and_never_publishes ... ok
+test archive::tests::host_faults::root_checkpoint_wins_over_host_error_and_local_deadline ... ok
+test archive::tests::host_faults::open_write_and_sync_fail_closed ... ok
+test archive::tests::host_faults::short_read_after_staging_is_io_failure ... ok
+test abi::abi_env::tests::archive_abi_root_interrupt_preserves_stage_removal_failure ... ok
+test archive::tests::interop::python_empty_nested_and_store_fixtures ... ok
+test archive::tests::limits::central_directory_size ... ok
+test archive::tests::limits::declared_member_and_total_expansion ... ok
+test archive::tests::limits::deflate_ratio_edges ... ok
+test archive::tests::file_listing_checks_actual_unicode_result_capacity ... ok
+test archive::tests::limits::deflate_write_output_overflow_is_limited ... ok
+test archive::tests::limits::host_path_zip_write_name_and_ustar_entry_edges ... ok
+test archive::tests::limits::path_size_and_normalization_edges ... ok
+test archive::tests::limits::cumulative_original_and_canonical_name_sizes ... ok
+test archive::tests::limits::work_and_call_private_capacity ... ok
+test archive::tests::limits::zip_metadata_edges ... ok
+test archive::tests::limits::entry_count_on_read_and_write ... ok
+archive-rss process_private_budget=256MiB calls_held=268435456 partial_rejected=true
+test archive::tests::measure::process_private_budget_is_shared_by_calls ... ok
+test archive::tests::limits::ustar_archive_size_edges_both_modes ... ok
+test archive::tests::path_conflict_precedes_declared_expansion_limit ... ok
+test archive::tests::limits::archive_size_input_and_output ... ok
+test archive::tests::property::unicode_normalization_and_folding_invariants ... ok
+test archive::tests::publish_stays_in_the_opened_parent_after_the_path_is_replaced ... ok
+test archive::tests::python_archives_and_streaming_beyond_b6_limit ... ok
+test archive::tests::python_reads_runtime_output ... ok
+test archive::tests::rejects_limits_before_publication ... ok
+test archive::tests::rejects_unsafe_paths_conflicts_and_unsupported_records ... ok
+test archive::tests::property::random_manifests_round_trip_deterministically ... ok
+test archive::tests::security::compound_structure_selection_and_payload_priority ... ok
+test archive::tests::security::actual_expansion_is_bounded_even_when_zip_declares_less ... ok
+test archive::tests::security::host_file_links_are_never_followed_at_the_final_component ... ok
+test archive::tests::security::malformed_lengths_offsets_and_padding ... ok
+test archive::tests::security::unsafe_archive_names_and_special_entries_on_read ... ok
+test archive::tests::structure_bounds_and_payload_errors ... ok
+test archive::tests::ustar_checksum_charges_exact_scan_work ... ok
+test archive::tests::writing_is_deterministic_and_round_trips_three_methods ... ok
+test archive::tests::security::deterministic_parser_mutations_match_memory_and_file_modes ... ok
+archive-rss member=64MiB baseline_current=447152128 baseline_peak=447168512 after_write_peak=448856064 after_extract_peak=448856064 after_current=448299008 write_delta=1687552 total_delta=1687552 elapsed_ms=4108
+test archive::tests::measure::streaming_64_mib_member_peak_resident ... ok
+archive-rss concurrent=4 member=4MiB baseline_peak=448856064 peak=448856064 current=448249856 delta=0 elapsed_ms=339
+test archive::tests::measure::concurrent_file_calls_peak_resident ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 6.76s
+

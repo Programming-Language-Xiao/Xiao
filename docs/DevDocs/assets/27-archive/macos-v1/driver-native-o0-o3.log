@@ -1,0 +1,10 @@
+argv=['cargo', 'test', '--offline', '--locked', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '-p', 'xiao-driver', '--test', '26_archive', '--', '--ignored', '--exact', 'archive_native_o0_o3', '--nocapture']
+env_overrides={'XIAO_CLANG': '/opt/homebrew/Cellar/llvm@21/21.1.8_1/bin/clang', 'XIAO_LLVM_AS': '/opt/homebrew/Cellar/llvm@21/21.1.8_1/bin/llvm-as', 'XIAO_LLC': '/opt/homebrew/Cellar/llvm@21/21.1.8_1/bin/llc', 'XIAO_RUNTIME_LIBRARY': '/Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a'}
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/26_archive.rs (core/rust/target/debug/deps/26_archive-c57d0b177cec0c9d)
+
+running 1 test
+test archive_native_o0_o3 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 8.81s
+

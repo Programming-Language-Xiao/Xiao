@@ -1,0 +1,381 @@
+{
+  "checklist": [
+    {
+      "id": "version-identity",
+      "status": "recorded"
+    },
+    {
+      "id": "runtime-archive-unit-and-rss",
+      "log": "runtime-archive.log",
+      "status": "passed"
+    },
+    {
+      "id": "rss-streaming_64_mib_member_peak_resident",
+      "log": "rss-streaming_64_mib_member_peak_resident.log",
+      "status": "passed"
+    },
+    {
+      "id": "rss-concurrent_file_calls_peak_resident",
+      "log": "rss-concurrent_file_calls_peak_resident.log",
+      "status": "passed"
+    },
+    {
+      "id": "rss-process_private_budget_is_shared_by_calls",
+      "log": "rss-process_private_budget_is_shared_by_calls.log",
+      "status": "passed"
+    },
+    {
+      "id": "driver-26-archive",
+      "log": "driver-26-archive.log",
+      "status": "passed"
+    },
+    {
+      "id": "codegen-archive-component",
+      "log": "codegen-archive-component.log",
+      "status": "passed"
+    },
+    {
+      "id": "python-fixtures-deterministic",
+      "status": "passed"
+    },
+    {
+      "id": "runtime-native-build",
+      "log": "runtime-release.log",
+      "status": "passed"
+    },
+    {
+      "id": "driver-native-o0-o3",
+      "log": "driver-native-o0-o3.log",
+      "status": "passed"
+    }
+  ],
+  "checks": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "archive",
+        "--",
+        "--include-ignored",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "log": "runtime-archive.log",
+      "rss": [
+        "archive-rss process_private_budget=256MiB calls_held=268435456 partial_rejected=true",
+        "archive-rss member=64MiB baseline_current=447152128 baseline_peak=447168512 after_write_peak=448856064 after_extract_peak=448856064 after_current=448299008 write_delta=1687552 total_delta=1687552 elapsed_ms=4108",
+        "archive-rss concurrent=4 member=4MiB baseline_peak=448856064 peak=448856064 current=448249856 delta=0 elapsed_ms=339"
+      ],
+      "seconds": 60.995,
+      "status": "passed",
+      "test_results": [
+        "test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 6.76s"
+      ]
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "--",
+        "--exact",
+        "archive::tests::measure::streaming_64_mib_member_peak_resident",
+        "--include-ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "rss-streaming_64_mib_member_peak_resident.log",
+      "rss": [
+        "archive-rss member=64MiB baseline_current=3358720 baseline_peak=3358720 after_write_peak=7340032 after_extract_peak=7553024 after_current=7553024 write_delta=3981312 total_delta=4194304 elapsed_ms=2842"
+      ],
+      "seconds": 3.182,
+      "status": "passed"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "--",
+        "--exact",
+        "archive::tests::measure::concurrent_file_calls_peak_resident",
+        "--include-ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "rss-concurrent_file_calls_peak_resident.log",
+      "rss": [
+        "archive-rss concurrent=4 member=4MiB baseline_peak=8355840 peak=9191424 current=8880128 delta=835584 elapsed_ms=364"
+      ],
+      "seconds": 3.225,
+      "status": "passed"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "--",
+        "--exact",
+        "archive::tests::measure::process_private_budget_is_shared_by_calls",
+        "--include-ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "rss-process_private_budget_is_shared_by_calls.log",
+      "rss": [
+        "archive-rss process_private_budget=256MiB calls_held=268435456 partial_rejected=true"
+      ],
+      "seconds": 0.106,
+      "status": "passed"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_archive"
+      ],
+      "exit": 0,
+      "log": "driver-26-archive.log",
+      "seconds": 67.769,
+      "status": "passed"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-codegen-llvm",
+        "--lib",
+        "--",
+        "--exact",
+        "artifact::archive_tests::archive_runtime_symbols_map_and_missing_component_is_rejected"
+      ],
+      "exit": 0,
+      "log": "codegen-archive-component.log",
+      "seconds": 7.576,
+      "status": "passed"
+    },
+    {
+      "fixture_check": {
+        "exit": 0,
+        "files": {
+          "python-empty.tar": "84ff92691f909a05b224e1c56abb4864f01b4f8e3c854e4bb4c7baf1d3f6d652",
+          "python-empty.zip": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+          "python-large.zip": "91853f19d4b5d80511931e70123a4ecaee4c62c77cb6cbf2f8ee66643722bcf3",
+          "python-nested.tar": "a38f6da4b34414b3ab673ce71d11b81139db2d5697d510596391ea2697d4c171",
+          "python-nested.zip": "6196d345bacd8532cea1c60834f416b3bf71ebe585ab51dc995117f0d4c20373",
+          "python-ratio.zip": "bce6d4f18c95ce50b134acff1d372bf19d7ac9bfe3259e4a94036862048e9785",
+          "python-store.zip": "c2340ad0e0783ecb090a3d3f5cc670b1b9807c71f43f4b84d23a6561d9d53a62",
+          "python.tar": "83b275c3fcdc4b866cdbf00d4117854a179ccf9c22219fe604006737d6dc212c",
+          "python.zip": "f27a714f7e86cefd7fe755670204ab7b67e88d9d984000a1a9f8ce2b25b3f8ce"
+        },
+        "status": "passed",
+        "stderr": "",
+        "stdout": ""
+      },
+      "status": "passed"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "--release",
+        "-p",
+        "xiao-runtime"
+      ],
+      "exit": 0,
+      "log": "runtime-release.log",
+      "seconds": 105.877,
+      "status": "passed"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_archive",
+        "--",
+        "--ignored",
+        "--exact",
+        "archive_native_o0_o3",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "log": "driver-native-o0-o3.log",
+      "seconds": 9.057,
+      "status": "passed"
+    }
+  ],
+  "fixture_rebuild": {
+    "exit": 0,
+    "files": {
+      "python-empty.tar": "84ff92691f909a05b224e1c56abb4864f01b4f8e3c854e4bb4c7baf1d3f6d652",
+      "python-empty.zip": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "python-large.zip": "91853f19d4b5d80511931e70123a4ecaee4c62c77cb6cbf2f8ee66643722bcf3",
+      "python-nested.tar": "a38f6da4b34414b3ab673ce71d11b81139db2d5697d510596391ea2697d4c171",
+      "python-nested.zip": "6196d345bacd8532cea1c60834f416b3bf71ebe585ab51dc995117f0d4c20373",
+      "python-ratio.zip": "bce6d4f18c95ce50b134acff1d372bf19d7ac9bfe3259e4a94036862048e9785",
+      "python-store.zip": "c2340ad0e0783ecb090a3d3f5cc670b1b9807c71f43f4b84d23a6561d9d53a62",
+      "python.tar": "83b275c3fcdc4b866cdbf00d4117854a179ccf9c22219fe604006737d6dc212c",
+      "python.zip": "f27a714f7e86cefd7fe755670204ab7b67e88d9d984000a1a9f8ce2b25b3f8ce"
+    },
+    "status": "passed",
+    "stderr": "",
+    "stdout": ""
+  },
+  "generated_at": "2027-01-01T12:43:47.758554+00:00",
+  "native_tools": {
+    "clang": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Homebrew clang version 21.1.8\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /opt/homebrew/Cellar/llvm@21/21.1.8_1/bin\nConfiguration file: /opt/homebrew/etc/clang/arm64-apple-darwin24.cfg"
+    },
+    "llc": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Homebrew LLVM version 21.1.8\n  Optimized build.\n  Default target: arm64-apple-darwin24.6.0\n  Host CPU: (unknown)\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv64     - 64-bit RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore"
+    },
+    "llvm-as": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Homebrew LLVM version 21.1.8\n  Optimized build."
+    }
+  },
+  "notes": [
+    "macOS ARM64 workflow 由 .github/workflows/archive-macos.yml 手动触发；本脚本不伪造平台结果。",
+    "RSS 读数来自进程 OS 峰值驻留；独立用例在全新测试进程中测量。"
+  ],
+  "rss": [
+    "archive-rss process_private_budget=256MiB calls_held=268435456 partial_rejected=true",
+    "archive-rss member=64MiB baseline_current=447152128 baseline_peak=447168512 after_write_peak=448856064 after_extract_peak=448856064 after_current=448299008 write_delta=1687552 total_delta=1687552 elapsed_ms=4108",
+    "archive-rss concurrent=4 member=4MiB baseline_peak=448856064 peak=448856064 current=448249856 delta=0 elapsed_ms=339"
+  ],
+  "rss_isolated": {
+    "concurrent_file_calls_peak_resident": [
+      "archive-rss concurrent=4 member=4MiB baseline_peak=8355840 peak=9191424 current=8880128 delta=835584 elapsed_ms=364"
+    ],
+    "process_private_budget_is_shared_by_calls": [
+      "archive-rss process_private_budget=256MiB calls_held=268435456 partial_rejected=true"
+    ],
+    "streaming_64_mib_member_peak_resident": [
+      "archive-rss member=64MiB baseline_current=3358720 baseline_peak=3358720 after_write_peak=7340032 after_extract_peak=7553024 after_current=7553024 write_delta=3981312 total_delta=4194304 elapsed_ms=2842"
+    ]
+  },
+  "stage": "27-archive-hardening",
+  "status": "passed",
+  "versions": {
+    "cargo": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    },
+    "fixture_sha256": {
+      "python-empty.tar": "84ff92691f909a05b224e1c56abb4864f01b4f8e3c854e4bb4c7baf1d3f6d652",
+      "python-empty.zip": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "python-large.zip": "91853f19d4b5d80511931e70123a4ecaee4c62c77cb6cbf2f8ee66643722bcf3",
+      "python-nested.tar": "a38f6da4b34414b3ab673ce71d11b81139db2d5697d510596391ea2697d4c171",
+      "python-nested.zip": "6196d345bacd8532cea1c60834f416b3bf71ebe585ab51dc995117f0d4c20373",
+      "python-ratio.zip": "bce6d4f18c95ce50b134acff1d372bf19d7ac9bfe3259e4a94036862048e9785",
+      "python-store.zip": "c2340ad0e0783ecb090a3d3f5cc670b1b9807c71f43f4b84d23a6561d9d53a62",
+      "python.tar": "83b275c3fcdc4b866cdbf00d4117854a179ccf9c22219fe604006737d6dc212c",
+      "python.zip": "f27a714f7e86cefd7fe755670204ab7b67e88d9d984000a1a9f8ce2b25b3f8ce"
+    },
+    "git-revision": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "4fbde493cb52d0ef8e8f23bbd24fa53ab53d6fd3"
+    },
+    "git-status": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "platform": {
+      "machine": "arm64",
+      "python": "3.15.3",
+      "release": "24.6.0",
+      "system": "Darwin"
+    },
+    "python": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Python 3.15.3"
+    },
+    "rustc": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2"
+    },
+    "uname": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Darwin sjc22-bm204-f9157f36-6c1e-42f9-af40-1e426463c186-DADFAAF58726.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64"
+    }
+  }
+}

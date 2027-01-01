@@ -1,7 +1,7 @@
 ---
 id: library.archive
 title: 读写 ZIP 与 USTAR 归档
-status: draft
+status: verified
 audience: learner
 module: stdlib.archive
 stage: "27"
