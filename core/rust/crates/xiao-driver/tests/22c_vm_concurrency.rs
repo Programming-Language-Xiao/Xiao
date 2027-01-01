@@ -18,11 +18,15 @@ struct Observation {
 
 /// 在线程保护下运行源码，以便超时回归能收回失控执行。
 fn observe(source: &str) -> Observation {
+    observe_with_timeout(source, Duration::from_secs(3))
+}
+
+/// 在线程保护下运行源码，并允许需要更长初始化时间的测试显式设置超时。
+fn observe_with_timeout(source: &str, timeout: Duration) -> Observation {
     let source = source.to_owned();
     let (tx, rx) = mpsc::channel();
     let worker = std::thread::spawn(move || {
-        let request = DriverRequest::new(FrontendRequest::from_text(source))
-            .with_timeout(Duration::from_secs(3));
+        let request = DriverRequest::new(FrontendRequest::from_text(source)).with_timeout(timeout);
         let outcome = xiao_driver::run(&request);
         if matches!(outcome, xiao_driver::DriverOutcome::Frontend(_)) {
             eprintln!("{outcome:?}");
@@ -49,7 +53,7 @@ fn observe(source: &str) -> Observation {
         .unwrap();
     });
     let observed = rx
-        .recv_timeout(Duration::from_secs(10))
+        .recv_timeout(timeout + Duration::from_secs(10))
         .expect("VM 并发执行必须在超时内返回");
     worker.join().unwrap();
     observed
@@ -960,7 +964,8 @@ fn isolated_child_preserves_cmath_alias_snapshot_identity() {
         let source = format!(
             "from std.concurrent import current_runtime, spawn, join\ndef use_cmath() -> float\n    from {prefix}.cmath import sqrt\n    return sqrt(4.0)\nrt=current_runtime()\ntask=spawn(rt,use_cmath)\nprint(join(task))\n"
         );
-        let result = observe(&source);
+        // 调试构建首次解析官方 stdlib 的 cmath 索引可能超过默认 3 秒，给该冒烟测试 15 秒。
+        let result = observe_with_timeout(&source, Duration::from_secs(15));
         assert!(result.success, "{result:?}");
         assert_eq!(result.output, "2\n");
         println!("B4-4-CMATH-SPAWN path={prefix}.cmath identity=stdlib.cmath result=passed");
