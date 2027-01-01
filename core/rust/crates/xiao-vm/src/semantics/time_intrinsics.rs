@@ -133,6 +133,18 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         self.concurrent_checkpoint()
     }
 
+    /// 在既有指令安全点检查活动服务端交换，异常交给当前帧展开。
+    pub(super) fn http_instruction_checkpoint(&mut self) -> Result<(), Fault> {
+        if self.http_context.is_some()
+            && self.options.checkpoints_enabled
+            && self.checkpoint_counter.get() % self.options.checkpoint_interval as u64 == 0
+        {
+            self.http_control_checkpoint()?;
+            self.check_http_handlers()?;
+        }
+        Ok(())
+    }
+
     /// 在非 HTTP 宿主操作的安全点同样检查待回复交换。
     pub(super) fn check_http_handlers(&self) -> Result<(), Fault> {
         if let Some(context) = &self.http_context {

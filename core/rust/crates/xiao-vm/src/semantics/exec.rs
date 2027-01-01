@@ -30,19 +30,13 @@ use xiao_intrinsics::DEFAULT_CAPABILITY_MASK;
 use xiao_intrinsics::{AbiBinding, IntrinsicId, VmBinding, active_by_id};
 use xiao_runtime::arguments::{ArgumentsSnapshot, EMPTY_ARGUMENTS};
 use xiao_runtime::{CatchRoute, RuntimeDriver, RuntimeValue};
-#[cfg(all(
-    not(feature = "db-mysql"),
-    any(feature = "db-sqlite", feature = "db-redis")
-))]
-use xiao_runtime_db::{DbHost, DbRequest};
-#[cfg(feature = "db-mysql")]
-use xiao_runtime_mysql::{DbHost, DbRequest};
-#[cfg(all(
-    not(feature = "db-mysql"),
-    not(any(feature = "db-sqlite", feature = "db-redis")),
+#[cfg(any(
+    feature = "db-sqlite",
+    feature = "db-mysql",
+    feature = "db-redis",
     feature = "db-postgres"
 ))]
-use xiao_runtime_postgres::{DbHost, DbRequest};
+use xiao_runtime_db::{DbHost, DbRequest};
 use xiao_source::SourceSpan;
 use xiao_syntax::ScalarType;
 /// 数组追加 intrinsic 的执行绑定。
@@ -408,18 +402,6 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 .is_some_and(CancellationSource::is_cancelled)
         {
             return Err(Fault::Cancelled);
-        }
-        Ok(())
-    }
-
-    /// 在既有指令安全点检查活动服务端交换，异常交给当前帧展开。
-    fn http_instruction_checkpoint(&mut self) -> Result<(), Fault> {
-        if self.http_context.is_some()
-            && self.options.checkpoints_enabled
-            && self.checkpoint_counter.get() % self.options.checkpoint_interval as u64 == 0
-        {
-            self.http_control_checkpoint()?;
-            self.check_http_handlers()?;
         }
         Ok(())
     }

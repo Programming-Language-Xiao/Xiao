@@ -12,8 +12,8 @@ workspace = true
 
 [features]
 db-sqlite = ["dep:xiao-runtime-db", "dep:xiao-runtime-sqlite", "xiao-runtime-sqlite/db-sqlite"]
-db-postgres = ["dep:xiao-runtime-postgres"]
-db-mysql = ["dep:xiao-runtime-mysql"]
+db-postgres = ["dep:xiao-runtime-db", "dep:xiao-runtime-postgres"]
+db-mysql = ["dep:xiao-runtime-db", "dep:xiao-runtime-mysql"]
 b7-evidence = []
 db-redis = ["dep:xiao-runtime-db", "dep:xiao-runtime-redis"]
 

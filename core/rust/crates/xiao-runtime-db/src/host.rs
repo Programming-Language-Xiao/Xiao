@@ -36,11 +36,6 @@ pub struct Endpoint {
 }
 
 impl Endpoint {
-    /// Length of the canonical host retained by a network pool key, in bytes.
-    pub(super) fn host_len(&self) -> usize {
-        self.host.len()
-    }
-
     /// Normalize an ASCII DNS name or numeric test address and validate its port.
     /// The backend still enforces its TLS name and peer policy.
     pub fn new(host: &str, port: u16) -> Result<Self> {
