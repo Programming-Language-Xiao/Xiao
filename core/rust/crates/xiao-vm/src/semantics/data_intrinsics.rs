@@ -5,16 +5,16 @@ use xiao_intrinsics::{DataOperation, ValueType, VmBinding};
 use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
-    /// Obtain the SQLite quota identity also inherited by child VMs.
-    #[cfg(feature = "db-sqlite")]
-    pub(super) fn sqlite_request(&mut self) -> Result<xiao_runtime_sqlite::DbRequest, Fault> {
-        if let Some(request) = &self.sqlite_request {
+    /// Obtain the DB quota identity also inherited by child VMs.
+    #[cfg(any(feature = "db-sqlite", feature = "db-redis"))]
+    pub(super) fn db_request(&mut self) -> Result<xiao_runtime_db::DbRequest, Fault> {
+        if let Some(request) = &self.db_request {
             return Ok(request.clone());
         }
-        let request = xiao_runtime_sqlite::DbHost::global()
+        let request = xiao_runtime_db::DbHost::global()
             .request(self.capabilities)
             .map_err(|error| Fault::Error(error.into()))?;
-        self.sqlite_request = Some(request.clone());
+        self.db_request = Some(request.clone());
         Ok(request)
     }
 
@@ -87,7 +87,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         context.clone()
                     } else {
                         let context =
-                            xiao_runtime_sqlite::SqliteContext::for_request(self.sqlite_request()?);
+                            xiao_runtime_sqlite::SqliteContext::for_request(self.db_request()?);
                         self.sqlite_context = Some(context.clone());
                         context
                     };
@@ -183,12 +183,19 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         operation: xiao_intrinsics::RedisOperation,
         values: &[&RuntimeValue],
     ) -> Result<Option<RuntimeValue>, Fault> {
-        use xiao_runtime_redis::Failure;
+        use xiao_runtime_redis::{RedisContext, RedisControl};
 
-        let context = self
-            .redis_context
-            .get_or_insert_with(Default::default)
-            .clone();
+        let context = if let Some(context) = &self.redis_context {
+            context.clone()
+        } else {
+            let context = RedisContext::for_request(self.db_request()?);
+            self.redis_context = Some(context.clone());
+            context
+        };
+        let deadline = self
+            .cancellation
+            .as_ref()
+            .and_then(super::CancellationSource::deadline);
         let wake = self
             .concurrency
             .wake_token()
@@ -199,13 +206,34 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             })
             .cloned();
         context
-            .execute(operation, values, self.capabilities, wake.as_ref(), || {
-                self.host_checkpoint()
-            })
+            .execute_controlled(
+                operation,
+                values,
+                self.capabilities,
+                RedisControl {
+                    deadline,
+                    wake: wake.as_ref(),
+                },
+                || {
+                    self.http_control_checkpoint()?;
+                    self.check_http_handlers()
+                },
+            )
             .map(Some)
             .map_err(|failure| match failure {
                 Failure::Runtime(error) => Fault::Error(error),
                 Failure::Interrupted(control) => control,
+                Failure::InterruptedWithCleanup(mut control, cause) => {
+                    match &mut control {
+                        Fault::Cancelled => self.record_cancelled_cleanup(cause),
+                        Fault::ConcurrencyCancelled(error) | Fault::Error(error) => {
+                            error.push_suppressed(cause)
+                        }
+                        Fault::Fatal(_) => {}
+                    }
+                    control
+                }
+                Failure::Fatal(error) => Fault::Fatal(error),
             })
     }
 
@@ -268,7 +296,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             Failure::Interrupted(control) => control,
             Failure::InterruptedWithCleanup(control, cleanup) => {
                 match control {
-                    Fault::Cancelled => self.cancelled_fs_cleanup = Some(cleanup),
+                    Fault::Cancelled => self.record_cancelled_cleanup(cleanup),
                     Fault::Error(mut primary) => {
                         primary.push_suppressed(cleanup);
                         return Fault::Error(primary);

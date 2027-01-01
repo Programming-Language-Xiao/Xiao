@@ -144,6 +144,11 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         self.lease.clone()
     }
 
+    /// Include the live drain and physical expiry in an operation on an existing lease.
+    pub fn watch_lease(&mut self, lease: LeaseControl) {
+        self.lease = Some(lease);
+    }
+
     /// Bound a phase independently of progress and the operation deadline.
     pub fn stage(&mut self, ms: u64) {
         let now = Instant::now();

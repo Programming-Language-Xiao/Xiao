@@ -1,5 +1,7 @@
 # 26DB.REDIS Redis 垂直切片
 
+2027-01-01 的公共账本、命名池与容器验证见[本页 27-DB-REDIS-REAL 记录](#27-db-redis-real)。以下 26DB.REDIS 章节保留当时的实现与复审记录。
+
 2026-12-30，基线 `717e17e6`，登记为 `draft`。本批提供静态内置、同步的单节点 RESP2 回环客户端。[使用说明](../UseDocs/library/db/redis.md) · [Day-1 架构](20p-day1-library-architecture.md) · [B8 网络边界](20o-b8-0-freeze.md)
 
 ## 接线与依赖
@@ -58,3 +60,40 @@ cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-
 | CLI 与布局 | CLI 命令、解析与协议 59 项通过，TypeScript 类型检查及 `check:layout`、`check:docs`、`check:usedocs` 通过。 |
 
 复审结论为 `accept_draft`。合流前须按 D-19 顺序统一四驱动的 ABI、生成器、intrinsic 区间和共享层，并完成公共授权、传输及真实服务验收。当前 Docker daemon 不可用，本机和 WSL 均未找到 `redis-server`。D-22 真实 Redis 与 Linux/macOS 证据待补。
+
+## 27-DB-REDIS-REAL
+
+基线 `9942a8c8`，执行 [27-DB-HOST 冻结契约](27-db-host-contract.md)。组件继续默认关闭，Runtime ABI 1.26、LLVM 生成器 35、Redis intrinsic 210～219 和 registry 登记沿用合流版。
+
+- Rust 宿主用 `RedisContext::for_request` 加入共享 `DbRequest`。VM 和原生携带同一个请求的 SQLite/Redis 配额，子任务继承账本，各线程持有自己的句柄。物理连接、网络目标、FIFO 票、结果句柄和受控内存都进入公共记账。Redis 私有内存请求/进程上限为 16/128 MiB，同时受 32/128 MiB 公共总量约束。参数副本、出站帧、逐块扩容的 RESP 快照、B7 边界转换和 Xiao 结果转换均按存活容量归账。B7 保护内存与 OS 内核 socket 缓冲有各自的计量边界。
+- `pool_open` 和 `pool_open_local` 只注册目标及容量。`pool_attach` 绑定现有池实例，`acquire` 和 `acquire_proxy` 受公共 FIFO、限额及每次获取的单一截止控制。借出检查原目标、固定 peer 和安静协议边界。遇到失效空闲连接时，同一 FIFO 槽可在业务发送前释放旧 socket 并建连一次。`release` 使旧别名失效后验证会话并归池，`close` 销毁该连接。池采用 5 s 空闲、30 s 物理寿命和 128 条业务命令上限，借还和 drain 在调用线程上惰性清退。`pool_close` 回收本线程租约并等待其他线程，超时撤销并隔离迟到完成，物理槽在资源销毁后归还。池入口在 Rust 宿主层。
+- 可信宿主通过 `with_profiles` 为现有 `connect(profile, ms)` 提供规范 DNS 名和已批准数值 peer。宿主负责提供目标策略与预解析地址。驱动在拨号和借还时核对该 peer，使用 B7 的 TLS 1.3、DNS SAN、可信墙钟和 WebPKI 根。验证后可按 profile 发送无认证启动、单参数密码 AUTH 或 ACL AUTH，随后检查 DB0 的 RESP2 PONG。密码供应者只填入驱动持有的零化缓冲。轮换时宿主撤销旧 profile，安装新一代并注册新的池。显式明文入口仍只接收 `127.0.0.1`、`::1` 和 DB0。
+- 白名单维持 PING/GET/SET/DEL/EXISTS/MGET/INCR/EXPIRE/TTL。编码和解码先核形状与大小，保留 3 项参数、64 KiB bulk、72 KiB 出站、256 KiB 入站和一层数组的 Redis 专项上限。只公开固定错误类别。可能写出后丢失确认返回 `DB_OUTCOME_UNKNOWN` 并逐出连接，自动重放和重定向均为零。根/任务中断保留原身份，有诊断载体时附脱敏的未知结果原因。
+
+### 真实服务验证
+
+Windows x64 MSVC，Rust 1.96.0，Bun 1.4.5，Docker Engine 29.10.1（Linux 容器），Compose 5.8.1。Redis 使用 `redis:8.4.10-alpine3.22@sha256:0c0e8ac24792a847348f32f0f319315f450ce05b497cc5ca73aaaa60021e3b45`。探针确认 8.4.10 standalone、RESP2 PONG，明文和 TLS 均经宿主回环转发。TLS 服务器只开放 TLS 1.3，证书和 ACL 随夹具生成并清退。测试根仅从 `cfg(test)` 路径读取。
+
+```powershell
+$env:XIAO_DB_SERVICES_REDIS_TLS = '1'
+$env:XIAO_DB_HAPROXY_REGISTRY = 'docker.m.daocloud.io'
+bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-runtime-redis --all-features -- --ignored real_redis --test-threads=1
+```
+
+真实服务 3 项通过。明文测试覆盖全部白名单命令、二进制键值、nil 与空 bulk、64 KiB 边界、WRONGTYPE、连接/结果限额和共享内存限额。故障代理把请求交给真实 Redis，收到服务端终态后截断或延迟客户端回复，核对 SET/INCR 未重放、INCR 只增加一次、失去终态确认的错误、读超时和取消后关闭。TLS 测试覆盖固定根与名称校验、公共根拒绝夹具、密码 AUTH、ACL 成功/错密/禁写、复用时的认证次数、128 条寿命与凭据撤销。默认明文版 `verify` 也通过。
+
+### 回归与门禁
+
+| 验证 | 实测结果 |
+| --- | --- |
+| `cargo test -p xiao-runtime-db -p xiao-runtime-redis --all-features` | 公共层 20 项、Redis 14 项通过，覆盖公共 FIFO、迟到打开隔离、Redis 空闲坏连接替换及在途读期间 drain。Redis 的 3 项真实服务测试由上面的容器门禁单独运行。 |
+| 四驱动联合库测试 | 补跑 SQLite 18 项、PostgreSQL 20 项、MySQL 10 项通过。 |
+| `xiao-driver --no-default-features` | SQLite 禁用 1 项、MySQL 禁用及私有入口 2 项通过。依赖树无 Redis 组件。 |
+| `xiao-driver --features db-sqlite,db-redis,db-postgres,db-mysql` | VM、便携载体和静态降低 16 项通过，包含 SQLite 父任务与 Redis 子任务共用连接配额。LLVM 23.1.7 和配对发布静态归档的显式原生用例另通过 5 项，覆盖 Redis 单组件、Redis 与 HTTP、四驱动与 HTTP、SQLite 及 MySQL。 |
+| 工程门禁 | `bun run check` 的 `all`、严格 Clippy 和双锁检查通过。锁检查以 worktree 内临时 Git 索引保存本批有意修改的双锁基线。四驱动 feature 联合 Clippy、workspace fmt、`git diff --check` 和门禁脚本语法检查通过。 |
+
+正式构建的 Redis 依赖树无 `tls-test-support`，检查发布版核心和 Redis 静态归档未发现夹具根加载标记或合成密码标记。
+
+### 待验证范围
+
+待补 Linux/macOS 宿主侧运行、公开 CA 的部署互操作、持续混合驱动负载与资源峰值取证。当前生产 profile 使用宿主提供的固定 peer，部署 DNS 解析和地址审批由宿主承担。MySQL 和 PostgreSQL 的独立运行时配额迁移由各自批次处理。

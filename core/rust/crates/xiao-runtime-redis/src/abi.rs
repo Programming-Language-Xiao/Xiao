@@ -1,14 +1,15 @@
 //! Native borrow-only inputs and atomic output slot replacement.
 
-use xiao_intrinsics::{RedisOperation, ValueType, validate_capability_mask};
+use xiao_intrinsics::{KNOWN_CAPABILITY_MASK, RedisOperation, ValueType, validate_capability_mask};
 use xiao_runtime::component_support::native::{
     self, OutputBox, guarded, invalid_slot, status_from_error, validate_output, write_value,
 };
+use xiao_runtime::data_intrinsics::Failure;
 use xiao_runtime::{RuntimeError, RuntimeTypeTag, RuntimeValue};
 use xiao_runtime_abi::{XiaoAbiStatus, XiaoValue, XiaoValueTag};
-use xiao_runtime_db::authorize;
+use xiao_runtime_db::DbHost;
 
-use crate::{Failure, RedisContext};
+use crate::{RedisContext, RedisControl};
 
 /// 将 intrinsic 参数类型映射为 ABI 标签和诊断中使用的类型名称。
 fn parameter_type(expected: ValueType) -> (XiaoValueTag, &'static str) {
@@ -78,31 +79,48 @@ unsafe fn execute<const N: usize>(
                 }
             }?;
         }
-        authorize(capabilities, operation.capability())
+        let request = run
+            .shared_request(|| {
+                Ok(DbHost::global().request(run.scoped_capabilities(KNOWN_CAPABILITY_MASK))?)
+            })
             .map_err(|error| status_from_error(&error))?;
-        run.checkpoint()?;
-
-        use RedisOperation as Op;
-        let owned = matches!(
-            operation,
-            Op::RedisConnectLocal | Op::RedisCommand | Op::RedisKind | Op::RedisFetchBytes
-        )
-        .then(|| OutputBox::try_new("无法分配 Redis 值槽结果"))
-        .transpose()
-        .map_err(|error| status_from_error(&error))?;
-        let context = native::request_context(RedisContext::default, |_| Ok(()));
+        let context =
+            native::request_context(|| RedisContext::for_request((*request).clone()), |_| Ok(()));
         let wake = native::current_cancellation();
+        let mut owned = None;
         let value = context
-            .execute(
+            .execute_with_output(
                 operation,
                 &values.each_ref(),
                 capabilities,
-                wake.as_ref(),
+                RedisControl {
+                    deadline: run.deadline(),
+                    wake: wake.as_ref(),
+                },
                 || run.checkpoint(),
+                || {
+                    use RedisOperation as Op;
+                    if matches!(
+                        operation,
+                        Op::RedisConnect
+                            | Op::RedisConnectLocal
+                            | Op::RedisCommand
+                            | Op::RedisKind
+                            | Op::RedisFetchBytes
+                    ) {
+                        owned = Some(OutputBox::try_new("无法分配 Redis 值槽结果")?);
+                    }
+                    Ok(())
+                },
             )
             .map_err(|failure| match failure {
                 Failure::Runtime(error) => status_from_error(&error),
                 Failure::Interrupted(status) => status,
+                Failure::InterruptedWithCleanup(status, cause) => {
+                    native::suppress_pending(cause);
+                    status
+                }
+                Failure::Fatal(_) => unreachable!("Redis dispatch has no fatal conversion"),
             })?;
         let value = match value {
             RuntimeValue::None => XiaoValue::none(),

@@ -1117,11 +1117,13 @@ name = "xiao-runtime-redis"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "rustls",
  "windows-sys 0.61.2",
  "xiao-intrinsics",
  "xiao-runtime",
  "xiao-runtime-abi",
  "xiao-runtime-db",
+ "zeroize",
 ]
 
 [[package]]
@@ -1182,6 +1184,7 @@ dependencies = [
  "xiao-ir",
  "xiao-lifetime",
  "xiao-runtime",
+ "xiao-runtime-db",
  "xiao-runtime-http",
  "xiao-runtime-mysql",
  "xiao-runtime-postgres",

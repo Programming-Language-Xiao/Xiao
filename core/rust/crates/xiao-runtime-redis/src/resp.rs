@@ -1,12 +1,15 @@
 //! 严格 RESP2 子集。按命令形状解码，不构造递归的通用值树。
 
 use std::io::Write;
-use xiao_runtime::component_support::values::{Result, reserve};
-use xiao_runtime::{ALLOCATION_CODE, RuntimeError, RuntimeErrorKind, RuntimeResult};
-use xiao_runtime_db::Error;
+use xiao_runtime::RuntimeResult;
+use xiao_runtime::component_support::values::{Failure, Result};
+use xiao_runtime_db::{Budget, CHECK_BYTES, DbRequest, Driver, Error, Memory, check_request};
+use zeroize::Zeroizing;
 
 /// 单条命令允许携带的参数个数上限。
-pub(crate) const MAX_ARGUMENTS: usize = 256;
+pub(crate) const MAX_ARGUMENTS: usize = 3;
+/// Maximum elements of a single RESP2 array, even if a command expects fewer.
+const MAX_ELEMENTS: usize = 1024;
 /// 一个 RESP bulk 字符串允许承载的最大字节数。
 pub(crate) const MAX_BULK: usize = 64 * 1024;
 /// 完整编码请求帧的大小上限，包含帧头和行终止符。
@@ -28,18 +31,19 @@ pub(crate) enum Shape {
 
 /// 已验证的单次请求。
 pub(crate) struct Command {
-    pub(crate) frame: Vec<u8>,
+    pub(crate) frame: Zeroizing<Vec<u8>>,
     pub(crate) shape: Shape,
+    pub(crate) writes: bool,
+    _memory: Memory,
 }
 
 impl Command {
     /// 验证命令名、参数个数及内容约束，并确定允许的响应形状。
-    pub(crate) fn new(verb: &str, args: &[Vec<u8>]) -> RuntimeResult<Self> {
-        let count = args.len();
+    pub(crate) fn shape(verb: &str, count: usize) -> xiao_runtime_db::Result<Shape> {
         if count > MAX_ARGUMENTS || verb.len() > 16 {
-            return Err(Error::LimitExceeded.into());
+            return Err(Error::LimitExceeded);
         }
-        let shape = match (verb, count) {
+        Ok(match (verb, count) {
             ("PING", 0) => Shape::Pong,
             ("GET", 1) => Shape::Bulk,
             ("SET", 2) => Shape::Ok,
@@ -47,17 +51,23 @@ impl Command {
             ("DEL" | "EXISTS", 1..) => Shape::Count(count),
             ("INCR", 1) => Shape::Integer,
             ("TTL", 1) => Shape::Ttl,
-            ("EXPIRE", 2) => {
-                if !matches!(decimal(&args[1]), Some(1..=2_147_483_647)) {
-                    return Err(Error::Config.into());
-                }
-                Shape::Count(1)
-            }
+            ("EXPIRE", 2) => Shape::Count(1),
             ("PING" | "GET" | "SET" | "MGET" | "DEL" | "EXISTS" | "INCR" | "TTL" | "EXPIRE", _) => {
-                return Err(Error::Config.into());
+                return Err(Error::Config);
             }
-            _ => return Err(Error::Unsupported.into()),
-        };
+            _ => return Err(Error::Unsupported),
+        })
+    }
+
+    /// Validate the encoded data before reserving the outbound frame.
+    pub(crate) fn new<C>(
+        verb: &str,
+        args: &[&[u8]],
+        request: &DbRequest,
+        budget: &mut Budget<'_, Failure<C>>,
+    ) -> Result<Self, C> {
+        let count = args.len();
+        let shape = Self::shape(verb, count)?;
         let keys = if matches!(verb, "SET" | "EXPIRE") {
             1
         } else {
@@ -71,39 +81,83 @@ impl Command {
                 return Err(Error::LimitExceeded.into());
             }
         }
-        Self::encode(verb, args.iter().map(Vec::as_slice), shape)
+        if verb == "EXPIRE" && !matches!(decimal(args[1]), Some(1..=2_147_483_647)) {
+            return Err(Error::Config.into());
+        }
+        let writes = matches!(verb, "SET" | "DEL" | "INCR" | "EXPIRE");
+        Self::encode(verb, args, shape, writes, request, budget)
+    }
+
+    /// The only authority to encode AUTH belongs to the TLS startup sequence.
+    pub(crate) fn auth<C>(
+        user: Option<&[u8]>,
+        password: &[u8],
+        request: &DbRequest,
+        budget: &mut Budget<'_, Failure<C>>,
+    ) -> Result<Self, C> {
+        let args = [user.unwrap_or_default(), password];
+        Self::encode(
+            "AUTH",
+            &args[usize::from(user.is_none())..],
+            Shape::Ok,
+            false,
+            request,
+            budget,
+        )
     }
 
     /// 按已验证的命令和参数计算帧大小并写入一个 RESP2 数组帧。
-    fn encode<'a>(
-        verb: &'a str,
-        args: impl ExactSizeIterator<Item = &'a [u8]> + Clone,
+    fn encode<C>(
+        verb: &str,
+        args: &[&[u8]],
         shape: Shape,
-    ) -> RuntimeResult<Self> {
+        writes: bool,
+        request: &DbRequest,
+        budget: &mut Budget<'_, Failure<C>>,
+    ) -> Result<Self, C> {
         /// 计算带类型字节、十进制长度和 CRLF 的协议头大小。
         fn header(len: usize) -> usize {
             4 + len.max(1).ilog10() as usize
         }
         let count = args.len() + 1;
-        let items = std::iter::once(verb.as_bytes()).chain(args);
+        let items = std::iter::once(verb.as_bytes()).chain(args.iter().copied());
         let mut size = header(count);
-        for item in items.clone() {
+        let mut lengths = [0; MAX_ARGUMENTS];
+        for (length, item) in lengths.iter_mut().zip(args) {
             if item.len() > MAX_BULK {
                 return Err(Error::LimitExceeded.into());
             }
-            size += header(item.len()) + item.len() + 2;
-            if size > MAX_REQUEST {
-                return Err(Error::LimitExceeded.into());
-            }
+            *length = item.len();
         }
-        let mut frame = reserve(size, "Redis request")?;
-        write!(frame, "*{count}\r\n").map_err(|_| Error::LimitExceeded)?;
+        for item in items.clone() {
+            size = size
+                .checked_add(header(item.len()) + item.len() + 2)
+                .ok_or(Error::LimitExceeded)?;
+        }
+        if size > MAX_REQUEST {
+            return Err(Error::LimitExceeded.into());
+        }
+        check_request(&lengths[..args.len()], size).map_err(|_| Error::LimitExceeded)?;
+        budget.check()?;
+        let mut memory = request.memory(Driver::Redis);
+        let mut frame = Zeroizing::new(Vec::new());
+        memory.reserve_vec(&mut frame, size)?;
+        write!(*frame, "*{count}\r\n").map_err(|_| Error::LimitExceeded)?;
         for item in items {
-            write!(frame, "${}\r\n", item.len()).map_err(|_| Error::LimitExceeded)?;
-            frame.extend_from_slice(item);
+            write!(*frame, "${}\r\n", item.len()).map_err(|_| Error::LimitExceeded)?;
+            for chunk in item.chunks(CHECK_BYTES) {
+                budget.check()?;
+                frame.extend_from_slice(chunk);
+            }
             frame.extend_from_slice(b"\r\n");
         }
-        Ok(Self { frame, shape })
+        budget.check()?;
+        Ok(Self {
+            frame,
+            shape,
+            writes,
+            _memory: memory,
+        })
     }
 }
 
@@ -139,14 +193,36 @@ impl Item {
 
 /// 解码完成的响应，携带已拥有的结果项或分类后的服务端拒绝。
 pub(crate) enum Reply {
-    Items(Vec<Item>),
+    Items(Response),
     Rejected(Error),
+}
+
+/// A detached snapshot with its storage charged until the result is destroyed.
+pub(crate) struct Response {
+    pub(crate) items: Vec<Item>,
+    _memory: Memory,
+}
+
+impl Response {
+    /// Measure dynamic storage for the owning Xiao slot in addition to the DB ledger.
+    pub(crate) fn owned_bytes(&self) -> usize {
+        self.items.capacity() * size_of::<Item>()
+            + self
+                .items
+                .iter()
+                .map(|item| match item {
+                    Item::Bytes(bytes) => bytes.capacity(),
+                    Item::Nil | Item::Int(_) => 0,
+                })
+                .sum::<usize>()
+    }
 }
 
 /// 精确消费一帧，按已验证长度预约。调用者负责检查 socket 上的额外数据。
 pub(crate) fn decode<C>(
     shape: Shape,
     limit: usize,
+    request: &DbRequest,
     read: impl FnMut(&mut [u8]) -> Result<usize, C>,
 ) -> Result<Reply, C> {
     let mut input = Input {
@@ -159,10 +235,11 @@ pub(crate) fn decode<C>(
         let mut line = [0; 1021];
         return Ok(Reply::Rejected(server_error(input.line(&mut line)?)?));
     }
-    let mut items = reserve(
-        if let Shape::Many(n) = shape { n } else { 1 },
-        "Redis result",
-    )?;
+    let mut memory = request.memory(Driver::Redis);
+    let mut items = Vec::new();
+    if !matches!(shape, Shape::Many(_)) {
+        memory.reserve_vec(&mut items, 1)?;
+    }
     match (prefix, shape) {
         (b'+', Shape::Ok | Shape::Pong) => {
             let mut buffer = [0; 1021];
@@ -171,7 +248,8 @@ pub(crate) fn decode<C>(
             if line != expected {
                 return Err(Error::Protocol.into());
             }
-            let mut bytes = reserve(line.len(), "Redis simple reply")?;
+            let mut bytes = Vec::new();
+            memory.reserve_vec(&mut bytes, line.len())?;
             bytes.extend_from_slice(line);
             items.push(Item::Bytes(bytes));
         }
@@ -184,25 +262,29 @@ pub(crate) fn decode<C>(
             }
             items.push(Item::Int(n));
         }
-        (b'$', Shape::Bulk) => items.push(input.bulk()?),
+        (b'$', Shape::Bulk) => items.push(input.bulk(&mut memory)?),
         (b'*', Shape::Many(n)) => {
             let count = input.number()?;
-            if count > MAX_ARGUMENTS as i64 {
+            if count > MAX_ELEMENTS as i64 {
                 return Err(Error::LimitExceeded.into());
             }
             if count != n as i64 {
                 return Err(Error::Protocol.into());
             }
+            memory.reserve_vec(&mut items, n)?;
             for _ in 0..n {
                 if input.byte()? != b'$' {
                     return Err(Error::Protocol.into());
                 }
-                items.push(input.bulk()?);
+                items.push(input.bulk(&mut memory)?);
             }
         }
         _ => return Err(Error::Protocol.into()),
     }
-    Ok(Reply::Items(items))
+    Ok(Reply::Items(Response {
+        items,
+        _memory: memory,
+    }))
 }
 
 /// 校验服务端错误类别字段并映射到静态诊断。
@@ -297,7 +379,7 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
     }
 
     /// 按长度与响应预算读取 bulk 内容，并将协议中的 nil 长度转换为 nil 项。
-    fn bulk(&mut self) -> Result<Item, C> {
+    fn bulk(&mut self, memory: &mut Memory) -> Result<Item, C> {
         let len = self.number()?;
         if len == -1 {
             return Ok(Item::Nil);
@@ -308,7 +390,7 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
         }
         self.ensure_fits(len.checked_add(2).ok_or(Error::LimitExceeded)?)?;
         let mut bytes = Vec::new();
-        let mut buffer = [0; 4096];
+        let mut buffer = [0; CHECK_BYTES];
         while bytes.len() < len {
             let chunk_len = (len - bytes.len()).min(buffer.len());
             let chunk = &mut buffer[..chunk_len];
@@ -316,16 +398,7 @@ impl<C, F: FnMut(&mut [u8]) -> Result<usize, C>> Input<F> {
             let needed = bytes.len() + chunk_len;
             if needed > bytes.capacity() {
                 let capacity = needed.max(bytes.capacity() * 2).min(len);
-                bytes
-                    .try_reserve_exact(capacity - bytes.len())
-                    .map_err(|_| {
-                        RuntimeError::new(
-                            RuntimeErrorKind::Resource,
-                            ALLOCATION_CODE,
-                            "runtime.allocation",
-                            "Redis bulk",
-                        )
-                    })?;
+                memory.reserve_vec(&mut bytes, capacity)?;
             }
             bytes.extend_from_slice(chunk);
         }
@@ -342,7 +415,22 @@ mod tests {
     use std::io::{Cursor, Read};
 
     use super::*;
-    use xiao_runtime::component_support::values::Failure;
+    use xiao_runtime_db::DbHost;
+
+    fn command(verb: &str, args: &[Vec<u8>]) -> Result<Command, ()> {
+        let db = DbHost::global().request(0).unwrap();
+        let args: Vec<_> = args.iter().map(Vec::as_slice).collect();
+        let mut check = || Ok(());
+        Command::new(verb, &args, &db, &mut Budget::new(&mut check))
+    }
+
+    fn decode_test(
+        shape: Shape,
+        limit: usize,
+        read: impl FnMut(&mut [u8]) -> Result<usize, ()>,
+    ) -> Result<Reply, ()> {
+        decode(shape, limit, &DbHost::global().request(0).unwrap(), read)
+    }
 
     /// 构造命令编码测试需要的拥有型字节参数。
     fn bytes(value: &[u8]) -> Vec<u8> {
@@ -352,7 +440,7 @@ mod tests {
     /// 使用内存游标在默认响应预算内解码测试帧。
     fn decode_slice(wire: &[u8], shape: Shape) -> Result<Reply, ()> {
         let mut cursor = Cursor::new(wire);
-        decode(shape, MAX_RESPONSE, |output| {
+        decode_test(shape, MAX_RESPONSE, |output| {
             Ok(cursor.read(output).unwrap())
         })
     }
@@ -360,12 +448,15 @@ mod tests {
     #[test]
     /// 校验允许的命令按 bulk 数组编码，同时拒绝越界或不支持的参数。
     fn encodes_only_validated_bulk_commands() {
-        let ping = Command::new("PING", &[]).unwrap();
-        assert_eq!(ping.frame, b"*1\r\n$4\r\nPING\r\n");
+        let ping = command("PING", &[]).unwrap();
+        assert_eq!(ping.frame.as_slice(), b"*1\r\n$4\r\nPING\r\n");
         assert_eq!(ping.shape, Shape::Pong);
 
-        let set = Command::new("SET", &[bytes(b"k\0"), Vec::new()]).unwrap();
-        assert_eq!(set.frame, b"*3\r\n$3\r\nSET\r\n$2\r\nk\0\r\n$0\r\n\r\n");
+        let set = command("SET", &[bytes(b"k\0"), Vec::new()]).unwrap();
+        assert_eq!(
+            set.frame.as_slice(),
+            b"*3\r\n$3\r\nSET\r\n$2\r\nk\0\r\n$0\r\n\r\n"
+        );
         assert_eq!(set.shape, Shape::Ok);
 
         for (verb, args, shape) in [
@@ -381,7 +472,7 @@ mod tests {
                 Shape::Count(1),
             ),
         ] {
-            assert_eq!(Command::new(verb, &args).unwrap().shape, shape);
+            assert_eq!(command(verb, &args).unwrap().shape, shape);
         }
 
         for (verb, args) in [
@@ -395,11 +486,11 @@ mod tests {
             ("EXPIRE", vec![bytes(b"k"), bytes(b"0")]),
             ("EXPIRE", vec![bytes(b"k"), bytes(b"-1")]),
         ] {
-            assert!(Command::new(verb, &args).is_err(), "{verb}");
+            assert!(command(verb, &args).is_err(), "{verb}");
         }
-        assert!(Command::new("GET", &[Vec::new()]).is_err());
-        assert!(Command::new("GET", &[vec![b'k'; 1025]]).is_err());
-        assert!(Command::new("SET", &[bytes(b"k"), vec![0; MAX_BULK + 1]]).is_err());
+        assert!(command("GET", &[Vec::new()]).is_err());
+        assert!(command("GET", &[vec![b'k'; 1025]]).is_err());
+        assert!(command("SET", &[bytes(b"k"), vec![0; MAX_BULK + 1]]).is_err());
     }
 
     #[test]
@@ -414,19 +505,19 @@ mod tests {
         ];
         for (wire, shape, kind) in values {
             let mut cursor = Cursor::new(wire);
-            let Reply::Items(items) = decode::<()>(shape, MAX_RESPONSE, |output| {
+            let Reply::Items(items) = decode_test(shape, MAX_RESPONSE, |output| {
                 let count = output.len().min(1);
                 Ok(cursor.read(&mut output[..count]).unwrap())
             })
             .unwrap() else {
                 panic!("expected RESP data")
             };
-            assert_eq!(items[0].kind(), kind);
+            assert_eq!(items.items[0].kind(), kind);
         }
 
         let values = decode_slice(b"*3\r\n$-1\r\n$0\r\n\r\n$2\r\nx\0\r\n", Shape::Many(3));
         assert!(
-            matches!(values, Ok(Reply::Items(items)) if matches!(items.as_slice(), [Item::Nil, Item::Bytes(empty), Item::Bytes(binary)] if empty.is_empty() && binary == b"x\0"))
+            matches!(values, Ok(Reply::Items(items)) if matches!(items.items.as_slice(), [Item::Nil, Item::Bytes(empty), Item::Bytes(binary)] if empty.is_empty() && binary == b"x\0"))
         );
     }
 
@@ -434,22 +525,22 @@ mod tests {
     /// 以逐字节读入验证解码器恰好消费一个响应帧。
     fn fragmented_decoder_does_not_consume_the_next_reply() {
         let mut wire = Cursor::new(b"$1\r\nx\r\n$1\r\ny\r\n");
-        let first = decode::<()>(Shape::Bulk, MAX_RESPONSE, |output| {
+        let first = decode_test(Shape::Bulk, MAX_RESPONSE, |output| {
             let count = output.len().min(1);
             Ok(wire.read(&mut output[..count]).unwrap())
         })
         .unwrap();
         assert_eq!(wire.position(), 7);
         assert!(
-            matches!(first, Reply::Items(items) if matches!(&items[0], Item::Bytes(value) if value == b"x"))
+            matches!(first, Reply::Items(items) if matches!(&items.items[0], Item::Bytes(value) if value == b"x"))
         );
 
-        let second = decode::<()>(Shape::Bulk, MAX_RESPONSE, |output| {
+        let second = decode_test(Shape::Bulk, MAX_RESPONSE, |output| {
             Ok(wire.read(output).unwrap())
         })
         .unwrap();
         assert!(
-            matches!(second, Reply::Items(items) if matches!(&items[0], Item::Bytes(value) if value == b"y"))
+            matches!(second, Reply::Items(items) if matches!(&items.items[0], Item::Bytes(value) if value == b"y"))
         );
     }
 
@@ -470,7 +561,7 @@ mod tests {
                 "DB_PROTOCOL",
             ),
             (Shape::Bulk, b"$65537\r\n".as_slice(), "DB_LIMIT_EXCEEDED"),
-            (Shape::Many(1), b"*257\r\n".as_slice(), "DB_LIMIT_EXCEEDED"),
+            (Shape::Many(1), b"*1025\r\n".as_slice(), "DB_LIMIT_EXCEEDED"),
         ] {
             assert!(
                 matches!(decode_slice(wire, shape), Err(Failure::Runtime(error)) if error.code() == code),
@@ -521,7 +612,7 @@ mod tests {
             wire.extend_from_slice(b"\r\n");
             assert!(
                 matches!(decode_slice(&wire, Shape::Bulk), Ok(Reply::Items(items))
-                if matches!(&items[0], Item::Bytes(bytes) if bytes.len() == len && bytes.iter().all(|&byte| byte == 0xff)))
+                if matches!(&items.items[0], Item::Bytes(bytes) if bytes.len() == len && bytes.iter().all(|&byte| byte == 0xff)))
             );
         }
         assert!(matches!(decode_slice(b"$65536\r\nx", Shape::Bulk),

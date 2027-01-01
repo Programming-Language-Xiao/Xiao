@@ -89,6 +89,26 @@ pub fn current_cancellation() -> Option<RuntimeCancellation> {
     crate::scheduler::current_cancellation_context()
 }
 
+/// Attach a component cause to the pending host diagnostic without changing its classification.
+pub fn suppress_pending(error: RuntimeError) {
+    PENDING_ERROR.with_borrow_mut(|pending| match pending.as_mut() {
+        Some(PendingError::Recoverable(primary)) => primary.push_suppressed(error),
+        Some(PendingError::Fatal(primary)) => {
+            let mut cause = FatalError::new(
+                FatalKind::Internal,
+                error.code(),
+                error.message_id(),
+                error.message(),
+            );
+            for (name, value) in error.params() {
+                cause = cause.with_param(name.clone(), value.clone());
+            }
+            primary.push_suppressed(cause);
+        }
+        None => {}
+    });
+}
+
 /// 按需建立当前请求的组件上下文，并注册原生语句安全点的检查函数。
 pub fn context<T: Any + Clone>(
     create: impl FnOnce(Arc<TimeContext>) -> T,

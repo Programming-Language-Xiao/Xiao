@@ -10,12 +10,21 @@ use std::time::Duration;
 use xiao_runtime::RuntimeCancellation;
 use xiao_runtime::component_support::values::{Failure, Result};
 use xiao_runtime::concurrency::CancelHookRegistration;
-use xiao_runtime_db::{Budget, Error};
+use xiao_runtime_db::{Budget, CHECK_BYTES, Error, Stage};
+
+use crate::RedisProfile;
 
 /// 非阻塞 socket 尚未就绪时，单次等待的最长时段。
 const WAIT_STEP: Duration = Duration::from_millis(5);
 /// 两次操作预算检查之间允许读写的最大字节数。
-const IO_STEP: usize = 4 * 1024;
+const IO_STEP: usize = CHECK_BYTES;
+/// A session may transfer at most this many actual wire bytes in each direction.
+const WIRE_BYTES: usize = 16 * 1024 * 1024;
+
+/// Only actual socket progress renews the short no-progress deadline.
+pub(crate) fn progress<C>(budget: &mut Budget<'_, Failure<C>>) {
+    budget.start_stage(Stage::NoProgress, Some(Duration::from_secs(1)));
+}
 
 #[cfg(unix)]
 /// Unix socket 系统调用使用的原始文件描述符。
@@ -54,14 +63,18 @@ fn last_error() -> io::Error {
 }
 
 /// 持有等待期间的取消唤醒回调及其注册记录。
-pub(crate) struct Wait {
+pub(crate) struct Wait<'a> {
+    profile: Option<&'a RedisProfile>,
     _registration: Option<CancelHookRegistration>,
     _signal: Option<Arc<dyn Fn() + Send + Sync>>,
 }
 
-impl Wait {
+impl<'a> Wait<'a> {
     /// 为当前线程注册取消唤醒回调，供非阻塞 I/O 等待使用。
-    pub(crate) fn new(wake: Option<&RuntimeCancellation>) -> Self {
+    pub(crate) fn new(
+        wake: Option<&RuntimeCancellation>,
+        profile: Option<&'a RedisProfile>,
+    ) -> Self {
         let signal = wake.map(|_| {
             let thread = std::thread::current();
             Arc::new(move || thread.unpark()) as Arc<dyn Fn() + Send + Sync>
@@ -70,16 +83,26 @@ impl Wait {
             .zip(signal.as_ref())
             .and_then(|(token, signal)| token.register_cancel_hook(signal));
         Self {
+            profile,
             _registration: registration,
             _signal: signal,
         }
+    }
+
+    /// Honor root, task and lease control before observing credential revocation.
+    pub(crate) fn check<C>(&self, budget: &mut Budget<'_, Failure<C>>) -> Result<(), C> {
+        budget.check()?;
+        if let Some(profile) = self.profile {
+            profile.check()?;
+        }
+        Ok(())
     }
 
     /// 等待到取消唤醒或短时段结束，再检查宿主和操作预算。
     fn pause<C>(&self, budget: &mut Budget<'_, Failure<C>>) -> Result<(), C> {
         let duration = budget.remaining()?.min(WAIT_STEP);
         std::thread::park_timeout(duration);
-        budget.check()
+        self.check(budget)
     }
 }
 
@@ -88,18 +111,17 @@ impl Wait {
 pub(crate) fn connect<C>(
     address: SocketAddr,
     budget: &mut Budget<'_, Failure<C>>,
-    wake: Option<&RuntimeCancellation>,
+    wait: &Wait<'_>,
 ) -> Result<TcpStream, C> {
-    budget.check()?;
+    wait.check(budget)?;
     let stream = open_tcp(address).map_err(|_| Error::Connect)?;
-    let wait = Wait::new(wake);
-    budget.check()?;
+    wait.check(budget)?;
     let started = start_connect(raw_socket(&stream), address);
-    budget.check()?;
+    wait.check(budget)?;
     match started {
         Ok(()) => {}
         Err(error) if connect_pending(&error) => loop {
-            budget.check()?;
+            wait.check(budget)?;
             if let Some(error) = stream.take_error().map_err(|_| Error::Connect)?
                 && !connect_pending(&error)
             {
@@ -114,12 +136,13 @@ pub(crate) fn connect<C>(
         },
         Err(_) => return Err(Error::Connect.into()),
     }
-    budget.check()?;
+    wait.check(budget)?;
     let peer = stream.peer_addr().map_err(|_| Error::Connect)?;
     if peer != address {
         return Err(Error::TargetDenied.into());
     }
     stream.set_nodelay(true).map_err(|_| Error::Io)?;
+    wait.check(budget)?;
     Ok(stream)
 }
 
@@ -128,56 +151,134 @@ pub(crate) fn connect<C>(
 pub(crate) fn connect<C>(
     _: SocketAddr,
     _: &mut Budget<'_, Failure<C>>,
-    _: Option<&RuntimeCancellation>,
+    _: &Wait<'_>,
 ) -> Result<TcpStream, C> {
     Err(Error::Unsupported.into())
 }
 
-/// 读取至多一段数据，在重试和等待前后检查预算。
-pub(crate) fn read<C>(
-    stream: &mut TcpStream,
-    output: &mut [u8],
-    budget: &mut Budget<'_, Failure<C>>,
-    wait: &Wait,
-) -> Result<usize, C> {
-    let limit = output.len().min(IO_STEP);
-    let output = &mut output[..limit];
-    loop {
-        budget.check()?;
-        let result = stream.read(output);
-        budget.check()?;
-        match result {
-            Ok(count) => return Ok(count),
-            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
-            Err(error) if error.kind() == io::ErrorKind::WouldBlock => wait.pause(budget)?,
-            Err(_) => return Err(Error::Io.into()),
-        }
-    }
+/// Nonblocking socket with actual wire accounting across calls and leases.
+pub(crate) struct Wire {
+    socket: TcpStream,
+    received: usize,
+    pub(crate) sent: usize,
 }
 
-/// 分段写完命令帧，短写继续，零进度或 I/O 失败返回诊断。
-pub(crate) fn write_all<C>(
-    stream: &mut TcpStream,
-    mut input: &[u8],
-    budget: &mut Budget<'_, Failure<C>>,
-    wait: &Wait,
-) -> Result<(), C> {
-    while !input.is_empty() {
-        budget.check()?;
-        let output = &input[..input.len().min(IO_STEP)];
-        let result = stream.write(output);
-        budget.check()?;
-        match result {
-            Ok(0) => return Err(Error::Io.into()),
-            Ok(count) => {
-                input = &input[count..];
-            }
-            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
-            Err(error) if error.kind() == io::ErrorKind::WouldBlock => wait.pause(budget)?,
-            Err(_) => return Err(Error::Io.into()),
+impl Wire {
+    /// Take ownership of an already verified socket.
+    pub(crate) fn new(socket: TcpStream) -> Self {
+        Self {
+            socket,
+            received: 0,
+            sent: 0,
         }
     }
-    Ok(())
+
+    /// Check the pinned address against the connected peer.
+    pub(crate) fn verify_peer(&self, peer: SocketAddr) -> xiao_runtime_db::Result<()> {
+        match self.socket.peer_addr() {
+            Ok(actual) if actual == peer => Ok(()),
+            Ok(_) => Err(Error::TargetDenied),
+            Err(_) => Err(Error::Io),
+        }
+    }
+
+    /// Inspect readable data or a FIN without consuming any bytes.
+    pub(crate) fn peek<C>(
+        &self,
+        budget: &mut Budget<'_, Failure<C>>,
+        wait: &Wait<'_>,
+    ) -> Result<Option<usize>, C> {
+        loop {
+            wait.check(budget)?;
+            let result = self.socket.peek(&mut [0]);
+            wait.check(budget)?;
+            match result {
+                Ok(count) => return Ok(Some(count)),
+                Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+                Err(error) if error.kind() == io::ErrorKind::WouldBlock => return Ok(None),
+                Err(_) => return Err(Error::Io.into()),
+            }
+        }
+    }
+
+    /// Read up to one chunk without waiting. None means the socket would block.
+    pub(crate) fn try_read<C>(
+        &mut self,
+        output: &mut [u8],
+        budget: &mut Budget<'_, Failure<C>>,
+        wait: &Wait<'_>,
+    ) -> Result<Option<usize>, C> {
+        wait.check(budget)?;
+        let size = output.len().min(IO_STEP).min(WIRE_BYTES - self.received);
+        if size == 0 {
+            return Err(Error::LimitExceeded.into());
+        }
+        loop {
+            wait.check(budget)?;
+            let result = self.socket.read(&mut output[..size]);
+            if let Ok(count) = result {
+                self.received += count;
+            }
+            wait.check(budget)?;
+            match result {
+                Ok(count) if count != 0 => {
+                    progress(budget);
+                    return Ok(Some(count));
+                }
+                Ok(count) => return Ok(Some(count)),
+                Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+                Err(error) if error.kind() == io::ErrorKind::WouldBlock => return Ok(None),
+                Err(_) => return Err(Error::Io.into()),
+            }
+        }
+    }
+
+    /// Read one chunk, checking cancellation while the socket has no data.
+    pub(crate) fn read<C>(
+        &mut self,
+        output: &mut [u8],
+        budget: &mut Budget<'_, Failure<C>>,
+        wait: &Wait<'_>,
+    ) -> Result<usize, C> {
+        loop {
+            if let Some(count) = self.try_read(output, budget, wait)? {
+                return Ok(count);
+            }
+            wait.pause(budget)?;
+        }
+    }
+
+    /// Send a bounded frame or TLS chunk, recording delivery before any post-write checkpoint.
+    pub(crate) fn write<C>(
+        &mut self,
+        mut input: &[u8],
+        budget: &mut Budget<'_, Failure<C>>,
+        wait: &Wait<'_>,
+    ) -> Result<(), C> {
+        wait.check(budget)?;
+        if input.len() > WIRE_BYTES - self.sent {
+            return Err(Error::LimitExceeded.into());
+        }
+        while !input.is_empty() {
+            wait.check(budget)?;
+            let result = self.socket.write(&input[..input.len().min(IO_STEP)]);
+            if let Ok(count) = result {
+                self.sent += count;
+            }
+            wait.check(budget)?;
+            match result {
+                Ok(0) => return Err(Error::Io.into()),
+                Ok(count) => {
+                    progress(budget);
+                    input = &input[count..];
+                }
+                Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+                Err(error) if error.kind() == io::ErrorKind::WouldBlock => wait.pause(budget)?,
+                Err(_) => return Err(Error::Io.into()),
+            }
+        }
+        Ok(())
+    }
 }
 
 #[cfg(unix)]
@@ -416,7 +517,7 @@ mod tests {
             let mut checkpoint = || Ok::<_, Failure<()>>(());
             let mut budget = Budget::new(&mut checkpoint);
             budget.start(1000, 30_000, Error::Config).unwrap();
-            let stream = connect(address, &mut budget, None).unwrap();
+            let stream = connect(address, &mut budget, &Wait::new(None, None)).unwrap();
             assert_eq!(stream.peer_addr().unwrap(), address);
             assert!(stream.take_error().unwrap().is_none());
         }

@@ -71,8 +71,8 @@ printf '\n-- research concurrency cargo clippy --\n'
 cargo clippy --manifest-path "$research_concurrency_manifest" --all-targets -- -D warnings
 printf '\n-- bun run check --\n'
 bun run check
-printf '\n-- DB host and SQLite pool tests --\n'
-cargo test --manifest-path "$cargo_manifest" -p xiao-runtime-db -p xiao-runtime-sqlite --all-features --lib
+printf '\n-- DB host, SQLite and Redis runtime tests --\n'
+cargo test --manifest-path "$cargo_manifest" -p xiao-runtime-db -p xiao-runtime-sqlite -p xiao-runtime-redis --all-features --lib
 printf '\n-- bun run check:coverage --\n'
 bun run check:coverage
 # TypeScript 类型检查是纯静态门禁：与 fmt / 文档门禁同组前置，
