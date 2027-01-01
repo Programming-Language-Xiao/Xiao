@@ -6,7 +6,7 @@ use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
     /// Obtain the shared DB quota identity also inherited by child VMs.
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql"))]
+    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
     pub(super) fn db_request(&mut self) -> Result<super::DbRequest, Fault> {
         if let Some(request) = &self.db_request {
             return Ok(request.clone());
@@ -177,7 +177,9 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                             Failure::Fatal(error) => Fault::Fatal(error),
                             Failure::Interrupted(control) => control,
                             Failure::InterruptedWithCleanup(control, cleanup) => {
-                                attach_data_cleanup(control, cleanup, &mut self.cancelled_cleanup)
+                                attach_data_cleanup(control, cleanup, |cause| {
+                                    self.record_cancelled_cleanup(cause)
+                                })
                             }
                         })
                 }
@@ -195,12 +197,19 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         operation: xiao_intrinsics::RedisOperation,
         values: &[&RuntimeValue],
     ) -> Result<Option<RuntimeValue>, Fault> {
-        use xiao_runtime_redis::Failure;
+        use xiao_runtime_redis::{RedisContext, RedisControl};
 
-        let context = self
-            .redis_context
-            .get_or_insert_with(Default::default)
-            .clone();
+        let context = if let Some(context) = &self.redis_context {
+            context.clone()
+        } else {
+            let context = RedisContext::for_request(self.db_request()?);
+            self.redis_context = Some(context.clone());
+            context
+        };
+        let deadline = self
+            .cancellation
+            .as_ref()
+            .and_then(super::CancellationSource::deadline);
         let wake = self
             .concurrency
             .wake_token()
@@ -211,13 +220,29 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             })
             .cloned();
         context
-            .execute(operation, values, self.capabilities, wake.as_ref(), || {
-                self.host_checkpoint()
-            })
+            .execute_controlled(
+                operation,
+                values,
+                self.capabilities,
+                RedisControl {
+                    deadline,
+                    wake: wake.as_ref(),
+                },
+                || {
+                    self.http_control_checkpoint()?;
+                    self.check_http_handlers()
+                },
+            )
             .map(Some)
             .map_err(|failure| match failure {
                 Failure::Runtime(error) => Fault::Error(error),
                 Failure::Interrupted(control) => control,
+                Failure::InterruptedWithCleanup(control, cleanup) => {
+                    attach_data_cleanup(control, cleanup, |cause| {
+                        self.record_cancelled_cleanup(cause)
+                    })
+                }
+                Failure::Fatal(error) => Fault::Fatal(error),
             })
     }
 
@@ -279,7 +304,9 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             Failure::Fatal(error) => Fault::Fatal(error),
             Failure::Interrupted(control) => control,
             Failure::InterruptedWithCleanup(control, cleanup) => {
-                attach_data_cleanup(control, cleanup, &mut self.cancelled_cleanup)
+                attach_data_cleanup(control, cleanup, |cause| {
+                    self.record_cancelled_cleanup(cause)
+                })
             }
         })
     }
@@ -287,13 +314,12 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
 
 /// 把中断后的清理诊断附回取消、并发 027 或可恢复错误通道。
 fn attach_data_cleanup(
-    control: Fault,
+    mut control: Fault,
     cleanup: RuntimeError,
-    cancelled: &mut Option<RuntimeError>,
+    record_cancelled: impl FnOnce(RuntimeError),
 ) -> Fault {
-    let mut control = control;
     match &mut control {
-        Fault::Cancelled => *cancelled = Some(cleanup),
+        Fault::Cancelled => record_cancelled(cleanup),
         Fault::ConcurrencyCancelled(primary) | Fault::Error(primary) => {
             primary.push_suppressed(cleanup);
         }
@@ -347,7 +373,7 @@ mod tests {
             let result = attach_data_cleanup(
                 control,
                 RuntimeError::invalid_value("清理失败"),
-                &mut cancelled,
+                |cause| cancelled = Some(cause),
             );
             assert!(cancelled.is_none());
             match result {
@@ -366,7 +392,7 @@ mod tests {
         let result = attach_data_cleanup(
             Fault::Cancelled,
             RuntimeError::invalid_value("清理失败"),
-            &mut cancelled,
+            |cause| cancelled = Some(cause),
         );
         assert!(matches!(result, Fault::Cancelled));
         assert_eq!(cancelled.unwrap().message(), "清理失败");

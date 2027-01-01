@@ -133,13 +133,7 @@ unsafe fn execute<const N: usize>(
         .map_err(|failure| match failure {
             data_intrinsics::Failure::Interrupted(status) => status,
             data_intrinsics::Failure::InterruptedWithCleanup(status, cleanup) => {
-                PENDING_ERROR.with_borrow_mut(|pending| match pending.as_mut() {
-                    Some(PendingError::Recoverable(primary)) => primary.push_suppressed(cleanup),
-                    Some(PendingError::Fatal(primary)) => {
-                        primary.push_suppressed(crate::operation_control::fatal_cleanup(&cleanup));
-                    }
-                    None => {}
-                });
+                super::abi_component::suppress_pending(cleanup);
                 status
             }
             data_intrinsics::Failure::Runtime(error) => runtime_status(&error),

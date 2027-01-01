@@ -61,8 +61,8 @@ nil
 | `PING` | 无 | `PONG` 字节 |
 | `GET` | 1 个键 | 字节或 `nil` |
 | `SET` | 1 个键和 1 个值 | `OK` 字节，值可为空 |
-| `DEL`、`EXISTS` | 1～256 个键 | 整数 |
-| `MGET` | 1～256 个键 | 按传入顺序返回字节或 `nil` |
+| `DEL`、`EXISTS` | 1～3 个键 | 整数 |
+| `MGET` | 1～3 个键 | 按传入顺序返回字节或 `nil` |
 | `INCR`、`TTL` | 1 个键 | 整数 |
 | `EXPIRE` | 1 个键和十进制秒数字节 | 0 或 1，秒数为 1～2147483647 |
 
@@ -71,8 +71,8 @@ nil
 ## 排查错误
 
 - `X06-RUNTIME-026` 表示缺少能力。网络操作依次检查数据库、网络、时钟、密码。结果访问与释放仅要求数据库能力。
-- `DB_TARGET_DENIED` 表示地址不在回环白名单。`DB_CONFIG` 表示配置、参数或期限无效。`connect(profile, ms)` 当前在授权后返回 `DB_CONFIG`，宿主 profile、TLS 和 AUTH 等待接入。
-- `DB_TIMEOUT`、`DB_IO`、`DB_PROTOCOL` 和入站 `DB_LIMIT_EXCEEDED` 会清退连接。出现错误前，服务器可能已经执行写出的命令。先核对状态再决定是否重试。
+- `DB_TARGET_DENIED` 表示目标不符合入口的地址策略。`DB_CONFIG` 表示配置、参数或期限无效。受控 Rust 宿主可通过 `with_profiles` 向 `connect(profile, ms)` 注册 TLS 1.3 的 DB0 连接，支持密码和 ACL 用户。CLI 示例使用显式明文回环入口。
+- `DB_TIMEOUT`、`DB_IO`、`DB_PROTOCOL` 和入站 `DB_LIMIT_EXCEEDED` 会清退无法继续使用的连接。`DB_OUTCOME_UNKNOWN` 表示 Redis 可能已经执行写操作，但客户端缺少有效的终态确认。驱动清退连接，重放次数为零。应用应先核对业务状态。
 - `DB_TYPE`、`DB_INDEX` 提示读取方式或位置有误。正常读取不打印响应值，服务端错误正文也不进入诊断。
 
-每次连接或命令限 1～30000 ms。请求帧上限 72 KiB，单个响应 bulk 上限 64 KiB，响应总长上限 256 KiB。每个入口线程或子任务最多 8 个连接、8 个结果，进程分别最多 32 个。 [实现范围和验证记录](../../../DevDocs/26-db-redis-impl.md)
+连接、命令和 `ping` 分别限 1～10000、1～30000 和 1～2000 ms。请求帧上限 72 KiB，单个响应 bulk 上限 64 KiB，响应总长上限 256 KiB。一次受控请求及其子任务共用最多 8 个连接、8 个结果。每进程 Redis 物理连接最多 16 个，规范主机跨端口合计最多 4 个。 [实现范围和验证记录](../../../DevDocs/26-db-redis-impl.md)

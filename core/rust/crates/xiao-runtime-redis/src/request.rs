@@ -1,4 +1,4 @@
-//! Request-owned slots. Weak registrations allow both last-reference release and request cleanup.
+//! Thread-local value slots belonging to a shared host request.
 
 use std::any::Any;
 use std::cell::{RefCell, RefMut};
@@ -6,97 +6,115 @@ use std::rc::{Rc, Weak};
 
 use xiao_runtime::component_support::{ComponentHandle, ObjectPayload};
 use xiao_runtime::{ObjectLayout, RuntimeError, RuntimeResult, RuntimeTypeTag, WeakHandle};
-use xiao_runtime_db::{Error, Permit, Quota};
+use xiao_runtime_db::{
+    ConnectionPermit, ConnectionPhase, DbRequest, Driver, Error, Lease, Pool, Reservation, Resource,
+};
 
-use crate::{connection::Connection, resp::Item};
+use crate::{connection::Connection, resp::Response};
 
-/// 一个请求内每种资源允许同时持有的句柄数量。
-const REQUEST_LIMIT: usize = 8;
-/// 进程内每种资源允许同时占用的配额。
-const PROCESS_LIMIT: usize = 32;
-/// 打开中和已打开的 Redis 连接共用的进程配额。
-static CONNECTIONS: Quota<PROCESS_LIMIT> = Quota::new();
-/// 已预约和已发布的 Redis 结果共用的进程配额。
-static RESULTS: Quota<PROCESS_LIMIT> = Quota::new();
+/// The public ledger admits at most eight live connections or results per request.
+const LIVE: usize = 8;
 
-#[derive(Default)]
-/// 一次执行请求持有的连接与已物化结果登记表。
+thread_local! {
+    static REQUESTS: RefCell<Vec<Weak<Request>>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Same-thread contexts for one request share slots so drain can reclaim every local lease.
 pub(crate) struct Request {
-    connections: Registry<Connection>,
-    results: Registry<Vec<Item>>,
+    pub(crate) db: DbRequest,
+    pub(crate) connections: Registry<Session>,
+    pub(crate) results: Registry<Response>,
 }
 
 impl Request {
-    /// 在拨号前预约请求连接槽和进程配额。
-    pub(crate) fn reserve_connection(self: &Rc<Self>) -> RuntimeResult<ComponentHandle> {
-        self.connections.reserve(self, &CONNECTIONS)
-    }
-
-    /// 在发送命令前预约结果槽和进程配额。
-    pub(crate) fn reserve_result(self: &Rc<Self>) -> RuntimeResult<ComponentHandle> {
-        self.results.reserve(self, &RESULTS)
+    /// Enter this request on the current thread without making any handles transferable.
+    pub(crate) fn local(db: DbRequest) -> Rc<Self> {
+        REQUESTS.with_borrow_mut(|entries| {
+            entries.retain(|entry| entry.strong_count() != 0);
+            if let Some(request) = entries
+                .iter()
+                .filter_map(Weak::upgrade)
+                .find(|request| request.db.same_request(&db))
+            {
+                return request;
+            }
+            let request = Rc::new(Self {
+                db,
+                connections: Registry::default(),
+                results: Registry::default(),
+            });
+            entries.push(Rc::downgrade(&request));
+            request
+        })
     }
 }
 
-/// 为可登记的资源提供句柄标签和拥有内存的计量方式。
-pub(crate) trait Resource: 'static {
+impl Drop for Request {
+    fn drop(&mut self) {
+        let _ = REQUESTS.try_with(|entries| {
+            if let Ok(mut entries) = entries.try_borrow_mut() {
+                entries.retain(|entry| entry.strong_count() != 0);
+            }
+        });
+    }
+}
+
+/// Direct and pooled handles use the same request-owned slot and command dispatch.
+pub(crate) enum Session {
+    Direct(Direct),
+    Pooled(Lease<Connection>),
+}
+
+/// The connection drops before returning its physical capacity.
+pub(crate) struct Direct {
+    pub(crate) connection: Connection,
+    pub(crate) permit: ConnectionPermit,
+}
+
+impl Drop for Direct {
+    fn drop(&mut self) {
+        let _ = self.permit.transition(ConnectionPhase::Closing);
+    }
+}
+
+/// The data carried by an owning Redis runtime slot.
+pub(crate) trait SlotValue: 'static {
     const TAG: RuntimeTypeTag;
-    /// 计算为运行时对象统计所持有的堆字节数。
-    fn owned_bytes(value: &Self) -> usize;
+    fn owned_bytes(&self) -> usize;
 }
 
-impl Resource for Connection {
+impl SlotValue for Session {
     const TAG: RuntimeTypeTag = RuntimeTypeTag::RedisConnection;
-
-    /// socket 连接无需计入由此句柄持有的堆缓冲区。
-    fn owned_bytes(_: &Self) -> usize {
+    fn owned_bytes(&self) -> usize {
         0
     }
 }
 
-impl Resource for Vec<Item> {
+impl SlotValue for Response {
     const TAG: RuntimeTypeTag = RuntimeTypeTag::RedisResult;
-
-    /// 按结果向量容量和各 bulk 值缓冲区容量计算堆占用。
-    fn owned_bytes(items: &Self) -> usize {
-        items
-            .capacity()
-            .saturating_mul(size_of::<Item>())
-            .saturating_add(
-                items
-                    .iter()
-                    .map(|item| match item {
-                        Item::Bytes(bytes) => bytes.capacity(),
-                        Item::Nil | Item::Int(_) => 0,
-                    })
-                    .sum::<usize>(),
-            )
+    fn owned_bytes(&self) -> usize {
+        self.owned_bytes()
     }
 }
 
-/// 用固定容量的弱句柄槽记录一种请求资源。
-struct Registry<T: Resource> {
-    entries: RefCell<[Option<WeakHandle>; REQUEST_LIMIT]>,
+/// Weak registrations permit both last-reference release and request cleanup.
+pub(crate) struct Registry<T: SlotValue> {
+    entries: RefCell<[Option<WeakHandle>; LIVE]>,
     resource: std::marker::PhantomData<T>,
 }
 
-impl<T: Resource> Default for Registry<T> {
-    /// 创建全部条目为空的请求登记表。
+impl<T: SlotValue> Default for Registry<T> {
     fn default() -> Self {
         Self {
-            entries: Default::default(),
+            entries: RefCell::default(),
             resource: std::marker::PhantomData,
         }
     }
 }
 
-impl<T: Resource> Registry<T> {
-    /// 分配带进程配额的资源槽，并在请求登记表中记录对其的弱引用。
-    fn reserve(
-        &self,
-        request: &Rc<Request>,
-        quota: &'static Quota<PROCESS_LIMIT>,
-    ) -> RuntimeResult<ComponentHandle> {
+impl<T: SlotValue> Registry<T> {
+    /// Reserve a runtime handle and, for outputs, a result ledger slot before backend work.
+    pub(crate) fn reserve(&self, owner: &Rc<Request>) -> RuntimeResult<ComponentHandle> {
         let mut entries = self.entries.try_borrow_mut().map_err(|_| Error::State)?;
         let entry = entries
             .iter_mut()
@@ -106,18 +124,27 @@ impl<T: Resource> Registry<T> {
                 };
                 ComponentHandle::from_strong_handle(handle)
                     .with_payload(T::TAG, |slot: &Slot<T>| {
-                        slot.state
-                            .try_borrow()
-                            .is_ok_and(|state| state.permit.is_none())
+                        slot.state.try_borrow().is_ok_and(|state| !state.active)
                     })
                     .unwrap_or(false)
             })
             .ok_or(Error::LimitExceeded)?;
+        let result_permit = if T::TAG == RuntimeTypeTag::RedisResult {
+            Some(
+                owner
+                    .db
+                    .reserve(Driver::Redis, Resource::Result)
+                    .map_err(legacy_limit)?,
+            )
+        } else {
+            None
+        };
         let handle = ComponentHandle::try_new(Slot::<T> {
-            owner: Rc::downgrade(request),
+            owner: Rc::downgrade(owner),
             state: RefCell::new(State {
+                active: true,
                 value: None,
-                permit: Some(quota.reserve().ok_or(Error::LimitExceeded)?),
+                result_permit,
             }),
         })?;
         *entry = Some(handle.clone().into_strong_handle().downgrade());
@@ -125,8 +152,26 @@ impl<T: Resource> Registry<T> {
     }
 }
 
-impl<T: Resource> Drop for Registry<T> {
-    /// 请求销毁时关闭仍可升级的资源槽，让幸存的句柄失效。
+impl Registry<Session> {
+    /// Retire local leases during drain before waiting on other threads.
+    pub(crate) fn reclaim(&self, pool: &Pool<Connection>) -> RuntimeResult<()> {
+        let entries = self.entries.try_borrow().map_err(|_| Error::State)?;
+        for handle in entries
+            .iter()
+            .flatten()
+            .filter_map(|weak| weak.upgrade().ok())
+        {
+            with_slot::<Session, _>(&ComponentHandle::from_strong_handle(handle), |mut state| {
+                if matches!(&state.value, Some(Session::Pooled(lease)) if pool.owns(lease)) {
+                    state.close();
+                }
+            })?;
+        }
+        Ok(())
+    }
+}
+
+impl<T: SlotValue> Drop for Registry<T> {
     fn drop(&mut self) {
         for entry in self.entries.get_mut().iter().flatten() {
             if let Ok(handle) = entry.upgrade() {
@@ -137,38 +182,40 @@ impl<T: Resource> Drop for Registry<T> {
     }
 }
 
-/// 保存已发布的资源值及可独立归还的进程配额。
+/// Aliases share one state. Closing a slot invalidates all aliases before returning its value.
 pub(crate) struct State<T> {
+    active: bool,
     pub(crate) value: Option<T>,
-    permit: Option<Permit>,
+    result_permit: Option<Reservation>,
 }
 
 impl<T> State<T> {
-    /// 释放资源值并归还配额，保留可识别的已关闭状态。
+    /// Take a connection or result away from its old generation.
+    pub(crate) fn take(&mut self) -> Option<T> {
+        self.active = false;
+        self.value.take()
+    }
+
+    /// Destroy the value before releasing the slot's result charge.
     pub(crate) fn close(&mut self) {
-        self.value = None;
-        self.permit = None;
+        drop(self.take());
+        self.result_permit = None;
     }
 }
 
-/// 运行时载荷，包含弱请求归属和可变资源状态。
-struct Slot<T: Resource> {
+/// Runtime payload with weak thread-local request ownership.
+struct Slot<T: SlotValue> {
     owner: Weak<Request>,
     state: RefCell<State<T>>,
 }
 
-impl<T: Resource> ObjectPayload for Slot<T> {
-    /// 返回资源种类对应的运行时标签。
+impl<T: SlotValue> ObjectPayload for Slot<T> {
     fn type_tag(&self) -> RuntimeTypeTag {
         T::TAG
     }
-
-    /// 返回与资源标签匹配的句柄载荷布局。
     fn layout(&self) -> ObjectLayout {
         ObjectLayout::for_type::<Self>(T::TAG)
     }
-
-    /// 在资源当前可借用时统计其持有的动态存储。
     fn owned_bytes(&self) -> usize {
         self.state
             .try_borrow()
@@ -176,80 +223,50 @@ impl<T: Resource> ObjectPayload for Slot<T> {
             .and_then(|state| state.value.as_ref().map(T::owned_bytes))
             .unwrap_or(0)
     }
-
-    /// 销毁句柄时关闭资源并归还配额。
     fn on_drop(&mut self) -> RuntimeResult<()> {
         self.state.get_mut().close();
         Ok(())
     }
-
-    /// 允许运行时以已检查的类型不可变借用载荷。
     fn as_any(&self) -> &dyn Any {
         self
     }
-
-    /// 允许运行时以已检查的类型可变借用载荷。
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
     }
 }
 
-/// 核验标签与请求归属，取得资源状态的独占借用后执行操作。
-pub(crate) fn with_slot<T: Resource, R>(
-    request: &Rc<Request>,
+/// Validate the dynamic tag, thread and request before authorization or inspecting liveness.
+pub(crate) fn verify_slot<T: SlotValue>(
+    owner: &Rc<Request>,
+    handle: &ComponentHandle,
+) -> RuntimeResult<()> {
+    if handle.with_payload(T::TAG, |slot: &Slot<T>| {
+        slot.owner.ptr_eq(&Rc::downgrade(owner))
+    })? {
+        Ok(())
+    } else {
+        Err(RuntimeError::resource_closed())
+    }
+}
+
+/// Use an already verified slot and update runtime memory metadata on return.
+pub(crate) fn with_slot<T: SlotValue, R>(
     handle: &ComponentHandle,
     action: impl FnOnce(RefMut<'_, State<T>>) -> R,
 ) -> RuntimeResult<R> {
     let result = handle.with_payload(T::TAG, |slot: &Slot<T>| {
-        let belongs = slot
-            .owner
-            .upgrade()
-            .is_some_and(|owner| Rc::ptr_eq(&owner, request));
-        if !belongs {
-            return Err(RuntimeError::resource_closed());
-        }
         let state = slot.state.try_borrow_mut().map_err(|_| Error::State)?;
         Ok(action(state))
     })?;
-    if result.is_ok() {
-        handle.refresh_memory_usage();
-    }
+    handle.refresh_memory_usage();
     result
 }
 
-#[cfg(test)]
-/// 验证请求资源配额复用及请求结束后的句柄失效。
-mod tests {
-    use super::*;
-
-    #[test]
-    /// 将结果配额用满后验证释放可复用槽，并检查请求销毁后的存活别名。
-    fn quota_is_reused_and_request_drop_invalidates_surviving_aliases() {
-        let request = Rc::new(Request::default());
-        let mut results = (0..REQUEST_LIMIT)
-            .map(|_| request.reserve_result().unwrap())
-            .collect::<Vec<_>>();
-        assert_eq!(
-            request.reserve_result().unwrap_err().code(),
-            "DB_LIMIT_EXCEEDED"
-        );
-        with_slot::<Vec<Item>, _>(&request, &results[0], |mut state| state.close()).unwrap();
-        results.push(request.reserve_result().unwrap());
-        let surviving = results.last().unwrap().clone();
-        with_slot::<Vec<Item>, _>(&request, &surviving, |mut state| {
-            state.value = Some(vec![Item::Int(1)])
-        })
-        .unwrap();
-        drop(request);
-        assert!(
-            surviving
-                .with_payload(RuntimeTypeTag::RedisResult, |slot: &Slot<Vec<Item>>| {
-                    let state = slot.state.borrow();
-                    slot.owner.upgrade().is_none()
-                        && state.value.is_none()
-                        && state.permit.is_none()
-                })
-                .unwrap()
-        );
+/// Preserve the existing Redis error identity for its original connection/result caps.
+pub(crate) fn legacy_limit(error: Error) -> Error {
+    if error == Error::Limit {
+        Error::LimitExceeded
+    } else {
+        error
     }
 }

@@ -1,5 +1,6 @@
 //! Explicit named pools with synchronous FIFO admission and no background work.
 
+use std::any::Any;
 use std::collections::VecDeque;
 use std::marker::PhantomData;
 use std::net::SocketAddr;
@@ -119,6 +120,7 @@ pub struct PoolConfig {
     target: PoolTarget,
     capacity: usize,
     auth_policy: u8,
+    backend: Option<Arc<dyn Any + Send + Sync>>,
 }
 
 impl PoolConfig {
@@ -146,6 +148,7 @@ impl PoolConfig {
             target,
             capacity,
             auth_policy: 0,
+            backend: None,
         })
     }
 
@@ -161,6 +164,13 @@ impl PoolConfig {
             return Err(Error::TargetDenied);
         }
         Ok(())
+    }
+
+    /// Keep a driver-owned configuration reference with this exact pool generation.
+    /// The driver accounts for its storage and revalidates it before using the backend.
+    pub fn with_backend(mut self, backend: Arc<dyn Any + Send + Sync>) -> Self {
+        self.backend = Some(backend);
+        self
     }
 }
 
@@ -464,6 +474,23 @@ impl<T: Send + 'static> Pool<T> {
         ) -> std::result::Result<T, E>,
         validate: impl FnOnce(&T, &mut Budget<'_, E>) -> std::result::Result<(), E>,
     ) -> std::result::Result<Lease<T>, E> {
+        self.acquire_replacing(mask, budget, open, |value, budget| {
+            validate(value, budget).map(|()| true)
+        })
+    }
+
+    /// Preserve the admitted slot while replacing an idle backend found stale before any command.
+    pub fn acquire_replacing<E: From<Error>>(
+        &self,
+        mask: u64,
+        budget: &mut Budget<'_, E>,
+        open: impl FnOnce(
+            &PoolTarget,
+            &mut ConnectionPermit,
+            &mut Budget<'_, E>,
+        ) -> std::result::Result<T, E>,
+        validate: impl FnOnce(&mut T, &mut Budget<'_, E>) -> std::result::Result<bool, E>,
+    ) -> std::result::Result<Lease<T>, E> {
         acquire(&self.inner, mask, budget, open, validate)
     }
 }
@@ -497,6 +524,13 @@ impl<T> Pool<T> {
     /// Inspect open, draining or closed state without touching the backend.
     pub fn status(&self) -> PoolStatus {
         lock(&self.inner.state).status
+    }
+
+    /// Retire this generation immediately after the trusted backend revokes its target policy.
+    pub fn revoke(&self) {
+        self.inner.begin_drain(Instant::now());
+        self.inner.revoke();
+        self.inner.evict(true);
     }
 
     /// Start rejecting acquisitions. The caller can now retire its own leases before closing the pool.
@@ -568,9 +602,7 @@ impl<T> Pool<T> {
 impl<T> Drop for Pool<T> {
     /// Revoke the creator generation and retire idle sessions on owner drop.
     fn drop(&mut self) {
-        self.inner.begin_drain(Instant::now());
-        self.inner.revoke();
-        self.inner.evict(true);
+        self.revoke();
     }
 }
 
@@ -579,6 +611,26 @@ impl<T> PoolProxy<T> {
     pub fn check_target(&self, target: &PoolTarget, auth_policy: u8) -> Result<()> {
         let pool = self.inner.upgrade().ok_or(Error::PoolClosed)?;
         pool.config.check_target(target, auth_policy)
+    }
+
+    /// Retire the attached generation when the backend observes a revoked target policy.
+    pub fn revoke(&self) {
+        if let Some(inner) = self.inner.upgrade() {
+            inner.begin_drain(Instant::now());
+            inner.revoke();
+            inner.evict(true);
+        }
+    }
+    /// Get the authorized attachment's driver configuration, without looking up the pool name again.
+    pub fn backend<B: Any + Send + Sync>(&self) -> Result<Arc<B>> {
+        self.inner
+            .upgrade()
+            .ok_or(Error::PoolClosed)?
+            .config
+            .backend
+            .as_ref()
+            .and_then(|backend| backend.clone().downcast::<B>().ok())
+            .ok_or(Error::Internal)
     }
 
     /// Inspect the state of the attached generation without borrowing its backend.
@@ -613,6 +665,23 @@ impl<T> PoolProxy<T> {
             &mut Budget<'_, E>,
         ) -> std::result::Result<T, E>,
         validate: impl FnOnce(&T, &mut Budget<'_, E>) -> std::result::Result<(), E>,
+    ) -> std::result::Result<Lease<T>, E> {
+        self.acquire_replacing(mask, budget, open, |value, budget| {
+            validate(value, budget).map(|()| true)
+        })
+    }
+
+    /// Replace a stale idle backend within the admitted slot of this attachment.
+    pub fn acquire_replacing<E: From<Error>>(
+        &self,
+        mask: u64,
+        budget: &mut Budget<'_, E>,
+        open: impl FnOnce(
+            &PoolTarget,
+            &mut ConnectionPermit,
+            &mut Budget<'_, E>,
+        ) -> std::result::Result<T, E>,
+        validate: impl FnOnce(&mut T, &mut Budget<'_, E>) -> std::result::Result<bool, E>,
     ) -> std::result::Result<Lease<T>, E> {
         self.authorize(mask)?;
         budget.check_host()?;
@@ -657,7 +726,7 @@ fn acquire<T, E: From<Error>>(
         &mut ConnectionPermit,
         &mut Budget<'_, E>,
     ) -> std::result::Result<T, E>,
-    validate: impl FnOnce(&T, &mut Budget<'_, E>) -> std::result::Result<(), E>,
+    validate: impl FnOnce(&mut T, &mut Budget<'_, E>) -> std::result::Result<bool, E>,
 ) -> std::result::Result<Lease<T>, E> {
     pool.request
         .authorize(mask, pool.config.target.capability())?;
@@ -751,14 +820,20 @@ fn acquire<T, E: From<Error>>(
     if let Some(physical) = &mut lease.physical {
         physical.permit.transition(ConnectionPhase::Leased)?;
         budget.check()?;
-        let validated = validate(&physical.value, &mut budget);
+        let validated = validate(&mut physical.value, &mut budget);
         budget.check_host()?;
         if lock(&pool.state).status != PoolStatus::Open {
             return Err(Error::PoolClosed.into());
         }
         budget.check()?;
-        validated?;
-    } else {
+        if !validated? {
+            let mut stale = lease.physical.take().expect("validated idle slot");
+            let _ = stale.permit.transition(ConnectionPhase::Closing);
+            drop(stale);
+            budget.watch_lease(lease.control());
+        }
+    }
+    if lease.physical.is_none() {
         let mut permit = pool.request.connection(pool.config.driver, target)?;
         let started = Instant::now();
         budget.shorten(started + Timeout::Connect.duration(None, None)?);

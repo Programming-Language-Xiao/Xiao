@@ -1,180 +1,435 @@
-//! Shared dispatch for the VM and the native value slots.
+//! Shared dispatch for the VM, native slots and Rust host leases.
 
 use std::rc::Rc;
+use std::time::Instant;
 
-use xiao_intrinsics::RedisOperation;
-use xiao_runtime::component_support::values::{CHECKPOINT_NODES, Failure, Result, reserve};
+use xiao_intrinsics::{KNOWN_CAPABILITY_MASK, RedisOperation, ValueType};
+use xiao_runtime::component_support::ComponentHandle;
+use xiao_runtime::component_support::values::{Failure, Result};
 use xiao_runtime::containers::ArrayHandle;
-use xiao_runtime::{RuntimeCancellation, RuntimeError, RuntimeValue, StringHandle};
-use xiao_runtime_db::{Budget, Error, authorize};
+use xiao_runtime::data_intrinsics::Failure as ExecutionFailure;
+use xiao_runtime::{
+    RuntimeCancellation, RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue, StringHandle,
+};
+use xiao_runtime_abi::native_control::Interruption;
+use xiao_runtime_db::{
+    Budget, CHECK_ITEMS, ConnectionPhase, DbHost, DbRequest, Driver, Error, Resource, Timeout,
+};
 
 use crate::connection::Connection;
-use crate::request::{Request, with_slot};
-use crate::resp::{self, Command, Item};
+use crate::profile::{self, Destination};
+use crate::request::{Direct, Request, Session, legacy_limit, verify_slot, with_slot};
+use crate::resp::{self, Command, Item, Response};
 
-/// 校验网络操作超时，绑定宿主检查点并建立绝对截止时间。
-fn network_budget<'a, C>(
-    ms: i64,
-    check: &'a mut dyn FnMut() -> Result<(), C>,
-) -> Result<Budget<'a, Failure<C>>, C> {
-    let mut budget = Budget::new(check);
-    budget.start(ms, 30_000, Error::Config)?;
-    budget.check()?;
-    Ok(budget)
+/// The enclosing host deadline and a token that wakes synchronous waits on cancellation.
+#[derive(Clone, Copy, Default)]
+pub struct RedisControl<'a> {
+    /// A root execution deadline in the host's monotonic clock.
+    pub deadline: Option<Instant>,
+    /// The current runtime task or root wakeup token.
+    pub wake: Option<&'a RuntimeCancellation>,
 }
 
-/// Holds the resources belonging to one execution scope on the current thread.
-#[derive(Clone, Default)]
-pub struct RedisContext(Rc<Request>);
+impl RedisControl<'_> {
+    /// Supply the host error for callers without a VM or C interruption channel.
+    pub(crate) fn check(self) -> RuntimeResult<()> {
+        if self.deadline.is_some_and(|end| Instant::now() >= end) {
+            let reason = Interruption::Deadline;
+            return Err(RuntimeError::new(
+                RuntimeErrorKind::Resource,
+                reason.code(),
+                "x11.driver.rejected",
+                reason.message(),
+            ));
+        }
+        if self.wake.is_some_and(RuntimeCancellation::is_cancelled) {
+            return Err(Error::Cancelled.into());
+        }
+        Ok(())
+    }
+
+    /// Inherit the absolute root deadline while applying the current call's public timeout.
+    pub(crate) fn start<C>(
+        self,
+        budget: &mut Budget<'_, Failure<C>>,
+        start: Instant,
+        kind: Timeout,
+        ms: Option<i64>,
+    ) -> Result<(), C> {
+        budget
+            .start_at(start, kind, ms, None)
+            .map_err(|_| Error::Config)?;
+        if let Some(deadline) = self.deadline {
+            budget.shorten(deadline);
+        }
+        Ok(())
+    }
+}
+
+/// Redis handles on the current thread. The DB request provides immutable grants and shared admission.
+#[derive(Clone)]
+pub struct RedisContext(pub(crate) Rc<Request>);
+
+impl Default for RedisContext {
+    /// Preserve the standalone Rust entry point, where each execution supplies its own call mask.
+    fn default() -> Self {
+        Self::for_request(
+            DbHost::global()
+                .request(KNOWN_CAPABILITY_MASK)
+                .expect("standalone DB request identity"),
+        )
+    }
+}
 
 impl RedisContext {
-    /// Executes a declared operation using the request's capabilities and interruption channel.
+    /// Use the same admission identity as other drivers and attachments of this host request.
+    pub fn for_request(request: DbRequest) -> Self {
+        Self(Request::local(request))
+    }
+
+    /// Execute an existing Redis intrinsic with the original host interruption type.
     pub fn execute<C>(
         &self,
         operation: RedisOperation,
         args: &[&RuntimeValue],
-        capabilities: u64,
+        mask: u64,
         wake: Option<&RuntimeCancellation>,
-        mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
+        checkpoint: impl FnMut() -> std::result::Result<(), C>,
     ) -> Result<RuntimeValue, C> {
-        authorize(capabilities, operation.capability())?;
-        checkpoint().map_err(Failure::Interrupted)?;
-
-        use RedisOperation as Op;
-        use RuntimeValue::{Array, Bool, Int, None, RedisConnection, RedisResult, Str};
-        let request = &self.0;
-        let value = match (operation, args) {
-            (Op::RedisConnectLocal, [Str(host), Int(port), Int(db), Int(ms)]) => {
-                let mut check = || checkpoint().map_err(Failure::Interrupted);
-                let mut budget = network_budget(*ms, &mut check)?;
-                let address =
-                    host.with_str(|host| Connection::local_address(host, *port, *db))??;
-                let handle = request.reserve_connection()?;
-                let connection = Connection::connect_local(address, &mut budget, wake)?;
-                budget.check()?;
-                with_slot::<Connection, _>(request, &handle, |mut state| {
-                    state.value = Some(connection)
-                })?;
-                RedisConnection(handle)
-            }
-            (Op::RedisConnect, [Str(_), Int(_)]) => return Err(Error::Config.into()),
-            (Op::RedisClose, [RedisConnection(connection)]) => {
-                with_slot::<Connection, _>(request, connection, |mut state| state.close())?;
-                None
-            }
-            (Op::RedisPing, [RedisConnection(connection), Int(ms)]) => {
-                let mut check = || checkpoint().map_err(Failure::Interrupted);
-                let mut budget = network_budget(*ms, &mut check)?;
-                self.exchange(connection, &mut budget, wake, |_| {
-                    Ok((Command::new("PING", &[])?, ()))
-                })?;
-                Bool(true)
-            }
-            (Op::RedisCommand, [RedisConnection(connection), Str(verb), Array(args), Int(ms)]) => {
-                let mut check = || checkpoint().map_err(Failure::Interrupted);
-                let mut budget = network_budget(*ms, &mut check)?;
-                let (items, handle) = self.exchange(connection, &mut budget, wake, |budget| {
-                    let command = verb.with_str(|verb| {
-                        let bytes = copy_arguments(args, budget)?;
-                        Ok::<_, Failure<C>>(Command::new(verb, &bytes)?)
-                    })??;
-                    Ok((command, request.reserve_result()?))
-                })?;
-                with_slot::<Vec<Item>, _>(request, &handle, |mut state| state.value = Some(items))?;
-                RedisResult(handle)
-            }
-            (Op::RedisCount, [RedisResult(result)]) => {
-                Int(with_slot::<Vec<Item>, _>(request, result, |state| {
-                    Ok::<_, RuntimeError>(live(&state.value)?.len() as i64)
-                })??)
-            }
-            (
-                Op::RedisKind | Op::RedisFetchBytes | Op::RedisFetchInt,
-                [RedisResult(result), Int(index)],
-            ) => with_slot::<Vec<Item>, _>(request, result, |state| -> Result<RuntimeValue, C> {
-                let items = live(&state.value)?;
-                let index = usize::try_from(*index).map_err(|_| Error::Index)?;
-                let item = items.get(index).ok_or(Error::Index)?;
-                match (operation, item) {
-                    (Op::RedisKind, item) => Ok(Str(StringHandle::new(item.kind())?)),
-                    (Op::RedisFetchBytes, Item::Bytes(bytes)) => {
-                        let mut values = reserve(bytes.len(), "Redis result bytes")?;
-                        for chunk in bytes.chunks(CHECKPOINT_NODES) {
-                            checkpoint().map_err(Failure::Interrupted)?;
-                            values.extend(chunk.iter().map(|&byte| Int(i64::from(byte))));
-                        }
-                        checkpoint().map_err(Failure::Interrupted)?;
-                        Ok(Array(ArrayHandle::try_new(values)?))
-                    }
-                    (Op::RedisFetchInt, Item::Int(value)) => Ok(Int(*value)),
-                    _ => Err(Error::Type.into()),
-                }
-            })??,
-            (Op::RedisResultClose, [RedisResult(result)]) => {
-                with_slot::<Vec<Item>, _>(request, result, |mut state| state.close())?;
-                None
-            }
-            _ => {
-                return Err(
-                    RuntimeError::type_mismatch("Redis 操作的声明参数", "Redis 实参").into(),
-                );
-            }
-        };
-        Ok(value)
+        self.execute_controlled(
+            operation,
+            args,
+            mask,
+            RedisControl {
+                deadline: None,
+                wake,
+            },
+            checkpoint,
+        )
+        .map_err(|failure| match failure {
+            ExecutionFailure::Runtime(error) => Failure::Runtime(error),
+            ExecutionFailure::Interrupted(control)
+            | ExecutionFailure::InterruptedWithCleanup(control, _) => Failure::Interrupted(control),
+            ExecutionFailure::Fatal(_) => unreachable!("Redis dispatch has no fatal conversion"),
+        })
     }
 
-    /// 在拥有句柄的请求中准备并执行命令，传输关闭后归还该连接的配额。
-    fn exchange<C, T>(
+    /// Execute under root control and provide a redacted write-outcome cause with a host interruption.
+    pub fn execute_controlled<C>(
         &self,
-        handle: &xiao_runtime::component_support::ComponentHandle,
+        operation: RedisOperation,
+        args: &[&RuntimeValue],
+        mask: u64,
+        control: RedisControl<'_>,
+        checkpoint: impl FnMut() -> std::result::Result<(), C>,
+    ) -> std::result::Result<RuntimeValue, ExecutionFailure<C>> {
+        self.execute_with_output(operation, args, mask, control, checkpoint, || Ok(()))
+    }
+
+    /// Allow the ABI to reserve an output box after slot and authority checks, before any I/O.
+    pub(crate) fn execute_with_output<C>(
+        &self,
+        operation: RedisOperation,
+        args: &[&RuntimeValue],
+        mask: u64,
+        control: RedisControl<'_>,
+        mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
+        prepare_output: impl FnOnce() -> RuntimeResult<()>,
+    ) -> std::result::Result<RuntimeValue, ExecutionFailure<C>> {
+        let mut unknown = false;
+        let executed = (|| -> Result<RuntimeValue, C> {
+            validate_slots(&self.0, operation, args)?;
+            let mask = self.0.db.authorize(mask, operation.capability())?;
+            let mut check = || {
+                checkpoint().map_err(Failure::Interrupted)?;
+                if let Err(fallback) = control.check() {
+                    checkpoint().map_err(Failure::Interrupted)?;
+                    return Err(fallback.into());
+                }
+                Ok(())
+            };
+            let mut budget = Budget::new(&mut check);
+            budget.check_host()?;
+            let start = Instant::now();
+
+            use RedisOperation as Op;
+            use RuntimeValue::{Array, Bool, Int, None, RedisConnection, RedisResult, Str};
+            let request = &self.0;
+            Ok(match (operation, args) {
+                (Op::RedisConnectLocal, [Str(host), Int(port), Int(db), Int(ms)]) => {
+                    let destination =
+                        host.with_str(|host| Destination::local(host, *port, *db))??;
+                    control.start(&mut budget, start, Timeout::Connect, Some(*ms))?;
+                    budget.check()?;
+                    prepare_output()?;
+                    self.connect(&destination, mask, &mut budget, control.wake)?
+                }
+                (Op::RedisConnect, [Str(alias), Int(ms)]) => {
+                    control.start(&mut budget, start, Timeout::Connect, Some(*ms))?;
+                    budget.check()?;
+                    let profile = alias.with_str(profile::profile)??;
+                    budget.check()?;
+                    prepare_output()?;
+                    self.connect(&Destination::Tls(profile), mask, &mut budget, control.wake)?
+                }
+                (Op::RedisClose, [RedisConnection(connection)]) => {
+                    control.start(&mut budget, start, Timeout::Cleanup, Option::None)?;
+                    with_slot::<Session, _>(connection, |mut state| -> Result<(), C> {
+                        if let Some(Session::Direct(mut direct)) = state.take() {
+                            direct.permit.transition(ConnectionPhase::Closing)?;
+                            direct.connection.close(&mut budget, control.wake)?;
+                        }
+                        Ok(())
+                    })??;
+                    None
+                }
+                (Op::RedisPing, [RedisConnection(connection), Int(ms)]) => {
+                    self.exchange(
+                        connection,
+                        mask,
+                        &mut budget,
+                        control.wake,
+                        &mut unknown,
+                        |budget| {
+                            control.start(budget, start, Timeout::Ping, Some(*ms))?;
+                            Ok((Command::new("PING", &[], &request.db, budget)?, ()))
+                        },
+                    )?;
+                    Bool(true)
+                }
+                (
+                    Op::RedisCommand,
+                    [RedisConnection(connection), Str(verb), Array(args), Int(ms)],
+                ) => {
+                    let (result, handle) = self.exchange(
+                        connection,
+                        mask,
+                        &mut budget,
+                        control.wake,
+                        &mut unknown,
+                        |budget| {
+                            let command = verb.with_str(|verb| {
+                                let kind = if verb == "PING" {
+                                    Timeout::Ping
+                                } else {
+                                    Timeout::Operation
+                                };
+                                control.start(budget, start, kind, Some(*ms))?;
+                                copy_arguments(verb, args, &request.db, budget)
+                            })??;
+                            prepare_output()?;
+                            Ok((command, request.results.reserve(request)?))
+                        },
+                    )?;
+                    with_slot::<Response, _>(&handle, |mut state| state.value = Some(result))?;
+                    RedisResult(handle)
+                }
+                (Op::RedisCount, [RedisResult(result)]) => {
+                    Int(with_slot::<Response, _>(result, |state| {
+                        Ok::<_, RuntimeError>(live(state.value.as_ref())?.items.len() as i64)
+                    })??)
+                }
+                (
+                    Op::RedisKind | Op::RedisFetchBytes | Op::RedisFetchInt,
+                    [RedisResult(result), Int(index)],
+                ) => with_slot::<Response, _>(result, |state| -> Result<RuntimeValue, C> {
+                    let items = &live(state.value.as_ref())?.items;
+                    let index = usize::try_from(*index).map_err(|_| Error::Index)?;
+                    match (operation, items.get(index).ok_or(Error::Index)?) {
+                        (Op::RedisKind, item) => {
+                            prepare_output()?;
+                            Ok(Str(StringHandle::new(item.kind())?))
+                        }
+                        (Op::RedisFetchBytes, Item::Bytes(bytes)) => {
+                            prepare_output()?;
+                            let mut memory = request.db.memory(Driver::Redis);
+                            let mut values = Vec::new();
+                            memory.reserve_vec(&mut values, bytes.len())?;
+                            for chunk in bytes.chunks(CHECK_ITEMS) {
+                                budget.check_host()?;
+                                values.extend(chunk.iter().map(|&byte| Int(i64::from(byte))));
+                            }
+                            let array = ArrayHandle::try_new(values)?;
+                            budget.check_host()?;
+                            Ok(Array(array))
+                        }
+                        (Op::RedisFetchInt, Item::Int(value)) => Ok(Int(*value)),
+                        _ => Err(Error::Type.into()),
+                    }
+                })??,
+                (Op::RedisResultClose, [RedisResult(result)]) => {
+                    with_slot::<Response, _>(result, |mut state| state.close())?;
+                    None
+                }
+                _ => return Err(mismatch().into()),
+            })
+        })();
+        executed.map_err(|failure| match failure {
+            Failure::Interrupted(control) if unknown => {
+                ExecutionFailure::InterruptedWithCleanup(control, Error::OutcomeUnknown.into())
+            }
+            other => other.into(),
+        })
+    }
+
+    /// Reserve physical capacity and a handle before dialing, then publish only a verified session.
+    fn connect<C>(
+        &self,
+        destination: &Destination,
+        mask: u64,
         budget: &mut Budget<'_, Failure<C>>,
         wake: Option<&RuntimeCancellation>,
+    ) -> Result<RuntimeValue, C> {
+        budget.check()?;
+        let request = &self.0;
+        let mut permit = request
+            .db
+            .connection(Driver::Redis, Some(destination.accounting_target()))
+            .map_err(legacy_limit)?;
+        let handle = request.connections.reserve(request)?;
+        let connection = Connection::open(destination, &request.db, mask, budget, wake)?;
+        budget.check()?;
+        connection.check()?;
+        permit.transition(ConnectionPhase::Leased)?;
+        with_slot::<Session, _>(&handle, |mut state| {
+            state.value = Some(Session::Direct(Direct { connection, permit }))
+        })?;
+        Ok(RuntimeValue::RedisConnection(handle))
+    }
+
+    /// Run one command on a direct connection or a live lease. Any uncertain session is immediately retired.
+    fn exchange<C, T>(
+        &self,
+        handle: &ComponentHandle,
+        mask: u64,
+        budget: &mut Budget<'_, Failure<C>>,
+        wake: Option<&RuntimeCancellation>,
+        unknown: &mut bool,
         prepare: impl FnOnce(&mut Budget<'_, Failure<C>>) -> Result<(Command, T), C>,
-    ) -> Result<(Vec<Item>, T), C> {
-        with_slot::<Connection, _>(&self.0, handle, |mut state| {
-            let connection = state
-                .value
-                .as_mut()
-                .ok_or_else(RuntimeError::resource_closed)?;
-            let (command, output) = prepare(budget)?;
-            budget.check()?;
-            let outcome = connection.exchange(command, resp::MAX_RESPONSE, budget, wake);
-            if !connection.is_open() {
+    ) -> Result<(Response, T), C> {
+        with_slot::<Session, _>(handle, |mut state| {
+            let readiness = match state.value.as_mut().ok_or(Error::Closed)? {
+                Session::Direct(direct) => direct.connection.check(),
+                Session::Pooled(lease) => {
+                    budget.watch_lease(lease.control());
+                    lease.check()
+                }
+            };
+            if let Err(error) = readiness {
+                state.close();
+                return Err(error.into());
+            }
+            let (command, output) = match prepare(budget) {
+                Ok(prepared) => prepared,
+                Err(error) => {
+                    if matches!(&state.value, Some(Session::Pooled(lease)) if lease.check().is_err())
+                    {
+                        state.close();
+                    }
+                    return Err(error);
+                }
+            };
+            let session = state.value.as_mut().ok_or(Error::Closed)?;
+            let connection = match session {
+                Session::Direct(direct) => Ok(&mut direct.connection),
+                Session::Pooled(lease) => lease.operation(mask),
+            };
+            let connection =
+                match connection.and_then(|connection| connection.check().map(|()| connection)) {
+                    Ok(connection) => connection,
+                    Err(error) => {
+                        state.close();
+                        return Err(error.into());
+                    }
+                };
+            let outcome = connection.exchange(command, false, budget, wake);
+            let publish = if outcome.is_ok() {
+                budget.check_host()
+            } else {
+                Ok(())
+            };
+            if !connection.is_open() || publish.is_err() {
                 state.close();
             }
-            outcome.map(|items| (items, output))
+            publish?;
+            outcome.map(|response| (response, output)).map_err(|error| {
+                *unknown = error.unknown;
+                error.failure
+            })
         })?
     }
 }
 
-/// 借用仍处于打开状态的资源，空槽对应资源已关闭。
-fn live<T>(value: &Option<T>) -> xiao_runtime::RuntimeResult<&T> {
-    value.as_ref().ok_or_else(RuntimeError::resource_closed)
+/// Reject the wrong dynamic shape or a foreign resource before checking authority.
+fn validate_slots(
+    request: &Rc<Request>,
+    op: RedisOperation,
+    args: &[&RuntimeValue],
+) -> RuntimeResult<()> {
+    if args.len() != op.parameters().len() {
+        return Err(mismatch());
+    }
+    use RuntimeValue as V;
+    for (arg, &(_, expected)) in args.iter().zip(op.parameters()) {
+        match (expected, arg) {
+            (ValueType::Int, V::Int(_))
+            | (ValueType::Str, V::Str(_))
+            | (ValueType::IntArrayArray, V::Array(_)) => {}
+            (ValueType::RedisConnection, V::RedisConnection(handle)) => {
+                verify_slot::<Session>(request, handle)?
+            }
+            (ValueType::RedisResult, V::RedisResult(handle)) => {
+                verify_slot::<Response>(request, handle)?
+            }
+            _ => return Err(mismatch()),
+        }
+    }
+    Ok(())
 }
 
-/// 在参数个数、单值和总字节限制下，把运行时整数数组复制为 RESP 参数。
+/// Static operation shape diagnostic.
+fn mismatch() -> RuntimeError {
+    RuntimeError::type_mismatch("Redis 操作的声明参数", "Redis 实参")
+}
+
+/// Borrow an existing owned value without accepting a closed alias.
+fn live<T>(value: Option<&T>) -> RuntimeResult<&T> {
+    value.ok_or_else(RuntimeError::resource_closed)
+}
+
+/// Copy the validated argument shape into charged byte buffers, then encode while both copies are charged.
 fn copy_arguments<C>(
-    array: &ArrayHandle,
+    verb: &str,
+    args: &ArrayHandle,
+    request: &DbRequest,
     budget: &mut Budget<'_, Failure<C>>,
-) -> Result<Vec<Vec<u8>>, C> {
-    array.with_elements(|rows| {
-        if rows.len() > resp::MAX_ARGUMENTS {
-            return Err(Error::LimitExceeded.into());
-        }
-        let mut copied = reserve(rows.len(), "Redis arguments")?;
-        let mut total = 0;
-        for row in rows {
-            budget.check()?;
+) -> Result<Command, C> {
+    args.with_elements(|rows| {
+        Command::shape(verb, rows.len())?;
+        budget.check()?;
+        let _parameters = request.reserve(Driver::Redis, Resource::Parameter)?;
+        let mut memory = request.memory(Driver::Redis);
+        let mut copied: [Vec<u8>; resp::MAX_ARGUMENTS] = std::array::from_fn(|_| Vec::new());
+        for (index, (row, bytes)) in rows.iter().zip(&mut copied).enumerate() {
             let RuntimeValue::Array(array) = row else {
                 return Err(RuntimeError::type_mismatch("[int]", "Redis 参数项").into());
             };
-            let bytes = array.with_elements(|values| {
-                total += values.len().min(resp::MAX_BULK + 1);
-                if values.len() > resp::MAX_BULK || total > resp::MAX_REQUEST {
-                    return Err(Error::LimitExceeded.into());
+            array.with_elements(|values| {
+                let max = match (verb, index) {
+                    ("SET", 1) => resp::MAX_BULK,
+                    ("EXPIRE", 1) => 10,
+                    _ => 1024,
+                };
+                if values.len() > max {
+                    return Err(if verb == "EXPIRE" && index == 1 {
+                        Error::Config
+                    } else {
+                        Error::LimitExceeded
+                    }
+                    .into());
                 }
-                let mut bytes = reserve(values.len(), "Redis argument bytes")?;
-                for chunk in values.chunks(CHECKPOINT_NODES) {
+                memory.reserve_vec(bytes, values.len())?;
+                for chunk in values.chunks(CHECK_ITEMS) {
                     budget.check()?;
                     for value in chunk {
                         let RuntimeValue::Int(value) = value else {
@@ -183,17 +438,17 @@ fn copy_arguments<C>(
                         bytes.push(u8::try_from(*value).map_err(|_| Error::Config)?);
                     }
                 }
-                Ok::<_, Failure<C>>(bytes)
+                Ok::<_, Failure<C>>(())
             })??;
-            copied.push(bytes);
         }
-        Ok(copied)
+        let slices = copied.each_ref().map(Vec::as_slice);
+        Command::new(verb, &slices[..rows.len()], request, budget)
     })?
 }
 
 #[cfg(test)]
 /// 通过回环服务器校验请求资源、权限顺序和 socket 失效行为。
-mod tests {
+pub(crate) mod tests {
     use std::io::{BufRead, BufReader, Read, Write};
     use std::net::TcpListener;
     use std::sync::mpsc;
@@ -208,13 +463,13 @@ mod tests {
     use xiao_runtime::StringHandle;
 
     /// 回环测试执行网络操作时授予的能力集合。
-    const AUTHORIZED: u64 =
+    pub(crate) const AUTHORIZED: u64 =
         CAPABILITY_DATABASE | CAPABILITY_NETWORK | CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
     /// 等待回环服务器和客户端交换的测试上限。
-    const WAIT: Duration = Duration::from_secs(3);
+    pub(crate) const WAIT: Duration = Duration::from_secs(3);
 
     /// 在测试截止时间内接收本地客户端，并返回配置读写超时的缓冲流。
-    fn accept(listener: TcpListener) -> BufReader<std::net::TcpStream> {
+    pub(crate) fn accept(listener: &TcpListener) -> BufReader<std::net::TcpStream> {
         listener.set_nonblocking(true).unwrap();
         let deadline = Instant::now() + WAIT;
         let stream = loop {
@@ -236,7 +491,7 @@ mod tests {
     }
 
     /// 读取回环客户端发出的 RESP bulk 字符串数组。
-    fn read_command(reader: &mut BufReader<std::net::TcpStream>) -> Vec<Vec<u8>> {
+    pub(crate) fn read_command(reader: &mut BufReader<std::net::TcpStream>) -> Vec<Vec<u8>> {
         /// 读取并验证以 CRLF 结尾的测试报文行，返回行内容。
         fn line(reader: &mut BufReader<std::net::TcpStream>) -> Vec<u8> {
             let mut bytes = Vec::new();
@@ -266,7 +521,7 @@ mod tests {
     }
 
     /// 把测试字节切片构造成命令入口需要的嵌套整数数组。
-    fn byte_args(values: &[&[u8]]) -> RuntimeValue {
+    pub(crate) fn byte_args(values: &[&[u8]]) -> RuntimeValue {
         RuntimeValue::Array(
             ArrayHandle::try_new(
                 values
@@ -302,7 +557,7 @@ mod tests {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = listener.local_addr().unwrap().port();
         let server = thread::spawn(move || {
-            let mut reader = accept(listener);
+            let mut reader = accept(&listener);
             assert_eq!(read_command(&mut reader), [b"PING".to_vec()]);
             reader.get_mut().write_all(b"+PONG\r\n").unwrap();
             assert_eq!(
@@ -468,7 +723,7 @@ mod tests {
             let peer_token = token.clone();
             let (sent, received) = mpsc::channel();
             let server = thread::spawn(move || {
-                let mut reader = accept(listener);
+                let mut reader = accept(&listener);
                 assert_eq!(read_command(&mut reader), [b"PING".to_vec()]);
                 reader.get_mut().write_all(b"+PONG\r\n").unwrap();
                 assert_eq!(
@@ -516,7 +771,8 @@ mod tests {
                 assert!(matches!(outcome, Err(Failure::Interrupted(73))));
             } else {
                 assert!(
-                    matches!(outcome, Err(Failure::Runtime(error)) if error.code() == "DB_TIMEOUT")
+                    matches!(outcome, Err(Failure::Runtime(error)) if error.code() == "DB_OUTCOME_UNKNOWN"
+                        && error.suppressed().iter().any(|cause| cause.code() == "DB_TIMEOUT"))
                 );
             }
             assert!(
@@ -630,7 +886,7 @@ mod tests {
             let listener = TcpListener::bind("127.0.0.1:0").unwrap();
             let port = Int(i64::from(listener.local_addr().unwrap().port()));
             let peer = thread::spawn(move || {
-                let mut reader = accept(listener);
+                let mut reader = accept(&listener);
                 assert_eq!(read_command(&mut reader), [b"PING".to_vec()]);
                 reader.get_mut().write_all(b"+PONG\r\n").unwrap();
                 assert_eq!(
@@ -680,5 +936,106 @@ mod tests {
             );
             peer.join().unwrap();
         }
+    }
+
+    #[test]
+    /// Redis reopens a stale idle slot before sending a business command, keeping the same FIFO admission.
+    fn stale_idle_socket_is_replaced_before_dispatch() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = i64::from(listener.local_addr().unwrap().port());
+        let (retire, release) = mpsc::channel();
+        let (finished, retired) = mpsc::channel();
+        let peer = thread::spawn(move || {
+            let mut first = accept(&listener);
+            assert_eq!(read_command(&mut first), [b"PING".to_vec()]);
+            first.get_mut().write_all(b"+PONG\r\n").unwrap();
+            release.recv_timeout(WAIT).unwrap();
+            first.get_mut().shutdown(std::net::Shutdown::Write).unwrap();
+            finished.send(()).unwrap();
+            assert_eq!(first.read(&mut [0]).unwrap(), 0);
+            let mut second = accept(&listener);
+            assert_eq!(read_command(&mut second), [b"PING".to_vec()]);
+            second.get_mut().write_all(b"+PONG\r\n").unwrap();
+            assert_eq!(read_command(&mut second), [b"PING".to_vec()]);
+            second.get_mut().write_all(b"+PONG\r\n").unwrap();
+            assert_eq!(second.read(&mut [0]).unwrap(), 0);
+        });
+        let context = RedisContext::default();
+        let control = RedisControl::default();
+        let pool = context
+            .pool_open_local("stale", "127.0.0.1", port, Some(1), AUTHORIZED, control)
+            .unwrap();
+        let conn = context.acquire(&pool, None, AUTHORIZED, control).unwrap();
+        context.release(&conn, None, AUTHORIZED, control).unwrap();
+        retire.send(()).unwrap();
+        retired.recv_timeout(WAIT).unwrap();
+        let conn = context.acquire(&pool, None, AUTHORIZED, control).unwrap();
+        invoke(
+            &context,
+            RedisOperation::RedisPing,
+            &[&conn, &Int(1000)],
+            AUTHORIZED,
+            || Ok::<_, ()>(()),
+        )
+        .unwrap();
+        context
+            .pool_close(&pool, None, AUTHORIZED, control)
+            .unwrap();
+        peer.join().unwrap();
+    }
+
+    #[test]
+    /// A creator drain interrupts the active socket on its attached thread and retires the physical slot.
+    fn pool_drain_interrupts_a_stalled_redis_read() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = i64::from(listener.local_addr().unwrap().port());
+        let (sent, received) = mpsc::channel();
+        let peer = thread::spawn(move || {
+            let mut reader = accept(&listener);
+            assert_eq!(read_command(&mut reader), [b"PING".to_vec()]);
+            reader.get_mut().write_all(b"+PONG\r\n").unwrap();
+            assert_eq!(
+                read_command(&mut reader),
+                [b"GET".to_vec(), b"blocked".to_vec()]
+            );
+            sent.send(()).unwrap();
+            assert_eq!(reader.read(&mut [0]).unwrap(), 0);
+        });
+        let request = DbHost::global().request(AUTHORIZED).unwrap();
+        let context = RedisContext::for_request(request.clone());
+        let control = RedisControl::default();
+        let pool = context
+            .pool_open_local("drain", "127.0.0.1", port, Some(1), AUTHORIZED, control)
+            .unwrap();
+        let worker = thread::spawn(move || {
+            let context = RedisContext::for_request(request);
+            let proxy = context.pool_attach("drain", AUTHORIZED, control).unwrap();
+            let conn = context
+                .acquire_proxy(&proxy, None, AUTHORIZED, control)
+                .unwrap();
+            let verb = Str(StringHandle::new("GET").unwrap());
+            let args = byte_args(&[b"blocked"]);
+            let result = invoke(
+                &context,
+                RedisOperation::RedisCommand,
+                &[&conn, &verb, &args, &Int(1000)],
+                AUTHORIZED,
+                || Ok::<_, ()>(()),
+            );
+            assert!(
+                matches!(result, Err(Failure::Runtime(error)) if error.code() == "DB_POOL_CLOSED")
+            );
+        });
+        received.recv_timeout(WAIT).unwrap();
+        let error = context
+            .pool_close(&pool, Some(60), AUTHORIZED, control)
+            .unwrap_err();
+        assert_eq!(error.code(), "DB_CLOSE_TIMEOUT");
+        worker.join().unwrap();
+        peer.join().unwrap();
+        assert_eq!(pool.status(), xiao_runtime_db::PoolStatus::Closed);
+        context
+            .pool_close(&pool, None, AUTHORIZED, control)
+            .unwrap();
     }
 }

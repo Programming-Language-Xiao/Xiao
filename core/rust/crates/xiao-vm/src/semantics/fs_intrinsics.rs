@@ -72,7 +72,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             } => {
                 if let Some(cleanup) = cleanup {
                     match &mut control {
-                        Fault::Cancelled => self.cancelled_cleanup = Some(cleanup),
+                        Fault::Cancelled => self.record_cancelled_cleanup(cleanup),
                         Fault::ConcurrencyCancelled(primary) | Fault::Error(primary) => {
                             primary.push_suppressed(cleanup);
                         }

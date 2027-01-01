@@ -425,7 +425,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         return Err(error);
                     }
                 };
-                #[cfg(any(feature = "db-sqlite", feature = "db-mysql"))]
+                #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
                 let db_request = self.db_request()?;
                 let options = self.options;
                 let capabilities = self.capabilities;
@@ -458,7 +458,11 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         boundary,
                         options,
                         capabilities,
-                        #[cfg(any(feature = "db-sqlite", feature = "db-mysql"))]
+                        #[cfg(any(
+                            feature = "db-sqlite",
+                            feature = "db-mysql",
+                            feature = "db-redis"
+                        ))]
                         db_request,
                         external,
                         clock,
@@ -852,7 +856,8 @@ fn execute_child(
     arguments: Vec<VmTransferValue>,
     options: VmOptions,
     capabilities: u64,
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql"))] db_request: super::DbRequest,
+    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
+    db_request: super::DbRequest,
     external: Option<CancellationSource>,
     clock: Arc<xiao_runtime::time::TimeContext>,
     arguments_snapshot: Option<Arc<xiao_runtime::arguments::ArgumentsSnapshot>>,
@@ -890,7 +895,7 @@ fn execute_child(
     vm.set_shared_log(log);
     vm.cancellation = external;
     vm.module_loader = Some(&loader);
-    #[cfg(any(feature = "db-sqlite", feature = "db-mysql"))]
+    #[cfg(any(feature = "db-sqlite", feature = "db-mysql", feature = "db-redis"))]
     {
         vm.db_request = Some(db_request);
     }

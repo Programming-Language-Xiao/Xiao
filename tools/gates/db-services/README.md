@@ -35,4 +35,15 @@ $env:XIAO_DB_MYSQL_TLS = '1'
 bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-runtime-mysql --all-features real_mysql_84_tls_pool -- --ignored --test-threads=1
 ```
 
+## Redis 真库 TLS 用例
+
+从仓库根执行下列 PowerShell 命令可加入 Redis TLS 夹具。此模式使用 PATH 中的 OpenSSL 在 worktree 的 `target/` 生成短期 CA 和服务器证书，使用同一固定 Redis 镜像并仅发布 `127.0.0.1:16380`。用例使用合成密码和只读 ACL。子命令通过 `XIAO_DB_REDIS_ROOT_DER` 收到 CA 文件路径，文件随门禁清退。
+
+```powershell
+$env:XIAO_DB_SERVICES_REDIS_TLS = '1'
+bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -p xiao-runtime-redis --all-features -- --ignored real_redis --test-threads=1
+```
+
+Redis TLS 需要使用 `verify -- <命令>`。两个 TLS 开关可在同一次验证中开启，子命令会同时收到两个 CA 变量及上述三个 DSN。
+
 [镜像标签与摘要、镜像站用法、连接变量、CI 配置、诊断和实测记录](../../../docs/DevDocs/27-db-services.md)

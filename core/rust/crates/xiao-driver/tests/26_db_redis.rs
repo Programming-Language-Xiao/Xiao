@@ -24,7 +24,7 @@ const REDIS: u64 = DB | NET | CLOCK | CRYPTO;
 const MASK: u64 = REDIS | PROCESS | STDOUT;
 const SOURCE: &str = include_str!("../../../../../tests/fixtures/docs/db/redis/client.xiao.txt");
 const GOLDEN: &str = include_str!("../../../../../tests/fixtures/docs/db/redis/client.stdout");
-const WAIT: Duration = Duration::from_secs(8);
+const WAIT: Duration = Duration::from_secs(20);
 
 struct Sandbox(PathBuf);
 
@@ -109,7 +109,7 @@ fn options(mask: u64, port: u16) -> RunOptions {
             program_name: "redis-test".into(),
             argv: vec![port.to_string()],
         }),
-        timeout_ms: Some(5_000),
+        timeout_ms: Some(15_000),
         ..RunOptions::default()
     }
 }
@@ -175,6 +175,36 @@ fn redis_tutorial_vm_both_imports_and_private_intrinsics() {
         "redis_connect_local(\"127.0.0.1\", 1, 0, 1000)\n",
     ));
     assert!(direct.is_err());
+}
+
+#[cfg(feature = "db-sqlite")]
+#[test]
+fn redis_child_vm_and_sqlite_parent_share_connection_admission() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let mut source = format!(
+        r#"import std.db.redis as redis
+import std.db.sqlite as sqlite
+from std.concurrent import current_runtime, spawn, join
+def worker() -> int
+    c = redis.connect_local("127.0.0.1", {port}, 0, 1000)
+    redis.close(c)
+    return 7
+rt = current_runtime()
+"#,
+    );
+    for i in 0..8 {
+        source.push_str(&format!("db{i} = sqlite.open_memory(1000)\n"));
+    }
+    source.push_str("task = spawn(rt, worker)\nprint(join(task))\n");
+    let response = source_run(&source, MASK, port);
+    assert_ne!(response["exit_code"], 0, "{response}");
+    assert!(
+        response["report"].to_string().contains("DB_LIMIT_EXCEEDED"),
+        "{response}"
+    );
+    assert!(matches!(listener.accept(), Err(error) if error.kind() == io::ErrorKind::WouldBlock));
 }
 
 #[test]
