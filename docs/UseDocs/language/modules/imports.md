@@ -73,7 +73,7 @@ print(hash.hex_digest("sha256", []))
 ```
 
 `import day1` 等价于逐条写出冻结清单中的 `import std.<模块> as <模块>`。
-本批清单包含 31 个模块：aead、args、base64、cli、cmath、compression、concurrent、
+本批清单包含 32 个模块：aead、archive、args、base64、cli、cmath、compression、concurrent、
 csprng、csv、decimal、env、fmt、fractions、fs、hash、hex、hmac、http、json、log、
 math、path、random、regex、set、statistics、text、time、tls、toml、url。
 
