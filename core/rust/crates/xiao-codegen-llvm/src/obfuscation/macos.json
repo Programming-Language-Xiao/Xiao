@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "llvm": "23.1.7",
+  "host": "macos-aarch64",
+  "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+  "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+  "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+  "patches": [
+    "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+    "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+  ],
+  "abi": "libc++;EH=OFF;fixed SDK RTTI",
+  "files": [],
+  "manifest_variant": "23b-observer-v1",
+  "parameters_version": 1,
+  "build_state": "requires-controlled-build",
+  "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc"
+}
