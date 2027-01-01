@@ -4,6 +4,9 @@ from std.cmath import abs as distance
 data = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
 a = m.make(2, 3, data)
 data[0] = 9.0
+data[-1] = 9.0
+print(data[0])
+print(data[-1])
 print(m.get(a, 0, 0))
 t = m.transpose(a)
 dims = m.shape(t)
@@ -174,6 +177,12 @@ print(m.det(permuted) == -m.det(rounded))
 permuted_solution = m.solve(permuted, [2.0, 147.0, rounded[3]])
 print(permuted_solution[0] == 0.0 and permuted_solution[1] == 1.0 and permuted_solution[2] == 2.0)
 print(m.get(m.inverse(permuted), 2, 0) == 1.0)
+# The elimination factor underflows in binary64, but its product with rhs[0] does not.
+unbalanced = m.make(2, 2, [8.98846567431158e307, 0.0, 5e-324, 5e-324])
+unbalanced_rhs = [8.98846567431158e307, 5e-324]
+unbalanced_solution = m.solve(unbalanced, unbalanced_rhs)
+print(unbalanced_solution[0] == 1.0 and unbalanced_solution[1] == 0.0)
+print(m.get(unbalanced, 1, 0) == 5e-324 and unbalanced_rhs[1] == 5e-324)
 for size in [1.0e-200, 1.0e200]
     diagonal = m.identity(4)
     diagonal[2] = size
