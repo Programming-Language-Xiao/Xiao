@@ -6,7 +6,7 @@ use rustls::{RootCertStore, ServerConfig, ServerConnection, StreamOwned};
 use super::*;
 
 /// B7 回环证书的 DNS SAN。
-const NAME: &str = "server.xiao.test";
+pub(super) const NAME: &str = "server.xiao.test";
 /// B7 叶证书有效期内的固定 UTC 毫秒。
 const READY_MS: i64 = 1_796_428_800_000;
 /// B7 叶证书已过期的固定 UTC 毫秒。
@@ -141,7 +141,7 @@ fn case(mode: Mode) {
 }
 
 /// 建立测试专用 TLS 服务端和协商协议。
-fn configuration(old: bool, alpn: &[u8]) -> Arc<ServerConfig> {
+pub(super) fn configuration(old: bool, alpn: &[u8]) -> Arc<ServerConfig> {
     let versions = if old {
         [&rustls::version::TLS12]
     } else {
@@ -164,6 +164,13 @@ fn configuration(old: bool, alpn: &[u8]) -> Arc<ServerConfig> {
     config.alpn_protocols = vec![alpn.to_vec()];
     config.send_tls13_tickets = 0;
     Arc::new(config)
+}
+
+/// 为 WSS 回环夹具交付同一份测试专用根，不进入发布信任源。
+pub(super) fn roots() -> RootCertStore {
+    let mut roots = RootCertStore::empty();
+    roots.add(CertificateDer::from(ROOT)).unwrap();
+    roots
 }
 
 /// 通过连接发送指定的认证响应或观察拒绝。

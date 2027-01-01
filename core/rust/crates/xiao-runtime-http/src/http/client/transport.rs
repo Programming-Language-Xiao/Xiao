@@ -166,6 +166,38 @@ impl Flow {
         Ok(())
     }
 
+    /// 读取一段已通过 B7 验证的应用明文，或读取明文 TCP 字节。
+    pub(super) fn read<C>(
+        &mut self,
+        output: &mut [u8],
+        wait: &Wait,
+        budget: &mut Budget<'_, C>,
+    ) -> Result<usize, C> {
+        debug_assert!(output.len() <= IO_STEP);
+        let mut input = [0; IO_STEP];
+        match self.tls.as_mut() {
+            None => host::read(&self.socket, output, wait, budget, false),
+            Some(tls) => loop {
+                let count = tls.plaintext(output, budget)?;
+                if count != 0 {
+                    return Ok(count);
+                }
+                let (peer_closed, _) = tls.session.transport_boundary();
+                if peer_closed {
+                    tls.close_observed(&self.socket, wait, budget)?;
+                    return Ok(0);
+                }
+                let count = host::read(&self.socket, &mut input, wait, budget, true)?;
+                if count == 0 {
+                    tls.close_observed(&self.socket, wait, budget)?;
+                    return Ok(0);
+                }
+                tls.feed(&input[..count], budget)?;
+                tls.flush(&self.socket, wait, budget)?;
+            },
+        }
+    }
+
     /// 按阶段读取认证明文或普通字节，完整边界检查后才返回。
     pub(super) fn response<C>(
         &mut self,

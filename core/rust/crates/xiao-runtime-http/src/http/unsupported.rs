@@ -34,15 +34,17 @@ impl HttpRuntime {
     /// 在不具备 B8 宿主的目标同样先检查授权和根控制。
     pub(crate) fn ws_connect<C>(
         &self,
-        _: &str,
+        url: &str,
         _: i64,
         mask: u64,
         mut run: Run<'_, C>,
     ) -> Result<HttpClient, C> {
-        xiao_runtime::component_support::values::require_capability(
-            mask,
-            xiao_intrinsics::Capability::NetworkAndCrypto,
-        )?;
+        let required = if url.strip_prefix("wss://").is_some() {
+            xiao_intrinsics::Capability::NetworkClockAndCrypto
+        } else {
+            xiao_intrinsics::Capability::NetworkAndCrypto
+        };
+        xiao_runtime::component_support::values::require_capability(mask, required)?;
         checkpoint(&mut run)?;
         Err(Error::Platform.into())
     }
