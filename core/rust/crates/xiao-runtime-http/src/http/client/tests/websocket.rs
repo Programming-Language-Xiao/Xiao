@@ -4,12 +4,14 @@ use super::*;
 use crate::http::{BodyInput, WsAction};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use ring::digest::{SHA1_FOR_LEGACY_USE_ONLY, digest};
+use rustls::{ServerConnection, StreamOwned};
 use xiao_runtime::RuntimeCancellation;
 
 #[path = "websocket_properties.rs"]
 mod properties;
 
 const WS: u64 = NET | CAPABILITY_CRYPTO;
+const WSS: u64 = NET | CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
 
 fn upgrade(stream: &mut TcpStream, first: &[u8]) {
     upgrade_at(
@@ -77,11 +79,25 @@ fn masked(stream: &mut TcpStream, expected: u8, bytes: &[u8]) {
 }
 
 fn call(rt: &HttpRuntime, client: HttpClient, action: WsAction<'_>) -> Outcome<RuntimeValue> {
-    rt.ws_call(client, action, 3_000, WS, run(&mut || Ok(())))
+    call_with_mask(rt, client, action, WS)
+}
+
+fn call_with_mask(
+    rt: &HttpRuntime,
+    client: HttpClient,
+    action: WsAction<'_>,
+    mask: u64,
+) -> Outcome<RuntimeValue> {
+    rt.ws_call(client, action, 3_000, mask, run(&mut || Ok(())))
 }
 
 fn event(rt: &HttpRuntime, client: HttpClient, expected: &[u8]) {
-    let RuntimeValue::Array(array) = call(rt, client, WsAction::Receive).unwrap() else {
+    event_with_mask(rt, client, expected, WS);
+}
+
+fn event_with_mask(rt: &HttpRuntime, client: HttpClient, expected: &[u8], mask: u64) {
+    let RuntimeValue::Array(array) = call_with_mask(rt, client, WsAction::Receive, mask).unwrap()
+    else {
         panic!("expected [int]")
     };
     array
@@ -114,6 +130,406 @@ fn connected(peer: impl FnOnce(TcpStream) + Send, test: impl FnOnce(&HttpRuntime
         code(call(&rt, client, WsAction::Receive), "X06-RUNTIME-025");
         assert_eq!(limits::snapshot(), before);
     });
+}
+
+/// 读取客户端掩码帧，供 TLS 回环夹具复用 RFC 6455 方向检查。
+fn tls_masked<R: Read>(stream: &mut R) -> (u8, Vec<u8>) {
+    let mut header = [0; 2];
+    stream.read_exact(&mut header).unwrap();
+    assert_eq!(header[1] & 0x80, 0x80);
+    let length = match header[1] & 0x7f {
+        n @ 0..=125 => u64::from(n),
+        126 => {
+            let mut bytes = [0; 2];
+            stream.read_exact(&mut bytes).unwrap();
+            u64::from(u16::from_be_bytes(bytes))
+        }
+        127 => {
+            let mut bytes = [0; 8];
+            stream.read_exact(&mut bytes).unwrap();
+            u64::from_be_bytes(bytes)
+        }
+        _ => unreachable!("掩码帧长度标志只有 0 到 127"),
+    };
+    let mut key = [0; 4];
+    stream.read_exact(&mut key).unwrap();
+    let mut payload = vec![0; usize::try_from(length).unwrap()];
+    stream.read_exact(&mut payload).unwrap();
+    for (index, byte) in payload.iter_mut().enumerate() {
+        *byte ^= key[index % 4];
+    }
+    (header[0] & 0x0f, payload)
+}
+
+/// 写入服务端非掩码帧，随后由客户端按同一帧状态机接收。
+fn tls_server_frame<W: Write>(stream: &mut W, opcode: u8, payload: &[u8]) {
+    assert!(payload.len() <= 125);
+    stream
+        .write_all(&[0x80 | opcode, payload.len() as u8])
+        .unwrap();
+    stream.write_all(payload).unwrap();
+    stream.flush().unwrap();
+}
+
+/// 在 TLS 回环流上读取 Upgrade 并回复 101，供对端主动关闭场景复用。
+fn tls_upgrade<S: Read + Write>(stream: &mut S) {
+    let request = String::from_utf8(request_head(stream)).unwrap();
+    let key = request
+        .lines()
+        .find_map(|line| line.strip_prefix("Sec-WebSocket-Key: "))
+        .unwrap();
+    let input = format!("{key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
+    let accept = STANDARD.encode(digest(&SHA1_FOR_LEGACY_USE_ONLY, input.as_bytes()));
+    write!(
+        stream,
+        "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n"
+    )
+    .unwrap();
+    stream.flush().unwrap();
+}
+
+#[test]
+fn websocket_wss_roundtrip_and_tls_close_notify() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    limits::reset_client_rate();
+    let before = limits::snapshot();
+    let server = listener();
+    let resolver = resolver::socket();
+    let port = server.local_addr().unwrap().port();
+    let mut rt = HttpRuntime::new(
+        Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+        Arc::default(),
+    );
+    rt.resolver_server = Some(resolver.local_addr().unwrap());
+    rt.tls_roots = Some(tls_peer::roots());
+    thread::scope(|scope| {
+        let peer = scope.spawn(|| {
+            let socket = checked_accept(&server);
+            let config = tls_peer::configuration(false, protocol::ALPN.as_bytes());
+            let mut stream = StreamOwned::new(ServerConnection::new(config).unwrap(), socket);
+            let request = String::from_utf8(request_head(&mut stream)).unwrap();
+            assert_eq!(stream.conn.server_name(), Some(tls_peer::NAME));
+            assert_eq!(
+                stream.conn.alpn_protocol(),
+                Some(protocol::ALPN.as_bytes())
+            );
+            assert_eq!(
+                stream.conn.protocol_version(),
+                Some(rustls::ProtocolVersion::TLSv1_3)
+            );
+            assert!(request.starts_with(&format!("GET /echo?q=1 HTTP/1.1\r\nHost: {}:{port}\r\n", tls_peer::NAME)));
+            let key = request
+                .lines()
+                .find_map(|line| line.strip_prefix("Sec-WebSocket-Key: "))
+                .unwrap();
+            let input = format!("{key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
+            let accept = STANDARD.encode(digest(&SHA1_FOR_LEGACY_USE_ONLY, input.as_bytes()));
+            write!(
+                stream,
+                "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n"
+            )
+            .unwrap();
+            stream.flush().unwrap();
+            assert_eq!(tls_masked(&mut stream), (1, b"hello".to_vec()));
+            tls_server_frame(&mut stream, 1, b"world");
+            assert_eq!(tls_masked(&mut stream), (2, vec![0, 255]));
+            tls_server_frame(&mut stream, 2, &[255, 0]);
+            assert_eq!(tls_masked(&mut stream), (9, vec![42]));
+            tls_server_frame(&mut stream, 10, &[42]);
+            stream.write_all(&[0x01, 4]).unwrap();
+            stream.write_all(b"frag").unwrap();
+            stream.write_all(&[0x80, 6]).unwrap();
+            stream.write_all(b"mented").unwrap();
+            stream.flush().unwrap();
+            assert_eq!(tls_masked(&mut stream), (8, 1000u16.to_be_bytes().to_vec()));
+            tls_server_frame(&mut stream, 8, &1000u16.to_be_bytes());
+            stream.conn.send_close_notify();
+            stream.flush().unwrap();
+            assert_eq!(stream.read(&mut [0]).unwrap(), 0);
+        });
+        let dns = scope
+            .spawn(|| resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()]));
+        let url = format!("wss://{}:{port}/echo?q=1", tls_peer::NAME);
+        let client = rt
+            .ws_connect(&url, 3_000, WSS, run(&mut || Ok(())))
+            .unwrap();
+        // 已建立的 WSS 句柄同样要求 clock；缺位不发送任何帧，也不关闭连接。
+        code(call_with_mask(&rt, client, WsAction::Close, WS), CAPABILITY);
+        code(
+            call_with_mask(&rt, client, WsAction::Text("x"), NET | CAPABILITY_CLOCK),
+            CAPABILITY,
+        );
+        call_with_mask(&rt, client, WsAction::Text("hello"), WSS).unwrap();
+        event_with_mask(&rt, client, b"\x01world", WSS);
+        call_with_mask(
+            &rt,
+            client,
+            WsAction::Binary(BodyInput::Bytes(&[0, 255])),
+            WSS,
+        )
+        .unwrap();
+        event_with_mask(&rt, client, b"\x02\xff\0", WSS);
+        call_with_mask(&rt, client, WsAction::Ping(BodyInput::Bytes(&[42])), WSS).unwrap();
+        event_with_mask(&rt, client, b"\x0a*", WSS);
+        event_with_mask(&rt, client, b"\x01fragmented", WSS);
+        call_with_mask(&rt, client, WsAction::Close, WSS).unwrap();
+        peer.join().unwrap();
+        dns.join().unwrap();
+    });
+    assert_eq!(limits::snapshot(), before);
+}
+
+#[test]
+fn websocket_wss_rejects_wrong_name_and_alpn() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    limits::reset_client_rate();
+    for (host, alpn, trusted, old) in [
+        ("wrong.xiao.test", protocol::ALPN.as_bytes(), true, false),
+        (tls_peer::NAME, b"h2".as_slice(), true, false),
+        (tls_peer::NAME, protocol::ALPN.as_bytes(), false, false),
+        (tls_peer::NAME, protocol::ALPN.as_bytes(), true, true),
+    ] {
+        let server = listener();
+        let resolver = resolver::socket();
+        let port = server.local_addr().unwrap().port();
+        let mut rt = HttpRuntime::new(
+            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::default(),
+        );
+        rt.resolver_server = Some(resolver.local_addr().unwrap());
+        rt.tls_roots = trusted.then(tls_peer::roots);
+        thread::scope(|scope| {
+            let peer = scope.spawn(|| {
+                let socket = checked_accept(&server);
+                let config = tls_peer::configuration(old, alpn);
+                let mut stream = StreamOwned::new(ServerConnection::new(config).unwrap(), socket);
+                let _ = stream.read(&mut [0; 1]);
+            });
+            let dns =
+                scope.spawn(|| resolver::answer(&resolver, host, &[Ipv4Addr::LOCALHOST.into()]));
+            let url = format!("wss://{host}:{port}/");
+            code(
+                rt.ws_connect(&url, 3_000, WSS, run(&mut || Ok(()))),
+                "HTTP_TLS_FAILED",
+            );
+            peer.join().unwrap();
+            dns.join().unwrap();
+        });
+    }
+}
+
+#[test]
+fn websocket_wss_peer_close_drains_tls_and_rejects_truncated_notify() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    limits::reset_client_rate();
+
+    // 对端先发 Close：客户端应答并交付一次，随后完成双向 close_notify。
+    {
+        let before = limits::snapshot();
+        let server = listener();
+        let resolver = resolver::socket();
+        let port = server.local_addr().unwrap().port();
+        let mut rt = HttpRuntime::new(
+            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::default(),
+        );
+        rt.resolver_server = Some(resolver.local_addr().unwrap());
+        rt.tls_roots = Some(tls_peer::roots());
+        thread::scope(|scope| {
+            let peer = scope.spawn(|| {
+                let socket = checked_accept(&server);
+                let config = tls_peer::configuration(false, protocol::ALPN.as_bytes());
+                let mut stream = StreamOwned::new(ServerConnection::new(config).unwrap(), socket);
+                tls_upgrade(&mut stream);
+                tls_server_frame(&mut stream, 8, &[0x03, 0xe8, b'b', b'y', b'e']);
+                assert_eq!(
+                    tls_masked(&mut stream),
+                    (8, vec![0x03, 0xe8, b'b', b'y', b'e'])
+                );
+                stream.conn.send_close_notify();
+                stream.flush().unwrap();
+                assert_eq!(stream.read(&mut [0]).unwrap(), 0);
+            });
+            let dns = scope.spawn(|| {
+                resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()])
+            });
+            let url = format!("wss://{}:{port}/echo", tls_peer::NAME);
+            let client = rt
+                .ws_connect(&url, 3_000, WSS, run(&mut || Ok(())))
+                .unwrap();
+            event_with_mask(&rt, client, b"\x08\x03\xe8bye", WSS);
+            code(
+                call_with_mask(&rt, client, WsAction::Receive, WSS),
+                "X06-RUNTIME-025",
+            );
+            peer.join().unwrap();
+            dns.join().unwrap();
+        });
+        assert_eq!(limits::snapshot(), before);
+    }
+
+    // 对端只发 Close 并半关闭 TCP，不给 close_notify：交付失败并清退。
+    {
+        let before = limits::snapshot();
+        let server = listener();
+        let resolver = resolver::socket();
+        let port = server.local_addr().unwrap().port();
+        let mut rt = HttpRuntime::new(
+            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::default(),
+        );
+        rt.resolver_server = Some(resolver.local_addr().unwrap());
+        rt.tls_roots = Some(tls_peer::roots());
+        thread::scope(|scope| {
+            let peer = scope.spawn(|| {
+                let socket = checked_accept(&server);
+                let config = tls_peer::configuration(false, protocol::ALPN.as_bytes());
+                let mut stream = StreamOwned::new(ServerConnection::new(config).unwrap(), socket);
+                tls_upgrade(&mut stream);
+                tls_server_frame(&mut stream, 8, &1000u16.to_be_bytes());
+                assert_eq!(tls_masked(&mut stream), (8, 1000u16.to_be_bytes().to_vec()));
+                stream.sock.shutdown(std::net::Shutdown::Write).unwrap();
+                let _ = stream.read(&mut [0; 64]);
+            });
+            let dns = scope.spawn(|| {
+                resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()])
+            });
+            let url = format!("wss://{}:{port}/echo", tls_peer::NAME);
+            let client = rt
+                .ws_connect(&url, 3_000, WSS, run(&mut || Ok(())))
+                .unwrap();
+            code(
+                call_with_mask(&rt, client, WsAction::Receive, WSS),
+                "HTTP_TLS_FAILED",
+            );
+            peer.join().unwrap();
+            dns.join().unwrap();
+        });
+        assert_eq!(limits::snapshot(), before);
+    }
+}
+
+#[test]
+fn websocket_wss_timeout_cancel_and_no_plaintext_downgrade() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    limits::reset_client_rate();
+
+    // 明文 101 不能被当作 WSS 响应，也不能触发 ws:// 重试。
+    {
+        let server = listener();
+        let resolver = resolver::socket();
+        let port = server.local_addr().unwrap().port();
+        let mut rt = HttpRuntime::new(
+            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::default(),
+        );
+        rt.resolver_server = Some(resolver.local_addr().unwrap());
+        rt.tls_roots = Some(tls_peer::roots());
+        thread::scope(|scope| {
+            let peer = scope.spawn(|| {
+                let mut stream = checked_accept(&server);
+                stream
+                    .write_all(
+                        b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n",
+                    )
+                    .unwrap();
+                let _ = stream.read(&mut [0; 1]);
+            });
+            let dns = scope.spawn(|| {
+                resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()])
+            });
+            let url = format!("wss://{}:{port}/", tls_peer::NAME);
+            code(
+                rt.ws_connect(&url, 3_000, WSS, run(&mut || Ok(()))),
+                "HTTP_TLS_FAILED",
+            );
+            peer.join().unwrap();
+            dns.join().unwrap();
+        });
+    }
+
+    // TLS 握手无进度受同一个总期限约束。
+    {
+        let server = listener();
+        let resolver = resolver::socket();
+        let port = server.local_addr().unwrap().port();
+        let mut rt = HttpRuntime::new(
+            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::default(),
+        );
+        rt.resolver_server = Some(resolver.local_addr().unwrap());
+        rt.tls_roots = Some(tls_peer::roots());
+        thread::scope(|scope| {
+            let peer = scope.spawn(|| {
+                let _stream = checked_accept(&server);
+                thread::sleep(Duration::from_millis(300));
+            });
+            let dns = scope.spawn(|| {
+                resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()])
+            });
+            let url = format!("wss://{}:{port}/", tls_peer::NAME);
+            code(
+                rt.ws_connect(&url, 100, WSS, run(&mut || Ok(()))),
+                "HTTP_TIMEOUT",
+            );
+            peer.join().unwrap();
+            dns.join().unwrap();
+        });
+    }
+
+    // 真实取消通过 Wait 唤醒 TLS 读取，不启动迟到的 Upgrade。
+    {
+        let server = listener();
+        let resolver = resolver::socket();
+        let port = server.local_addr().unwrap().port();
+        let mut rt = HttpRuntime::new(
+            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::default(),
+        );
+        rt.resolver_server = Some(resolver.local_addr().unwrap());
+        rt.tls_roots = Some(tls_peer::roots());
+        let token = RuntimeCancellation::default();
+        let accepted = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        thread::scope(|scope| {
+            let accepted_by_peer = Arc::clone(&accepted);
+            let peer = scope.spawn(move || {
+                let _stream = checked_accept(&server);
+                accepted_by_peer.store(true, std::sync::atomic::Ordering::Release);
+                thread::sleep(Duration::from_millis(300));
+            });
+            let dns = scope.spawn(|| {
+                resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()])
+            });
+            let accepted_by_cancel = Arc::clone(&accepted);
+            let token_for_cancel = &token;
+            let cancel = scope.spawn(move || {
+                while !accepted_by_cancel.load(std::sync::atomic::Ordering::Acquire) {
+                    thread::sleep(Duration::from_millis(2));
+                }
+                thread::sleep(Duration::from_millis(20));
+                token_for_cancel.cancel();
+            });
+            let mut checkpoint = || {
+                if token.is_cancelled() {
+                    Err("WSS_CANCEL")
+                } else {
+                    Ok(())
+                }
+            };
+            let url = format!("wss://{}:{port}/", tls_peer::NAME);
+            let run = Run {
+                checkpoint: &mut checkpoint,
+                deadline: None,
+                wake: Some(&token),
+                prepare: None,
+                handlers: None,
+            };
+            code(rt.ws_connect(&url, 3_000, WSS, run), "WSS_CANCEL");
+            cancel.join().unwrap();
+            peer.join().unwrap();
+            dns.join().unwrap();
+        });
+    }
 }
 
 #[test]
@@ -206,14 +622,32 @@ fn websocket_preflight_bad_accept() {
             CAPABILITY,
         );
     }
+    for mask in [0, NET, NET | CAPABILITY_CRYPTO, 0xff] {
+        code(
+            rt.ws_connect("wss://server.xiao.test/", 1_000, mask, run(&mut || Ok(()))),
+            CAPABILITY,
+        );
+    }
     for (url, expected) in [
-        ("wss://example.invalid/", UNSUPPORTED),
-        ("WsS://example.invalid/", UNSUPPORTED),
+        ("wss://127.0.0.1/", INVALID),
+        ("wss://[::1]/", INVALID),
+        ("wss://name:secret@server.xiao.test/", INVALID),
+        ("wss://server.xiao.test:0443/", INVALID),
+        ("WsS://127.0.0.1/", INVALID),
+        ("WSS://server.xiao.test/", INVALID),
         ("ws://name:secret@host/", INVALID),
         ("ws://host/#fragment", INVALID),
         ("ws://0.0.0.0/", "HTTP_TARGET_DENIED"),
     ] {
-        code(rt.ws_connect(url, 1_000, WS, run(&mut || Ok(()))), expected);
+        let mask = if url.to_ascii_lowercase().starts_with("wss://") {
+            WSS
+        } else {
+            WS
+        };
+        code(
+            rt.ws_connect(url, 1_000, mask, run(&mut || Ok(()))),
+            expected,
+        );
     }
     assert_eq!(EVENTS.get(), observed);
     with_peer(

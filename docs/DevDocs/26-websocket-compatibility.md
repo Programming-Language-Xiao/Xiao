@@ -7,18 +7,18 @@
 公开签名以 [stdlib/websocket.xiao](../../stdlib/websocket.xiao) 为准，见[双导入教程](../UseDocs/library/websocket.md)。只有 `std.websocket`、`stdlib.websocket` 两种标准导入身份，不增加内建短名或普通包依赖。`receive` 一次返回一个 `[int]` 事件，首元素为 1/2/8/9/10，后接载荷。无字符串隐式转码、无依赖宿主回调的后台事件。
 
 - 复用 `HttpClient` 的静态限制、TAC 表示及 ABI 值槽。`Token::Websocket` 与普通 `Token::Client` 运行时互斥，误用为 `X06-RUNTIME-002`。同一代别名共享状态；跨线程和 VM transfer 拒绝 `X06-RUNTIME-010`，异请求或已关闭为 `X06-RUNTIME-025`。不允许容器、闭包捕获、日志或比较。单线程同步调用，检查点可重入但不能在同一连接重叠操作（`HTTP_STATE`）。
-- 私有 intrinsic 256 到 261 依次为 `connect`、`send_text`、`send_binary`、`ping`、`receive`、`close`。与数据库驱动合流后使用 Runtime ABI 1.26 和生成器 34。旧 HTTP 的 ABI 1.25／生成器 33 兼容门槛、B8 声明和标签、错误码、限额及标准库接口版本 1 沿用原约定。HTTP 组件导出 `xiao_runtime_http_websocket_v1_*` 六项，见独立[声明](../../core/rust/crates/xiao-runtime-abi/src/websocket_v1.rs)。各入口借读输入，独立拥有输出，末参为 `u64` 掩码，失败保留旧槽。组件归档门禁分别核对 19 个 B8 符号与 6 个 v1 符号。
+- 私有 intrinsic 256 到 261 依次为 `connect`、`send_text`、`send_binary`、`ping`、`receive`、`close`。与数据库驱动合流后使用 Runtime ABI 1.26 和生成器 35。旧 HTTP 的 ABI 1.25／生成器 33 兼容门槛、B8 声明和标签、错误码、限额及标准库接口版本 1 沿用原约定。HTTP 组件导出 `xiao_runtime_http_websocket_v1_*` 六项，见独立[声明](../../core/rust/crates/xiao-runtime-abi/src/websocket_v1.rs)。各入口借读输入，独立拥有输出，末参为 `u64` 掩码，失败保留旧槽。组件归档门禁分别核对 19 个 B8 符号与 6 个 v1 符号。
 - LLVM 选用 HTTP 组件。`.xiaoc`、`.xar` 沿用既有编码、可达调用能力并集与依赖指纹检查。声明、源码树及锁文件的更新会刷新指纹，旧的带指纹产物可能需要重建。原生链接需要实际使用的 v1 符号。
 
 ## 安全与传输
 
-B8 明文请求只需网络，HTTPS 使用 B7 客户端、固定根、认证主机名和 HTTP/1.1 ALPN，另需时钟和取熵。B7 绝对会话期限和 `close_notify` 不能被 WS 长连接绕过。首版 `wss://` 在宿主 I/O 前拒绝 `HTTP_UNSUPPORTED`，不降级、不引入其他 TLS 栈。后续 WSS 需单独设计三位授权、TLS 期限与双层关闭。暂不支持服务端、发布订阅、代理、重定向、子协议、压缩、凭据或自定义头。
+B8 明文请求只需网络，HTTPS 和本批 WSS 均复用 B7 客户端、固定 Mozilla 根、SNI/认证主机名校验和 HTTP/1.1 ALPN，并按 B7 规则追加时钟和取熵能力。B7 绝对会话期限和 `close_notify` 不能被 WS 长连接绕过。WSS 只接受小写 `wss://`，不能回退为明文或引入其他 TLS 栈。服务端、发布订阅、代理、重定向、子协议、压缩、凭据和自定义头仍不支持。
 
-六项均在宿主 I/O 前检查 `network`（`0x008`）和 `crypto`（`0x100`），缺位返回 `X06-RUNTIME-026`，不解析 DNS、创建 socket 或取熵。默认 `0x7f` 和 CLI `--allow-environment` 的 `0xff` 都缺 `crypto`。可通过合流工具链的 CLI `--allow-crypto` 或宿主运行选项显式授权。接收、关闭也可能发送掩码控制帧。B7 系统熵槽和保护预约只在取熵期间使用。运行时诊断仅给固定身份，不插入 URL、请求头、随机数、负载、关闭原因或底层错误文本。明文不保证机密性或对端身份。调用方应自行限制可信目标和网络出口，不能把 `network` 当成仅回环授权。
+六项均在宿主 I/O 前检查能力。`ws://` 要求 `network`（`0x008`）和 `crypto`（`0x100`），`wss://` 追加 B7 的 `clock`（`0x002`），缺位均返回 `X06-RUNTIME-026`，不解析 DNS、创建 socket 或取熵。默认 `0x7f` 和 CLI `--allow-environment` 的 `0xff` 都缺 `crypto`，显式 WSS 还需提供 `clock`。接收、关闭也可能发送掩码控制帧。B7 系统熵槽和保护预约只在取熵期间使用。运行时诊断仅给固定身份，不插入 URL、请求头、随机数、负载、关闭原因或底层错误文本。`ws://` 不保证机密性或对端身份。调用方应自行限制可信目标和网络出口，不能把 `network` 当成仅回环授权。
 
 按 [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) 第 4 到 8 节实现受限客户端：
 
-1. 仅小写 `ws://`，默认端口 80，使用 B8 主机、路径、查询、地址策略、可取消 c-ares 和数值 peer 校验。URL 至多 4096 字节，禁止 userinfo、片段和非法转义。空路径按 `/` 发送，空查询省略分隔符。DNS 返回至多 16 条记录，最多尝试两个地址。同一进程按解析后的 IP 串行握手，域名别名和不同端口共用预约。
+1. 仅小写 `ws://` 或 `wss://`。明文默认端口 80，WSS 默认端口 443。两者共用 B8 主机、路径、查询、地址策略、可取消 c-ares 和数值 peer 校验，WSS 拒绝裸 IP，不提供证书校验例外。URL 至多 4096 字节，禁止 userinfo、片段和非法转义。空路径按 `/` 发送，空查询省略分隔符。DNS 返回至多 16 条记录，最多尝试两个地址。同一进程按解析后的 IP 串行握手，域名别名和不同端口共用预约。
 2. `GET`、`Host`、版本 13、新鲜 16 字节随机 Key 的标准 Base64。用 `httparse` 校验 CRLF 限定的 HTTP/1.1 101，限制 16 KiB 头、64 字段、4 KiB 字段行。只收唯一 Upgrade、Connection（Upgrade，可伴 keep-alive）及正确且唯一的 Accept。拒绝消息定界、主动协商扩展或子协议；保留同次读取的首帧字节。SHA-1 仅计算公开 Key 文本与协议 GUID 的挑战响应，不能认证服务器，不开放摘要 API。
 3. 每帧重新取 4 字节掩码，含空载荷和自动应答；服务端掩码、非最短长度、保留位或操作码、乱序续帧、非法控制帧和关闭状态均拒绝。数据帧至多 65536 字节，消息至多 131072 字节且至多 1024 帧，先判断再扩展缓冲；跨分片校验完整 UTF-8。控制帧须 FIN 且至多 125 字节。Ping 自动应答并交付，中途控制帧不丢失分片。已升级的协议、编码和超限错误在剩余期限内尽力通知 1002、1007、1009，不等待回包。
 
@@ -26,9 +26,9 @@ B8 明文请求只需网络，HTTPS 使用 B7 客户端、固定根、认证主�
 
 WebSocket 独占 TCP，建连前回收 HTTP 池中的过期连接。连接整个生命周期占进程 client 槽、一个 TCP 预约、规范主机连接预约和 768 KiB 工作预算。与 HTTP 共享 16 client、每主机 4 连接、64 socket、单请求 16 MiB/进程 128 MiB 及每秒每主机 32/全局 128 建连入场窗。活动交换槽只在握手和各次收发期间持有，独立的结果及字节副本另预约。测试重置速率窗只在 `cfg(test)` 和共用测试锁下调用。无常驻线程或空闲保活；应用应显式关闭。
 
-每次调用 1 到 30000 ms 单调绝对期限，不随分片续期。握手阶段 DNS 2 s、连接含串行等待 3 s、写 5 s、读头 3 s。握手读写另受无进度 1 s 限制。消息等待只服从本次总期限、根与停机期限。复用 B8 非阻塞 poll、最长 5 ms 检查间隔及取消唤醒。主动关闭发 1000 后在最多 2 s 内等对端。`receive` 收到有效 Close 则应答、释放 TCP 并交付一次。重复关闭幂等。排空阶段停止新建与新交换，已有操作受排空期限约束。空闲连接由显式关闭、末引用释放或请求析构回收，后两者不等待对端。
+每次调用 1 到 30000 ms 单调绝对期限，不随分片续期。WSS 连接还有 30 秒绝对会话期限，不能由后续调用续期。握手阶段 DNS 2 s、连接含串行等待 3 s、TLS 5 s、写 5 s、读头 3 s。握手读写另受无进度 1 s 限制。消息等待只服从本次总期限、根、停机和连接期限。复用 B8 非阻塞 poll、最长 5 ms 检查间隔及取消唤醒。主动关闭发 1000 后在最多 2 s 内等对端，随后 WSS 发送 TLS `close_notify` 并验证对端通知。`receive` 收到有效 Close 则应答、释放 TCP 并交付一次。重复关闭幂等。排空阶段停止新建与新交换，已有操作受排空期限约束。空闲连接由显式关闭、末引用释放或请求析构回收，后两者不等待对端。
 
-输入错误 `HTTP_INVALID_INPUT`、发送预检超限 `HTTP_LIMIT_EXCEEDED` 或缺位不消费连接。协议错误 `HTTP_PROTOCOL`、超时 `HTTP_TIMEOUT`、未完成关闭即 EOF `HTTP_IO_FAILED`、接收超限、取熵失败和运行中断均清退，不复用半帧或重发。沿用 `HTTP_TARGET_DENIED`、`HTTP_DNS_FAILED`、`HTTP_CONNECT_FAILED`、`HTTP_RATE_LIMITED`、`HTTP_UNSUPPORTED_PLATFORM`、`CRYPTO_LIMIT_EXCEEDED` 和 `CSPRNG_ENTROPY_FAILED` 等现有身份。根取消、期限及子任务取消保留 `X09-DRIVER-001`、`X09-DRIVER-002`、`X06-RUNTIME-027`。
+输入错误 `HTTP_INVALID_INPUT`、发送预检超限 `HTTP_LIMIT_EXCEEDED` 或缺位不消费连接。协议错误 `HTTP_PROTOCOL`、超时 `HTTP_TIMEOUT`、未完成关闭即 EOF（明文为 `HTTP_IO_FAILED`，WSS 缺少 `close_notify` 的干净 EOF 为 `HTTP_TLS_FAILED`）、接收超限、取熵失败和运行中断均清退，不复用半帧或重发。沿用 `HTTP_TARGET_DENIED`、`HTTP_DNS_FAILED`、`HTTP_CONNECT_FAILED`、`HTTP_RATE_LIMITED`、`HTTP_UNSUPPORTED_PLATFORM`、`CRYPTO_LIMIT_EXCEEDED` 和 `CSPRNG_ENTROPY_FAILED` 等现有身份。根取消、期限及子任务取消保留 `X09-DRIVER-001`、`X09-DRIVER-002`、`X06-RUNTIME-027`。
 
 ## 依赖取舍
 
@@ -75,4 +75,4 @@ $env:XIAO_LLC = (Get-Command llc).Source
 cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --test 26_websocket websocket_native_golden -- --ignored --exact
 ```
 
-首版 `not_run` 项包括 Linux 和 macOS 的归档与原生运行、全量工作区回归、B8 压力门禁、同机基线体积与性能对比、协议模糊测试、更多对端互操作和依赖公告复扫。WSS 接入需单独验证 B7 信任策略、会话期限和关闭序列。
+首版 `not_run` 项包括 Linux 和 macOS 的归档与原生运行、全量工作区回归、B8 压力门禁、同机基线体积与性能对比、协议模糊测试、更多对端互操作和依赖公告复扫。WSS 回环验证已覆盖 B7 信任策略、握手期限与关闭序列；30 秒绝对会话期限由代码审阅核对，未做 30 秒实睡测试。真实外网和跨平台仍未验证。

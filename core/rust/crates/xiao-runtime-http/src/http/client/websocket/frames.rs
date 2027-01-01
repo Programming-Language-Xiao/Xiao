@@ -1,6 +1,6 @@
 //! RFC 6455 §5–8。先校验方向、最短长度与累计长度，再读入载荷。
 
-use super::{Budget, Error, Socket, Wait, host, protocol, random};
+use super::{Budget, Error, Socket, Wait, protocol, random};
 use xiao_runtime::component_support::values::{CHECKPOINT_BYTES, Failure, Result};
 
 /// 单个数据帧的载荷上限。
@@ -15,7 +15,7 @@ const FRAGMENTS: usize = 1024;
 impl Socket {
     /// 按帧上限拆分消息，每帧使用新的客户端掩码。
     pub(super) fn send<C>(
-        &self,
+        &mut self,
         opcode: u8,
         payload: &[u8],
         mask: u64,
@@ -46,13 +46,14 @@ impl Socket {
                 }
             };
             head[offset..offset + 4].copy_from_slice(&key);
-            host::write(&self.stream, &head[..offset + 4], wait, budget)?;
+            self.stream.write(&head[..offset + 4], &[], wait, budget)?;
             let mut masked = [0; CHECKPOINT_BYTES];
             for (chunk, bytes) in part.chunks(CHECKPOINT_BYTES).enumerate() {
                 for (i, &byte) in bytes.iter().enumerate() {
                     masked[i] = byte ^ key[(chunk * CHECKPOINT_BYTES + i) % 4];
                 }
-                host::write(&self.stream, &masked[..bytes.len()], wait, budget)?;
+                self.stream
+                    .write(&masked[..bytes.len()], &[], wait, budget)?;
             }
             if tail.is_empty() {
                 return Ok(());
@@ -75,7 +76,7 @@ impl Socket {
         out = &mut out[n..];
         while !out.is_empty() {
             let size = out.len().min(protocol::IO_STEP);
-            let n = host::read(&self.stream, &mut out[..size], wait, budget, false)?;
+            let n = self.stream.read(&mut out[..size], wait, budget)?;
             if n == 0 {
                 return Err(Error::Io.into());
             }
@@ -105,7 +106,7 @@ impl Socket {
         budget: &mut Budget<'_, C>,
     ) -> Result<&'a [u8], C> {
         // RFC 6455 §7.1.7：已升级时尽力通知一次；不等待回包，不掩盖控制中断。
-        let reject = |socket: &Self, code: u16, budget: &mut Budget<'_, C>| {
+        let reject = |socket: &mut Self, code: u16, budget: &mut Budget<'_, C>| {
             if !closing
                 && let Err(Failure::Interrupted(reason)) =
                     socket.send(8, &code.to_be_bytes(), mask, wait, budget)
