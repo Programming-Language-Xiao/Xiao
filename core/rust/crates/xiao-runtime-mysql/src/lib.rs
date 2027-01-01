@@ -1,24 +1,12 @@
 //! Synchronous, explicitly authorized MySQL Classic Protocol subset.
 /// Shared database authorization context, classified errors, operation results and owned scalar values.
-pub use xiao_runtime_db::{DbContext, Error, Result, Value};
+pub use xiao_runtime_db::{DbContext, DbHost, DbRequest, Error, Result, Value};
 
 /// Absolute operation deadline for the host's pinned-peer connector.
 pub type Budget<'a> = xiao_runtime_db::Budget<'a, Error>;
 
 /// Detached row set with MySQL column metadata kept in ordinal order.
 type Rows = xiao_runtime_db::RowSet<Column>;
-
-/// Start a bounded operation after the host checkpoint succeeds.
-fn timed_budget<'a>(
-    ms: i64,
-    max: i64,
-    check: &'a mut dyn FnMut() -> Result<()>,
-) -> Result<Budget<'a>> {
-    check()?;
-    let mut budget = Budget::new(check);
-    budget.start(ms, max, Error::InvalidOption)?;
-    Ok(budget)
-}
 
 /// Result metadata in ordinal order, retaining duplicate names.
 #[derive(PartialEq)]
@@ -54,6 +42,10 @@ mod codec;
 mod context;
 /// Request-scoped MySQL context shared by VM and native intrinsic callers.
 pub use context::MysqlContext;
+/// Rust host adapters for named MySQL pools and same-request attachments.
+mod pool;
+/// Thread-local handles for named pool creators and same-request attachments.
+pub use pool::{MysqlPool, MysqlPoolProxy};
 /// Host profile validation and request-thread credential handoff.
 mod profile;
 /// Connection, transaction and prepared-statement lifetimes.

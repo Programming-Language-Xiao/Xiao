@@ -43,6 +43,20 @@ impl Run {
         abi_data::checkpoint(self.0.as_deref())
     }
 
+    /// Attach a classified secondary diagnostic to an already reported interruption.
+    pub fn suppress_on_interruption(&self, error: RuntimeError) {
+        PENDING_ERROR.with_borrow_mut(|pending| match pending {
+            Some(PendingError::Recoverable(primary)) => primary.push_suppressed(error),
+            Some(PendingError::Fatal(primary)) => primary.push_suppressed(FatalError::new(
+                FatalKind::Internal,
+                error.code(),
+                error.message_id(),
+                error.message(),
+            )),
+            None => (),
+        });
+    }
+
     /// Obtain or publish sendable state shared by every task of this controlled entry.
     pub fn shared_request<T: Any + Send + Sync>(
         &self,

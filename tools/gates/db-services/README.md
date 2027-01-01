@@ -24,4 +24,15 @@ bun run db:services down
 
 GitHub Actions 独立 Linux 作业按 DB 相关路径在 PR 和 `main` 推送时触发，也支持手动触发。作业复用 Compose 中的固定镜像摘要和上面的宿主 smoke，验证命令限时 6 分钟，失败或取消后另有 `down` 兜底步骤。[DB 服务工作流](../../../.github/workflows/db-services.yml)
 
-`verify --` 为子命令设置 `XIAO_DB_POSTGRES_DSN`、`XIAO_DB_MYSQL_DSN` 和 `XIAO_DB_REDIS_DSN`。当前 smoke 从宿主执行两条 `SELECT 1` 和一个 RESP2 `PING`。Xiao 真服务测试合入后可在同一入口运行，SQL TLS 测试使用调用方提供的 CA 文件和证书主机名。[镜像标签与摘要、连接变量、诊断和实测记录](../../../docs/DevDocs/27-db-services.md)
+`verify --` 为子命令设置 `XIAO_DB_POSTGRES_DSN`、`XIAO_DB_MYSQL_DSN` 和 `XIAO_DB_REDIS_DSN`。当前 smoke 从宿主执行两条 `SELECT 1` 和一个 RESP2 `PING`。Xiao 真服务测试可在同一入口运行。SQL TLS 测试可使用调用方提供的 CA 文件和证书主机名。
+
+## MySQL 真库 TLS 用例
+
+为 `verify --` 设置 `XIAO_DB_MYSQL_TLS=1`。夹具在 MySQL 容器内以临时 CA 签发带 `mysql.xiao.test` SAN 的证书，重载 TLS，建立专用的 `caching_sha2_password` 合成账号和 InnoDB 测试表。私钥留在容器卷，子命令在收到上述三个 DSN 的同时，通过 `XIAO_DB_MYSQL_FIXTURE_CA` 收到 Base64 编码的 CA 证书。该用例固定从宿主回环 `127.0.0.1:13306` 连接并验证证书名称。
+
+```powershell
+$env:XIAO_DB_MYSQL_TLS = '1'
+bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-runtime-mysql --all-features real_mysql_84_tls_pool -- --ignored --test-threads=1
+```
+
+[镜像标签与摘要、镜像站用法、连接变量、CI 配置、诊断和实测记录](../../../docs/DevDocs/27-db-services.md)

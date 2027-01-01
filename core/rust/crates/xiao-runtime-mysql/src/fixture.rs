@@ -43,6 +43,7 @@ pub(crate) enum Mode {
     Reject,
     LoseCommit,
     TruncatedCommit,
+    MalformedWrite,
     Stall,
     Oversize,
     Rows,
@@ -309,6 +310,12 @@ fn serve(tcp: TcpStream, mode: Mode) {
                     }
                     send(&mut s, 5, &[254, 0, 0, status, 0]);
                 } else {
+                    if mode == Mode::MalformedWrite {
+                        // The execute packet arrived, but the reply cannot confirm its terminal state.
+                        send(&mut s, 1, &[0, 1, 42, 0, 0, 0, 0]);
+                        assert!(!matches!(s.read(&mut [0]), Ok(1)));
+                        return;
+                    }
                     send(&mut s, 1, &[0, 1, 42, status, 0, 0, 0]);
                 }
             }

@@ -96,6 +96,50 @@ async function check(signal) {
   console.log(`Host TCP => ${addresses.join(', ')}`);
 }
 
+async function mysqlEvidence(signal) {
+  // Use only the worktree's initialized volume. The private key never leaves the container.
+  const certificate = (await compose(['exec', '-T', '--user', 'mysql', 'mysql', 'sh', '-ec', String.raw`
+    cd /var/lib/mysql
+    umask 077
+    stage=$(mktemp -d ./xiao-mysql-tls.XXXXXX)
+    trap 'rm -rf -- "$stage"' EXIT
+    printf '%s\n' 'subjectAltName=DNS:mysql.xiao.test' 'extendedKeyUsage=serverAuth' > "$stage/extensions"
+    openssl req -new -newkey rsa:2048 -nodes -subj /CN=mysql.xiao.test \
+      -keyout "$stage/server-key.pem" -out "$stage/server.csr" 2>/dev/null
+    openssl x509 -req -in "$stage/server.csr" -CA ca.pem -CAkey ca-key.pem \
+      -CAserial "$stage/serial" -CAcreateserial -days 1 -sha256 -extfile "$stage/extensions" \
+      -out "$stage/server-cert.pem" 2>/dev/null
+    mv "$stage/server-key.pem" server-key.pem
+    mv "$stage/server-cert.pem" server-cert.pem
+    openssl x509 -in ca.pem -outform DER | base64 -w0
+  `], { capture: true, signal })).replace(/\0+$/u, '').trim();
+  if (!/^[A-Za-z0-9+/]+={0,2}$/u.test(certificate)) throw new Error('Invalid MySQL fixture certificate output');
+
+  await compose(['exec', '-T', 'mysql', 'sh', '-ec', String.raw`
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --no-defaults --protocol=SOCKET -u root "$MYSQL_DATABASE" <<'SQL'
+    ALTER INSTANCE RELOAD TLS;
+    CREATE TABLE IF NOT EXISTS mysql_items (
+      id INT PRIMARY KEY, label VARCHAR(100) CHARACTER SET utf8mb4, payload MEDIUMBLOB
+    ) ENGINE=InnoDB;
+    CREATE TABLE IF NOT EXISTS mysql_limits (id INT PRIMARY KEY) ENGINE=InnoDB;
+    CREATE TABLE IF NOT EXISTS mysql_blobs (id INT PRIMARY KEY, payload MEDIUMBLOB) ENGINE=InnoDB;
+    TRUNCATE mysql_items;
+    INSERT INTO mysql_items VALUES (1, 'fixture', X'00FF');
+    TRUNCATE mysql_limits;
+    SET SESSION cte_max_recursion_depth = 1030;
+    INSERT INTO mysql_limits (id) WITH RECURSIVE seq AS (
+      SELECT 1 AS id UNION ALL SELECT id + 1 FROM seq WHERE id < 1025
+    ) SELECT id FROM seq;
+    TRUNCATE mysql_blobs;
+    INSERT INTO mysql_blobs VALUES (1, REPEAT('a', 262143)), (2, REPEAT('b', 262144)), (3, REPEAT('c', 262145));
+    DROP USER IF EXISTS 'xiao_mysql_tls'@'%';
+    CREATE USER 'xiao_mysql_tls'@'%' IDENTIFIED WITH caching_sha2_password BY 'xiao_mysql_tls_fixture_password' REQUIRE SSL;
+    GRANT SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES ON xiao_fixture.* TO 'xiao_mysql_tls'@'%';
+    SQL
+  `.replace(/^    /gmu, '')], { signal });
+  return { XIAO_DB_MYSQL_FIXTURE_CA: certificate };
+}
+
 async function main(args) {
   const [action = 'verify', ...options] = args;
   const keep = action === 'verify' && options[0] === '--keep';
@@ -124,7 +168,9 @@ async function main(args) {
     });
     await check(controller.signal);
     if (command.length) {
-      await run(command, { env: { ...process.env, ...fixtureEnv }, signal: controller.signal });
+      const { signal } = controller;
+      const mysqlEnv = process.env.XIAO_DB_MYSQL_TLS === '1' ? await mysqlEvidence(signal) : {};
+      await run(command, { env: { ...process.env, ...fixtureEnv, ...mysqlEnv }, signal });
     }
     controller.signal.throwIfAborted();
     passed = true;

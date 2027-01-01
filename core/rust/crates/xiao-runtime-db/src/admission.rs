@@ -127,8 +127,8 @@ impl<'a, E: From<Error>> Budget<'a, E> {
         self.timed = true;
     }
 
-    /// Borrow the host checkpoint and timing state for a single pool callback.
-    pub(super) fn during_lease(&mut self, lease: LeaseControl) -> Budget<'_, E> {
+    /// Borrow the host checkpoint and timing state for an operation on a pool lease.
+    pub fn during_lease(&mut self, lease: LeaseControl) -> Budget<'_, E> {
         Budget {
             check_host: self.check_host,
             end: self.end,
