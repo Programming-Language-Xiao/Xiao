@@ -9,6 +9,11 @@ const projectPath = process.platform === 'win32' ? directory.toLowerCase() : dir
 const project = 'xiao-27-db-services-' + createHash('sha256').update(projectPath).digest('hex').slice(0, 12);
 const composeFile = join(directory, 'docker-compose.yml');
 const usage = 'Usage: bun run db:services [up | check | down | verify [--keep] [-- command [args...]]]';
+const fixtureEnv = {
+  XIAO_DB_POSTGRES_DSN: 'postgresql://xiao_fixture:xiao_pg_fixture_password@127.0.0.1:15432/xiao_fixture',
+  XIAO_DB_MYSQL_DSN: 'mysql://xiao_fixture:xiao_mysql_fixture_password@127.0.0.1:13306/xiao_fixture',
+  XIAO_DB_REDIS_DSN: 'redis://127.0.0.1:16379/0',
+};
 
 async function run(argv, { capture = false, env, signal } = {}) {
   signal?.throwIfAborted();
@@ -118,13 +123,16 @@ async function main(args) {
       signal: controller.signal,
     });
     await check(controller.signal);
-    if (command.length) await run(command, { signal: controller.signal });
+    if (command.length) {
+      await run(command, { env: { ...process.env, ...fixtureEnv }, signal: controller.signal });
+    }
     controller.signal.throwIfAborted();
     passed = true;
   } catch (error) {
     console.error(error);
     process.exitCode = 1;
-    await compose(['logs', '--no-color', '--tail', '80']).catch(console.error);
+    await compose(['logs', '--no-color', '--tail', '80'], { signal: AbortSignal.timeout(10_000) })
+      .catch(console.error);
   } finally {
     try {
       if (!passed || (action === 'verify' && !keep)) await compose(['down', '--volumes']);
