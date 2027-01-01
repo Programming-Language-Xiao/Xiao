@@ -2,7 +2,7 @@
 use crate::{Budget, Error, Result};
 use std::cell::RefCell;
 use std::net::{IpAddr, SocketAddr, TcpStream};
-use xiao_runtime_db::{NetworkProfile, valid_identifier};
+use xiao_runtime_db::{Endpoint, NetworkProfile, PoolTarget, valid_identifier};
 use zeroize::Zeroizing;
 
 /// One-shot provider returning an owned, zeroizing credential buffer.
@@ -14,8 +14,12 @@ pub struct Profile {
     pub(crate) target: NetworkProfile<PasswordProvider>,
     pub(crate) dial: fn(SocketAddr, &mut Budget<'_>) -> Result<TcpStream>,
     pub(crate) legacy: bool,
+    credential_generation: u64,
+    tls_policy: u64,
     #[cfg(any(test, feature = "mysql-evidence"))]
     pub(crate) test_root: Option<rustls::RootCertStore>,
+    #[cfg(any(test, feature = "mysql-evidence"))]
+    pub(crate) test_wall_ms: Option<i64>,
 }
 
 impl Profile {
@@ -54,9 +58,47 @@ impl Profile {
             },
             dial,
             legacy: false,
+            credential_generation: 0,
+            tls_policy: 0,
             #[cfg(any(test, feature = "mysql-evidence"))]
             test_root: None,
+            #[cfg(any(test, feature = "mysql-evidence"))]
+            test_wall_ms: None,
         })
+    }
+
+    /// Identify the current credential and TLS policies without including secret material.
+    /// Drain the old pool before registering its replacement on rotation.
+    pub fn with_generations(mut self, credential: u64, tls: u64) -> Self {
+        self.credential_generation = credential;
+        self.tls_policy = tls;
+        self
+    }
+
+    /// Canonical target shared by direct and pooled admission.
+    pub(crate) fn endpoint(&self) -> Result<Endpoint> {
+        Endpoint::new(&self.target.host, self.target.peer.port())
+    }
+
+    /// Combine the verified peer and policy generations into the public pool identity.
+    pub(crate) fn pool_target(&self) -> Result<PoolTarget> {
+        Ok(PoolTarget::Network {
+            endpoint: self.endpoint()?,
+            database: self.target.database.as_str().into(),
+            user: self.target.user.as_str().into(),
+            credential_generation: self.credential_generation,
+            tls_policy: self.tls_policy,
+            peer: self.target.peer,
+        })
+    }
+
+    /// Keep explicit legacy authentication and fixture trust separate from the default policy.
+    pub(crate) fn auth_policy(&self) -> u8 {
+        #[cfg(any(test, feature = "mysql-evidence"))]
+        if self.test_root.is_some() {
+            return 2 + u8::from(self.legacy);
+        }
+        u8::from(self.legacy)
     }
 
     /// Explicit, TLS-only opt-in. Never selected by server preference.
@@ -91,7 +133,10 @@ impl Profile {
                 .map_err(|_| Error::Connect)
             },
             legacy: false,
+            credential_generation: 0,
+            tls_policy: 0,
             test_root: Some(roots),
+            test_wall_ms: Some(1_796_428_800_000),
         }
     }
 }

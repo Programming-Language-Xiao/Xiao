@@ -5,16 +5,16 @@ use xiao_intrinsics::{DataOperation, ValueType, VmBinding};
 use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
-    /// Obtain the SQLite quota identity also inherited by child VMs.
-    #[cfg(feature = "db-sqlite")]
-    pub(super) fn sqlite_request(&mut self) -> Result<xiao_runtime_sqlite::DbRequest, Fault> {
-        if let Some(request) = &self.sqlite_request {
+    /// Obtain the shared DB quota identity also inherited by child VMs.
+    #[cfg(any(feature = "db-sqlite", feature = "db-mysql"))]
+    pub(super) fn db_request(&mut self) -> Result<super::DbRequest, Fault> {
+        if let Some(request) = &self.db_request {
             return Ok(request.clone());
         }
-        let request = xiao_runtime_sqlite::DbHost::global()
+        let request = super::DbHost::global()
             .request(self.capabilities)
             .map_err(|error| Fault::Error(error.into()))?;
-        self.sqlite_request = Some(request.clone());
+        self.db_request = Some(request.clone());
         Ok(request)
     }
 
@@ -87,7 +87,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         context.clone()
                     } else {
                         let context =
-                            xiao_runtime_sqlite::SqliteContext::for_request(self.sqlite_request()?);
+                            xiao_runtime_sqlite::SqliteContext::for_request(self.db_request()?);
                         self.sqlite_context = Some(context.clone());
                         context
                     };
@@ -154,19 +154,31 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 ))),
                 #[cfg(feature = "db-mysql")]
                 VmBinding::Mysql(operation) => {
-                    use xiao_runtime::component_support::values::Failure;
-                    let context = self
-                        .mysql_context
-                        .get_or_insert_with(Default::default)
-                        .clone();
+                    use xiao_runtime_mysql::MysqlContext;
+                    let context = if let Some(context) = &self.mysql_context {
+                        context.clone()
+                    } else {
+                        let context = MysqlContext::for_request(self.db_request()?);
+                        self.mysql_context = Some(context.clone());
+                        context
+                    };
+                    let root = self
+                        .cancellation
+                        .as_ref()
+                        .and_then(super::CancellationSource::deadline);
                     context
-                        .execute(operation, values, self.capabilities, || {
-                            self.host_checkpoint()
+                        .execute_controlled(operation, values, self.capabilities, root, || {
+                            self.http_control_checkpoint()?;
+                            self.check_http_handlers()
                         })
                         .map(Some)
                         .map_err(|error| match error {
                             Failure::Runtime(error) => Fault::Error(error),
+                            Failure::Fatal(error) => Fault::Fatal(error),
                             Failure::Interrupted(control) => control,
+                            Failure::InterruptedWithCleanup(control, diagnostic) => {
+                                self.with_interruption_cleanup(control, diagnostic)
+                            }
                         })
                 }
                 #[cfg(not(feature = "db-mysql"))]
@@ -267,17 +279,21 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             Failure::Fatal(error) => Fault::Fatal(error),
             Failure::Interrupted(control) => control,
             Failure::InterruptedWithCleanup(control, cleanup) => {
-                match control {
-                    Fault::Cancelled => self.cancelled_fs_cleanup = Some(cleanup),
-                    Fault::Error(mut primary) => {
-                        primary.push_suppressed(cleanup);
-                        return Fault::Error(primary);
-                    }
-                    _ => {}
-                }
-                control
+                self.with_interruption_cleanup(control, cleanup)
             }
         })
+    }
+
+    /// Preserve the original interruption and carry its secondary diagnostic to the host.
+    fn with_interruption_cleanup(&mut self, mut control: Fault, cleanup: RuntimeError) -> Fault {
+        match &mut control {
+            Fault::Cancelled => self.cancelled_cleanup = Some(cleanup),
+            Fault::Error(primary) | Fault::ConcurrencyCancelled(primary) => {
+                primary.push_suppressed(cleanup)
+            }
+            _ => (),
+        }
+        control
     }
 }
 

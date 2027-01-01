@@ -733,7 +733,7 @@ pub fn run_xiaoc_production_with_environment(
     vm.set_environment_snapshot(environment);
     let (result, value) = vm.run_with_value();
     let metrics = vm.metrics();
-    let cleanup = vm.take_cancelled_fs_cleanup();
+    let cleanup = vm.take_cancelled_cleanup();
     Ok(production_outcome(
         result,
         value,
@@ -924,7 +924,7 @@ pub fn run_request_with_environment(
     vm.set_environment_snapshot(environment);
     let (result, value) = vm.run_with_value();
     let metrics = vm.metrics();
-    let cleanup = vm.take_cancelled_fs_cleanup();
+    let cleanup = vm.take_cancelled_cleanup();
     let healthy = vm.session_is_healthy();
     let (vm_sink, session) = vm.into_parts();
     sink = vm_sink;

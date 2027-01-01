@@ -16,7 +16,8 @@ pub mod values {
     pub use crate::crypto::{byte_value, reserve};
     /// 复用操作安全点和调用方中断通道。
     pub use crate::operation_control::{
-        CHECKPOINT_BYTES, CHECKPOINT_NODES, CheckpointResult, Control, Failure, Result,
+        CHECKPOINT_BYTES, CHECKPOINT_NODES, CheckpointResult, Control, ExecutionFailure, Failure,
+        Result,
     };
     /// 沿用核心的能力拒绝顺序与错误。
     pub use crate::resources::require_capability;

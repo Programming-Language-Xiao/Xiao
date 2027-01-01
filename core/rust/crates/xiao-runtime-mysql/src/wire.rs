@@ -1,11 +1,9 @@
 //! Socket ownership and B7 TLS upgrade. No plaintext application transport.
-use crate::{
-    Budget, Error, Profile, Result,
-    codec::{MAX_PACKET, MAX_RESULT, debit},
-    timed_budget,
-};
+use crate::codec::{MAX_PACKET, MAX_RESULT};
+use crate::{Budget, DbRequest, Error, Profile, Result, codec::debit};
 use std::io::{self, Read, Write};
-use std::net::TcpStream;
+use std::net::{SocketAddr, TcpStream};
+use std::ops::{Deref, DerefMut};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use xiao_runtime::{
@@ -16,7 +14,44 @@ use xiao_runtime::{
     },
     time::TimeContext,
 };
+use xiao_runtime_db::{CHECK_BYTES, CHECK_ITEMS, Driver, MAX_REQUEST_BYTES, Memory, Stage};
 use zeroize::Zeroizing;
+
+/// A zeroizing wire buffer whose capacity stays charged through its destruction.
+pub(crate) struct Packet {
+    bytes: Zeroizing<Vec<u8>>,
+    _memory: Memory,
+}
+
+impl Packet {
+    /// Reserve a packet's capacity and any framing bytes before storage is allocated.
+    pub fn new(request: &DbRequest, capacity: usize, overhead: usize) -> Result<Self> {
+        let mut memory = request.memory(Driver::Mysql);
+        memory.grow(overhead)?;
+        let mut bytes = Zeroizing::new(Vec::new());
+        memory.reserve_vec(&mut bytes, capacity)?;
+        Ok(Self {
+            bytes,
+            _memory: memory,
+        })
+    }
+}
+
+impl Deref for Packet {
+    type Target = Vec<u8>;
+
+    /// Borrow the charged packet buffer.
+    fn deref(&self) -> &Self::Target {
+        &self.bytes
+    }
+}
+
+impl DerefMut for Packet {
+    /// Fill the charged packet buffer within its reserved capacity.
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.bytes
+    }
+}
 
 /// Pinned TCP transport with TLS state and packet sequencing for one MySQL session.
 pub(crate) struct Wire {
@@ -27,6 +62,9 @@ pub(crate) struct Wire {
     incoming: usize,
     encrypted: [usize; 2],
     auth: bool,
+    sent: bool,
+    /// Request whose memory ledger owns MySQL frames and transport conversions.
+    pub request: DbRequest,
 }
 
 /// Preserve host interruptions and classify runtime TLS failures as driver errors.
@@ -66,9 +104,13 @@ fn progress(b: &mut Budget<'_>, mut io: impl FnMut() -> io::Result<usize>) -> Re
 }
 
 /// Send the entire byte slice through the socket within the current budget.
-fn send(tcp: &mut TcpStream, mut bytes: &[u8], b: &mut Budget<'_>) -> Result<()> {
+fn send(tcp: &mut TcpStream, mut bytes: &[u8], sent: &mut bool, b: &mut Budget<'_>) -> Result<()> {
     while !bytes.is_empty() {
-        let n = progress(b, || tcp.write(bytes))?;
+        let n = progress(b, || {
+            let n = tcp.write(bytes)?;
+            *sent |= n != 0;
+            Ok(n)
+        })?;
         bytes = &bytes[n..];
     }
     Ok(())
@@ -81,8 +123,12 @@ fn take(
     plain: bool,
     out: &mut [u8],
     b: &mut Budget<'_>,
+    request: &DbRequest,
 ) -> Result<usize> {
-    let max = RuntimeValue::Int(out.len().min(4096) as i64);
+    let len = out.len().min(CHECK_ITEMS);
+    let mut memory = request.memory(Driver::Mysql);
+    memory.grow_items(len, size_of::<RuntimeValue>())?;
+    let max = RuntimeValue::Int(len as i64);
     let mut values = tls_result(tls::take_in(
         session,
         &max,
@@ -91,6 +137,10 @@ fn take(
         || b.check(),
         || Ok(()),
     ))?;
+    if values.len() > out.len() {
+        values.fill(RuntimeValue::None);
+        return Err(Error::Limit);
+    }
     for (byte, v) in out.iter_mut().zip(&mut values) {
         *byte = byte_value(v).map_err(|_| Error::Tls)?;
         *v = RuntimeValue::None;
@@ -100,12 +150,17 @@ fn take(
 
 impl Wire {
     /// Dial the profile through its host connector and verify the resulting numeric peer before use.
-    pub fn open(profile: &Profile, mask: u64, b: &mut Budget<'_>) -> Result<Self> {
-        let tcp_ms = b.remaining()?.as_millis().clamp(1, 2000) as i64;
-        let mut check = || b.check();
-        let mut tcp_budget = timed_budget(tcp_ms, 2000, &mut check)?;
-        let result = (profile.dial)(profile.target.peer, &mut tcp_budget);
-        tcp_budget.check()?;
+    pub fn open(
+        profile: &Profile,
+        request: &DbRequest,
+        mask: u64,
+        b: &mut Budget<'_>,
+    ) -> Result<Self> {
+        b.start_stage(Stage::Tcp, Some(Duration::from_secs(2)));
+        b.check()?;
+        let result = (profile.dial)(profile.target.peer, b);
+        b.check()?;
+        b.clear_stage();
         let tcp = result.map_err(|err| match err {
             Error::Timeout => Error::Timeout,
             _ => Error::Connect,
@@ -123,12 +178,39 @@ impl Wire {
             incoming: 0,
             encrypted: [0; 2],
             auth: true,
+            sent: false,
+            request: request.clone(),
         })
     }
 
+    /// Check the physical TCP peer and any already observable hangup before idle reuse.
+    pub fn validate_peer(&self, peer: SocketAddr) -> Result<()> {
+        if self.tcp.peer_addr().ok() != Some(peer) {
+            return Err(Error::TargetDenied);
+        }
+        match self.tcp.peek(&mut [0]) {
+            Ok(0) => Err(Error::Disconnected),
+            Ok(_) => Ok(()),
+            Err(error) if error.kind() == io::ErrorKind::WouldBlock => Ok(()),
+            Err(_) => Err(Error::Disconnected),
+        }
+    }
+
+    /// Whether this exchange has written bytes on the socket, including a partial send.
+    pub fn dispatched(&self) -> bool {
+        self.sent
+    }
+
+    /// Keep a margin within the B7 wire budget for protocol and TLS control traffic.
+    pub fn reusable(&self) -> bool {
+        self.encrypted.iter().all(|&n| n < 10 * 1024 * 1024)
+    }
+
     /// Complete and verify the TLS handshake for the profile host within the operation budget.
-    pub fn upgrade(&mut self, profile: &Profile, b: &mut Budget<'_>) -> Result<()> {
+    pub fn upgrade(&mut self, profile: &Profile, until: Instant, b: &mut Budget<'_>) -> Result<()> {
         b.check()?;
+        let mut memory = self.request.memory(Driver::Mysql);
+        memory.grow(profile.target.host.len())?;
         let text = |s: &str| {
             StringHandle::new(s)
                 .map(RuntimeValue::Str)
@@ -136,7 +218,8 @@ impl Wire {
         };
         let name = text(&profile.target.host)?;
         let alpn = text("")?;
-        let ms = RuntimeValue::Int(90_000);
+        let ms =
+            RuntimeValue::Int(until.saturating_duration_since(Instant::now()).as_millis() as i64);
         let normal = |b: &mut Budget<'_>| {
             tls::client_in(
                 &name,
@@ -154,7 +237,11 @@ impl Wire {
                 &name,
                 &alpn,
                 &ms,
-                Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+                Arc::new(
+                    profile
+                        .test_wall_ms
+                        .map_or_else(TimeContext::host, TimeContext::host_with_test_wall),
+                ),
                 self.mask,
                 || b.check(),
                 roots.clone(),
@@ -178,20 +265,20 @@ impl Wire {
     /// Drain pending TLS ciphertext to the pinned socket.
     fn flush(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let session = self.session.as_mut().ok_or(Error::Tls)?;
-        let mut buf = [0; 4096];
+        let mut buf = [0; CHECK_BYTES];
         loop {
-            let n = take(session, self.mask, false, &mut buf, b)?;
+            let n = take(session, self.mask, false, &mut buf, b, &self.request)?;
             if n == 0 {
                 return Ok(());
             }
             debit(&mut self.encrypted[0], n, 16 * 1024 * 1024)?;
-            send(&mut self.tcp, &buf[..n], b)?;
+            send(&mut self.tcp, &buf[..n], &mut self.sent, b)?;
         }
     }
 
     /// Read ciphertext from the socket and feed it to the TLS session.
     fn feed(&mut self, b: &mut Budget<'_>) -> Result<()> {
-        let mut buf = [0; 4096];
+        let mut buf = [0; CHECK_BYTES];
         let session = self.session.as_mut().ok_or(Error::Tls)?;
         let n = match progress(b, || self.tcp.read(&mut buf)) {
             Err(Error::Disconnected) => {
@@ -201,30 +288,36 @@ impl Wire {
             result => result?,
         };
         debit(&mut self.encrypted[1], n, 16 * 1024 * 1024)?;
-        let values: Vec<_> = buf[..n]
-            .iter()
-            .map(|&v| RuntimeValue::Int(v.into()))
-            .collect();
-        tls_result(tls::feed_in(
+        let mut memory = self.request.memory(Driver::Mysql);
+        let mut values = Vec::new();
+        memory.reserve_vec(&mut values, n)?;
+        for chunk in buf[..n].chunks(CHECK_ITEMS) {
+            b.check()?;
+            values.extend(chunk.iter().map(|&v| RuntimeValue::Int(v.into())));
+        }
+        let result = tls_result(tls::feed_in(
             session,
             &values,
             self.mask,
             || b.check(),
             || Ok(()),
-        ))?;
+        ));
+        values.fill(RuntimeValue::None);
+        result?;
         self.flush(b)
     }
 
     /// Read available decrypted bytes, or raw bytes before the TLS upgrade.
     fn read_chunk(&mut self, dest: &mut [u8], b: &mut Budget<'_>) -> Result<usize> {
         while let Some(session) = &mut self.session {
-            let n = take(session, self.mask, true, dest, b)?;
+            let n = take(session, self.mask, true, dest, b, &self.request)?;
             if n != 0 {
                 return Ok(n);
             }
             self.feed(b)?;
         }
-        progress(b, || self.tcp.read(dest))
+        let len = dest.len().min(CHECK_BYTES);
+        progress(b, || self.tcp.read(&mut dest[..len]))
     }
 
     /// Fill a frame buffer and distinguish a lost connection from a partial frame.
@@ -241,7 +334,9 @@ impl Wire {
     }
 
     /// Read one complete sequence-checked packet into a zeroizing buffer within the receive limits.
-    pub fn receive(&mut self, b: &mut Budget<'_>) -> Result<Zeroizing<Vec<u8>>> {
+    pub fn receive(&mut self, b: &mut Budget<'_>) -> Result<Packet> {
+        let mut header_memory = self.request.memory(Driver::Mysql);
+        header_memory.grow(4)?;
         let mut header = [0; 4];
         self.read(&mut header, false, b)?;
         if header[3] != self.seq {
@@ -252,10 +347,17 @@ impl Wire {
         self.frame(len)?;
         debit(&mut self.incoming, len + 4, MAX_RESULT)?;
         b.check()?;
-        let mut data = Zeroizing::new(Vec::new());
-        data.try_reserve_exact(len).map_err(|_| Error::Allocation)?;
-        data.resize(len, 0);
-        self.read(&mut data, true, b)?;
+        let mut data = Packet::new(&self.request, len, 0)?;
+        // Initialize and fill in bounded slices so large frames remain interruptible.
+        for size in (0..len)
+            .step_by(CHECK_BYTES)
+            .map(|offset| len.min(offset + CHECK_BYTES))
+        {
+            b.check()?;
+            let offset = data.len();
+            data.resize(size, 0);
+            self.read(&mut data[offset..], true, b)?;
+        }
         b.check()?;
         Ok(data)
     }
@@ -278,8 +380,8 @@ impl Wire {
             return Err(Error::Protocol);
         }
         self.frame(32)?;
-        send(&mut self.tcp, &[32, 0, 0, 1], b)?;
-        send(&mut self.tcp, data, b)
+        send(&mut self.tcp, &[32, 0, 0, 1], &mut self.sent, b)?;
+        send(&mut self.tcp, data, &mut self.sent, b)
     }
 
     /// Send a bounded packet over TLS and advance the exchange sequence.
@@ -287,9 +389,17 @@ impl Wire {
         let mut header = (data.len() as u32).to_le_bytes();
         header[3] = self.seq;
         self.frame(data.len())?;
-        for chunk in std::iter::once(header.as_slice()).chain(data.chunks(4096)) {
+        let mut memory = self.request.memory(Driver::Mysql);
+        memory.grow(header.len())?;
+        let mut values = Vec::new();
+        let first_chunk = data.len().min(CHECK_ITEMS);
+        memory.reserve_vec(
+            &mut values,
+            header.len().checked_add(first_chunk).ok_or(Error::Limit)?,
+        )?;
+        for chunk in std::iter::once(header.as_slice()).chain(data.chunks(CHECK_ITEMS)) {
             b.check()?;
-            let mut values: Vec<_> = chunk.iter().map(|&v| RuntimeValue::Int(v.into())).collect();
+            values.extend(chunk.iter().map(|&v| RuntimeValue::Int(v.into())));
             let result = tls::write(
                 self.session.as_mut().ok_or(Error::Tls)?,
                 &values,
@@ -297,6 +407,7 @@ impl Wire {
                 || b.check(),
             );
             values.fill(RuntimeValue::None);
+            values.clear();
             if tls_result(result)? != chunk.len() {
                 return Err(Error::Tls);
             }
@@ -307,8 +418,14 @@ impl Wire {
 
     /// Check the prior TLS boundary, reset exchange counters and send the command packet.
     pub fn command(&mut self, data: &[u8], b: &mut Budget<'_>) -> Result<()> {
+        self.sent = false;
         self.boundary(b)?;
-        if self.encrypted.iter().any(|&n| n >= 10 * 1024 * 1024) {
+        if !self.reusable()
+            || data
+                .len()
+                .checked_add(4)
+                .is_none_or(|n| n > MAX_REQUEST_BYTES)
+        {
             return Err(Error::Limit);
         }
         self.auth = false;
@@ -320,7 +437,7 @@ impl Wire {
     /// Require an empty pending plaintext buffer at a command boundary and check the budget.
     pub fn boundary(&mut self, b: &mut Budget<'_>) -> Result<()> {
         let session = self.session.as_mut().ok_or(Error::Tls)?;
-        if take(session, self.mask, true, &mut [0], b)? != 0 {
+        if take(session, self.mask, true, &mut [0], b, &self.request)? != 0 {
             return Err(Error::Protocol);
         }
         b.check()

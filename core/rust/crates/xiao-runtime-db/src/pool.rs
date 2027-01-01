@@ -90,7 +90,15 @@ impl PoolTarget {
         match self {
             Self::SqliteMemory => 0,
             Self::SqliteFile { path, .. } => path.len(),
-            Self::Network { database, user, .. } => database.len().saturating_add(user.len()),
+            Self::Network {
+                endpoint,
+                database,
+                user,
+                ..
+            } => endpoint
+                .host_bytes()
+                .saturating_add(database.len())
+                .saturating_add(user.len()),
         }
     }
 
@@ -110,6 +118,7 @@ pub struct PoolConfig {
     driver: Driver,
     target: PoolTarget,
     capacity: usize,
+    auth_policy: u8,
 }
 
 impl PoolConfig {
@@ -136,7 +145,22 @@ impl PoolConfig {
             driver,
             target,
             capacity,
+            auth_policy: 0,
         })
+    }
+
+    /// Include the driver's authentication mode in its immutable reuse identity.
+    pub fn with_auth_policy(mut self, auth_policy: u8) -> Self {
+        self.auth_policy = auth_policy;
+        self
+    }
+
+    /// Compare a current host-approved profile with the registered identity.
+    fn check_target(&self, target: &PoolTarget, auth_policy: u8) -> Result<()> {
+        if self.target != *target || self.auth_policy != auth_policy {
+            return Err(Error::TargetDenied);
+        }
+        Ok(())
     }
 }
 
@@ -449,6 +473,10 @@ impl<T> Pool<T> {
     pub fn target(&self) -> &PoolTarget {
         &self.inner.config.target
     }
+    /// Check the current host-approved target and authentication mode against the registered pool.
+    pub fn check_target(&self, target: &PoolTarget, auth_policy: u8) -> Result<()> {
+        self.inner.config.check_target(target, auth_policy)
+    }
     /// Check whether this pool belongs to the supplied request.
     pub fn belongs_to(&self, request: &DbRequest) -> bool {
         self.inner.request.same_request(request)
@@ -547,6 +575,12 @@ impl<T> Drop for Pool<T> {
 }
 
 impl<T> PoolProxy<T> {
+    /// Check the current host-approved target against this attachment's immutable identity.
+    pub fn check_target(&self, target: &PoolTarget, auth_policy: u8) -> Result<()> {
+        let pool = self.inner.upgrade().ok_or(Error::PoolClosed)?;
+        pool.config.check_target(target, auth_policy)
+    }
+
     /// Inspect the state of the attached generation without borrowing its backend.
     pub fn status(&self) -> PoolStatus {
         self.inner

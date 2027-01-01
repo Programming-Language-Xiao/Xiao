@@ -1,11 +1,47 @@
 //! Protocol 4.1 payloads. Packet framing and state transitions live in wire/session.
-use crate::{Column, Error, Result, Stats, Value};
+use crate::{Budget, Column, DbRequest, Error, Result, Stats, Value, wire::Packet};
 use zeroize::Zeroizing;
 
-use xiao_runtime_db::{MAX_BIND_BYTES, MAX_PARAMS};
+use xiao_runtime_db::{CHECK_BYTES, MAX_BIND_BYTES, MAX_PARAMS, MAX_REQUEST_BYTES, Memory};
 pub(crate) use xiao_runtime_db::{MAX_COLUMNS, MAX_RESULT, MAX_ROWS, MAX_VALUE as MAX_FIELD};
 /// Maximum payload bytes in a single MySQL packet.
 pub(crate) const MAX_PACKET: usize = 2 * 1024 * 1024;
+
+/// Copy a binary field while keeping the source and destination charged in their own scopes.
+pub(crate) fn copy_bytes(field: &[u8], memory: &mut Memory, b: &mut Budget<'_>) -> Result<Vec<u8>> {
+    b.check()?;
+    let mut out = Zeroizing::new(Vec::new());
+    memory.reserve_vec(&mut out, field.len())?;
+    for chunk in field.chunks(CHECK_BYTES) {
+        out.extend_from_slice(chunk);
+        b.check()?;
+    }
+    Ok(std::mem::take(&mut *out))
+}
+
+/// Validate and copy UTF-8 in bounded chunks without allocating a second copy.
+pub(crate) fn copy_text(field: &[u8], memory: &mut Memory, b: &mut Budget<'_>) -> Result<String> {
+    b.check()?;
+    let mut out = Zeroizing::new(String::new());
+    memory.grow(field.len())?;
+    out.try_reserve_exact(field.len())
+        .map_err(|_| Error::Allocation)?;
+    let mut start = 0;
+    while start < field.len() {
+        let mut end = field.len().min(start + CHECK_BYTES);
+        // A UTF-8 scalar may begin just before a chunk boundary.
+        while end > start && field.get(end).is_some_and(|byte| byte & 0xc0 == 0x80) {
+            end -= 1;
+        }
+        if end == start {
+            return Err(Error::Encoding);
+        }
+        out.push_str(std::str::from_utf8(&field[start..end]).map_err(|_| Error::Encoding)?);
+        start = end;
+        b.check()?;
+    }
+    Ok(std::mem::take(&mut *out))
+}
 
 /// Charge a byte count and preserve the prior total on overflow or limit failure.
 pub(crate) fn debit(total: &mut usize, add: usize, limit: usize) -> Result<()> {
@@ -27,9 +63,15 @@ impl<'a> Cursor<'a> {
         Ok(bytes)
     }
     /// Consume a NUL-terminated field and return the bytes before its terminator.
-    pub fn nul(&mut self) -> Result<&'a [u8]> {
-        let n = self.0.iter().position(|&b| b == 0).ok_or(Error::Protocol)?;
-        Ok(&self.take(n + 1)?[..n])
+    pub fn nul(&mut self, budget: &mut Budget<'_>) -> Result<&'a [u8]> {
+        for (index, chunk) in self.0.chunks(CHECK_BYTES).enumerate() {
+            budget.check()?;
+            if let Some(at) = chunk.iter().position(|&b| b == 0) {
+                let len = index * CHECK_BYTES + at;
+                return Ok(&self.take(len + 1)?[..len]);
+            }
+        }
+        Err(Error::Protocol)
     }
     /// Consume a fixed-width field and return its bytes by value.
     pub fn fixed<const N: usize>(&mut self) -> Result<[u8; N]> {
@@ -188,7 +230,13 @@ pub(crate) fn count(packet: &[u8]) -> Result<usize> {
 }
 
 /// Decode a column or parameter definition and charge its metadata to the result budget.
-pub(crate) fn column(packet: &[u8], decoded: &mut usize, param: bool) -> Result<Column> {
+pub(crate) fn column(
+    packet: &[u8],
+    decoded: &mut usize,
+    param: bool,
+    memory: &mut Memory,
+    b: &mut Budget<'_>,
+) -> Result<Column> {
     let mut p = Cursor(packet);
     if p.field()? != b"def" {
         return Err(Error::Protocol);
@@ -215,9 +263,7 @@ pub(crate) fn column(packet: &[u8], decoded: &mut usize, param: bool) -> Result<
         }
     }
     debit(decoded, size_of::<Column>() + name.len(), MAX_RESULT)?;
-    let name = std::str::from_utf8(name)
-        .map_err(|_| Error::Encoding)?
-        .to_owned();
+    let name = copy_text(name, memory, b)?;
     Ok(Column {
         name,
         kind,
@@ -236,7 +282,13 @@ fn finite(value: f64) -> Result<Value> {
 }
 
 /// Decode a binary row using column metadata and charge decoded data against the result budget.
-pub(crate) fn row(packet: &[u8], cols: &[Column], decoded: &mut usize) -> Result<Vec<Value>> {
+pub(crate) fn row(
+    packet: &[u8],
+    cols: &[Column],
+    decoded: &mut usize,
+    memory: &mut Memory,
+    b: &mut Budget<'_>,
+) -> Result<Vec<Value>> {
     let mut p = Cursor(packet);
     if p.byte()? != 0 {
         return Err(Error::Protocol);
@@ -251,8 +303,7 @@ pub(crate) fn row(packet: &[u8], cols: &[Column], decoded: &mut usize) -> Result
         MAX_RESULT,
     )?;
     let mut row = Vec::new();
-    row.try_reserve_exact(cols.len())
-        .map_err(|_| Error::Allocation)?;
+    memory.reserve_vec(&mut row, cols.len())?;
     for (i, col) in cols.iter().enumerate() {
         let bit = i + 2;
         if bitmap[bit / 8] & (1 << (bit % 8)) != 0 {
@@ -280,13 +331,9 @@ pub(crate) fn row(packet: &[u8], cols: &[Column], decoded: &mut usize) -> Result
                 let field = p.field()?;
                 debit(decoded, field.len(), MAX_RESULT)?;
                 if col.charset == 63 {
-                    Value::Bytes(field.to_owned())
+                    Value::Bytes(copy_bytes(field, memory, b)?)
                 } else {
-                    Value::Text(
-                        std::str::from_utf8(field)
-                            .map_err(|_| Error::Encoding)?
-                            .to_owned(),
-                    )
+                    Value::Text(copy_text(field, memory, b)?)
                 }
             }
             _ => return Err(Error::Protocol),
@@ -297,7 +344,7 @@ pub(crate) fn row(packet: &[u8], cols: &[Column], decoded: &mut usize) -> Result
 }
 
 /// Encode a validated byte field with its MySQL length prefix.
-fn put_field(out: &mut Vec<u8>, field: &[u8]) {
+fn put_field(out: &mut Vec<u8>, field: &[u8], b: &mut Budget<'_>) -> Result<()> {
     let len = field.len();
     match len {
         0..=250 => out.push(len as u8),
@@ -310,17 +357,27 @@ fn put_field(out: &mut Vec<u8>, field: &[u8]) {
             out.extend_from_slice(&(len as u32).to_le_bytes()[..3]);
         }
     }
-    out.extend_from_slice(field);
+    b.check()?;
+    for chunk in field.chunks(CHECK_BYTES) {
+        out.extend_from_slice(chunk);
+        b.check()?;
+    }
+    Ok(())
 }
 
 /// Serialize a bounded prepared-statement execution request into a zeroizing buffer.
-pub(crate) fn execute(id: u32, params: &[Value]) -> Result<Zeroizing<Vec<u8>>> {
+pub(crate) fn execute(
+    id: u32,
+    params: &[Option<Value>],
+    request: &DbRequest,
+    b: &mut Budget<'_>,
+) -> Result<Packet> {
     if params.len() > MAX_PARAMS {
         return Err(Error::Limit);
     }
     let mut total = 0;
     for value in params {
-        let n = match value {
+        let n = match value.as_ref().ok_or(Error::Bind)? {
             Value::Null => 0,
             Value::Bool(_) => 1,
             Value::Text(v) => v.len(),
@@ -333,14 +390,13 @@ pub(crate) fn execute(id: u32, params: &[Value]) -> Result<Zeroizing<Vec<u8>>> {
         }
         debit(&mut total, n, MAX_BIND_BYTES)?;
     }
-    let mut out = Zeroizing::new(Vec::new());
     debit(
         &mut total,
         11 + params.len().div_ceil(8) + params.len() * 6,
-        MAX_PACKET,
+        MAX_REQUEST_BYTES - 4,
     )?;
-    out.try_reserve_exact(total)
-        .map_err(|_| Error::Allocation)?;
+    b.check()?;
+    let mut out = Packet::new(request, total, 0)?;
     out.push(0x17);
     out.extend_from_slice(&id.to_le_bytes());
     out.extend_from_slice(&[0, 1, 0, 0, 0]);
@@ -348,7 +404,7 @@ pub(crate) fn execute(id: u32, params: &[Value]) -> Result<Zeroizing<Vec<u8>>> {
         out.resize(10 + params.len().div_ceil(8), 0);
         out.push(1);
         for (i, v) in params.iter().enumerate() {
-            let pair = match v {
+            let pair = match v.as_ref().ok_or(Error::Bind)? {
                 Value::Null => {
                     out[10 + i / 8] |= 1 << (i % 8);
                     [6, 0]
@@ -363,14 +419,14 @@ pub(crate) fn execute(id: u32, params: &[Value]) -> Result<Zeroizing<Vec<u8>>> {
             out.extend_from_slice(&pair);
         }
         for v in params {
-            match v {
+            match v.as_ref().ok_or(Error::Bind)? {
                 Value::Null => (),
                 Value::Bool(b) => out.push((*b).into()),
                 Value::Float(f) => out.extend_from_slice(&f.to_le_bytes()),
                 Value::Int(n) => out.extend_from_slice(&n.to_le_bytes()),
                 Value::UInt(n) => out.extend_from_slice(&n.to_le_bytes()),
-                Value::Text(s) => put_field(&mut out, s.as_bytes()),
-                Value::Bytes(b) => put_field(&mut out, b),
+                Value::Text(s) => put_field(&mut out, s.as_bytes(), b)?,
+                Value::Bytes(bytes) => put_field(&mut out, bytes, b)?,
             }
         }
     }
