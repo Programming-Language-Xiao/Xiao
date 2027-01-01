@@ -36,6 +36,11 @@ pub struct Endpoint {
 }
 
 impl Endpoint {
+    /// Count the stored canonical hostname bytes for pool configuration accounting.
+    pub(crate) fn host_bytes(&self) -> usize {
+        self.host.len()
+    }
+
     /// Normalize an ASCII DNS name or numeric test address and validate its port.
     /// The backend still enforces its TLS name and peer policy.
     pub fn new(host: &str, port: u16) -> Result<Self> {
@@ -145,7 +150,12 @@ impl Charge {
             Self::Resource(PostgresOperation) => (unlimited, 8, unlimited, unlimited),
             Self::Resource(PostgresSocket) => (unlimited, 64, unlimited, unlimited),
             Self::Resource(Dns) => (unlimited, 4, unlimited, unlimited),
-            Self::Connection => (8, 32, if driver == Driver::Postgres { 4 } else { 8 }, 16),
+            // The shared contract allows eight PostgreSQL physical connections per
+            // request.  The old vertical slice used four here, which made the
+            // driver-specific quota stricter than the approved host ledger and
+            // meant a PG request could never exercise the common N-1/N/N+1
+            // boundary.
+            Self::Connection => (8, 32, 8, 16),
             Self::Memory => (
                 REQUEST_MEMORY,
                 PROCESS_MEMORY,
@@ -731,5 +741,62 @@ mod tests {
         );
         drop((pg, mysql));
         drop(request.reserve(Driver::Redis, Resource::Result).unwrap());
+    }
+
+    #[test]
+    /// PostgreSQL uses the common eight-connection request boundary and its
+    /// shared in-flight operation/socket buckets.
+    fn postgres_request_and_operation_boundaries() {
+        let host = DbHost::isolated();
+        let request = host.request(0).unwrap();
+        let targets: Vec<_> = (0..8)
+            .map(|port| Target::Network(Endpoint::new(&format!("pg{port}.example"), 5432).unwrap()))
+            .collect();
+        let connections: Vec<_> = targets
+            .iter()
+            .map(|target| {
+                request
+                    .connection(Driver::Postgres, Some(target.clone()))
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            request
+                .connection(Driver::Postgres, Some(targets[0].clone()))
+                .err(),
+            Some(Error::Limit)
+        );
+        let operations: Vec<_> = (0..8)
+            .map(|_| {
+                request
+                    .reserve(Driver::Postgres, Resource::PostgresOperation)
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            request
+                .reserve(Driver::Postgres, Resource::PostgresOperation)
+                .err(),
+            Some(Error::Limit)
+        );
+        let sockets: Vec<_> = (0..64)
+            .map(|_| {
+                request
+                    .reserve(Driver::Postgres, Resource::PostgresSocket)
+                    .unwrap()
+            })
+            .collect();
+        assert_eq!(
+            request
+                .reserve(Driver::Postgres, Resource::PostgresSocket)
+                .err(),
+            Some(Error::Limit)
+        );
+        drop((connections, operations, sockets));
+        assert!(
+            request
+                .connection(Driver::Postgres, Some(targets[0].clone()))
+                .is_ok()
+        );
     }
 }

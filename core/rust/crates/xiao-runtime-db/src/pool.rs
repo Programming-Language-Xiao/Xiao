@@ -90,7 +90,15 @@ impl PoolTarget {
         match self {
             Self::SqliteMemory => 0,
             Self::SqliteFile { path, .. } => path.len(),
-            Self::Network { database, user, .. } => database.len().saturating_add(user.len()),
+            Self::Network {
+                endpoint,
+                database,
+                user,
+                ..
+            } => endpoint
+                .host_bytes()
+                .saturating_add(database.len())
+                .saturating_add(user.len()),
         }
     }
 
@@ -223,6 +231,13 @@ struct Inner<T> {
 }
 
 impl<T> Inner<T> {
+    /// Stop a pool generation immediately when its backend policy changes.
+    fn retire(&self) {
+        self.begin_drain(Instant::now());
+        self.revoke();
+        self.evict(true);
+    }
+
     /// Observe the live drain cutoff during opening or cleanup.
     fn drain_control(&self) -> LeaseControl {
         LeaseControl {
@@ -471,6 +486,13 @@ impl<T> Pool<T> {
         lock(&self.inner.state).status
     }
 
+    /// Revoke this generation and retire its idle connections after a target policy change.
+    pub fn retire(&self, mask: u64) -> Result<()> {
+        self.authorize(mask)?;
+        self.inner.retire();
+        Ok(())
+    }
+
     /// Start rejecting acquisitions. The caller can now retire its own leases before closing the pool.
     pub fn begin_close<E: From<Error>>(
         &self,
@@ -540,9 +562,7 @@ impl<T> Pool<T> {
 impl<T> Drop for Pool<T> {
     /// Revoke the creator generation and retire idle sessions on owner drop.
     fn drop(&mut self) {
-        self.inner.begin_drain(Instant::now());
-        self.inner.revoke();
-        self.inner.evict(true);
+        self.inner.retire();
     }
 }
 
@@ -566,6 +586,15 @@ impl<T> PoolProxy<T> {
     /// Check the full capability for this proxy's registered target.
     pub fn authorize(&self, mask: u64) -> Result<u64> {
         self.request.authorize(mask, self.capability)
+    }
+
+    /// Revoke the attached generation after discovering a target policy change.
+    pub fn retire(&self, mask: u64) -> Result<()> {
+        self.authorize(mask)?;
+        if let Some(pool) = self.inner.upgrade() {
+            pool.retire();
+        }
+        Ok(())
     }
 
     /// Acquire from an attached thread after rechecking request and call authority.
@@ -805,6 +834,18 @@ pub struct Lease<T> {
 }
 
 impl<T> Lease<T> {
+    /// Inspect backend ownership metadata without starting an operation.
+    pub fn value(&self) -> Option<&T> {
+        self.physical.as_ref().map(|physical| &physical.value)
+    }
+
+    /// Access local state, such as bindings, under the database grant and lease cutoff.
+    pub fn local_operation(&mut self, mask: u64) -> Result<&mut T> {
+        self.pool.request.authorize(mask, Capability::Database)?;
+        self.check()?;
+        Ok(&mut self.physical.as_mut().ok_or(Error::Closed)?.value)
+    }
+
     /// Obtain a checkpoint that can be used by a driver callback during the current operation.
     pub fn control(&self) -> LeaseControl {
         LeaseControl {
@@ -895,6 +936,9 @@ impl<T> Lease<T> {
         let physical = self.physical.as_mut().ok_or(Error::Closed)?;
         physical.permit.transition(ConnectionPhase::Closing)?;
         let mut budget = budget.during_lease(self.pool.drain_control());
+        if let Some(expires) = physical.expires {
+            budget.shorten(expires);
+        }
         let reset_result = reset(&mut physical.value, &mut budget);
         budget.check_host()?;
         budget.remaining_as(Instant::now(), Error::CloseTimeout)?;

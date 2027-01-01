@@ -5,16 +5,24 @@ use xiao_intrinsics::{DataOperation, ValueType, VmBinding};
 use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
-    /// Obtain the SQLite quota identity also inherited by child VMs.
-    #[cfg(feature = "db-sqlite")]
-    pub(super) fn sqlite_request(&mut self) -> Result<xiao_runtime_sqlite::DbRequest, Fault> {
-        if let Some(request) = &self.sqlite_request {
+    /// Obtain the shared database quota identity inherited by child VMs.
+    #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
+    pub(super) fn db_request(&mut self) -> Result<super::DatabaseRequest, Fault> {
+        if let Some(request) = &self.db_request {
             return Ok(request.clone());
         }
-        let request = xiao_runtime_sqlite::DbHost::global()
-            .request(self.capabilities)
-            .map_err(|error| Fault::Error(error.into()))?;
-        self.sqlite_request = Some(request.clone());
+        let request = {
+            #[cfg(feature = "db-postgres")]
+            {
+                xiao_runtime_postgres::DbHost::global().request(self.capabilities)
+            }
+            #[cfg(all(not(feature = "db-postgres"), feature = "db-sqlite"))]
+            {
+                xiao_runtime_sqlite::DbHost::global().request(self.capabilities)
+            }
+        }
+        .map_err(|error| Fault::Error(error.into()))?;
+        self.db_request = Some(request.clone());
         Ok(request)
     }
 
@@ -87,7 +95,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         context.clone()
                     } else {
                         let context =
-                            xiao_runtime_sqlite::SqliteContext::for_request(self.sqlite_request()?);
+                            xiao_runtime_sqlite::SqliteContext::for_request(self.db_request()?);
                         self.sqlite_context = Some(context.clone());
                         context
                     };
@@ -125,9 +133,10 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 #[cfg(feature = "db-postgres")]
                 VmBinding::Postgres(operation) => {
                     use xiao_runtime_postgres::{Failure, PgContext};
+                    let request = self.db_request()?;
                     let context = self
                         .postgres_context
-                        .get_or_insert_with(|| PgContext::new(self.clock.clone()))
+                        .get_or_insert_with(|| PgContext::with_request(self.clock.clone(), request))
                         .clone();
                     context
                         .execute(operation, values, self.capabilities, || {

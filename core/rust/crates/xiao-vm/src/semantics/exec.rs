@@ -73,6 +73,11 @@ use crate::ops;
 use crate::run::{CancellationSource, RunResult, VmMetrics, VmOptions};
 use crate::sink::{VmEvent, VmEventSink};
 
+#[cfg(feature = "db-postgres")]
+type DatabaseRequest = xiao_runtime_postgres::DbRequest;
+#[cfg(all(not(feature = "db-postgres"), feature = "db-sqlite"))]
+type DatabaseRequest = xiao_runtime_sqlite::DbRequest;
+
 /// 解释过程中的终止原因。
 ///
 /// 终止原因分为三条通道：[`Fault::Error`] 是可恢复的运行时错误，会参与
@@ -237,9 +242,9 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
     /// 每次执行独立持有的 HTTP 内核和资源。
     http_context: Option<xiao_runtime_http::HttpContext>,
-    /// SQLite child VMs share quotas while owning separate local handles.
-    #[cfg(feature = "db-sqlite")]
-    sqlite_request: Option<xiao_runtime_sqlite::DbRequest>,
+    /// Database child VMs share one request ledger while owning separate local handles.
+    #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
+    db_request: Option<DatabaseRequest>,
     #[cfg(feature = "db-sqlite")]
     sqlite_context: Option<xiao_runtime_sqlite::SqliteContext>,
     #[cfg(feature = "db-postgres")]
@@ -312,8 +317,8 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             capabilities,
             crypto_request: None,
             http_context: None,
-            #[cfg(feature = "db-sqlite")]
-            sqlite_request: None,
+            #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
+            db_request: None,
             #[cfg(feature = "db-sqlite")]
             sqlite_context: None,
             #[cfg(feature = "db-postgres")]
@@ -476,7 +481,10 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         #[cfg(feature = "db-sqlite")]
         {
             self.sqlite_context = None;
-            self.sqlite_request = None;
+        }
+        #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
+        {
+            self.db_request = None;
         }
         #[cfg(feature = "db-postgres")]
         {

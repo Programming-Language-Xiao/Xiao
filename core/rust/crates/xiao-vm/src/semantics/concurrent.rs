@@ -425,8 +425,8 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         return Err(error);
                     }
                 };
-                #[cfg(feature = "db-sqlite")]
-                let sqlite_request = self.sqlite_request()?;
+                #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
+                let db_request = self.db_request()?;
                 let options = self.options;
                 let capabilities = self.capabilities;
                 let external = self.cancellation.clone();
@@ -458,8 +458,8 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         boundary,
                         options,
                         capabilities,
-                        #[cfg(feature = "db-sqlite")]
-                        sqlite_request,
+                        #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
+                        db_request,
                         external,
                         clock,
                         arguments_snapshot,
@@ -852,7 +852,7 @@ fn execute_child(
     arguments: Vec<VmTransferValue>,
     options: VmOptions,
     capabilities: u64,
-    #[cfg(feature = "db-sqlite")] sqlite_request: xiao_runtime_sqlite::DbRequest,
+    #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))] db_request: DatabaseRequest,
     external: Option<CancellationSource>,
     clock: Arc<xiao_runtime::time::TimeContext>,
     arguments_snapshot: Option<Arc<xiao_runtime::arguments::ArgumentsSnapshot>>,
@@ -890,9 +890,9 @@ fn execute_child(
     vm.set_shared_log(log);
     vm.cancellation = external;
     vm.module_loader = Some(&loader);
-    #[cfg(feature = "db-sqlite")]
+    #[cfg(any(feature = "db-sqlite", feature = "db-postgres"))]
     {
-        vm.sqlite_request = Some(sqlite_request);
+        vm.db_request = Some(db_request);
     }
     let bound = arguments
         .iter()

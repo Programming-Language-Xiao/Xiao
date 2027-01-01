@@ -2,7 +2,12 @@
 use super::*;
 use query::{Cell, Rows};
 use session::Session;
-use std::{any::Any, rc::Weak, sync::Arc};
+use std::{
+    any::Any,
+    rc::Weak,
+    sync::Arc,
+    time::{Duration, Instant},
+};
 use xiao_intrinsics::{Capability, PostgresOperation as Op, PostgresOperation::*, ValueType as Ty};
 use xiao_runtime::{
     ObjectLayout, RuntimeTypeTag as Tag, RuntimeValue as V, StringHandle,
@@ -10,12 +15,31 @@ use xiao_runtime::{
     containers::ArrayHandle,
     time::TimeContext,
 };
+use xiao_runtime_db::{DbHost, DbRequest, Driver, Lease, Pool, Resource};
+
+/// A direct connection or the current thread's borrow of a pooled connection.
+enum Connection {
+    Direct(Session),
+    Pooled(Lease<Session>),
+}
+
+impl Connection {
+    /// Check the current connection, statement and transaction identifiers.
+    fn owns(&self, id: u64) -> bool {
+        match self {
+            Self::Direct(session) => session.owns(id),
+            Self::Pooled(lease) => lease.value().is_some_and(|session| session.owns(id)),
+        }
+    }
+}
 
 #[derive(Default)]
 /// Own one live session and detached result snapshots within an execution request.
 struct Request {
     next: u64,
-    session: Option<Session>,
+    /// Shared host ledger identity for every PostgreSQL resource in this request.
+    db: Option<DbRequest>,
+    session: Option<Connection>,
     results: Vec<(u64, Rows)>,
 }
 
@@ -95,16 +119,114 @@ impl PgContext {
         }
     }
 
-    /// Create a request context that obtains its clock from the active native runtime scope.
-    pub(crate) fn native() -> Self {
+    /// Construct a VM context that shares the caller's database request ledger.
+    pub fn with_request(clock: Arc<TimeContext>, request: DbRequest) -> Self {
         Self {
-            clock: None,
-            request: Default::default(),
+            clock: Some(clock),
+            request: Rc::new(RefCell::new(Request {
+                db: Some(request),
+                ..Request::default()
+            })),
         }
     }
 
+    /// Build a native context around the request shared by the controlled entry.
+    pub(crate) fn native_with_request(request: DbRequest) -> Self {
+        Self {
+            clock: None,
+            request: Rc::new(RefCell::new(Request {
+                db: Some(request),
+                ..Request::default()
+            })),
+        }
+    }
+
+    /// Obtain the immutable shared ledger identity, creating the compatibility
+    /// request lazily for VM contexts that predate explicit request injection.
+    fn db_request(request: &mut Request) -> Result<DbRequest> {
+        if let Some(value) = &request.db {
+            return Ok(value.clone());
+        }
+        let value = DbHost::global()
+            .request(xiao_intrinsics::KNOWN_CAPABILITY_MASK)
+            .map_err(RuntimeError::from)?;
+        request.db = Some(value.clone());
+        Ok(value)
+    }
+
+    /// Obtain the ledger identity used for both direct connections and pools.
+    pub(crate) fn shared_db(&self) -> Result<DbRequest> {
+        let mut request = self.request.try_borrow_mut().map_err(|_| state())?;
+        Self::db_request(&mut request)
+    }
+
+    /// Use the VM clock or borrow the clock from the controlled native entry.
+    fn clock(&self) -> Arc<TimeContext> {
+        self.clock
+            .clone()
+            .unwrap_or_else(xiao_runtime::component_support::native::current_clock)
+    }
+
+    /// Reserve a new connection handle before pool admission or I/O.
+    pub(crate) fn publish_lease(
+        &self,
+        mask: u64,
+        acquire: impl FnOnce(Arc<TimeContext>) -> Result<Lease<Session>>,
+    ) -> Result<V> {
+        let mut request = self.request.try_borrow_mut().map_err(|_| state())?;
+        if request.session.is_some() {
+            return Err(state());
+        }
+        let output = self.output_handle(&mut request, Tag::PostgresConn)?;
+        let mut lease = acquire(self.clock())?;
+        lease.local_operation(mask)?.id = request.next;
+        request.session = Some(Connection::Pooled(lease));
+        Ok(output)
+    }
+
+    /// Consume this context's pooled connection, invalidating its dependent handles.
+    pub(crate) fn take_lease(&self, id: u64) -> Result<Lease<Session>> {
+        let mut request = self.request.try_borrow_mut().map_err(|_| state())?;
+        if let Some(Connection::Pooled(lease)) = &request.session
+            && lease.value().is_some_and(|session| session.id == id)
+            && let Some(Connection::Pooled(lease)) = request.session.take()
+        {
+            return Ok(lease);
+        }
+        Err(closed())
+    }
+
+    /// Consume the local lease, if it belongs to the pool that is draining.
+    pub(crate) fn take_pool_lease(&self, pool: &Pool<Session>) -> Result<Option<Lease<Session>>> {
+        let mut request = self.request.try_borrow_mut().map_err(|_| state())?;
+        if let Some(Connection::Pooled(lease)) = &request.session
+            && pool.owns(lease)
+            && let Some(Connection::Pooled(lease)) = request.session.take()
+        {
+            return Ok(Some(lease));
+        }
+        Ok(None)
+    }
+
+    /// Allocate a handle with a fresh identifier before performing the operation.
+    fn output_handle(&self, request: &mut Request, tag: Tag) -> Result<V> {
+        request.next = request.next.checked_add(1).ok_or_else(limit)?;
+        let h = ComponentHandle::try_new(Slot {
+            owner: Rc::downgrade(&self.request),
+            id: request.next,
+            tag,
+        })?;
+        Ok(match tag {
+            Tag::PostgresConn => V::PostgresConn(h),
+            Tag::PostgresTx => V::PostgresTx(h),
+            Tag::PostgresStmt => V::PostgresStmt(h),
+            Tag::PostgresResult => V::PostgresResult(h),
+            _ => return Err(mismatch()),
+        })
+    }
+
     /// Check the number and kinds of arguments, then resolve any request-scoped handle identifier.
-    fn validate(&self, op: Op, args: &[&V]) -> Result<u64> {
+    pub(crate) fn validate(&self, op: Op, args: &[&V]) -> Result<u64> {
         if args.len() != op.parameters().len() {
             return Err(mismatch());
         }
@@ -153,8 +275,15 @@ impl PgContext {
         mut check: impl FnMut() -> std::result::Result<(), C>,
         reserve: impl FnOnce() -> Result<()>,
     ) -> std::result::Result<V, Failure<C>> {
+        let started = Instant::now();
         let id = self.validate(op, args)?;
-        xiao_runtime_db::authorize(mask, op.capability())?;
+        let mask = match &self.request.try_borrow().map_err(|_| state())?.db {
+            Some(request) => request.authorize(mask, op.capability())?,
+            None => {
+                xiao_runtime_db::authorize(mask, op.capability())?;
+                mask
+            }
+        };
         check().map_err(Failure::Interrupted)?;
         let mut interrupted = None;
         let mut checkpoint = || {
@@ -188,29 +317,22 @@ impl PgContext {
                 },
                 xiao_runtime_db::Error::Invalid,
             )?;
+            let ms = if op == DbPostgresPing {
+                (*ms).min(2000)
+            } else {
+                *ms
+            };
+            b.shorten(started + Duration::from_millis(ms as u64));
         }
         reserve()?;
         let mut req = self.request.try_borrow_mut().map_err(|_| state())?;
-        let mut output = None;
-        if let Some(tag) = output_tag(op) {
-            req.next = req.next.checked_add(1).ok_or_else(limit)?;
-            let slot = Slot {
-                owner: Rc::downgrade(&self.request),
-                id: req.next,
-                tag,
-            };
-            let h = ComponentHandle::try_new(slot)?;
-            output = Some(match tag {
-                Tag::PostgresConn => V::PostgresConn(h),
-                Tag::PostgresTx => V::PostgresTx(h),
-                Tag::PostgresStmt => V::PostgresStmt(h),
-                Tag::PostgresResult => V::PostgresResult(h),
-                _ => unreachable!(),
-            });
-        }
+        let db_request = Self::db_request(&mut req)?;
+        let output = output_tag(op)
+            .map(|tag| self.output_handle(&mut req, tag))
+            .transpose()?;
         let result = (|| {
             if !network {
-                let result = req.local(op, args, id, &mut b);
+                let result = req.local(&db_request, op, args, id, mask, &mut b);
                 b.check()?;
                 return result;
             }
@@ -222,25 +344,40 @@ impl PgContext {
                 let V::Str(alias) = args[0] else {
                     return Err(mismatch());
                 };
-                let clock = self
-                    .clock
-                    .clone()
-                    .unwrap_or_else(xiao_runtime::component_support::native::current_clock);
-                let session =
-                    alias.with_str(|name| Session::connect(next, name, clock, mask, &mut b))?;
+                let session = alias.with_str(|name| {
+                    Session::connect(&db_request, next, name, self.clock(), mask, &mut b)
+                })?;
                 b.check()?;
-                req.session = Some(session?);
+                req.session = Some(Connection::Direct(session?));
                 return Ok(V::None);
             }
             if !req.session.as_ref().is_some_and(|s| s.owns(id)) {
                 return if closing { Ok(V::None) } else { Err(closed()) };
             }
+            // Quota denial occurs before consuming the current connection.
+            b.check()?;
+            let _operation = (op != DbPostgresClose)
+                .then(|| db_request.reserve(Driver::Postgres, Resource::PostgresOperation))
+                .transpose()
+                .map_err(admission_error)?;
             // Take ownership across the exchange. Any early exit before a validated
             // ReadyForQuery (including unwinding) drops the socket and its B7 session.
-            let mut s = req.session.take().ok_or_else(closed)?;
-            s.start(&mut b, closing)?;
+            let mut connection = req.session.take().ok_or_else(closed)?;
+            let s = match &mut connection {
+                Connection::Direct(session) => session,
+                Connection::Pooled(lease) => {
+                    if op == DbPostgresClose {
+                        // Explicit close of a borrowed connection retires it. Only release can reuse it.
+                        return Ok(V::None);
+                    }
+                    b.bind_lease(lease.control());
+                    lease.operation(mask)?
+                }
+            };
+            let b = &mut b;
+            s.start(b, closing)?;
             if op == DbPostgresClose {
-                let result = s.close(&mut b);
+                let result = s.close(b);
                 b.check()?;
                 result?;
                 return Ok(V::None);
@@ -248,19 +385,19 @@ impl PgContext {
             let outcome = (|| {
                 match op {
                     DbPostgresPing => {
-                        s.ping(&mut b)?;
+                        s.ping(b)?;
                         return Ok(V::Bool(true));
                     }
-                    DbPostgresBegin => s.begin(next, &mut b)?,
+                    DbPostgresBegin => s.begin(next, b)?,
                     DbPostgresCommit | DbPostgresRollback | DbPostgresTxClose => {
-                        s.end(op == DbPostgresCommit, &mut b)?
+                        s.end(op == DbPostgresCommit, b)?
                     }
-                    DbPostgresStmtClose => s.close_statement(&mut b)?,
+                    DbPostgresStmtClose => s.close_statement(b)?,
                     DbPostgresPrepare | DbPostgresTxPrepare => {
                         let V::Str(sql) = args[1] else {
                             return Err(mismatch());
                         };
-                        sql.with_str(|sql| s.prepare(id, next, sql, &mut b))??;
+                        sql.with_str(|sql| s.prepare(id, next, sql, b))??;
                     }
                     DbPostgresQuery | DbPostgresExec => {
                         if req.results.len() >= 4 {
@@ -270,7 +407,7 @@ impl PgContext {
                             return Err(limit());
                         }
                         req.results.try_reserve(1).map_err(|_| allocation())?;
-                        let rows = s.execute(op == DbPostgresQuery, &mut b)?;
+                        let rows = s.execute(&db_request, op == DbPostgresQuery, b)?;
                         b.check()?;
                         req.results.push((next, rows));
                     }
@@ -287,7 +424,7 @@ impl PgContext {
             }
             let outcome = outcome.map_err(|e| s.outcome_error(e));
             if s.reusable() {
-                req.session = Some(s);
+                req.session = Some(connection);
             }
             outcome
         })();
@@ -310,13 +447,21 @@ impl PgContext {
 
 impl Request {
     /// Read, advance or release a detached result within its original request.
-    fn local(&mut self, op: Op, args: &[&V], id: u64, b: &mut Budget<'_>) -> Result<V> {
+    fn local(
+        &mut self,
+        request: &DbRequest,
+        op: Op,
+        args: &[&V],
+        id: u64,
+        mask: u64,
+        b: &mut Budget<'_>,
+    ) -> Result<V> {
         if op == DbPostgresResultClose {
             self.results.retain(|(i, _)| *i != id);
             return Ok(V::None);
         }
         if op == DbPostgresAbort {
-            if self.session.as_ref().is_some_and(|s| s.id == id) {
+            if self.session.as_ref().is_some_and(|s| s.owns(id)) {
                 self.session = None;
             }
             return Ok(V::None);
@@ -326,14 +471,21 @@ impl Request {
             _ => 0,
         };
         if matches!(args[0], V::PostgresStmt(_)) {
-            let s = self
+            let connection = self
                 .session
                 .as_mut()
                 .filter(|s| s.owns(id))
                 .ok_or_else(closed)?;
+            let s = match connection {
+                Connection::Direct(session) => session,
+                Connection::Pooled(lease) => {
+                    b.bind_lease(lease.control());
+                    lease.local_operation(mask)?
+                }
+            };
             s.active()?;
             let stmt = s.stmt.as_mut().ok_or_else(closed)?;
-            stmt.bind(pos, |max| {
+            stmt.bind(request, pos, |max, memory| {
                 let cell = match args.get(2) {
                     None if op == DbPostgresBindNull => Cell::Null,
                     Some(V::Bool(v)) => Cell::Bool(*v),
@@ -343,12 +495,14 @@ impl Request {
                         if s.len() > max {
                             return Err(limit());
                         }
-                        query::copy_text(s)
+                        memory.grow(s.len()).map_err(admission_error)?;
+                        query::copy_text_checked(s, b)
                     })??),
                     Some(V::Array(a)) => Cell::Bytes(a.with_elements(|values| {
                         if values.len() > max {
                             return Err(limit());
                         }
+                        memory.grow(values.len()).map_err(admission_error)?;
                         let mut bytes = wire::Bytes::new(buffer(values.len())?);
                         for chunk in values.chunks(1024) {
                             b.check()?;
@@ -388,6 +542,10 @@ impl Request {
                 (DbPostgresFetchFloat, Cell::Float(v)) => V::Float(*v),
                 (DbPostgresFetchText, Cell::Text(v)) => V::Str(StringHandle::new(v.as_str())?),
                 (DbPostgresFetchBytes, Cell::Bytes(v)) => {
+                    let mut memory = request.memory(Driver::Postgres);
+                    memory
+                        .grow_items(v.len(), size_of::<V>())
+                        .map_err(admission_error)?;
                     let mut values = buffer(v.len())?;
                     for chunk in v.chunks(1024) {
                         b.check()?;

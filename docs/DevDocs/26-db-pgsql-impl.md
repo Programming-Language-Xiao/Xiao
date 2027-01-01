@@ -61,3 +61,23 @@ Windows MSVC 本地复核采用 `--offline --locked -j 4`，测试进程使用 `
 同一次 Windows 调试静态库构建中，复审比对共享归档成员内容并制作临时增量归档，核对 PostgreSQL C 符号 32 个。PG 单独及 HTTP + PG 在 O0/O3 共四次 COFF 实链并启动，均进入缺 profile 的 `DB_CONFIG` 路径并退出 3。已授权的直调 ABI 和 VM 使用的是隔离 TLS/SCRAM 回环替身。
 
 Docker daemon 在复审环境不可用，真实 PostgreSQL 16/18、Linux/macOS、带 profile 的独立原生进程、生产静态归档门禁和性能仍待验证。整核的 `ureq` 仍合并 rustls 的 `logging` 和 `tls12` 特性。PG 路径继续使用 B7 的 TLS 1.3 配置，B7 SEC-001 的日志与特性差分仍待复审。合流前统一 ABI、生成器、共享 `xiao-runtime-db`、双锁与静态归档，并签收公共限额和剩余证据。
+
+## 2027-01-01 27-DB-PG-REAL 接线记录
+
+本批沿用 Runtime ABI 1.26、生成器 35 和 intrinsic 220–251，PostgreSQL registry 条目保持 draft。VM 的 SQLite、PostgreSQL 及其子 VM 使用同一执行的 `DbRequest`。受控原生入口从共享组件注册表取得同一请求身份。Rust 宿主可用 `PgContext::with_request` 让直连、命名池和不同线程的附着实例共同归账。每请求物理连接上限 8，PG 进程上限 16，PG 进程在途业务上限 8、socket 上限 64、每请求结果上限 4。帧缓冲、绑定与出站副本、结果、协议和 TLS 转接缓冲计入账本，B7 内部保留自己的 TLS 限额。每个 `PgContext` 同时持有一个连接和一个命名语句。
+
+Rust 宿主通过 `with_versioned_profiles` 注入不复用的凭据和 TLS 策略代次。`pool_open` 和 `pool_attach` 先查授权及宿主控制。`acquire` 和 `acquire_proxy` 重新解析对应 profile，并复核规范主机、端口、库、用户和实际 peer，发现代次或目标变化后撤销旧池。借出的连接使用现有 PG 操作。`release` 先消费租约和依附句柄，再回滚活动事务、清除语句、发送 `DISCARD ALL` 并验证 `ReadyForQuery(I)` 和 TLS 边界。失败会逐出，跨线程 drain 整体到期会撤销在途租约，物理账本保留到驱动实际销毁 socket。已发布的结果独立持有账本。
+
+### Windows 独立复审
+
+Windows x64 MSVC，Rust 1.96.0、LLVM 23.1.7、Bun 1.4.5。Cargo 测试使用 `--offline --locked -j 4` 与 `RUST_TEST_THREADS=4`。公共层 21 项、PG 28 项通过。复审反例覆盖宿主缩权、跨驱动第九条连接、跨线程复借、满池自等待、FIFO 取消及超时、凭据代次轮换、复位失败、drain 超时隔离、入站帧分配前拒绝、以及在 Execute 或 COMMIT 后丢失确认且无重放。
+
+- 基线 `bun run db:services verify -- cargo test … --test real_service` 的 PostgreSQL 18.7、MySQL 8.4.13、Redis 8.4.10 探针通过，驱动用例报告 1 ignored。此处的 PostgreSQL 探针是 TCP 回环和登录证据。
+- 在同一固定 PostgreSQL 18.7 镜像上使用临时 Compose 覆盖，启用 TLS 1.3、隔离 CA、DNS SAN 和 `hostssl … scram-sha-256`。服务端确认 `pg_stat_ssl` 为 `t | TLSv1.3`，明文登录被拒绝。随后 `cargo test --offline --locked -j 4 -p xiao-runtime-postgres --all-features --test real_service -- --ignored` 通过 1 项，覆盖默认信任拒绝隔离 CA、错口令、ping、位置绑定、读回 42、事务回滚、`42703` 映射、池归还及复借。夹具已清理容器、卷、网络和临时私钥。
+- [真实服务用例](../../core/rust/crates/xiao-runtime-postgres/tests/real_service.rs) 使用与扩展夹具一致的 `XIAO_DB_POSTGRES_DSN`、`XIAO_DB_POSTGRES_CA_FILE` 和 `XIAO_DB_POSTGRES_TLS_SERVER_NAME`。显式运行用例缺配置时失败。专用根注入仅编入 `pg-evidence`，限定为指定数值回环地址和 SAN，不改生产根集合。可在扩展 `db-services` 的 `verify --` 前增加按作业生成的证书和 `hostssl` 覆盖，再把 CA 文件与 DNS SAN 注入子命令。
+
+- 四驱动库联合测试通过，SQLite 18、PostgreSQL 28、Redis 13、MySQL 10。用 `b8-runtime-archives.py --offline --component all` 构建 Windows 配套发布静态归档后，四驱动集成带 `--include-ignored` 通过 23 项，SQLite 6、PostgreSQL 4、Redis 6、MySQL 7。首次集成因缺失 `XIAO_RUNTIME_LIBRARY` 在 MySQL 原生用例失败，补齐归档后通过。
+- 驱动默认关闭回归通过 33 项、10 项 ignored。PostgreSQL 和 Redis 测试文件在关闭特性时各注册 0 项，SQLite 和 MySQL 共 3 项通过。版本、B7/B8、环境与 C ABI 定向回归共 30 项通过。
+- `bun run check` 的 A0 all、workspace 严格 Clippy 和双锁检查通过，四驱动 feature 的定向严格 Clippy、`check:docs`、`check:usedocs`、`check:layout`、workspace fmt 与 diff-check 通过。
+
+待验证范围包括 PostgreSQL 16、Linux/macOS 的 Xiao 客户端、真实 TLS 的独立原生进程和公网根链、三平台性能及 B7 SEC-001 特性与日志差分。PG 目前使用宿主固定数值 peer，DNS、服务端 CancelRequest、Xiao 池 intrinsic 和根中断携带结果未知附因仍属后续切片。
