@@ -66,8 +66,8 @@ fn root_cancellation_reports_unknown_commit_without_replay() {
 #[test]
 #[cfg(feature = "pg-evidence")]
 fn deadline_reports_unknown_commit_without_replay() {
-    let source = "import std.db.postgres as pg\nconn = pg.connect(\"tutorial\", 2000)\ntx = pg.begin(conn, 2000)\npg.commit(tx, 2000)\n";
-    // Compile before the deadline window so the timeout expires during COMMIT, not parsing.
+    let source = "import std.db.postgres as pg\nconn = pg.connect(\"tutorial\", 2000)\ntx = pg.begin(conn, 2000)\npg.commit(tx, 30000)\n";
+    // Compile before the deadline window so the request deadline expires during COMMIT, not parsing.
     let artifact = FrontendCompiler::new()
         .compile(&FrontendRequest::from_text(source))
         .unwrap();
