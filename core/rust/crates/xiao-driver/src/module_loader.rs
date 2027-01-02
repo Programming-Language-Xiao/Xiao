@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 use xiao_bytecode::{lower_program, verify_for_execution};
-use xiao_modules::{ModuleName, ProjectModuleResult, analyze_project};
+use xiao_modules::{ModuleName, ProjectModuleResult, analyze_project, analyze_project_parallel};
 use xiao_vm::{CompiledModule, ModuleLoader, STANDARD_LIBRARY_NAMESPACE};
 
 use crate::frontend::{FrontendCompiler, FrontendContext, FrontendRequest};
@@ -179,7 +179,7 @@ pub(crate) fn require_executable_standard_module(identity: &str) -> Result<(), S
 
 /// 为静态前端和 VM 保留官方导出及本次构建启用的可选组件。
 pub(crate) fn standard_library_index(root: &Path) -> ProjectModuleResult {
-    let mut project = analyze_project(root);
+    let mut project = analyze_project_parallel(root);
     if let Some(yaml) = project
         .modules
         .get_mut(&ModuleName::new(["yaml".to_owned()]))

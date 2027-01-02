@@ -15,7 +15,7 @@ mod resolver;
 /// 重导出模块分析诊断编号，供 CLI 和后续国际化层消费。
 pub use diagnostics::*;
 /// 暴露本地项目模块分析入口。
-pub use discovery::analyze_project;
+pub use discovery::{analyze_project, analyze_project_parallel};
 /// 暴露模块图、绑定和符号模型，作为后续 Runtime/IR 阶段的只读契约。
 pub use model::{
     BindingKind, ExportOrigin, ImportEdge, ImportEdgeKind, ImportPathName, LexicalScopeId,
