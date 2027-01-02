@@ -1,0 +1,32 @@
+   Compiling rustls v0.23.48
+   Compiling xiao-runtime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+warning: function `client_with_test_roots` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:551:8
+    |
+551 | pub fn client_with_test_roots<C>(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_provider` is never used
+   --> crates/xiao-runtime/src/tls/mod.rs:574:8
+    |
+574 | pub fn test_provider() -> rustls::crypto::CryptoProvider {
+    |        ^^^^^^^^^^^^^
+
+warning: `xiao-runtime` (lib test) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 1m 16s
+     Running unittests src/lib.rs (/Users/runner/work/_temp/stdlib-target/release/deps/xiao_runtime-e0e2dfa503096b9f)
+
+running 8 tests
+test numeric_values::statistics::tests::frozen_statistics_vectors_and_permutations ... ok
+test numeric_values::statistics::tests::statistics_allocation_failure_reclaims_and_retries ... ok
+test numeric_values::statistics::tests::statistics_checkpoints_cover_scan_reduction_and_merge ... ok
+test numeric_values::statistics::tests::statistics_error_identities_and_validation_order ... ok
+test numeric_values::statistics::tests::statistics_half_spacing_error_bound ... ok
+test numeric_values::statistics::tests::statistics_limits_and_scratch_budget ... ok
+test numeric_values::statistics::tests::statistics_maximum_input_checkpoint_pause ... ok
+test numeric_values::statistics::tests::statistics_midpoint_ties_and_overflow_threshold ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 456 filtered out; finished in 0.09s
+

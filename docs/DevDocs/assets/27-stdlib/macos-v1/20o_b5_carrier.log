@@ -1,0 +1,90 @@
+ Downloading crates ...
+  Downloaded c-ares v13.1.0
+  Downloaded ureq-proto v0.6.4
+  Downloaded httparse v1.10.1
+  Downloaded log v0.4.34
+  Downloaded utf8-zero v0.8.1
+  Downloaded fs_extra v1.3.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded http v1.5.0
+  Downloaded base64 v0.23.1
+  Downloaded ureq v3.4.2
+  Downloaded itertools v0.15.0
+  Downloaded either v1.19.0
+  Downloaded vcpkg v0.2.15
+  Downloaded cmake v0.1.58
+  Downloaded bitflags v2.13.2
+  Downloaded bytes v1.12.1
+  Downloaded c-types v6.0.0
+  Downloaded c-ares-sys v13.0.0
+  Downloaded pkg-config v0.3.34
+   Compiling serde_json v1.0.157
+   Compiling cmake v0.1.58
+   Compiling fs_extra v1.3.0
+   Compiling log v0.4.34
+   Compiling httparse v1.10.1
+   Compiling pkg-config v0.3.34
+   Compiling xiao-i18n v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+   Compiling xiao-types v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+   Compiling xiao-lifetime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+   Compiling xiao-modules v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules)
+   Compiling rustls v0.23.48
+   Compiling vcpkg v0.2.15
+   Compiling xiao-ir v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir)
+   Compiling c-ares-sys v13.0.0
+   Compiling crc32fast v1.5.2
+   Compiling xiao-optimizer v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+   Compiling base64 v0.23.1
+   Compiling c-types v6.0.0
+   Compiling c-ares v13.1.0
+   Compiling either v1.19.0
+   Compiling itertools v0.15.0
+   Compiling flate2 v1.1.10
+   Compiling xiao-standard-library v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library)
+   Compiling bitflags v2.13.2
+   Compiling bytes v1.12.1
+   Compiling http v1.5.0
+   Compiling xiao-runtime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+   Compiling xiao-bytecode v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode)
+   Compiling xiao-lock v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock)
+   Compiling xiao-runtime-http v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http)
+   Compiling ureq-proto v0.6.4
+   Compiling xiao-codegen-llvm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+   Compiling xiao-config v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-config)
+   Compiling percent-encoding v2.3.2
+   Compiling utf8-zero v0.8.1
+   Compiling ureq v3.4.2
+   Compiling xiao-vm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm)
+   Compiling xiao-artifacts v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts)
+   Compiling xiao-xar v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+   Compiling xiao-package v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-package)
+   Compiling xiao-driver v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `release` profile [optimized] target(s) in 5m 15s
+     Running tests/20o_b5_carrier.rs (/Users/runner/work/_temp/stdlib-target/release/deps/20o_b5_carrier-a45af75592fa16ef)
+
+running 8 tests
+test carrier_capabilities_and_run_control ... B5C /Users/runner/work/_temp/stdlib-evidence/b5-carrier/b5c-carrier_capabilities_and_run_control-27620-1798864703075909000
+B5C 零能力、Runtime 错误、取消优先及运行重试通过
+ok
+test carrier_native_matches_vm ... B5C /Users/runner/work/_temp/stdlib-evidence/b5-carrier/b5c-carrier_native_matches_vm-27620-1798864706921998000
+B5C decimal-short O0 complete 96f153d62fbbb0560218c9d3d85c61740f4c72b891a11dad69faa6efe85a699d
+B5C decimal-short O3 complete 2a82decb06b6fb355ca3371340c4fe54b9e5d15e816a7add79030101775fc053
+B5C decimal-full O0 complete f77405d955532cf94e15e259f4d1b3705dcdb57052d720cb1691a9f25ef158ef
+B5C decimal-full O3 complete 86ef08da6697667d9eb10b3dfb12b1127d7d4bb75170f5682b04f17c3fe47263
+ok
+test carrier_replays_xiaoc_and_xar ... B5C /Users/runner/work/_temp/stdlib-evidence/b5-carrier/b5c-carrier_replays_xiaoc_and_xar-27620-1798864717154935000
+B5C decimal-short 索引 1.1 与删源回放 xiaoc=42f8fed84bf1b78ba0be494ae9dea9ef1f74cc7d75531ca0d678756754e0c90f xar=ab67ba31f2e002a2e37ac328b04146b282e57307df24665a4ec9775ecdb0c0e6
+B5C decimal-full 索引 1.1 与删源回放 xiaoc=39cc4098147a09c3a29fdad8bbb34c6057793fee1d169d77b7079a26d1db9bb2 xar=6869feb241312b68543ee3e73a950d79f4dfb8e997ade80e1f39ea58570aac70
+ok
+test carrier_types_ir_tac ... B5C /Users/runner/work/_temp/stdlib-evidence/b5-carrier/b5c-carrier_types_ir_tac-27620-1798864727431820000
+B5C 35 项签名、编号与双宽度 TAC，双导入与普通包隔离通过
+ok
+test statistics_float_item_limit ... ok
+test statistics_float_precision ... ok
+test statistics_float_sum_preserves_invalid_element_index ... ok
+test statistics_reductions_boundaries_native ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.58s
+

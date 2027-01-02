@@ -1,0 +1,31 @@
+   Compiling xiao-driver v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `release` profile [optimized] target(s) in 7.33s
+     Running tests/27_stdlib_evidence.rs (/Users/runner/work/_temp/stdlib-target/release/deps/27_stdlib_evidence-400dda2be66119cd)
+
+running 2 tests
+test draft_native_zero_capabilities ... STDLIB27 std.statistics VM and LLVM O0/O3, capabilities=0
+STDLIB27 stdlib.statistics VM and LLVM O0/O3, capabilities=0
+STDLIB27 std.complex VM and LLVM O0/O3, capabilities=0
+STDLIB27 stdlib.complex VM and LLVM O0/O3, capabilities=0
+STDLIB27 std.linalg VM and LLVM O0/O3, capabilities=0
+STDLIB27 stdlib.linalg VM and LLVM O0/O3, capabilities=0
+STDLIB27 std.unicode VM and LLVM O0/O3, capabilities=0
+STDLIB27 stdlib.unicode VM and LLVM O0/O3, capabilities=0
+STDLIB27 std.yaml VM and LLVM O0/O3, capabilities=0
+STDLIB27 stdlib.yaml VM and LLVM O0/O3, capabilities=0
+ok
+test draft_portable_carriers ... STDLIB27 /Users/runner/work/_temp/stdlib-evidence/stdlib-carriers/stdlib27-draft_portable_carriers-31930-1798864884737281000
+STDLIB27 std.statistics cold/hot and source-free .xiaoc/.xar: 222d415d7bd71e107c4fb7b7c1eeff0277ca1e9c4b96860ea69ebf4273701677 85797e38487147c18407b9c765c6f5b68f8f3b3e0489e7ea50fa52b8f1fb24b0
+STDLIB27 stdlib.statistics cold/hot and source-free .xiaoc/.xar: c1c835fbd85040b6b3076962cf6f220b3a514489bcb859b1cad0eb400aff8755 68df9d16fa57a759cfbf3045c4027ef0921d67f8dba62868aae8b75f86ddf4be
+STDLIB27 std.complex cold/hot and source-free .xiaoc/.xar: c10ab5668d60f11288dcfdc97b0f92bb186117d305ac42a5df781b756f3ecb3b a507decfe1427e0ba50c93e62c10b7957962ff081cb75d8b4d29245011a3ba01
+STDLIB27 stdlib.complex cold/hot and source-free .xiaoc/.xar: fff8d766a872a188b52c03ec734ebead1dcd78ff71e82b1d4c803c4a5bea64c5 ae4c0fc4b252ece78fa5a2968b04b079d3293ac59d247e47bd253278ebde160c
+STDLIB27 std.linalg cold/hot and source-free .xiaoc/.xar: 288debc57f98fa3cfc8054c5a3fbc1a6c1b1386ae5c27aa96c973875a2e24ee4 be252c38603a2fe9293d0b13105b7a90cbaef54ae6f31dc387072ab713427757
+STDLIB27 stdlib.linalg cold/hot and source-free .xiaoc/.xar: 3fba4fc4d5103fe9cfeddc196e9e2ffd9136eef6ecff12ad7f827d1747b00ffe ede6315726d3ee45944fc4ec4db5adc9e33f3387fcacbecd43d98d58c14ebd95
+STDLIB27 std.unicode cold/hot and source-free .xiaoc/.xar: 6c2a30b837f8273a5344b73f0e3e6efac7c7a2519ff1cd6e12e4a0a3587a4d48 0246500b03c3330b33c764d9724cba287df69bd78558553a31d0201e19ac876a
+STDLIB27 stdlib.unicode cold/hot and source-free .xiaoc/.xar: 99c0e9c266209fb29f77c4e4725012fee81617abacc783ceca98e97b5a398cf3 d8ac350f4bb95c82c2e85f6ae84de8d032bb623c55ca6dcd3a0adb7eb6f9a0ea
+STDLIB27 std.yaml cold/hot and source-free .xiaoc/.xar: d16460ab9eaf3df7f7a3580012f55f8f6394c99136b4c413287afedf9b2026a9 529f278d0eec049b44ae90d8fb4c9a8340bd8040e12f9c0d2188807fd7a9650a
+STDLIB27 stdlib.yaml cold/hot and source-free .xiaoc/.xar: 9afc041304f40f4afd6c3d12843003d7834dbd3b12f76f722db81c81b206f9fe df4cfb7ce91be6ee163d89ccda55afedb1f869ab843e0668e2c82de77bb7d7f2
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 44.92s
+

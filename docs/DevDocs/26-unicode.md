@@ -57,6 +57,10 @@ cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 1 -p xiao-
 | 归档 | 两种拼写各构建一次，仅登记 `stdlib.unicode` 和示例打印所需的 stdout 能力。删除应用源码后重放，输出逐字一致 |
 | 既有定向回归 | `20i_indexing_and_text` 13/13、`20m_text_and_path` 6/6、`220_day1` 9/9，含 Windows 原生及归档。`xiao-runtime` 的 `value::ops::tests` 和 `value::string_index_tests` 共 18/18，出现两条既有 TLS 测试辅助函数未使用的警告 |
 | 轻量门禁 | `bun run check:docs`、`check:usedocs`、`check:layout`、定向 rustfmt、`git diff --check` 通过 |
-| 待验收 | Linux/macOS、release Runtime、Unicode 逐 API 移除、全标量 VM 执行、性能基线、全工作区与 CI 门禁 |
+| 当时待验收项 | Linux/macOS、release Runtime、Unicode 逐 API 移除、全标量 VM 执行、性能基线、全工作区与 CI 门禁 |
 
 VM 可混用 `import std.text as t` 和 `std.unicode`。本机 LLVM 在单独导入 `import std.text as t` 并调用 `t.length` 时也会报告 `contains_char` 缺少动态值槽。选择导入 `from std.text import length` 后可与 `u.upper` 一起构建并运行。教程与 registry 保持 `draft`。[教程中的构建说明](../UseDocs/library/unicode.md#错误与原生构建)
+
+## 2027-01-02 三平台证据
+
+release Runtime 上的三平台导入、边界、逐 API 移除、便携回放及 VM 全标量已验证。Windows 与 WSL 的 LLVM O0/O3 已扫描全部 1,112,064 个合法标量。macOS 原生全标量、发布性能预算与独立签收仍待完成。[平台矩阵、原生全标量入口及结果](27-stdlib-evidence.md)

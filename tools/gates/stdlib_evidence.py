@@ -25,14 +25,15 @@ DRIVER_TESTS = {
     "26_archive": (),
     "26_complex_linalg": (),
     "26_native_module_imports": (),
-    "26_unicode": ("unicode_all_scalars_vm",),
-    "26_yaml": ("large_utf8_and_node_limits", "yaml_large_quotas_native"),
-    "27_stdlib_evidence": ("draft_workload_samples",),
+    "26_unicode": ("unicode_all_scalars_vm", "unicode_all_scalars_native"),
+    "26_yaml": ("large_utf8_and_node_limits", "yaml_large_quotas_native", "yaml_large_quotas_peak_rss_linux"),
+    "27_stdlib_evidence": ("draft_workload_samples", "linalg_exact_path_samples"),
 }
 EXTENDED = (
     ("26_yaml", "large_utf8_and_node_limits"),
     ("26_yaml", "yaml_large_quotas_native"),
     ("26_unicode", "unicode_all_scalars_vm"),
+    ("26_unicode", "unicode_all_scalars_native"),
 )
 
 
@@ -148,6 +149,7 @@ def run(options):
             driver(test, name=name)
     if options.suite in ("all", "performance"):
         driver("27_stdlib_evidence", name="draft_workload_samples")
+        driver("27_stdlib_evidence", name="linalg_exact_path_samples")
 
     receipt["same_runtime"] = file_identity(runtime) == file_identity(built_runtime) == runtime_identity
     receipt["same_source"] = source_identity(options.git) == receipt["source"]
