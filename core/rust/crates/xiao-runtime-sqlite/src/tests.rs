@@ -15,6 +15,7 @@ const MS: V = Int(1000);
 #[test]
 /// Exercise the Rust memory pool through the existing statement, result and transaction handles.
 fn memory_pool_returns_a_clean_connection_with_new_handles() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use xiao_runtime_db::PoolStatus;
 
     let ctx = SqliteContext::with_grant(DB).unwrap();
@@ -76,6 +77,7 @@ fn memory_pool_returns_a_clean_connection_with_new_handles() {
 #[test]
 /// Exercise real file locks and the shared per-file quota across distinct access modes.
 fn file_pool_applies_mode_lock_and_target_limits() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let dir = std::env::temp_dir().join(format!("xiao-sqlite-pool-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("database.sqlite");
@@ -132,6 +134,7 @@ fn file_pool_applies_mode_lock_and_target_limits() {
 #[test]
 /// Keep user savepoints inside the explicit transaction while statement cleanup remains automatic.
 fn user_savepoints_rollback_and_release_without_leaking_handles() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::with_grant(DB).unwrap();
     let conn = ctx.memory();
     ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
@@ -156,8 +159,32 @@ fn user_savepoints_rollback_and_release_without_leaking_handles() {
 }
 
 #[test]
+/// Clear savepoint state when SQLite automatically rolls back an active transaction.
+fn automatic_transaction_rollback_clears_savepoint_state() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    let ctx = SqliteContext::with_grant(DB).unwrap();
+    let conn = ctx.memory();
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER UNIQUE)");
+    ctx.exec(&conn, "INSERT INTO t VALUES(1)");
+
+    let tx = ctx.call(Begin, &[&conn, &MS]);
+    let savepoint = ctx.statement(&tx, "SAVEPOINT nested");
+    ctx.call(Exec, &[&savepoint, &MS]);
+    ctx.call(StmtClose, &[&savepoint, &MS]);
+
+    let duplicate = ctx.statement(&tx, "INSERT OR ROLLBACK INTO t VALUES(1)");
+    ctx.reject(Exec, &[&duplicate, &MS], "DB_CONSTRAINT");
+
+    let next_tx = ctx.call(Begin, &[&conn, &MS]);
+    ctx.call(Commit, &[&next_tx, &MS]);
+    assert_eq!(ctx.count(&conn), Int(1));
+    ctx.call(Close, &[&conn, &MS]);
+}
+
+#[test]
 /// Enforce explicit-transaction ownership, top-of-stack order and the eight-savepoint cap.
 fn savepoints_are_bounded_and_commit_requires_release() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::with_grant(DB).unwrap();
     let conn = ctx.memory();
     ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
@@ -195,6 +222,7 @@ fn savepoints_are_bounded_and_commit_requires_release() {
 #[test]
 /// Aliases share a file identity and a create pool cannot recreate a pinned target.
 fn file_pool_stays_pinned_after_a_path_replacement() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let dir = std::env::temp_dir().join(format!("xiao-sqlite-pin-{}", std::process::id()));
     std::fs::create_dir(&dir).unwrap();
     let file = dir.join("original.sqlite");
@@ -239,6 +267,7 @@ fn file_pool_stays_pinned_after_a_path_replacement() {
 #[test]
 /// Bound a real peer lease wait and verify task cancellation and successful reuse on the same proxy.
 fn sqlite_proxy_wait_respects_timeout_and_cancel() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let request = xiao_runtime_db::DbHost::global().request(DB).unwrap();
     let ctx = SqliteContext::for_request(request.clone());
     let pool = ctx
@@ -284,8 +313,64 @@ fn sqlite_proxy_wait_respects_timeout_and_cancel() {
 }
 
 #[test]
+/// Keep SQLite pool waiters in FIFO order when the head cancellation retires its ticket.
+fn sqlite_pool_cancelled_head_preserves_fifo() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    use std::sync::mpsc::channel;
+    use std::time::Duration;
+
+    let request = DbHost::global().request(DB).unwrap();
+    let owner = SqliteContext::for_request(request.clone());
+    let pool = owner
+        .pool_open("fifo", ":memory:", "memory", None, DB)
+        .unwrap();
+    let held = owner.acquire(&pool, None, DB, None, None).unwrap();
+    let cancel = RuntimeCancellation::default();
+    let (completed, results) = channel();
+
+    std::thread::scope(|scope| {
+        for id in 0..3 {
+            let request = request.clone();
+            let cancel = cancel.clone();
+            let completed = completed.clone();
+            scope.spawn(move || {
+                let context = SqliteContext::for_request(request);
+                let proxy = context.pool_attach("fifo", DB).unwrap();
+                let result = context.acquire_proxy(
+                    &proxy,
+                    Some(1000),
+                    DB,
+                    None,
+                    (id == 0).then_some(cancel),
+                );
+                match result {
+                    Ok(conn) => {
+                        context.pool_return(&conn, None, DB, None, None).unwrap();
+                        completed.send((id, None)).unwrap();
+                    }
+                    Err(error) => completed.send((id, Some(error.code().to_owned()))).unwrap(),
+                }
+            });
+            std::thread::sleep(Duration::from_millis(15));
+        }
+
+        cancel.cancel();
+        assert_eq!(
+            results.recv_timeout(Duration::from_secs(2)).unwrap(),
+            (0, Some("X06-RUNTIME-027".to_owned()))
+        );
+        owner.pool_return(&held, None, DB, None, None).unwrap();
+        assert_eq!(results.recv_timeout(Duration::from_secs(2)).unwrap().0, 1);
+        assert_eq!(results.recv_timeout(Duration::from_secs(2)).unwrap().0, 2);
+    });
+
+    owner.pool_close(&pool, None, DB, None, None).unwrap();
+}
+
+#[test]
 /// Drain an actual busy SQLite operation and verify retirement before the worker exits.
 fn draining_a_file_pool_interrupts_an_inflight_lock_wait() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use std::sync::mpsc::channel;
     use std::time::Duration;
 
@@ -334,6 +419,7 @@ fn draining_a_file_pool_interrupts_an_inflight_lock_wait() {
 #[test]
 /// Keep the root error across acquisition and close, and retire the creator's connection.
 fn pool_root_deadline_precedes_task_cancellation_and_retires_leases() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::with_grant(DB).unwrap();
     let pool = ctx
         .pool_open("root", ":memory:", "memory", None, DB)
@@ -361,6 +447,7 @@ fn pool_root_deadline_precedes_task_cancellation_and_retires_leases() {
 #[test]
 /// Verify that a timed, authorized pool close can be followed by reuse of the pool name.
 fn pool_generation_changes_without_rebinding_an_old_proxy() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::with_grant(DB).unwrap();
     let first = ctx
         .pool_open("same", ":memory:", "memory", None, DB)
@@ -385,6 +472,7 @@ fn pool_generation_changes_without_rebinding_an_old_proxy() {
 #[test]
 /// Demonstrate that result and binding allocation share a byte budget and fail before publication.
 fn materialization_uses_the_request_memory_budget() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use xiao_runtime_db::{DbHost, Driver, MAX_VALUE, REQUEST_MEMORY};
 
     let request = DbHost::global().request(DB).unwrap();
@@ -407,6 +495,355 @@ fn materialization_uses_the_request_memory_budget() {
     let rows = ctx.call(Query, &[&stmt, &MS]);
     assert_eq!(ctx.call(Step, &[&rows]), Bool(true));
     assert_eq!(ctx.call(FetchText, &[&rows, &Int(0)]), value);
+}
+
+#[test]
+/// Repeatedly create and retire transaction, statement and result state within one request.
+fn repeated_operations_release_the_sqlite_request_budget() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    use xiao_runtime_db::{DbHost, Driver, REQUEST_MEMORY};
+
+    let request = DbHost::global().request(DB).unwrap();
+    let ctx = SqliteContext::for_request(request.clone());
+    let conn = ctx.memory();
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+
+    for value in 0..512 {
+        let tx = ctx.call(Begin, &[&conn, &MS]);
+        let write = ctx.statement(&tx, "INSERT INTO t VALUES (?)");
+        ctx.call(BindInt, &[&write, &Int(1), &Int(value)]);
+        let result = ctx.call(Exec, &[&write, &MS]);
+        assert_eq!(ctx.call(RowsAffected, &[&result]), Int(1));
+        ctx.call(ResultClose, &[&result]);
+        ctx.call(StmtClose, &[&write, &MS]);
+        ctx.call(Rollback, &[&tx, &MS]);
+    }
+    assert_eq!(ctx.count(&conn), Int(0));
+    ctx.call(Close, &[&conn, &MS]);
+    drop(ctx);
+
+    let mut available = request.memory(Driver::Sqlite);
+    available.grow(REQUEST_MEMORY).unwrap();
+}
+
+#[test]
+/// Inject errors at the file header, journal write and commit's journal deletion.
+fn sqlite_vfs_failures_evict_only_the_affected_connection() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    use super::test_vfs::{self, Failure};
+    use std::time::{SystemTime, UNIX_EPOCH};
+    use xiao_runtime_db::{Driver, REQUEST_MEMORY};
+
+    let nonce = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let dir = std::env::temp_dir().join(format!(
+        "xiao-sqlite-vfs-faults-{}-{nonce}",
+        std::process::id()
+    ));
+    std::fs::create_dir(&dir).unwrap();
+    let path = dir.join("private_marker.sqlite");
+    let filename = s(path.to_str().unwrap());
+    let request = DbHost::global().request(FILE).unwrap();
+    let ctx = SqliteContext::for_request(request.clone());
+    let conn = ctx.call(Connect, &[&filename, &s("create"), &MS]);
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+    ctx.exec(&conn, "INSERT INTO t VALUES(1)");
+    ctx.call(Close, &[&conn, &MS]);
+
+    let (_, short_read) = test_vfs::with_vfs(|| {
+        test_vfs::inject(Failure::ShortRead, || {
+            ctx.reject(Connect, &[&filename, &s("rw"), &MS], "DB_IO");
+        })
+    });
+    assert!(short_read);
+
+    let pool = ctx
+        .pool_open("faults", path.to_str().unwrap(), "rw", Some(1), FILE)
+        .unwrap();
+    let lease = test_vfs::with_vfs(|| ctx.acquire(&pool, None, FILE, None, None).unwrap());
+    let write = ctx.statement(&lease, "UPDATE t SET i = 2");
+    let (failure, wrote) = test_vfs::inject(Failure::Write, || {
+        run(&ctx, Exec, &[&write, &MS], FILE).unwrap_err()
+    });
+    assert!(wrote);
+    assert_eq!(failure.code(), "DB_IO");
+    assert!(!format!("{failure:?}").contains("private_marker"));
+    ctx.reject(Ping, &[&lease, &MS], "X06-RUNTIME-025");
+
+    let lease = test_vfs::with_vfs(|| ctx.acquire(&pool, None, FILE, None, None).unwrap());
+    let before = ctx.statement(&lease, "SELECT i FROM t");
+    let rows = ctx.call(Query, &[&before, &MS]);
+    assert_eq!(ctx.call(Step, &[&rows]), Bool(true));
+    assert_eq!(ctx.call(FetchInt, &[&rows, &Int(0)]), Int(1));
+    ctx.call(ResultClose, &[&rows]);
+    ctx.call(StmtClose, &[&before, &MS]);
+
+    let tx = ctx.call(Begin, &[&lease, &MS]);
+    ctx.exec(&tx, "UPDATE t SET i = 3");
+    let (failure, deleted) = test_vfs::inject(Failure::Delete, || {
+        run(&ctx, Commit, &[&tx, &MS], FILE).unwrap_err()
+    });
+    assert!(deleted);
+    assert_eq!(failure.code(), "DB_OUTCOME_UNKNOWN");
+    assert!(
+        failure
+            .suppressed()
+            .iter()
+            .any(|error| error.code() == "DB_IO")
+    );
+    ctx.reject(Ping, &[&lease, &MS], "X06-RUNTIME-025");
+
+    let recovered = ctx.acquire(&pool, None, FILE, None, None).unwrap();
+    assert_eq!(ctx.count(&recovered), Int(1));
+    ctx.pool_close(&pool, None, FILE, None, None).unwrap();
+    drop(ctx);
+    drop(pool);
+    request.memory(Driver::Sqlite).grow(REQUEST_MEMORY).unwrap();
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+/// Observe the root deadline after a blocked VFS read and return the matching frozen identity.
+fn root_deadline_survives_a_resumed_vfs_file_read() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    use super::test_vfs;
+    use std::sync::mpsc::channel;
+    use std::time::Duration;
+
+    let dir = std::env::temp_dir().join(format!(
+        "xiao-sqlite-vfs-root-deadline-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir(&dir).unwrap();
+    let path = dir.join("database.sqlite");
+    let filename = s(path.to_str().unwrap());
+    let ctx = SqliteContext::with_grant(FILE).unwrap();
+    let conn = ctx.call(Connect, &[&filename, &s("create"), &MS]);
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+    ctx.call(Close, &[&conn, &MS]);
+
+    let cancelled = RuntimeCancellation::default();
+    let deadline = Instant::now() + Duration::from_millis(25);
+    let (entered, reached) = channel();
+    let (release, resume) = channel();
+    test_vfs::pause_next_main_read(entered, resume);
+
+    std::thread::scope(|scope| {
+        let trigger = cancelled.clone();
+        scope.spawn(move || {
+            reached.recv_timeout(Duration::from_secs(2)).unwrap();
+            std::thread::sleep(Duration::from_millis(35));
+            trigger.cancel();
+            release.send(()).unwrap();
+        });
+
+        let failed = test_vfs::with_vfs(|| {
+            ctx.execute(
+                Connect,
+                &[&filename, &s("rw"), &MS],
+                FILE,
+                Some(deadline),
+                Some(cancelled.clone()),
+                || Ok::<_, ()>(()),
+            )
+        });
+        match failed {
+            Err(Failure::Runtime(error)) => {
+                assert_eq!(error.code(), "X09-DRIVER-002");
+            }
+            other => panic!("the VFS root deadline was not preserved: {other:?}"),
+        }
+    });
+
+    let conn = ctx.call(Connect, &[&filename, &s("rw"), &MS]);
+    assert_eq!(ctx.call(Ping, &[&conn, &MS]), Bool(true));
+    ctx.call(Close, &[&conn, &MS]);
+    drop(ctx);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+/// Let a blocked file read return, then preserve the host's root-cancellation identity.
+fn root_cancel_survives_a_resumed_vfs_file_read() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    use super::test_vfs;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::mpsc::channel;
+    use std::time::Duration;
+
+    let dir = std::env::temp_dir().join(format!(
+        "xiao-sqlite-vfs-root-cancel-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir(&dir).unwrap();
+    let path = dir.join("database.sqlite");
+    let filename = s(path.to_str().unwrap());
+    let ctx = SqliteContext::with_grant(FILE).unwrap();
+    let conn = ctx.call(Connect, &[&filename, &s("create"), &MS]);
+    ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
+    ctx.call(Close, &[&conn, &MS]);
+
+    let cancelled = RuntimeCancellation::default();
+    let root_cancelled = std::sync::Arc::new(AtomicBool::new(false));
+    let (entered, reached) = channel();
+    let (release, resume) = channel();
+    test_vfs::pause_next_main_read(entered, resume);
+
+    std::thread::scope(|scope| {
+        let trigger = cancelled.clone();
+        let notified = root_cancelled.clone();
+        scope.spawn(move || {
+            reached.recv_timeout(Duration::from_secs(2)).unwrap();
+            std::thread::sleep(Duration::from_millis(20));
+            trigger.cancel();
+            notified.store(true, Ordering::Release);
+            release.send(()).unwrap();
+        });
+
+        let failed = test_vfs::with_vfs(|| {
+            ctx.execute(
+                Connect,
+                &[&filename, &s("rw"), &MS],
+                FILE,
+                None,
+                Some(cancelled.clone()),
+                || {
+                    if root_cancelled.load(Ordering::Acquire) {
+                        Err(RuntimeError::new(
+                            xiao_runtime::RuntimeErrorKind::Resource,
+                            "X09-DRIVER-001",
+                            "x11.driver.rejected",
+                            "root cancellation",
+                        ))
+                    } else {
+                        Ok(())
+                    }
+                },
+            )
+        });
+        match failed {
+            Err(Failure::Interrupted(error)) => assert_eq!(error.code(), "X09-DRIVER-001"),
+            other => panic!("the VFS root cancellation was not preserved: {other:?}"),
+        }
+    });
+
+    let conn = ctx.call(Connect, &[&filename, &s("rw"), &MS]);
+    assert_eq!(ctx.call(Ping, &[&conn, &MS]), Bool(true));
+    ctx.call(Close, &[&conn, &MS]);
+    drop(ctx);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+/// Give SQLite's allocator failure injection a fresh, isolated process.
+fn sqlite_c_allocator_failure_preserves_the_error_and_ledger() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
+    use rusqlite::ffi;
+    use std::cell::Cell;
+    use std::ffi::{c_int, c_void};
+    use std::mem::MaybeUninit;
+    use std::sync::OnceLock;
+    use xiao_runtime_db::{Driver, REQUEST_MEMORY};
+
+    /// Child-only marker prevents the deliberately separate C allocator process from recurring.
+    const CHILD: &str = "XIAO_SQLITE_ALLOCATOR_CHILD";
+    if std::env::var_os(CHILD).is_none() {
+        let result = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "tests::sqlite_c_allocator_failure_preserves_the_error_and_ledger",
+            ])
+            .env(CHILD, "1")
+            .output()
+            .unwrap();
+        assert!(
+            result.status.success(),
+            "{}{}",
+            String::from_utf8_lossy(&result.stdout),
+            String::from_utf8_lossy(&result.stderr)
+        );
+        assert!(String::from_utf8_lossy(&result.stdout).contains("1 passed"));
+        return;
+    }
+
+    thread_local! {
+        static FAIL: Cell<bool> = const { Cell::new(false) };
+        static FAILED: Cell<usize> = const { Cell::new(0) };
+    }
+    /// Underlying bundled SQLite allocation callback.
+    type Malloc = unsafe extern "C" fn(c_int) -> *mut c_void;
+    /// Underlying bundled SQLite reallocation callback.
+    type Realloc = unsafe extern "C" fn(*mut c_void, c_int) -> *mut c_void;
+    /// Keeps the child process's bundled SQLite allocator reachable after hook installation.
+    static MALLOC: OnceLock<Malloc> = OnceLock::new();
+    /// Keeps the child process's bundled SQLite reallocator reachable after hook installation.
+    static REALLOC: OnceLock<Realloc> = OnceLock::new();
+
+    /// Make only allocations on the test thread fail while preserving unrelated SQLite users.
+    fn failing() -> bool {
+        let fail = FAIL.get();
+        if fail {
+            FAILED.set(FAILED.get() + 1);
+        }
+        fail
+    }
+    /// Reject one C heap allocation when the injection is active.
+    unsafe extern "C" fn malloc(size: c_int) -> *mut c_void {
+        if failing() {
+            return std::ptr::null_mut();
+        }
+        // SAFETY: preserve the original SQLite allocator's argument contract.
+        unsafe { MALLOC.get().unwrap()(size) }
+    }
+    /// Reject one C heap reallocation when the injection is active.
+    unsafe extern "C" fn realloc(data: *mut c_void, size: c_int) -> *mut c_void {
+        if failing() {
+            return std::ptr::null_mut();
+        }
+        // SAFETY: only allocations made by the original allocator can reach its realloc.
+        unsafe { REALLOC.get().unwrap()(data, size) }
+    }
+    // SAFETY: this subprocess runs just this test before SQLite initialization. SQLite
+    // returns a complete method table, copies the new one and retains its original pAppData.
+    unsafe {
+        let mut methods = MaybeUninit::<ffi::sqlite3_mem_methods>::uninit();
+        assert_eq!(
+            ffi::sqlite3_config(ffi::SQLITE_CONFIG_GETMALLOC, methods.as_mut_ptr()),
+            ffi::SQLITE_OK
+        );
+        let mut methods = methods.assume_init();
+        MALLOC.set(methods.xMalloc.unwrap()).unwrap();
+        REALLOC.set(methods.xRealloc.unwrap()).unwrap();
+        methods.xMalloc = Some(malloc);
+        methods.xRealloc = Some(realloc);
+        assert_eq!(
+            ffi::sqlite3_config(ffi::SQLITE_CONFIG_MALLOC, &raw mut methods),
+            ffi::SQLITE_OK
+        );
+    }
+
+    let request = DbHost::global().request(DB).unwrap();
+    let ctx = SqliteContext::for_request(request.clone());
+    let conn = ctx.memory();
+    FAIL.set(true);
+    let open = run(&ctx, OpenMemory, &[&MS], DB);
+    FAIL.set(false);
+    assert_eq!(open.unwrap_err().code(), "X06-RUNTIME-011");
+    assert!(FAILED.get() > 0);
+
+    let sql = s(&format!("SELECT '{}'", "x".repeat(40 * 1024)));
+    FAILED.set(0);
+    FAIL.set(true);
+    let prepare = run(&ctx, Prepare, &[&conn, &sql, &MS], DB);
+    FAIL.set(false);
+    assert_eq!(prepare.unwrap_err().code(), "X06-RUNTIME-011");
+    assert!(FAILED.get() > 0);
+    assert_eq!(ctx.call(Ping, &[&conn, &MS]), Bool(true));
+    ctx.call(Close, &[&conn, &MS]);
+    drop(ctx);
+    request.memory(Driver::Sqlite).grow(REQUEST_MEMORY).unwrap();
 }
 
 /// Construct a runtime string for an intrinsic test argument.
@@ -476,6 +913,7 @@ impl SqliteContext {
 #[test]
 /// Check ordinal result access and verify that snapshots survive their source connection.
 fn bound_values_and_detached_results() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
     let stmt = ctx.statement(&conn, "SELECT ? AS a, ? AS a, ?, ?, ?, ?;");
@@ -550,6 +988,7 @@ fn bound_values_and_detached_results() {
 #[test]
 /// Check isolation between private connections, transaction state and request handle ownership.
 fn private_connections_transactions_and_ownership() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
     assert_eq!(
@@ -595,6 +1034,7 @@ fn private_connections_transactions_and_ownership() {
 #[test]
 /// Check that statements outside the allowed SQL subset are rejected without modifying data.
 fn reject_sql_before_any_effect() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
     ctx.exec(&conn, "CREATE TABLE t(i)");
@@ -641,6 +1081,7 @@ fn reject_sql_before_any_effect() {
 #[test]
 /// Check that a failed multi-row write leaves an enclosing transaction usable and unchanged by that write.
 fn a_failed_write_reverts_the_entire_statement_inside_a_transaction() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use super::backend::Database;
     use xiao_runtime_db::{DbHost, Driver, Output, Value};
 
@@ -677,6 +1118,7 @@ fn a_failed_write_reverts_the_entire_statement_inside_a_transaction() {
 #[test]
 /// Exercise resource admission, invalid timeouts and operation interruption.
 fn resource_caps_and_interrupts() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::default();
     let conn = ctx.memory();
     ctx.reject(Ping, &[&conn, &Int(0)], "DB_INVALID_INPUT");
@@ -727,6 +1169,7 @@ fn resource_caps_and_interrupts() {
 #[test]
 /// Retire a connection when a post-dispatch checkpoint interrupts a write.
 fn post_dispatch_write_interrupt_discards_the_connection() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let ctx = SqliteContext::with_grant(DB).unwrap();
     let conn = ctx.memory();
     ctx.exec(&conn, "CREATE TABLE t(i INTEGER)");
@@ -745,6 +1188,7 @@ fn post_dispatch_write_interrupt_discards_the_connection() {
 #[test]
 /// Check the row, column and value limits at their acceptance and rejection boundaries.
 fn result_row_column_and_byte_boundaries() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use xiao_runtime_db::{MAX_COLUMNS, MAX_ROWS, MAX_VALUE};
 
     let ctx = SqliteContext::default();
@@ -784,6 +1228,7 @@ fn result_row_column_and_byte_boundaries() {
 #[test]
 /// Exercise file policies and lock contention and verify that closing rolls back an active write.
 fn file_lock_permissions_and_rollback_on_close() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use std::fs;
     let ctx = SqliteContext::default();
     let dir = std::env::temp_dir().join(format!("xiao-sqlite-file-{}", std::process::id()));
@@ -868,6 +1313,7 @@ fn file_lock_permissions_and_rollback_on_close() {
 #[test]
 /// Check native input borrowing and preservation of the output slot on failure.
 fn abi_borrowed_inputs_and_atomic_output() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     use super::abi::*;
     use xiao_runtime::component_support::native::testing::{
         enter_scope, enter_scope_with_capabilities, owned_value,
@@ -947,6 +1393,7 @@ fn abi_borrowed_inputs_and_atomic_output() {
 #[test]
 /// Verify the bundled SQLite version and compile-time configuration.
 fn bundled_identity() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let conn = rusqlite::Connection::open_in_memory().unwrap();
     let source: String = conn
         .query_row("SELECT sqlite_source_id()", [], |row| row.get(0))

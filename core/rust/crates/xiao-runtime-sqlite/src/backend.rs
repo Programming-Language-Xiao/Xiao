@@ -2,6 +2,7 @@
 
 use std::cell::RefCell;
 use std::ffi::{CStr, c_char, c_int, c_void};
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -167,9 +168,7 @@ pub(super) struct Database {
     file: Option<(PathBuf, FileIdentity)>,
 }
 
-/// Conservative accounting for SQLite-owned heap, cache, statement and journal storage.
-/// SQLite exposes the first three through status counters. Journal files are charged from
-/// their observed sidecar sizes while the connection keeps the trusted path alive.
+/// SQLite-owned heap, cache, statement and journal storage sampled at operation boundaries.
 struct CAccounting {
     memory: Option<Memory>,
     baseline: usize,
@@ -186,7 +185,7 @@ impl CAccounting {
         }
     }
 
-    /// Refresh the hard charge without trusting a single transient SQLite counter.
+    /// Renew the charge from live counters before publishing work.
     fn refresh(&mut self, conn: &Connection, file: Option<&Path>) -> RuntimeResult<()> {
         let heap = sqlite_heap_used().saturating_sub(self.baseline);
         let cache = db_status(conn, ffi::SQLITE_DBSTATUS_CACHE_USED)?;
@@ -199,12 +198,14 @@ impl CAccounting {
             .max(components)
             .checked_add(journal)
             .ok_or(Error::Limit)?;
-        if total > self.charged {
-            if let Some(memory) = &mut self.memory {
+        if let Some(memory) = &mut self.memory {
+            if total > self.charged {
                 memory.grow(total - self.charged)?;
+            } else {
+                memory.shrink(self.charged - total);
             }
-            self.charged = total;
         }
+        self.charged = total;
         Ok(())
     }
 }
@@ -250,28 +251,33 @@ fn db_status(conn: &Connection, status: i32) -> RuntimeResult<usize> {
 
 /// Sum rollback journal sidecars without following a path outside the trusted parent.
 fn journal_bytes(path: &Path) -> RuntimeResult<usize> {
-    ["-journal", "-wal", "-shm"]
-        .into_iter()
-        .filter_map(|suffix| {
-            let mut sidecar = path.as_os_str().to_os_string();
-            sidecar.push(suffix);
-            let metadata = std::fs::symlink_metadata(PathBuf::from(sidecar))
-                .ok()
-                .filter(|meta| {
-                    #[cfg(windows)]
-                    {
-                        use std::os::windows::fs::MetadataExt;
-                        if meta.file_attributes() & 0x400 != 0 {
-                            return false;
-                        }
+    let mut total = 0usize;
+    for suffix in ["-journal", "-wal", "-shm"] {
+        let mut sidecar = path.as_os_str().to_os_string();
+        sidecar.push(suffix);
+        let size = match std::fs::symlink_metadata(PathBuf::from(sidecar)) {
+            Ok(metadata) => {
+                #[cfg(windows)]
+                {
+                    use std::os::windows::fs::MetadataExt;
+                    if metadata.file_attributes() & 0x400 != 0 {
+                        return Err(Error::Denied.into());
                     }
-                    meta.is_file()
-                });
-            metadata.and_then(|meta| usize::try_from(meta.len()).ok())
-        })
-        .try_fold(0usize, |total, size| {
-            total.checked_add(size).ok_or_else(|| Error::Limit.into())
-        })
+                }
+                if metadata.file_type().is_symlink() {
+                    return Err(Error::Denied.into());
+                }
+                if !metadata.is_file() {
+                    return Err(Error::Unsupported.into());
+                }
+                usize::try_from(metadata.len()).map_err(|_| Error::Limit)?
+            }
+            Err(error) if error.kind() == ErrorKind::NotFound => 0,
+            Err(_) => return Err(Error::Io.into()),
+        };
+        total = total.checked_add(size).ok_or(Error::Limit)?;
+    }
+    Ok(total)
 }
 
 /// Per-operation lock wait allowance, shared by all SQLite busy callback invocations.
@@ -465,7 +471,10 @@ impl Database {
             | OpenFlags::SQLITE_OPEN_NO_MUTEX
             | OpenFlags::SQLITE_OPEN_NOFOLLOW;
         let baseline = sqlite_heap_used();
+        #[cfg(not(test))]
         let conn = Connection::open_with_flags(&path, flags).map_err(classify)?;
+        #[cfg(test)]
+        let conn = super::test_vfs::open_connection(&path, flags).map_err(classify)?;
         if opened_identity(&conn, &path)? != identity {
             return Err(Error::TargetDenied.into());
         }
@@ -728,7 +737,11 @@ impl Database {
             if (1..=stmt.parameter_count()).any(|i| stmt.parameter_name(i).is_some()) {
                 return Err(Error::Bind.into());
             }
-            run(&mut stmt, ddl)
+            self.refresh_accounting()?;
+            run(&mut stmt, ddl).and_then(|result| {
+                self.refresh_accounting()?;
+                Ok(result)
+            })
         }
     }
 
@@ -770,6 +783,7 @@ impl Database {
                     stmt.raw_bind_parameter(i + 1, value).map_err(classify)?;
                 }
                 budget.check()?;
+                self.refresh_accounting()?;
                 if query {
                     return materialize(&self.conn, stmt, budget, memory);
                 }
@@ -777,6 +791,7 @@ impl Database {
                 Ok(Output::Affected(if ddl { 0 } else { changed as i64 }))
             })
             .and_then(|out| {
+                self.refresh_accounting()?;
                 budget.check()?;
                 if !query && !user_savepoint {
                     if own_tx {
@@ -787,20 +802,7 @@ impl Database {
                 }
                 Ok(out)
             });
-        let result = match (result, self.refresh_accounting()) {
-            (Err(mut primary), Err(accounting)) => {
-                primary.push_suppressed(accounting);
-                Err(primary)
-            }
-            (Ok(_), Err(accounting)) if !query => {
-                let mut unknown = RuntimeError::from(write_outcome(true, false, Error::Io));
-                unknown.push_suppressed(accounting);
-                Err(unknown)
-            }
-            (Ok(_), Err(accounting)) => Err(accounting),
-            (result, Ok(())) => result,
-        };
-        match result {
+        let result = match result {
             Err(mut error) if !query && !user_savepoint && !self.is_autocommit() => {
                 if let Err(cleanup) = self.undo(if own_tx {
                     "ROLLBACK"
@@ -812,6 +814,22 @@ impl Database {
                 Err(error)
             }
             result => result,
+        };
+        let accounting = self.refresh_accounting();
+        match (result, accounting) {
+            (Err(mut primary), Err(accounting)) => {
+                if primary.code() != accounting.code() {
+                    primary.push_suppressed(accounting);
+                }
+                Err(primary)
+            }
+            (Ok(_), Err(accounting)) if own_tx => {
+                let mut unknown = RuntimeError::from(Error::OutcomeUnknown);
+                unknown.push_suppressed(accounting);
+                Err(unknown)
+            }
+            (Ok(_), Err(accounting)) => Err(accounting),
+            (result, Ok(())) => result,
         }
     }
 }
@@ -1111,6 +1129,7 @@ mod tests {
     #[test]
     /// Report an invalid column name from an existing SQLite schema as an encoding error.
     fn invalid_column_encoding_cannot_unwind_result_materialization() {
+        let _lock = crate::TEST_LOCK.lock().unwrap();
         let budget = Budget {
             deadline: Instant::now() + Duration::from_secs(2),
             root: None,
@@ -1143,6 +1162,7 @@ mod tests {
     #[test]
     /// Charge observable SQLite-owned heap and connection status before the request publishes work.
     fn c_memory_accounting_tracks_sqlite_status() {
+        let _lock = crate::TEST_LOCK.lock().unwrap();
         let budget = Budget {
             deadline: Instant::now() + Duration::from_secs(2),
             root: None,
@@ -1151,10 +1171,58 @@ mod tests {
         };
         let request = DbHost::global().request(0).unwrap();
         let db = Database::open_memory_accounted(&budget, request.memory(Driver::Sqlite)).unwrap();
-        let initial = db.accounting.borrow().charged;
-        assert!(initial > 0);
+        assert!(db.accounting.borrow().charged > 0);
+        // Measure the connection-only floor independently of other tests' process-wide heap use.
+        db.accounting.borrow_mut().baseline = usize::MAX;
         db.internal("CREATE TABLE t(value TEXT)").unwrap();
         db.refresh_accounting().unwrap();
-        assert!(db.accounting.borrow().charged >= initial);
+        let before = db.accounting.borrow().charged;
+        assert!(before > 0);
+        db.user("SELECT value FROM t", |stmt, _| {
+            let statements = db_status(&db.conn, ffi::SQLITE_DBSTATUS_STMT_USED)?;
+            let cache = db_status(&db.conn, ffi::SQLITE_DBSTATUS_CACHE_USED)?;
+            assert!(statements > 0);
+            assert_eq!(db.accounting.borrow().charged, cache + statements);
+            assert_eq!(stmt.column_count(), 1);
+            Ok(())
+        })
+        .unwrap();
+        assert!(db.accounting.borrow().charged > before);
+        db.refresh_accounting().unwrap();
+        assert_eq!(db.accounting.borrow().charged, before);
+    }
+
+    #[test]
+    /// Keep journal, WAL and shared-memory bytes accountable as their sidecars change.
+    fn journal_accounting_reports_existing_sidecar_bytes() {
+        let _lock = crate::TEST_LOCK.lock().unwrap();
+        let dir = std::env::temp_dir().join(format!(
+            "xiao-sqlite-accounting-sidecars-{}",
+            std::process::id()
+        ));
+        std::fs::create_dir(&dir).unwrap();
+        let file = dir.join("database.sqlite");
+        assert_eq!(journal_bytes(&file).unwrap(), 0);
+        std::fs::write(dir.join("database.sqlite-journal"), [7; 19]).unwrap();
+        assert_eq!(journal_bytes(&file).unwrap(), 19);
+
+        std::fs::remove_file(dir.join("database.sqlite-journal")).unwrap();
+        std::fs::create_dir(dir.join("database.sqlite-shm")).unwrap();
+        assert_eq!(
+            journal_bytes(&file).unwrap_err().code(),
+            Error::Unsupported.code()
+        );
+        std::fs::remove_dir(dir.join("database.sqlite-shm")).unwrap();
+
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink("missing", dir.join("database.sqlite-wal")).unwrap();
+            assert_eq!(
+                journal_bytes(&file).unwrap_err().code(),
+                Error::Denied.code()
+            );
+        }
+
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }
