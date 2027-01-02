@@ -324,6 +324,61 @@ fn yaml_large_quotas_native() {
     }
 }
 
+/// Measure the large-quota program in fresh VM and native processes on Linux.
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "release RSS measurement; requires GNU time and explicit LLVM tools"]
+fn yaml_large_quotas_peak_rss_linux() {
+    use std::process::Command;
+
+    let measure = |label: &str, executable: &std::path::Path, args: &[&str]| {
+        let output = Command::new("/usr/bin/time")
+            .args(["-f", "%M %e", "--"])
+            .arg(executable)
+            .args(args)
+            .env("LC_ALL", "C")
+            .current_dir(executable.parent().unwrap())
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{label}: {output:?}");
+        let stderr = std::str::from_utf8(&output.stderr).unwrap().trim();
+        let (rss, seconds) = stderr.split_once(' ').unwrap();
+        let peak_kib: u64 = rss.parse().unwrap();
+        let elapsed_seconds: f64 = seconds.parse().unwrap();
+        assert!(peak_kib > 0 && elapsed_seconds.is_finite());
+        println!(
+            "YAML large quotas {label}: peak_kib={peak_kib} elapsed_seconds={elapsed_seconds:.2}"
+        );
+        output.stdout
+    };
+
+    let vm = measure(
+        "VM",
+        &std::env::current_exe().unwrap(),
+        &["large_utf8_and_node_limits", "--ignored", "--exact"],
+    );
+    assert!(
+        String::from_utf8(vm)
+            .unwrap()
+            .contains("1 passed; 0 failed")
+    );
+
+    let (program, golden) = large_quota_program();
+    let native = native::NativeEvidence::new();
+    for level in [0, 3] {
+        let executable = native.build(
+            "yaml-quotas",
+            &program,
+            level,
+            xiao_intrinsics::CAPABILITY_STDOUT,
+        );
+        assert_eq!(
+            measure(&format!("LLVM-O{level}"), &executable, &[]),
+            golden.as_bytes()
+        );
+    }
+}
+
 #[test]
 fn yaml_exports_only_parse() {
     for spelling in ["std.yaml", "stdlib.yaml"] {

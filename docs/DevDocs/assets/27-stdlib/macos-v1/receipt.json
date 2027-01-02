@@ -1,0 +1,426 @@
+{
+  "started_utc": "2027-01-02T04:31:02.116837+00:00",
+  "suite": "all",
+  "os": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "source": {
+    "head": "a10a046f49c0dbe6a86ed8a088bf32163fa77f56",
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked": {}
+  },
+  "commands": [
+    {
+      "label": "rustc",
+      "command": [
+        "rustc",
+        "-vV"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.404,
+      "log": "rustc.log"
+    },
+    {
+      "label": "clang",
+      "command": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8_1/bin/clang",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.073,
+      "log": "clang.log"
+    },
+    {
+      "label": "llvm-as",
+      "command": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8_1/bin/llvm-as",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.017,
+      "log": "llvm-as.log"
+    },
+    {
+      "label": "llc",
+      "command": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8_1/bin/llc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.017,
+      "log": "llc.log"
+    },
+    {
+      "label": "runtime-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-runtime"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 124.276,
+      "log": "runtime-build.log"
+    },
+    {
+      "label": "20o_b5_carrier",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b5_carrier",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 348.436,
+      "log": "20o_b5_carrier.log",
+      "passed": 8
+    },
+    {
+      "label": "20o_b5_tutorial",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b5_tutorial",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 18.467,
+      "log": "20o_b5_tutorial.log",
+      "passed": 10
+    },
+    {
+      "label": "26_archive",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_archive",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.063,
+      "log": "26_archive.log",
+      "passed": 6
+    },
+    {
+      "label": "26_complex_linalg",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_complex_linalg",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.184,
+      "log": "26_complex_linalg.log",
+      "passed": 7
+    },
+    {
+      "label": "26_native_module_imports",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_native_module_imports",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 55.347,
+      "log": "26_native_module_imports.log",
+      "passed": 3
+    },
+    {
+      "label": "26_unicode",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_unicode",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored",
+        "--skip=unicode_all_scalars_vm"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.643,
+      "log": "26_unicode.log",
+      "passed": 10
+    },
+    {
+      "label": "26_yaml",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_yaml",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored",
+        "--skip=large_utf8_and_node_limits",
+        "--skip=yaml_large_quotas_native"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.724,
+      "log": "26_yaml.log",
+      "passed": 10
+    },
+    {
+      "label": "27_stdlib_evidence",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "27_stdlib_evidence",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "--include-ignored",
+        "--skip=draft_workload_samples"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 52.353,
+      "log": "27_stdlib_evidence.log",
+      "passed": 2
+    },
+    {
+      "label": "runtime-statistics",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "statistics",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 76.832,
+      "log": "runtime-statistics.log",
+      "passed": 8
+    },
+    {
+      "label": "unicode-ucd",
+      "command": [
+        "node",
+        "tools/unicode/verify-ucd.mjs",
+        "--fetch"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.454,
+      "log": "unicode-ucd.log"
+    },
+    {
+      "label": "26_yaml-large_utf8_and_node_limits",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_yaml",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "large_utf8_and_node_limits",
+        "--ignored",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 22.107,
+      "log": "26_yaml-large_utf8_and_node_limits.log",
+      "passed": 1
+    },
+    {
+      "label": "26_yaml-yaml_large_quotas_native",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_yaml",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "yaml_large_quotas_native",
+        "--ignored",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 20.336,
+      "log": "26_yaml-yaml_large_quotas_native.log",
+      "passed": 1
+    },
+    {
+      "label": "26_unicode-unicode_all_scalars_vm",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "26_unicode",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "unicode_all_scalars_vm",
+        "--ignored",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 191.797,
+      "log": "26_unicode-unicode_all_scalars_vm.log",
+      "passed": 1
+    },
+    {
+      "label": "27_stdlib_evidence-draft_workload_samples",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-j",
+        "2",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "27_stdlib_evidence",
+        "--",
+        "--nocapture",
+        "--test-threads=1",
+        "draft_workload_samples",
+        "--ignored",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 40.838,
+      "log": "27_stdlib_evidence-draft_workload_samples.log",
+      "passed": 1
+    }
+  ],
+  "target": "aarch64-apple-darwin",
+  "runtime": {
+    "path": "/Users/runner/work/_temp/stdlib-target/release/libxiao_runtime.a",
+    "built_path": "/Users/runner/work/_temp/stdlib-target/release/libxiao_runtime.a",
+    "bytes": 36593256,
+    "sha256": "3af4b5da32299b3c392e164756ae70c3d7a0c94b14fa8fdb0c1e33701907caea"
+  },
+  "same_runtime": true,
+  "same_source": true,
+  "success": true
+}

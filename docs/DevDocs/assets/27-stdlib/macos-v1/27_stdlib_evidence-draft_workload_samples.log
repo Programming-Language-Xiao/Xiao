@@ -1,0 +1,28 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running tests/27_stdlib_evidence.rs (/Users/runner/work/_temp/stdlib-target/release/deps/27_stdlib_evidence-400dda2be66119cd)
+
+running 1 test
+test draft_workload_samples ... STDLIB27 workload statistics 4095 O0 VM_ms=156.939 native_ms=8.445 test_process_peak_bytes=67420160
+STDLIB27 workload statistics 4095 O3 VM_ms=134.524 native_ms=7.000 test_process_peak_bytes=115277824
+STDLIB27 workload statistics 8191 O0 VM_ms=145.649 native_ms=11.214 test_process_peak_bytes=121225216
+STDLIB27 workload statistics 8191 O3 VM_ms=142.188 native_ms=10.959 test_process_peak_bytes=123355136
+STDLIB27 workload complex 32 O0 VM_ms=197.844 native_ms=56.617 test_process_peak_bytes=125468672
+STDLIB27 workload complex 32 O3 VM_ms=182.595 native_ms=49.709 test_process_peak_bytes=128024576
+STDLIB27 workload complex 64 O0 VM_ms=261.473 native_ms=103.632 test_process_peak_bytes=128024576
+STDLIB27 workload complex 64 O3 VM_ms=245.503 native_ms=110.394 test_process_peak_bytes=128024576
+STDLIB27 workload linalg 16 O0 VM_ms=182.071 native_ms=10.609 test_process_peak_bytes=131481600
+STDLIB27 workload linalg 16 O3 VM_ms=168.082 native_ms=11.153 test_process_peak_bytes=139345920
+STDLIB27 workload linalg 32 O0 VM_ms=342.220 native_ms=69.648 test_process_peak_bytes=139624448
+STDLIB27 workload linalg 32 O3 VM_ms=347.121 native_ms=71.758 test_process_peak_bytes=139771904
+STDLIB27 workload unicode 4096 O0 VM_ms=237.158 native_ms=50.184 test_process_peak_bytes=141787136
+STDLIB27 workload unicode 4096 O3 VM_ms=248.507 native_ms=47.944 test_process_peak_bytes=141787136
+STDLIB27 workload unicode 8192 O0 VM_ms=345.822 native_ms=95.098 test_process_peak_bytes=141819904
+STDLIB27 workload unicode 8192 O3 VM_ms=353.065 native_ms=93.392 test_process_peak_bytes=141819904
+STDLIB27 workload yaml 2048 O0 VM_ms=361.253 native_ms=70.323 test_process_peak_bytes=142573568
+STDLIB27 workload yaml 2048 O3 VM_ms=376.952 native_ms=78.529 test_process_peak_bytes=142770176
+STDLIB27 workload yaml 4096 O0 VM_ms=517.904 native_ms=141.327 test_process_peak_bytes=143654912
+STDLIB27 workload yaml 4096 O3 VM_ms=516.474 native_ms=142.639 test_process_peak_bytes=143654912
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 40.67s
+
