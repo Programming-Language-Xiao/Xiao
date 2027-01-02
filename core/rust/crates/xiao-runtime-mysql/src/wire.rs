@@ -82,7 +82,7 @@ fn tls_result<T>(result: std::result::Result<T, Failure<Error>>) -> Result<T> {
 
 /// Retry nonblocking I/O while respecting both the operation and idle deadlines.
 fn progress(b: &mut Budget<'_>, mut io: impl FnMut() -> io::Result<usize>) -> Result<usize> {
-    let idle = Instant::now() + Duration::from_secs(1);
+    let idle = Instant::now() + Duration::from_secs(2);
     loop {
         b.check()?;
         if Instant::now() >= idle {

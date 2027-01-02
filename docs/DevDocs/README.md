@@ -346,7 +346,7 @@ PostgreSQL 首版垂直切片记录见 [26-DB-PGSQL-IMPL](26-db-pgsql-impl.md)�
 | 26-DB | [MySQL 规格](26-db-mysql-spec.md) | 数据库驱动首版 | **draft** |
 | 26-DB | [Redis 规格](26-db-redis-spec.md) | 数据库驱动首版 | **draft** |
 | 26DB.REDIS | [Redis 驱动垂直切片](26-db-redis-impl.md) | 回环 RESP2、静态组件、能力与载体 | **draft**，profile、TLS 和服务端互操作待后续验收 |
-| 26 | [MySQL 首版切片](26-db-mysql-impl.md) | 独连、TLS、预处理、事务、VM 与静态组件 | **draft（2026-12-21）**：仅内部回环验收，未发布 |
+| 26 | [MySQL 首版切片](26-db-mysql-impl.md) | 8.4.13 TLS 实库、池复位、取消压力、SPDX、安全扫描与 Windows 原生归档 | **draft**，Windows 定向验证通过，三平台维护回执、独立复审及全量 workspace 门禁待齐 |
 | 27-DB-SERVICES | [固定版本数据库服务夹具](27-db-services.md) | PostgreSQL 18、MySQL 8.4、Redis RESP2，回环和 CI 入口 | 已完成本机起停与服务探针验证，四驱动互操作待 27-DB-DRIVER |
 | 20C-首批 | [官方库首批模块：`text` 与 `path`](20c-first-modules.md) | 接口已冻结为 `text.contains_char(str text, str needle) -> bool` 与 `path.join(str base, str leaf) -> str`；两模块均为纯 Xiao、无新增 intrinsic。固定 `stdlib.` VM 加载器、LLVM 静态函数接线、移除验证和边界同步已落地；P-5 与覆盖口径订正已登记 | **受控双路径已由维护回归 `38550284761` 复核**（Windows `115806283501` / Linux `115806283515`）；10R 其它遗留证据按各自文档登记 |
 | 20C | [官方 Xiao 库：能力探测、模块清单与兼容身份](20c-official-xiao-library.md) | 10 系列已按七项条件正式关闭，O6/B1/T4/F-3 的剩余证据保留原归属；20C 双路径能力探测、六条冻结、入口骨架、固定标准库加载边界和首批 `text`/`path` 接口已完成；官方模块仍不进入普通依赖图 | **首批实现与受控双路径实跑已完成（2026-10-14）**；维护回归 `38550284761` 已回填，10R 其它遗留证据仍按各自清单登记 |

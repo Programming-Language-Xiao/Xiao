@@ -1,5 +1,7 @@
 //! Exclusive connections, prepared statements and explicit transactions.
 
+#[cfg(test)]
+use crate::codec::Cursor;
 use crate::{
     Budget, Column, DbRequest, Error, Profile, Result, Rows, Stats, Value, auth, codec,
     sql::{self, Kind},
@@ -35,6 +37,66 @@ impl Outcome {
     pub fn unknown(&self) -> bool {
         write_outcome(self.dispatched, self.confirmed, Error::Internal) == Error::OutcomeUnknown
     }
+}
+
+#[cfg(test)]
+/// Convert a test-only binary-protocol connection identifier to the public integer range.
+fn fixture_connection_id(value: &[u8]) -> Result<i64> {
+    let value = std::str::from_utf8(value).map_err(|_| Error::Encoding)?;
+    let connection_id = value.parse().map_err(|_| Error::Protocol)?;
+    (connection_id > 0)
+        .then_some(connection_id)
+        .ok_or(Error::Protocol)
+}
+
+#[cfg(test)]
+/// Read one nullable length-encoded column from a text-protocol row.
+fn fixture_text_field<'a>(row: &mut Cursor<'a>) -> Result<Option<&'a [u8]>> {
+    if row.0.first() == Some(&0xfb) {
+        row.byte()?;
+        Ok(None)
+    } else {
+        row.field().map(Some)
+    }
+}
+
+#[cfg(test)]
+/// Add a synthetic stage label to bounded service fixture diagnostics.
+fn fixture_stage<T>(stage: &'static str, result: Result<T>) -> Result<T> {
+    result.inspect_err(|error| {
+        eprintln!(
+            "MySQL reset fixture stage {stage} failed with {}",
+            error.code()
+        );
+    })
+}
+
+#[cfg(test)]
+/// Decode reset probe metadata with a static column index on failures.
+fn fixture_session_columns(
+    wire: &mut Wire,
+    budget: &mut Budget<'_>,
+    decoded: &mut usize,
+    memory: &mut Memory,
+) -> Result<Vec<Column>> {
+    let mut columns = Vec::new();
+    memory.reserve_vec(&mut columns, 7)?;
+    for index in 0..7 {
+        let packet = fixture_stage(
+            "session column definition packet",
+            continuation(wire, budget),
+        )?;
+        let column =
+            codec::column(&packet, decoded, false, memory, budget).inspect_err(|error| {
+                eprintln!(
+                    "MySQL reset fixture column {index} metadata failed with {}",
+                    error.code()
+                );
+            })?;
+        columns.push(column);
+    }
+    codec::eof(&continuation(wire, budget)?, false)?;
+    Ok(columns)
 }
 
 /// One server-side prepared statement with staged, single-use bindings.
@@ -475,6 +537,131 @@ impl Session {
             &mut Outcome::default(),
             b,
         )
+    }
+
+    #[cfg(test)]
+    /// Set a real service fixture connection's lock timeout to a deterministic one second.
+    pub fn fixture_lock_wait_timeout(&mut self, b: &mut Budget<'_>) -> Result<()> {
+        self.control(
+            b"\x03SET SESSION innodb_lock_wait_timeout = 1",
+            false,
+            &mut Outcome::default(),
+            b,
+        )
+    }
+
+    #[cfg(test)]
+    /// Seed session state that a reset must clear, including one held named lock.
+    pub fn fixture_session_state(&mut self, b: &mut Budget<'_>) -> Result<i64> {
+        fixture_stage("create temporary table", self.fixture_temp_table(b))?;
+        fixture_stage(
+            "set user variable",
+            self.control(
+                b"\x03SET @xiao_mysql_reset_probe = 'synthetic-session-value'",
+                false,
+                &mut Outcome::default(),
+                b,
+            ),
+        )?;
+        fixture_stage(
+            "acquire named lock",
+            self.control(
+                b"\x03DO GET_LOCK('xiao_mysql_reset_probe', 0)",
+                false,
+                &mut Outcome::default(),
+                b,
+            ),
+        )?;
+        fixture_stage(
+            "read seeded session state",
+            self.fixture_session_state_check(None, b),
+        )
+    }
+
+    #[cfg(test)]
+    /// Confirm a pooled lease reuses the same server session after COM_RESET_CONNECTION.
+    pub fn fixture_session_reset_check(
+        &mut self,
+        expected_connection_id: i64,
+        b: &mut Budget<'_>,
+    ) -> Result<()> {
+        self.fixture_session_state_check(Some(expected_connection_id), b)
+            .map(drop)
+    }
+
+    #[cfg(test)]
+    /// Verify cleared session-local state and reapplied defaults on a pooled physical session.
+    fn fixture_session_state_check(
+        &mut self,
+        expected_reset_connection_id: Option<i64>,
+        b: &mut Budget<'_>,
+    ) -> Result<i64> {
+        let sql = b"\x03SELECT @xiao_mysql_reset_probe IS NULL,CAST(COALESCE(IS_USED_LOCK('xiao_mysql_reset_probe'),0) AS SIGNED),@@autocommit,@@character_set_connection,@@time_zone,@@sql_mode,CONNECTION_ID()";
+        self.exchange(b, sql, &mut Outcome::default(), |wire, b| {
+            response(wire, b, |first, wire, b| {
+                if fixture_stage("column count", codec::count(&first))? != 7 {
+                    return Err(Error::Protocol);
+                }
+                drop(first);
+                let mut memory = wire.request.memory(Driver::Mysql);
+                let mut decoded = size_of::<Rows>();
+                let columns = fixture_stage(
+                    "column definitions",
+                    fixture_session_columns(wire, b, &mut decoded, &mut memory),
+                )?;
+                let values = fixture_stage("row packet", continuation(wire, b))?;
+                if columns.len() != 7 {
+                    return Err(Error::Protocol);
+                }
+                let mut row = Cursor(&values);
+                let variable = fixture_stage("user variable field", fixture_text_field(&mut row))?;
+                let lock_owner = fixture_stage("named lock field", fixture_text_field(&mut row))?;
+                let autocommit = fixture_stage("autocommit field", fixture_text_field(&mut row))?;
+                let charset = fixture_stage("charset field", fixture_text_field(&mut row))?;
+                let time_zone = fixture_stage("time zone field", fixture_text_field(&mut row))?;
+                let sql_mode = fixture_stage("SQL mode field", fixture_text_field(&mut row))?;
+                let connection_id = fixture_stage(
+                    "server session ID",
+                    fixture_text_field(&mut row).and_then(|value| {
+                        value.ok_or(Error::Protocol).and_then(fixture_connection_id)
+                    }),
+                )?;
+                row.end()?;
+                match expected_reset_connection_id {
+                    None => {
+                        let lock_id = fixture_stage(
+                            "named lock owner",
+                            lock_owner
+                                .ok_or(Error::Protocol)
+                                .and_then(fixture_connection_id),
+                        )?;
+                        if variable != Some(b"0") || lock_id != connection_id {
+                            eprintln!("MySQL reset fixture seed state mismatch");
+                            return Err(Error::Protocol);
+                        }
+                    }
+                    Some(expected) => {
+                        if !(variable == Some(b"1")
+                            && lock_owner == Some(b"0")
+                            && autocommit == Some(b"1")
+                            && charset == Some(b"utf8mb4")
+                            && time_zone == Some(b"+00:00")
+                            && sql_mode.is_some_and(|value| {
+                                value
+                                    .windows(b"STRICT_ALL_TABLES".len())
+                                    .any(|part| part == b"STRICT_ALL_TABLES")
+                            })
+                            && connection_id == expected)
+                        {
+                            eprintln!("MySQL reset fixture return state mismatch");
+                            return Err(Error::Protocol);
+                        }
+                    }
+                }
+                codec::eof(&continuation(wire, b)?, false)?;
+                Ok(connection_id)
+            })
+        })
     }
 }
 

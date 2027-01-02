@@ -81,24 +81,43 @@ Windows 本机原生验证用 `tools/gates/b8-runtime-archives.py --component my
 - 公共 FIFO 负责排队、自持拒绝、惰性淘汰和 drain。获取默认 1 秒、至多 5 秒，建连继承获取截止。空闲 10 秒、物理寿命 90 秒。显式归还先使租约和依附句柄失效，再关闭语句、回滚、确认 `COM_RESET_CONNECTION`，重新设置 autocommit、utf8mb4、UTC、严格模式及默认库。复位失败、撤销、失步和超时隔离的连接由持有线程销毁，销毁前继续占额度。脱离连接的结果可独立读取和释放。
 - 写入和 COMMIT 从首次实际发送到通过终态校验之间失去确认时逐出连接，禁止自动重放。普通协议/断链故障使用 `DB_OUTCOME_UNKNOWN`。根中断、任务取消、局部超时和池撤销保留主错误，并在 VM、原生或 Rust `execute_controlled` 的诊断上附加脱敏的未知结果原因。显式关闭、归还和 drain 默认共用 500 ms 清退窗口，各自上限 2 s。
 
+## 27-DB-MYSQL-READY 验证记录
+
+2027-01-02，基线 `e9325376`，验证包含工作树内的 MySQL 实现和夹具改动。客户端为 Windows x64 MSVC，工具链为 Rust 1.96.0、LLVM 23.1.7 和 Bun 1.4.5。
+
 ### 真实服务
 
-Windows x64 MSVC 连接 Docker Engine 29.10.1 的 Linux amd64 固定镜像 `mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea`。探针报告 `SELECT VERSION() = 8.4.13`。在 Bun 1.4.5、Rust 1.96.0 上执行 `bun run db:services verify --`，实库用例 1 项通过。退出后该项目的容器、卷和网络计数均为 0。复现命令和临时证书注入见[夹具说明](../../tools/gates/db-services/README.md)。
+Docker Engine 29.10.1 运行 Linux amd64 固定镜像 `mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea`。探针返回 `SELECT VERSION() = 8.4.13`。在仓库根目录运行以下命令，HAProxy 镜像源可按环境设置。
 
-实库验证覆盖 TLS 1.3 的 `caching_sha2_password` 完整和快速认证、错误口令、二进制和 utf8mb4 绑定、提交可见性、显式回滚和池归还回滚、临时表清理、SQLSTATE 映射、行与字段边界、共享内存与目标配额、InnoDB 锁等待超时和取消、跨线程借还、旧代代理、自持拒绝和 drain 后的租约撤销。
+    $env:XIAO_DB_MYSQL_TLS = '1'
+    $env:XIAO_DB_HAPROXY_REGISTRY = 'docker.m.daocloud.io'
+    bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-runtime-mysql --all-features --lib real_mysql_84_tls_pool -- --ignored --test-threads=1
+    Remove-Item Env:XIAO_DB_MYSQL_TLS, Env:XIAO_DB_HAPROXY_REGISTRY
+
+命令退出 0，真库用例 1 项通过，测试体耗时 36.69 秒。覆盖 TLS 1.3 的 `caching_sha2_password` 完整和快速认证、错口令 `DB_AUTH`、证书错名 `DB_TLS` 且取密 0 次、utf8mb4 和二进制绑定、提交与回滚的可见性、SQLSTATE 映射和结果上限。驱动将 MySQL `1049/42000` 映射为 `DB_NOT_FOUND`。无进展期限按冻结契约由 1 秒修正为 2 秒，服务端 1 秒 InnoDB 锁超时返回 `DB_LOCK_TIMEOUT`。本地写超时和宿主取消分别保留主错误，并附带 `DB_OUTCOME_UNKNOWN`。
+
+归还后的 `CONNECTION_ID()` 与归还前相同。临时表、用户变量和命名锁已清除，autocommit、utf8mb4、UTC 和严格模式已恢复。两个池槽被占用时执行 1,000 次排队取消，随后完成 1,000 次借还。清退后可同时预约 8 条 MySQL 物理连接额度，并重新预约完整的 32 MiB 请求 DB 内存。
+
+宿主通过 `xiao_runtime_env_run_injected` 和受信测试 profile 调用公开 C ABI，完成真库 TLS connect、ping 和 close。夹具在 Rust 测试后用同一账号执行 TLS 正探针，并确认明文连接被服务端以 `1045/28000` 拒绝。主测试账号会话数为 0。Compose 项目 `xiao-27-db-services-2a45213a1ccf` 的容器、卷、网络和夹具 TLS 临时目录均为 0。
 
 ### 工程验证
 
 | 检查 | Windows x64 MSVC 结果 |
 | --- | --- |
-| 公共层和 MySQL `cargo test --all-features` | 20 项和 11 项通过。真库用例由服务门禁单独运行。 |
-| 公共层与四驱动联合库测试 | 公共层 20、MySQL 11、PostgreSQL 20、Redis 13、SQLite 18 项通过。 |
-| 默认关闭的四驱动入口 | SQLite 1 项，MySQL 2 项通过。PostgreSQL 和 Redis 在特性关闭时各注册 0 项。 |
-| 四驱动联合驱动回归 | 使用 LLVM 23.1.7，串行 `--include-ignored --test-threads=1` 下 MySQL 7、PostgreSQL 4、Redis 6、SQLite 6 项通过，含 O0/O3 原生归档。并行首轮 Redis VM 用例触发驱动器截止，串行整组复跑通过。 |
-| 四驱动联合严格 Clippy | 通过。 |
-| 发布归档 | 锁定发布构建拆分通过，MySQL 组件归档含 34 个 MySQL C 导出，核心归档含 0 个。扫描 7 个归档，固定回环测试根命中数为 0。 |
-| 工程门禁 | `bun run check` 的 `all`、严格 Clippy 及核心和基准双锁检查通过。`check:docs`、`check:usedocs`、`check:layout`、workspace fmt、`git diff --check` 和门禁脚本语法检查通过。 |
+| 公共层和四驱动库 | `cargo test --all-features --lib`，选择 `xiao-runtime-db`、`xiao-runtime-mysql`、`xiao-runtime-postgres`、`xiao-runtime-redis`、`xiao-runtime-sqlite`，依次通过 21、13、28、14、22 项。MySQL 忽略 1 项真库用例，本节已单独运行。Redis 另有 3 项显式环境用例。Rust 测试使用 `--manifest-path core/rust/Cargo.toml --offline --locked -j 4`。 |
+| MySQL 协议与写入确认 | 解码器矩阵覆盖 4,096 个确定性畸形包样本（断言不 panic/越界），另验长度前缀与 1049/1146 错误映射边界；回环覆盖截断、超长、序号错乱、多结果、LOCAL INFILE 和认证拒绝。注入 COMMIT 应答丢失或截断、写入应答畸形时返回 `DB_OUTCOME_UNKNOWN`，随后旧句柄被拒绝，驱动未重放。 |
+| MySQL 驱动 | `cargo test -p xiao-driver --no-default-features --test 26_db_mysql` 本轮 2 项通过。`cargo test -p xiao-driver --features mysql-evidence --test 26_db_mysql -- --include-ignored --test-threads=1` 本轮 7 项通过，含教程 VM 黄金输出、删源 `.xiaoc`/`.xar` 回放和缺权拒绝、`llvm-as`、Windows O0/O3 `native_no_profile`。两级优化均链接成功并输出 `DB_CONFIG`。 |
+| Windows 发布静态归档 | `python tools/gates/b8-runtime-archives.py --component mysql --target x86_64-pc-windows-msvc --offline --target-dir <release-target> --output-dir <output>` 使用最终生产代码重建，O0/O3 测试指向新归档。核心保留 285 个 ABI 符号、0 个 MySQL 符号，MySQL 导出 34 个 C 符号，重复定义 0。MySQL 归档大小为 2,046,982 B，SHA-256 为 `89747c5e6cdfa81481e6af2169fe8366d16c53f82e316405bea3146c881e7340`。 |
+| 四驱动联合回归 | `cargo test -p xiao-driver --features db-sqlite,pg-evidence,mysql-evidence,db-redis --test 26_db_mysql --test 26_db_postgres --test 26_db_redis --test db_sqlite_tutorial -- --test-threads=1` 退出 0。MySQL、PG、Redis、SQLite 依次通过 6、4、4、6 项，包含四驱动与 HTTP 联合载体回放。联合配置中保留 5 项显式原生用例。 |
+| B7/B8 和默认驱动回归 | 前序完整 `cargo test -p xiao-driver --no-fail-fast` 包含 B7 carrier/tutorial/VM 分别通过 2、5、10 项，B8 VM/归档通过 2 项，C driver 通过 7 项，合计 663 通过、89 忽略、1 失败。唯一失败为 `label_fhook_baseline` 的冻结 Windows 缓存路径比较，使用 `XIAO_25_WINDOWS_BASELINE_FIXTURES` 指向原记录的源目录后整个目标 2 项通过。第二轮全量在中途停止，期间 `20d_process_api` 的 detach 时限用例失败，隔离复测 1 项通过。沿用已完成的目标结果。 |
+| Bun、格式与锁门禁 | `bun run check`（含全 workspace 严格 Clippy 和双锁检查）、`bun run check:layout`、`bun run check:docs`、`bun run check:usedocs`、`bun run check:coverage`、`cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check`、`git diff --check` 通过。公共 DB 与 MySQL 的 `cargo clippy --all-features --all-targets -- -D warnings` 通过。MySQL crate 的公共声明覆盖率为 99/99。 |
+| Workspace 脚本与 Bun 全量测试 | 前序 `tools/gates/run.sh` 已完成研究原型测试、覆盖率、TypeScript 类型检查、benchmark 检查和测试、性能与日志自测，最终停在 Rust 驱动目标。单独补跑 `bun test`，292 通过、5 跳过、17 失败，退出 1。Windows 激活 12 项、Git 冷启动、核心发现及长临时路径下 REPL 换行断言在 `e9325376` 对照复现。工具链探测的两项超时在隔离复测通过。REPL 确认操作复测通过，Ctrl+D 首次超时、重试通过，后续隔离运行再次超时。完整 workspace 门禁未取得单次全绿回执。 |
+| 依赖许可、SBOM 和公告 | MySQL all-features 的锁文件依赖闭包包含 69 个外部 crate。SPDX 2.3 清单含 80 个 package 节点，声明许可缺失、重复 SPDX ID、悬空依赖关系均为 0。清单 SHA-256 为 `d857b83a6cd0b257d398a5a6bf70f01d5a827c1e4255aedad65e2c91642af4a7`。[SPDX 清单](assets/27-db-mysql-ready/xiao-runtime-mysql-all-features.spdx.json) |
+| RustSec 复扫 | 在线核对 advisory-db `HEAD` 与本机 `4aa6f0f063d6bc82de71ffb96c2e6ac5477029e2` 相同。用 `cargo audit --db <advisory-db> --no-fetch --file <lock> --json` 复扫，MySQL 闭包 0 公告、退出 0，核心与 benchmark 锁分别扫描 128 和 127 个外部包，各报告 1 条 `RUSTSEC-2026-0459`、退出 1。公告涉及 `libsqlite3-sys 0.38.2`，该包位于 SQLite 依赖中。 |
+| Linux 真库 CI | `ubuntu-latest` 已配置 `XIAO_DB_MYSQL_TLS=1`，使用同一门禁串行执行 MySQL、Redis 和 PostgreSQL 的 TLS 真库用例。当前工作树未取得该工作流的执行回执。[数据库服务 CI](../../.github/workflows/db-services.yml) |
 
-### 尚未验证
+### Verified 就绪判定
 
-MariaDB、Linux/macOS 宿主、真实服务在独立原生映像中的 TLS 成功链路、公网信任根互操作、用户变量与会话锁的独立复位探针、1,000 轮压力和全进程内存峰值、服务端主动取消、恶意协议模糊测试与独立发布审计待验证。宿主拨号回调需协作响应截止，驱动可拒绝迟到结果并在实际销毁前保留额度。锁等待中断后服务端语句的终态需由业务键核验。测试用 CA 仅由夹具命令注入测试进程，独立原生证据使用默认发布特性和固定 B7 信任路径。
+Windows MySQL 8.4 定向验收通过，当前仍未达到 `verified`。规格要求三平台维护回归与链接、独立复审和全量 workspace 门禁通过。当前缺 Linux 真库 CI 以及 Linux/macOS 原生链接回执、此轮改动的独立复审和完整 workspace 全绿回执。独立 CLI 原生映像仍缺提供 profile 与凭据的入口，真库 TLS 成功路径已在注入 profile 的宿主 C ABI 上验证。[MySQL 规格](26-db-mysql-spec.md)
+
+压力测试覆盖连接与受控内存账本归还。全进程 RSS 峰值、服务端语句计数及吞吐和取消延迟分位数未采集。真库锁等待中断断言未知结果诊断及连接失效，应用仍须通过独立会话按业务键核对可能已提交的写入。MariaDB 在本批 MySQL 8.4 验收范围之外。Registry 的 `stdlib.db.mysql` 和 `rust.xiao-runtime-mysql` 均维持 `draft`，Day1 保持现有范围。

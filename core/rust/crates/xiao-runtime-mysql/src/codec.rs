@@ -99,7 +99,7 @@ impl<'a> Cursor<'a> {
         }
     }
     /// Read a length-encoded byte field within the per-field limit.
-    fn field(&mut self) -> Result<&'a [u8]> {
+    pub(crate) fn field(&mut self) -> Result<&'a [u8]> {
         let n = usize::try_from(self.length()?).map_err(|_| Error::Limit)?;
         if n > MAX_FIELD {
             return Err(Error::Limit);
@@ -131,7 +131,7 @@ pub(crate) fn server_error(bytes: &[u8]) -> Error {
         (1044 | 1142, b"42000") => Error::Permission,
         (1062 | 1451 | 1452, b"23000") => Error::Constraint,
         (1064, b"42000") => Error::Syntax,
-        (1146, b"42S02") => Error::NotFound,
+        (1049, b"42000") | (1146, b"42S02") => Error::NotFound,
         (1213, b"40001") => Error::Deadlock,
         (1205, b"HY000") => Error::LockTimeout,
         (1317, b"70100") => Error::Interrupted,
