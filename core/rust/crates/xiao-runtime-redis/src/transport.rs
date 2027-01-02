@@ -14,6 +14,10 @@ use zeroize::Zeroize;
 use crate::RedisProfile;
 use crate::net::{Wait, Wire};
 
+#[cfg(test)]
+/// Offline tests for TLS fragmentation, extra replies, and cancellation.
+mod tests;
+
 /// A checked DNS name shared by the TLS verifier and the network ledger.
 pub(crate) fn tls_name(host: &str) -> xiao_runtime_db::Result<String> {
     tls::validate_hostname(host).map_err(|_| Error::Config)?;
@@ -54,6 +58,11 @@ impl Transport {
             .div_ceil(1_000_000);
         let timeout = RuntimeValue::Int(ms.max(1) as i64);
         let clock = Arc::new(TimeContext::host());
+        #[cfg(test)]
+        let clock = profile
+            .test_wall_ms
+            .map(|ms| Arc::new(TimeContext::host_with_test_wall(ms)))
+            .unwrap_or(clock);
         let production = |budget: &mut Budget<'_, Failure<C>>| {
             tls::client_in(
                 &host,
@@ -138,17 +147,21 @@ impl Transport {
                 }))?;
                 return Ok(false);
             }
-            match self.wire.try_read(&mut input, budget, wait)? {
-                None if !partial => return Ok(true),
-                None => return Err(Error::Protocol.into()),
-                Some(0) => {
-                    checked(tls::eof(&mut secure.session, secure.mask, || {
-                        wait.check(budget)
-                    }))?;
-                    return Ok(false);
-                }
-                Some(count) => secure.feed(&input[..count], budget, wait)?,
+            // Once a record has started, finish checking it within the current I/O budget.
+            let count = if partial {
+                self.wire.read(&mut input, budget, wait)?
+            } else if let Some(count) = self.wire.try_read(&mut input, budget, wait)? {
+                count
+            } else {
+                return Ok(true);
+            };
+            if count == 0 {
+                checked(tls::eof(&mut secure.session, secure.mask, || {
+                    wait.check(budget)
+                }))?;
+                return Ok(false);
             }
+            secure.feed(&input[..count], budget, wait)?;
             secure.flush(&mut self.wire, budget, wait)?;
         }
     }
