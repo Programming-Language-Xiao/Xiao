@@ -342,17 +342,58 @@ impl MysqlContext {
     }
 
     #[cfg(test)]
-    /// Seed a session-local table so the real service test can verify it was discarded on return.
-    pub(crate) fn fixture_temp_table(&self) {
+    /// Seed session state and record the physical session ID before pool return.
+    pub(crate) fn fixture_session_state(&self) -> i64 {
         let mut state = self.0.borrow_mut();
         let mut checkpoint = || Ok(());
-        let mut b = Budget::new(&mut checkpoint);
-        b.start(2000, 2000, Error::InvalidOption).unwrap();
+        let mut budget = Budget::new(&mut checkpoint);
+        budget.start(2000, 2000, Error::InvalidOption).unwrap();
         state.connections[0]
             .1
-            .operation(KNOWN_CAPABILITY_MASK, true, &mut b, |s, _, b| {
-                s.fixture_temp_table(b)
-            })
+            .operation(
+                KNOWN_CAPABILITY_MASK,
+                true,
+                &mut budget,
+                |session, _, budget| session.fixture_session_state(budget),
+            )
+            .unwrap()
+    }
+
+    #[cfg(test)]
+    /// Verify RESET clears state while preserving and reinitializing the pooled session.
+    pub(crate) fn fixture_session_reset_check(&self, expected_connection_id: i64) {
+        let mut state = self.0.borrow_mut();
+        let mut checkpoint = || Ok(());
+        let mut budget = Budget::new(&mut checkpoint);
+        budget.start(2000, 2000, Error::InvalidOption).unwrap();
+        state.connections[0]
+            .1
+            .operation(
+                KNOWN_CAPABILITY_MASK,
+                true,
+                &mut budget,
+                |session, _, budget| {
+                    session.fixture_session_reset_check(expected_connection_id, budget)
+                },
+            )
+            .unwrap();
+    }
+
+    #[cfg(test)]
+    /// Set a deterministic short lock wait on the most recently acquired fixture lease.
+    pub(crate) fn fixture_lock_wait_timeout(&self) {
+        let mut state = self.0.borrow_mut();
+        let mut checkpoint = || Ok(());
+        let mut budget = Budget::new(&mut checkpoint);
+        budget.start(2000, 2000, Error::InvalidOption).unwrap();
+        let (_, connection) = state.connections.last_mut().expect("fixture lease exists");
+        connection
+            .operation(
+                KNOWN_CAPABILITY_MASK,
+                true,
+                &mut budget,
+                |session, _, budget| session.fixture_lock_wait_timeout(budget),
+            )
             .unwrap();
     }
 

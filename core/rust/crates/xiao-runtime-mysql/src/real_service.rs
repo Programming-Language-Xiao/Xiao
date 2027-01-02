@@ -6,12 +6,17 @@ use rustls::{
     RootCertStore,
     pki_types::{CertificateDer, pem::PemObject},
 };
-use std::time::{Duration, Instant};
+use std::{
+    cell::Cell,
+    rc::Rc,
+    time::{Duration, Instant},
+};
 use xiao_intrinsics::MysqlOperation::*;
 use xiao_runtime::{
     RuntimeValue as V,
     component_support::values::{ExecutionFailure, Failure},
 };
+use xiao_runtime_abi::{XiaoValue, xiao_runtime_env_run_injected};
 use xiao_runtime_db::{Budget, Driver, PoolStatus, REQUEST_MEMORY};
 use zeroize::Zeroizing;
 
@@ -127,6 +132,35 @@ fn real_mysql_84_tls_pool() {
         fail(&c, MysqlConnect, &[&text("example"), &MS], "DB_AUTH");
     })
     .unwrap();
+    let mut wrong_name = profile();
+    wrong_name.target.host = "wrong.xiao.test".into();
+    let credential_reads = Rc::new(Cell::new(0));
+    let reads = credential_reads.clone();
+    wrong_name.target.password = Box::new(move || {
+        reads.set(reads.get() + 1);
+        Zeroizing::new(Vec::new())
+    });
+    with_profile("example", wrong_name, || {
+        fail(&c, MysqlConnect, &[&text("example"), &MS], "DB_TLS");
+    })
+    .unwrap();
+    assert_eq!(credential_reads.get(), 0);
+    let mut missing_database = profile();
+    missing_database.target.database = "xiao_missing_database".into();
+    missing_database.target.user = "xiao_mysql_database_probe".into();
+    missing_database.target.password =
+        Box::new(|| Zeroizing::new(b"xiao_mysql_database_probe_password".to_vec()));
+    with_profile("example", missing_database, || {
+        fail(&c, MysqlConnect, &[&text("example"), &MS], "DB_NOT_FOUND");
+    })
+    .unwrap();
+    with_profile("example", profile(), || unsafe {
+        assert_eq!(
+            xiao_runtime_env_run_injected(Some(real_tls_native_abi), std::ptr::null(), 0, CAP),
+            0
+        );
+    })
+    .unwrap();
     fail(
         &c,
         MysqlPrepare,
@@ -212,7 +246,8 @@ fn real_mysql_84_tls_pool() {
     pooled_waits_and_reset(&c, &request);
     target_limit_and_drain(&c, &pool, &request);
     bounded_results(&c, &pool, &request);
-    blocked_writes(&c, &pool);
+    blocked_writes(&c, &pool, &request);
+    borrow_cancel_pressure(&c, &pool, &request);
     let local = acquire(&c, &pool, profile());
     c.pool_close(&pool, None, CAP, &mut Budget::new(&mut || Ok(())))
         .unwrap();
@@ -221,6 +256,10 @@ fn real_mysql_84_tls_pool() {
     c.pool_close(&pool, None, CAP, &mut Budget::new(&mut || Ok(())))
         .unwrap();
     drop(pool);
+    let permits = (0..8)
+        .map(|_| request.connection(Driver::Mysql, None).unwrap())
+        .collect::<Vec<_>>();
+    drop(permits);
     request.memory(Driver::Mysql).grow(REQUEST_MEMORY).unwrap();
 }
 
@@ -341,7 +380,7 @@ fn pooled_waits_and_reset(c: &MysqlContext, request: &DbRequest) {
     // Use a dedicated registry on this thread to isolate the session-local table injection.
     let owner = MysqlContext::for_request(request.clone());
     let conn = acquire(&owner, &pool, profile());
-    owner.fixture_temp_table();
+    let connection_id = owner.fixture_session_state();
     let tmp = call(
         &owner,
         MysqlPrepare,
@@ -374,16 +413,15 @@ fn pooled_waits_and_reset(c: &MysqlContext, request: &DbRequest) {
                         Ok(())
                     }
                 };
-                assert_eq!(
-                    pool_error(other.acquire_proxy(
-                        &proxy,
-                        idle_profile(),
-                        Some(1000),
-                        CAP,
-                        &mut Budget::new(&mut cancel)
-                    )),
-                    "X06-RUNTIME-027"
+                let result = other.acquire_proxy(
+                    &proxy,
+                    idle_profile(),
+                    Some(1000),
+                    CAP,
+                    &mut Budget::new(&mut cancel),
                 );
+                assert_eq!(pool_error(result), "X06-RUNTIME-027");
+                assert!(checks > 5, "cancelled before occupying a FIFO ticket");
             })
             .join()
             .unwrap();
@@ -412,6 +450,7 @@ fn pooled_waits_and_reset(c: &MysqlContext, request: &DbRequest) {
                     "DB_NOT_FOUND",
                 );
                 assert_eq!(count(&other, &lease, 7), 1);
+                other.fixture_session_reset_check(connection_id);
                 call(&other, MysqlClose, &[&lease]);
             })
             .join()
@@ -446,6 +485,92 @@ fn pooled_waits_and_reset(c: &MysqlContext, request: &DbRequest) {
     call(c, MysqlPing, &[&new, &MS]);
     c.pool_close(&rotated, None, CAP, &mut Budget::new(&mut || Ok(())))
         .unwrap();
+}
+
+/// Run one thousand FIFO cancellation attempts while two pool slots remain leased.
+fn borrow_cancel_pressure(c: &MysqlContext, pool: &MysqlPool, request: &DbRequest) {
+    let first = acquire(c, pool, idle_profile());
+    let second = acquire(c, pool, idle_profile());
+    std::thread::scope(|scope| {
+        let request = request.clone();
+        let (ready_tx, ready_rx) = std::sync::mpsc::channel();
+        let (finished_tx, finished_rx) = std::sync::mpsc::channel();
+        scope.spawn(move || {
+            let other = MysqlContext::for_request(request);
+            let proxy = other
+                .pool_attach("mysql-service", CAP, &mut Budget::new(&mut || Ok(())))
+                .unwrap();
+            ready_tx.send(()).unwrap();
+            for _ in 0..1000 {
+                let mut checks = 0;
+                let mut cancel = || {
+                    checks += 1;
+                    if checks > 5 {
+                        Err(crate::Error::Cancelled.into())
+                    } else {
+                        Ok(())
+                    }
+                };
+                assert_eq!(
+                    pool_error(other.acquire_proxy(
+                        &proxy,
+                        idle_profile(),
+                        Some(1000),
+                        CAP,
+                        &mut Budget::new(&mut cancel)
+                    )),
+                    "X06-RUNTIME-027"
+                );
+                assert!(checks > 5, "cancelled before occupying a FIFO ticket");
+            }
+            finished_tx.send(()).unwrap();
+        });
+        ready_rx.recv_timeout(Duration::from_secs(4)).unwrap();
+        finished_rx.recv_timeout(Duration::from_secs(30)).unwrap();
+    });
+    call(c, MysqlClose, &[&first]);
+    call(c, MysqlClose, &[&second]);
+    let start = Instant::now();
+    for _ in 0..1000 {
+        let lease = acquire(c, pool, idle_profile());
+        call(c, MysqlClose, &[&lease]);
+    }
+    assert!(start.elapsed() < Duration::from_secs(60));
+}
+
+/// Call the public native ABI while the real TLS profile is active in the host scope.
+extern "C" fn real_tls_native_abi() -> i32 {
+    use xiao_runtime::component_support::native::testing::owned_value;
+
+    std::panic::catch_unwind(|| unsafe {
+        /// Own one ABI value for the duration of the injected MySQL probe.
+        struct Owned(XiaoValue);
+        impl Drop for Owned {
+            /// Release the strong reference on success, early return or unwind.
+            fn drop(&mut self) {
+                unsafe { xiao_runtime_abi::xiao_runtime_value_release_strong(&mut self.0) }
+            }
+        }
+        let alias = Owned(owned_value(&text("example")).unwrap());
+        let timeout = XiaoValue::int(2000);
+        let mut connection = Owned(XiaoValue::none());
+        let mut output = Owned(XiaoValue::none());
+        if xiao_runtime_abi::xiao_runtime_mysql_connect(&alias.0, &timeout, &mut connection.0, CAP)
+            != 0
+        {
+            return 1;
+        }
+        if xiao_runtime_abi::xiao_runtime_mysql_ping(&connection.0, &timeout, &mut output.0, CAP)
+            != 0
+        {
+            return 2;
+        }
+        if xiao_runtime_abi::xiao_runtime_mysql_close(&connection.0, &mut output.0, CAP) != 0 {
+            return 3;
+        }
+        0
+    })
+    .unwrap_or(99)
 }
 
 /// Check the retained MySQL row and field boundaries and contended shared memory admission.
@@ -514,11 +639,13 @@ fn bounded_results(c: &MysqlContext, pool: &MysqlPool, request: &DbRequest) {
 }
 
 /// Exercise a real InnoDB lock wait through both the local deadline and host cancellation channels.
-fn blocked_writes(c: &MysqlContext, pool: &MysqlPool) {
-    let first = acquire(c, pool, profile());
-    let tx = call(c, MysqlBegin, &[&first, &MS]);
+fn blocked_writes(c: &MysqlContext, pool: &MysqlPool, request: &DbRequest) {
+    let holder = MysqlContext::for_request(request.clone());
+    let first = acquire(&holder, pool, profile());
+    holder.fixture_lock_wait_timeout();
+    let tx = call(&holder, MysqlBegin, &[&first, &MS]);
     let locked = call(
-        c,
+        &holder,
         MysqlTxPrepare,
         &[
             &tx,
@@ -526,11 +653,12 @@ fn blocked_writes(c: &MysqlContext, pool: &MysqlPool) {
             &MS,
         ],
     );
-    let stats = call(c, MysqlExec, &[&locked, &MS]);
-    assert_eq!(int(call(c, MysqlRowsAffected, &[&stats])), 1);
-    call(c, MysqlResultClose, &[&stats]);
-    call(c, MysqlStatementClose, &[&locked]);
+    let stats = call(&holder, MysqlExec, &[&locked, &MS]);
+    assert_eq!(int(call(&holder, MysqlRowsAffected, &[&stats])), 1);
+    call(&holder, MysqlResultClose, &[&stats]);
+    call(&holder, MysqlStatementClose, &[&locked]);
     let victim = acquire(c, pool, profile());
+    c.fixture_lock_wait_timeout();
     let waiting = call(
         c,
         MysqlPrepare,
@@ -552,6 +680,7 @@ fn blocked_writes(c: &MysqlContext, pool: &MysqlPool) {
     assert_eq!(timeout.suppressed()[0].code(), "DB_OUTCOME_UNKNOWN");
     fail(c, MysqlPing, &[&victim, &MS], "X06-RUNTIME-025");
     let victim = acquire(c, pool, profile());
+    c.fixture_lock_wait_timeout();
     let waiting = call(
         c,
         MysqlPrepare,
@@ -575,8 +704,41 @@ fn blocked_writes(c: &MysqlContext, pool: &MysqlPool) {
     };
     assert_eq!(unknown.code(), "DB_OUTCOME_UNKNOWN");
     fail(c, MysqlPing, &[&victim, &MS], "X06-RUNTIME-025");
-    // The interrupted context dropped both leases, including its uncommitted transaction.
+    // A second lease recovers after cancellation while the independent holder retains its lock.
     let conn = acquire(c, pool, profile());
     call(c, MysqlPing, &[&conn, &MS]);
     call(c, MysqlClose, &[&conn]);
+    call(&holder, MysqlRollback, &[&tx, &MS]);
+    call(&holder, MysqlClose, &[&first]);
+
+    let first = acquire(&holder, pool, profile());
+    holder.fixture_lock_wait_timeout();
+    let tx = call(&holder, MysqlBegin, &[&first, &MS]);
+    let locked = call(
+        &holder,
+        MysqlTxPrepare,
+        &[
+            &tx,
+            &text("UPDATE mysql_items SET label='timeout-holder' WHERE id=1"),
+            &MS,
+        ],
+    );
+    let stats = call(&holder, MysqlExec, &[&locked, &MS]);
+    call(&holder, MysqlResultClose, &[&stats]);
+    call(&holder, MysqlStatementClose, &[&locked]);
+    let victim = acquire(c, pool, profile());
+    c.fixture_lock_wait_timeout();
+    let waiting = call(
+        c,
+        MysqlPrepare,
+        &[
+            &victim,
+            &text("UPDATE mysql_items SET label='server-lock-timeout' WHERE id=1"),
+            &MS,
+        ],
+    );
+    fail(c, MysqlExec, &[&waiting, &V::Int(4000)], "DB_LOCK_TIMEOUT");
+    call(c, MysqlClose, &[&victim]);
+    call(&holder, MysqlRollback, &[&tx, &MS]);
+    call(&holder, MysqlClose, &[&first]);
 }

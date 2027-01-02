@@ -181,9 +181,39 @@ async function mysqlEvidence(signal, tlsDirectories) {
     DROP USER IF EXISTS 'xiao_mysql_tls'@'%';
     CREATE USER 'xiao_mysql_tls'@'%' IDENTIFIED WITH caching_sha2_password BY 'xiao_mysql_tls_fixture_password' REQUIRE SSL;
     GRANT SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES ON xiao_fixture.* TO 'xiao_mysql_tls'@'%';
+    DROP USER IF EXISTS 'xiao_mysql_database_probe'@'%';
+    CREATE USER 'xiao_mysql_database_probe'@'%' IDENTIFIED WITH caching_sha2_password BY 'xiao_mysql_database_probe_password' REQUIRE SSL;
+    GRANT SELECT ON *.* TO 'xiao_mysql_database_probe'@'%';
     SQL
   `.replace(/^    /gmu, '')], { signal }, tlsDirectories);
   return { XIAO_DB_MYSQL_FIXTURE_CA: certificate };
+}
+
+async function verifyMysqlTlsFixture(signal, tlsDirectories) {
+  await compose(['exec', '-T', 'mysql', 'sh', '-ec', String.raw`
+    export MYSQL_PWD=xiao_mysql_tls_fixture_password
+    probe() {
+      mysql --no-defaults --protocol=TCP -h loopback -u xiao_mysql_tls -D xiao_fixture "$@" -Nse 'SELECT 1'
+    }
+    test "$(probe --ssl-mode=VERIFY_CA --ssl-ca=/var/lib/mysql/ca.pem)" = 1
+    if diagnostic=$(probe --ssl-mode=DISABLED 2>&1); then exit 1; fi
+    case "$diagnostic" in
+      'ERROR 1045 (28000):'*) ;;
+      *) exit 1 ;;
+    esac
+  `], { signal }, tlsDirectories);
+  console.log('MySQL 8.4.13 rejects plaintext for the REQUIRE SSL fixture account (1045/28000)');
+
+  const sessions = await compose(
+    ['exec', '-T', 'mysql', 'sh', '-ec', String.raw`
+      MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --no-defaults --protocol=SOCKET -u root "$MYSQL_DATABASE" -Nse \
+        "SELECT COUNT(*) FROM performance_schema.threads WHERE PROCESSLIST_USER = 'xiao_mysql_tls'"
+    `],
+    { capture: true, signal },
+    tlsDirectories,
+  );
+  if (sessions !== '0') throw new Error(`MySQL TLS fixture left ${sessions} authenticated session(s)`);
+  console.log('MySQL TLS fixture sessions after test => 0');
 }
 
 async function prepareTlsCertificate(tlsDirectory, serverName, signal) {
@@ -278,6 +308,7 @@ async function main(args) {
       const { signal } = controller;
       const mysqlEnv = mysqlTlsEnabled ? await mysqlEvidence(signal, tlsDirectories) : {};
       await run(command, { env: { ...process.env, ...fixtureEnv, ...tlsEnv, ...mysqlEnv }, signal });
+      if (mysqlTlsEnabled) await verifyMysqlTlsFixture(signal, tlsDirectories);
     }
     controller.signal.throwIfAborted();
     passed = true;
