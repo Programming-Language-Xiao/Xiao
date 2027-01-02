@@ -85,17 +85,21 @@ fn sqlite_vm_golden() {
 
 #[cfg(feature = "db-sqlite")]
 #[test]
+/// Replay the savepoint tutorial using both public SQLite module identities.
 fn sqlite_vm_savepoint_golden() {
-    let response = run(SAVEPOINT, 0x220, None);
-    assert_eq!(response["exit_code"], 0, "{}", response["report"]);
-    let text: String = response["events"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .filter(|event| event["kind"] == "intrinsic_output")
-        .map(|event| event["data"]["text"].as_str().unwrap())
-        .collect();
-    assert_eq!(text, SAVEPOINT_OUT.replace("\r\n", "\n"));
+    for prefix in ["std", "stdlib"] {
+        let source = SAVEPOINT.replace("std.db.sqlite", &format!("{prefix}.db.sqlite"));
+        let response = run(&source, 0x220, None);
+        assert_eq!(response["exit_code"], 0, "{}", response["report"]);
+        let text: String = response["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|event| event["kind"] == "intrinsic_output")
+            .map(|event| event["data"]["text"].as_str().unwrap())
+            .collect();
+        assert_eq!(text, SAVEPOINT_OUT.replace("\r\n", "\n"));
+    }
 }
 
 #[cfg(feature = "db-sqlite")]
@@ -190,9 +194,11 @@ fn sqlite_namespace_imports_compile_for_vm_and_native() {
 
 #[cfg(feature = "db-sqlite")]
 #[test]
+/// Replay the memory, file and savepoint tutorials after removing their Xiao sources.
 fn sqlite_portable_replay() {
     portable_replay("memory", MEMORY, MEMORY_OUT, 0x220);
     portable_replay("file", FILE, FILE_OUT, 0x225);
+    portable_replay("savepoint", SAVEPOINT, SAVEPOINT_OUT, 0x220);
 }
 
 #[cfg(feature = "db-sqlite")]
@@ -302,6 +308,7 @@ fn portable_replay(name: &str, code: &str, golden: &str, mask: u64) {
 #[cfg(feature = "db-sqlite")]
 #[test]
 #[ignore = "Requires host LLVM and sibling core/SQLite static libraries"]
+/// Execute paired O0/O3 memory, file and savepoint fixtures against the static Runtime.
 fn sqlite_native_golden() {
     use xiao_codegen_llvm::{ArtifactVerification, CodegenOptions, TargetDescription, Toolchain};
     use xiao_driver::{FrontendNativeDriver, FrontendRequest, NativeBuildRequest};
@@ -332,31 +339,39 @@ fn sqlite_native_golden() {
     let driver = FrontendNativeDriver::new();
     let root = std::env::temp_dir().join(format!("xiao-sqlite-native-{}", std::process::id()));
     std::fs::create_dir(&root).unwrap();
-    for (name, source, expected, mask) in [
-        ("memory", MEMORY, MEMORY_OUT, 0x220),
-        ("file", FILE, FILE_OUT, 0x225),
-    ] {
+    let cases = [
+        ("std-memory", MEMORY.to_owned(), MEMORY_OUT, 0x220),
+        (
+            "stdlib-memory",
+            MEMORY.replace("std.db.sqlite", "stdlib.db.sqlite"),
+            MEMORY_OUT,
+            0x220,
+        ),
+        ("file", FILE.to_owned(), FILE_OUT, 0x225),
+        ("savepoint", SAVEPOINT.to_owned(), SAVEPOINT_OUT, 0x220),
+    ];
+    for (name, source, expected, mask) in &cases {
         for level in [0, 3] {
             let dir = root.join(format!("{name}-o{level}"));
             std::fs::create_dir(&dir).unwrap();
             let path = dir.join("example.sqlite");
             let exe = dir.join(format!("example{}", std::env::consts::EXE_SUFFIX));
             let request = NativeBuildRequest::new(
-                FrontendRequest::from_text(source),
+                FrontendRequest::from_text(source.clone()),
                 target.clone(),
                 tools.clone(),
                 &exe,
             )
             .with_codegen_options(
                 CodegenOptions::for_target(target.clone())
-                    .with_capabilities(mask)
+                    .with_capabilities(*mask)
                     .unwrap()
                     .with_optimization_level(level)
                     .unwrap(),
             );
-            let mut denied_masks = vec![(mask & !0x201, "database")];
-            if name == "file" {
-                denied_masks.push((mask & !1, "filesystem"));
+            let mut denied_masks = vec![(*mask & !0x201, "database")];
+            if *name == "file" {
+                denied_masks.push((*mask & !1, "filesystem"));
             }
             for (capabilities, missing) in denied_masks {
                 let denied = driver
@@ -408,7 +423,7 @@ fn sqlite_native_golden() {
                     .as_ref()
                     .unwrap()
                     .required_capabilities,
-                mask & 0x201
+                *mask & 0x201
             );
             let result = xiao_codegen_llvm::NativeRun::new(native)
                 .run_with_control([&path], None, None, None, true)

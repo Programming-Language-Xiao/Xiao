@@ -71,6 +71,74 @@ bun test cli/ts/src/commands/parser.test.ts cli/ts/src/commands/index.test.ts
 | CLI 与文档 | CLI 25 项通过，类型检查和三项文档、布局门禁通过。启用驱动的实际 CLI 跑通内存和文件夹具，缺权返回 `X06-RUNTIME-026`，拒绝时未创建文件。 |
 | 静态检查 | 本批 Rust 文件的 rustfmt、两个 SQLite 相关 crate 的严格 Clippy、`git diff --check` 通过。 |
 
-同日独立复审在 Windows x64 MSVC 验证了内存和文件库删源回放、缺位预检、ABI 请求授权、真实锁竞争与回滚。另用同批调试静态库和 B8 的增量归档拆分流程，运行了 SQLite 与 HTTP 联合 O0/O3 映像，并核对归档符号与 PE 导入表。Rust 1.85 问题在工作区和隔离依赖工程分别复现。
+2026-12-30 的独立复审在 Windows x64 MSVC 验证了内存和文件库删源回放、缺位预检、ABI 请求授权、真实锁竞争与回滚。另用同批调试静态库和 B8 的增量归档拆分流程，运行了 SQLite 与 HTTP 联合 O0/O3 映像，并核对归档符号与 PE 导入表。Rust 1.85 问题在工作区和隔离依赖工程分别复现。该日期的跨平台、workspace 和开销待办由下方 27-DB 证据矩阵继续更新。UseDocs 仍登记为 `planned`，实现登记为 `draft`。
 
-Linux、macOS、发布归档制作、完整 workspace 门禁和资源开销基线留待验证。UseDocs 仍登记为 `planned`，实现登记为 `draft`。
+## 27-DB-SQLITE verified-ready 证据收口
+
+2027-01-02，本轮在 `codex/27-db-sqlite-ready`、基线 `e9325376` 完成 Windows x64 MSVC 和 WSL2 Ubuntu-26.04 x86_64 实测。Rust 为 `1.96.0`，SQLite 仍为锁定的 bundled `3.53.2`，cargo 命令使用独立 `target/sqlite-ready/` 目录。此证据矩阵对应 B3-1 批准的“证据齐全可升 verified”核验。
+
+| 证据面 | Windows x64 MSVC | WSL2 Ubuntu-26.04 x86_64 | macOS arm64 |
+| --- | --- | --- | --- |
+| Rust `1.96.0` Runtime 与 SQLite `db-sqlite` staticlib | 隔离 feature-on build 通过 | Linux x86_64 `.a` 与 core `.a` 同目录构建通过 | 本机未运行。提供独立手动 workflow |
+| 公共 `xiao-runtime-db` 与 SQLite all-features 库回归 | 公共层 21/21、SQLite 30/30 通过 | 公共层 21/21、SQLite 30/30 通过 | workflow 包含同一回归，尚无实测结果 |
+| 默认关闭、disabled driver 与符号/依赖检查 | VM disabled 1/1。独立 COFF staticlib 无 `sqlite3_*` 符号，默认图无 SQLite crate | VM disabled 1/1。独立 ELF staticlib 无 `sqlite3_*` 符号，默认图无 SQLite crate | workflow 构建独立 feature-off target，再用平台 `nm` 与 `cargo tree` 检查 |
+| VM 双导入、保存点、`.xiaoc` 与 `.xar` 删源回放 | `db_sqlite_tutorial` 的 7 项包括 native 均通过 | `db_sqlite_tutorial` 的 7 项包括 native 均通过 | workflow 在 macOS arm64 真机执行 |
+| native SQLite O0/O3、核心单独导入 | memory、file、savepoint、两个导入名和核心单独导入均通过，归档检查为 Complete | memory、file、savepoint 和两个导入名均通过，归档检查为 Complete | workflow 在实际 arm64 runner 执行 O0/O3 |
+| VFS 短读、journal 写/删除失败、C 分配失败、root cancel/deadline | SQLite 30/30 通过 | SQLite 30/30 通过 | workflow 的 SQLite 库测试包括故障注入 |
+
+Windows host 的 `bun run check` 完整运行 `all`、workspace strict Clippy、core 和 benchmark 锁检查并通过。最终 `all` 报出 1,841 条非阻塞 `A0-COVERAGE-002` 代码文档警告，未报错误。`check:layout`、`check:docs`、`check:usedocs`、workspace fmt 与 `git diff --check` 分别通过。未另开一轮 WSL Bun 检查。
+
+现存回归覆盖真实独占写锁、持锁等待的 drain、池容量、自等待、取消头票后的 FIFO、迟到租约隔离和池代次。新增覆盖每连接 SQLite C 分配器第一次分配失败、缓存和语句计数、statement finalize 前后的采样与额度回收、512 轮绑定/回滚压力、8 层保存点、栈顶顺序、未释放提交、事务回滚清空和线程取消延迟。新增 VFS 只在测试时注册并转发真实文件操作。它针对主库短读、journal 写入与删除返回一次性错误，不注册到产品默认 VFS。
+
+账本把 `sqlite3_status64(SQLITE_STATUS_MEMORY_USED) - open_baseline`、`SQLITE_DBSTATUS_CACHE_USED`、`SQLITE_DBSTATUS_STMT_USED` 的较大值和受信数据库路径旁的 journal/WAL/SHM 文件长度合并采样。连接的句柄保持打开期间，对旁文件做 `symlink_metadata`。读不到、遇到链接、特殊文件或溢出时返回可诊断错误，不跳过计费。单次 prepare 释放前后、执行物化和结束处复采样后，SQLite 语句析构释放的观测额度可以归还。当前采样方式不能拦截所有 SQLite 内部短暂高水位。SQLite heap 计数是进程级值，同进程并发连接间不能精确归属。已审测的覆盖限于本表的本机回归和本地压力次数。
+
+根截止与 VFS 的人为延迟读测试证明同步文件 I/O 返回后保留 `X09-DRIVER-002`，并丢弃半开连接。现有 progress handler 和 SQLite busy callback 也会传递取消和期限。VFS 的同步 `xOpen`、`xRead`、`xWrite` 与 `xSync` 还在内核等待时没有逐系统调用强制中断能力。延迟读用单独测试线程取消后解开，验证了可观测上限和后续状态，不代表不可中断 I/O 即时终止。文件路径代别在打开后、池复借时复核，替换文件用 SQLite 实际 Windows 句柄或 Unix 设备号/inode 比对。路径别名按已测的系统规范身份归并。本轮没有长时 soak 和真实敌对目录竞态测试。
+
+### Windows 与 WSL 命令
+
+每个绝对目标目录需在目标平台指定的 `target/sqlite-ready/<platform>` 下独立创建。WSL 在 Ubuntu-26.04 中用 `/root/.cargo/bin` 内的 Linux Rust `1.96.0` 执行同一组 Rust 命令，并将 `CARGO_HOME`、`CARGO_TARGET_DIR` 和 `TMPDIR` 分别设置到绝对 Linux 路径。第一次执行先用 `wsl -d Ubuntu-26.04 --exec rustc -vV` 确认 host 为 `x86_64-unknown-linux-gnu`，再运行 cargo；Windows native 日志作为 Linux 日志不得记作 WSL 证据。
+
+实际命令采用以下 PowerShell 入口。`$PWD` 必须指向仓库根目录。Windows 与 WSL 分别指定 Cargo cache、build、临时目录，WSL 子进程用 Linux Rustup 指向 Linux GNU 工具链。
+
+```powershell
+$ready = Join-Path $PWD 'target/sqlite-ready'
+$env:CARGO_HOME = Join-Path $ready 'win-cargo'
+$env:CARGO_TARGET_DIR = Join-Path $ready 'win'
+$env:TMP = Join-Path $ready 'win-temp'
+$env:TEMP = $env:TMP
+$env:RUSTUP_TOOLCHAIN = '1.96.0'
+$env:CARGO_NET_OFFLINE = 'true'
+$env:RUST_TEST_THREADS = '1'
+cargo build --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime -p xiao-runtime-sqlite --features db-sqlite
+cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime-db --all-features --lib -- --test-threads=1
+cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime-sqlite --all-features --lib -- --test-threads=1
+cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-driver --features db-sqlite --test db_sqlite_tutorial -- --include-ignored --test-threads=1
+cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-driver --no-default-features --test db_sqlite_tutorial -- --test-threads=1
+cargo tree --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --no-default-features -e normal
+cargo build --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime -p xiao-runtime-sqlite --no-default-features --target-dir "$ready/win-disabled"
+llvm-nm --defined-only "$ready/win-disabled/debug/xiao_runtime_sqlite.lib"
+cargo clippy --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime-db -p xiao-runtime-sqlite --all-features --all-targets --no-deps -- -D warnings
+cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check
+git diff --check
+bun run check
+$wslRoot = '/mnt/' + $PWD.Path.Substring(0, 1).ToLower() + $PWD.Path.Substring(2).Replace('\', '/')
+wsl -d Ubuntu-26.04 --exec cp /root/.cargo/config.toml "$wslRoot/target/sqlite-ready/wsl-cargo/config.toml"
+wsl -d Ubuntu-26.04 --exec cp -r /root/.cargo/registry/cache /root/.cargo/registry/index "$wslRoot/target/sqlite-ready/wsl-cargo/registry/"
+$wslEnv = @('PATH=/root/.cargo/bin:/usr/local/bin:/usr/bin:/bin', 'RUSTUP_TOOLCHAIN=1.96.0', 'RUST_TEST_THREADS=1', "CARGO_HOME=$wslRoot/target/sqlite-ready/wsl-cargo", "CARGO_TARGET_DIR=$wslRoot/target/sqlite-ready/wsl", "TMPDIR=$wslRoot/target/sqlite-ready/wsl-temp", 'CARGO_NET_OFFLINE=true')
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo build --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime -p xiao-runtime-sqlite --features db-sqlite
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime-db --all-features --lib -- --test-threads=1
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime-sqlite --all-features --lib -- --test-threads=1
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-driver --features db-sqlite --test db_sqlite_tutorial -- --include-ignored --test-threads=1
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo test --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-driver --no-default-features --test db_sqlite_tutorial -- --test-threads=1
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo tree --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --no-default-features -e normal
+wsl -d Ubuntu-26.04 --exec env @wslEnv cargo build --manifest-path core/rust/Cargo.toml --locked --offline -j 4 -p xiao-runtime -p xiao-runtime-sqlite --no-default-features --target-dir "$wslRoot/target/sqlite-ready/wsl-disabled"
+wsl -d Ubuntu-26.04 --exec env @wslEnv llvm-nm --defined-only "$wslRoot/target/sqlite-ready/wsl-disabled/debug/libxiao_runtime_sqlite.a"
+```
+
+native 测试构建 `xiao-runtime` 与 `xiao-runtime-sqlite` staticlib 后运行 `sqlite_native_golden` ignored 用例。它实际做 O0/O3 的 memory、file、savepoint 和双导入程序，拒绝缺少的能力，删源码后重播 `.xiaoc` 与 `.xar`，比较标准输出和退出码，并验证有调用的程序链接静态 SQLite、只导入未调用 SQLite 的程序不选择组件。disabled 检查还需在全新的 feature-off target directory 实建空 SQLite staticlib，以 `llvm-nm` 或平台 `nm` 确认没有 `sqlite3_` 符号。`cargo tree` 检查默认 driver 图不含 SQLite crate。Windows 和 WSL 的残余验证日志见各自隔离 target 目录，失败的探索日志未覆盖为通过。
+
+### macOS 手动回归
+
+本工作树没有 macOS host。仓库增加 [macOS arm64 workflow](../../.github/workflows/db-sqlite-evidence-macos.yml)，通过 `workflow_dispatch` 用 macOS 15、Rust 1.96.0、Homebrew LLVM 21 运行相同的 bundled build、`xiao-runtime-db` 与 SQLite 库测试、feature-off target/依赖/符号检查、VM 双导入、保存点、`.xiaoc`/`.xar` 删源回放，再调用 ignored native 用例实际运行 O0/O3。workflow 上传每个验证命令的逐项日志。macOS 的 compiler 和 runtime 兼容性仍需实际排队运行并记录 run URL 与产物，workflow 源本身不算平台实测。
+
+本机 Windows 与 WSL 回归、feature-off 依赖和全符号检查，以及 `bun run check` 均已收口。依据 B3-1 可提交中枢复核升级 `verified` 的证据。macOS 使用可复现手动 workflow 路径，macOS 运行记录仍待补入跨平台审查。长时 soak、敌对目录竞态、独立变更复审、Rust 1.85 最低版本、发布 C 宏配置与发行许可清单仍未验证。UseDocs 和 registry 保持 `planned`/`draft`。

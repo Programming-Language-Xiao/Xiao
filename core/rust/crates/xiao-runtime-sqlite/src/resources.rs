@@ -472,6 +472,7 @@ impl Resources {
     }
 
     /// Run an authorized intrinsic against live registry entries and place any new resource at the reserved key.
+    #[allow(clippy::too_many_arguments)]
     pub fn dispatch(
         &mut self,
         op: Op,
@@ -743,6 +744,8 @@ impl Resources {
                             if let Some((tx, _)) = session.tx.take() {
                                 self.statements.retain(|s| s.tx != Some(tx));
                             }
+                            session.rollback_only = false;
+                            session.savepoints.clear();
                         } else if session.tx.is_some() {
                             session.rollback_only = true;
                         } else {
