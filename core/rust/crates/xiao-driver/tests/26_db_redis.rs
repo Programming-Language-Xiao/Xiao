@@ -323,6 +323,88 @@ fn redis_tutorial_native() {
 }
 
 #[test]
+#[ignore = "requires clang and matching core and Redis static archives"]
+/// Build O0 and O3 native programs that prove profile and peer errors remain safe.
+fn redis_native_profile_and_target_rejection() {
+    use xiao_codegen_llvm::{ArtifactVerification, CodegenOptions, NativeRun, TargetDescription};
+    use xiao_driver::{FrontendNativeDriver, NativeBuildRequest};
+
+    let sandbox = Sandbox::new("native-rejections");
+    let handled_source = r#"import std.db.redis as redis
+try
+    conn = redis.connect("missing", 1000)
+    redis.close(conn)
+catch missing_profile as Error
+    print(error_code(missing_profile))
+try
+    conn = redis.connect_local("192.0.2.1", 16379, 0, 1000)
+    redis.close(conn)
+catch refused_peer as Error
+    print(error_code(refused_peer))
+"#;
+    let uncaught_source = r#"import std.db.redis as redis
+conn = redis.connect("missing", 1000)
+redis.close(conn)
+"#;
+    let target = TargetDescription::host();
+    let tools = redis_toolchain(&target);
+
+    for level in [0, 3] {
+        for (name, source) in [("handled", handled_source), ("unhandled", uncaught_source)] {
+            let request = NativeBuildRequest::new(
+                FrontendRequest::from_text(source),
+                target.clone(),
+                tools.clone(),
+                sandbox.0.join(format!(
+                    "rejections-{name}-{level}{}",
+                    std::env::consts::EXE_SUFFIX
+                )),
+            )
+            .with_codegen_options(
+                CodegenOptions::for_target(target.clone())
+                    .with_capabilities(MASK)
+                    .unwrap()
+                    .with_optimization_level(level)
+                    .unwrap(),
+            );
+            let built = FrontendNativeDriver::new().build(&request).unwrap().native;
+            assert_eq!(
+                built
+                    .native_metadata
+                    .as_ref()
+                    .unwrap()
+                    .required_capabilities,
+                REDIS
+            );
+            assert_eq!(
+                built.artifact_runtime.verification,
+                ArtifactVerification::Complete
+            );
+            let native = NativeRun::new(&built);
+            let result = native
+                .run_with_control(
+                    [] as [&str; 0],
+                    None,
+                    Some(Instant::now() + WAIT),
+                    None,
+                    true,
+                )
+                .unwrap();
+            if name == "handled" {
+                assert_eq!(result.status, Some(0), "{result:?}");
+                assert_eq!(result.stdout, "DB_CONFIG\nDB_TARGET_DENIED\n");
+                assert!(result.stderr.is_empty(), "{result:?}");
+            } else {
+                assert_eq!(result.status, Some(3), "{result:?}");
+                assert!(result.stdout.is_empty(), "{result:?}");
+                assert!(result.stderr.contains("DB_CONFIG"), "{result:?}");
+                assert!(!result.stderr.contains("missing"), "{result:?}");
+            }
+        }
+    }
+}
+
+#[test]
 #[ignore = "requires clang and matching core, Redis and HTTP static archives"]
 fn redis_and_http_native() {
     let http = std::env::var_os("XIAO_HTTP_RUNTIME_LIBRARY").expect("XIAO_HTTP_RUNTIME_LIBRARY");
@@ -440,9 +522,7 @@ fn run_native_tutorial(
     additional_output: &str,
     components: &[&str],
 ) {
-    use xiao_codegen_llvm::{
-        ArtifactVerification, CodegenOptions, NativeRun, TargetDescription, Toolchain,
-    };
+    use xiao_codegen_llvm::{ArtifactVerification, CodegenOptions, NativeRun, TargetDescription};
     use xiao_driver::{FrontendNativeDriver, NativeBuildRequest};
 
     let uses_http = http_library.is_some();
@@ -454,15 +534,7 @@ fn run_native_tutorial(
         "native"
     });
     let target = TargetDescription::host();
-    let path = |name| PathBuf::from(std::env::var_os(name).expect(name));
-    let mut tools =
-        Toolchain::new(std::env::var_os("XIAO_CLANG").unwrap_or_else(|| "clang".into()))
-            .with_runtime_library(path("XIAO_RUNTIME_LIBRARY"))
-            .probe_native_static_libraries("rustc", &target)
-            .unwrap();
-    if let Some(component) = std::env::var_os("XIAO_REDIS_RUNTIME_LIBRARY") {
-        tools = tools.with_runtime_redis_library(component);
-    }
+    let mut tools = redis_toolchain(&target);
     if let Some(component) = http_library {
         tools = tools.with_runtime_http_library(component);
     }
@@ -540,5 +612,22 @@ fn run_native_tutorial(
             format!("{}{additional_output}", GOLDEN.replace("\r\n", "\n"))
         );
         assert!(result.stderr.is_empty(), "{result:?}");
+    }
+}
+
+/// Select the explicitly supplied production archives for the native suites.
+fn redis_toolchain(target: &xiao_codegen_llvm::TargetDescription) -> xiao_codegen_llvm::Toolchain {
+    let tools = xiao_codegen_llvm::Toolchain::new(
+        std::env::var_os("XIAO_CLANG").unwrap_or_else(|| "clang".into()),
+    )
+    .with_runtime_library(PathBuf::from(
+        std::env::var_os("XIAO_RUNTIME_LIBRARY").expect("XIAO_RUNTIME_LIBRARY"),
+    ))
+    .probe_native_static_libraries("rustc", target)
+    .unwrap();
+    if let Some(component) = std::env::var_os("XIAO_REDIS_RUNTIME_LIBRARY") {
+        tools.with_runtime_redis_library(component)
+    } else {
+        tools
     }
 }

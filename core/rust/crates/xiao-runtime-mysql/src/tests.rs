@@ -1,5 +1,6 @@
 //! MySQL request, TLS, wire and native ABI regression tests.
 use super::{
+    codec::{count, eof, prepare_ok, server_error},
     fixture::{Mode, run},
     *,
 };
@@ -22,7 +23,18 @@ fn text(s: &str) -> V {
 }
 /// Execute a MySQL intrinsic with the fixture grant and require success.
 fn call(c: &MysqlContext, op: Op, args: &[&V]) -> V {
-    c.execute(op, args, CAP, || Ok::<_, ()>(())).unwrap()
+    match c.execute(op, args, CAP, || Ok::<_, ()>(())) {
+        Ok(value) => value,
+        Err(Failure::Runtime(error)) => {
+            panic!(
+                "MySQL fixture operation {op:?} failed with {}",
+                error.code()
+            );
+        }
+        Err(Failure::Interrupted(_)) => {
+            panic!("MySQL fixture operation {op:?} was interrupted");
+        }
+    }
 }
 /// Assert the classified runtime error and check diagnostic redaction.
 fn fail(c: &MysqlContext, op: Op, args: &[&V], code: &str) {
@@ -341,6 +353,108 @@ fn binary_cells_and_budgets() {
         execute(1, &values, &request, &mut budget),
         Err(Error::Limit)
     ));
+    assert_eq!(
+        server_error(b"\xff\x19\x04#42000unknown database"),
+        Error::NotFound
+    );
+    assert_eq!(
+        server_error(b"\xff\x19\x04#HY000unknown database"),
+        Error::Server
+    );
+    assert_eq!(
+        server_error(b"\xff\x7a\x04#42S02missing table"),
+        Error::NotFound
+    );
+    assert_eq!(
+        server_error(b"\xff\x7a\x04#42000missing table"),
+        Error::Server
+    );
+    assert_eq!(
+        server_error(b"\xff\x19\x04#4200!unknown database"),
+        Error::Protocol
+    );
+}
+
+#[test]
+/// Exercise deterministic malformed packets through every bounded row and length decoder.
+fn malformed_packet_property_matrix() {
+    let columns = [Column {
+        name: String::new(),
+        kind: 253,
+        flags: 0,
+        charset: 45,
+    }];
+    for seed in 0..4096u32 {
+        let length = ((seed.wrapping_mul(1_103_515_245).wrapping_add(12_345) >> 16) % 256) as usize;
+        let mut packet = Vec::with_capacity(length + 8);
+        let mut value = seed;
+        for _ in 0..length {
+            value = value.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            packet.push((value >> 24) as u8);
+        }
+        let result = std::panic::catch_unwind(|| {
+            let mut cursor = super::codec::Cursor(&packet);
+            let _ = cursor.field();
+            let _ = server_error(&packet);
+            let _ = count(&packet);
+            let _ = prepare_ok(&packet);
+            let _ = eof(&packet, false);
+            let request = DbHost::global().request(CAP).unwrap();
+            let mut memory = request.memory(xiao_runtime_db::Driver::Mysql);
+            let mut decoded = 0;
+            let mut checkpoint = || Ok(());
+            let mut budget = Budget::new(&mut checkpoint);
+            let _ = super::codec::column(&packet, &mut decoded, false, &mut memory, &mut budget);
+            let _ = super::codec::row(&packet, &columns, &mut decoded, &mut memory, &mut budget);
+        });
+        assert!(result.is_ok(), "decoder panicked for seed {seed}");
+    }
+}
+
+#[test]
+/// Round-trip every MySQL length-prefix transition and reject reserved and oversized encodings.
+fn field_length_prefix_boundaries() {
+    for length in [
+        0usize,
+        250,
+        251,
+        255,
+        256,
+        65535,
+        65536,
+        super::codec::MAX_FIELD,
+    ] {
+        let mut packet = Vec::with_capacity(length + 4);
+        match length {
+            0..=250 => packet.push(length as u8),
+            251..=65535 => {
+                packet.push(252);
+                packet.extend_from_slice(&(length as u16).to_le_bytes());
+            }
+            _ => {
+                packet.push(253);
+                packet.extend_from_slice(&(length as u32).to_le_bytes()[..3]);
+            }
+        }
+        packet.resize(packet.len() + length, b'v');
+        let mut cursor = super::codec::Cursor(&packet);
+        assert_eq!(cursor.field().unwrap().len(), length);
+        cursor.end().unwrap();
+    }
+    for packet in [
+        &[251][..],
+        &[252][..],
+        &[253, 0, 0][..],
+        &[254, 0, 0, 0, 0, 0, 0, 0][..],
+        &[253, 1, 0, 4][..],
+        &[254, 255, 255, 255, 255, 255, 255, 255, 255][..],
+    ] {
+        assert!(super::codec::Cursor(packet).field().is_err());
+    }
+    assert_eq!(
+        super::codec::Cursor(&[253, 1, 0, 4]).field(),
+        Err(Error::Limit)
+    );
 }
 
 #[test]

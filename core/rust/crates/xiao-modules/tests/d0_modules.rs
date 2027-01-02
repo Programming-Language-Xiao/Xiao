@@ -8,11 +8,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde::Deserialize;
 use xiao_modules::{
     IMPORT_BINDING_CONFLICT_CODE, INVALID_QUALIFIER_USE_CODE, MISSING_IMPORT_SYMBOL_CODE,
-    MISSING_IMPORT_TARGET_CODE, MODULE_CYCLE_CODE, MODULE_PATH_CONFLICT_CODE,
+    MISSING_IMPORT_TARGET_CODE, MODULE_CYCLE_CODE, MODULE_IO_CODE, MODULE_PATH_CONFLICT_CODE,
 };
 
 use xiao_modules::{
     BindingKind, ExportOrigin, ImportEdgeKind, ModuleKind, ModuleName, analyze_project,
+    analyze_project_parallel,
 };
 
 /// 为并行测试 fixture 提供进程内唯一的递增后缀。
@@ -153,6 +154,40 @@ fn order_index(result: &xiao_modules::ProjectModuleResult, name: &str) -> usize 
         .iter()
         .position(|module| module.to_string() == name)
         .expect("module should be in initialization order")
+}
+
+#[test]
+/// 并行解析按相同顺序产生导出、依赖以及读取、语法和导入诊断。
+fn parallel_analysis_preserves_exports_dependencies_and_diagnostic_order() {
+    let project = TempProject::new();
+    project.write("helpers/core.xiao", "value = 1\n");
+    project.write("exports.xiao", "from helpers.core import value as public\n");
+    project.write(
+        "consumer.xiao",
+        "from exports import public\nprint(public)\n",
+    );
+    project.write("nested/config.xiao", "");
+    project.write("nested/ignored.xiao", "from missing import value\n");
+    for index in 0..24 {
+        project.write(format!("other_{index:02}.xiao"), "value = 1\n");
+    }
+
+    let valid = analyze_project_parallel(&project.path);
+    assert!(valid.is_success(), "{:?}", valid.diagnostics);
+    assert_eq!(valid, analyze_project(&project.path));
+
+    fs::write(project.path.join("a_invalid.xiao"), [0xff]).unwrap();
+    project.write("z_invalid.xiao", "value = (\n");
+    project.write(
+        "exports.xiao",
+        "from helpers.core import absent as public\n",
+    );
+
+    let invalid = analyze_project_parallel(&project.path);
+    let codes = diagnostic_codes(&invalid);
+    assert_eq!(codes.first(), Some(&MODULE_IO_CODE));
+    assert!(codes.contains(&MISSING_IMPORT_SYMBOL_CODE));
+    assert_eq!(invalid, analyze_project(&project.path));
 }
 
 #[test]

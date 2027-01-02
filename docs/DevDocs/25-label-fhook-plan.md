@@ -238,3 +238,46 @@ Linux 无标 EXE 差异根因是随机临时 LLVM 输入 basename 被 Clang 写�
 新增 [函数标与监视变量](../UseDocs/language/functions/labels.md) 用户页，标为 `draft`，没有加入 `docs/module-registry.json`；函数错误页改为链接专项说明，词法、表可见性和并发页增加导览。新增两个可执行 `.xiao` 示例，分别展示顶层递归 moni+freq（邻接与命名形混用）和两个表实例共享表方法计数。Windows 上通过真实前端与 VM 执行，stdout/exit 记录见 [最终示例日志](assets/25-label-fhook/entry-20261216/documentation-examples-final.log)；第一次试跑的单例表构造错误及修订通过记录在 `documentation-examples.log` 与最终日志中。
 
 文档门禁、覆盖率、受影响 crate 测试、fmt、clippy 的 25-2 命令和结果分别记录在 `assets/25-label-fhook/entry-20261216/25-2-*.log`。已有 25-1B-2 回执提供 Windows 与 WSL/Linux O0–O3 原生执行证据；macOS 未实测。UseDocs 新页因未完成 macOS 与所有调用形式平台覆盖而保留 `draft`。已知限制包括现有原生后端对若干动态默认/关键字/变参/函数值路径的拒绝、导入接口未提供跨模块表方法身份时按 003 拒绝、relaxed 原子不提供其他数据同步保证。该批仅文档、示例和测试入口；未改产品实现、Runtime ABI、错误码、registry、限额或根 README。
+
+## 27-NATIVE-CI 核对（2027-01-02，`a10a046f`）
+
+维护 CI 的三个 `--skip native_default_off_baseline` 继续保留。它们位于 Windows、Linux、macOS 的 `full` ignored 扫描。三个 job 均用 Rust 1.96.0，由 `controlled-cargo.py` 注入 `--locked`，再用 `b3-tutorials.py runtime` 从检出的提交分别构建普通 release Runtime 和启用 `test-failpoints` 的 fixed Runtime。普通扫描的 `XIAO_RUNTIME_LIBRARY` 指向普通 release 库，构建步骤没有固定 Ninja 或核验冻结 Runtime 的 SHA-256。
+
+冻结用例的 identity 含 generator 指纹、native metadata 和工具链指纹。工具链指纹使用 ABI、目标与优化设置、Runtime 库字节、Rust 版本及 `rustc --print=native-static-libs` 的规范化库列表。捕获和比较均只调用 `probe_native_static_libraries`，LLVM 版本字段保持默认值。LLVM 发行构建、链接器与 SDK 仍是原生回放环境的一部分。测试用同一套当前工具重编译两份 LLVM，因此两套工具各自通过时，其机器产物可以不同。冻结条件及文件清单见 [原生基线审计](assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/audit.md)。
+
+| Runner | 同一提交的维护 CI 实测 | 冻结比较所需环境 |
+| --- | --- | --- |
+| Windows | `windows-2025` 作业实际使用 `windows-2025-vs2026`。MSYS2 UCRT64 更新后安装 clang/LLVM 23.1.8-2，并以 `vcvars64.bat` 初始化 MSVC，`link.exe` 目录置于 PATH 首位。该镜像清单列出的 SDK 为 10.0.26100.0。 | LLVM 23.1.7 的 MSVC 发行包、MSVC 链接器 14.52.37032.0、SDK 10.0.28000.0、Ninja。本机 UCRT64 clang 23.1.7 的版本首行带 MSYS2 构建标记，默认目标为 `x86_64-w64-windows-gnu`。 |
+| Linux | `ubuntu-24.04` 通过 apt 安装未指定版本的 `clang llvm`，再从 PATH 取工具。日志为 Ubuntu clang 18.1.3 (1ubuntu1)，镜像清单为 Binutils 2.42。 | Ubuntu 26.04.1 / WSL、Ubuntu LLVM 21.1.8、GNU ld 2.46、Ninja。 |
+| macOS | `macos-15` 实为 arm64，日志为 Homebrew clang 23.1.7。维护作业没有执行专项基线捕获或设置 `XIAO_25_MACOS_NATIVE_BASELINE_DIR`。 | 在同一 arm64 环境从 `7cf6c12f` 捕获 Mach-O 基线，用同一份捕获 Runtime 回放。 |
+
+CI 数据来自 [maintenance run 53218684860](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/53218684860) 的三个 native job，以及其 [Windows 镜像清单](https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md) 和 [Linux 镜像清单](https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md)。
+
+恢复常规扫描前，需在相应 runner 固定并核验 LLVM 发行构建、Rust 及探测库列表、目标、链接环境、冻结 Runtime 的 SHA-256 和夹具 LF，macOS 还需准备自己的捕获目录。以 `XIAO_CLANG`、`XIAO_LLVM_AS`、`XIAO_LLC` 指向相应工具，令 `XIAO_RUNTIME_LIBRARY` 指向 SHA-256 匹配的库。先在该 runner 验证下列精确单测，再考虑移除对应 skip，预期 `1 passed; 0 failed; 0 ignored`。下列构建命令用于对照当前 release 库。严格比较与 SHA-256 记录见 [manifest.json](assets/25-label-fhook/entry-20261231/native-baseline-abi126-gen35/manifest.json)。
+
+~~~sh
+cargo build --offline --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-runtime --release
+cargo test --offline --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-driver --test label_fhook_native
+cargo test --offline --locked --manifest-path core/rust/Cargo.toml -j 4 -p xiao-driver --test label_fhook_native -- --ignored --exact native_default_off_baseline --nocapture
+~~~
+
+本地用 Rust 1.96.0 和 Ninja 重建当前 release Runtime。Windows SHA-256 前缀为 `a421f8b70d69`，WSL 为 `7052f8bdad8c`，均与冻结清单不同。另从原捕获目录只读复制两份 Runtime 到本 worktree，校验完整 SHA-256 后用于精确回放。清单中八个 `.ll` 与 `.identity` 文件均通过字节数、SHA-256 和 LF 检查。
+
+Windows 默认入口为 1 passed / 5 ignored，运行项为 `native_hook_ir_contract`。精确回放用当前重建 Runtime 时，MSVC 版 LLVM 23.1.7 和本机 UCRT64 LLVM 23.1.7 均在 `scalar.identity` 失败，工具链指纹为 `91d015fd8404a15f`，期望 `5ceb8aa480683540`。使用同一份冻结 Runtime 时，两种 LLVM 都各通过 1 项，scalar/table 分别输出一行 `3`、`7`，退出码均为 0，且各自回放的对象和可执行文件均报告 `identical: true`。两种 LLVM 的产物指纹互异。
+
+WSL 默认入口同为 1 passed / 5 ignored。用 Ubuntu LLVM 21.1.8 和当前重建 Runtime，精确回放在 `scalar.identity` 失败，工具链指纹为 `173878ebbad0bf68`，期望 `2a8b41bd2dd3129c`。换用冻结 Runtime 后通过 1 项，scalar/table 分别输出一行 `3`、`7`，退出码均为 0。两份 ELF 对象和两个可执行文件的比较均报告 `identical: true`，归一化字段为空。Ubuntu 24.04 runner 的 LLVM 差异由托管日志核对。
+
+### macOS 手动门禁
+
+`label-fhook-macos.yml` 仅接受 `workflow_dispatch`。脚本使用 Rust 1.96.0 和 Homebrew LLVM，从可达的 `7cf6c12f` 解包源码，在独立 target 下构建 release Runtime 并运行 `capture_native_abi126`，再让当前代码使用同一份旧 Runtime 和捕获的四个文件做比较。历史 arm64 成功 run `49631192193` 对应 `0a174359` 上的 push。截至本次检查，专项 workflow 的 `workflow_dispatch` 查询返回空，generator 35 / ABI 1.26 的 macOS 实机比较尚待执行。[历史 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49631192193)
+
+本地 `python -B tools/gates/test_label_fhook_macos.py -v` 通过四项合同测试，两份 Python 文件语法检查、手动 workflow 的 `bash -n`、两份 workflow 的 actionlint 1.7.12 均通过。模拟测试确认 B1 缺失时退出 1，传给原生回放的是旧提交独立 target 下的 Runtime 路径。
+
+当前 checkout 缺少 generator 35 的 `b1-baseline-gen35/macos/`。原生捕获只生成 LLVM 与 identity，归档门禁另需 macOS 的 plain/table 各六份冻结输出。按当前树手动运行，`summary.json` 会记录 `baseline.status = not_run`（`missing frozen macOS generator 35 baseline`），LLVM 与 Runtime 就绪时仍会尝试原生项。脚本会以 1 退出并保留日志。完整通过需先提供独立捕获的 macOS B1 夹具，放在默认目录，或在 macOS 本机通过 `XIAO_25_MACOS_BASELINE_DIR` 指向它们。[B1 捕获规程](assets/25-label-fhook/entry-20261231/b1-baseline-gen35/README.md)
+
+星崽可在目标 ref 已推送且包含此 workflow 后执行。查看 `label-fhook-macos-<run_id>-<run_attempt>` 中的 `summary.json`。完整通过应有 `baseline`、`baseline-repeat`、四项原生行为测试、`abi126-native-capture` 与 `native_default_off_baseline` 均为 `passed`，并记录四份原生基线的 SHA-256。
+
+~~~sh
+gh workflow run label-fhook-macos.yml --repo Programming-Language-Xiao/Xiao --ref main
+gh run list --repo Programming-Language-Xiao/Xiao --workflow label-fhook-macos.yml --event workflow_dispatch
+~~~

@@ -73,7 +73,7 @@ finally
 
 ## 事务与关闭
 
-`begin` 返回事务句柄，随后用 `tx_prepare`、`commit` 或 `rollback`。失败事务只能显式回滚。提交未确认时，断线可返回 `DB_OUTCOME_UNKNOWN`，超时或中断会保留原错误身份。应用应先按业务唯一键核对结果，再决定是否重试。语句、结果和连接都应在 `finally` 中关闭。
+`begin` 返回事务句柄，随后用 `tx_prepare`、`commit` 或 `rollback`。失败事务只能显式回滚。提交未确认时，断线可返回 `DB_OUTCOME_UNKNOWN`；超时或中断保留根控制身份（`X09-DRIVER-001`/`X09-DRIVER-002`），并在报告中附带 `DB_OUTCOME_UNKNOWN` 诊断。应用应先按业务唯一键核对结果，再决定是否重试。语句、结果和连接都应在 `finally` 中关闭。
 
 ## 错误与限制
 
@@ -81,4 +81,4 @@ finally
 
 ## 未支持功能
 
-首版不承诺连接池、DNS、通知、COPY、流式结果、decimal 原生绑定、CancelRequest、自动重试或真实 PostgreSQL 环境测试。SQLite、MySQL、Redis 由后续切片分别登记。
+Xiao 语言层首版不暴露连接池 intrinsic，不承诺 DNS、通知、COPY、流式结果、decimal 原生绑定、CancelRequest 或自动重试；Rust 宿主可通过显式有界池接口复用连接，池 drain 与限额见宿主契约。真实 PostgreSQL 18.7 隔离 TLS 夹具的证据仅用于验收，不代表公开根链或其他平台。SQLite、MySQL、Redis 由后续切片分别登记。

@@ -12,6 +12,9 @@ use xiao_driver::{
 use xiao_intrinsics::CAPABILITY_STDOUT;
 use xiao_vm::VmEvent;
 
+#[path = "support/stdlib_evidence_native.rs"]
+mod native;
+
 const UNICODE: &str = include_str!("../../../../../stdlib/unicode.xiao");
 
 /// Match the entire documented example and stdout, including the last newline.
@@ -261,14 +264,23 @@ print(u.category(t.repeat("Z", 1048576)) == "")
 
 #[test]
 fn unicode_ascii_case_matches_rust() {
+    vm(
+        ASCII_CASE_PROGRAM,
+        CAPABILITY_STDOUT,
+        &ascii_case_expected(),
+    );
+}
+
+fn ascii_case_expected() -> String {
     let ascii: String = (0_u8..128).map(char::from).collect();
-    let expected = format!(
+    format!(
         "{}\n{}\n",
         ascii.to_ascii_lowercase(),
         ascii.to_ascii_uppercase()
-    );
-    vm(
-        r#"from std.unicode import lower, upper
+    )
+}
+
+const ASCII_CASE_PROGRAM: &str = r#"from std.unicode import lower, upper
 ascii = ""
 n = 0
 while n < 128
@@ -276,11 +288,7 @@ while n < 128
     n = n + 1
 print(lower(ascii))
 print(upper(ascii))
-"#,
-        CAPABILITY_STDOUT,
-        &expected,
-    );
-}
+"#;
 
 #[test]
 fn unicode_uses_existing_error_codes() {
@@ -357,30 +365,8 @@ fn unicode_mapping_data_matches_rust() {
 #[test]
 #[ignore = "sweep of all Unicode scalars; use a release test profile"]
 fn unicode_all_scalars_vm() {
-    assert_eq!(char::UNICODE_VERSION, (17, 0, 0));
-    let encoded = UNICODE
-        .lines()
-        .find_map(|line| line.trim().strip_prefix("runs = \"")?.strip_suffix('"'))
-        .unwrap();
-    let ranges: Vec<_> = encoded
-        .as_bytes()
-        .chunks_exact(6)
-        .map(|row| {
-            let start = row[..4]
-                .iter()
-                .fold(0, |acc, digit| acc * 40 + u32::from(digit - b'0'));
-            (start, std::str::from_utf8(&row[4..]).unwrap())
-        })
-        .collect();
-    assert_eq!(ranges[0].0, 0);
-    let chunks: Vec<_> = [(0, 128), (128, 0xd800), (0xe000, 0x110000)]
-        .into_iter()
-        .flat_map(|(first, last)| {
-            (first..last)
-                .step_by(16_384)
-                .map(move |start| (start, last.min(start + 16_384)))
-        })
-        .collect();
+    let ranges = scalar_category_ranges();
+    let chunks = scalar_chunks(16_384);
     let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
     let count: u32 = std::thread::scope(|scope| {
         let jobs: Vec<_> = chunks
@@ -389,7 +375,7 @@ fn unicode_all_scalars_vm() {
                 let ranges = &ranges;
                 scope.spawn(move || {
                     for &(start, end) in work {
-                        check_scalar_chunk(start, end, ranges);
+                        vm(&scalar_chunk_program(start, end, ranges), 0, "");
                     }
                     let checked: u32 = work.iter().map(|(start, end)| end - start).sum();
                     println!(
@@ -408,8 +394,61 @@ fn unicode_all_scalars_vm() {
     println!("Unicode VM category/lower/upper: {count} scalars each");
 }
 
-/// Each worker owns its VM. The expected classes are decoded with a forward scan.
-fn check_scalar_chunk(start: u32, end: u32, ranges: &[(u32, &str)]) {
+/// Run the same oracle through compiled executables at both optimization levels.
+#[test]
+#[ignore = "release scalar sweep; requires explicit LLVM tools and a release Runtime"]
+fn unicode_all_scalars_native() {
+    let native = native::NativeEvidence::new();
+    let ranges = scalar_category_ranges();
+    let chunks = scalar_chunks(65_536);
+    for level in [0, 3] {
+        let executable = native.build("ascii-case", ASCII_CASE_PROGRAM, level, CAPABILITY_STDOUT);
+        native::NativeEvidence::check(&executable, ascii_case_expected().as_bytes());
+        let mut checked = 0;
+        for &(start, end) in &chunks {
+            let source = scalar_chunk_program(start, end, &ranges);
+            let executable = native.build(&format!("scalars-{start:X}"), &source, level, 0);
+            native::NativeEvidence::check(&executable, b"");
+            checked += end - start;
+        }
+        assert_eq!(checked, 1_112_064);
+        println!("Unicode LLVM O{level} category/lower/upper: {checked} scalars each");
+    }
+}
+
+fn scalar_category_ranges() -> Vec<(u32, &'static str)> {
+    assert_eq!(char::UNICODE_VERSION, (17, 0, 0));
+    let encoded = UNICODE
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("runs = \"")?.strip_suffix('"'))
+        .unwrap();
+    let ranges: Vec<_> = encoded
+        .as_bytes()
+        .chunks_exact(6)
+        .map(|row| {
+            let start = row[..4]
+                .iter()
+                .fold(0, |acc, digit| acc * 40 + u32::from(digit - b'0'));
+            (start, std::str::from_utf8(&row[4..]).unwrap())
+        })
+        .collect();
+    assert_eq!(ranges[0].0, 0);
+    ranges
+}
+
+fn scalar_chunks(size: usize) -> Vec<(u32, u32)> {
+    [(0, 128), (128, 0xd800), (0xe000, 0x110000)]
+        .into_iter()
+        .flat_map(|(first, last)| {
+            (first..last)
+                .step_by(size)
+                .map(move |start| (start, last.min(start + size as u32)))
+        })
+        .collect()
+}
+
+/// Decode the expected classes with a forward scan.
+fn scalar_chunk_program(start: u32, end: u32, ranges: &[(u32, &str)]) -> String {
     let mut range = ranges.partition_point(|(next, _)| *next <= start) - 1;
     let mut categories = String::new();
     for point in start..end {
@@ -453,7 +492,7 @@ if u.upper(input) != "{upper}"
 "#
         ));
     }
-    vm(&source, 0, "");
+    source
 }
 
 /// The real resolver must reject a removed export through either spelling and import form.

@@ -1,0 +1,75 @@
+name: Xiao 27 WebSocket macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+      RUSTUP_TOOLCHAIN: '1.96.0'
+      CARGO_BUILD_JOBS: '4'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      RUST_TEST_THREADS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Prepare Rust, LLVM and locked crates
+        shell: bash
+        run: |
+          rustup toolchain install 1.96.0 --profile minimal
+          if ! brew list --versions llvm@21 >/dev/null 2>&1; then
+            brew install llvm@21
+          fi
+          printf 'LLVM_BIN=%s\n' "$(brew --prefix llvm@21)/bin" >> "$GITHUB_ENV"
+          cargo fetch --locked --manifest-path core/rust/Cargo.toml
+      - name: Collect WebSocket evidence on Apple Silicon
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/websocket-evidence"
+          mkdir -p "$out/tmp"
+          export TMPDIR="$out/tmp" CARGO_TARGET_DIR="$RUNNER_TEMP/websocket-build"
+          export XIAO_CLANG="$LLVM_BIN/clang" XIAO_LLVM_AS="$LLVM_BIN/llvm-as" XIAO_LLC="$LLVM_BIN/llc"
+          export XIAO_LLVM_AR="$LLVM_BIN/llvm-ar" XIAO_LLVM_NM="$LLVM_BIN/llvm-nm"
+          {
+            git rev-parse HEAD
+            uname -sm
+            rustc -vV
+            "$XIAO_CLANG" --version
+            bun --version
+            python3 -c 'import ssl; print(ssl.OPENSSL_VERSION)'
+          } | tee "$out/host.log"
+          cargo_test=(cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4)
+          "${cargo_test[@]}" -p xiao-intrinsics -p xiao-runtime-abi -p xiao-runtime-http --lib 2>&1 | tee "$out/runtime.log"
+          "${cargo_test[@]}" -p xiao-driver --test 26_websocket 2>&1 | tee "$out/driver.log"
+          "${cargo_test[@]}" -p xiao-driver --test 26_websocket websocket_wss_openssl_vm_golden -- --ignored --exact --nocapture 2>&1 | tee "$out/wss-vm.log"
+          archive=(python3 -B tools/gates/b8-runtime-archives.py --target aarch64-apple-darwin --offline --target-dir "$CARGO_TARGET_DIR")
+          "${archive[@]}" --output-dir "$out/release" 2>&1 | tee "$out/release.log"
+          "${archive[@]}" --fixture --output-dir "$out/fixture" 2>&1 | tee "$out/fixture.log"
+          export XIAO_RUNTIME_LIBRARY="$out/release/libxiao_runtime.a"
+          export XIAO_RUNTIME_HTTP_LIBRARY="$out/release/http/libxiao_runtime_http.a"
+          export XIAO_B8_FIXTURE_LIBRARY="$out/fixture/http/libxiao_runtime_http.a"
+          python3 -B tools/gates/websocket/release-material.py "$XIAO_RUNTIME_LIBRARY" "$XIAO_RUNTIME_HTTP_LIBRARY" | tee "$out/release-material.log"
+          "${cargo_test[@]}" -p xiao-driver --test 26_websocket websocket_native_golden -- --ignored --exact 2>&1 | tee "$out/ws-native.log"
+          "${cargo_test[@]}" -p xiao-driver --test 26_websocket websocket_wss_native_golden -- --ignored --exact --nocapture 2>&1 | tee "$out/wss-native.log"
+          cargo build --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-driver --bin xiao-core
+          bun tools/gates/websocket/interop.ts "$CARGO_TARGET_DIR/debug/xiao-core" 2>&1 | tee "$out/bun-ws.log"
+      - name: Upload logs and archive receipts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: websocket-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/websocket-evidence/**/*.log
+            ${{ runner.temp }}/websocket-evidence/**/archives.json
+          if-no-files-found: warn

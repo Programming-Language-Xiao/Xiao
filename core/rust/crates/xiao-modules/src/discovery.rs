@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::thread;
 
 use xiao_diagnostics::{Diagnostic, DiagnosticParam};
 use xiao_source::SourceFile;
@@ -15,15 +16,32 @@ use crate::model::{
 };
 use crate::resolver;
 
+/// 解析线程数上限，包含发起分析的线程。
+const MAX_PARSE_WORKERS: usize = 4;
+/// 根据候选文件数估算并行度，小目录省去线程创建开销。
+const FILES_PER_PARSE_WORKER: usize = 8;
+
 /// 分析一个项目根目录中的本地 Xiao 模块。
 ///
 /// 根目录暂时直接作为源码根；根 `config.xiao` 和嵌套包边界不会进入模块。
 /// 结果即使包含错误也会尽可能保留可解析的模块和依赖信息。
 #[must_use]
 pub fn analyze_project(project_root: impl AsRef<Path>) -> ProjectModuleResult {
-    let requested_root = project_root.as_ref().to_path_buf();
+    analyze(project_root.as_ref(), 1)
+}
+
+/// 使用有限并行度解析源码，沿用项目分析的发现、诊断顺序和依赖解析。
+#[must_use]
+pub fn analyze_project_parallel(project_root: impl AsRef<Path>) -> ProjectModuleResult {
+    let workers =
+        thread::available_parallelism().map_or(1, |workers| workers.get().min(MAX_PARSE_WORKERS));
+    analyze(project_root.as_ref(), workers)
+}
+
+/// 串行和并行入口共用同一发现及名称解析流程。
+fn analyze(requested_root: &Path, workers: usize) -> ProjectModuleResult {
     let root =
-        fs::canonicalize(&requested_root).unwrap_or_else(|_| absolute_fallback(&requested_root));
+        fs::canonicalize(requested_root).unwrap_or_else(|_| absolute_fallback(requested_root));
     let mut state = DiscoveryState::new(root.clone());
 
     if !root.is_dir() {
@@ -40,7 +58,7 @@ pub fn analyze_project(project_root: impl AsRef<Path>) -> ProjectModuleResult {
     }
 
     state.finalize_namespaces();
-    let mut result = state.build_result();
+    let mut result = state.build_result(workers);
     resolver::resolve_project(&mut result);
     result
 }
@@ -260,11 +278,13 @@ impl DiscoveryState {
     }
 
     /// 将发现结果解析为公开项目结果。
-    fn build_result(self) -> ProjectModuleResult {
+    fn build_result(self, workers: usize) -> ProjectModuleResult {
+        let parsed = parse_modules(&self.candidates, workers);
         let mut modules = BTreeMap::new();
         let mut diagnostics = self.diagnostics;
-        for candidate in self.candidates {
-            let (source, program, parse_diagnostics) = parse_module(&candidate);
+        for (candidate, (source, program, parse_diagnostics)) in
+            self.candidates.into_iter().zip(parsed)
+        {
             for diagnostic in parse_diagnostics {
                 diagnostics.push(crate::model::ModuleDiagnostic {
                     module: Some(candidate.name.clone()),
@@ -301,10 +321,43 @@ impl DiscoveryState {
     }
 }
 
+/// 一个候选文件的源码、可恢复语法树及有序诊断。
+type ParsedModule = (Option<SourceFile>, Option<Program>, Vec<Diagnostic>);
+
+/// 每组独立读取并解析源码。按候选顺序合并，以保留首条错误及全部诊断的顺序。
+fn parse_modules(candidates: &[ModuleCandidate], workers: usize) -> Vec<ParsedModule> {
+    let parse_chunk =
+        |chunk: &[ModuleCandidate]| chunk.iter().map(parse_module).collect::<Vec<_>>();
+    let workers = workers.min(candidates.len().div_ceil(FILES_PER_PARSE_WORKER));
+    if workers < 2 {
+        return parse_chunk(candidates);
+    }
+
+    let (first, remaining) = candidates.split_at(candidates.len().div_ceil(workers));
+    thread::scope(|scope| {
+        let handles = remaining
+            .chunks(first.len())
+            .map(|chunk| {
+                let handle = thread::Builder::new().spawn_scoped(scope, move || parse_chunk(chunk));
+                (chunk, handle)
+            })
+            .collect::<Vec<_>>();
+        let mut parsed = parse_chunk(first);
+        for (chunk, handle) in handles {
+            let batch = match handle {
+                Ok(handle) => handle
+                    .join()
+                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic)),
+                Err(_) => parse_chunk(chunk),
+            };
+            parsed.extend(batch);
+        }
+        parsed
+    })
+}
+
 /// 解析一个候选源码文件。
-fn parse_module(
-    candidate: &ModuleCandidate,
-) -> (Option<SourceFile>, Option<Program>, Vec<Diagnostic>) {
+fn parse_module(candidate: &ModuleCandidate) -> ParsedModule {
     let bytes = match fs::read(&candidate.path) {
         Ok(bytes) => bytes,
         Err(error) => {

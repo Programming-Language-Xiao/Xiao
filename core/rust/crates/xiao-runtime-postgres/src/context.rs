@@ -263,7 +263,19 @@ impl PgContext {
         mask: u64,
         check: impl FnMut() -> std::result::Result<(), C>,
     ) -> std::result::Result<V, Failure<C>> {
-        self.execute_with_output(op, args, mask, check, || Ok(()))
+        self.execute_with_diagnostics(op, args, mask, check, |_| {})
+    }
+
+    /// Deliver a write-outcome diagnostic alongside the caller's original interruption.
+    pub fn execute_with_diagnostics<C>(
+        &self,
+        op: Op,
+        args: &[&V],
+        mask: u64,
+        check: impl FnMut() -> std::result::Result<(), C>,
+        interrupted_with: impl FnOnce(RuntimeError),
+    ) -> std::result::Result<V, Failure<C>> {
+        self.execute_with_output(op, args, mask, check, || Ok(()), interrupted_with)
     }
 
     /// Authorize the operation and reserve output storage before running local or network work.
@@ -274,6 +286,7 @@ impl PgContext {
         mask: u64,
         mut check: impl FnMut() -> std::result::Result<(), C>,
         reserve: impl FnOnce() -> Result<()>,
+        interrupted_with: impl FnOnce(RuntimeError),
     ) -> std::result::Result<V, Failure<C>> {
         let started = Instant::now();
         let id = self.validate(op, args)?;
@@ -439,10 +452,31 @@ impl PgContext {
             if network {
                 req.session = None;
             }
+            if let Err(error) = result
+                && let Some(cause) = outcome_unknown_cause(&error)
+            {
+                interrupted_with(cause.clone());
+            }
             return Err(Failure::Interrupted(reason));
         }
         Ok(output.unwrap_or(result?))
     }
+}
+
+/// Preserve write-outcome diagnostics whether they are primary, a cause, or suppressed.
+fn outcome_unknown_cause(error: &RuntimeError) -> Option<&RuntimeError> {
+    if error.code() == "DB_OUTCOME_UNKNOWN" {
+        return Some(error);
+    }
+    error
+        .cause()
+        .filter(|cause| cause.code() == "DB_OUTCOME_UNKNOWN")
+        .or_else(|| {
+            error
+                .suppressed()
+                .iter()
+                .find(|cause| cause.code() == "DB_OUTCOME_UNKNOWN")
+        })
 }
 
 impl Request {
@@ -556,5 +590,25 @@ impl Request {
                 _ => return Err(error("DB_TYPE")),
             },
         })
+    }
+}
+
+#[cfg(test)]
+mod interruption_diagnostic_tests {
+    use super::*;
+
+    #[test]
+    fn finds_unknown_write_outcome_on_every_runtime_diagnostic_channel() {
+        let outcome = error("DB_OUTCOME_UNKNOWN");
+        let unknown = outcome_unknown_cause(&outcome).unwrap();
+        assert_eq!(unknown.code(), outcome.code());
+        let primary = error("DB_CONNECTION_LOST").with_cause(outcome.clone());
+        let caused = outcome_unknown_cause(&primary).unwrap();
+        assert_eq!(caused.code(), outcome.code());
+        let mut suppressed = error("DB_TIMEOUT");
+        suppressed.push_suppressed(outcome.clone());
+        let secondary = outcome_unknown_cause(&suppressed).unwrap();
+        assert_eq!(secondary.code(), outcome.code());
+        assert!(outcome_unknown_cause(&error("DB_CANCELLED")).is_none());
     }
 }

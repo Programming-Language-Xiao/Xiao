@@ -4,7 +4,7 @@ use fixture::{command, receive, send, serve, terminate};
 use std::{
     io::{Read, Write},
     net::TcpListener,
-    sync::Arc,
+    sync::{Arc, mpsc},
     time::{Duration, Instant},
 };
 use xiao_intrinsics::{PostgresOperation, PostgresOperation::*};
@@ -495,6 +495,117 @@ fn unknown_commit_is_never_replayed() {
             },
         );
     }
+}
+
+#[test]
+fn interrupted_unconfirmed_commit_delivers_unknown_outcome_without_replay() {
+    let (committed_tx, committed_rx) = mpsc::sync_channel(1);
+    let (cancelled_tx, cancelled_rx) = mpsc::sync_channel(1);
+
+    serve(
+        move |p| {
+            command(p, b"BEGIN\0", b'T');
+            assert_eq!(receive(p, b'Q'), b"COMMIT\0");
+            committed_tx.send(()).unwrap();
+            cancelled_rx
+                .recv_timeout(Duration::from_secs(4))
+                .expect("client cancels only after the server receives COMMIT");
+            let mut byte = [0u8; 1];
+            assert!(
+                !matches!(p.read(&mut byte), Ok(1)),
+                "unexpected replay or trailing payload"
+            );
+        },
+        || {
+            let context = context();
+            let conn = connect(&context);
+            let ms = V::Int(2000);
+            let tx = call(&context, DbPostgresBegin, &[&conn, &ms]).unwrap();
+            let mut cancellation_released = false;
+            let mut diagnostic = None;
+
+            let result = context.execute_with_diagnostics(
+                DbPostgresCommit,
+                &[&tx, &ms],
+                MASK,
+                || {
+                    if !cancellation_released && committed_rx.try_recv().is_ok() {
+                        cancellation_released = true;
+                        cancelled_tx
+                            .send(())
+                            .expect("the PostgreSQL peer is waiting for client cancellation");
+                    }
+                    if cancellation_released {
+                        Err("root cancellation")
+                    } else {
+                        Ok(())
+                    }
+                },
+                |error| diagnostic = Some(error),
+            );
+
+            assert!(matches!(
+                result,
+                Err(Failure::Interrupted("root cancellation"))
+            ));
+            assert_eq!(
+                diagnostic.as_ref().map(RuntimeError::code),
+                Some("DB_OUTCOME_UNKNOWN")
+            );
+            assert_eq!(
+                call(&context, DbPostgresCommit, &[&tx, &ms])
+                    .unwrap_err()
+                    .code(),
+                "X06-RUNTIME-025"
+            );
+        },
+    );
+}
+
+#[test]
+fn interrupted_non_write_has_no_outcome_diagnostic() {
+    let (written_tx, written_rx) = mpsc::sync_channel(1);
+
+    serve(
+        move |p| {
+            receive(p, b'S');
+            written_tx.send(()).unwrap();
+            let mut byte = [0u8; 1];
+            assert!(
+                !matches!(p.read(&mut byte), Ok(1)),
+                "unexpected trailing payload"
+            );
+        },
+        || {
+            let context = context();
+            let conn = connect(&context);
+            let mut diagnostic = None;
+            let result = context.execute_with_diagnostics(
+                DbPostgresPing,
+                &[&conn, &V::Int(1000)],
+                MASK,
+                || {
+                    if written_rx.try_recv().is_ok() {
+                        Err("root cancellation")
+                    } else {
+                        Ok(())
+                    }
+                },
+                |error| diagnostic = Some(error),
+            );
+            assert!(matches!(
+                result,
+                Err(Failure::Interrupted("root cancellation"))
+            ));
+            assert!(diagnostic.is_none());
+            assert_eq!(
+                call(&context, DbPostgresPing, &[&conn, &V::Int(10)])
+                    .unwrap_err()
+                    .code(),
+                "X06-RUNTIME-025"
+            );
+        },
+    );
 }
 
 #[test]

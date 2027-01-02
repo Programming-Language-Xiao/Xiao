@@ -5,6 +5,9 @@ use std::time::Duration;
 use xiao_driver::{DriverRequest, FrontendCompiler, FrontendRequest};
 use xiao_vm::{VmEvent, VmOptions};
 
+/// 为调试构建的完整前端编译与子 VM 模块快照留出 CI 调度余量。
+const ISOLATED_MODULE_TIMEOUT: Duration = Duration::from_secs(10);
+
 /// 记录一段真实源码运行产生的状态、错误和 VM 事件。
 #[derive(Debug)]
 struct Observation {
@@ -950,9 +953,8 @@ fn isolated_child_loads_project_and_standard_modules() {
     std::fs::write(&input, "from std.concurrent import current_runtime, spawn, join\ndef entry(int value) -> str\n    from helper import work\n    return work(value)\nrt = current_runtime()\nt = spawn(rt, entry, 7)\nprint(join(t))\n").unwrap();
     let mut frontend = FrontendRequest::from_file(&input).unwrap();
     frontend.context.project_root = Some(root);
-    // 调试构建首次载入官方标准库索引会解析整个 stdlib；模块扩充后给足余量。
     let result =
-        xiao_driver::run(&DriverRequest::new(frontend).with_timeout(Duration::from_secs(15)));
+        xiao_driver::run(&DriverRequest::new(frontend).with_timeout(ISOLATED_MODULE_TIMEOUT));
     assert!(result.is_success(), "{result:?}");
     assert_eq!(outputs(result.as_executed().unwrap().events()), "ok7\n");
 }
@@ -964,8 +966,7 @@ fn isolated_child_preserves_cmath_alias_snapshot_identity() {
         let source = format!(
             "from std.concurrent import current_runtime, spawn, join\ndef use_cmath() -> float\n    from {prefix}.cmath import sqrt\n    return sqrt(4.0)\nrt=current_runtime()\ntask=spawn(rt,use_cmath)\nprint(join(task))\n"
         );
-        // 调试构建首次解析官方 stdlib 的 cmath 索引可能超过默认 3 秒，给该冒烟测试 15 秒。
-        let result = observe_with_timeout(&source, Duration::from_secs(15));
+        let result = observe_with_timeout(&source, ISOLATED_MODULE_TIMEOUT);
         assert!(result.success, "{result:?}");
         assert_eq!(result.output, "2\n");
         println!("B4-4-CMATH-SPAWN path={prefix}.cmath identity=stdlib.cmath result=passed");

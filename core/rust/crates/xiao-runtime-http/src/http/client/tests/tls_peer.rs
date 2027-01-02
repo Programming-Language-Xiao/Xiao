@@ -8,9 +8,9 @@ use super::*;
 /// B7 回环证书的 DNS SAN。
 pub(super) const NAME: &str = "server.xiao.test";
 /// B7 叶证书有效期内的固定 UTC 毫秒。
-const READY_MS: i64 = 1_796_428_800_000;
+pub(super) const READY_MS: i64 = 1_796_428_800_000;
 /// B7 叶证书已过期的固定 UTC 毫秒。
-const EXPIRED_MS: i64 = 1_803_859_200_000;
+pub(super) const EXPIRED_MS: i64 = 1_803_859_200_000;
 /// TLS 协议或认证错误映射至统一身份。
 const TLS_FAILED: &str = "HTTP_TLS_FAILED";
 /// 本地单测独立信任锚。
@@ -161,7 +161,9 @@ pub(super) fn configuration(old: bool, alpn: &[u8]) -> Arc<ServerConfig> {
             PrivatePkcs8KeyDer::from(KEY).into(),
         )
         .unwrap();
-    config.alpn_protocols = vec![alpn.to_vec()];
+    if !alpn.is_empty() {
+        config.alpn_protocols.push(alpn.to_vec());
+    }
     config.send_tls13_tickets = 0;
     Arc::new(config)
 }

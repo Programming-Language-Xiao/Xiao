@@ -2,6 +2,8 @@
 #![cfg(feature = "db-postgres")]
 use serde_json::Value;
 use std::{fs, path::Path};
+#[cfg(feature = "pg-evidence")]
+use std::{thread, time::Duration};
 use xiao_driver::{
     ArchiveBuildRequest, CORE_VERSION, CancellationToken, FrontendCompiler, FrontendRequest,
     PROTOCOL_VERSION, ProtocolRequest, ProtocolTarget, RunOptions, SourceIdentity, build_archive,
@@ -20,6 +22,81 @@ fn tutorial_round_trip() {
             assert_tutorial_output(&run(&source, GRANTED));
         });
     }
+}
+
+#[test]
+#[cfg(feature = "pg-evidence")]
+fn root_cancellation_reports_unknown_commit_without_replay() {
+    xiao_runtime_postgres::fixture::with_unconfirmed_commit(|commit_received, disconnect| {
+        let cancellation = CancellationToken::new();
+        let notifier = cancellation.clone();
+        let notification = thread::spawn(move || {
+            // Frontend and standard-library compilation precede the VM session.
+            commit_received
+                .recv_timeout(Duration::from_secs(30))
+                .expect("the server must receive COMMIT before root cancellation");
+            notifier.cancel();
+            disconnect
+                .send(())
+                .expect("the server is waiting to discard the unconfirmed session");
+        });
+        let request = xiao_driver::DriverRequest::new(FrontendRequest::from_text(
+            "import std.db.postgres as pg\nconn = pg.connect(\"tutorial\", 2000)\ntx = pg.begin(conn, 2000)\npg.commit(tx, 2000)\n",
+        ))
+        .with_capabilities(GRANTED)
+        .unwrap()
+        .with_cancellation(cancellation);
+        let outcome = xiao_driver::run(&request);
+        assert_eq!(outcome.code(), Some("X09-DRIVER-001"), "{outcome:?}");
+        let report = match &outcome {
+            xiao_driver::DriverOutcome::Rejected(error) => error.report().unwrap(),
+            other => panic!("expected the original root cancellation, got {other:?}"),
+        };
+        assert_eq!(report.code, "X09-DRIVER-001", "{report:?}");
+        let unknown: Vec<_> = report
+            .suppressed
+            .iter()
+            .filter(|diagnostic| diagnostic.code == "DB_OUTCOME_UNKNOWN")
+            .collect();
+        assert_eq!(unknown.len(), 1, "{report:?}");
+        notification.join().unwrap();
+    });
+}
+
+#[test]
+#[cfg(feature = "pg-evidence")]
+fn deadline_reports_unknown_commit_without_replay() {
+    let source = "import std.db.postgres as pg\nconn = pg.connect(\"tutorial\", 2000)\ntx = pg.begin(conn, 2000)\npg.commit(tx, 30000)\n";
+    // Compile before the deadline window so the request deadline expires during COMMIT, not parsing.
+    let artifact = FrontendCompiler::new()
+        .compile(&FrontendRequest::from_text(source))
+        .unwrap();
+    xiao_runtime_postgres::fixture::with_unconfirmed_commit(|commit_received, disconnect| {
+        let request = xiao_driver::DriverRequest::new(FrontendRequest::from_text(source))
+            .with_capabilities(GRANTED)
+            .unwrap()
+            .with_timeout(Duration::from_millis(4000));
+        let mut driver = xiao_driver::FrontendVmDriver::new();
+        let outcome = driver.run_artifact(&artifact, &request);
+        commit_received
+            .recv_timeout(Duration::from_secs(2))
+            .expect("the server must receive COMMIT before the deadline");
+        disconnect
+            .send(())
+            .expect("the server is waiting to discard the unconfirmed session");
+        assert_eq!(outcome.code(), Some("X09-DRIVER-002"), "{outcome:?}");
+        let report = match &outcome {
+            xiao_driver::DriverOutcome::Rejected(error) => error.report().unwrap(),
+            other => panic!("expected the original root deadline, got {other:?}"),
+        };
+        assert_eq!(report.code, "X09-DRIVER-002", "{report:?}");
+        let unknown: Vec<_> = report
+            .suppressed
+            .iter()
+            .filter(|diagnostic| diagnostic.code == "DB_OUTCOME_UNKNOWN")
+            .collect();
+        assert_eq!(unknown.len(), 1, "{report:?}");
+    });
 }
 
 #[cfg(feature = "pg-evidence")]
@@ -106,6 +183,81 @@ fn native_and_tac() {
         );
         assert!(xiao_codegen_llvm::lower_program(ir, &Default::default()).is_err());
     }
+}
+
+#[test]
+#[ignore = "requires paired PostgreSQL static archives and host LLVM"]
+fn native_no_profile() {
+    use xiao_codegen_llvm::{
+        ArtifactVerification, CodegenOptions, NativeRun, TargetDescription, Toolchain,
+    };
+    use xiao_driver::{FrontendNativeDriver, NativeBuildRequest};
+
+    let target = TargetDescription::host();
+    let tools = Toolchain::new("clang")
+        .with_llvm_as("llvm-as")
+        .with_llc("llc")
+        .with_runtime_library(std::env::var_os("XIAO_RUNTIME_LIBRARY").unwrap())
+        .with_runtime_postgres_library(std::env::var_os("XIAO_POSTGRES_LIBRARY").unwrap())
+        .probe_native_static_libraries("rustc", &target)
+        .unwrap()
+        .probe_versions()
+        .unwrap();
+    let source = "import std.db.postgres as pg\ntry\n    conn = pg.connect(\"missing\", 3000)\n    pg.close(conn, 3000)\ncatch e as Error\n    print(error_code(e))\n";
+    let root = std::env::temp_dir()
+        .canonicalize()
+        .unwrap()
+        .join(format!("xiao-pg-native-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+
+    for level in [0, 3] {
+        let output = root.join(format!("pg-{level}{}", std::env::consts::EXE_SUFFIX));
+        let request = NativeBuildRequest::new(
+            FrontendRequest::from_text(source),
+            target.clone(),
+            tools.clone(),
+            output,
+        )
+        .with_codegen_options(
+            CodegenOptions::for_target(target.clone())
+                .with_optimization_level(level)
+                .unwrap()
+                .with_capabilities(GRANTED)
+                .unwrap(),
+        );
+        let artifact = FrontendNativeDriver::new().build(&request).unwrap().native;
+        let composition = &artifact.artifact_runtime;
+        assert_eq!(composition.verification, ArtifactVerification::Complete);
+        assert!(
+            composition
+                .observed_components
+                .iter()
+                .any(|component| component == "postgres")
+        );
+        assert!(
+            composition
+                .declared_components
+                .iter()
+                .any(|component| component == "postgres")
+        );
+        assert_eq!(
+            artifact
+                .native_metadata
+                .as_ref()
+                .unwrap()
+                .required_capabilities
+                & 0x30a,
+            0x30a
+        );
+
+        let result = NativeRun::new(&artifact).run().unwrap();
+        assert_eq!(result.status, Some(0), "-O{level}: {}", result.stderr);
+        assert_eq!(result.stdout, "DB_CONFIG\n");
+        assert!(result.stderr.is_empty());
+    }
+
+    assert_eq!(root.canonicalize().unwrap(), root);
+    fs::remove_dir_all(root).unwrap();
 }
 
 #[test]

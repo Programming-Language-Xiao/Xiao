@@ -249,6 +249,83 @@ fn sample(run: impl Fn()) -> f64 {
     samples[1]
 }
 
+/// Compare a normal factor with a subnormal one and exercise the existing lfloat budget.
+#[test]
+#[ignore = "release exact-elimination measurements; requires explicit LLVM tools"]
+fn linalg_exact_path_samples() {
+    let native = native::NativeEvidence::new();
+    for (case, source) in [
+        ("normal-32", inverse_sample("2.2250738585072014e-308")),
+        ("subnormal-32", inverse_sample("5e-324")),
+        ("exact-budget", LINALG_BUDGET_PROGRAM.to_owned()),
+    ] {
+        let frontend = FrontendRequest::from_text(&source);
+        let artifact = FrontendCompiler::new().compile(&frontend).unwrap();
+        for level in [OptimizationLevel::O0, OptimizationLevel::O3] {
+            let request = DriverRequest::new(frontend.clone())
+                .with_optimization_level(level)
+                .with_capabilities(0)
+                .unwrap();
+            let start = Instant::now();
+            let outcome = FrontendVmDriver::new().run_artifact(&artifact, &request);
+            let vm_ms = start.elapsed().as_secs_f64() * 1000.0;
+            assert!(
+                outcome.is_success() && outcome.report().is_none(),
+                "{case} {level:?}: {outcome:?}"
+            );
+            let executable = native.build(case, &source, level.as_u8(), 0);
+            let start = Instant::now();
+            native::NativeEvidence::check(&executable, b"");
+            let native_ms = start.elapsed().as_secs_f64() * 1000.0;
+            println!("{BATCH} linalg {case} {level:?} VM_ms={vm_ms:.3} native_ms={native_ms:.3}");
+        }
+    }
+}
+
+fn inverse_sample(entry: &str) -> String {
+    format!(
+        r#"import std.linalg as m
+a = m.identity(32)
+a[34] = {entry}
+inv = m.inverse(a)
+expected = m.identity(32)
+expected[34] = -{entry}
+i = 0
+while i < len(expected)
+    if inv[i] != expected[i]
+        raise Error(code = "BAD_INVERSE")
+    i = i + 1
+if a[34] != {entry}
+    raise Error(code = "INPUT_CHANGED")
+"#
+    )
+}
+
+// With d=2^-1022, the largest diagonal update multiplies d^(n-2) by itself.
+// n=24 fits the 32,768-digit lfloat coefficient limit. n=25 crosses it.
+const LINALG_BUDGET_PROGRAM: &str = r#"import std.linalg as m
+def matrix(int size) -> [float]
+    a = m.identity(size)
+    a[2 + size] = 5e-324
+    i = 1
+    while i < size
+        a[2 + i * (size + 1)] = 2.2250738585072014e-308
+        i = i + 1
+    return a
+
+if m.det(matrix(24)) != 0.0
+    raise Error(code = "EXPECTED_DETERMINANT_UNDERFLOW")
+large = matrix(25)
+try
+    m.det(large)
+    raise Error(code = "EXPECTED_NUMERIC_BUDGET")
+catch failure as ResourceError
+    if error_code(failure) != "X06-RUNTIME-033"
+        raise Error(code = "WRONG_NUMERIC_BUDGET")
+if large[27] != 5e-324 or large[28] != 2.2250738585072014e-308
+    raise Error(code = "INPUT_CHANGED")
+"#;
+
 fn workload(module: &str, size: usize) -> String {
     let body = match module {
         "statistics" => format!(

@@ -12,6 +12,12 @@ mod pool;
 /// Request ownership of database resources and typed intrinsic dispatch.
 mod resources;
 #[cfg(test)]
+/// SQLite VFS forwarding tests with deterministic file, allocation and deletion failures.
+mod test_vfs;
+#[cfg(test)]
+/// Serialize tests that share the process-wide database ledger and SQLite heap counters.
+pub(crate) static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+#[cfg(test)]
 /// Behavior checks for SQLite operations and the native result-slot contract.
 mod tests;
 

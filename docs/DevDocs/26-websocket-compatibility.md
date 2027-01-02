@@ -26,7 +26,9 @@ B8 明文请求只需网络，HTTPS 和本批 WSS 均复用 B7 客户端、固�
 
 WebSocket 独占 TCP，建连前回收 HTTP 池中的过期连接。连接整个生命周期占进程 client 槽、一个 TCP 预约、规范主机连接预约和 768 KiB 工作预算。与 HTTP 共享 16 client、每主机 4 连接、64 socket、单请求 16 MiB/进程 128 MiB 及每秒每主机 32/全局 128 建连入场窗。活动交换槽只在握手和各次收发期间持有，独立的结果及字节副本另预约。测试重置速率窗只在 `cfg(test)` 和共用测试锁下调用。无常驻线程或空闲保活；应用应显式关闭。
 
-每次调用 1 到 30000 ms 单调绝对期限，不随分片续期。WSS 连接还有 30 秒绝对会话期限，不能由后续调用续期。握手阶段 DNS 2 s、连接含串行等待 3 s、TLS 5 s、写 5 s、读头 3 s。握手读写另受无进度 1 s 限制。消息等待只服从本次总期限、根、停机和连接期限。复用 B8 非阻塞 poll、最长 5 ms 检查间隔及取消唤醒。主动关闭发 1000 后在最多 2 s 内等对端，随后 WSS 发送 TLS `close_notify` 并验证对端通知。`receive` 收到有效 Close 则应答、释放 TCP 并交付一次。重复关闭幂等。排空阶段停止新建与新交换，已有操作受排空期限约束。空闲连接由显式关闭、末引用释放或请求析构回收，后两者不等待对端。
+每次调用 1 到 30000 ms，使用单调绝对期限。WSS 以 TCP 建连成功为起点保存 30 秒会话截止，分片进度和新调用都受该截止约束。握手阶段 DNS 2 s、连接含串行等待 3 s、TLS 5 s、写 5 s、读头 3 s。握手读写另受无进度 1 s 限制。B7 会话在 WSS 握手中继承连接寿命，握手本身仍由本次调用、阶段、根与停机共同限制。收发复用 B8 非阻塞 poll、最长 5 ms 检查间隔及取消唤醒。
+
+主动关闭发 1000 后在最多 2 s 内等对端，随后 WSS 发送 TLS `close_notify` 并验证对端通知。`receive` 收到有效 Close 则应答、释放 TCP 并交付一次。到期时正在等待的调用返回 `HTTP_TIMEOUT` 并清退。没有后台读线程，空闲句柄在下一次合法调用时触发同一检查并清退，已关闭句柄的 `close` 幂等。排空阶段停止新建与新交换，已有操作受排空期限约束。末引用释放或请求析构时立即回收连接。
 
 输入错误 `HTTP_INVALID_INPUT`、发送预检超限 `HTTP_LIMIT_EXCEEDED` 或缺位不消费连接。协议错误 `HTTP_PROTOCOL`、超时 `HTTP_TIMEOUT`、未完成关闭即 EOF（明文为 `HTTP_IO_FAILED`，WSS 缺少 `close_notify` 的干净 EOF 为 `HTTP_TLS_FAILED`）、接收超限、取熵失败和运行中断均清退，不复用半帧或重发。沿用 `HTTP_TARGET_DENIED`、`HTTP_DNS_FAILED`、`HTTP_CONNECT_FAILED`、`HTTP_RATE_LIMITED`、`HTTP_UNSUPPORTED_PLATFORM`、`CRYPTO_LIMIT_EXCEEDED` 和 `CSPRNG_ENTROPY_FAILED` 等现有身份。根取消、期限及子任务取消保留 `X09-DRIVER-001`、`X09-DRIVER-002`、`X06-RUNTIME-027`。
 
@@ -75,4 +77,4 @@ $env:XIAO_LLC = (Get-Command llc).Source
 cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --test 26_websocket websocket_native_golden -- --ignored --exact
 ```
 
-首版 `not_run` 项包括 Linux 和 macOS 的归档与原生运行、全量工作区回归、B8 压力门禁、同机基线体积与性能对比、协议模糊测试、更多对端互操作和依赖公告复扫。WSS 回环验证已覆盖 B7 信任策略、握手期限与关闭序列；30 秒绝对会话期限由代码审阅核对，未做 30 秒实睡测试。真实外网和跨平台仍未验证。
+首版待验项的后续结果见[第 27 批证据矩阵](27-websocket-hardening.md#2027-01-02-ws-wss-ready-证据矩阵)。绝对会话期限使用测试构造注入短寿命，并在真实 TCP/TLS 回环上验证活动连接和空闲句柄的清退。标准库登记状态仍为 `draft`。

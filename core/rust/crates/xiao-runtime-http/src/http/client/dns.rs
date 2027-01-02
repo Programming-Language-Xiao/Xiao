@@ -108,6 +108,12 @@ pub(super) fn resolve<C>(
     budget: &mut Budget<'_, C>,
     #[cfg(test)] server: Option<SocketAddr>,
 ) -> Result<Addresses, C> {
+    #[cfg(feature = "b8-evidence")]
+    if target.origin.scheme.tls() && super::super::fixture::local_name(target.origin.host.as_str())
+    {
+        budget.check()?;
+        return Ok(Addresses::literal(Ipv4Addr::LOCALHOST.into())?);
+    }
     budget.phase(DNS_TIME, false)?;
     let _query = dns_slot()?;
     let interests = Arc::new(Mutex::new(Interests {

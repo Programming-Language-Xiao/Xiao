@@ -94,6 +94,74 @@ bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --
 
 正式构建的 Redis 依赖树无 `tls-test-support`，检查发布版核心和 Redis 静态归档未发现夹具根加载标记或合成密码标记。
 
-### 待验证范围
+### 27-DB-REDIS-READY 收口证据
 
-待补 Linux/macOS 宿主侧运行、公开 CA 的部署互操作、持续混合驱动负载与资源峰值取证。当前生产 profile 使用宿主提供的固定 peer，部署 DNS 解析和地址审批由宿主承担。MySQL 和 PostgreSQL 的独立运行时配额迁移由各自批次处理。
+2027-01-02，Windows x64 MSVC，Rust 1.96.0、Bun 1.4.5、LLVM 23.1.7、Docker Engine 29.10.1（Linux amd64 containers）和 Compose 5.8.1。代码基线 e9325376。没有新增依赖，也没有更改 registry、day1.tsv 或冻结契约。
+
+#### Redis 服务和 Linux CI
+
+夹具探针通过 docker.m.daocloud.io 的 HAProxy 镜像镜像站拉取。探针实际确认 Redis 8.4.10 standalone、RESP2 PONG，以及明文 127.0.0.1:16379 和 TLS 127.0.0.1:16380。TLS fixture 只允许 TLS 1.3，使用该次验证生成并清退的 CA、DNS SAN redis.xiao.test 和 ACL 文件。
+
+    $env:XIAO_DB_SERVICES_REDIS_TLS = '1'
+    $env:XIAO_DB_HAPROXY_REGISTRY = 'docker.m.daocloud.io'
+    bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 3 -p xiao-runtime-redis --all-features --lib -- --ignored real_redis --test-threads=1
+
+首轮完整命令中，三个 Redis 真服务用例通过，持续负载用例完成 4,096 条命令后在连接额度子检查失败。失败原因是测试仍持有 16 MiB Redis 记账预约并以此状态尝试建连。释放该预约后复跑遇到固定端口 13306 已占用，Compose 只清理了本工作树的项目资源。端口空闲后完整命令通过，4 项 Redis 真服务测试全部通过，用时 22.10 秒。单独带 --nocapture 的压力用例也通过，用时 17.53 秒。实测覆盖 Redis 二进制键值和命令白名单、64 KiB bulk 限额、连接及结果限额、TLS 固定 peer 与证书名称校验、密码 AUTH 和 ACL、凭据撤销、128 条命令会话上限以及受控根证书路径。写后断线、超时和取消用例在观察连接上核对服务端状态，INCR 每次只增加一次。
+
+夹具项目 xiao-27-db-services-35a74a6dd0c2 在成功运行后没有容器、卷、网络或临时 TLS 目录残留，15432、13306、16379、16380 四个宿主端口均无监听。
+
+Linux 工作流配置已审阅，本批没有 dispatch 远端 workflow。db-services-smoke 使用 ubuntu-latest 与 Rust 1.96.0，默认 smoke 查询 PostgreSQL、MySQL 和 Redis，接着先编译网络驱动测试，最后将 PostgreSQL、MySQL、Redis 三个 TLS 开关同时设为 1，由一次 bun run db:services verify 串行运行三个驱动的 ignored 与 test-threads=1 测试。Redis TLS 真服务已在该 Linux workflow 命令中。
+
+#### TLS 与 RESP 回归
+
+测试 CA 恰好使用固定墙钟；产品调用仍走宿主墙钟和主机提供的固定 peer。此前安全边界检查遇到一条已开始但尚未收齐的 TLS record 时立即报协议错误，或在零字节轮询后把尚未完成的 record 当成安静边界。现在边界检查保持相同的单调调用预算，等待已开始的 TLS record 到达终态，再检查认证明文是否带有额外 RESP 帧。
+
+    cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 3 -p xiao-runtime-db -p xiao-runtime-redis --all-features -- --test-threads=1
+
+公共 DB 21 项和 Redis 16 项通过；4 项需要容器的 Redis 测试默认忽略。新的受控 CA 测试将 TLS 1.3 KeyUpdate record 和 RESP PONG 多帧各自拆在同一 RESP 回复的安全边界后，确认 KeyUpdate 排空后连接可继续复用，完整 PONG 作为额外 RESP 帧则清退连接。取消穿过未完整的 record 后保留取消身份并关闭连接。对端通过通道等待读取端进入未完整 record 边界，再发送余下字节或取消，不使用固定等待时间碰时序。另用固定 seed 0x27db2027 做 1,024 个不同的截断、行终止符、长度、数组元素和错误 RESP 形状样本，逐项检查稳定错误码。旧版多帧读取夹具仍校验第一个结果不消耗第二帧。
+
+#### O0/O3 原生归档和独立程序
+
+发布静态库使用以下真实命令，归档目标目录与 native 测试显式配对。
+
+    $env:CARGO_TARGET_DIR = (Resolve-Path 'target/redis-ready').Path
+    cargo build --manifest-path core/rust/Cargo.toml --release --locked --offline -j 3 -p xiao-runtime -p xiao-runtime-redis
+    Remove-Item Env:CARGO_TARGET_DIR
+
+本次重建包含 16:10 更新的 Redis TLS transport 源码。先前执行过的 native 测试使用旧 Redis 归档，不计入此处结果。当前归档为 xiao_runtime.lib，46,403,046 bytes，SHA-256 43183D93FC743D72A93B031CB16119D573FCE70C22131D82F0533464F2D7BA28；xiao_runtime_redis.lib，48,452,844 bytes，SHA-256 889D50A66513555FC21A771B27495B86FBCB91231BA9C516C4FDD1A821618216。对测试根、测试钟字段、TLS 根环境变量、合成密码和 ACL 密码五个 ASCII 哨兵扫描均为零命中。两份 Cargo.lock 没有差异。
+
+    $env:XIAO_CLANG = 'D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\clang.exe'
+    $env:XIAO_RUNTIME_LIBRARY = (Resolve-Path 'target/redis-ready/release/xiao_runtime.lib').Path
+    $env:XIAO_REDIS_RUNTIME_LIBRARY = (Resolve-Path 'target/redis-ready/release/xiao_runtime_redis.lib').Path
+    cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 2 -p xiao-driver --features 'db-sqlite,db-redis,db-postgres,db-mysql' --test 26_db_redis -- redis_tutorial_native --exact --ignored --nocapture --test-threads=1
+    cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 2 -p xiao-driver --features 'db-sqlite,db-redis,db-postgres,db-mysql' --test 26_db_redis -- redis_native_profile_and_target_rejection --exact --ignored --nocapture --test-threads=1
+    Remove-Item Env:XIAO_CLANG,Env:XIAO_RUNTIME_LIBRARY,Env:XIAO_REDIS_RUNTIME_LIBRARY
+
+两项各在 O0 和 O3 构建并独立执行，各自 1 项通过，共检查 6 个 native artifacts。Redis 正向教程覆盖 std 与 stdlib 导入。独立原生拒绝程序在缺少受信 TLS profile 时精确输出 DB_CONFIG，在不受批准的地址上精确输出 DB_TARGET_DENIED，stdout 和 stderr 与检查值匹配。另分别执行未捕获的 DB_CONFIG，断言退出码 3 且诊断不泄露 profile 名。每个产物均要求 ArtifactVerification::Complete 并核对 Redis 元数据组件和能力声明。Windows x64 O0/O3 取证完成；Linux 与 macOS 的生产归档及独立原生运行未完成。
+
+#### Workspace Bun tests
+
+先用 bun install --frozen-lockfile 安装 bun.lock 已列出的本地包，锁文件保持不变。bun test 完成 314 项，其中 296 通过、5 跳过、13 失败。失败集中在 Windows PowerShell activation harness 和 Git 冷进程探测。activation 测试把 xiao-activation-probe 传给 hook generator，随后执行 xiao，两个命令名不一致。Git 冷探测进程返回 143。它们不覆盖 Redis，本批没有修改对应 CLI 测试。
+
+#### 资源压力与剩余证据
+
+修复后的 Windows 压力复跑启动 4 个 worker，每个执行 512 次 SET/GET，value 为 16 KiB，共 4,096 条命令。RSS 从 7,897,088 bytes 到 15,261,696 bytes，峰值增量 7,364,608 bytes。Windows 进程句柄从基线 96 达到峰值 114，完成连接清退后回到 96。该轮限额断言通过。首次失败的同类运行记录为 RSS 8,744,960/15,667,200 bytes、句柄 96/114/96，随后因为测试未释放 16 MiB Redis 记账预约而在连接额度检查处失败；修复预约释放顺序后完整服务组通过。
+
+混合记账边界使用每 worker 3 MiB SQLite 和 2 MiB Redis，共计 12 MiB 与 8 MiB，未超过请求 32 MiB。Redis 的 16 MiB 驱动上限通过 N+1（8 + 9 MiB）拒绝验证；SQLite 追加 13 MiB 时因 12 + 8 + 13 MiB 超过共享请求上限 32 MiB 被拒绝。随后 16 MiB SQLite + 16 MiB Redis 正好占满请求上限，额外 1 byte 分别被拒绝（SQLite 侧命中共享 32 MiB，Redis 侧同时命中 16 MiB 驱动上限）。测试还将公共 DNS 预约占满四项，检查下一项拒绝，再释放并由 Redis 重新预约四项。Redis 生产 runtime 不自行解析 DNS，这里验证的是共享账本边界。
+
+本机压力测试将真实 Redis 池流量与 SQLite/Redis 记账预约并行验证，没有运行实际 SQLite 服务流量与 Redis 的持续混合服务负载。Windows 记录的是 RSS 与进程句柄，未测 Linux FD。连续混合驱动服务负载、多平台 RSS/FD 归零以及 DNS 解析器本身的并发压力仍缺运行证据。
+
+离线测试没有联系第三方公开 CA Redis 部署。本批实测的是 cfg(test) 专用固定测试 CA，不能替代公开 CA、生产名称、证书链与部署 TLS 互操作。正式发布 .lib 另外扫描夹具根及合成认证标记，没有标记命中；运行时测试根字段本身受 cfg(test) 约束。
+
+| 证据项 | 实际结果 | 收口状态 |
+| --- | --- | --- |
+| Redis 8.4.10 RESP2 真服务，明文与 TLS 1.3 | 完整组 4 项通过，含白名单、二进制、TLS、AUTH、ACL、撤销、连接、写后失败和持续 Redis 池压力 | 通过 |
+| 固定 CA TLS 分片、KeyUpdate、额外 RESP、取消清退 | Redis 单元回归 16 项通过，通道同步覆盖未完整 record；固定种子 malformed RESP 1,024 样本通过 | 通过 |
+| VM、便携载体、默认关闭与四驱动 feature 联合入口 | 四驱动 Redis 集成文件 4 项通过、4 项原生用例按默认配置忽略；default-disabled 依赖树无 Redis，该文件 0 项注册 | 已验证边界 |
+| Windows x64 MSVC O0/O3 原生 | 正向教程逐个优化级别通过；独立缺配置与非回环拒绝逐个优化级别通过，6 个 native artifact 均为 Complete | 通过 |
+| Redis 持续池压力和共享账本边界 | 4 worker、4,096 条命令通过；RSS 峰值增量 7,364,608 bytes，句柄 96/114/96；DNS N/N+1、12+8 MiB 并发预约及 16+16 MiB 公共上限通过 | 部分通过；实际跨驱动服务混合负载与 Linux FD 未验证 |
+| 公开 CA 与生产部署互操作 | 没有可用的授权部署端点，本批只验证 fixture CA | 未验证 |
+| Linux/macOS 生产 O0/O3 原生 | 检查了 Linux CI 的 Redis TLS fixture 命令，没有触发远端 workflow，也没有完成本机两平台 native binaries | 未验证 |
+| 三平台性能基线和独立网络、协议、供应链复审 | 本轮未采集三平台各五个独立进程的编解码、传输与 TLS 性能样本，也未完成独立复审和剩余风险签名 | 未验证 |
+
+当前证据状态为**保留 draft，不具备升级 verified 的完整证据**。Windows O0/O3、Redis 8.4.10 真服务、RESP/TLS 修复、原生命令拒绝、运行时单元及现有 VM/载体用例均有实测。实际跨驱动服务混合压力、公开 CA 部署互操作、生产 Linux/macOS 原生证据、三平台性能基线和独立审阅没有闭合。registry 仍保持 draft，升级由中枢统一处理。

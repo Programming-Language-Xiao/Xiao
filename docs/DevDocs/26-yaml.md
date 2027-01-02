@@ -14,7 +14,7 @@
 
 ## 兼容性与验证
 
-规范身份 `stdlib.yaml`，标准库接口 1、Runtime ABI 1.26、原生生成器版本 34。官方库内的 `import json` 在 VM、归档和 LLVM 原生构建中均解析到 `stdlib.json`。驱动从官方源码依赖边提供签名，只登记 `parse` 导出。便携缓存按 YAML 与 JSON 两份模块定义取指纹。未加入普通包依赖或 `day1`。
+规范身份 `stdlib.yaml`，标准库接口 1、Runtime ABI 1.26、原生生成器版本 35。官方库内的 `import json` 在 VM、归档和 LLVM 原生构建中均解析到 `stdlib.json`。驱动从官方源码依赖边提供签名，只登记 `parse` 导出。便携缓存按 YAML 与 JSON 两份模块定义取指纹。未加入普通包依赖或 `day1`。
 
 用 `cargo test --manifest-path core/rust/Cargo.toml -j 1 -p xiao-driver --test 26_yaml -- --test-threads=1` 验证 VM 和归档。大输入、长字符串和宽序列边界单独用 `--release` 加 `-- --ignored --test-threads=1` 执行。后续可评估原文诊断位置、块标量及省去中间文本的建树方案，配额和对象构造仍以当前草案为准。
 
@@ -50,4 +50,4 @@ cargo test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 2
 
 `label_fhook_baseline` 的 Windows 冻结缓存键含采集时的规范源码路径。隔离 worktree 中可用 `XIAO_25_WINDOWS_BASELINE_FIXTURES` 指向原位置的 `docs/DevDocs/assets/25-label-fhook/entry-20261215/b1-baseline`，只读源码夹具，继续逐字节比较既有基线。见[基线采集记录](assets/25-label-fhook/entry-20261230/b1-baseline-abi126/README.md)。
 
-原生差分范围为直接函数调用。macOS、原生大配额向量、性能与内存峰值仍待验证。
+原生差分范围为直接函数调用。2027-01-02 已归档三平台大配额向量和发布构建的负载样本。单进程内存峰值的采样口径及后续签收项见标准库证据报告。[三平台证据与峰值内存](27-stdlib-evidence.md)

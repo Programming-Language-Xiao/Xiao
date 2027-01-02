@@ -22,7 +22,7 @@ xiao-runtime = { path = "../xiao-runtime" }
 xiao-runtime-abi = { path = "../xiao-runtime-abi" }
 
 [dev-dependencies]
-xiao-runtime = { path = "../xiao-runtime", features = ["test-failpoints", "tls-test-support"] }
+xiao-runtime = { path = "../xiao-runtime", features = ["b7-evidence", "test-failpoints", "tls-test-support"] }
 
 [target.'cfg(any(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"), all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"), all(target_os = "macos", target_arch = "aarch64")))'.dependencies]
 base64 = { version = "=0.23.1", default-features = false, features = ["std"] }
