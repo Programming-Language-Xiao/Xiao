@@ -1990,3 +1990,57 @@ Windows Python 3.12.10 与 WSL Ubuntu-26.04 Python 3.14.4 均执行 roots 与 in
 `macos-v1` 在 `6127f8e1`、`47fc30c9`、`019b404d`、`5e9080cf`、`7de41c6a`、`ff4ee4e2`、`e0d69070` 的树均为 `1e43fda9`；43 份原件与 `6127f8e1` 逐字节一致，共 439,852 B，42 条索引均匹配，最大 `success.json` 138,198 B；35 份末尾 LF、6 份为空，`identity.json` 与 `success.json` 保留无尾换行原字节。roots 53 件（594,220 B）与 inventory 58 件（545,884 B）均小于 1 MiB、无 BOM 或 CR；未新增未绑定归档日志，临时脚本与 `__pycache__` 已清理。两份工作流的 Git 对象保持仅 `workflow_dispatch` 且为 LF；`e0d69070` 仅改 roots 批次的 4 份脚本，未改工作流、产品代码或 `macos-v1` 原件。
 
 本地 `origin/main`（`533b1b3c`）仍缺两个 macOS R8 工作流，C121 保持 `partially_closed`。分支治理核对使用本地引用和此前复核记录。本轮 Workspace gates 标为 `pending_backfill`，由中枢回填。
+
+## 23C-CLOSURE-54 · 2027-01-02 · e624a3e0
+
+**C121 已关闭。** PR #20（head `5f776fb3`）于 2027-01-01 以 `01ab4ad2` 合入 `main`，加入 `.github/workflows/ollvm-macos-r8.yml`、`.github/workflows/ollvm-macos-r8-roots.yml` 及运行依赖。本地 `main`（`a10a046f`）包含该合并，两份工作流的 Git blob 与合并时一致。两份 YAML 均仅声明 `workflow_dispatch`，权限为 `contents: read`，runner 为 `macos-15`，收尾上传探针归档。此前记录的默认分支缺少这两个入口的问题已解除。[PR #20](https://github.com/Programming-Language-Xiao/Xiao/pull/20) · [合并提交](https://github.com/Programming-Language-Xiao/Xiao/commit/01ab4ad20f9d18121ea1ee5c3c5846f4312d1abc)
+
+受审提交为 `e624a3e0`（`codex/23a-ollvm-probe`），其 Workspace gates `52769181555` 已确认 `success`。本轮核对 Git 与既有运行状态，未采集新证据或触发 macOS run。库存首跑 `50727279833` 和搜索根首跑 `50807949487` 继续作为 23C 受限证据。[Workspace gates](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/52769181555) · [库存首跑](../../../23c/entry-20261215/r8-macos-inventory/README.md) · [搜索根首跑](../../../23c/entry-20261215/r8-macos-roots/README.md)
+
+结论为 `restricted_23c_continuation_23d_documentation_only`。`full_23b_acceptance`、`full_23c_acceptance`、`release_authorized` 均为 `false`，23D 限文档，23E 阻断。`r8_status` 为 `partially_closed`。[结构化复核](review.json)
+
+### R2–R8 残余定义与验收条件
+
+六项残余沿用 `findings` 中的原始定义及 REVIEW-53 的 `residual_blockers`。R6 已关闭。下列建议供后续 23C 排期。[结构化复核](review.json)
+
+#### R2 链接依赖内容身份与缓存
+
+按名链接库或 SDK/CRT 输入的实际字节若未纳入身份，物料变化后可能复用旧 EXE。当前为 high、`partially_closed`。实际使用的 HTTP 归档已绑定内容，三平台已有受限的物料变化 miss、重复 hit、恢复旧身份 hit 证据。全依赖闭包、逐物料变化的缓存矩阵和 macOS 23C-1B 仍待补齐。[缓存与物料回执](../../../23c/entry-20261214/r4/README.md) · [macOS HTTP 回执](../../../23c/entry-20261215/macos-http-49368495594/README.md)
+
+关闭需证明三平台实际链接的库、SDK、CRT/startup 及工具、插件、Runtime/HTTP、源码和补丁等固定物料的依赖闭包，并用实际 CLI 逐项验证有效物料变化后成功构建并 miss、重复 hit、恢复旧身份后 hit，核对 EXE 和回读身份。若核心摘要同时改变，记录对 miss 归因的限制。[逐物料验收设计](../../../23c/entry-20261214/r4/design.md)
+
+建议继续按平台补采链接物料与缓存证据。发布授权为 `false`。
+
+#### R3 受信本地路径时序与 rustc 来源
+
+工具、依赖和输入的校验与实际使用之间存在 TOCTOU，记录的摘要可能与执行或链接的字节不一致，rustc 仍缺固定二进制的来源和字节证明。当前为 high、`partially_closed`。现有书面接受只覆盖受信本地构建，已有前后哈希、尽力路径保护和身份不符时拒绝。[R3 书面接受](r3-acceptance.json)
+
+关闭需证明实际使用的工具及链接输入与验证时的固定字节一致，补齐 rustc 二进制来源和内容身份，并按目标部署环境独立复审。建议冻结在受信本地范围并文档化残余风险，扩展部署范围前补齐这些证据。发布授权为 `false`。[23C 执行计划](../../../../23c-ollvm-hardening-plan.md#23d23e-与发布边界)
+
+#### R4 产品故障、缓存和生命周期矩阵
+
+部分产品证据尚不足以支撑完整故障、缓存、生命周期与恢复验收。当前为 medium、`partially_closed`。已有 WSL 的真实 EH 装载拒绝和 Windows/macOS 的限定正例，Windows/macOS 的 EH 装载负例仍为 `not_run`。Windows/WSL 已有受限的进程中断及恢复证据。WSL 已命中 final IR 的 64 MiB 大小拒绝，Windows 已命中独立的 128× 增长拒绝。[WSL EH](../../../23c/entry-20261215/eh-probe/README.md) · [Windows EH](../../../23c/entry-20261215/win-eh/README.md) · [macOS EH](../../../23c/entry-20261215/macos-eh/README.md) · [事务回执](../../../23c/entry-20261215/txn-kill/README.md) · [WSL IR](../../../23c/entry-20261215/ir-growth-64m/README.md) · [Windows IR](../../../23c/entry-20261215/ir-growth-win/README.md)
+
+关闭需补齐 macOS 23C-1B 与三平台实际 CLI 的全物料缓存、接纳身份后真实产品故障、Windows/macOS 实际装载负例、跨模块异常展开和完整 CRT/ABI 矩阵。还需内部资源归零、完整生命周期及并发/事务恢复、Windows 和 macOS 的 final IR 大小分支，以及隔离环境的断电与文件系统崩溃恢复证据。[产品验收计划](../../../../23c-ollvm-hardening-plan.md#r4-全物料缓存与产品故障) · [macOS 23C-1B 设计](../../../23c/entry-20261214/r4/macos-1b.md)
+
+建议按缺口继续补采实际 CLI 证据，未到达装载等目标阶段的用例继续记为 `not_run`。发布授权为 `false`。
+
+#### R5 源码来源、许可与签名信任
+
+固定候选的逐文件来源、许可和签名信任根尚未闭合。当前为 high、`remains`。282 个文件中有 236 个缺来源证明，具名来源签收为 0/282。scope A 仅接受固定 23B/23C 隔离候选的残余风险，scope B/C 均未授权。[来源签收与范围](../../../23c/entry-20261215/source-signoff/README.md) · [scope A 决定](../../../23c/entry-20261215/source-signoff/decisions/scope-A-20261216.json)
+
+关闭需逐文件核对来源和权属，补证或替换无法证明来源的文件，验证许可证、NOTICE 和传递依赖闭包，核验工具包签名主体、信任根与最终分发摘要，并取得具名独立技术复审、供应链/许可复审和发布签收。建议冻结对外分发，继续收集可核对的逐文件证明和签收材料。发布授权为 `false`。[发布前门槛](../../../23c/entry-20261215/source-signoff/README.md#发布前门槛清单)
+
+#### R7 TAPI 准入与系统 dylib 内容闭包
+
+原始问题是按文本前缀准入 TAPI，缺少结构与链接语义验证。当前为 medium、`partially_closed`。现有实现限定清单搜索根、宿主目标、系统 install-name 与 TAPI v4 结构子集，已有真实 macOS SDK 的受限 CLI 证据。完整 TAPI/YAML 及实际系统 dylib 字节绑定仍缺。[TAPI 准入规则](../../../../23c-ollvm-hardening-plan.md#r7-限定来源及结构校验) · [macOS SDK 回执](../../../23c/entry-20261215/r8-bounds/macos-r8-v2/README.md)
+
+关闭需验证完整 TAPI/YAML schema、targets/exports/reexports 和链接器解释的一致性，并补齐实际系统 dylib 的内容身份和依赖闭包。建议文档化现有限定子集，继续补验准入正反例和系统库身份。发布授权为 `false`。[TAPI 验收设计](../../../../23c-ollvm-hardening-plan.md#r7-限定来源及结构校验)
+
+#### R8 输入身份资源与整构建硬边界
+
+链接身份计算需限制 SDK/CRT 库存遍历、直接原生输入、递归脚本和查找工作量，并验证整构建的资源上限。当前为 medium、`partially_closed`。WSL 已有库存、65,536 次查找、512 MiB 原生输入和脚本图的边界证据。Windows 已有库存精确准入和超限拒绝。macOS SUB 已覆盖库存基线 miss/hit、条目/深度/元数据长度拒绝，以及 64 根 miss/hit 和 65 根拒绝。[配额定义](../../../23c/entry-20261215/r8-bounds/README.md) · [WSL 库存与查找](../../../23c/entry-20261215/r8-admit/README.md) · [WSL 原生输入拒绝](../../../23c/entry-20261215/r8-inputs/README.md) · [WSL 512 MiB 准入](../../../23c/entry-20261215/r8-exact512/README.md) · [WSL 脚本图](../../../23c/entry-20261215/r8-exact-graph/README.md) · [Windows 库存字节](../../../23c/entry-20261215/r8-win-bytes/README.md) · [macOS 库存](../../../23c/entry-20261215/r8-macos-inventory/README.md) · [macOS 搜索根](../../../23c/entry-20261215/r8-macos-roots/README.md)
+
+关闭需补 Windows/macOS 的实际 CLI 查找上限、原生输入与脚本引用边界，以及 macOS 20,000 条目、16 层、2 GiB 库存的精确准入。验收还需扩展 FLA 覆盖，给出原生文件缓冲的内存上界，并证明阻塞 I/O 下可强制执行截止时间、整构建 RSS 受硬上界约束。现有证据覆盖分项配额与协作式截止检查，RSS 采样提供下界。[结构化复核](review.json) · [资源边界计划](../../../../23c-ollvm-hardening-plan.md#r8-身份资源)
+
+建议继续补采平台边界用例，记录资源测量口径，并为整构建硬边界保留独立验收。发布授权为 `false`。
