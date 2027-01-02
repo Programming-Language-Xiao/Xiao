@@ -8,6 +8,9 @@ on:
       - "tools/gates/db-services/**"
       - "docs/DevDocs/27-db-services.md"
       - "package.json"
+      - ".cargo/config.toml"
+      - "core/rust/Cargo.toml"
+      - "core/rust/Cargo.lock"
       - "stdlib/db/**"
       - "tests/fixtures/docs/db/**"
       - "core/rust/crates/xiao-runtime-db/**"
@@ -32,7 +35,9 @@ jobs:
   db-services-smoke:
     name: Database service fixture smoke (Linux)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 28
+    env:
+      RUSTUP_TOOLCHAIN: 1.96.0
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,19 +45,49 @@ jobs:
           persist-credentials: false
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
 
       - name: Verify the fixture and run host database probes
-        id: verify
+        id: smoke
         shell: bash
         timeout-minutes: 8
         run: >-
           exec timeout --kill-after=45s 6m bun tools/gates/db-services/services.mjs
           verify -- bun tools/gates/db-services/smoke.mjs
 
+      - name: Setup Rust
+        timeout-minutes: 3
+        run: rustup toolchain install 1.96.0 --profile minimal
+
+      - name: Run bundled SQLite tests and build network driver tests
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          cargo test --manifest-path core/rust/Cargo.toml --locked \
+            -p xiao-runtime-sqlite --features db-sqlite --lib -- --test-threads=1
+          cargo test --manifest-path core/rust/Cargo.toml --locked --no-run \
+            -p xiao-runtime-mysql -p xiao-runtime-redis -p xiao-runtime-postgres --all-features --lib --tests
+
+      - name: Run MySQL, Redis and PostgreSQL tests against the TLS fixtures
+        id: drivers
+        shell: bash
+        timeout-minutes: 8
+        env:
+          XIAO_DB_MYSQL_TLS: '1'
+          XIAO_DB_SERVICES_REDIS_TLS: '1'
+          XIAO_DB_POSTGRES_TLS: '1'
+        run: >-
+          exec timeout --kill-after=45s 6m bun run db:services verify --
+          cargo test --manifest-path core/rust/Cargo.toml --offline --locked --no-fail-fast
+          -p xiao-runtime-mysql -p xiao-runtime-redis -p xiao-runtime-postgres --all-features --lib --tests
+          -- --ignored --test-threads=1
+
       - name: Retry fixture cleanup after failure or cancellation
-        if: ${{ always() && (steps.verify.outcome == 'failure' || steps.verify.outcome == 'cancelled') }}
+        if: >-
+          ${{ always() &&
+            (steps.smoke.outcome == 'failure' || steps.smoke.outcome == 'cancelled' ||
+            steps.drivers.outcome == 'failure' || steps.drivers.outcome == 'cancelled') }}
         timeout-minutes: 1
         run: bun run db:services down

@@ -18,32 +18,50 @@ bun run db:services down
 | MySQL 8.4.13 `127.0.0.1:13306` | 数据库及用户 `xiao_fixture`，口令 `xiao_mysql_fixture_password` |
 | Redis 8.4.10 `127.0.0.1:16379` | DB 0，单节点 RESP2，无认证 |
 
-`verify` 通过 `up --wait-timeout 150` 等待服务就绪，检查版本及回环端口，然后运行 `--` 后的命令。失败时在 10 秒内尝试收集每容器末尾 80 行日志，随后清理该工作树的容器、卷和网络。`verify --keep` 在成功时保留项目，便于诊断。`up` 和 `down` 均可重复执行，同一 Docker 主机上的这组端口供一个运行中的夹具使用。
+`verify` 通过 `up --wait-timeout 150` 等待服务就绪，检查版本及回环端口，然后运行 `--` 后的命令并清理项目。失败时在 10 秒内尝试收集每容器末尾 80 行日志，再清理容器、卷、网络和临时证书。默认配置可用 `verify --keep` 保留成功启动的实例。强制终止验证进程后，从同一工作树运行 `bun run db:services down` 回收项目资源及遗留的证书目录。同一 Docker 主机上的固定端口须串行使用。
 
-## CI 与驱动测试
+## TLS 与驱动测试
 
-GitHub Actions 独立 Linux 作业按 DB 相关路径在 PR 和 `main` 推送时触发，也支持手动触发。作业复用 Compose 中的固定镜像摘要和上面的宿主 smoke，验证命令限时 6 分钟，失败或取消后另有 `down` 兜底步骤。[DB 服务工作流](../../../.github/workflows/db-services.yml)
+`verify --` 向子命令注入 `XIAO_DB_POSTGRES_DSN`、`XIAO_DB_MYSQL_DSN`、`XIAO_DB_REDIS_DSN`。以下 TLS 开关支持单开和组合，均使用 `verify -- <命令>` 并在该次验证结束时清退。PostgreSQL 和 Redis 需要 PATH 中的 OpenSSL。
 
-`verify --` 为子命令设置 `XIAO_DB_POSTGRES_DSN`、`XIAO_DB_MYSQL_DSN` 和 `XIAO_DB_REDIS_DSN`。当前 smoke 从宿主执行两条 `SELECT 1` 和一个 RESP2 `PING`。Xiao 真服务测试可在同一入口运行。SQL TLS 测试可使用调用方提供的 CA 文件和证书主机名。
+| TLS 开关 | 服务与注入变量 |
+| --- | --- |
+| `XIAO_DB_POSTGRES_TLS=1` | 原 PostgreSQL 端口、TLS 1.3、`hostssl` 与 SCRAM。DNS SAN 为 `postgres.xiao.test`。子命令收到 `XIAO_DB_POSTGRES_CA_FILE`（PEM）和 `XIAO_DB_POSTGRES_TLS_SERVER_NAME`。 |
+| `XIAO_DB_MYSQL_TLS=1` | 原 MySQL 端口、SAN `mysql.xiao.test`、专用 TLS 账号与 InnoDB 测试表。子命令收到 `XIAO_DB_MYSQL_FIXTURE_CA`（Base64 编码的 DER）。 |
+| `XIAO_DB_SERVICES_REDIS_TLS=1` | 额外发布 `127.0.0.1:16380`，使用 TLS 1.3、SAN `redis.xiao.test`、合成密码和 ACL。子命令收到 `XIAO_DB_REDIS_ROOT_DER`（DER 文件路径）。 |
 
-## MySQL 真库 TLS 用例
+PostgreSQL 和 Redis 的临时证书在工作树的 `target/db-services-tls-*` 下按服务生成。PostgreSQL 在容器的 `tmpfs` 中以 `postgres` 用户的 `0600` 权限持有私钥。MySQL 在自己的夹具卷中签发证书并重载 TLS。材料仅供该次测试，随夹具清退。
 
-为 `verify --` 设置 `XIAO_DB_MYSQL_TLS=1`。夹具在 MySQL 容器内以临时 CA 签发带 `mysql.xiao.test` SAN 的证书，重载 TLS，建立专用的 `caching_sha2_password` 合成账号和 InnoDB 测试表。私钥留在容器卷，子命令在收到上述三个 DSN 的同时，通过 `XIAO_DB_MYSQL_FIXTURE_CA` 收到 Base64 编码的 CA 证书。该用例固定从宿主回环 `127.0.0.1:13306` 连接并验证证书名称。
+在 Bash 中可按以下命令独立运行。在 PowerShell 中用 `$env:变量名 = '1'` 设置对应开关，跑完该轮后用 `Remove-Item Env:变量名` 清除开关。Cargo 使用锁定依赖，离线执行前可用同一组 crate 选项运行 `cargo test --locked --no-run` 预编译。
 
-```powershell
-$env:XIAO_DB_MYSQL_TLS = '1'
-bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-runtime-mysql --all-features real_mysql_84_tls_pool -- --ignored --test-threads=1
+```sh
+XIAO_DB_MYSQL_TLS=1 bun run db:services verify -- \
+  cargo test --manifest-path core/rust/Cargo.toml --offline --locked \
+  -p xiao-runtime-mysql --all-features --lib real_mysql_84_tls_pool -- --ignored --test-threads=1
+
+XIAO_DB_SERVICES_REDIS_TLS=1 bun run db:services verify -- \
+  cargo test --manifest-path core/rust/Cargo.toml --offline --locked \
+  -p xiao-runtime-redis --all-features --lib -- --ignored real_redis --test-threads=1
+
+XIAO_DB_POSTGRES_TLS=1 bun run db:services verify -- \
+  cargo test --manifest-path core/rust/Cargo.toml --offline --locked \
+  -p xiao-runtime-postgres --features pg-evidence --test real_service -- --ignored --test-threads=1
+
+cargo test --manifest-path core/rust/Cargo.toml --offline --locked \
+  -p xiao-runtime-sqlite --features db-sqlite --lib -- --test-threads=1
 ```
 
-## Redis 真库 TLS 用例
+三个开关同开时，以下命令在同一个项目内串行跑完三个网络驱动的真实服务用例。
 
-从仓库根执行下列 PowerShell 命令可加入 Redis TLS 夹具。此模式使用 PATH 中的 OpenSSL 在 worktree 的 `target/` 生成短期 CA 和服务器证书，使用同一固定 Redis 镜像并仅发布 `127.0.0.1:16380`。用例使用合成密码和只读 ACL。子命令通过 `XIAO_DB_REDIS_ROOT_DER` 收到 CA 文件路径，文件随门禁清退。
-
-```powershell
-$env:XIAO_DB_SERVICES_REDIS_TLS = '1'
-bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -p xiao-runtime-redis --all-features -- --ignored real_redis --test-threads=1
+```sh
+XIAO_DB_MYSQL_TLS=1 XIAO_DB_SERVICES_REDIS_TLS=1 XIAO_DB_POSTGRES_TLS=1 \
+  bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked --no-fail-fast \
+  -p xiao-runtime-mysql -p xiao-runtime-redis -p xiao-runtime-postgres --all-features --lib --tests \
+  -- --ignored --test-threads=1
 ```
 
-Redis TLS 需要使用 `verify -- <命令>`。两个 TLS 开关可在同一次验证中开启，子命令会同时收到两个 CA 变量及上述三个 DSN。
+## CI
+
+`ubuntu-latest` 作业先跑默认宿主 smoke，再运行 bundled SQLite 库测试和预编译，最后用上面的三开命令执行网络驱动真服务用例。工作流按 DB 相关路径在 PR 和 `main` 推送时触发，也支持手动触发。每次夹具命令限时 6 分钟，失败或取消后另有 `down` 兜底步骤。[DB 服务工作流](../../../.github/workflows/db-services.yml)
 
 [镜像标签与摘要、镜像站用法、连接变量、CI 配置、诊断和实测记录](../../../docs/DevDocs/27-db-services.md)

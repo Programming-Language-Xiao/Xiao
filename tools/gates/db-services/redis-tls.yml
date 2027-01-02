@@ -25,6 +25,7 @@ services:
       - 'no'
     environment:
       REDISCLI_AUTH: xiao_redis_fixture_password
+    tmpfs: [/data]
     volumes:
       - type: bind
         source: ${XIAO_DB_REDIS_TLS_DIR:?redis TLS fixture directory is required}

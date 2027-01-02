@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { chmodSync, mkdirSync, mkdtempSync, realpathSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, readdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,8 +8,13 @@ const directory = realpathSync(fileURLToPath(new URL('.', import.meta.url)));
 const projectPath = process.platform === 'win32' ? directory.toLowerCase() : directory;
 const project = 'xiao-27-db-services-' + createHash('sha256').update(projectPath).digest('hex').slice(0, 12);
 const composeFile = join(directory, 'docker-compose.yml');
-const redisTlsFile = join(directory, 'redis-tls.yml');
+const targetDirectory = join(directory, '..', '..', '..', 'target');
+const tlsPrefix = 'db-services-tls-';
+const postgresTlsEnabled = process.env.XIAO_DB_POSTGRES_TLS === '1';
+const mysqlTlsEnabled = process.env.XIAO_DB_MYSQL_TLS === '1';
 const redisTlsEnabled = process.env.XIAO_DB_SERVICES_REDIS_TLS === '1';
+const postgresServerName = 'postgres.xiao.test';
+const downArgs = ['down', '--volumes', '--remove-orphans'];
 const usage = 'Usage: bun run db:services [up | check | down | verify [--keep] [-- command [args...]]]';
 const fixtureEnv = {
   XIAO_DB_POSTGRES_DSN: 'postgresql://xiao_fixture:xiao_pg_fixture_password@127.0.0.1:15432/xiao_fixture',
@@ -34,12 +39,34 @@ async function run(argv, { capture = false, env, signal } = {}) {
   return output.trim();
 }
 
-function compose(args, options, tlsDirectory) {
-  const files = tlsDirectory ? ['--file', composeFile, '--file', redisTlsFile] : ['--file', composeFile];
+function compose(args, options, { postgres, redis } = {}) {
+  const files = ['--file', composeFile];
+  if (postgres) files.push('--file', join(directory, 'postgres-tls.yml'));
+  if (redis) files.push('--file', join(directory, 'redis-tls.yml'));
   return run(['docker', 'compose', '--project-name', project, ...files, ...args], {
-    env: { ...process.env, XIAO_DB_REDIS_TLS_DIR: tlsDirectory ?? '', COMPOSE_DISABLE_ENV_FILE: '1', COMPOSE_REMOVE_ORPHANS: 'false' },
+    env: {
+      ...process.env,
+      XIAO_DB_POSTGRES_TLS_DIR: postgres ?? '',
+      XIAO_DB_REDIS_TLS_DIR: redis ?? '',
+      COMPOSE_DISABLE_ENV_FILE: '1',
+      COMPOSE_REMOVE_ORPHANS: 'false',
+    },
     ...options,
   });
+}
+
+async function down() {
+  try {
+    await compose(downArgs);
+  } finally {
+    if (lstatSync(targetDirectory, { throwIfNoEntry: false })?.isDirectory()) {
+      for (const entry of readdirSync(targetDirectory, { withFileTypes: true })) {
+        if (entry.isDirectory() && entry.name.startsWith(tlsPrefix)) {
+          rmSync(join(targetDirectory, entry.name), { recursive: true, force: true });
+        }
+      }
+    }
+  }
 }
 
 function checkPort(port) {
@@ -55,12 +82,13 @@ function checkPort(port) {
   });
 }
 
-async function check(signal, tlsDirectory) {
-  const statuses = await compose(['ps', '--all', '--format', '{{.Service}} {{.Health}}'], { capture: true, signal }, tlsDirectory);
+async function check(signal, tlsDirectories = {}) {
+  const { postgres: postgresTls, redis: redisTls } = tlsDirectories;
+  const statuses = await compose(['ps', '--all', '--format', '{{.Service}} {{.Health}}'], { capture: true, signal }, tlsDirectories);
   const statusLines = statuses.split(/\r?\n/u);
   console.log(statuses);
   const services = ['postgres', 'mysql', 'redis', 'loopback'];
-  if (tlsDirectory) services.push('redis-tls');
+  if (redisTls) services.push('redis-tls');
   for (const service of services) {
     if (!statusLines.includes(service + ' healthy')) {
       throw new Error(service + ' is not healthy');
@@ -69,15 +97,21 @@ async function check(signal, tlsDirectory) {
   const exec = (service, script) => compose(['exec', '-T', service, 'sh', '-ec', script], {
     capture: true,
     signal,
-  }, tlsDirectory);
+  }, tlsDirectories);
 
   // Each official client reaches its service through the TCP relay.
-  const postgres = await exec('postgres', `
+  const [postgres, postgresProtocol] = (await exec('postgres', `
     export PGPASSWORD="$POSTGRES_PASSWORD"
-    psql -X -h loopback -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -Atc 'SELECT version()'
-  `);
+    ${postgresTls ? 'export PGSSLMODE=verify-full PGSSLROOTCERT=/fixture/root.pem' : ''}
+    psql -X -h ${postgresTls ? postgresServerName : 'loopback'} -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+      -v ON_ERROR_STOP=1 -Atc 'SELECT version()' ${postgresTls ? "-c 'SELECT version FROM pg_stat_ssl WHERE pid = pg_backend_pid() AND ssl'" : ''}
+  `)).split(/\r?\n/u);
   console.log(`PostgreSQL SELECT version() => ${postgres}`);
   if (!/^PostgreSQL 18\.7(?:\s|$)/u.test(postgres)) throw new Error('Expected PostgreSQL 18.7');
+  if (postgresTls) {
+    if (postgresProtocol !== 'TLSv1.3') throw new Error('Expected PostgreSQL TLSv1.3');
+    console.log(`PostgreSQL TLS => ${postgresProtocol}`);
+  }
 
   const mysql = await exec('mysql', `
     export MYSQL_PWD="$MYSQL_PASSWORD"
@@ -98,7 +132,7 @@ async function check(signal, tlsDirectory) {
   }
 
   const ports = [15432, 13306, 16379];
-  if (tlsDirectory) {
+  if (redisTls) {
     const reply = await exec('redis-tls', 'redis-cli -2 -e --tls --sni redis.xiao.test --cacert /fixture/root.pem -h loopback -p 6380 PING');
     if (reply !== 'PONG') throw new Error('Expected Redis RESP2 TLS PONG');
     console.log('Redis RESP2 TLS PING => PONG');
@@ -108,7 +142,7 @@ async function check(signal, tlsDirectory) {
   console.log(`Host TCP => ${addresses.join(', ')}`);
 }
 
-async function mysqlEvidence(signal, tlsDirectory) {
+async function mysqlEvidence(signal, tlsDirectories) {
   // Use only the worktree's initialized volume. The private key never leaves the container.
   const certificate = (await compose(['exec', '-T', '--user', 'mysql', 'mysql', 'sh', '-ec', String.raw`
     cd /var/lib/mysql
@@ -124,7 +158,7 @@ async function mysqlEvidence(signal, tlsDirectory) {
     mv "$stage/server-key.pem" server-key.pem
     mv "$stage/server-cert.pem" server-cert.pem
     openssl x509 -in ca.pem -outform DER | base64 -w0
-  `], { capture: true, signal }, tlsDirectory)).replace(/\0+$/u, '').trim();
+  `], { capture: true, signal }, tlsDirectories)).replace(/\0+$/u, '').trim();
   if (!/^[A-Za-z0-9+/]+={0,2}$/u.test(certificate)) throw new Error('Invalid MySQL fixture certificate output');
 
   await compose(['exec', '-T', 'mysql', 'sh', '-ec', String.raw`
@@ -148,32 +182,46 @@ async function mysqlEvidence(signal, tlsDirectory) {
     CREATE USER 'xiao_mysql_tls'@'%' IDENTIFIED WITH caching_sha2_password BY 'xiao_mysql_tls_fixture_password' REQUIRE SSL;
     GRANT SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES ON xiao_fixture.* TO 'xiao_mysql_tls'@'%';
     SQL
-  `.replace(/^    /gmu, '')], { signal }, tlsDirectory);
+  `.replace(/^    /gmu, '')], { signal }, tlsDirectories);
   return { XIAO_DB_MYSQL_FIXTURE_CA: certificate };
 }
 
-async function prepareRedisTls(tlsDirectory, signal) {
+async function prepareTlsCertificate(tlsDirectory, serverName, signal) {
+  mkdirSync(tlsDirectory, { mode: 0o700 });
   const openssl = (...args) => run(['openssl', ...args], { signal });
   const root = join(tlsDirectory, 'root.pem');
   const rootKey = join(tlsDirectory, 'root.key');
   const serverKey = join(tlsDirectory, 'server.key');
   const request = join(tlsDirectory, 'server.csr');
   const extensions = join(tlsDirectory, 'server.ext');
-  await openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=Xiao Redis fixture CA',
+  await openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', `/CN=Xiao fixture CA for ${serverName}`,
     '-addext', 'basicConstraints=critical,CA:TRUE', '-keyout', rootKey, '-out', root);
-  await openssl('req', '-newkey', 'rsa:2048', '-nodes', '-subj', '/CN=redis.xiao.test', '-keyout', serverKey, '-out', request);
-  writeFileSync(extensions, 'subjectAltName=DNS:redis.xiao.test\nextendedKeyUsage=serverAuth\n');
+  await openssl('req', '-newkey', 'rsa:2048', '-nodes', '-subj', `/CN=${serverName}`, '-keyout', serverKey, '-out', request);
+  writeFileSync(extensions, `subjectAltName=DNS:${serverName}\nextendedKeyUsage=serverAuth\n`);
   await openssl('x509', '-req', '-in', request, '-CA', root, '-CAkey', rootKey, '-set_serial', '1', '-days', '1',
     '-extfile', extensions, '-out', join(tlsDirectory, 'server.pem'));
-  await openssl('x509', '-in', root, '-outform', 'DER', '-out', join(tlsDirectory, 'root.der'));
   unlinkSync(rootKey);
+}
+
+async function preparePostgresTls(tlsDirectory, signal) {
+  await prepareTlsCertificate(tlsDirectory, postgresServerName, signal);
+  writeFileSync(join(tlsDirectory, 'pg_hba.conf'), [
+    'local all all scram-sha-256',
+    'hostssl xiao_fixture xiao_fixture all scram-sha-256',
+    '',
+  ].join('\n'));
+}
+
+async function prepareRedisTls(tlsDirectory, signal) {
+  await prepareTlsCertificate(tlsDirectory, 'redis.xiao.test', signal);
+  await run(['openssl', 'x509', '-in', join(tlsDirectory, 'root.pem'), '-outform', 'DER', '-out', join(tlsDirectory, 'root.der')], { signal });
   writeFileSync(join(tlsDirectory, 'users.acl'), [
     'user default on >xiao_redis_fixture_password ~xiao:* +ping +get +set +del',
     'user readonly on >xiao_redis_acl_password ~xiao:* +ping +get +mget +exists +ttl',
     '',
   ].join('\n'));
-  // The unprivileged Redis container reads the short-lived server key and ACL through a read-only mount.
-  chmodSync(serverKey, 0o644);
+  // Redis reads this mount as an unprivileged user. The host parent directory is private.
+  chmodSync(join(tlsDirectory, 'server.key'), 0o644);
   chmodSync(tlsDirectory, 0o755);
 }
 
@@ -191,9 +239,9 @@ async function main(args) {
 
   console.log(`Compose project: ${project}`);
   if (action === 'check') return check();
-  if (action === 'down') return compose(['down', '--volumes', '--remove-orphans']);
-  if (redisTlsEnabled && (action !== 'verify' || keep || !command.length)) {
-    throw new Error('The Redis TLS fixture requires verify -- <command> without --keep');
+  if (action === 'down') return down();
+  if ((postgresTlsEnabled || mysqlTlsEnabled || redisTlsEnabled) && (action !== 'verify' || keep || !command.length)) {
+    throw new Error('TLS fixtures require verify -- <command> without --keep');
   }
 
   const controller = new AbortController();
@@ -203,38 +251,46 @@ async function main(args) {
 
   let passed = false;
   let tlsDirectory;
+  const tlsDirectories = {};
+  const tlsEnv = {};
   try {
+    if (postgresTlsEnabled || redisTlsEnabled) {
+      mkdirSync(targetDirectory, { recursive: true });
+      if (!lstatSync(targetDirectory).isDirectory()) throw new Error('The TLS fixture target must be a worktree directory');
+      tlsDirectory = mkdtempSync(join(targetDirectory, tlsPrefix));
+    }
+    if (postgresTlsEnabled) {
+      tlsDirectories.postgres = join(tlsDirectory, 'postgres');
+      await preparePostgresTls(tlsDirectories.postgres, controller.signal);
+      tlsEnv.XIAO_DB_POSTGRES_CA_FILE = join(tlsDirectories.postgres, 'root.pem');
+      tlsEnv.XIAO_DB_POSTGRES_TLS_SERVER_NAME = postgresServerName;
+    }
     if (redisTlsEnabled) {
-      const target = join(directory, '..', '..', '..', 'target');
-      mkdirSync(target, { recursive: true });
-      tlsDirectory = mkdtempSync(join(target, 'db-services-redis-tls-'));
-      await prepareRedisTls(tlsDirectory, controller.signal);
+      tlsDirectories.redis = join(tlsDirectory, 'redis');
+      await prepareRedisTls(tlsDirectories.redis, controller.signal);
+      tlsEnv.XIAO_DB_REDIS_ROOT_DER = join(tlsDirectories.redis, 'root.der');
     }
     await compose(['up', '--detach', '--wait', '--wait-timeout', '150', '--pull', 'missing'], {
       signal: controller.signal,
-    }, tlsDirectory);
-    await check(controller.signal, tlsDirectory);
+    }, tlsDirectories);
+    await check(controller.signal, tlsDirectories);
     if (command.length) {
       const { signal } = controller;
-      const mysqlEnv = process.env.XIAO_DB_MYSQL_TLS === '1' ? await mysqlEvidence(signal, tlsDirectory) : {};
-      const redisEnv = tlsDirectory ? { XIAO_DB_REDIS_ROOT_DER: join(tlsDirectory, 'root.der') } : {};
-      await run(command, { env: { ...process.env, ...fixtureEnv, ...mysqlEnv, ...redisEnv }, signal });
+      const mysqlEnv = mysqlTlsEnabled ? await mysqlEvidence(signal, tlsDirectories) : {};
+      await run(command, { env: { ...process.env, ...fixtureEnv, ...tlsEnv, ...mysqlEnv }, signal });
     }
     controller.signal.throwIfAborted();
     passed = true;
   } catch (error) {
     console.error(error);
     process.exitCode = 1;
-    await compose(['logs', '--no-color', '--tail', '80'], { signal: AbortSignal.timeout(10_000) }, tlsDirectory)
+    await compose(['logs', '--no-color', '--tail', '80'], { signal: AbortSignal.timeout(10_000) }, tlsDirectories)
       .catch(console.error);
   } finally {
     try {
-      if (!passed || (action === 'verify' && !keep)) await compose(['down', '--volumes'], {}, tlsDirectory);
+      if (!passed || (action === 'verify' && !keep)) await compose(downArgs, {}, tlsDirectories);
     } finally {
-      if (tlsDirectory) {
-        for (const file of readdirSync(tlsDirectory)) unlinkSync(join(tlsDirectory, file));
-        rmdirSync(tlsDirectory);
-      }
+      if (tlsDirectory) rmSync(tlsDirectory, { recursive: true, force: true });
       process.off('SIGINT', abort);
       process.off('SIGTERM', abort);
     }

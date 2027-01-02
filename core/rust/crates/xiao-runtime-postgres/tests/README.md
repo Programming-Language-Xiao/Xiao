@@ -9,7 +9,8 @@
 - `XIAO_DB_POSTGRES_TLS_SERVER_NAME` 设置证书的 DNS SAN。
 
 ```powershell
-cargo test --manifest-path core/rust/Cargo.toml --offline --locked -j 4 -p xiao-runtime-postgres --features pg-evidence --test real_service -- --ignored
+$env:XIAO_DB_POSTGRES_TLS = '1'
+bun run db:services verify -- cargo test --manifest-path core/rust/Cargo.toml --offline --locked -p xiao-runtime-postgres --features pg-evidence --test real_service -- --ignored --test-threads=1
 ```
 
-默认测试将互操作用例标记为 ignored。显式运行缺少配置时失败。默认 Compose 服务提供明文探针，可附加 TLS 覆盖后通过扩展的 `bun run db:services verify --` 入口运行。参见 [PG 接线记录](../../../../../docs/DevDocs/26-db-pgsql-impl.md) 与 [服务夹具](../../../../../docs/DevDocs/27-db-services.md)。
+默认测试将互操作用例标记为 ignored。显式运行缺少配置时失败。`verify` 应用 PostgreSQL TLS 覆盖，为子命令提供上述三个变量，并在退出后清理夹具。参见 [PG 接线记录](../../../../../docs/DevDocs/26-db-pgsql-impl.md) 与 [服务夹具](../../../../../docs/DevDocs/27-db-services.md)。

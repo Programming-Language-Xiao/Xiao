@@ -1,0 +1,33 @@
+services:
+  postgres:
+    entrypoint: [sh, -ec]
+    command:
+      - |
+        install -d -m 0700 -o postgres -g postgres /run/xiao-postgres-tls
+        install -m 0600 -o postgres -g postgres /fixture/server.key /run/xiao-postgres-tls/server.key
+        install -m 0644 -o postgres -g postgres /fixture/server.pem /fixture/pg_hba.conf /run/xiao-postgres-tls/
+        exec docker-entrypoint.sh postgres \
+          -c ssl=on -c ssl_min_protocol_version=TLSv1.3 \
+          -c ssl_cert_file=/run/xiao-postgres-tls/server.pem \
+          -c ssl_key_file=/run/xiao-postgres-tls/server.key \
+          -c hba_file=/run/xiao-postgres-tls/pg_hba.conf
+    tmpfs: [/run/xiao-postgres-tls]
+    volumes:
+      - type: bind
+        source: ${XIAO_DB_POSTGRES_TLS_DIR:?PostgreSQL TLS fixture directory is required}
+        target: /fixture
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGSSLMODE=verify-full PGSSLROOTCERT=/fixture/root.pem
+          PGHOST=postgres.xiao.test PGHOSTADDR=127.0.0.1 PGPASSWORD="$$POSTGRES_PASSWORD"
+          psql -X -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -v ON_ERROR_STOP=1 -Atc 'SELECT 1'
+
+  loopback:
+    networks:
+      default:
+        aliases: [postgres.xiao.test]
