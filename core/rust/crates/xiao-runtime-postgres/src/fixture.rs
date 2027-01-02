@@ -13,6 +13,7 @@ use std::{
     io::{Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
     sync::Arc,
+    sync::mpsc::{self, Receiver, SyncSender},
     time::{Duration, Instant},
 };
 
@@ -315,5 +316,30 @@ pub fn tutorial<T>(run: impl FnOnce() -> T) -> T {
             terminate(p);
         },
         run,
+    )
+}
+
+/// Coordinate root cancellation immediately after an unconfirmed COMMIT reaches the peer.
+#[doc(hidden)]
+pub fn with_unconfirmed_commit<T>(run: impl FnOnce(Receiver<()>, SyncSender<()>) -> T) -> T {
+    let (commit_tx, commit_rx) = mpsc::sync_channel(1);
+    let (disconnect_tx, disconnect_rx) = mpsc::sync_channel(1);
+    serve(
+        move |peer| {
+            command(peer, b"BEGIN\0", b'T');
+            assert_eq!(receive(peer, b'Q'), b"COMMIT\0");
+            commit_tx.send(()).unwrap();
+            disconnect_rx
+                .recv_timeout(Duration::from_secs(15))
+                .expect("root cancellation disconnects the committed session");
+            // A zero-length read never consumes TLS plaintext; use a one-byte
+            // buffer so an actual replay or trailing payload is detected.
+            let mut byte = [0u8; 1];
+            assert!(
+                !matches!(peer.read(&mut byte), Ok(1)),
+                "unexpected replay or payload"
+            );
+        },
+        || run(commit_rx, disconnect_tx),
     )
 }

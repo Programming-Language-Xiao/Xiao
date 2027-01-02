@@ -99,8 +99,18 @@ fn roots_from_env() -> RootCertStore {
 
 /// Supply the same peer and role with either its correct or deliberately incorrect credential.
 fn with_profile<T>(profile: &Profile, wrong_password: bool, run: impl FnOnce() -> T) -> T {
+    with_profile_host(profile, &profile.host, wrong_password, run)
+}
+
+/// Supply a profile with an intentionally selected server name or credential.
+fn with_profile_host<T>(
+    profile: &Profile,
+    host: &str,
+    wrong_password: bool,
+    run: impl FnOnce() -> T,
+) -> T {
     let profile = Profile {
-        host: profile.host.clone(),
+        host: host.to_owned(),
         peer: profile.peer,
         user: profile.user.clone(),
         database: profile.database.clone(),
@@ -144,7 +154,18 @@ fn real_service_connects_binds_transactions_and_maps_errors() {
         let untrusted = call(&context, DbPostgresConnect, &[&alias, &ms]).unwrap_err();
         assert_eq!(untrusted.code(), "DB_TLS_FAILED");
     });
-    with_service_roots(profile.host.clone(), profile.peer, roots, || {
+    with_service_roots(profile.host.clone(), profile.peer, roots.clone(), || {
+        with_service_roots(
+            "wrong.postgres.xiao.test".into(),
+            profile.peer,
+            roots,
+            || {
+                with_profile_host(&profile, "wrong.postgres.xiao.test", false, || {
+                    let error = call(&context, DbPostgresConnect, &[&alias, &ms]).unwrap_err();
+                    assert_eq!(error.code(), "DB_TLS_FAILED");
+                });
+            },
+        );
         with_profile(&profile, true, || {
             let error = call(&context, DbPostgresConnect, &[&alias, &ms]).unwrap_err();
             assert_eq!(error.code(), "DB_AUTH_FAILED");
@@ -186,6 +207,36 @@ fn real_service_connects_binds_transactions_and_maps_errors() {
             call(&context, DbPostgresStmtClose, &[&statement, &ms]).unwrap();
             call(&context, DbPostgresRollback, &[&transaction, &ms]).unwrap();
 
+            let transaction = call(&context, DbPostgresBegin, &[&connection, &ms]).unwrap();
+            let statement = call(
+                &context,
+                DbPostgresTxPrepare,
+                &[&transaction, &value("SELECT $1::int8"), &ms],
+            )
+            .unwrap();
+            call(
+                &context,
+                DbPostgresBindInt,
+                &[&statement, &V::Int(1), &V::Int(7)],
+            )
+            .unwrap();
+            let result = call(&context, DbPostgresQuery, &[&statement, &ms]).unwrap();
+            assert_eq!(
+                call(&context, DbPostgresStep, &[&result]),
+                Ok(V::Bool(true))
+            );
+            assert_eq!(
+                call(&context, DbPostgresFetchInt, &[&result, &V::Int(0)]),
+                Ok(V::Int(7))
+            );
+            call(&context, DbPostgresResultClose, &[&result]).unwrap();
+            call(&context, DbPostgresStmtClose, &[&statement, &ms]).unwrap();
+            call(&context, DbPostgresCommit, &[&transaction, &ms]).unwrap();
+            assert_eq!(
+                call(&context, DbPostgresPing, &[&connection, &ms]),
+                Ok(V::Bool(true))
+            );
+
             let error = call(
                 &context,
                 DbPostgresPrepare,
@@ -193,6 +244,17 @@ fn real_service_connects_binds_transactions_and_maps_errors() {
             )
             .unwrap_err();
             assert_eq!(error.code(), "DB_UNDEFINED_COLUMN");
+            let error = call(
+                &context,
+                DbPostgresPrepare,
+                &[
+                    &connection,
+                    &value("SELECT $1::int8 FROM xiao_missing_table"),
+                    &ms,
+                ],
+            )
+            .unwrap_err();
+            assert_eq!(error.code(), "DB_UNDEFINED_TABLE");
             call(&context, DbPostgresClose, &[&connection, &ms]).unwrap();
 
             let pool = context

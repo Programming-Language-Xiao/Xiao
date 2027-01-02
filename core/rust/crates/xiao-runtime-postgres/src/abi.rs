@@ -93,6 +93,7 @@ unsafe fn execute<const N: usize>(
                 owned = Some(OutputBox::try_new("PostgreSQL output")?);
                 Ok(())
             },
+            |cause| run.suppress_on_interruption(cause),
         )
         .map_err(|e| match e {
             Failure::Runtime(e) => status_from_error(&e),
