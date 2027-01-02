@@ -589,6 +589,64 @@ mod tests {
     }
 
     #[test]
+    /// 以固定种子覆盖畸形帧头、长度、数组项及各种 RESP 协议前缀。
+    fn fixed_seed_malformed_frames_terminate_within_the_response_budget() {
+        let mut state = 0x27db_2027_u32;
+        for index in 0..1024 {
+            let length = 1 + (index * 37) % 96;
+            let mut payload = Vec::with_capacity(length);
+            for _ in 0..length {
+                state ^= state << 13;
+                state ^= state >> 17;
+                state ^= state << 5;
+                payload.push(state as u8);
+            }
+            let header = format!("{}{}\r\n", '$', length);
+            let (shape, wire, code) = match index % 6 {
+                0 => (
+                    Shape::Bulk,
+                    [header.as_bytes(), &payload[..length - 1]].concat(),
+                    "DB_IO",
+                ),
+                1 => (
+                    Shape::Bulk,
+                    [header.as_bytes(), &payload, b"\n\r"].concat(),
+                    "DB_PROTOCOL",
+                ),
+                2 => (
+                    Shape::Bulk,
+                    format!("$0{length}\r\n").into_bytes(),
+                    "DB_PROTOCOL",
+                ),
+                3 => (
+                    Shape::Many(2),
+                    [b"*2\r\n$-1\r\n*1\r\n".as_slice(), &payload].concat(),
+                    "DB_PROTOCOL",
+                ),
+                4 => (
+                    Shape::Integer,
+                    format!(":92233720368547758{}\r\n", 100 + length).into_bytes(),
+                    "DB_PROTOCOL",
+                ),
+                _ => (
+                    Shape::Pong,
+                    [b">1\r\n".as_slice(), &payload].concat(),
+                    "DB_PROTOCOL",
+                ),
+            };
+            let mut cursor = Cursor::new(wire);
+            let result = decode_test(shape, MAX_RESPONSE, |output| {
+                let count = output.len().min(1 + length % 11);
+                Ok(cursor.read(&mut output[..count]).unwrap())
+            });
+            assert!(
+                matches!(result, Err(Failure::Runtime(error)) if error.code() == code),
+                "seed=0x27db2027 sample={index} expected={code}"
+            );
+        }
+    }
+
+    #[test]
     /// 验证累计预算不足时在读取下一个 bulk 载荷前拒绝。
     fn total_response_limit_rejects_before_consuming_another_bulk_body() {
         let mut wire = b"*4\r\n".to_vec();

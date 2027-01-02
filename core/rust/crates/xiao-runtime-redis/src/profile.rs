@@ -31,6 +31,9 @@ pub struct RedisProfile {
     identity: Arc<Identity>,
     #[cfg(test)]
     pub(crate) test_roots: Option<rustls::RootCertStore>,
+    #[cfg(test)]
+    /// Certificate verification time used only by deterministic TLS fixtures.
+    pub(crate) test_wall_ms: Option<i64>,
 }
 
 impl RedisProfile {
@@ -106,6 +109,8 @@ impl RedisProfile {
             }),
             #[cfg(test)]
             test_roots: None,
+            #[cfg(test)]
+            test_wall_ms: None,
         })
     }
 

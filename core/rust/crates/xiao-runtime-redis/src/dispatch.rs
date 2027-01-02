@@ -491,9 +491,9 @@ pub(crate) mod tests {
     }
 
     /// 读取回环客户端发出的 RESP bulk 字符串数组。
-    pub(crate) fn read_command(reader: &mut BufReader<std::net::TcpStream>) -> Vec<Vec<u8>> {
+    pub(crate) fn read_command(reader: &mut impl BufRead) -> Vec<Vec<u8>> {
         /// 读取并验证以 CRLF 结尾的测试报文行，返回行内容。
-        fn line(reader: &mut BufReader<std::net::TcpStream>) -> Vec<u8> {
+        fn line(reader: &mut impl BufRead) -> Vec<u8> {
             let mut bytes = Vec::new();
             reader.read_until(b'\n', &mut bytes).unwrap();
             assert!(bytes.ends_with(b"\r\n"));

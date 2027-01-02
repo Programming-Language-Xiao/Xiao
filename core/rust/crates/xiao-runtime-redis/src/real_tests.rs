@@ -2,15 +2,15 @@
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{Shutdown, SocketAddr, TcpListener, TcpStream};
-use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Barrier};
 use std::thread;
 use std::time::{Duration, Instant};
 
 use xiao_intrinsics::{CAPABILITY_DATABASE, RedisOperation as Op};
 use xiao_runtime::data_intrinsics::Failure as ExecutionFailure;
 use xiao_runtime::{RuntimeCancellation, RuntimeError, RuntimeValue as V, StringHandle};
-use xiao_runtime_db::{Driver, PoolStatus, Resource};
+use xiao_runtime_db::{Driver, Error, PoolStatus, Resource};
 
 use crate::dispatch::tests::{AUTHORIZED as MASK, WAIT, accept, byte_args, read_command};
 use crate::{DbHost, Failure, RedisContext, RedisControl, RedisProfile, with_profiles};
@@ -21,6 +21,74 @@ const CONTROL: RedisControl<'_> = RedisControl {
     deadline: None,
     wake: None,
 };
+
+/// Observe process residency and open descriptors while overlapping the fixed-peer workers.
+fn process_resources() -> Option<(u64, usize)> {
+    #[cfg(target_os = "linux")]
+    {
+        let status = std::fs::read_to_string("/proc/self/status").ok()?;
+        let resident = status
+            .lines()
+            .find_map(|line| line.strip_prefix("VmRSS:"))?
+            .split_whitespace()
+            .next()?
+            .parse::<u64>()
+            .ok()?
+            .checked_mul(1024)?;
+        let descriptors = std::fs::read_dir("/proc/self/fd").ok()?.count();
+        Some((resident, descriptors))
+    }
+    #[cfg(target_os = "windows")]
+    {
+        #[repr(C)]
+        /// Layout returned by Windows PSAPI for current and peak working set.
+        struct Counters {
+            cb: u32,
+            faults: u32,
+            peak: usize,
+            current: usize,
+            other: [usize; 6],
+        }
+        #[link(name = "kernel32")]
+        unsafe extern "system" {
+            fn GetCurrentProcess() -> *mut std::ffi::c_void;
+            fn GetProcessHandleCount(process: *mut std::ffi::c_void, count: *mut u32) -> i32;
+        }
+        #[link(name = "psapi")]
+        unsafe extern "system" {
+            fn GetProcessMemoryInfo(
+                process: *mut std::ffi::c_void,
+                counters: *mut Counters,
+                size: u32,
+            ) -> i32;
+        }
+        let process = unsafe { GetCurrentProcess() };
+        let mut counters = Counters {
+            cb: std::mem::size_of::<Counters>() as u32,
+            faults: 0,
+            peak: 0,
+            current: 0,
+            other: [0; 6],
+        };
+        let observed = unsafe {
+            GetProcessMemoryInfo(
+                process,
+                &mut counters,
+                std::mem::size_of::<Counters>() as u32,
+            )
+        };
+        let mut handles = 0;
+        let handles_observed = unsafe { GetProcessHandleCount(process, &mut handles) };
+        if observed == 0 || handles_observed == 0 {
+            return None;
+        }
+        Some((counters.current as u64, handles as usize))
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+    {
+        None
+    }
+}
 
 fn string(s: &str) -> V {
     V::Str(StringHandle::new(s).unwrap())
@@ -47,6 +115,21 @@ fn connect(context: &RedisContext, port: i64) -> V {
         ],
     )
     .unwrap()
+}
+
+/// Return the classified error when the Redis connection limit is exhausted.
+fn connect_failure(context: &RedisContext, port: i64) -> RuntimeError {
+    invoke(
+        context,
+        Op::RedisConnectLocal,
+        &[
+            &string("127.0.0.1"),
+            &V::Int(port),
+            &V::Int(0),
+            &V::Int(1000),
+        ],
+    )
+    .unwrap_err()
 }
 
 fn command(
@@ -108,6 +191,21 @@ fn upstream() -> BufReader<TcpStream> {
 fn real_redis_commands_and_shared_pool_limits() {
     let request = DbHost::global().request(MASK).unwrap();
     let context = RedisContext::for_request(request.clone());
+    assert_eq!(
+        invoke(
+            &context,
+            Op::RedisConnectLocal,
+            &[
+                &string("127.0.0.1"),
+                &V::Int(PORT),
+                &V::Int(1),
+                &V::Int(1000)
+            ],
+        )
+        .unwrap_err()
+        .code(),
+        "DB_CONFIG"
+    );
     let conn = connect(&context, PORT);
     let key = b"xiao:binary:\x00\r\n\xff";
     let empty = b"xiao:empty";
@@ -303,6 +401,147 @@ fn real_redis_commands_and_shared_pool_limits() {
     drop(connections);
 }
 
+#[test]
+#[ignore = "requires Docker db:services verify"]
+/// Measure repeated binary pool traffic and observe process resources during load.
+fn real_redis_sustained_binary_pool_load_releases_memory_and_sockets() {
+    /// Number of concurrently attached pool workers.
+    const WORKERS: usize = 4;
+    /// Completed read/write pairs per worker.
+    const ITERATIONS: usize = 512;
+    /// Binary payload bytes transferred in each read and write.
+    const VALUE_BYTES: usize = 16 * 1024;
+
+    let request = DbHost::global().request(MASK).unwrap();
+    let context = RedisContext::for_request(request.clone());
+    let pool = context
+        .pool_open_local(
+            "sustained-load",
+            "127.0.0.1",
+            PORT,
+            Some(WORKERS),
+            MASK,
+            CONTROL,
+        )
+        .unwrap();
+    let warmup = connect(&context, PORT);
+    invoke(&context, Op::RedisClose, &[&warmup]).unwrap();
+    let baseline = process_resources();
+    let dns: Vec<_> = (0..4)
+        .map(|_| request.reserve(Driver::Postgres, Resource::Dns).unwrap())
+        .collect();
+    assert!(matches!(
+        request.reserve(Driver::Redis, Resource::Dns),
+        Err(Error::Limit)
+    ));
+    let barrier = Arc::new(Barrier::new(WORKERS));
+    let started = Instant::now();
+    let workers: Vec<_> = (0..WORKERS)
+        .map(|worker| {
+            let request = request.clone();
+            let barrier = barrier.clone();
+            thread::spawn(move || {
+                let context = RedisContext::for_request(request);
+                let proxy = context
+                    .pool_attach("sustained-load", MASK, CONTROL)
+                    .unwrap();
+                let mut sqlite_hold = context.0.db.memory(Driver::Sqlite);
+                sqlite_hold.grow(3 * 1024 * 1024).unwrap();
+                let mut redis_hold = context.0.db.memory(Driver::Redis);
+                redis_hold.grow(2 * 1024 * 1024).unwrap();
+                barrier.wait();
+                let mut denied_sqlite = context.0.db.memory(Driver::Sqlite);
+                assert_eq!(denied_sqlite.grow(13 * 1024 * 1024), Err(Error::Limit));
+                let mut denied_redis = context.0.db.memory(Driver::Redis);
+                assert_eq!(denied_redis.grow(9 * 1024 * 1024), Err(Error::Limit));
+                let value: Vec<_> = (0..VALUE_BYTES)
+                    .map(|index| ((index * 131 + worker * 17) & 255) as u8)
+                    .collect();
+                for iteration in 0..ITERATIONS {
+                    let lease = context
+                        .acquire_proxy(&proxy, Some(5000), MASK, CONTROL)
+                        .unwrap();
+                    let key = format!("xiao:load:{worker}:{iteration}").into_bytes();
+                    let saved = command(&context, &lease, "SET", &[&key, &value]).unwrap();
+                    invoke(&context, Op::RedisResultClose, &[&saved]).unwrap();
+                    let result = command(&context, &lease, "GET", &[&key]).unwrap();
+                    assert_eq!(bytes(&context, &result, 0), value);
+                    invoke(&context, Op::RedisResultClose, &[&result]).unwrap();
+                    context.release(&lease, None, MASK, CONTROL).unwrap();
+                    thread::sleep(Duration::from_millis(5));
+                }
+                ITERATIONS
+            })
+        })
+        .collect();
+    let goal = WORKERS * ITERATIONS;
+    let mut peak = baseline;
+    while workers.iter().any(|worker| !worker.is_finished()) {
+        if let Some(sample) = process_resources() {
+            peak = Some(peak.map_or(sample, |prior: (u64, usize)| {
+                (prior.0.max(sample.0), prior.1.max(sample.1))
+            }));
+        }
+        assert!(
+            started.elapsed() < Duration::from_secs(60),
+            "Redis workers did not finish in time"
+        );
+        thread::sleep(Duration::from_millis(10));
+    }
+    let completed: usize = workers
+        .into_iter()
+        .map(|worker| worker.join().unwrap())
+        .sum();
+    assert_eq!(completed, goal);
+    context.pool_close(&pool, None, MASK, CONTROL).unwrap();
+    drop(pool);
+    let after = process_resources();
+    if let (Some((baseline_rss, baseline_handles)), Some((peak_rss, peak_handles))) =
+        (baseline, peak)
+    {
+        let rss_growth = peak_rss.saturating_sub(baseline_rss);
+        let final_handles = after.unwrap().1;
+        eprintln!(
+            "redis-stress workers={WORKERS} commands={} value_bytes={VALUE_BYTES} iterations={completed} rss_baseline={baseline_rss} rss_peak={peak_rss} rss_growth={rss_growth} descriptors_or_handles={baseline_handles}/{peak_handles}/{final_handles} elapsed_ms={}",
+            goal * 2,
+            started.elapsed().as_millis()
+        );
+        if cfg!(target_os = "linux") {
+            assert!(peak_handles <= baseline_handles + WORKERS);
+        }
+        assert!(rss_growth <= 64 * 1024 * 1024);
+        assert_eq!(final_handles, baseline_handles);
+    }
+
+    drop(dns);
+    let _dns: Vec<_> = (0..4)
+        .map(|_| request.reserve(Driver::Redis, Resource::Dns).unwrap())
+        .collect();
+
+    let mut sqlite = request.memory(Driver::Sqlite);
+    sqlite.grow(16 * 1024 * 1024).unwrap();
+    let mut redis_memory = request.memory(Driver::Redis);
+    redis_memory.grow(16 * 1024 * 1024).unwrap();
+    assert_eq!(sqlite.grow(1), Err(Error::Limit));
+    assert_eq!(redis_memory.grow(1), Err(Error::Limit));
+    drop(sqlite);
+    drop(redis_memory);
+    let mut redis_memory = request.memory(Driver::Redis);
+    redis_memory.grow(16 * 1024 * 1024).unwrap();
+    // Release the full-budget probe before testing connection admission.
+    drop(redis_memory);
+
+    let connections: Vec<_> = (0..WORKERS).map(|_| connect(&context, PORT)).collect();
+    assert_eq!(connect_failure(&context, PORT).code(), "DB_LIMIT_EXCEEDED");
+    for connection in &connections {
+        invoke(&context, Op::RedisClose, &[connection]).unwrap();
+    }
+    assert_eq!(
+        process_resources().map(|sample| sample.1),
+        after.map(|sample| sample.1)
+    );
+}
+
 #[derive(Clone, Copy)]
 enum Cut {
     Disconnect,
@@ -466,6 +705,9 @@ fn real_redis_tls_auth_acl_and_credential_generation() {
     let mut wrong_host = RedisProfile::new("wrong.xiao.test", peer).unwrap();
     wrong_host.test_roots = Some(roots.clone());
     assert_eq!(attempt(wrong_host).unwrap_err().code(), "DB_TLS");
+    let mut no_auth = RedisProfile::new("redis.xiao.test", peer).unwrap();
+    no_auth.test_roots = Some(roots.clone());
+    assert_eq!(attempt(no_auth).unwrap_err().code(), "DB_AUTH");
     profile.test_roots = Some(roots.clone());
     let conn = attempt(profile.clone()).unwrap();
     let saved = command(&context, &conn, "SET", &[b"xiao:acl", b"verified"]).unwrap();
@@ -519,4 +761,16 @@ fn real_redis_tls_auth_acl_and_credential_generation() {
     assert_eq!(error.code(), "DB_ACCESS_DENIED");
     assert!(!format!("{error:?}").contains("xiao:acl"));
     assert_eq!(ping(&context, &conn).unwrap_err().code(), "X06-RUNTIME-025");
+
+    let active = acl(b"xiao_redis_acl_password");
+    let conn = attempt(active.clone()).unwrap();
+    active.revoke();
+    assert_eq!(ping(&context, &conn).unwrap_err().code(), "DB_CONFIG");
+    assert_eq!(ping(&context, &conn).unwrap_err().code(), "X06-RUNTIME-025");
+    let replacement = attempt(acl(b"xiao_redis_acl_password")).unwrap();
+    assert!(matches!(
+        ping(&context, &replacement).unwrap(),
+        V::Bool(true)
+    ));
+    invoke(&context, Op::RedisClose, &[&replacement]).unwrap();
 }
