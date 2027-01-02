@@ -135,14 +135,24 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         .postgres_context
                         .get_or_insert_with(|| PgContext::with_request(self.clock.clone(), request))
                         .clone();
+                    let mut diagnostic = None;
                     context
-                        .execute(operation, values, self.capabilities, || {
-                            self.http_control_checkpoint()
-                        })
+                        .execute_with_diagnostics(
+                            operation,
+                            values,
+                            self.capabilities,
+                            || self.http_control_checkpoint(),
+                            |cause| diagnostic = Some(cause),
+                        )
                         .map(Some)
                         .map_err(|e| match e {
                             Failure::Runtime(e) => Fault::Error(e),
-                            Failure::Interrupted(control) => control,
+                            Failure::Interrupted(control) => match diagnostic {
+                                Some(cause) => attach_data_cleanup(control, cause, |cause| {
+                                    self.record_cancelled_cleanup(cause)
+                                }),
+                                None => control,
+                            },
                         })
                 }
                 #[cfg(not(feature = "db-postgres"))]
