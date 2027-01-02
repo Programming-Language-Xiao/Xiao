@@ -6,7 +6,7 @@ use super::*;
 const SEED: u32 = 0x7f4a_7c15;
 
 /// 生成可重放的测试样本，保持协议自身的取熵独立。
-fn sample(state: &mut u32) -> u32 {
+pub(super) fn sample(state: &mut u32) -> u32 {
     *state ^= *state << 13;
     *state ^= *state >> 17;
     *state ^= *state << 5;
@@ -14,12 +14,12 @@ fn sample(state: &mut u32) -> u32 {
 }
 
 /// 生成指定长度的二进制载荷。
-fn bytes(state: &mut u32, length: usize) -> Vec<u8> {
+pub(super) fn bytes(state: &mut u32, length: usize) -> Vec<u8> {
     (0..length).map(|_| sample(state) as u8).collect()
 }
 
 /// 按三档最短长度编码追加一个无掩码服务端帧。
-fn frame(wire: &mut Vec<u8>, first: u8, payload: &[u8]) {
+pub(super) fn frame(wire: &mut Vec<u8>, first: u8, payload: &[u8]) {
     wire.push(first);
     match payload.len() {
         n @ 0..=125 => wire.push(n as u8),

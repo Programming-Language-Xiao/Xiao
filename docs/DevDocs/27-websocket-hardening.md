@@ -8,13 +8,13 @@
 - 手写 RFC 6455 回环对端校验 Upgrade、正确与错误 Accept、首帧预读、掩码方向、分片和控制帧。畸形帧覆盖异常操作码、RSV、非最短长度、64 位长度最高位、非法 UTF-8 和关闭码。协议、编码和超限场景分别核对 Close 1002、1007、1009，以及 EOF、超时或取消后的资源归还。见[回环测试](../../core/rust/crates/xiao-runtime-http/src/http/client/tests/websocket.rs)。
 - 固定种子 `0x7f4a7c15` 生成 64 条交织 Ping 的分片消息、24 个畸形帧和 30 个 URL 字段变体。另测 224 个 Accept 单比特变体，帧长 125/126、65535/65536、消息长 131072/131073、分片数 1024/1025、交付后孤立续帧、URL 4096/4097，以及响应起始行、字段行、字段数和头部总长度边界。消息载荷和变体可重放，握手 Key 和帧掩码使用真实系统取熵。见[属性测试](../../core/rust/crates/xiao-runtime-http/src/http/client/tests/websocket_properties.rs)。
 
-## WSS 下一小批回环验证
+## 2027-01-01 WSS 初次回环验证
 
 - WSS 复用 `xiao-runtime/src/tls/` 的 B7 TLS 1.3 客户端。回环夹具使用 B7 测试专用根和 `server.xiao.test` 证书，只在测试配置加载，不进入发布信任根。客户端发送 SNI 并校验证书主机名和 `http/1.1` ALPN，回环对端核对收到的 SNI、ALPN 与 TLS 1.3；拒绝裸 IP、错误名称、错误 ALPN、未知根、TLS 1.2 和明文响应。
 - TLS 回环场景完成 Upgrade、文本、二进制、分片、Ping/Pong、Close 次序和对端 `close_notify`，并覆盖对端主动 Close 与缺少 `close_notify` 的截断拒绝。WebSocket Close 先发送并接收，再由 B7 流排空 TLS 关闭通知。WSS 连接使用 30 秒绝对会话期限，后续调用不能续期（代码审阅确认，未做 30 秒实睡到期测试）。能力缺失在 resolver、socket 和取熵前返回 `X06-RUNTIME-026`；已建立的 WSS 句柄同样要求 `clock`。
 - 本批安全审阅覆盖握手顺序、固定根、SNI/主机名、ALPN、无明文降级、错误脱敏、握手期限、取消和代际句柄；30 秒绝对会话上限按代码核对。`stdlib.websocket` 仍为 `draft`，本记录不宣称生产可用或跨平台 verified。
 
-## 独立安全审阅
+## 首轮独立安全审阅
 
 在审阅与回环测试覆盖的边界内，未发现授权绕过、明文降级、诊断泄露或高危缺陷。两项资源处理问题已修复。
 
@@ -89,8 +89,55 @@ cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-drive
 cargo test --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-driver --test 220_day1 native_executable_import_table -- --ignored --exact
 ```
 
-## 剩余风险与下一批
+## 2027-01-02 WS-WSS-READY 回归
 
-- 明文 `ws://` 暴露路径、查询和载荷，也无法验证对端身份。`network` 授权可访问地址策略允许的非回环目标，调用方仍需控制目标和出口。超限帧的关闭通知受剩余调用期限和 TCP 状态约束。
-- 帧大小、响应头语法及地址语法的受限子集仍可能拒绝其他网络栈的合法输入。应用长期持有的事件数组以及长期空闲连接各自由调用方管理。固定种子测试覆盖已列边界。Linux/macOS 实机互操作与原生归档、全工作区 `cargo test`、B8 原生教程和压力门禁、长期模糊、依赖公告复扫及性能基线对比未执行。
-- WSS 的固定根和 TLS 1.3 回环路径已实现并测试。生产信任根变更、真实外网证书链、代理/重定向/子协议、Linux/macOS 实机、30 秒会话到期实睡、长期会话压力、模糊测试和更多 Bun/浏览器版本仍未验证。该批次不宣称生产可用或 verified。
+基线 `a10a046f`。WSS 的 B7 会话原先采用建连调用与连接寿命的较早截止，短 `connect` 超时会让成功建连的 TLS 会话提前到期。现在 B7 初始化继承 TCP 建连时确定的连接截止，握手仍受本次调用和各阶段的预算约束。生产 WSS 的连接寿命为 30 秒。HTTPS 建立 B7 会话前仍把自己的连接截止收紧到原有请求预算。见 [预算与传输](../../core/rust/crates/xiao-runtime-http/src/http/client/transport.rs)。
+
+- 活动连接回归通过 `cfg(test)` 给单个 Runtime 注入 1800 ms 寿命。`connect` 的 650 ms 调用窗过去后，Xiao 仍能发送文本、接收穿插的 Ping 并回复 Pong。随后长达 30 秒的接收调用在原连接寿命截止时中止正在重组的分片，返回 `HTTP_TIMEOUT`。测试另有早于假设续期点的根期限，确保寿命接线回退时能快速失败。
+- 空闲回归使用 650 ms 寿命和对端已发送的完整帧，下一次合法接收在宿主读写前返回 `HTTP_TIMEOUT` 并清退。两条回归都核对 TCP 关闭、HTTP client/socket/工作内存、宿主连接配额、B7 会话槽与保护内存归还，后续接收为 `X06-RUNTIME-025`，重复关闭成功。空闲场景沿用同步模型，回收由下一次合法调用、释放句柄或请求析构触发。
+- WSS 固定种子 `0xbb67ae85` 覆盖跨宿主读取的 TLS 记录、跨 TLS 记录的 WebSocket 帧、1024/1025 个分片及穿插 Ping，以及 16 个认证后畸形帧。另测 4 个 TLS 应用记录截断点、截断的 `close_notify` 与完整缺失的 `close_notify`。连续三轮各保持 13 条并行建连，1 条完成 ClientHello 后等待，12 条在同一 IP 的握手预约等待。核对取消身份、等待方零拨号、进程资源归还及随后同 IP WSS 重连。见 [WSS 回归](../../core/rust/crates/xiao-runtime-http/src/http/client/tests/websocket_wss.rs)。
+- Python/OpenSSL 对端只绑定回环，核对 TLS 1.3、SNI、`http/1.1` ALPN、Upgrade、文本与二进制、Ping/Pong、WebSocket Close 和双方 TLS `close_notify`。复用 B8 隔离夹具作用域的固定根、证书时钟和测试名称映射。Bun 1.4.5 的 `Bun.serve` 探针完成 TLS 1.3，但显式配置 `http/1.1` 时未协商 ALPN。Bun 门禁覆盖明文 WS。见[互操作和原生复跑命令](../../tools/gates/websocket/README.md)。
+
+### 本批实现复核
+
+| 边界 | 复核与回归 |
+| --- | --- |
+| 授权与降级 | 分别去除 network、clock、crypto，确认 resolver/socket 和 B7 观测均为零。已建立的 WSS 句柄缺能力时拒绝操作。明文 101 对端只观察到 TLS ClientHello，未收到明文 Upgrade 或第二条连接。 |
+| 认证 | 正例核对 SNI、TLS 1.3 和 ALPN。负例拒绝裸 IP、错误名称、未知根、过期叶证书、缺失或错误 ALPN、TLS 1.2。发布归档核对 B7 夹具根、叶证书、私钥字节均未嵌入。 |
+| 日志与清退 | WSS 的错误 Upgrade 测试检查 URL 查询、主机名、随机 Key、服务端 Accept 和响应头未进入诊断。驱动的 WS 用例另核对关闭原因。TLS 记录截断及取消均核对 HTTP/B7 账本，禁止交付未完成的记录或 Close。 |
+
+本批实现者进行了源码复核并运行上述回归，复核中修复了建连调用期限误用。首轮记录保留在上文。本批变更的独立审阅签核待补，范围包括连接截止传入 B7 的顺序、超时或取消时的清退、测试信任配置与发布归档的边界、授权和诊断回归。
+
+### 依赖公告复扫
+
+2027-01-02 通过 OSV `querybatch` 查询 `core/rust/Cargo.lock` 和 `tests/benchmarks/Cargo.lock` 的 100 个去重 crates.io 包版本，核对 Windows HTTP 组件的 normal/build 依赖树。锁内唯一命中为 `libsqlite3-sys 0.38.2` 的 `RUSTSEC-2026-0459`，落在 SQLite 组件，不在 WSS/HTTP 依赖树。已用 RustSec 快照 `4aa6f0f063d6bc82de71ffb96c2e6ac5477029e2` 核对，快照时间为 2027-01-01 20:21:25 UTC。见 [OSV API](https://google.github.io/osv.dev/api/) 和 [RustSec 公告](https://rustsec.org/advisories/RUSTSEC-2026-0459.html)。
+
+另从 `c-ares-sys 13.0.0` 发布源码的 `ares_version.h` 核对 vendored c-ares 为 1.34.9，该版本包含上游截至本次查询的 1.34.9、1.34.7 公告修复。两份 Cargo 锁均保持基线版本。见 [c-ares 上游变更记录](https://c-ares.org/changelog.html)。
+
+## 2027-01-02 WS-WSS-READY 证据矩阵
+
+Windows 为 x64 MSVC、LLVM 23.1.7、Python/OpenSSL 3.0.16。Linux 为 WSL 2 Ubuntu 26.04.1 x86_64 GNU、LLVM 21.1.8、Python/OpenSSL 3.5.5，原生生成并执行 ELF。两端均使用 Rust 1.96.0、Bun 1.4.5，Cargo 测试使用 `--offline --locked -j 4`，libtest 使用 `RUST_TEST_THREADS=4`。依赖缓存、构建输出和临时文件均放在工作树内。
+
+| 检查 | Windows x64 MSVC | WSL Linux x86_64 GNU | macOS arm64 |
+| --- | --- | --- | --- |
+| `xiao-runtime-http --lib`，含绝对期限、固定种子、取消和负例 | 32 通过 | 32 通过 | 待运行 |
+| `xiao-intrinsics` / `xiao-runtime-abi` | 12 / 13 通过，另显式通过 ABI 三目标 C 布局 | 12 / 13 通过，ABI 三目标 C 布局项 ignored | 待运行 |
+| `26_websocket` 默认 | 5 通过，3 个专用门禁默认 ignored | 5 通过，3 个专用门禁默认 ignored | 待运行 |
+| 发布与 B8 夹具归档 | 两份通过，发布件测试材料检查通过 | 两份通过，发布件测试材料检查通过 | 待运行 |
+| WS 原生 O0/O3 双导入，发布归档 | 4 次执行通过 | 4 次执行通过 | 待运行 |
+| WSS 原生 O0/O3 双导入，夹具归档与 OpenSSL | 4 次执行通过 | 4 次执行通过 | 待运行 |
+| OpenSSL WSS VM | 两种导入通过 | 两种导入通过 | 待运行 |
+| Bun WS VM | 四个场景通过 | 四个场景通过 | 待运行 |
+
+Windows 的 `20o_b8_vm` 和 `220_day1` 默认用例分别通过 2 项和 8 项。`bun run check`、`check:layout`、`check:usedocs`、`check:docs`、`cargo fmt --check` 和 `git diff --check` 均通过。`bun run check` 使用 `CARGO_NET_OFFLINE=true`、`CARGO_BUILD_JOBS=4`，保留仓库已有的覆盖率警告。全仓 Clippy 与两份清单的 `cargo check` 另以显式 `--offline --locked -j 4` 通过。首次并行运行时 Windows 拒绝替换 Bun 正在使用的 `xiao-core.exe`，待 Bun 结束后重跑通过。Windows 归档使用本工作树根的 `target` 作为构建目录。
+
+两端发布及夹具回执均有 19 个 B8 HTTP 符号和 6 个 WebSocket v1 符号，核心 HTTP 符号与重复 ABI 均为 0。测试材料检查在夹具归档上能检出 B7 测试根。发布归档的 SHA-256 如下。
+
+| 发布件 | Windows | WSL Linux |
+| --- | --- | --- |
+| 核心 | `1e39ecbda37457c770dbf245254bc0468946d54483820161dd3850c6818bc2fe` | `eeccd5b621eea08794e411beafebe045e580ada0f45f9723d2abc4cb61d71929` |
+| HTTP 组件 | `d49c92ad377e8cf6aa546db4bb462b61e4ec044deb2772de02cf845b4ab0eacb` | `3e9d74ee67c12842b68802ab1b3ca159ce06fe0d331b298c17411a901f6b0166` |
+
+本地日志与原始 `archives.json` 回执位于 `target/ws-ready-win/` 和 `target/ws-ready-linux/`，OSV 请求及响应位于 `target/ws-ready-audit/`。macOS 工作流已解析 YAML 并检查 Bash 语法。原生复跑需收集运行 SHA、工具版本、测试日志与归档回执。见 [macOS 工作流](../../.github/workflows/websocket-macos.yml)和[命令与清单](../../tools/gates/websocket/README.md)。
+
+`stdlib.websocket` 保持 `draft`。晋级缺 macOS arm64 实测、本批独立安全审阅签核和星崽的 B3-4 批准记录。Bun WSS、浏览器、真实公网证书链、长期压力或持续模糊测试、性能基线以及全工作区 `cargo test` 也未执行。明文 WS 暴露路径、查询和载荷，连接目标和网络出口由调用方控制。

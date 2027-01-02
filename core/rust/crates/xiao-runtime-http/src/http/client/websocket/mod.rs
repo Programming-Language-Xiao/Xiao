@@ -43,6 +43,8 @@ impl Opening {
                     return Ok(Self(index));
                 }
             }
+            #[cfg(test)]
+            super::tests::observe(super::tests::Event::OpeningWait);
             wait.poll(&mut [], Duration::MAX, budget)?;
         }
     }
@@ -145,14 +147,14 @@ impl HttpRuntime {
                 Err(Failure::Runtime(error)) if error.code() == "HTTP_CONNECT_FAILED" => continue,
                 Err(error) => return Err(error),
             };
-            let until = target
-                .origin
-                .scheme
-                .tls()
-                .then(|| Instant::now() + CONNECTION_LIFE);
+            let life = CONNECTION_LIFE;
+            #[cfg(test)]
+            let life = self.websocket_life.unwrap_or(life);
+            let tls = target.origin.scheme.tls();
+            let until = tls.then(|| Instant::now() + life);
             budget.connection(until);
             let mut flow = Flow::new(stream);
-            if target.origin.scheme.tls() {
+            if tls {
                 budget.phase(super::TLS_TIME, true)?;
                 flow.handshake(
                     target.origin,

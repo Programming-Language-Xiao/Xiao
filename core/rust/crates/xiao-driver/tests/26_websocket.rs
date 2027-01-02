@@ -8,6 +8,7 @@
 
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{Ipv4Addr, TcpListener, TcpStream};
+use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -24,6 +25,7 @@ use xiao_intrinsics::{
     active_by_id,
 };
 use xiao_runtime::{RuntimeValue, VmTransferValue};
+use xiao_runtime_http::b8_evidence::with_loopback;
 use xiao_runtime_http::{Failure, HttpContext};
 
 const CLIENT: &str = include_str!("../../../../../tests/fixtures/docs/websocket/client.xiao.txt");
@@ -146,6 +148,55 @@ fn with_peer<T: Send>(peer: impl FnOnce(TcpStream) -> T + Send, test: impl FnOnc
     })
 }
 
+/// 独立 TLS 实现的限时对端。只在标记为 ignored 的专用门禁运行。
+fn with_openssl_peer(test: impl FnOnce(String)) {
+    let python = std::env::var_os("XIAO_WEBSOCKET_PYTHON")
+        .unwrap_or_else(|| if cfg!(windows) { "python" } else { "python3" }.into());
+    let mut peer = Command::new(python)
+        .args(["-I", "-B"])
+        .arg(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../../tools/gates/websocket/tls-peer.py"
+        ))
+        .stdout(Stdio::piped())
+        .spawn()
+        .expect("启动 Python/OpenSSL 回环对端");
+    let mut output = BufReader::new(peer.stdout.take().unwrap());
+    let mut port = String::new();
+    output.read_line(&mut port).unwrap();
+    let port: u16 = port.trim().parse().expect("WSS 对端监听端口");
+    test(format!("wss://server.xiao.test:{port}/echo"));
+    assert!(
+        peer.wait().unwrap().success(),
+        "WSS 对端握手、回显或关闭失败"
+    );
+    let mut report = String::new();
+    output.read_to_string(&mut report).unwrap();
+    print!("{report}");
+}
+
+/// 按传输所需能力运行教程，并核对黄金输出和模块身份。
+fn assert_vm_golden(alias: &str, url: String, tls: bool) {
+    let source = CLIENT.replace("std.websocket", &format!("{alias}.websocket"));
+    let mask = CLIENT_CAPABILITIES | if tls { CAPABILITY_CLOCK } else { 0 };
+    let result = with_loopback(tls, |_| {}, || run(&source, mask, Some(url)));
+    assert_eq!(result["exit_code"], 0, "{result}");
+    let events = result["events"].as_array().unwrap();
+    let actual: String = events
+        .iter()
+        .filter(|e| e["kind"] == "intrinsic_output")
+        .map(|e| e["data"]["text"].as_str().unwrap())
+        .collect();
+    assert_eq!(actual, GOLDEN.replace("\r\n", "\n"));
+    assert_eq!(
+        events
+            .iter()
+            .filter(|e| e["kind"] == "module_loaded" && e["data"]["module"] == "stdlib.websocket")
+            .count(),
+        1
+    );
+}
+
 #[test]
 fn websocket_vm_golden() {
     let tutorial =
@@ -158,32 +209,34 @@ fn websocket_vm_golden() {
         );
     }
     for alias in ["std", "stdlib"] {
-        loopback(true, |url| {
-            let source = CLIENT.replace("std.websocket", &format!("{alias}.websocket"));
-            let result = run(&source, CLIENT_CAPABILITIES, Some(url));
-            assert_eq!(result["exit_code"], 0, "{result}");
-            let events = result["events"].as_array().unwrap();
-            let actual: String = events
-                .iter()
-                .filter(|e| e["kind"] == "intrinsic_output")
-                .map(|e| e["data"]["text"].as_str().unwrap())
-                .collect();
-            assert_eq!(actual, GOLDEN.replace("\r\n", "\n"));
-            assert_eq!(
-                events
-                    .iter()
-                    .filter(|e| e["kind"] == "module_loaded"
-                        && e["data"]["module"] == "stdlib.websocket")
-                    .count(),
-                1
-            );
-        });
+        loopback(true, |url| assert_vm_golden(alias, url, false));
+    }
+}
+
+/// 用独立 TLS 对端执行两种导入。
+#[test]
+#[ignore = "需要支持 TLS 1.3 的 Python/OpenSSL 对端"]
+fn websocket_wss_openssl_vm_golden() {
+    for alias in ["std", "stdlib"] {
+        with_openssl_peer(|url| assert_vm_golden(alias, url, true));
     }
 }
 
 #[test]
 #[ignore = "需要本机 LLVM 和门禁生成的 Runtime 归档"]
 fn websocket_native_golden() {
+    native_golden(false);
+}
+
+/// 在隔离 TLS 夹具归档上运行原生 WSS 黄金。
+#[test]
+#[ignore = "需要本机 LLVM、B8 隔离夹具归档和 Python/OpenSSL 对端"]
+fn websocket_wss_native_golden() {
+    native_golden(true);
+}
+
+/// 为双导入分别编译 O0/O3，检查组件声明、能力和运行输出。
+fn native_golden(tls: bool) {
     use std::{fs, path::PathBuf};
     use xiao_codegen_llvm::{
         ArtifactVerification, CodegenOptions, NativeRun, TargetDescription, Toolchain,
@@ -192,18 +245,34 @@ fn websocket_native_golden() {
 
     let path = |name| PathBuf::from(std::env::var_os(name).expect(name));
     let target = TargetDescription::host();
+    let (core, http) = if tls {
+        let http = path("XIAO_B8_FIXTURE_LIBRARY");
+        let core = http
+            .parent()
+            .and_then(std::path::Path::parent)
+            .unwrap()
+            .join(path("XIAO_RUNTIME_LIBRARY").file_name().unwrap());
+        (core, http)
+    } else {
+        (
+            path("XIAO_RUNTIME_LIBRARY"),
+            path("XIAO_RUNTIME_HTTP_LIBRARY"),
+        )
+    };
     let tools = Toolchain::new(path("XIAO_CLANG"))
         .with_llvm_as(path("XIAO_LLVM_AS"))
         .with_llc(path("XIAO_LLC"))
-        .with_runtime_library(path("XIAO_RUNTIME_LIBRARY"))
-        .with_runtime_http_library(path("XIAO_RUNTIME_HTTP_LIBRARY"))
+        .with_runtime_library(core)
+        .with_runtime_http_library(http)
         .probe_native_static_libraries("rustc", &target)
         .unwrap()
         .probe_versions()
         .unwrap();
     let temp = std::env::temp_dir().canonicalize().unwrap();
-    let directory = temp.join(format!("xiao-websocket-native-{}", std::process::id()));
+    let scheme = if tls { "wss" } else { "ws" };
+    let directory = temp.join(format!("xiao-{scheme}-native-{}", std::process::id()));
     fs::create_dir(&directory).unwrap();
+    let mask = CLIENT_CAPABILITIES | if tls { CAPABILITY_CLOCK } else { 0 };
     for alias in ["std", "stdlib"] {
         let source = CLIENT.replace("std.websocket", &format!("{alias}.websocket"));
         for level in [0, 3] {
@@ -215,7 +284,7 @@ fn websocket_native_golden() {
             )
             .with_codegen_options(
                 CodegenOptions::for_target(target.clone())
-                    .with_capabilities(CLIENT_CAPABILITIES)
+                    .with_capabilities(mask)
                     .unwrap()
                     .with_optimization_level(level)
                     .unwrap(),
@@ -240,17 +309,39 @@ fn websocket_native_golden() {
                     .required_capabilities,
                 WS
             );
-            loopback(true, |url| {
-                let result = NativeRun::new(&artifact)
-                    .run_with_control([url], None, Some(Instant::now() + WAIT), None, true)
-                    .unwrap();
-                assert_eq!(result.status, Some(0), "{result:?}");
-                assert_eq!(
-                    result.stdout.replace("\r\n", "\n"),
-                    GOLDEN.replace("\r\n", "\n")
-                );
-                assert!(result.stderr.is_empty(), "{result:?}");
-            });
+            if tls {
+                with_openssl_peer(|url| {
+                    let result = Command::new(&artifact.executable)
+                        .env("XIAO_B8_TEST_LOOPBACK_TLS", "1")
+                        .arg(url)
+                        .output()
+                        .unwrap();
+                    assert!(
+                        result.status.success(),
+                        "{}",
+                        String::from_utf8_lossy(&result.stderr)
+                    );
+                    assert!(result.stderr.is_empty(), "{result:?}");
+                    assert_eq!(
+                        String::from_utf8(result.stdout)
+                            .unwrap()
+                            .replace("\r\n", "\n"),
+                        GOLDEN.replace("\r\n", "\n")
+                    );
+                });
+            } else {
+                loopback(true, |url| {
+                    let result = NativeRun::new(&artifact)
+                        .run_with_control([url], None, Some(Instant::now() + WAIT), None, true)
+                        .unwrap();
+                    assert_eq!(result.status, Some(0), "{result:?}");
+                    assert_eq!(
+                        result.stdout.replace("\r\n", "\n"),
+                        GOLDEN.replace("\r\n", "\n")
+                    );
+                    assert!(result.stderr.is_empty(), "{result:?}");
+                });
+            }
         }
     }
     assert_eq!(

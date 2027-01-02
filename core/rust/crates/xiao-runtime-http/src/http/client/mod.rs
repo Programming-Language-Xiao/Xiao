@@ -152,6 +152,8 @@ pub(crate) struct HttpRuntime {
     pending_responses: Cell<usize>,
     #[cfg(test)]
     resolver_server: Option<SocketAddr>,
+    #[cfg(test)]
+    websocket_life: Option<Duration>,
     #[cfg(any(test, feature = "b8-evidence"))]
     tls_roots: Option<rustls::RootCertStore>,
 }
@@ -180,6 +182,8 @@ impl HttpRuntime {
             pending_responses: Cell::new(0),
             #[cfg(test)]
             resolver_server: None,
+            #[cfg(test)]
+            websocket_life: None,
             #[cfg(all(test, not(feature = "b8-evidence")))]
             tls_roots: None,
             #[cfg(feature = "b8-evidence")]
@@ -366,13 +370,6 @@ impl HttpRuntime {
     ) -> Result<(Connection, bool), C> {
         pool::reap();
         let wait = Wait::new(budget)?;
-        #[cfg(feature = "b8-evidence")]
-        let numeric = match numeric {
-            None if super::fixture::local_name(target.origin.host.as_str()) => Some(
-                dns::Addresses::literal(std::net::Ipv4Addr::LOCALHOST.into())?,
-            ),
-            numeric => numeric,
-        };
         let addresses = match numeric {
             Some(addresses) => addresses,
             None => dns::resolve(

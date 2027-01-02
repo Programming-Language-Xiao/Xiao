@@ -50,7 +50,7 @@ impl Flow {
         #[cfg(test)]
         super::tests::observe(super::tests::Event::Tls);
         let remaining = budget
-            .session_deadline()
+            .connection_deadline()
             .saturating_duration_since(Instant::now());
         let timeout = RuntimeValue::Int(remaining.as_nanos().div_ceil(1_000_000).max(1) as i64);
         let host = RuntimeValue::Str(StringHandle::new(origin.host.as_str())?);
