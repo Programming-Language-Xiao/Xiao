@@ -14,7 +14,13 @@ for (const [service, variable] of [
   ['PostgreSQL', 'XIAO_DB_POSTGRES_DSN'],
   ['MySQL', 'XIAO_DB_MYSQL_DSN'],
 ]) {
-  const sql = new SQL({ url: fixtureUrl(variable).href, max: 1, connectionTimeout: 5 });
+  const options = { url: fixtureUrl(variable).href, max: 1, connectionTimeout: 5 };
+  if (service === 'PostgreSQL' && process.env.XIAO_DB_POSTGRES_TLS === '1') {
+    const { XIAO_DB_POSTGRES_CA_FILE: caFile, XIAO_DB_POSTGRES_TLS_SERVER_NAME: serverName } = process.env;
+    assert(caFile && serverName, 'Missing PostgreSQL fixture CA or server name');
+    options.tls = { ca: await Bun.file(caFile).text(), serverName, rejectUnauthorized: true };
+  }
+  const sql = new SQL(options);
   try {
     const [{ fixture_value }] = await sql`SELECT 1 AS fixture_value`;
     assert.equal(fixture_value, 1, `${service} SELECT 1`);
