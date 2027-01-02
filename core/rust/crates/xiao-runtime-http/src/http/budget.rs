@@ -82,6 +82,12 @@ impl<'a, C> Budget<'a, C> {
         self.connection = end;
     }
 
+    /// 传给 B7 的连接寿命。握手仍由 check 检查本次调用的全部期限。
+    pub(super) fn connection_deadline(&self) -> Instant {
+        self.connection
+            .unwrap_or_else(|| self.session_deadline_without_connection())
+    }
+
     /// 清退可以收紧当前阶段而不能延长期限。
     pub(super) fn shorten(&mut self, limit: Duration) {
         self.phase = self.phase.min(Instant::now() + limit);

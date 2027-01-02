@@ -59,10 +59,11 @@ pub(in crate::http) enum Event {
     Tls,
     Bind,
     Accept,
+    OpeningWait,
 }
 
 thread_local! {
-    static EVENTS: Cell<[usize; 11]> = const { Cell::new([0; 11]) };
+    static EVENTS: Cell<[usize; 12]> = const { Cell::new([0; 12]) };
     static RESOLVER_SOCKET: Cell<Option<host::Socket>> = const { Cell::new(None) };
     static PEAK_SOCKET_BYTES: Cell<usize> = const { Cell::new(0) };
     static MISMATCH_PEER: Cell<bool> = const { Cell::new(false) };

@@ -9,6 +9,8 @@ use xiao_runtime::RuntimeCancellation;
 
 #[path = "websocket_properties.rs"]
 mod properties;
+#[path = "websocket_wss.rs"]
+mod wss;
 
 const WS: u64 = NET | CAPABILITY_CRYPTO;
 const WSS: u64 = NET | CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
@@ -283,17 +285,22 @@ fn websocket_wss_roundtrip_and_tls_close_notify() {
 fn websocket_wss_rejects_wrong_name_and_alpn() {
     let _lock = crate::TEST_LOCK.lock().unwrap();
     limits::reset_client_rate();
-    for (host, alpn, trusted, old) in [
-        ("wrong.xiao.test", protocol::ALPN.as_bytes(), true, false),
-        (tls_peer::NAME, b"h2".as_slice(), true, false),
-        (tls_peer::NAME, protocol::ALPN.as_bytes(), false, false),
-        (tls_peer::NAME, protocol::ALPN.as_bytes(), true, true),
+    let before = limits::snapshot();
+    let http = protocol::ALPN.as_bytes();
+    let ready = tls_peer::READY_MS;
+    for (host, alpn, trusted, old, wall) in [
+        ("wrong.xiao.test", http, true, false, ready),
+        (tls_peer::NAME, b"h2".as_slice(), true, false, ready),
+        (tls_peer::NAME, b"".as_slice(), true, false, ready),
+        (tls_peer::NAME, http, false, false, ready),
+        (tls_peer::NAME, http, true, true, ready),
+        (tls_peer::NAME, http, true, false, tls_peer::EXPIRED_MS),
     ] {
         let server = listener();
         let resolver = resolver::socket();
         let port = server.local_addr().unwrap().port();
         let mut rt = HttpRuntime::new(
-            Arc::new(TimeContext::host_with_test_wall(1_796_428_800_000)),
+            Arc::new(TimeContext::host_with_test_wall(wall)),
             Arc::default(),
         );
         rt.resolver_server = Some(resolver.local_addr().unwrap());
@@ -315,6 +322,7 @@ fn websocket_wss_rejects_wrong_name_and_alpn() {
             peer.join().unwrap();
             dns.join().unwrap();
         });
+        assert_eq!(limits::snapshot(), before);
     }
 }
 
@@ -433,7 +441,12 @@ fn websocket_wss_timeout_cancel_and_no_plaintext_downgrade() {
                         b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n",
                     )
                     .unwrap();
-                let _ = stream.read(&mut [0; 1]);
+                let mut wire = Vec::new();
+                let result = stream.read_to_end(&mut wire);
+                assert!(result.is_ok() || result.is_err_and(|error| host::disconnected(&error)));
+                assert_eq!(wire.first(), Some(&22));
+                assert!(!wire.windows(4).any(|window| window == b"GET "));
+                assert_eq!(server.accept().unwrap_err().kind(), io::ErrorKind::WouldBlock);
             });
             let dns = scope.spawn(|| {
                 resolver::answer(&resolver, tls_peer::NAME, &[Ipv4Addr::LOCALHOST.into()])
